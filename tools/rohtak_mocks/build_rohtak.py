@@ -257,6 +257,17 @@ def bank_pool(data, taken_ids, taken_prompts, retire_ids=frozenset()):
         raw_item = data["bank"][qid]
         if qid in taken_ids or qid in retire_ids:
             continue
+        # SECTIONAL items are not free stock.
+        #
+        # `sec-qa-m*` questions belong to the six sectional papers on the
+        # Practice shelf, and the shelf prints all 180 of them. The pool here
+        # used to offer them anyway, and commit 6cc4d8b dealt 40 of them into
+        # rohtak-04/05/06 -- so a candidate revising ran into the same question
+        # on a sectional card and inside a full mock, once as a thin copy and
+        # once as the fuller Rohtak copy. A full mock and a practice sectional
+        # are two different products; the same id cannot be behind both.
+        if qid.startswith("sec-qa-"):
+            continue
         # one question, one entry: the bank can hold the same stem under two
         # ids, and offering both puts the same question in a paper twice
         key = norm(raw_item.get("prompt"))

@@ -8362,7 +8362,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: The rank is the number of linearly independent rows.\nStep-by-Step Solution: Every row is a scalar multiple of (1, 2, 3), so there is one independent row and the rank is 1.\nShortcut: Rows that are multiples carry no new information, however many of them there are.\nExam Trap: Rank 3 would need three independent rows, and none of the others adds anything.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Rows that are multiples carry no new information, however many of them there are.",
+      "trap": "Rank 3 would need three independent rows, and none of the others adds anything."
     },
     "alg-drill-q05": {
       "id": "alg-drill-q05",
@@ -8394,7 +8396,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: Sum is the count times the average of the first and last terms.\nStep-by-Step Solution: The last term is 59, so the sum is 12 x (4 + 59)/2 = 378.\nShortcut: Average the ends and multiply by the count.\nExam Trap: Multiplying the first term by the count gives 48, which ignores the growth.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Average the ends and multiply by the count.",
+      "trap": "Multiplying the first term by the count gives 48, which ignores the growth."
     },
     "alg-drill-q07": {
       "id": "alg-drill-q07",
@@ -8442,7 +8446,9 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Key Concept: Composition is right to left: g acts first.\nStep-by-Step Solution: g(2) = 4, then f(4) = 9.\nShortcut: Inner function first.\nExam Trap: 25 is g(f(2)), which is the other order.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Inner function first.",
+      "trap": "25 is g(f(2)), which is the other order."
     },
     "alg-drill-q10": {
       "id": "alg-drill-q10",
@@ -8458,7 +8464,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: Exactly one real root means the discriminant is zero.\nStep-by-Step Solution: 36 - 4c = 0, so c = 9.\nShortcut: Halve the middle coefficient and square it.\nExam Trap: 3 is half the coefficient, which is the root itself once c = 9, not the value of c.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Halve the middle coefficient and square it.",
+      "trap": "3 is half the coefficient, which is the root itself once c = 9, not the value of c."
     },
     "alg-fun-m1-q01": {
       "id": "alg-fun-m1-q01",
@@ -8474,7 +8482,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: f(g(3)) means g first, then f applied to the result.\nStep-by-Step Solution: g(3) = 9, then f(9) = 2 x 9 + 3 = 21.\nShortcut: Right-to-left: the pooling rule acts first.\nExam Trap: 81 is g(f(3)), which applies the rules in the wrong order.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Right-to-left: the pooling rule acts first.",
+      "trap": "81 is g(f(3)), which applies the rules in the wrong order."
     },
     "alg-fun-m1-q02": {
       "id": "alg-fun-m1-q02",
@@ -8490,7 +8500,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: s(h(3)) applies h first, then squares the result.\nStep-by-Step Solution: h(3) = 9, then s of that is 81.\nShortcut: The outer rule is named first but acts last.\nExam Trap: 21 is the reverse order, squaring the job number before converting it to hours.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "The outer rule is named first but acts last.",
+      "trap": "21 is the reverse order, squaring the job number before converting it to hours."
     },
     "alg-fun-m1-q03": {
       "id": "alg-fun-m1-q03",
@@ -8506,7 +8518,9 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Key Concept: The inverse undoes the function: subtract the constant, then divide by the coefficient.\nStep-by-Step Solution: Solving 2x + 3 = 13 gives x = 5.\nShortcut: Undo the operations in reverse order.\nExam Trap: 13 is the receipt total, not the distance - the question runs the tariff backwards.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Undo the operations in reverse order.",
+      "trap": "13 is the receipt total, not the distance - the question runs the tariff backwards."
     },
     "alg-fun-m1-q04": {
       "id": "alg-fun-m1-q04",
@@ -8538,7 +8552,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: Nest the function: evaluate the inner one, then feed it back in.\nStep-by-Step Solution: f(1) = 5, then f(5) = 2 x 5 + 3 = 13.\nShortcut: One evaluation, then another; do not square the outer formula.\nExam Trap: 5 is f(1), not f(f(1)).",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "One evaluation, then another; do not square the outer formula.",
+      "trap": "5 is f(1), not f(f(1))."
     },
     "alg-fun-m1-q06": {
       "id": "alg-fun-m1-q06",
@@ -8554,7 +8570,9 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Key Concept: An odd function satisfies f(-x) = -f(x); an even one satisfies f(-x) = f(x).\nStep-by-Step Solution: f(-x) = -x^3 - 4x = -f(x), so the distortion simply flips sign.\nShortcut: Only odd powers with no constant term give an odd function.\nExam Trap: A function with no even powers is not automatically even - check f(-x) directly.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Only odd powers with no constant term give an odd function.",
+      "trap": "A function with no even powers is not automatically even - check f(-x) directly."
     },
     "alg-fun-m1-q07": {
       "id": "alg-fun-m1-q07",
@@ -14294,7 +14312,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: Teacher adds 1 kg to all 25 members => Weight = Old Average + 25 * (Increase) = 40 + 25 = 65 kg.\nStep-by-Step Solution: Total weight with teacher = 25 * 41 = 1,025 kg. Original = 24 * 40 = 960 kg. Teacher = 1,025 - 960 = 65 kg.\nShortcut: 40 + 25 * 1 = 65 kg.\nExam Trap: Multiplying increase by 24 instead of 25.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "exam-plus",
+      "shortcut": "40 + 25 * 1 = 65 kg.",
+      "trap": "Multiplying increase by 24 instead of 25."
     },
     "ama1-mcq-02": {
       "id": "ama1-mcq-02",
@@ -14358,7 +14378,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: Increase across 12 innings = 12 * 5 = 60 runs. Old average = 90 - 60 = 30 runs. New average = 30 + 5 = 35 runs.\nStep-by-Step Solution: 11x + 90 = 12(x + 5) => 11x + 90 = 12x + 60 => x = 30. New average = 30 + 5 = 35 runs.\nShortcut: 90 - 11 * 5 = 35 runs.\nExam Trap: Reporting old average (30 runs).",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "exam-plus",
+      "shortcut": "90 - 11 * 5 = 35 runs.",
+      "trap": "Reporting old average (30 runs)."
     },
     "ama1-mcq-06": {
       "id": "ama1-mcq-06",
@@ -14374,7 +14396,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: Concentration of milk in A = 4/7, in B = 2/5. Desired concentration = 1/2. Alligation: |2/5 - 1/2| : |4/7 - 1/2| = |1/10| : |1/14| = 14 : 10 = 7 : 5.\nStep-by-Step Solution: (1/2 - 2/5) : (4/7 - 1/2) = (1/10) : (1/14) = 7 : 5.\nShortcut: (1/10) / (1/14) = 7 : 5.\nExam Trap: Reversing ratio to 5 : 7.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "exam-plus",
+      "shortcut": "(1/10) / (1/14) = 7 : 5.",
+      "trap": "Reversing ratio to 5 : 7."
     },
     "ama1-mcq-07": {
       "id": "ama1-mcq-07",
@@ -14411,7 +14435,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: Alligation on profits: Ratio (8% : 18%) = |18 - 14| : |14 - 8| = 4 : 6 = 2 : 3. Sugar at 18% = 3/5 of 100 kg = 60 kg.\nStep-by-Step Solution: Ratio = 2 : 3. Part at 18% = (3/5) * 100 = 60 kg.\nShortcut: (14 - 8)/(10) * 100 = 60 kg.\nExam Trap: Calculating the 8% part (40 kg).",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "exam-plus",
+      "shortcut": "(14 - 8)/(10) * 100 = 60 kg.",
+      "trap": "Calculating the 8% part (40 kg)."
     },
     "ama1-mcq-09": {
       "id": "ama1-mcq-09",
@@ -14427,7 +14453,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: Present sum (H + W + C) = 3 * 27 + 3 * 3 = 81 + 9 = 90 years. Present sum (W + C) = 2 * 20 + 2 * 5 = 40 + 10 = 50 years. Present age of husband = 90 - 50 = 40 years.\nStep-by-Step Solution: Total now = 3 * 30 = 90. Wife + Child now = 2 * 25 = 50. Husband = 90 - 50 = 40 years.\nShortcut: 90 - 50 = 40 years.\nExam Trap: Forgetting to add elapsed years to each person.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "exam-plus",
+      "shortcut": "90 - 50 = 40 years.",
+      "trap": "Forgetting to add elapsed years to each person."
     },
     "ama1-mcq-10": {
       "id": "ama1-mcq-10",
@@ -27875,7 +27903,9 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Key Concept: The tangent squared equals the external segment times the whole secant.\nStep-by-Step Solution: 15^2 = 9 x PB, so PB = 25.\nShortcut: Solve for the whole secant, not for the internal part AB.\nExam Trap: Reporting the external segment answers PA, which is already given.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Solve for the whole secant, not for the internal part AB.",
+      "trap": "Reporting the external segment answers PA, which is already given."
     },
     "geo-cir-m1-q02": {
       "id": "geo-cir-m1-q02",
@@ -27891,7 +27921,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: The tangent is the geometric mean of the external segment and the whole secant.\nStep-by-Step Solution: PT^2 = 8 x 18 = 144, so PT = 12.\nShortcut: Square root last; do not average the two lengths.\nExam Trap: The difference of the segments is the internal part AB, not the tangent.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Square root last; do not average the two lengths.",
+      "trap": "The difference of the segments is the internal part AB, not the tangent."
     },
     "geo-cir-m1-q03": {
       "id": "geo-cir-m1-q03",
@@ -27907,7 +27939,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: The perpendicular from the centre bisects the chord, giving a right triangle.\nStep-by-Step Solution: Half the chord is sqrt(13^2 - 5^2) = 12, so the chord is 24.\nShortcut: Double the half-chord at the end.\nExam Trap: Reporting the half-chord answers half the question.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Double the half-chord at the end.",
+      "trap": "Reporting the half-chord answers half the question."
     },
     "geo-cir-m1-q04": {
       "id": "geo-cir-m1-q04",
@@ -27923,7 +27957,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: Half the chord with the radius forms a right triangle whose third side is the distance.\nStep-by-Step Solution: sqrt(65^2 - 63^2) = 16 cm.\nShortcut: Halve the chord before squaring.\nExam Trap: Adding the squares instead of subtracting gives a distance larger than the radius.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Halve the chord before squaring.",
+      "trap": "Adding the squares instead of subtracting gives a distance larger than the radius."
     },
     "geo-cir-m1-q05": {
       "id": "geo-cir-m1-q05",
@@ -27987,7 +28023,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: A sector is the same fraction of the circle as its angle is of 360 degrees.\nStep-by-Step Solution: (90/360) x 22/7 x 14^2 = 154.\nShortcut: Cancel 22/7 against the square of the radius first, which is why the radii are multiples of 7.\nExam Trap: Using the full circle's area forgets the fraction.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Cancel 22/7 against the square of the radius first, which is why the radii are multiples of 7.",
+      "trap": "Using the full circle's area forgets the fraction."
     },
     "geo-cir-m1-q09": {
       "id": "geo-cir-m1-q09",
@@ -28003,7 +28041,9 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Key Concept: An arc is the same fraction of the circumference as its angle is of 360 degrees.\nStep-by-Step Solution: (45/360) x 2 x 22/7 x 28 = 22 cm.\nShortcut: The circumference you scale is 2 pi r, not pi r squared.\nExam Trap: Scaling the area instead of the circumference is the standard slip here.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "The circumference you scale is 2 pi r, not pi r squared.",
+      "trap": "Scaling the area instead of the circumference is the standard slip here."
     },
     "geo-cir-m1-q10": {
       "id": "geo-cir-m1-q10",
@@ -67757,7 +67797,7 @@ window.ORBIT_CONFIG = {
         "It confuses the total duration of illness with the frequency of doctor visits."
       ],
       "answer": 2,
-      "explanation": "Concept: Critical Reasoning - Correlation vs. Causation Fallacy (Omitted Variable Bias).\n\nStep-by-step:\n1. Evidence: Daily green tea drinkers visit doctors 40% less frequently (correlation).\n2. Conclusion: Green tea directly prevents illness (causation).\n3. Flaw: People who proactively drink green tea daily often lead healthier overall lifestyles (regular exercise, balanced diet, higher socioeconomic status, avoidance of smoking). These confounding health habits could explain the lower doctor visits rather than the green tea itself.\n4. Option D precisely names this classic correlation-causation fallacy.\n\nShortcut: Correlation does not imply causation: third-variable confounding (healthy user bias) explains the link.\n\nTrap: Assuming the sample size was too small when no sample size data was given.",
+      "explanation": "Concept: Critical Reasoning — Correlation vs. Causation Fallacy (Omitted Variable Bias).\n\nStep-by-step:\n1. Evidence: daily green tea drinkers visit doctors 40% less frequently. That is a correlation.\n2. Conclusion drawn: green tea directly prevents illness. That is a causal claim.\n3. Flaw: people who proactively drink green tea daily often lead healthier lives overall — regular exercise, a balanced diet, higher socioeconomic status, not smoking. Those confounding habits could produce the lower doctor visits without the tea doing anything.\n4. The option that names this — “it mistakes a statistical correlation between two variables for a direct causal relationship” — is the one the passage's flaw calls for.\n\nShortcut: Correlation does not imply causation; a third variable (healthy-user bias) explains the link.\n\nTrap: Choosing the option about sample size. The passage gives no sample size at all, so that objection is invented.",
       "tags": [
         "Critical Reasoning"
       ]
@@ -69105,7 +69145,7 @@ window.ORBIT_CONFIG = {
         "The regulatory commission demanded that the conglomerate must divest its telecommunications assets within ninety days."
       ],
       "answer": 1,
-      "explanation": "Concept: Mandative Subjunctive Mood with Verbs of Demand, Insistence, and Decree.\n\nStep-by-step:\n• Rule: Clauses following verbs of demand, request, mandate, or insistence ('demand that', 'insist that', 'recommend that') require the mandative subjunctive mood.\n• The mandative subjunctive strictly takes the base form of the verb (infinitive without 'to') regardless of the subject's grammatical number or tense: 'divest', not 'divests' or 'divested'.\n• In Option A: 'demanded that the conglomerate DIVEST...' (flawless subjunctive!).\n• Option B uses indicative 'divests', which is incorrect in a subjunctive clause.\n• Option C uses past indicative 'divested', which is ungrammatical here.\n• Option D redundantly inserts 'must', which violates standard mandative syntax.\n• Option A is correct.\n\nShortcut: Subjunctive formula: 'demanded that [subject] + [base verb]': 'demanded that the conglomerate DIVEST'.\n\nTrap: Selecting 'divests' because 'conglomerate' is a singular noun, forgetting the subjunctive rule.",
+      "explanation": "Concept: Mandative Subjunctive Mood with Verbs of Demand, Insistence, and Decree.\n\nStep-by-step:\n• Rule: Clauses following verbs of demand, request, mandate, or insistence ('demand that', 'insist that', 'recommend that') require the mandative subjunctive mood.\n• The mandative subjunctive strictly takes the base form of the verb (infinitive without 'to') regardless of the subject's grammatical number or tense: 'divest', not 'divests' or 'divested'.\n• The answer is “the conglomerate divest its telecommunications assets”: 'demanded that the conglomerate DIVEST' is the subjunctive after a verb of demand.\n• 'Divests' is indicative and 'divested' is past indicative; both are ungrammatical in a mandative clause.\n• Adding 'must' is redundant: 'demanded that ... must divest' violates standard mandative syntax by marking the clause twice.\n\nShortcut: Subjunctive formula: 'demanded that [subject] + [base verb]' — 'demanded that the conglomerate DIVEST'.\n\nTrap: Selecting 'divests' because 'conglomerate' is a singular noun, forgetting the subjunctive rule.",
       "tags": [
         "Sentence Correction"
       ]
@@ -69124,7 +69164,7 @@ window.ORBIT_CONFIG = {
         "The carbon intensity of heavy industrial manufacturing far exceed that of consumer services."
       ],
       "answer": 2,
-      "explanation": "Concept: Illogical Comparison (Apples-to-Oranges) and Pronoun of Replacement 'That of'.\n\nStep-by-step:\n• Rule: A sentence must compare logically parallel entities. Here, the subject is 'The carbon intensity' (singular property).\n• In Option B: 'The carbon intensity... exceeds consumer services' illogically compares a measurement (intensity) to a sector of industries (services).\n• To compare intensity to intensity, the singular demonstrative pronoun 'that of' must be used: 'exceeds that of consumer services' (Option A).\n• Option C incorrectly uses plural 'those of' for singular 'intensity'.\n• Option D uses plural verb 'exceed' with singular subject 'intensity'.\n• Option A is correct.\n\nShortcut: Compare intensity to intensity using 'that of': 'carbon intensity... exceeds THAT OF consumer services'.\n\nTrap: Comparing a statistical attribute directly to a category of organizations (Option B).",
+      "explanation": "Concept: Illogical Comparison (Apples-to-Oranges) and Pronoun of Replacement 'That of'.\n\nStep-by-step:\n• Rule: A sentence must compare logically parallel entities. Here the subject is 'The carbon intensity' — a singular measurement.\n• 'The carbon intensity ... exceeds consumer services' illogically compares a measurement to a sector of industry.\n• To compare intensity with intensity the singular demonstrative 'that of' is required: “the carbon intensity of heavy industrial manufacturing far exceeds that of consumer services”.\n• 'Those of' is plural and cannot stand in for the singular 'intensity'.\n• 'Exceed' is a plural verb and does not agree with the singular subject 'intensity'.\n\nShortcut: Compare intensity to intensity using 'that of': 'carbon intensity ... exceeds THAT OF consumer services'.\n\nTrap: Comparing a statistical attribute directly to a category of organisations, which is the option that omits 'that of'.",
       "tags": [
         "Sentence Correction"
       ]
@@ -69143,7 +69183,7 @@ window.ORBIT_CONFIG = {
         "alarmist ... prescient"
       ],
       "answer": 3,
-      "explanation": "Concept: Double-Blank Completion - Semantic Concession and Retrospective Vindication.\n\nStep-by-step:\n• Structural clue: 'While... initially dismissed as unnecessarily [Blank 1], subsequent turbulence proved... remarkably [Blank 2].'\n• The conjunction 'While' contrasts initial skepticism with later vindication.\n• Blank 1 describes predictions that seemed overly fearful or negative: 'alarmist'.\n• Blank 2 describes warnings that turned out to be accurately prophetic in hindsight: 'prescient'.\n• 'Alarmist ... prescient' creates a coherent, highly idiomatic contrast.\n• Option A is correct.\n\nShortcut: Initial dismissal of being overly fearful ('alarmist') followed by accurate foresight ('prescient').\n\nTrap: Selecting 'sanguine' (optimistic), which contradicts 'cautious warnings'.",
+      "explanation": "Concept: Double-Blank Completion — Semantic Concession and Retrospective Vindication.\n\nStep-by-step:\n• Structural clue: 'While ... initially dismissed as unnecessarily [Blank 1], subsequent turbulence proved ... remarkably [Blank 2].'\n• The conjunction 'While' contrasts initial scepticism with later vindication.\n• Blank 1 describes predictions that seemed overly fearful: 'alarmist'.\n• Blank 2 describes warnings that turned out to be accurate in hindsight: 'prescient'.\n• “alarmist ... prescient” is the only pair that delivers both halves: the dismissal and the vindication.\n\nShortcut: Initial dismissal of being overly fearful ('alarmist') followed by accurate foresight ('prescient').\n\nTrap: Selecting 'sanguine' (optimistic), which contradicts 'cautious warnings' rather than being dismissed by them.",
       "tags": [
         "Vocabulary in Context"
       ]
@@ -89383,7 +89423,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: Distinct people in distinct chairs is a permutation: n! for n people.\nStep-by-Step Solution: 5! = 120.\nShortcut: Multiply down from 5: 5 x 4 x 3 x 2 x 1.\nExam Trap: 5 squared treats each chair as an independent choice, which double-counts.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Multiply down from 5: 5 x 4 x 3 x 2 x 1.",
+      "trap": "5 squared treats each chair as an independent choice, which double-counts."
     },
     "mdr-drill-q02": {
       "id": "mdr-drill-q02",
@@ -89399,7 +89441,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: A committee has no internal order, so this is a combination.\nStep-by-Step Solution: 7 choose 3 = 7 x 6 x 5 / 6 = 35.\nShortcut: Divide by 3! to remove the orderings the committee does not have.\nExam Trap: 7 x 6 x 5 counts every committee six times, once per ordering.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Divide by 3! to remove the orderings the committee does not have.",
+      "trap": "7 x 6 x 5 counts every committee six times, once per ordering."
     },
     "mdr-drill-q03": {
       "id": "mdr-drill-q03",
@@ -89415,7 +89459,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: The second draw happens with one ace and one card already gone.\nStep-by-Step Solution: The first card is an ace with probability 4/52, and the second with 3/51.\nShortcut: Both the numerator and the denominator shrink.\nExam Trap: Replacing the first card would keep 4/52 for the second, and that is a different question.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Both the numerator and the denominator shrink.",
+      "trap": "Replacing the first card would keep 4/52 for the second, and that is a different question."
     },
     "mdr-drill-q04": {
       "id": "mdr-drill-q04",
@@ -89447,7 +89493,9 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Key Concept: Dividing by the factorial of each repeat count removes the arrangements that look identical.\nStep-by-Step Solution: 5 letters with L twice and E twice, so 5!/(2! x 2!) = 30.\nShortcut: Count the letters, then divide by each repeated letter's factorial.\nExam Trap: 5! treats the two Ls and the two Es as distinct, counting each arrangement four times.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Count the letters, then divide by each repeated letter's factorial.",
+      "trap": "5! treats the two Ls and the two Es as distinct, counting each arrangement four times."
     },
     "mdr-drill-q06": {
       "id": "mdr-drill-q06",
@@ -89463,7 +89511,9 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Key Concept: The coefficient of x^3 comes from choosing the constant once from four brackets.\nStep-by-Step Solution: The term is C(4,1) x x^3 x 2 = 8x^3, so the coefficient is 8.\nShortcut: The binomial coefficient is the count of brackets and the power is the constant's exponent.\nExam Trap: 16 is the constant term, which comes from choosing 2 in all four brackets.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "The binomial coefficient is the count of brackets and the power is the constant's exponent.",
+      "trap": "16 is the constant term, which comes from choosing 2 in all four brackets."
     },
     "mdr-drill-q07": {
       "id": "mdr-drill-q07",
@@ -89479,7 +89529,9 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Key Concept: Independent rolls: count the favourable pairs out of all 36.\nStep-by-Step Solution: The pairs summing to 7 are (1,6), (2,5), (3,4) and their reversals: 6 of them, so 6/36.\nShortcut: There are more pairs than the number itself because order matters.\nExam Trap: 1/12 would be the answer for a single die yielding one specific value.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "There are more pairs than the number itself because order matters.",
+      "trap": "1/12 would be the answer for a single die yielding one specific value."
     },
     "mdr-drill-q08": {
       "id": "mdr-drill-q08",
@@ -89495,7 +89547,9 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Key Concept: The product is defined when the inner dimensions agree, and its order is outer by outer.\nStep-by-Step Solution: A's rows are 2 and B's columns are 4, and the shared 3 disappears, giving 2 x 4.\nShortcut: Outer dimensions, provided the inner ones match.\nExam Trap: 3 x 4 is B's own order, which the product does not inherit.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Outer dimensions, provided the inner ones match.",
+      "trap": "3 x 4 is B's own order, which the product does not inherit."
     },
     "mdr-drill-q09": {
       "id": "mdr-drill-q09",
@@ -89511,7 +89565,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: Five odd digits, and each place needs one that has not been used.\nStep-by-Step Solution: 5 choices for the hundreds, 4 for the tens and 3 for the units: 60.\nShortcut: Multiply down from five; the restriction removes one choice per step.\nExam Trap: With repetition allowed the answer would be 125.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Multiply down from five; the restriction removes one choice per step.",
+      "trap": "With repetition allowed the answer would be 125."
     },
     "mdr-drill-q10": {
       "id": "mdr-drill-q10",
@@ -91763,7 +91819,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: Split the count by digit length: 1..9, 10..99, 100..499, then 500.\nStep-by-Step Solution: 1..9: 9 digits. 10..99: 90 × 2 = 180. 100..499: 400 × 3 = 1200. 500: 3 digits. Total 9 + 180 + 1200 + 3 = 1392.\nShortcut: 9 + 180 + 1200 + 3 in one line.\nExam Trap: 1500 assumes every number has three digits. 1393 is an off-by-one on the 500 above.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "9 + 180 + 1200 + 3 in one line.",
+      "trap": "1500 assumes every number has three digits. 1393 is an off-by-one on the 500 above."
     },
     "nsx-dig-m1-q02": {
       "id": "nsx-dig-m1-q02",
@@ -91779,7 +91837,9 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Key Concept: Count by position: how many times 7 appears in the units place, the tens place and the hundreds place.\nStep-by-Step Solution: Units: 100 times (7, 17, …, 997). Tens: 100 times (70–79, 170–179, …). Hundreds: 100 times (700–799). Thousands: 1000 contributes none. Total 300.\nShortcut: Each of the three positions carries the digit 7 exactly 100 times in 1..1000.\nExam Trap: 243 counts only complete blocks and misses the 7s inside 700–799. 271 omits one whole position, and 297 forgets 1000 contributes nothing but 999 does.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Each of the three positions carries the digit 7 exactly 100 times in 1..1000.",
+      "trap": "243 counts only complete blocks and misses the 7s inside 700–799. 271 omits one whole position, and 297 forgets 1000 contributes nothing but 999 does."
     },
     "nsx-dig-m1-q03": {
       "id": "nsx-dig-m1-q03",
@@ -91923,7 +91983,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: Split by digit length and add the contributions.\nStep-by-Step Solution: 9 × 1 = 9; 90 × 2 = 180; 900 × 3 = 2700; 1000 contributes 4. Total 9 + 180 + 2700 + 4 = 2893.\nShortcut: 9 + 180 + 2700 + 4.\nExam Trap: 3000 assumes all numbers are three digits. 2884 forgets the four-digit 1000, and 3893 double-counts it.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "9 + 180 + 2700 + 4.",
+      "trap": "3000 assumes all numbers are three digits. 2884 forgets the four-digit 1000, and 3893 double-counts it."
     },
     "nsx-dig-m1-q12": {
       "id": "nsx-dig-m1-q12",
@@ -91971,7 +92033,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: Reversing digits changes the value by 9 × (difference of digits).\nStep-by-Step Solution: Let the number be 10a + b with a + b = 9. Reversing gives 10b + a, and (10b + a) − (10a + b) = 9(b − a) = 27, so b − a = 3. With a + b = 9 this gives a = 3, b = 6: the number is 36.\nShortcut: Reversal changes the value by 9 times the digit difference; solve the two small equations.\nExam Trap: 63 is its reverse and would decrease by 27, not increase. 45 reverses to 54, a change of only 9.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Reversal changes the value by 9 times the digit difference; solve the two small equations.",
+      "trap": "63 is its reverse and would decrease by 27, not increase. 45 reverses to 54, a change of only 9."
     },
     "nsx-dig-m1-q15": {
       "id": "nsx-dig-m1-q15",
@@ -91987,7 +92051,9 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Key Concept: Each of the five positions is filled independently from the set of odd digits.\nStep-by-Step Solution: There are five odd digits (1, 3, 5, 7, 9), and a five-digit number cannot start with 0 — but 0 is not odd, so there is no restriction. Every position has 5 choices: 5⁵ = 3125.\nShortcut: No leading-zero correction is needed because 0 is not in the allowed set.\nExam Trap: 5⁵ − 5⁴ subtracts a leading-zero case that cannot occur here. 9⁵ allows every digit.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "No leading-zero correction is needed because 0 is not in the allowed set.",
+      "trap": "5⁵ − 5⁴ subtracts a leading-zero case that cannot occur here. 9⁵ allows every digit."
     },
     "nsx-dig-m1-q16": {
       "id": "nsx-dig-m1-q16",
@@ -92019,7 +92085,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: Any number with digit sum 12 is automatically divisible by 3, so the divisibility condition is redundant.\nStep-by-Step Solution: Count three-digit numbers with digit sum 12: the coefficient of x¹² in (x + x² + … + x⁹)(1 + x + … + x⁹)². Enumerating gives 66.\nShortcut: Digit sum 12 already implies divisibility by 3 — the second condition adds nothing.\nExam Trap: 60 forgets that the hundreds digit cannot be 0, and 48 is the count for digit sum 9.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Digit sum 12 already implies divisibility by 3 — the second condition adds nothing.",
+      "trap": "60 forgets that the hundreds digit cannot be 0, and 48 is the count for digit sum 9."
     },
     "nsx-dig-m1-q18": {
       "id": "nsx-dig-m1-q18",
@@ -92051,7 +92119,9 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Key Concept: Fix the hundreds digit h and count pairs (t, u) with both below h.\nStep-by-Step Solution: For h = 2..9, the tens and units digits each have h choices from 0..h−1, giving h² pairs. Total 1² + 2² + … + 9² − 1² = 285.\nShortcut: Sum of squares 1..9 is 285; h starts at 2 because h = 1 admits no smaller digit.\nExam Trap: 300 assumes 10 choices per position. 165 undercounts by ignoring that the tens and units may repeat.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Sum of squares 1..9 is 285; h starts at 2 because h = 1 admits no smaller digit.",
+      "trap": "300 assumes 10 choices per position. 165 undercounts by ignoring that the tens and units may repeat."
     },
     "nsx-dig-m1-q20": {
       "id": "nsx-dig-m1-q20",
@@ -92067,7 +92137,9 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Key Concept: Trailing zeros in base b need complete copies of b; 12 = 2² × 3, so 2 is the limiting factor.\nStep-by-Step Solution: The exponent of 2 in 1000! is 500 + 250 + 125 + 62 + 31 + 15 + 7 + 3 + 1 = 994. Each 12 = 2² × 3 consumes two 2s, so 2 limits: ⌊994/2⌋ = 497 zeros. The exponent of 3 is 333 + 111 + 37 + 12 + 4 + 1 = 498, which is available in surplus.\nShortcut: Count the limiting prime, halve it for the 2² in 12, and confirm the other prime is not scarcer.\nExam Trap: 498 is the exponent of 3, not the zero count. 249 halves the answer twice, and 250 is the crude ⌊1000/4⌋ estimate.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Count the limiting prime, halve it for the 2² in 12, and confirm the other prime is not scarcer.",
+      "trap": "498 is the exponent of 3, not the zero count. 249 halves the answer twice, and 250 is the crude ⌊1000/4⌋ estimate."
     },
     "nsx-dig-m1-s01": {
       "id": "nsx-dig-m1-s01",
@@ -92181,7 +92253,9 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Key Concept: If n = 2ᵃ3ᵇ…, then n² = 2²ᵃ3²ᵇ…, so d(n²) = (2a+1)(2b+1)… and every factor is odd.\nStep-by-Step Solution: We need a product of odd numbers equal to 45 = 9 × 5 or 3 × 3 × 5. To keep n small, use the largest factor with the smallest prime: 45 = 9 × 5 gives 2a+1 = 9 and 2b+1 = 5, i.e. a = 4, b = 2. Then n = 2⁴ · 3² = 60.\nShortcut: Factor 45 into odd parts and assign the biggest part to the smallest prime: 9 with 2, 5 with 3.\nExam Trap: 45 (the divisor count) and 90 are the values people reach by halving 45 or by putting 2⁵·3⁴ together; check that d(n²) is odd, so 45 and 90 cannot be it.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Factor 45 into odd parts and assign the biggest part to the smallest prime: 9 with 2, 5 with 3.",
+      "trap": "45 (the divisor count) and 90 are the values people reach by halving 45 or by putting 2⁵·3⁴ together; check that d(n²) is odd, so 45 and 90 cannot be it."
     },
     "nsx-fac-m1-q05": {
       "id": "nsx-fac-m1-q05",
@@ -92229,7 +92303,9 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Key Concept: d(n) = 10 = 10 × 1 or 5 × 2, so n is p⁹ or p⁴q.\nStep-by-Step Solution: p⁹ needs 2⁹ = 512. p⁴q with p = 2, q = 3 gives 2⁴ · 3 = 48; with p = 3, q = 2 it gives 162. So 48 is the smallest.\nShortcut: Put the larger exponent on the smaller prime: 2⁴ · 3 = 48, not 3⁴ · 2 = 162.\nExam Trap: 24 has 8 divisors (2³·3), 36 has 9 (2²·3²), and 80 also has 10 but is larger than 48.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Put the larger exponent on the smaller prime: 2⁴ · 3 = 48, not 3⁴ · 2 = 162.",
+      "trap": "24 has 8 divisors (2³·3), 36 has 9 (2²·3²), and 80 also has 10 but is larger than 48."
     },
     "nsx-fac-m1-q08": {
       "id": "nsx-fac-m1-q08",
@@ -92245,7 +92321,9 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Key Concept: Divisors normally pair up as (d, n/d); a number has an odd divisor count exactly when n is a perfect square.\nStep-by-Step Solution: The squares up to 2000 are 1², 2², …, k² with k² ≤ 2000. Since 44² = 1936 and 45² = 2025, there are 44 of them.\nShortcut: Just take ⌊√2000⌋ = 44; no divisor counting needed.\nExam Trap: 100 is ⌊√10000⌋, a common slip when the bound is read as 10,000. 45 is the next square root, which overshoots 2000.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "shortcut": "Just take ⌊√2000⌋ = 44; no divisor counting needed.",
+      "trap": "100 is ⌊√10000⌋, a common slip when the bound is read as 10,000. 45 is the next square root, which overshoots 2000."
     },
     "nsx-fac-m1-q09": {
       "id": "nsx-fac-m1-q09",
@@ -114283,15 +114361,15 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "A shopkeeper marks a shirt at ₹2400. During a sale he gives a 15% discount on the marked price, and at the counter gives a further 10% off the reduced price. What does the customer finally pay?",
       "options": [
-        "₹2,040",
+        "₹1,836",
         "₹1,800",
         "₹1,920",
-        "₹1,836"
+        "₹2,040"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The two discounts act on different bases, so chain the multipliers: 2400 × 0.85 × 0.90 = 2400 × 0.765 = 1836. The customer pays ₹1,836.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
@@ -114312,7 +114390,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "The ratio has 12 parts and one part is 5400/12 = 450. The largest share is 5 parts = ₹2,250 and the smallest is 3 parts = ₹1,350, so the gap is ₹900.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
@@ -114347,11 +114425,11 @@ window.ORBIT_CONFIG = {
       "prompt": "A can do a job in 10 days, B in 12 days and C in 15 days. All three start together, but after 4 days C leaves. How long does the job take in all?",
       "options": [
         "16 days",
-        "10 days",
+        "4 days",
         "6 days",
-        "4 days"
+        "10 days"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "In 4 days the three together finish 1 of the job, leaving 0. A and B then manage 1/10 + 1/12 = 11/60 a day, so the rest takes 0 more days. Total 4 + 0 = 4 days.",
       "section": "QA",
       "difficulty": "exam-plus",
@@ -114428,22 +114506,22 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m1-q08",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "Find the difference between the compound interest and the simple interest on ₹12,000 at 10% per annum for 2 years.",
+      "prompt": "Find the difference between the compound interest and the simple interest on ₹20,000 at 15% per annum for 2 years.",
       "options": [
-        "₹1,440",
-        "₹120",
-        "₹200",
-        "₹240"
+        "₹900",
+        "₹450",
+        "₹6,000",
+        "₹6,450"
       ],
       "answer": 1,
-      "explanation": "CI = 12,000 × (1.10² − 1) = ₹2,520 and SI = 12,000 × 0.10 × 2 = ₹2,400. The difference is ₹120.",
+      "explanation": "SI = 20,000 × 0.15 × 2 = ₹6,000 and CI = 20,000 × (1.15² − 1) = ₹6,450. The difference is ₹450.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "For two years the gap is always the interest on the first year's interest: P(r/100)² = 12,000 × 0.01 = ₹120. One multiplication.",
-      "trap": "Answering ₹240 comes from using three years' worth of the same formula, or from confusing the gap with the first year's interest."
+      "shortcut": "For two years the gap is always the interest on the first year's interest: P(r/100)² = 20,000 × 0.0225 = ₹450. One multiplication.",
+      "trap": "Answering ₹6,000 or ₹6,450 reports one of the two interests instead of the gap between them, and ₹900 doubles the gap by carrying the same shortcut into a third year."
     },
     "sec-qa-m1-q09": {
       "id": "sec-qa-m1-q09",
@@ -114470,22 +114548,22 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m1-q10",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "B alone takes 24 days for a job. A is exactly twice as efficient as B, so A alone would finish it in half the time. Working together, in how many days will they finish it?",
+      "prompt": "B alone takes 30 days for a job. A is exactly twice as efficient as B, so A alone would finish it in half the time. Working together, in how many days will they finish it?",
       "options": [
-        "8 days",
-        "9 days",
         "10 days",
-        "12 days"
+        "12 days",
+        "15 days",
+        "8 days"
       ],
       "answer": 0,
-      "explanation": "Twice as efficient means half the time, so A needs 24 ÷ 2 = 12 days. Together they do 1/12 + 1/24 = 1/8 of the job a day, so the job takes 8 days.",
+      "explanation": "Twice as efficient means half the time, so A needs 30 ÷ 2 = 15 days. Together they do 1/15 + 1/30 = 1/10 of the job a day, so the job takes 10 days.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
       "shortcut": "Efficiency ratio 3 : 2 means time ratio 2 : 3. Put B at 2 parts = 24 days, so one part is 12, A is 3 parts = 36... no — read it the other way: A is faster, so A takes the smaller time. Convert first, then add rates.",
-      "trap": "Using A = 24 × 3/2 = 36 days inverts the efficiency ratio and makes the faster worker slower. More efficient means fewer days."
+      "trap": "Using A = 30 × 3/2 = 36 days inverts the efficiency ratio and makes the faster worker slower. More efficient means fewer days."
     },
     "sec-qa-m1-q11": {
       "id": "sec-qa-m1-q11",
@@ -114522,7 +114600,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "By Fermat's little theorem 5^12 ≡ 1 (mod 13) because 13 is prime and does not divide 5. Now 100 = 12 × 8 + 4, so 5^100 ≡ 5^4 ≡ 1 (mod 13).",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -114543,7 +114621,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "360 = 2^3 × 3^2 × 5^1. The count of divisors is the product of one more than each exponent: (3 + 1)(2 + 1)(1 + 1) = 4 × 3 × 2 = 24.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -114585,7 +114663,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Combine the logs: log₂(x(x − 512)) = 19, so x(x − 512) = 2^19 = 524288. That quadratic x² − 512x − 524288 = 0 factors as (x − 1024)(x + 512) = 0, and the condition x > 512 rules out the negative root, leaving x = 1024.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -114619,15 +114697,15 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "An infinite geometric series has first term 3 and common ratio 1/4. What is its sum?",
       "options": [
-        "3",
+        "12",
         "4",
-        "6",
-        "12"
+        "3",
+        "6"
       ],
       "answer": 1,
-      "explanation": "S∞ = a/(1 − r) = 3/(1 − 1/4) = 3/(3/4) = 3 × 4/3 = 4.",
+      "explanation": "An infinite geometric series with first term a and ratio r sums to a/(1 − r). Here a = 3 and r = 1/4, so the denominator is 1 − 1/4 = 3/4, and 3 ÷ (3/4) = 3 × 4/3 = 4. The sum has to exceed the first term but stay finite, and 4 does both.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -114648,7 +114726,7 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Work inside out: f(3) = 2 × 3 + 1 = 7. Then f(7) = 2 × 7 + 1 = 15.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -114690,7 +114768,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Glue the pair into one block. That leaves 4 units to arrange, which is 24 ways, and the two inside the block can swap in 2! = 2 ways. Total 24 × 2 = 48.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -114711,7 +114789,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "For similar figures every length scales by the side ratio, so area scales by its square: (3/5)² = 9/25.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
@@ -114732,7 +114810,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Sphere volume (4/3)π6³ = 288π and cube volume 1728. The ratio is 288π/1728 = π/6, independent of the size.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
@@ -114741,24 +114819,24 @@ window.ORBIT_CONFIG = {
     },
     "sec-qa-m1-q23": {
       "id": "sec-qa-m1-q23",
-      "topic": "Coordinate Geometry",
+      "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A landscape architect marks two opposite corners of a rectangular lawn at (2, 3) and (8, 11) on a site plan and is checking that the lawn's centre falls on a boundary line drawn as x + y = 12. The centre of a rectangle is the midpoint of a diagonal. Where does the midpoint of the two corners lie relative to that boundary?",
+      "prompt": "A surveyor marks two boundary posts at (2, 3) and (8, 11) on a site plan, and a fence post must go exactly halfway between them. That midpoint also has to sit on a service line drawn as x + y = k. What is k?",
       "options": [
-        "On the line x + y = 12",
-        "One unit to its left",
-        "Two units to its right",
-        "Three units above it"
+        "12",
+        "24",
+        "14",
+        "8"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The midpoint of a segment is the average of the endpoints' coordinates.\nStep-by-Step Solution: The midpoint is ((2+8)/2, (3+11)/2) = (5, 7), and 5 + 7 = 12, exactly the constant in x + y = 12, so the centre is on the line.\nShortcut: Average the x-coordinates and the y-coordinates separately; there is no need to draw the rectangle.\nExam Trap: Adding the coordinates without halving puts the point at (10, 14), which is not the centre of the lawn but the opposite corner of its bounding box.",
+      "explanation": "The midpoint of (2, 3) and (8, 11) is the average of the x's and the average of the y's: ((2 + 8)/2, (3 + 11)/2) = (5, 7). For a point on x + y = k, substitute both coordinates: k = 5 + 7 = 12.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
-        "Coordinate Geometry"
+        "Geometry"
       ],
-      "shortcut": "Average the x-coordinates and the y-coordinates separately; there is no need to draw the rectangle.",
-      "trap": "Adding the coordinates without halving puts the point at (10, 14), which is not the centre of the lawn but the opposite corner of its bounding box."
+      "shortcut": "k is simply the average of the x's plus the average of the y's — half of (2 + 8 + 3 + 11) = 12.",
+      "trap": "Adding all four coordinates without halving counts the midpoint as the far corner; the midpoint is always the average."
     },
     "sec-qa-m1-q24": {
       "id": "sec-qa-m1-q24",
@@ -114774,7 +114852,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "The rise is 1,200, and percentages of change are always taken on the *starting* value: 1200/4800 × 100 = 25%.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -114795,7 +114873,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Overall percentage weights each test by the marks available: total scored 165 out of 300, which is 55%.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -114806,106 +114884,106 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m1-q26",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "Pipe A fills a tank in 6 hours. A drain empties it in 18 hours. Both are open. How long does the tank take to fill?",
+      "prompt": "Pipe A fills a tank in 8 hours. A drain empties it in 24 hours. Both are open. How long does the tank take to fill?",
       "options": [
-        "24 hours",
-        "9 hours",
+        "6 hours",
+        "12 hours",
         "8 hours",
-        "12 hours"
+        "16 hours"
       ],
       "answer": 1,
-      "explanation": "Rates subtract when they oppose: 1/6 − 1/18 = 1/9 of the tank an hour. The tank fills in 1 ÷ 1/9 = 9 hours.",
+      "explanation": "Rates subtract when they oppose: 1/8 − 1/24 = 1/12 of the tank an hour. The tank fills in 1 ÷ 1/12 = 12 hours.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "Two rates in opposite directions: use the difference in one line, (1/6 − 1/18), then invert.",
-      "trap": "Adding the rates gives 5/18 and a filling time of 18/5 hours, which is faster than the pipe alone and therefore impossible."
+      "shortcut": "Two rates in opposite directions: use the difference in one line, (1/8 − 1/24), then invert.",
+      "trap": "Adding the rates gives 1/8 + 1/24 = 4/24 = 1/6, a filling time of 6 hours, which is faster than the pipe alone and therefore impossible. Answering 8 hours ignores the drain altogether and 16 halves the pipe's own rate instead of subtracting the drain from it."
     },
     "sec-qa-m1-q27": {
       "id": "sec-qa-m1-q27",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A father is 42 and his son 12. In how many years will the father be exactly twice the son's age?",
+      "prompt": "A father is 45 and his son 15. In how many years will the father be exactly twice the son's age?",
       "options": [
-        "18",
+        "15",
         "30",
         "6",
-        "8"
+        "5"
       ],
       "answer": 0,
-      "explanation": "Let the answer be t. Then 42 + t = 2(12 + t), so 42 + t = 24 + 2t and t = 42 − 24 = 18.",
+      "explanation": "Let the answer be t. Then 45 + t = 2(15 + t), so 45 + t = 30 + 2t and t = 45 − 30 = 15.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
       "shortcut": "For 'twice', the answer is father's age minus twice the son's age. Works whenever the father is currently less than twice as old.",
-      "trap": "Subtracting the ages (42 − 12 = 30) gives the age gap, which is constant — it answers a question nobody asked."
+      "trap": "Subtracting the ages (45 − 15 = 30) gives the age gap, which is constant — it answers a question nobody asked."
     },
     "sec-qa-m1-q28": {
       "id": "sec-qa-m1-q28",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "The average of 10 numbers is 52. When one more number is added the average becomes 53. What number was added?",
+      "prompt": "The average of 8 numbers is 45. When one more number is added the average becomes 47. What number was added?",
       "options": [
-        "53",
-        "105",
-        "73",
+        "47",
+        "92",
+        "65",
         "63"
       ],
       "answer": 3,
-      "explanation": "The old total is 10 × 52 = 520. The new total is 11 × 53 = 583. The added number is the difference, 63.",
+      "explanation": "The old total is 8 × 45 = 360. The new total is 9 × 47 = 423. The added number is the difference, 63.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "Going from 10 to 11 numbers, the total must rise by the new average plus 10 times the increase in average: 53 + 10 × 1 = 63.",
-      "trap": "Answering 53 says the added number equals the new average, which is only true when the average does not move."
+      "shortcut": "Going from 8 to 9 numbers, the total must rise by the new average plus 8 times the increase in average: 47 + 8 × 2 = 63.",
+      "trap": "Answering 47 says the added number equals the new average, which is only true when the average does not move. Answering 92 adds the two averages, which has no meaning at all: the second average already contains the new number."
     },
     "sec-qa-m1-q29": {
       "id": "sec-qa-m1-q29",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "The price of an item is increased by 20% and then the new price is reduced by 20%. Compared with the original price of ₹500, the final price is:",
+      "prompt": "The price of an item is increased by 10% and then the new price is reduced by 10%. Compared with the original price of ₹500, the final price is:",
       "options": [
-        "₹-20 more",
-        "₹50 less",
-        "₹20 less",
+        "₹5 more",
+        "₹10 less",
+        "₹5 less",
         "the same as ₹500"
       ],
       "answer": 2,
-      "explanation": "1.20 × 0.80 = 0.96, so the final price is ₹480 — ₹20 below the original. Equal rises and falls never cancel.",
+      "explanation": "1.10 × 0.90 = 0.99, so the final price is ₹495 — ₹5 below the original. Equal rises and falls never cancel.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "a% up then a% down always leaves a loss of a²/100 percent: 400/100 = 4%, and 4% of ₹500 is ₹20.",
-      "trap": "Saying 'it is the same' is the whole point of the question. The fall is taken on the larger amount, which is why ₹20 is lost rather than nothing."
+      "shortcut": "a% up then a% down always leaves a loss of a²/100 percent: 100/100 = 1%, and 1% of ₹500 is ₹5.",
+      "trap": "Saying 'it is the same' is the whole point of the question. The fall is taken on the larger amount, which is why ₹5 is lost rather than nothing."
     },
     "sec-qa-m1-q30": {
       "id": "sec-qa-m1-q30",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A, B and C can individually finish a contract in 10, 10 and 25 days. A and B work together for 3 days, then C joins and all three work until the contract is complete. The contract is worth ₹900 and each is paid in proportion to the work done. How much does C earn?",
+      "prompt": "A, B and C can individually finish a contract in 15, 15 and 30 days. A and B work together for 3 days, then C joins and all three work until the contract is complete. The contract is worth ₹900 and each is paid in proportion to the work done. How much does C earn?",
       "options": [
-        "₹75",
-        "₹225",
-        "₹60",
-        "₹120"
+        "₹90",
+        "₹135",
+        "₹108",
+        "₹198"
       ],
       "answer": 2,
-      "explanation": "A and B finish 3/5 of the job in 3 days. The remaining 2/5 is done at the three-way rate 6/25 a day, which takes 5/3 more days. C works 5/3 days at 1/25 of the job a day, so C's share of the whole contract is 1/15 — that is ₹60 of the ₹900.",
+      "explanation": "A and B finish 2/5 of the job in 3 days. The remaining 3/5 is done at the three-way rate 1/6 a day, which takes 18/5 more days. C works 18/5 days at 1/30 of the job a day, so C's share of the whole contract is 3/25 — that is ₹108 of the ₹900.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
       "shortcut": "Turn every rate into 'fraction of the job per day' before any money enters, then pay each person for the fraction of the job they personally completed.",
-      "trap": "Paying C for all 14/3 days ignores that C joined on day 4, and splitting the money by days rather than by work done mixes two different proportionalities."
+      "trap": "Paying C for all 33/5 days charges the money for the 3 days C never worked: 33/5 days at 1/30 of the contract is Rs198. Rs90 is the 3 days C did not work at all, priced at C's own rate, and Rs135 splits the money by days present rather than by work done."
     },
     "sec-qa-m2-q01": {
       "id": "sec-qa-m2-q01",
@@ -114921,7 +114999,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "4725 = 3³ × 5² × 7. The number of factors is (3+1)(2+1)(1+1) = 24.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -114942,7 +115020,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Powers of 3 modulo 7 repeat every 6: 3, 2, 6, 4, 5, 1. Since 204 = 6 × 34 + 0, the answer is the 6th member of the cycle, which is 1.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -114963,7 +115041,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "HCF = 42 and LCM = 84 × 126 / 42 = 252. The difference is 252 − 42 = 210.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -114976,15 +115054,15 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "A number leaves a remainder of 29 when divided by 42. What remainder does the number 7 more than it leave when divided by 42?",
       "options": [
-        "29",
+        "36",
         "8",
         "2",
-        "36"
+        "29"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Remainders add: (29 + 7) mod 42 = 36 mod 42 = 36. The quotient does not change because 36 is still below 42.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -115005,7 +115083,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Five digits hold five places, but 0 cannot lead. The first place has 4 choices, then the remaining four places take the rest in 4! ways: 4 × 24 = 96.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -115026,7 +115104,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "The digit sum must be a multiple of 9. Without the missing digit the sum is 1 + 2 + 4 + 5 = 12, so the digit must be 6 to reach 18. Checking: 12465 ÷ 9 = 1385 exactly.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -115037,64 +115115,64 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m2-q07",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A shop buys 2 pens at ₹12 each and 3 pencils at ₹12 each, then sells everything for ₹75. What is the profit percentage?",
+      "prompt": "A shop buys 3 pens at ₹15 each and 2 pencils at ₹20 each, then sells everything for ₹102. What is the profit percentage?",
       "options": [
+        "17%",
+        "20%",
         "15%",
-        "25%",
-        "30%",
-        "20%"
+        "25%"
       ],
       "answer": 1,
-      "explanation": "Cost = 2 × 12 + 3 × 12 = 60. Profit = 75 − 60 = 15, and profit % is on cost: 15/60 × 100 = 25%.",
+      "explanation": "Cost = 3 × 15 + 2 × 20 = 85. Profit = 102 − 85 = 17, and profit % is on cost: 17/85 × 100 = 20%.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
       "shortcut": "Profit percentage = (selling − cost)/cost × 100. The denominator is always the cost.",
-      "trap": "Dividing by 75 instead gives 20%, which takes the selling price as the base."
+      "trap": "Dividing by 102 instead gives 50/3%, which takes the selling price as the base. Answering 15% prices both pens and both kinds of stationery wrongly; the total cost is 85, not ₹87."
     },
     "sec-qa-m2-q08": {
       "id": "sec-qa-m2-q08",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "Two successive discounts of 25% and 20% are equivalent to a single discount of what percentage?",
+      "prompt": "Two successive discounts of 15% and 20% are equivalent to a single discount of what percentage?",
       "options": [
-        "40%",
-        "45%",
-        "38%",
-        "42%"
+        "32%",
+        "35%",
+        "30%",
+        "38%"
       ],
       "answer": 0,
-      "explanation": "0.75 × 0.80 = 0.60, so the customer pays 60% and the single equivalent discount is 40%.",
+      "explanation": "0.85 × 0.80 = 0.68, so the customer pays 68% and the single equivalent discount is 32%.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "The single discount is a + b − ab/100 = 25 + 20 − 5.0 = 40. One line.",
-      "trap": "Adding to 45% overstates the discount, because the second one applies to an already reduced price."
+      "shortcut": "The single discount is a + b − ab/100 = 15 + 20 − 3.0 = 32. One line.",
+      "trap": "Adding to 35% overstates the discount, because the second one applies to an already reduced price. Answering 30% takes the second discount off the original price instead of the first one's."
     },
     "sec-qa-m2-q09": {
       "id": "sec-qa-m2-q09",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A car covers half of a 120 km journey at 40 km/h and the second half at 60 km/h. What is its average speed for the whole journey?",
+      "prompt": "A car covers half of a 120 km journey at 30 km/h and the second half at 60 km/h. What is its average speed for the whole journey?",
       "options": [
+        "45 km/h",
+        "36 km/h",
         "50 km/h",
-        "52 km/h",
-        "55 km/h",
-        "48 km/h"
+        "40 km/h"
       ],
       "answer": 3,
-      "explanation": "Each half is 60 km, taking 3/2 h and 1 h. Average speed = 120/5/2 = 48 km/h.",
+      "explanation": "Each half is 60 km, taking 2 h and 1 h. Average speed = 120/3 = 40 km/h.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "Equal distances give the harmonic mean 2uv/(u+v) = 2 × 40 × 60/100 = 48.",
-      "trap": "The arithmetic mean 50 km/h is the trap: the slower half occupies more time, so the true average is lower, never the midpoint."
+      "shortcut": "Equal distances give the harmonic mean 2uv/(u+v) = 2 × 30 × 60/90 = 40.",
+      "trap": "The arithmetic mean 45 km/h is the trap: the slower half occupies more time, so the true average is lower, never the midpoint. Answering 36 km/h averages the times rather than the speeds, which under-corrects for the slow half; the harmonic mean is exactly 40."
     },
     "sec-qa-m2-q10": {
       "id": "sec-qa-m2-q10",
@@ -115121,22 +115199,22 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m2-q11",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "Find the compound interest on ₹8,000 at 5% per annum for 3 years, compounded annually.",
+      "prompt": "Find the compound interest on ₹15,000 at 4% per annum for 2 years, compounded annually.",
       "options": [
-        "₹1,361",
-        "₹1,061",
-        "₹1,261",
-        "₹1,200"
+        "₹2,448",
+        "₹1,200",
+        "₹1,224",
+        "₹1,424"
       ],
       "answer": 2,
-      "explanation": "Amount = 8,000 × 1.05³ = ₹9,261, so CI = ₹1,261.",
+      "explanation": "Apply the growth factor once a year: 15,000 × 1.04 = 15,600 after one year, then 15,600 × 1.04 = 16,224 after two. The compound interest is the amount less the principal, 16,224 − 15,000 = ₹1,224.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "Multiply by 1.05 once per year, then subtract the principal at the very end. Never add percentages.",
-      "trap": "Simple interest (₹1,200) is the classic wrong answer; compounding earns interest on interest."
+      "shortcut": "Multiply by 1.04 once per year, then subtract the principal at the very end. Never add percentages.",
+      "trap": "Simple interest (₹1,200) is the classic wrong answer; compounding earns the extra ₹24 as interest on the first year's interest. ₹1,424 drops the 0.16 of a percent from the second year's compounding, and ₹2,448 runs the interest for four years by counting two years twice."
     },
     "sec-qa-m2-q12": {
       "id": "sec-qa-m2-q12",
@@ -115152,7 +115230,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "A ratio only needs the parts, so the population figure is never used. Women rise from 4 parts to 5 parts, and 5 : 5 reduces to 1 : 1.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
@@ -115163,22 +115241,22 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m2-q13",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "12 workers finish a wall in 15 days. After 6 days, 4 workers leave. How many more days will the remaining workers need?",
+      "prompt": "18 workers finish a wall in 10 days. After 4 days, 6 workers leave. How many more days will the remaining workers need?",
       "options": [
-        "14",
         "9 days",
-        "12 days",
-        "15 days"
+        "15 days",
+        "6 days",
+        "4 days"
       ],
       "answer": 0,
-      "explanation": "Total work = 12 × 15 = 180 worker-days. In 6 days they do 72, leaving 108. With 8 workers that takes 108/8 = 27/2 days.",
+      "explanation": "Total work = 18 × 10 = 180 worker-days. In 4 days the crew does 72, leaving 108. The 12 who remain need 108/12 = 9 days.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
       "shortcut": "Convert everything to worker-days. Work remaining divided by workers left is the whole method.",
-      "trap": "Answering 9 ignores that the crew shrank, so the remaining work takes longer than it would have."
+      "trap": "Answering 4 days is the time already spent, not the time still needed. Dividing the whole 180 worker-days by the 12 who remain gives 15 days, which charges the finished part of the job at the smaller crew's rate. Dividing what is left by the original 18 gives 6 days and forgets that six men walked off."
     },
     "sec-qa-m2-q14": {
       "id": "sec-qa-m2-q14",
@@ -115226,43 +115304,43 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m2-q16",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "Two numbers are in the ratio 5 : 7 and add up to 96. What is the smaller number?",
+      "prompt": "Two numbers are in the ratio 3 : 5 and add up to 128. What is the smaller number?",
       "options": [
-        "76",
-        "40",
-        "56",
-        "48"
+        "64",
+        "48",
+        "116",
+        "80"
       ],
       "answer": 1,
-      "explanation": "One part = 96/12 = 8, so the smaller is 5 parts = 40.",
+      "explanation": "The ratio 3 : 5 divides the total into 3 + 5 = 8 equal parts. One part is 128 ÷ 8 = 16, so the smaller number is 3 × 16 = 48 and the larger is 5 × 16 = 80. Checking, 48 + 80 = 128.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
       "shortcut": "Total ÷ sum of parts gives one part; multiply by the part you want.",
-      "trap": "Taking 5 parts of the total directly (giving 480) treats the ratio as a fraction of the total."
+      "trap": "Taking 3 parts of the total directly (giving 384) treats the ratio as a fraction of the total."
     },
     "sec-qa-m2-q17": {
       "id": "sec-qa-m2-q17",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A carpenter is checking that a square table top is true by comparing its diagonal with the square of its side, which the drawing quotes as 10 cm. The workshop sheet asks for the square of the diagonal, in square centimetres, so that no square root is needed on site. What is it?",
+      "prompt": "A tiler cutting a square slab measures one side as 10 cm and needs the square of the slab's diagonal, in cm², to size the diagonal cut. What is that value?",
       "options": [
-        "200 cm²",
-        "100 cm²",
-        "400 cm²",
-        "50 cm²"
+        "200",
+        "100",
+        "20",
+        "400"
       ],
       "answer": 0,
-      "explanation": "Key Concept: In a square the diagonal is a√2, so the square of the diagonal is 2a² — which is exactly double the area.\nStep-by-Step Solution: 2 × 10² = 200 cm². Directly: the diagonal is 10√2, whose square is 100 × 2 = 200.\nShortcut: Skip the square root: the square of the diagonal of a square is twice the square of its side.\nExam Trap: 100 cm² is the side squared, not the diagonal squared. 50 cm² halves instead of doubling; 400 cm² doubles the side before squaring.",
+      "explanation": "Diagonal = side × √2 = 10√2, so its square is 10² × 2 = 200.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Skip the square root: the square of the diagonal of a square is twice the square of its side.",
-      "trap": "100 cm² is the side squared, not the diagonal squared. 50 cm² halves instead of doubling; 400 cm² doubles the side before squaring."
+      "shortcut": "The square of the diagonal is always twice the square of the side — no need for the √2 at all.",
+      "trap": "100 is the area of the square, not the square of the diagonal; the two differ by exactly a factor of two."
     },
     "sec-qa-m2-q18": {
       "id": "sec-qa-m2-q18",
@@ -115278,7 +115356,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "There are 36 equally likely pairs, and 6 of them sum to 7 — (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). So the probability is 6/36 = 1/6.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -115299,7 +115377,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "All arrangements are 5! = 120. Treating O and I as one block gives 4! × 2 = 48 with the vowels together. So the count with vowels apart is 120 − 48 = 72.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -115320,7 +115398,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "The original total is 5 × 20 = 100 and the new total is 4 × 18 = 72, so the removed number is 100 − 72 = 28.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -115354,15 +115432,15 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "The least number which when divided by 5, 6, 7 and 8 leaves a remainder of 3 in each case is:",
       "options": [
-        "846",
+        "843",
         "1683",
         "840",
-        "843"
+        "846"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The LCM of 5, 6, 7 and 8 is 840. Every such number is 840k + 3, and the smallest positive one is 843.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -115425,7 +115503,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Adding the equations gives 5x + 5y = 25, so x + y = 5. No need to solve for either variable.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -115444,9 +115522,9 @@ window.ORBIT_CONFIG = {
         "15"
       ],
       "answer": 0,
-      "explanation": "aₙ = a + (n − 1)d = 5 + 14 × 3 = 47.",
+      "explanation": "The nth term of an AP is a + (n − 1)d. For the 15th term that is 5 + 14 × 3 = 5 + 42 = 47. The multiplication comes first, and the count of steps is one fewer than the term number.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -115478,22 +115556,22 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m2-q28",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A surveyor sketches a triangular field whose three corners measure in the ratio 2 : 3 : 4. The drainage channel is to be cut along the longest of the three edges, so the surveyor needs the angle facing that edge. What is the largest of the three angles?",
+      "prompt": "The three angles of a triangular plot are in the ratio 2 : 3 : 4 and the surveyor must mark the largest one. How many degrees is it?",
       "options": [
-        "80°",
+        "72°",
         "60°",
-        "90°",
-        "100°"
+        "80°",
+        "90°"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The angles of a triangle sum to 180°, so each share is 180 divided by the sum of the ratio terms.\nStep-by-Step Solution: One share is 180/(2 + 3 + 4) = 20°, and the largest angle is 4 × 20 = 80°. The three angles are 40°, 60° and 80°.\nShortcut: Divide 180 by the total of the ratio terms once, then multiply by the term you want.\nExam Trap: 100° comes from taking the 2 and the 4 as the extremes. 90° assumes the largest angle of a ratio triangle is right.",
+      "answer": 2,
+      "explanation": "The parts are 2 + 3 + 4 = 9 and the angles total 180°, so one part is 20°. The largest is 4 parts = 80°.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Divide 180 by the total of the ratio terms once, then multiply by the term you want.",
-      "trap": "100° comes from taking the 2 and the 4 as the extremes. 90° assumes the largest angle of a ratio triangle is right."
+      "shortcut": "Divide 180 by the sum of the ratio parts, then multiply by the largest part.",
+      "trap": "Answering 90° assumes the triangle is right-angled; nothing in a 2 : 3 : 4 split produces a right angle."
     },
     "sec-qa-m2-q29": {
       "id": "sec-qa-m2-q29",
@@ -115509,7 +115587,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "By inclusion–exclusion, at least one game is played by 25 + 20 − 10 = 35 students, leaving 40 − 35 = 5 who play neither.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -115543,13 +115621,13 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "If f(x) = 2x² − 3x + 1, what is f(−2)?",
       "options": [
-        "11",
         "−1",
+        "3",
         "15",
-        "3"
+        "11"
       ],
       "answer": 2,
-      "explanation": "f(−2) = 2(4) − 3(−2) + 1 = 8 + 6 + 1 = 15.",
+      "explanation": "Substitute x = −2: 2(−2)² − 3(−2) + 1 = 2(4) + 6 + 1 = 8 + 6 + 1 = 15. The square of a negative is positive, and −3 multiplied by −2 is +6, so both non-constant terms come out positive.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -115591,9 +115669,9 @@ window.ORBIT_CONFIG = {
         "2.4080"
       ],
       "answer": 0,
-      "explanation": "8 = 2³, so log 8 = 3 × log 2 = 3 × 0.3010 = 0.9030.",
+      "explanation": "8 is 2³, and a logarithm turns a power into a multiplier: log 8 = 3 × log 2 = 3 × 0.3010 = 0.9030. The number that multiplies is the exponent, not the base of the power.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -115656,7 +115734,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Write 27 as 3³, so the right side becomes 3^(3x − 3). Equal bases mean equal exponents: x + 1 = 3x − 3, giving 4 = 2x and x = 2. Check both sides at x = 2: 3³ = 27 and 27¹ = 27.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -115675,9 +115753,9 @@ window.ORBIT_CONFIG = {
         "196"
       ],
       "answer": 0,
-      "explanation": "The sum of the first n odd numbers is n², so 15² = 225.",
+      "explanation": "The odd numbers 1, 3, 5, ... form an AP with first term 1 and common difference 2, so the sum of the first n is n². For n = 15 the sum is 15² = 225. With the AP formula: 15/2 × (2 × 1 + 14 × 2) = 7.5 × 30 = 225.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -115698,7 +115776,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Sₙ = n/2[2(3) + (n − 1)4] = n/2(4n + 2) = n(2n + 1). Setting n(2n + 1) = 300 gives 2n² + n − 300 = 0, and n = 12 satisfies it: 12 × 25 = 300.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -115732,15 +115810,15 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "The 3rd term of a GP is 12 and the 6th is 96. What is the common ratio?",
       "options": [
-        "3",
         "8",
+        "4",
         "2",
-        "4"
+        "3"
       ],
       "answer": 2,
-      "explanation": "Term 6 / term 3 = r³ = 96/12 = 8, so r = 2.",
+      "explanation": "Terms three places apart differ by r³, so r³ = 96 ÷ 12 = 8, giving r = 2. Checking from the third term: 12, 24, 48, 96 — the sixth term is 96 as stated.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -115780,7 +115858,7 @@ window.ORBIT_CONFIG = {
         "x < 6"
       ],
       "answer": 0,
-      "explanation": "Subtract 2x from both sides: −5 < x + 1, so x > −6.",
+      "explanation": "Collect the x terms on the side that keeps the coefficient positive: 2x − 5 < 3x + 1 becomes −5 < x + 1 after subtracting 2x from both sides, and then −6 < x, that is x > −6. Testing x = 0 satisfies the original, which settles the direction of the inequality.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -115864,7 +115942,7 @@ window.ORBIT_CONFIG = {
         "3"
       ],
       "answer": 0,
-      "explanation": "For ax² + bx + c, the product of roots is c/a = 3/2.",
+      "explanation": "For ax² + bx + c = 0 the product of the roots is c/a. Here a = 2 and c = 3, so the product is 3/2. The sum of the roots is −b/a = 7/2, which is a different question and a different answer.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -115885,9 +115963,9 @@ window.ORBIT_CONFIG = {
         "5"
       ],
       "answer": 3,
-      "explanation": "5³ = 125 so x = 3, and 5² = 25 so y = 2. Their sum is 5.",
+      "explanation": "Read each equation as an exponent on base 5: 5³ = 125 so x = 3, and 5² = 25 so y = 2. Their sum is 3 + 2 = 5.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -115908,7 +115986,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Let the value be y. Then y = √(6 + y), so y² = 6 + y and y² − y − 6 = 0, giving (y − 3)(y + 2) = 0. Since y is a square root it is positive, so y = 3.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -115921,13 +115999,13 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "If a + b = 10 and ab = 21, then a² + b² equals:",
       "options": [
-        "42",
+        "79",
         "58",
-        "100",
-        "79"
+        "42",
+        "100"
       ],
       "answer": 1,
-      "explanation": "(a + b)² = a² + 2ab + b², so a² + b² = 100 − 42 = 58.",
+      "explanation": "Expand the square of the sum: (a + b)² = a² + 2ab + b², so a² + b² = (a + b)² − 2ab = 100 − 42 = 58. No need to solve for a and b separately; they are 7 and 3, and 49 + 9 confirms 58.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -116005,13 +116083,13 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "The value of 7⁰ + 7¹ + 7² is:",
       "options": [
-        "63",
         "56",
+        "49",
         "57",
-        "49"
+        "63"
       ],
       "answer": 2,
-      "explanation": "7⁰ = 1, 7¹ = 7 and 7² = 49. Their sum is 57.",
+      "explanation": "Anything non-zero to the power zero is 1, so 7⁰ = 1, and then 7¹ = 7 and 7² = 49. The sum is 1 + 7 + 49 = 57.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -116026,13 +116104,13 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "If 2^(x−1) = 8, then x equals:",
       "options": [
-        "9",
+        "5",
         "4",
-        "3",
-        "5"
+        "9",
+        "3"
       ],
       "answer": 1,
-      "explanation": "8 = 2³, so x − 1 = 3 and x = 4. Check: 2³ = 8.",
+      "explanation": "Write 8 as 2³ so both sides have base 2: 2^(x − 1) = 2³, hence x − 1 = 3 and x = 4. Checking, 2^(4 − 1) = 2³ = 8.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -116053,7 +116131,7 @@ window.ORBIT_CONFIG = {
         "7/3"
       ],
       "answer": 0,
-      "explanation": "Sum of roots = −b/a = 12/3 = 4.",
+      "explanation": "For ax² + bx + c = 0 the sum of the roots is −b/a. Here a = 3 and b = −12, so the sum is 12/3 = 4. The leading coefficient divides the answer, so it cannot be left out.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -116137,9 +116215,9 @@ window.ORBIT_CONFIG = {
         "16"
       ],
       "answer": 0,
-      "explanation": "x² = 4 gives x = 2 or x = −2, so x³ = 8 or −8.",
+      "explanation": "x² = 4 has two roots, x = 2 and x = −2, because squaring removes the sign. Cubing keeps whatever sign it is given, so x³ is 2³ = 8 or (−2)³ = −8.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -116171,169 +116249,169 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m4-q01",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A surveyor measures a triangular plot as 7 m, 24 m and 25 m along its three boundaries and is quoting a buyer by area. The longest side is opposite the corner between the other two. What is the area of the plot?",
+      "prompt": "A surveyor records the three sides of a triangular plot as 7 cm, 24 cm and 25 cm on a scale drawing and needs its area to price the turf. What is the area of the triangle?",
       "options": [
-        "84 m²",
-        "168 m²",
-        "420 m²",
-        "87.5 m²"
+        "96 cm²",
+        "84 cm²",
+        "168 cm²",
+        "150 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: 7² + 24² = 25², so the plot is right-angled at the corner between the 7 m and 24 m sides, and the area is half their product.\nStep-by-Step Solution: (1/2)(7)(24) = 84 m². Heron's formula with s = 28 gives √(28 × 21 × 4 × 3) = √7056 = 84, the same number by a longer route.\nShortcut: Spot 7-24-25 as a Pythagorean triple and use half the product of the legs instead of Heron.\nExam Trap: 168 m² forgets the half. 87.5 m² takes the two shorter sides as a rectangle and halves it without checking that they meet at a right angle.",
+      "answer": 1,
+      "explanation": "7-24-25 is a Pythagorean triple (49 + 576 = 625), so the triangle is right-angled with the legs 7 and 24. Area = ½ × 7 × 24 = 84 cm².",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Spot 7-24-25 as a Pythagorean triple and use half the product of the legs instead of Heron.",
-      "trap": "168 m² forgets the half. 87.5 m² takes the two shorter sides as a rectangle and halves it without checking that they meet at a right angle."
+      "shortcut": "Spot the triple and use half the product of the two shorter sides — no Heron's formula needed.",
+      "trap": "Answering 168 forgets the half in the triangle-area formula and gives the area of the enclosing rectangle."
     },
     "sec-qa-m4-q02": {
       "id": "sec-qa-m4-q02",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A groundskeeper is buying grass seed for a circular lawn. The only fact recorded in the estate book is that the lawn's boundary is 44 m long, and the seed is sold by area. What is the area of the lawn? (take π = 22/7)",
+      "prompt": "A circular flowerbed is edged with 44 cm of border in a model, and its area must be worked out to order soil. Taking π as 22/7, what is the area in cm²?",
       "options": [
-        "154 m²",
-        "308 m²",
-        "616 m²",
-        "49 m²"
+        "154",
+        "44",
+        "308",
+        "77"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The circumference fixes the radius through C = 2πr; only then does the area πr² follow.\nStep-by-Step Solution: 2πr = 44 gives r = 44 ÷ (2 × 22/7) = 7 m, and the area is (22/7)(49) = 154 m².\nShortcut: With π = 22/7, a circumference of 44 is exactly 2π × 7, so the radius is 7.\nExam Trap: 308 m² is 2 × area, from forgetting that the circumference already contains a factor of 2. 49 m² stops at r².",
+      "explanation": "The border is the circumference, 2πr = 44, so r = 44 ÷ (2 × 22/7) = 7. The area is πr² = 22/7 × 49 = 154 cm². Circumference and area are both quoted, and the question asks for the area.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "With π = 22/7, a circumference of 44 is exactly 2π × 7, so the radius is 7.",
-      "trap": "308 m² is 2 × area, from forgetting that the circumference already contains a factor of 2. 49 m² stops at r²."
+      "shortcut": "With π = 22/7, the circumference 2πr becomes 44 when r = 7 — a pair worth recognising on sight.",
+      "trap": "Reporting 44 repeats the circumference; 308 is 2 × area, the same slip as the half-forgotten factor."
     },
     "sec-qa-m4-q03": {
       "id": "sec-qa-m4-q03",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A confectioner is ordering edible foil to cover a cubical gift box. The only measurement on the box is its space diagonal, printed as 6√3 cm, and the foil is sold by the square centimetre of surface. How much foil does the box need?",
+      "prompt": "A cube-shaped crate is to be painted on all six faces. Its space diagonal is 6√3 cm. What is the total surface area to be painted?",
       "options": [
-        "216 cm²",
         "108 cm²",
+        "144 cm²",
         "324 cm²",
-        "72 cm²"
+        "216 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The space diagonal of a cube of side a is a√3, so the diagonal fixes the side at a = d/√3. The total surface area is 6a².\nStep-by-Step Solution: a = 6√3/√3 = 6 cm, so the area is 6 × 6² = 216 cm². Checking the other way: 6 × 36 = 216.\nShortcut: Divide the diagonal by √3 first — never square the diagonal and call it the surface area.\nExam Trap: 108 cm² halves the surface (one face pair). 324 cm² squares 6√3 as if it were the side; 72 cm² divides by 3 instead of multiplying by 6.",
+      "answer": 3,
+      "explanation": "For a cube, diagonal = side × √3, so the side is 6 cm. Total surface area = 6 × 6² = 216 cm².",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Divide the diagonal by √3 first — never square the diagonal and call it the surface area.",
-      "trap": "108 cm² halves the surface (one face pair). 324 cm² squares 6√3 as if it were the side; 72 cm² divides by 3 instead of multiplying by 6."
+      "shortcut": "Cube diagonal is side√3; once the side is out, the surface area is 6a².",
+      "trap": "Answering 108 uses 3a² instead of 6a², counting only three of the six faces."
     },
     "sec-qa-m4-q04": {
       "id": "sec-qa-m4-q04",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A tent supplier is stitching a conical canopy whose base radius is 7 m and whose vertical height is 24 m. The canvas is cut to the slant edge, so the cutting table needs that length. What is the slant height of the canopy?",
+      "prompt": "A conical tent has base radius 7 cm in a scale model and height 24 cm. The canvas is cut to follow the slant edge rather than the vertical. What is the slant height?",
       "options": [
-        "25 m",
-        "31 m",
-        "24.5 m",
-        "17 m"
+        "17 cm",
+        "31 cm",
+        "25 cm",
+        "24 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The slant height, the radius and the vertical height form a right triangle with the slant height as hypotenuse: l² = r² + h².\nStep-by-Step Solution: l² = 7² + 24² = 49 + 576 = 625, so l = 25 m. The triple 7-24-25 confirms it without the square root.\nShortcut: Recognise 7-24-25 as a scaled Pythagorean triple; the slant height is the 25.\nExam Trap: 31 m adds radius and height. 17 m subtracts them, and 24.5 m halves the diagonal — none of the three is the edge of the canopy.",
+      "answer": 2,
+      "explanation": "The slant height is the hypotenuse of a right triangle with legs r = 7 and h = 24: l = √(7² + 24²) = √(49 + 576) = √625 = 25 cm. This is the 7-24-25 triple, so the root is exact.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Recognise 7-24-25 as a scaled Pythagorean triple; the slant height is the 25.",
-      "trap": "31 m adds radius and height. 17 m subtracts them, and 24.5 m halves the diagonal — none of the three is the edge of the canopy."
+      "shortcut": "Radius, height and slant height form a right triangle: 7-24-25 is a triple worth memorising.",
+      "trap": "Adding 7 and 24 to get 31 treats the slant height as a sum, but it is a hypotenuse."
     },
     "sec-qa-m4-q05": {
       "id": "sec-qa-m4-q05",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A dairy fills cylindrical cans of radius 7 cm and height 10 cm and sells them by volume. The filling line is calibrated in cubic centimetres and the invoice has to show the capacity of one can. What is it? (take π = 22/7)",
+      "prompt": "A water drum is a cylinder of radius 7 cm and height 10 cm. A supplier quotes its capacity in cm³ and asks you to confirm the figure before the order is placed. Using π = 22/7, what is the volume in cm³?",
       "options": [
-        "440 cm³",
-        "1540 cm³",
-        "770 cm³",
-        "2200 cm³"
+        "3080",
+        "1540",
+        "220",
+        "440"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The volume of a cylinder is πr²h, so the radius is squared before the height is applied.\nStep-by-Step Solution: πr²h = (22/7)(49)(10). The 7 in the denominator cancels one 7 in 49, leaving 22 × 7 × 10 = 1540 cm³.\nShortcut: With π = 22/7 and a radius that is a multiple of 7, cancel the sevens before multiplying anything.\nExam Trap: 440 cm³ uses the radius once instead of squaring it. 2200 cm³ uses the diameter. 770 cm³ forgets the height's factor of ten.",
+      "explanation": "A cylinder's volume is πr²h = 22/7 × 7² × 10 = 22/7 × 49 × 10 = 22 × 7 × 10 = 1540 cm³. The 49 in r² cancels the 7 in the denominator of π, which is why the arithmetic stays whole.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "With π = 22/7 and a radius that is a multiple of 7, cancel the sevens before multiplying anything.",
-      "trap": "440 cm³ uses the radius once instead of squaring it. 2200 cm³ uses the diameter. 770 cm³ forgets the height's factor of ten."
+      "shortcut": "Cancel the 7 in 22/7 against the 49 before multiplying — it stays in whole numbers.",
+      "trap": "Using 2πrh instead (440) gives the curved surface area, which has the same numbers rearranged but is an area, not a volume."
     },
     "sec-qa-m4-q06": {
       "id": "sec-qa-m4-q06",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A landscaper is cutting a hexagonal pavement slab into a regular hexagon and needs the total of its six interior angles to set the cutting jig before the first cut. What is the sum of the interior angles of a regular hexagon?",
+      "prompt": "A hexagonal paving slab is laid in a garden and each of its corners is to be trimmed with edging strip. What is the sum of its six interior angles, and what is each interior angle of the regular hexagon?",
       "options": [
         "720°",
+        "360°",
         "540°",
-        "900°",
-        "1080°"
+        "900°"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The interior angles of any convex n-gon add to (n − 2) × 180°.\nStep-by-Step Solution: For n = 6 that is (6 − 2) × 180 = 720°. Each angle is 720/6 = 120°, and six of them give the same 720°.\nShortcut: Each extra side adds 180° to the total: a quadrilateral is 360°, so a hexagon is 360 + 180 + 180 = 720.\nExam Trap: 540° is the quadrilateral-and-a-bit from using (n − 3) × 180; 1080° counts the exterior angles as well.",
+      "explanation": "For a polygon with n sides the sum is (n − 2) × 180°. With n = 6 that is 4 × 180° = 720°, so each interior angle of a regular hexagon is 120°.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Each extra side adds 180° to the total: a quadrilateral is 360°, so a hexagon is 360 + 180 + 180 = 720.",
-      "trap": "540° is the quadrilateral-and-a-bit from using (n − 3) × 180; 1080° counts the exterior angles as well."
+      "shortcut": "Use (n − 2) × 180° for the sum and divide by n only when you want one angle.",
+      "trap": "Answering 540° is the pentagon; each extra side adds another 180°."
     },
     "sec-qa-m4-q07": {
       "id": "sec-qa-m4-q07",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "Two circular flower beds of radii 8 m and 3 m are laid so that their edges touch at a single point, and a paved path is to run from the centre of the larger bed to the centre of the smaller one. How long is that path?",
+      "prompt": "Two circular gears of radii 8 cm and 3 cm are mounted so that their rims just touch externally, with no overlap and no gap. What distance must their centres be set apart on the mounting plate?",
       "options": [
-        "11 m",
-        "5 m",
-        "24 m",
-        "√73 m"
+        "5 cm",
+        "24 cm",
+        "8 cm",
+        "11 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: When two circles touch externally the distance between their centres is the sum of the radii, because the point of contact lies on the line of centres.\nStep-by-Step Solution: 8 + 3 = 11 m. The centres, the contact point and the two radii all lie on one straight line, so there is nothing to subtract.\nShortcut: External contact: add the radii. Internal contact: subtract them.\nExam Trap: 5 m is the difference, which is the distance when one circle sits inside the other. √73 m treats the radii as perpendicular.",
+      "answer": 3,
+      "explanation": "Circles touching externally sit outside each other, so the gap between centres is r₁ + r₂ = 8 + 3 = 11 cm.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "External contact: add the radii. Internal contact: subtract them.",
-      "trap": "5 m is the difference, which is the distance when one circle sits inside the other. √73 m treats the radii as perpendicular."
+      "shortcut": "External contact adds the radii; internal contact subtracts them. Read which one is asked.",
+      "trap": "Answering 5 subtracts the radii, which is the internal-tangency case, not external."
     },
     "sec-qa-m4-q08": {
       "id": "sec-qa-m4-q08",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A hotel is replacing the circular rug in its lobby. The new rug has twice the radius of the old one, and the management has budgeted for four times the carpet of the old rug on the assumption that the area grows with the radius. The purchase committee wants the correct multiplier before it releases the order. By what factor does the carpet area of the new rug exceed that of the old one?",
+      "prompt": "A circular lawn of radius 7 m is to be re-turfed. The gardener proposes doubling the radius, and the supplier prices turf by area. By what factor does the quantity of turf required change, and what is the new area if π is taken as 22/7?",
       "options": [
-        "2 times",
-        "8 times",
-        "4 times",
-        "16 times"
+        "4 times, giving 308 m²",
+        "8 times, giving 1,232 m²",
+        "4 times, giving 616 m²",
+        "2 times, giving 308 m²"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The area of a circle is πr², so it scales with the square of the radius, not with the radius.\nStep-by-Step Solution: Doubling the radius multiplies the area by 2² = 4. A rug of radius 1 m has area π; at radius 2 m it has area 4π, and 4π/π = 4.\nShortcut: Any length scaled by k scales an area by k²; here k = 2, so the multiplier is 4.\nExam Trap: 2 times is the answer if area grew in step with the radius. 8 times comes from cubing the scale factor, which applies to volumes, not to a flat rug.",
+      "explanation": "Area = πr², so doubling r multiplies the area by 2² = 4. The original area is (22/7) × 49 = 154 m², and four times that is 616 m².",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Any length scaled by k scales an area by k²; here k = 2, so the multiplier is 4.",
-      "trap": "2 times is the answer if area grew in step with the radius. 8 times comes from cubing the scale factor, which applies to volumes, not to a flat rug."
+      "shortcut": "Any linear scale factor k scales area by k² — no calculation needed for the factor itself, only for the final figure.",
+      "trap": "Answering 2 times applies the linear scaling to an area; areas grow as the square of the scale. 308 m² doubles the area instead of quadrupling it, which is the same error in figures."
     },
     "sec-qa-m4-q09": {
       "id": "sec-qa-m4-q09",
@@ -116349,7 +116427,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "The perpendicular from the centre bisects the chord, giving an 8 cm half-chord. Then r = √(8² + 6²) = √100 = 10 cm.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
@@ -116360,28 +116438,28 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m4-q10",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A tile in a hotel floor is a rhombus whose diagonals are 10 cm and 24 cm, and the edging is ordered by perimeter. The two diagonals are the only measurements given, and they cross at right angles at the tile's centre. What length of edging does one tile need?",
+      "prompt": "A kite-shaped garden bed is a rhombus whose diagonals measure 10 cm and 24 cm in a plan drawing. A border is to run round all four sides. What is the perimeter?",
       "options": [
-        "52 cm",
         "48 cm",
+        "52 cm",
         "34 cm",
         "120 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The diagonals of a rhombus bisect each other at right angles, so each of the four triangles has legs half of each diagonal and hypotenuse one side.\nStep-by-Step Solution: The half-diagonals are 5 and 12, so one side is √(25 + 144) = 13 cm and the perimeter is 4 × 13 = 52 cm.\nShortcut: Halve both diagonals and look for a Pythagorean triple — 5-12-13 here — rather than working with the full diagonals.\nExam Trap: 48 cm is the area of the rhombus's bounding figure, not its perimeter. 34 cm adds the diagonals, and 120 cm is twice the area.",
+      "answer": 1,
+      "explanation": "The diagonals bisect at right angles, so each side is √(5² + 12²) = 13 cm. The perimeter is 4 × 13 = 52 cm.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Halve both diagonals and look for a Pythagorean triple — 5-12-13 here — rather than working with the full diagonals.",
-      "trap": "48 cm is the area of the rhombus's bounding figure, not its perimeter. 34 cm adds the diagonals, and 120 cm is twice the area."
+      "shortcut": "Halve both diagonals, use Pythagoras once for the side, then multiply by 4.",
+      "trap": "Answering 120 uses ½ × 10 × 24, which is the area in cm², not the perimeter in cm."
     },
     "sec-qa-m4-q11": {
       "id": "sec-qa-m4-q11",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A signboard is being redesigned: the square and the equilateral triangle on it share the same base, and the printer's estimate depends on how much more paint the square takes. The designer needs the ratio of the square's area to the triangle's. What is it?",
+      "prompt": "A square and an equilateral triangle stand on exactly the same base, one of them a lawn and the other a flower bed sharing that edge. The ratio of their areas is:",
       "options": [
         "4 : √3",
         "1 : 1",
@@ -116389,14 +116467,14 @@ window.ORBIT_CONFIG = {
         "4 : 3"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Both figures sit on the same base, so take that base as a: the square has area a² and the triangle (√3/4)a².\nStep-by-Step Solution: The ratio is a² ÷ ((√3/4)a²) = 4/√3 ≈ 2.31, so the square takes about 2.31 times the paint of the triangle. Written as a ratio, 4 : √3.\nShortcut: The shared base cancels, so the ratio is a pure number and no side length is needed.\nExam Trap: 4 : 3 squares the triangle's √3 and treats the ratio as if both areas were polynomial multiples of a².",
+      "explanation": "Let the base be a. The square's area is a² and the triangle's is (√3/4)a², so the ratio is 1 : √3/4, that is 4 : √3.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "The shared base cancels, so the ratio is a pure number and no side length is needed.",
-      "trap": "4 : 3 squares the triangle's √3 and treats the ratio as if both areas were polynomial multiples of a²."
+      "shortcut": "Divide the two standard formulas and cancel a²; only the constants survive.",
+      "trap": "Answering 4 : 3 squares the √3 by mistake, which changes the ratio by a factor of √3."
     },
     "sec-qa-m4-q12": {
       "id": "sec-qa-m4-q12",
@@ -116412,7 +116490,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "The radius is the distance from the origin: √(3² + 4²) = √25 = 5.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -116425,13 +116503,13 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "The slope of the line joining (2, 3) and (6, 11) is:",
       "options": [
-        "8",
         "4",
+        "1/2",
         "2",
-        "1/2"
+        "8"
       ],
       "answer": 2,
-      "explanation": "Slope = (11 − 3)/(6 − 2) = 8/4 = 2.",
+      "explanation": "The slope of the line through (2, 3) and (6, 11) is the rise over the run: (11 − 3)/(6 − 2) = 8/4 = 2. The y-difference goes on top and the x-difference underneath.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -116446,13 +116524,13 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "How many diagonals does a hexagon have?",
       "options": [
-        "15",
+        "12",
         "9",
-        "6",
-        "12"
+        "15",
+        "6"
       ],
       "answer": 1,
-      "explanation": "The count is n(n − 3)/2 = 6 × 3/2 = 9.",
+      "explanation": "A polygon with n sides has n(n − 3)/2 diagonals, because each vertex reaches every other vertex except itself and its two neighbours, and each diagonal is counted twice. For a hexagon, 6 × 3/2 = 9.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -116528,127 +116606,127 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m4-q18",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A sum of ₹5,000 earns 8% per annum compounded annually. What is the amount after 2 years?",
+      "prompt": "A sum of ₹4,000 earns 10% per annum compounded annually. What is the amount after 2 years?",
       "options": [
-        "₹6,400",
-        "₹5,832",
-        "₹5,800",
-        "₹5,400"
+        "₹4,400",
+        "₹4,840",
+        "₹4,820",
+        "₹4,800"
       ],
       "answer": 1,
-      "explanation": "Amount = 5000 × 1.08² = 5000 × 1.1664 = ₹5,832.",
+      "explanation": "Compound growth is the principal multiplied by the growth factor once per year: 4,000 × 1.10 = 4,400 after one year, then 4,400 × 1.10 = 4,840 after two. Equivalently 4,000 × 1.21 = ₹4,840.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "Square the growth factor once for two years — 1.1664 is worth remembering as 8% for 2 years.",
-      "trap": "Answering ₹5,800 is simple interest; compounding adds the extra ₹32 of interest on the first year's interest."
+      "shortcut": "Square the growth factor once for two years — 1.21 is worth remembering as 10% for 2 years.",
+      "trap": "Answering ₹4,800 is simple interest; compounding adds the extra ₹40 of interest on the first year's interest. ₹4,820 slices the second year's rate too finely — 10% of ₹4,400 is ₹440, not ₹420."
     },
     "sec-qa-m4-q19": {
       "id": "sec-qa-m4-q19",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A mixture of 60 litres has milk and water in the ratio 2 : 1. How much water must be added to make the ratio 1 : 1?",
+      "prompt": "A mixture of 72 litres has milk and water in the ratio 5 : 3. How much water must be added to make the ratio 1 : 1?",
       "options": [
-        "20 litres",
-        "30 litres",
-        "10 litres",
-        "15 litres"
+        "18 litres",
+        "27 litres",
+        "36 litres",
+        "9 litres"
       ],
       "answer": 0,
-      "explanation": "Milk is 2/3 × 60 = 40 litres and water is 20 litres. For a 1 : 1 ratio the water must also be 40 litres, so 20 more litres are needed.",
+      "explanation": "Milk is 5/8 × 72 = 45 litres and water is 3/8 × 72 = 27 litres. For a 1 : 1 ratio the water must also be 45 litres, so 18 more litres are needed.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
       "shortcut": "The milk never changes in a dilution problem — fix the milk and solve for the water.",
-      "trap": "Answering 30 makes the total 90 and the water 50 against 40 of milk, which is not 1 : 1."
+      "trap": "Answering 27 is the water already in the mixture, not the water to add. Answering 36 doubles the shortfall: the gap is 45 − 27 = 18, not 45 − 9."
     },
     "sec-qa-m4-q20": {
       "id": "sec-qa-m4-q20",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "The average age of 5 friends is 22 years. A sixth friend joins and the average becomes 21. What is the sixth friend's age?",
+      "prompt": "The average age of 6 friends is 24 years. A seventh friend joins and the average becomes 22. What is the seventh friend's age?",
       "options": [
-        "16 years",
-        "21 years",
-        "20 years",
-        "18 years"
+        "10 years",
+        "22 years",
+        "12 years",
+        "8 years"
       ],
       "answer": 0,
-      "explanation": "The first five total 110 and the six together total 126, so the sixth friend is 126 − 110 = 16 years old.",
+      "explanation": "The first six total 144 and the seven together total 154, so the seventh friend is 154 − 144 = 10 years old.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
       "shortcut": "Work with totals: new total minus old total is the value added.",
-      "trap": "Answering 20 subtracts the averages (22 − 21) and treats that difference as the age."
+      "trap": "Answering 22 takes the new average as the answer, which is only right when the average does not move. Answering 12 halves the drop of two across the seven friends instead of multiplying it out."
     },
     "sec-qa-m4-q21": {
       "id": "sec-qa-m4-q21",
-      "topic": "Geometry",
+      "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "A ferris wheel's cabin ring is a regular polygon, and the fabricated joint at each corner opens to exactly 144° on the inside. The steel order is placed per joint, so the number of corners has to be known before the order goes out. How many corners does the ring have?",
+      "prompt": "If 40% of a number is 96, what is 60% of the same number?",
       "options": [
-        "10",
-        "8",
-        "12",
-        "15"
+        "120",
+        "160",
+        "136",
+        "144"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The exterior angle is 180° − interior angle, and exterior angles of any convex polygon add to 360°.\nStep-by-Step Solution: Each exterior angle is 180 − 144 = 36°, so n = 360/36 = 10 sides. The interior-angle formula also gives (n − 2)180 = 144n, so 36n = 360.\nShortcut: Count exterior angles, not interior ones: 360 divided by the exterior angle is one step.\nExam Trap: 8 sides comes from dividing 1440 by the interior angle. 15 is what using 144 as the exterior angle gives.",
+      "answer": 3,
+      "explanation": "The number is 96/0.4 = 240, and 60% of 240 is 144. Directly: 96 × 60/40 = 144.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
-        "Geometry"
+        "Algebra"
       ],
-      "shortcut": "Count exterior angles, not interior ones: 360 divided by the exterior angle is one step.",
-      "trap": "8 sides comes from dividing 1440 by the interior angle. 15 is what using 144 as the exterior angle gives."
+      "shortcut": "Scale the known percentage by the ratio of the percentages — 60/40 = 1.5.",
+      "trap": "Answering 160 multiplies 96 by 5/3 by mistake; the ratio is 6/4 = 1.5."
     },
     "sec-qa-m4-q22": {
       "id": "sec-qa-m4-q22",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A trader marks his goods 40% above cost and gives a discount of 25% on the marked price. His profit percentage is:",
+      "prompt": "A trader marks his goods 60% above cost and gives a discount of 25% on the marked price. His profit percentage is:",
       "options": [
-        "10%",
-        "0%",
-        "5%",
-        "15%"
+        "15%",
+        "25%",
+        "20%",
+        "35%"
       ],
       "answer": 2,
-      "explanation": "Take cost as 100: the marked price is 140, and a 25% discount leaves 140 × 0.75 = 105. That is a 5% profit.",
+      "explanation": "Take cost as 100: the marked price is 160, and a 25% discount leaves 160 × 0.75 = 120. That is a 20% profit.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
       "shortcut": "Set cost to 100 and carry the percentages through one multiplication.",
-      "trap": "Answering 15% subtracts the discount from the markup directly, which ignores that the discount applies to the marked price."
+      "trap": "Answering 35% subtracts the discount from the markup directly, which ignores that the discount applies to the marked price. Answering 25% reports the discount and 15% subtracts the 5% of the markup that the discount leaves."
     },
     "sec-qa-m4-q23": {
       "id": "sec-qa-m4-q23",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "The ratio of the ages of A and B is 4 : 5. Five years ago it was 3 : 4. What is B's present age?",
+      "prompt": "The ratio of the ages of A and B is 5 : 7. Four years ago it was 3 : 5. What is B's present age?",
       "options": [
-        "24 years",
-        "25 years",
-        "20 years",
-        "30 years"
+        "18 years",
+        "14 years",
+        "10 years",
+        "21 years"
       ],
       "answer": 1,
-      "explanation": "Let the ages be 4x and 5x. Then (4x − 5)/(5x − 5) = 3/4, so 16x − 20 = 15x − 15 and x = 5. B is 5 × 5 = 25.",
+      "explanation": "Let the ages be 5x and 7x. Then (5x − 4)/(7x − 4) = 3/5, so 25x − 20 = 21x − 12 and x = 2. B is 7 × 2 = 14.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
       "shortcut": "Put a single x on both ages, then cross-multiply the earlier ratio — one equation solves it.",
-      "trap": "Answering 20 takes x = 4 from the ratio itself; the ratio is 4 : 5, so x is a multiplier, not an age."
+      "trap": "Answering 10 takes x = 2 and stops at A's age; answering 21 takes x = 3 straight off the ratio, but the ratio is 5 : 7, so x is a multiplier, not an age."
     },
     "sec-qa-m4-q24": {
       "id": "sec-qa-m4-q24",
@@ -116675,43 +116753,43 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m4-q25",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A shopkeeper sells two articles at ₹1,000 each, one at a gain of 25% and one at a loss of 25%. His overall result is:",
+      "prompt": "A shopkeeper sells two articles at ₹1,200 each, one at a gain of 20% and one at a loss of 20%. His overall result is:",
       "options": [
         "no profit, no loss",
-        "a gain of 6.25%",
-        "a loss of 12.5%",
-        "a loss of 6.25%"
+        "a gain of 4%",
+        "a loss of 8%",
+        "a loss of 4%"
       ],
       "answer": 3,
-      "explanation": "The first costs 1000/1.25 = 800 and the second costs 1000/0.75 = 1333.33. Total cost is 2133.33 against 2000 received, a loss of 133.33, which is 6.25% of cost.",
+      "explanation": "The first costs 1200/1.20 = 1000 and the second costs 1200/0.80 = 1500. Total cost is 2500 against 2400 received, a loss of 100, which is 4% of cost.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "Equal selling prices with equal gain and loss percentages always produce a loss of x²/100 percent, here 625/100 = 6.25%.",
-      "trap": "Answering 'no profit, no loss' cancels +25 against −25, but the two percentages apply to different cost prices, so the average cannot come out even."
+      "shortcut": "Equal selling prices with equal gain and loss percentages always produce a loss of x²/100 percent, here 400/100 = 4%.",
+      "trap": "Answering 'no profit, no loss' cancels +20 against −20, but the two percentages apply to different cost prices, so the average cannot come out even. Answering 8% doubles the shortfall by charging the loss to the higher-priced article as well."
     },
     "sec-qa-m4-q26": {
       "id": "sec-qa-m4-q26",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A gardener is laying an equilateral triangular bed with each side 6 m long and has been quoted for turf by area. The nursery's price list is per square metre, so the bed's area has to be exact before the order goes in. What is the area of the bed?",
+      "prompt": "A decorative equilateral triangle of side 6 cm is to be cut from a larger sheet and then edged with ribbon along all three sides. The area of the triangle and the length of ribbon needed are:",
       "options": [
-        "18√3 m²",
-        "36 m²",
-        "6√3 m²",
-        "9√3 m²"
+        "36√3 cm² and 12 cm",
+        "9 cm² and 18 cm",
+        "9√3 cm² and 18 cm",
+        "18√3 cm² and 18 cm"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: An equilateral triangle of side a has area (√3/4)a², which follows from height = (√3/2)a and area = half base × height.\nStep-by-Step Solution: With a = 6, height = (√3/2)(6) = 3√3 and area = (1/2)(6)(3√3) = 15.59 m². The formula route gives (√3/4)(36) = 9√3, the same value.\nShortcut: Remember (√3/4)a² and square the side once: 36/4 = 9, so the area is 9√3.\nExam Trap: 36 m² squares the side and forgets the √3/4. 18√3 doubles the area by using the whole base instead of half of it.",
+      "answer": 2,
+      "explanation": "Area = (√3/4) × 6² = (√3/4) × 36 = 9√3 cm², and the perimeter, which is what the ribbon follows, is 3 × 6 = 18 cm.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Remember (√3/4)a² and square the side once: 36/4 = 9, so the area is 9√3.",
-      "trap": "36 m² squares the side and forgets the √3/4. 18√3 doubles the area by using the whole base instead of half of it."
+      "shortcut": "The formula is (√3/4)a² — square the side first, then take a quarter. The ribbon is a perimeter, so it is 3a, not the area.",
+      "trap": "Answering 36√3 omits the /4, and 18√3 halves instead of quartering. 12 cm takes the perimeter of a square of side 3 rather than of a triangle of side 6."
     },
     "sec-qa-m4-q27": {
       "id": "sec-qa-m4-q27",
@@ -116727,7 +116805,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "The hypotenuse is √(81 + 144) = 15 cm. Area = ½ × 9 × 12 = 54, and also ½ × 15 × h, so h = 108/15 = 7.2 cm.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
@@ -116769,7 +116847,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "A doublet is any of (1,1), (2,2) up to (6,6) — six outcomes out of 36, so 1/6.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -116780,43 +116858,43 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m4-q30",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A tap fills a tank in 12 hours and a second tap in 18 hours. Working together, they fill it in:",
+      "prompt": "A tap fills a tank in 9 hours and a second tap in 18 hours. Working together, they fill it in:",
       "options": [
-        "6 hours",
-        "15 hours",
-        "9 hours",
-        "7 1/5 hours"
+        "13.5 hours",
+        "27 hours",
+        "4 hours",
+        "6 hours"
       ],
       "answer": 3,
-      "explanation": "Combined rate = 1/12 + 1/18 = 5/36 of the tank an hour, so the time is 36/5 = 7 1/5 hours.",
+      "explanation": "Combined rate = 1/9 + 1/18 = 3/18 = 1/6 of the tank an hour, so the time is 6 hours.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
       "shortcut": "Add the rates as fractions and invert once at the end. Never average the times.",
-      "trap": "Answering 15 averages 12 and 18, which is always too slow — two pipes together must beat the faster pipe alone."
+      "trap": "Answering 13.5 averages 9 and 18, which is always too slow — two taps together must beat the faster tap alone. Answering 4 adds the times instead of the rates."
     },
     "sec-qa-m5-q01": {
       "id": "sec-qa-m5-q01",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "The price of rice falls by 20%. By what percentage can a family increase its consumption so that its expenditure stays the same?",
+      "prompt": "The price of rice rises by 25%. By what percentage must a family cut its consumption so that its expenditure stays the same?",
       "options": [
-        "25%",
         "20%",
-        "24%",
+        "25%",
+        "15%",
         "30%"
       ],
       "answer": 0,
-      "explanation": "The new price is 0.8 of the old, so consumption must be 1/0.8 = 1.25 of the old amount — a 25% increase.",
+      "explanation": "The new price is 1.25 of the old, so consumption must be 1/1.25 = 0.8 of the old amount — a 20% cut.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "x% fall needs 100x/(100 − x)% increase. For 20% that is 100 × 20/80 = 25%.",
-      "trap": "Answering 20% assumes the percentage reverses exactly, but a fall and a rise of the same size do not cancel."
+      "shortcut": "x% rise needs 100x/(100 + x)% cut. For 25% that is 100 × 25/125 = 20%.",
+      "trap": "Answering 25% assumes the percentage reverses exactly, but a rise and a fall of the same size do not cancel. Answering 15% takes the 5-point difference between the price rise and the answer rather than dividing 25 by 1.25."
     },
     "sec-qa-m5-q02": {
       "id": "sec-qa-m5-q02",
@@ -116998,9 +117076,9 @@ window.ORBIT_CONFIG = {
         "5^10"
       ],
       "answer": 0,
-      "explanation": "One lakh is 1 followed by five zeros, which is 10⁵.",
+      "explanation": "One lakh is 1,00,000 — a 1 followed by five zeros. A power of ten records exactly that count, so the number is 10⁵. Checking, 10⁵ = 100,000.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -117021,7 +117099,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "51 = 3 × 17 and 55 = 5 × 11 are composite; 53 has no factor up to √53 ≈ 7.3, so it is prime.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -117034,13 +117112,13 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "The number of factors of 2⁵ × 3² is:",
       "options": [
-        "7",
         "12",
+        "10",
         "18",
-        "10"
+        "7"
       ],
       "answer": 2,
-      "explanation": "Add one to each exponent and multiply: (5 + 1)(2 + 1) = 18.",
+      "explanation": "For a number written as a product of prime powers, the number of factors is each exponent plus one, multiplied together. Here (5 + 1)(2 + 1) = 6 × 3 = 18, and the factors run from 1 and 2 up to the number itself.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -117166,7 +117244,7 @@ window.ORBIT_CONFIG = {
         "₹100"
       ],
       "answer": 0,
-      "explanation": "Amount = 1000 × 1.21 = ₹1,210, so CI = ₹210.",
+      "explanation": "With compounding the amount is 1,000 × 1.10² = 1,000 × 1.21 = ₹1,210, so the interest is 1,210 − 1,000 = ₹210. The extra ₹10 over simple interest is the interest earned on the first year's ₹100.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -117208,7 +117286,7 @@ window.ORBIT_CONFIG = {
         "x = 8"
       ],
       "answer": 3,
-      "explanation": "5x − 3x = 9 + 7, so 2x = 16 and x = 8. Check: 33 = 33.",
+      "explanation": "Collect the x terms on one side and the numbers on the other: 5x − 3x = 9 + 7, so 2x = 16 and x = 8. Checking in the original, 5(8) − 7 = 33 and 3(8) + 9 = 33.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -117223,15 +117301,15 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "If x² = 49, then x³ equals:",
       "options": [
-        "49 or −49",
         "2401",
+        "343 only",
         "343 or −343",
-        "343 only"
+        "49 or −49"
       ],
       "answer": 2,
-      "explanation": "x = 7 or x = −7, so x³ is 343 or −343.",
+      "explanation": "x² = 49 has two roots, x = 7 and x = −7. Cubing keeps the sign, so x³ is 7³ = 343 or (−7)³ = −343, and both belong in the answer.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -117252,7 +117330,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "This is an AP with a = 2 and d = 4, so a₁₀ = 2 + 9 × 4 = 38.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -117271,7 +117349,7 @@ window.ORBIT_CONFIG = {
         "36"
       ],
       "answer": 0,
-      "explanation": "Order does not matter, so 6C2 = 6 × 5/2 = 15.",
+      "explanation": "A committee has no internal order, so this is a combination: 6C2 = (6 × 5)/(2 × 1) = 15. The division by 2! is what removes the double counting of the same pair.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -117307,15 +117385,15 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "The number of diagonals in an octagon is:",
       "options": [
-        "8",
         "28",
+        "16",
         "20",
-        "16"
+        "8"
       ],
       "answer": 2,
-      "explanation": "n(n − 3)/2 with n = 8 gives 8 × 5/2 = 20.",
+      "explanation": "Each of the 8 vertices joins to 5 others by a diagonal — not to itself and not to its 2 neighbours — and every diagonal is counted twice, once from each end. So 8 × 5/2 = 20.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -117326,64 +117404,64 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m5-q26",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A farmer is fencing a rectangular vegetable patch whose boundary measures 40 m in all, and whose longer side measures 12 m. The seed order is priced per square metre of patch. What area will the order cover?",
+      "prompt": "A rectangular notice board has perimeter 40 cm and length 12 cm, and the school needs the area to price the backing sheet. What is its area?",
       "options": [
-        "96 m²",
-        "240 m²",
-        "48 m²",
-        "480 m²"
+        "80 cm²",
+        "96 cm²",
+        "48 cm²",
+        "120 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The perimeter is 2(l + w), so the width is half the perimeter minus the length; the area is lw.\nStep-by-Step Solution: l + w = 20, so w = 20 − 12 = 8 and the area is 12 × 8 = 96 m².\nShortcut: Halve the perimeter once to get l + w, and never divide the area by 2 at the end.\nExam Trap: 240 m² multiplies the perimeter by the length instead of deriving the width. 48 m² halves the area for no reason.",
+      "answer": 1,
+      "explanation": "Half the perimeter is 20, so the breadth is 20 − 12 = 8 cm. Area = 12 × 8 = 96 cm².",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Halve the perimeter once to get l + w, and never divide the area by 2 at the end.",
-      "trap": "240 m² multiplies the perimeter by the length instead of deriving the width. 48 m² halves the area for no reason."
+      "shortcut": "Divide the perimeter by 2 first: length plus breadth is what that gives.",
+      "trap": "Answering 120 multiplies 12 by 10, taking half the perimeter as the breadth instead of subtracting."
     },
     "sec-qa-m5-q27": {
       "id": "sec-qa-m5-q27",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A sweet shop sells a spherical laddu of radius 3 cm and prices it by volume, using 3.14 for π. The cook's batch of syrup is measured in cubic centimetres, so each laddu has to be costed for the syrup it holds. What is the volume of one laddu?",
+      "prompt": "A spherical steel ball bearing has radius 3 cm and steel costs by volume. Taking π as 3.14, what is the volume of one bearing in cm³?",
       "options": [
-        "113.04 cm³",
-        "28.26 cm³",
-        "339.12 cm³",
-        "37.68 cm³"
+        "113.04",
+        "37.68",
+        "28.26",
+        "339.12"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The volume of a sphere is (4/3)πr³: the radius is cubed, and the whole thing is four-thirds of a cylinder of the same radius on a base of the same radius.\nStep-by-Step Solution: (4/3)(3.14)(27) = 4 × 3.14 × 9 = 113.04 cm³.\nShortcut: With r³ = 27 and the 4/3 outside, cancel to 4 × 3.14 × 9 before multiplying.\nExam Trap: 28.26 cm³ uses r² instead of r³ and forgets the factor 4/3. 339.12 cm³ multiplies by the diameter instead of the radius, and 37.68 cm³ is 4πr, a circumference rather than a volume.",
+      "explanation": "Volume of a sphere is 4/3 πr³. With r = 3 the cube is 27, and 4/3 × 27 = 36 exactly, so the sum is 3.14 × 36 = 113.04 cm³. Doing the 27 against the 3 first avoids awkward decimals.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "With r³ = 27 and the 4/3 outside, cancel to 4 × 3.14 × 9 before multiplying.",
-      "trap": "28.26 cm³ uses r² instead of r³ and forgets the factor 4/3. 339.12 cm³ multiplies by the diameter instead of the radius, and 37.68 cm³ is 4πr, a circumference rather than a volume."
+      "shortcut": "The 27 in r³ cancels neatly with the 3 in the denominator — do that first.",
+      "trap": "Answering 37.68 is the surface area (4πr²); here the two differ by a factor of r/3 = 3."
     },
     "sec-qa-m5-q28": {
       "id": "sec-qa-m5-q28",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A stained-glass window is a cyclic quadrilateral, so all four of its corners lie on one circle. The glass-cutter has set one corner to 80° and needs the corner directly across the window. What is that opposite angle?",
+      "prompt": "A plot is a cyclic quadrilateral, meaning its four corners lie on one circle. One of its angles measures 80°. What is the angle opposite that one?",
       "options": [
-        "100°",
         "80°",
         "90°",
-        "280°"
+        "160°",
+        "100°"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary: together they make a straight angle.\nStep-by-Step Solution: 180 − 80 = 100°. The pair of them subtend the whole circle from opposite sides, which is why the two arcs add to 360 and the angles to 180.\nShortcut: In a cyclic quadrilateral, look for two angles that must add to 180 and subtract straight away.\nExam Trap: 80° repeats the given angle, which happens only in a rectangle. 280° subtracts from 360 and measures reflex angles the window does not have.",
+      "answer": 3,
+      "explanation": "Opposite angles of a cyclic quadrilateral are supplementary, so the opposite angle is 180° − 80° = 100°.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "In a cyclic quadrilateral, look for two angles that must add to 180 and subtract straight away.",
-      "trap": "80° repeats the given angle, which happens only in a rectangle. 280° subtracts from 360 and measures reflex angles the window does not have."
+      "shortcut": "Cyclic quadrilateral means opposite angles add to 180° — nothing else is needed.",
+      "trap": "Answering 80° assumes a parallelogram, where opposite angles are equal; on a circle they are supplementary."
     },
     "sec-qa-m5-q29": {
       "id": "sec-qa-m5-q29",
@@ -117546,7 +117624,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Interest for 2 years is 12,000 × 10/100 × 2 = ₹2,400, so the debt is ₹14,400. After repaying ₹10,000 he owes ₹4,400.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
@@ -117559,13 +117637,13 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "The third proportional to 4 and 12 is:",
       "options": [
-        "6",
+        "48",
         "36",
-        "16",
-        "48"
+        "6",
+        "16"
       ],
       "answer": 1,
-      "explanation": "4 : 12 = 12 : x, so 4x = 144 and x = 36.",
+      "explanation": "The third proportional to a and b is the x with a : b = b : x, so x = b²/a. Here that is 12² ÷ 4 = 144 ÷ 4 = 36. Checking, 4 : 12 and 12 : 36 both reduce to 1 : 3.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -117628,9 +117706,9 @@ window.ORBIT_CONFIG = {
         "10,560"
       ],
       "answer": 3,
-      "explanation": "8000 × 1.1 × 1.2 = 8000 × 1.32 = 10,560.",
+      "explanation": "Successive percentage changes multiply rather than add: 8,000 × 1.10 = 8,800 after the first year, then 8,800 × 1.20 = 10,560 after the second. The single equivalent factor is 1.10 × 1.20 = 1.32, a 32% rise.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
@@ -117651,7 +117729,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "n³ − n = n(n − 1)(n + 1), the product of three consecutive integers. One of them is divisible by 3 and at least one is even, so the product is always divisible by 6. Try n = 4: 64 − 4 = 60, and 60/6 = 10 exactly.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -117672,7 +117750,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Zeros come from factors of 10, i.e. pairs of 2 and 5. Count fives: ⌊15/5⌋ = 3, and ⌊15/25⌋ = 0, so there are 3 zeros.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -117685,15 +117763,15 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "The sum of the digits of a two-digit number is 9. Reversing the digits increases the number by 27. The number is:",
       "options": [
-        "54",
+        "36",
         "63",
         "45",
-        "36"
+        "54"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "With digits a and b: a + b = 9 and (10b + a) − (10a + b) = 9(b − a) = 27, so b − a = 3. Then a = 3, b = 6 and the number is 36.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -117714,7 +117792,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "48² = 2304 and 49² = 2401. Since 2380 lies between them, the next perfect square is 2401 and the number to add is 2401 − 2380 = 21.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -117748,13 +117826,13 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "If f(x) = x² − 4x + 3, then f(2) equals:",
       "options": [
-        "−3",
+        "1",
         "−1",
-        "3",
-        "1"
+        "−3",
+        "3"
       ],
       "answer": 1,
-      "explanation": "f(2) = 4 − 8 + 3 = −1.",
+      "explanation": "Substitute x = 2 into f(x) = x² − 4x + 3: 2² − 4(2) + 3 = 4 − 8 + 3 = −1. Each term is evaluated on its own and the signs are carried through.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -117775,7 +117853,7 @@ window.ORBIT_CONFIG = {
         "324"
       ],
       "answer": 0,
-      "explanation": "3^x = 81 = 3⁴, so x = 4 and 3^(x+1) = 3⁵ = 243.",
+      "explanation": "3^x = 81 and 81 = 3⁴, so x = 4. Then 3^(x + 1) = 3^5 = 243. Adding one to the exponent multiplies the value by 3, so the answer is 81 × 3.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -117796,9 +117874,9 @@ window.ORBIT_CONFIG = {
         "0.09"
       ],
       "answer": 3,
-      "explanation": "0.0081 = 81/10000, and its square root is 9/100 = 0.09.",
+      "explanation": "Write the decimal as a fraction: 0.0081 = 81/10,000, and the square root of that is 9/100 = 0.09. The root of 81 is 9, and the number of decimal places halves from four to two.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -117830,64 +117908,64 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m6-q20",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A watchman who takes an hourly reading glances at an analogue clock and records the angle between the hands, and the sheet has a blank at half past three. The hour hand is between the 3 and the 4 at that moment. What angle do the hands make?",
+      "prompt": "A wall clock has hour and minute hands of different lengths, and its face is being set for a photograph. What is the smaller angle between the two hands at 3:30?",
       "options": [
+        "60°",
+        "85°",
         "75°",
-        "90°",
-        "105°",
-        "85°"
+        "90°"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The hour hand moves 30° per hour plus half a degree per minute, so at 3:30 it has moved past the 3.\nStep-by-Step Solution: The minute hand is on the 6, at 180°. The hour hand is at 3 × 30 + 30 × 0.5 = 105°. The gap is 180 − 105 = 105°.\nShortcut: At each half hour, the hour hand sits halfway between two numbers, so the gap is 30° smaller than the whole-number guess.\nExam Trap: 90° ignores the hour hand's half-hour movement. 105° is the hour hand's own position rather than the gap.",
+      "answer": 2,
+      "explanation": "The hour hand is at 3.5 × 30° = 105° and the minute hand at 180°, so the gap is 75°.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "At each half hour, the hour hand sits halfway between two numbers, so the gap is 30° smaller than the whole-number guess.",
-      "trap": "90° ignores the hour hand's half-hour movement. 105° is the hour hand's own position rather than the gap."
+      "shortcut": "Use 30° per hour for the hour hand plus 0.5° per minute — it is not stuck on 3.",
+      "trap": "Answering 90° ignores the hour hand's movement of 15° during the half hour."
     },
     "sec-qa-m6-q21": {
       "id": "sec-qa-m6-q21",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A municipal board is specifying a regular-polygon bandstand and the plan gives only the interior angle at each corner, 144°, because that is what the seating consultant set. The contractor needs the number of corners before ordering the panes. How many sides does the bandstand have?",
+      "prompt": "A garden gazebo is built with a regular polygonal base, and the joiner reports that every interior corner measures 144°. Before cutting the panels, how many sides does the base have?",
       "options": [
-        "10",
         "9",
+        "10",
         "8",
         "12"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The exterior angle is what the 360° of a full turn divides, not the interior angle.\nStep-by-Step Solution: Each exterior angle is 180° − 144° = 36°, so the number of sides is 360/36 = 10. Checking, a regular decagon's interior angle is 1440/10 = 144°.\nShortcut: Subtract the interior angle from 180° once, then divide 360° by what is left.\nExam Trap: 9 comes from dividing 360 by 40, which uses the wrong complement; 12 from dividing 1440 by the interior angle.",
+      "answer": 1,
+      "explanation": "An exterior angle of 180° − 144° = 36°, and 360/36 = 10 sides.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Subtract the interior angle from 180° once, then divide 360° by what is left.",
-      "trap": "9 comes from dividing 360 by 40, which uses the wrong complement; 12 from dividing 1440 by the interior angle."
+      "shortcut": "Exterior angles always total 360° — one division finishes the question.",
+      "trap": "Answering 8 assumes 45° exterior, which would need an interior angle of 135°."
     },
     "sec-qa-m6-q22": {
       "id": "sec-qa-m6-q22",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A rectangular park gate is braced by a diagonal strut. The gate is 5 m wide and 12 m tall, and the fabricator has to order the strut in one piece. How long is the strut?",
+      "prompt": "A right-angled brace has its two shorter members cut to 5 cm and 12 cm and is then fixed across a gap at the corner. What length must the longest side, the brace itself, be cut to?",
       "options": [
-        "13 m",
-        "17 m",
-        "7 m",
-        "√119 m"
+        "13 cm",
+        "17 cm",
+        "7 cm",
+        "60 cm"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The strut is the hypotenuse of a right triangle with legs 5 and 12: c² = a² + b².\nStep-by-Step Solution: c² = 25 + 144 = 169, so c = 13 m. The 5-12-13 triple confirms it.\nShortcut: Memorise 5-12-13 alongside 3-4-5 and 7-24-25; exam braces are almost always one of them.\nExam Trap: 17 m adds the sides, which is the path along the gate, not across it. 7 m subtracts them; √119 m treats the strut as a leg.",
+      "explanation": "The brace is the hypotenuse of a right triangle with legs 5 cm and 12 cm: 5² + 12² = 25 + 144 = 169, and √169 = 13 cm. 5-12-13 is a standard triple, so the root is exact.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Memorise 5-12-13 alongside 3-4-5 and 7-24-25; exam braces are almost always one of them.",
-      "trap": "17 m adds the sides, which is the path along the gate, not across it. 7 m subtracts them; √119 m treats the strut as a leg."
+      "shortcut": "5-12-13 is a standard triple; recognise it instead of computing the root.",
+      "trap": "Answering 17 adds the legs, which is only valid along a straight line, never across a right angle."
     },
     "sec-qa-m6-q23": {
       "id": "sec-qa-m6-q23",
@@ -117914,22 +117992,22 @@ window.ORBIT_CONFIG = {
       "id": "sec-qa-m6-q24",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A tailor is cutting a triangular pennant with a 12 cm base and a 7 cm height, and the fabric is charged by the square centimetre. The cutting list needs the area of one pennant before the order is placed. What is it?",
+      "prompt": "A triangular pennant has base 12 cm and height 7 cm, and the fabric is priced by area. What area of fabric does one pennant need?",
       "options": [
-        "42 cm²",
+        "21 cm²",
         "84 cm²",
-        "19 cm²",
-        "21 cm²"
+        "42 cm²",
+        "19 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The area of a triangle is half the base times the height, and the half is there because a triangle fills half its bounding rectangle.\nStep-by-Step Solution: (1/2)(12)(7) = 42 cm². The bounding rectangle would need 12 × 7 = 84 cm², and the pennant is exactly half of it.\nShortcut: Halve one of the two numbers before multiplying, not after: 6 × 7 is easier than 84 ÷ 2.\nExam Trap: 84 cm² forgets the half and gives the rectangle. 19 cm² adds the sides instead of multiplying them.",
+      "answer": 2,
+      "explanation": "The area of a triangle is half the base times the height: ½ × 12 × 7 = 42 cm². The half is what separates a triangle from the rectangle it sits inside.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Halve one of the two numbers before multiplying, not after: 6 × 7 is easier than 84 ÷ 2.",
-      "trap": "84 cm² forgets the half and gives the rectangle. 19 cm² adds the sides instead of multiplying them."
+      "shortcut": "Halve the base times the height — the most-used formula in the paper.",
+      "trap": "Answering 84 omits the half, which gives the rectangle of the same base and height."
     },
     "sec-qa-m6-q25": {
       "id": "sec-qa-m6-q25",
@@ -117958,15 +118036,15 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "In how many ways can the letters of 'INDORE' be arranged so that all the vowels come together?",
       "options": [
-        "720",
+        "144",
         "48",
         "576",
-        "144"
+        "720"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "'INDORE' has 6 distinct letters with vowels I, O, E. Treating the three vowels as one block gives 4 units, arranged in 4! = 24 ways, and the vowels inside the block in 3! = 6 ways. The total is 144.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -117985,9 +118063,9 @@ window.ORBIT_CONFIG = {
         "2"
       ],
       "answer": 3,
-      "explanation": "⁷C₀ = 1 and ⁷C₇ = 1, so the sum is 2.",
+      "explanation": "The two end terms of any row of binomial coefficients are both 1, so ⁷C₀ = 1 and ⁷C₇ = 1. Their sum is 1 + 1 = 2, and the answer is a count of two terms, not of one.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -118008,7 +118086,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "With six values the median is the mean of the two middle ones: (7 + 9)/2 = 8.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -127190,12 +127268,12 @@ window.ORBIT_CONFIG = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "sec-qa-m1-q23",
-            "sec-qa-m2-q28",
-            "sec-qa-m4-q09",
-            "sec-qa-m3-q18",
-            "sec-qa-m6-q18",
-            "sec-qa-m3-q07",
+            "geo-cir-m1-q08",
+            "geo-cir-m1-q09",
+            "fl4-mc-19",
+            "alg-drill-q04",
+            "alg-drill-q06",
+            "alg-drill-q09",
             "pct1-mcq-19",
             "pct2-mcq-16",
             "pct2-mcq-18",
@@ -127224,12 +127302,12 @@ window.ORBIT_CONFIG = {
             "roh3-qa-28",
             "roh3-qa-17",
             "roh3-qa-34",
-            "sec-qa-m2-q01",
-            "sec-qa-m2-q02",
-            "sec-qa-m2-q22",
-            "sec-qa-m4-q29",
-            "sec-qa-m6-q27",
-            "sec-qa-m6-q28"
+            "nsx-dig-m1-q01",
+            "nsx-dig-m1-q02",
+            "nsx-dig-m1-q11",
+            "mdr-drill-q01",
+            "mdr-drill-q02",
+            "mdr-drill-q03"
           ]
         },
         {
@@ -127370,11 +127448,11 @@ window.ORBIT_CONFIG = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "sec-qa-m4-q06",
-            "sec-qa-m4-q02",
-            "sec-qa-m3-q29",
-            "sec-qa-m2-q26",
-            "sec-qa-m1-q17",
+            "geo-cir-m1-q01",
+            "geo-cir-m1-q02",
+            "alg-drill-q10",
+            "alg-fun-m1-q01",
+            "alg-fun-m1-q02",
             "pct1-mcq-24",
             "pct1-mcq-15",
             "pct1-mcq-09",
@@ -127398,17 +127476,17 @@ window.ORBIT_CONFIG = {
             "tw2-mcq-22",
             "tw2-mcq-25",
             "tw2-mcq-12",
-            "sec-qa-m2-q12",
+            "ama1-mcq-01",
             "roh3-qa-20",
             "roh3-qa-25",
             "roh3-qa-14",
-            "sec-qa-m6-q14",
-            "sec-qa-m5-q11",
-            "sec-qa-m1-q12",
-            "sec-qa-m2-q05",
-            "sec-qa-m5-q25",
-            "sec-qa-m4-q12",
-            "sec-qa-m2-q20",
+            "nsx-dig-m1-q14",
+            "nsx-dig-m1-q15",
+            "nsx-dig-m1-q17",
+            "nsx-dig-m1-q19",
+            "mdr-drill-q05",
+            "mdr-drill-q06",
+            "mdr-drill-q07",
             "roh-qa-02"
           ]
         },
@@ -127550,11 +127628,11 @@ window.ORBIT_CONFIG = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "sec-qa-m4-q27",
-            "sec-qa-m4-q01",
-            "sec-qa-m5-q21",
-            "sec-qa-m1-q18",
-            "sec-qa-m3-q10",
+            "geo-cir-m1-q03",
+            "geo-cir-m1-q04",
+            "alg-fun-m1-q03",
+            "alg-fun-m1-q05",
+            "alg-fun-m1-q06",
             "pct1-mcq-25",
             "pct2-mcq-15",
             "pct2-mcq-21",
@@ -127578,17 +127656,17 @@ window.ORBIT_CONFIG = {
             "tw1-mcq-13",
             "tw2-mcq-20",
             "tw2-mcq-08",
-            "sec-qa-m6-q10",
+            "ama1-mcq-05",
             "roh3-qa-22",
-            "sec-qa-m1-q01",
-            "sec-qa-m1-q02",
-            "sec-qa-m1-q13",
-            "sec-qa-m6-q11",
-            "sec-qa-m6-q13",
-            "sec-qa-m2-q04",
-            "sec-qa-m1-q04",
-            "sec-qa-m2-q18",
-            "sec-qa-m1-q25",
+            "ama1-mcq-06",
+            "ama1-mcq-08",
+            "nsx-dig-m1-q20",
+            "nsx-fac-m1-q04",
+            "nsx-fac-m1-q07",
+            "nsx-fac-m1-q08",
+            "ama1-mcq-09",
+            "mdr-drill-q08",
+            "mdr-drill-q09",
             "int2-mcq-10"
           ]
         },
@@ -144308,7 +144386,7 @@ window.ORBIT_CONFIG = {
     prompt: "Which option best summarises the paragraph?\nThe case for open data is usually made in the language of accountability, and the language is accurate but incomplete. Publication does make institutions answerable, and it makes them answerable to whoever is equipped to read what is published. Between an institution and a citizen there now stands a specialist, and the specialist is not accountable to anyone. The remedy is not less publication but an intermediary who is funded to be adversarial, and such intermediaries are expensive and unpopular with the institutions that would pay for them.",
     options: ["Open data has failed to increase the accountability of public institutions.", "Publishing data makes institutions answerable only to those able to interpret it, so accountability now depends on funded intermediaries, who are costly and resisted.", "Journalists should be subsidised by the state so that they can hold institutions to account.", "The language of accountability is used dishonestly by those who promote open data."],
     answer: 1,
-    explanation: "Key Concept: The paragraph grants the accountability claim, narrows it to those who can read the data, and then locates the remedy in a funded intermediary with a stated cost.\nStep-by-Step Solution: all three steps appear in option 2, in the paragraph’s own terms: answerable to whoever can interpret, depends on funded intermediaries, costly and unpopular. Option 1 denies the claim the paragraph grants, and option 4 imputes dishonesty the paragraph explicitly declines to find.",
+    explanation: "Key Concept: a summary has to carry the paragraph's qualification, not just its topic. The paragraph grants that publication makes institutions answerable, then narrows that to the readers who can interpret the data, then places the remedy in a funded intermediary and names its cost.\nStep-by-Step Solution: the key sentence tracks all three moves in the paragraph's own terms: answerable to those able to interpret, dependent on funded intermediaries, costly and resisted.\nExam Trap: denying that open data improved accountability contradicts the first sentence, which concedes it. Calling the language dishonest is an accusation the paragraph explicitly declines to make, since it calls the language accurate but incomplete.",
   };
 
   BANK["vx3-j1"] = {
@@ -144908,7 +144986,7 @@ window.ORBIT_CONFIG = {
     prompt: "Choose the pair that best completes the sentence.\nThe findings were ____ but not ____: the study was sound and nobody doubted it, yet the same result could not be produced a second time.",
     options: ["valid / reliable", "reliable / valid", "robust / applicable", "applicable / robust"],
     answer: 0,
-    explanation: "Key Concept: A study is valid when it measures what it claims to measure; it is reliable when repeated trials give the same result. The colon reports that the result did not recur, which is a failure of reliability, not of validity.\nStep-by-Step Solution: \"nobody doubted it\" removes the objection to validity, so the first gap must be valid; the second clause is about a second trial, which is reliability.",
+    explanation: "Key Concept: a study is valid when it measures what it claims to measure, and reliable when a repetition gives the same result.\nStep-by-Step Solution: 'nobody doubted it' removes any objection to validity, so the first gap is valid. The second clause reports that the result could not be produced a second time, which is a failure of reliability, so the second gap is reliable.\nExam Trap: 'reliable / valid' puts the pair the wrong way round and reads the colon backwards, treating the doubt-free first clause as a claim about consistency. 'robust / applicable' and 'applicable / robust' name properties the sentence never discusses, so they can be struck without weighing the two definitions.",
   };
 
   BANK["vx5-c03"] = {
@@ -145343,7 +145421,7 @@ window.ORBIT_CONFIG = {
     prompt: "Choose the pair that best completes the sentence.\nThe committee’s finding was ____ of the sample, but it was ____ in the press release, which presented it as a rule for every institution of that kind.",
     options: ["representative / overstated", "typical / understated", "descriptive / qualified", "indicative / provisional"],
     answer: 0,
-    explanation: "Key Concept: A finding representative of a sample is a fair statement about that sample. Overstated means claimed more broadly or strongly than the evidence supports.\nStep-by-Step Solution: the contrast is between the sample and \"every institution of that kind\", so the first gap must describe the finding's relation to its sample and the second must name the widening of the claim.",
+    explanation: "Key Concept: representative describes a finding that fairly stands for the sample it came from; overstated describes a claim put more strongly or more widely than the evidence allows.\nStep-by-Step Solution: the contrast runs between the sample and 'every institution of that kind', so the first gap must describe the finding's relation to its own sample and the second must name the widening. Representative and overstated are the only pair that does both.\nExam Trap: 'typical / understated' inverts the second half, since the press release widened the claim rather than narrowing it. 'descriptive / qualified' and 'indicative / provisional' both describe a properly cautious finding, which is the opposite of what the press release did.",
   };
 
   BANK["vx6-c05"] = {
@@ -146009,7 +146087,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The second is that a forecast is a claim about the world, and claims can be scored.\nB. Scoring is unpopular precisely because it makes the difference visible.\nC. Organisations that insist on the first and neglect the second are collecting promises.\nD. Two things distinguish a forecast from an opinion.\nE. The first is that it is made in advance, with a date attached.\nF. Only the first is routinely insisted upon.",
     answerText: "DEAFCB",
     traps: ["BEAFCD", "DEABCF", "DECFAB"],
-    explanation: "The trap is DCA (agreeing with an earlier draft): it puts the second distinction before the first, so B’s promised order is reversed.",
+    explanation: "Key Concept: a frame that promises two items, the two items in the promised order, then a narrowing and a consequence.\nStep-by-Step Solution: D announces the two distinctions. E supplies the first and A the second, signalled by 'The first is that' and 'The second is that'. F follows with 'Only the first', which reaches back to both. C then names the organisations that insist on the first and neglect the second, and B closes on why the second is neglected at all.\nExam Trap: BEAFCD opens on the consequence, so B arrives before the distinction it depends on and the paragraph ends on a definition. Putting A before E reverses the two items the frame promised, which no later sentence repairs.",
   };
 
   BANK["va1-j2"] = {
@@ -146018,7 +146096,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The text, on this view, is complete before anyone decides whether to act on it.\nB. Enforcement is therefore not a supplement to a rule; it is part of what the rule means.\nC. A rule that is only ever enforced against the careless will be obeyed by the careful and ignored otherwise.\nD. That assumption survives because the failures of unenforced rules are dispersed and attributed to individuals.\nE. Drafters often treat a rule’s text as the substance and its enforcement as a matter of will.\nF. This is why an unenforced rule does more harm than no rule: it teaches that rules are negotiable.",
     answerText: "EDABCF",
     traps: ["EFABCD", "ADEBCF", "EBADCF"],
-    explanation: "The trap is CEFDAB: it puts the consequence before the reasoning that produces it, leaving B dangling after D.",
+    explanation: "Key Concept: a stated assumption, the reason it survives, its effect, and a conclusion that redefines the rule.\nStep-by-Step Solution: E sets out what drafters assume, that text is substance and enforcement is will. A states that assumption plainly. D explains why it survives, because failures are dispersed and blamed on individuals. C gives the effect on behaviour, F the sharper verdict, and B the conclusion that enforcement is part of what a rule means.\nExam Trap: EFABCD moves the verdict ahead of the behaviour and reasoning that earn it, so 'does more harm than no rule' is asserted before anything has been shown. ADEBCF breaks the D-to-C chain by putting the effect of the assumption before the explanation of why it survives.",
   };
 
   BANK["va1-j3"] = {
@@ -146027,7 +146105,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The result is a literature in which every claim is cautious and no claim is useful.\nB. The incentive is not dishonest and it does not require anyone to intend the outcome.\nC. A hedged conclusion is harder to attack than a bold one.\nD. It follows from a series of individually defensible decisions.\nE. So the safest strategy for an author is to hedge, regardless of what the evidence supports.\nF. Reviewers reward conclusions that cannot be attacked.",
     answerText: "FCEBAD",
     traps: ["FCDBAE", "CFEBAD", "FCEDAB"],
-    explanation: "The trap is BCEDFA: it ends on the mechanism rather than on the outcome the paragraph has been building towards.",
+    explanation: "Key Concept: a causal chain, each sentence taking the previous one as its premise.\nStep-by-Step Solution: F states what reviewers reward. C says why, that a hedged conclusion is harder to attack. E draws the author's response, A the resulting literature, and B and D then insist that no bad intention was needed, since the outcome follows from individually defensible decisions.\nExam Trap: FCDBAE puts the diagnosis before the behaviour that produced it. CFEBAD opens on the reason rather than the fact it explains, so 'harder to attack' answers a question the paragraph has not yet asked.",
   };
 
   BANK["va1-j4"] = {
@@ -146036,7 +146114,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. Naming it as a decision is the first step towards arguing about it.\nB. Every regulatory regime depends on a line between what it will examine and what it will not.\nC. The point is that the line is a decision, and decisions can be revisited in a way that judgements about relevance rarely are.\nD. In practice the boundary is drawn by whichever authority has the power to draw it.\nE. The line is usually described as a matter of scientific judgement about relevance.\nF. This is not a criticism of any particular regime.",
     answerText: "BEDFCA",
     traps: ["BEDCFA", "BFDECA", "BEAFCD"],
-    explanation: "The trap is BDAECF: it separates C from the claim it protects, so the disclaimer arrives after the accusation it was meant to soften.",
+    explanation: "Key Concept: a claim, the way it is usually described, what actually happens, a disclaimer, the point being made, and what follows from it.\nStep-by-Step Solution: B introduces the line every regime needs. E gives the standard description of it as scientific judgement, D the practice, and F the disclaimer that this is not an attack on any regime. C then makes the real point, that the line is a decision, and A says why that matters.\nExam Trap: BEDCFA puts the point before the disclaimer, so the paragraph sounds accusatory just before it denies being so. BFDECA puts the disclaimer before the practice it excuses, which leaves it defending nothing.",
   };
 
   BANK["va1-j5"] = {
@@ -146045,7 +146123,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The difficulty is not statistical; it is that the useful question and the available answer are different questions.\nB. Whether it works for this patient depends on which part of the distribution they are in.\nC. Medicine is unusual in how often it must act on that kind of information anyway.\nD. This is why the most careful clinicians ask for the trial that resembles their patient rather than the largest trial.\nE. Averages are useful precisely because they discard the distribution.\nF. A patient told that a treatment works for most people has been told something true and unhelpful.",
     answerText: "EFBCAD",
     traps: ["EABCFD", "CFBEAD", "EFBDAC"],
-    explanation: "The trap is ABDCFE: it puts the remedy before the difficulty it answers, so the paragraph prescribes before it diagnoses.",
+    explanation: "Key Concept: a general claim about averages, its consequence for a patient, and the diagnosis of why the advice is unhelpful.\nStep-by-Step Solution: E says what averages are for, discarding the distribution. F turns that into the patient's position, B makes the dependence on the distribution explicit, and A names the real difficulty, that the useful question and the available answer differ. C notes that medicine must act anyway, and D closes on what careful clinicians therefore ask for.\nExam Trap: EFBDAC puts the remedy before the difficulty it answers. EABCFD states the difficulty before the average it is a difficulty with, so the contrast has no second term to work against.",
   };
 
   BANK["va2-a1"] = {
