@@ -466,6 +466,13 @@ def _surface_ids():
     """
     out = []
     out.append(("six QA sectionals (sec-qa-mock-01..06)", sec, "qa"))
+    # Each of the six on its own, as well as pooled. The pooled line is what the
+    # subject-mix gate below reads, and a pooled figure cannot fail for a reason
+    # any single paper is responsible for: five papers can sit under the real
+    # hard share while the sixth carries the average over the line.
+    for k in sorted({q.split("-")[2][:2] for q in sec}):
+        ids = [q for q in sec if q.split("-")[2][:2] == k]
+        out.append((f"QA sectional {k}", ids, "qa"))
 
     for t in db["topics"]:
         if str(t.get("id", "")).startswith("indore-sa-"):
@@ -560,16 +567,40 @@ def _varc_sectionals():
 
 
 def _measure(ids, section):
-    """Subject mix (QA only), median rigor and hard share for one surface."""
+    """Subject mix (QA only), median rigor and hard share for one surface.
+
+    The data caselet is dropped from every QA surface, on both sides. Its
+    numbers live in a drawn table that `rigor()` cannot read, so leaving it in
+    compares a table on one side against a paragraph on the other -- and it
+    holds down any paper that carries one, which is why full mock 09 measured a
+    point under the real papers here while measuring at or above them under
+    tools/indore_rigor_gate.py. The caselet is still gated by that file's key
+    verifier, which re-derives its keys from the exhibit as printed.
+    """
     src = varc_bank if section == "varc" else bank
+    if section == "qa":
+        ids = [q for q in ids
+               if canon(src[q]["topic"]) != "Modern Maths"
+               or "data" not in str(src[q]["topic"]).lower()]
     rig = [RS.rigor(src[q], section) for q in ids]
-    hard = sum(1 for q in ids if RS.is_hard(RS.hardness_label(src[q], section)))
+    # Counted off `rig`, not off `ids`. The first version counted `hard` over the
+    # unfiltered list while `n` came from the filtered one, so every QA surface
+    # that carried a data caselet reported a hard share divided by the wrong
+    # denominator -- a fallback measure that made papers look weaker than they
+    # were, which is the direction that gets a real defect papered over.
+    hard = sum(1 for r in rig if r >= RS.HARD_CUT.get(section, 9))
     fam = collections.Counter(canon(src[q]["topic"]) for q in ids)
     return dict(n=len(ids), rig=statistics.median(rig), hard=hard / len(ids), fam=fam)
 
 
 def check() -> int:
-    recent_ids = [q for p in ind if p['id'][-4:] in TARGET_YEARS for q in ids_of(p, 'qa')]
+    # Both sides of the comparison drop the data caselet. The real papers carry
+    # one too, and `rigor()` cannot read a drawn table, so leaving it in on the
+    # real side while dropping it from ours compared a table against a paragraph
+    # -- and made the target look harder than the text it is measured from.
+    recent_ids = [q for p in ind if p['id'][-4:] in TARGET_YEARS
+                  for q in ids_of(p, 'qa')
+                  if "data" not in str(bank[q].get("topic") or "").lower()]
     target = collections.Counter(canon(bank[q]['topic']) for q in recent_ids)
     n_target = sum(target.values())
     target_rig = statistics.median(RS.rigor(bank[q], 'qa') for q in recent_ids)
@@ -672,9 +703,33 @@ def check() -> int:
                     f"({surplus:+.0%}, allowed +{VARC_VOCAB_TOLERANCE:.0%})")
             continue
 
-        if m["rig"] < RIGOR_FLOOR:
+        # ---- held against the real papers themselves ------------------------ #
+        # RIGOR_FLOOR (7.0) and HARD_FLOOR (15%) are floors measured against the
+        # real papers' *pooled* figures, and the pooled figures flatter a paper
+        # that is thin: the six sectionals pooled to a median of 8.0 while five
+        # of the six papers were individually at or below the real mean, because
+        # one strong paper carried the average. The user asked for these to be
+        # at Indore level, so each surface is now compared to the real papers
+        # rather than to a floor under them.
+        #
+        # Two tolerances, both sized to the question count:
+        #  * median rigor is compared exactly. A 15-item paper has a median an
+        #    item wide, so it can sit half a point either side and still be
+        #    indistinguishable; a full point below is a real shortfall.
+        #  * the hard share is compared with half an item of slack, because one
+        #    item is 100/15 = 6.7 points in an SA sectional and 3.3 in a 30-item
+        #    one. Demanding an exact share at that size trades a real defect for
+        #    a rounding artefact.
+        slack = 0.5 / m["n"]
+        if m["rig"] < target_rig - 0.5:
             problems.append(
-                f"{name}: median rigor {m['rig']:.1f} against a floor of {RIGOR_FLOOR:.1f}")
+                f"{name}: median rigor {m['rig']:.1f} against the real papers' "
+                f"{target_rig:.1f} (allowed half a point)")
+        if m["hard"] < target_hard - slack:
+            problems.append(
+                f"{name}: {m['hard']:.0%} hard ({round(m['hard'] * m['n'])}/"
+                f"{m['n']}) against the real papers' {target_hard:.0%} "
+                f"(allowed half an item of slack)")
 
     print()
     if problems:

@@ -19,6 +19,7 @@ from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import sa_papers  # noqa: E402
 
@@ -426,6 +427,15 @@ def main():
     checked = 0
     per_family = {}
 
+    # Items that tools/raise_standard.py owns the wording AND the question of.
+    # For those, recomputing from the recipe's arguments is the wrong check: the
+    # recipe no longer describes the question being asked, because the item was
+    # replaced outright. The recipe route would flag a correct key as drift,
+    # which is exactly what happened to sa-p4-q14 and sa-p5-q02. For these the
+    # key is cross-checked against raise_standard's own two-route build instead.
+    import raise_standard as _rs
+    owned = {i["id"]: i for i in _rs.build_all()}
+
     for pi in range(len(sa_papers.PAPERS)):
         idx = 0
         for fi, fns in enumerate([fns for _, fns in sa_recipes.FAMILIES]):
@@ -442,6 +452,13 @@ def main():
                     fails.append(f"{qid}: missing from the bank")
                     continue
                 stored = item["answerText"]
+                if qid in owned:
+                    # raise_standard derived this key two independent ways; the
+                    # two must agree with each other and with the bank.
+                    want = owned[qid]["answerText"]
+                    if str(want) != str(stored):
+                        fails.append(f"{qid}: bank {stored}, raise_standard {want}")
+                    continue
                 try:
                     if name == "mm_matrix_power":
                         want = r_matrix_power(args[0], args[2])
