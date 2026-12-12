@@ -103,10 +103,10 @@ Pooled 2022-2026: **median rigor 8.0, hard share 24% of 225 questions**.
 | Arithmetic share | 14% | 15% | close |
 | Number System share | 8% | 8% | close |
 | Algebra share | 29% | 30% | close |
-| Geometry share | 17% | 17% | close |
-| Modern Maths share | 31% | 31% | close |
+| Geometry share | 17% | 16% | close |
+| Modern Maths share | 31% | 32% | close |
 | Median rigor | 8.0 | 8.0 | at or above |
-| Hard share | 24% | 28% | at or above |
+| Hard share | 24% | 26% | at or above |
 
 No gap is open: every subject share is inside ±12% of the real mix and the
 difficulty is at or above the real papers'. That is what these six papers were

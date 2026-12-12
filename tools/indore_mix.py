@@ -771,11 +771,26 @@ PAPER_META = {
         "The second broad paper, drawn from the same measured distribution as "
         "the first so that two attempts measure different questions of the same "
         "paper."),
+    7: ("Sectional QA 07 — Mixed with a Caselet",
+        "Five data-interpretation questions on a printed table, then twenty-five "
+        "standalone items in the real paper's subject mix. The caselet comes "
+        "first, which is a harder rehearsal than the real paper's placement."),
+    8: ("Sectional QA 08 — Mixed with a Caselet",
+        "A second table asking different devices — value, utilisation and a "
+        "weighted average over what is left — then twenty-five standalone "
+        "items, none of them a repeat of paper 07's."),
 }
+# Papers 1-6 are assembled here from the three sources described above. Papers
+# 7 and 8 are authored whole in `tools/indore_mocks/sectional_07_08.py`, because
+# each carries a data-interpretation caselet whose table is drawn by
+# `tools/di_tables/extract.py`; there is nothing to select, so they are taken
+# from their own builder rather than mixed from the bank.
+CASELET_PAPERS = (7, 8)
 SECTIONAL_GROUP = {
     "group": "Sectional Mocks",
-    "blurb": "Six full-length sectionals: 30 MCQs, 40 minutes each, "
-             "IIM Indore level, +4 / −1.",
+    "blurb": "Eight full-length sectionals: 30 MCQs, 40 minutes each, "
+             "IIM Indore level, +4 / −1. The last two carry a five-question "
+             "data-interpretation caselet, as the real paper's MCQ block does.",
     "subtopicGroup": "Full QA Sectionals",
 }
 DURATION_MIN = 40
@@ -861,8 +876,75 @@ def papers(chosen=None, data=None):
     return out
 
 
+def caseless_papers():
+    """Papers 7 and 8, in the same published shape as the mixed six."""
+    from indore_mocks.sectional_07_08 import build_paper_7, build_paper_8
+    out = {}
+    for n, build in ((7, build_paper_7), (8, build_paper_8)):
+        items = []
+        for stock in build():
+            i = len(items) + 1
+            qid = f"sec-qa-m{n}-q{i:02d}"
+            assert stock["id"] == qid, (stock["id"], qid)
+            item = {
+                "id": qid,
+                "topic": stock["topic"],
+                "qtype": "mcq",
+                "prompt": stock["prompt"],
+                "options": list(stock["options"]),
+                "answer": stock["answer"],
+                "explanation": stock["explanation"],
+                "section": "QA",
+                "difficulty": stock.get("difficulty", "exam-plus"),
+                "tags": [stock["topic"]],
+                "shortcut": stock["shortcut"],
+                "trap": stock["trap"],
+            }
+            if stock.get("passage"):
+                item["passage"] = stock["passage"]
+            if stock.get("figures"):
+                item["figures"] = stock["figures"]
+            items.append(item)
+        assert len(items) == PAPER_SIZE, (n, len(items))
+        title, note = PAPER_META[n]
+        qids = [it["id"] for it in items]
+        out[n] = {
+            "set": {
+                "id": f"sec-qa-mock-{n:02d}",
+                "kind": "sectional",
+                "title": title,
+                "subject": "QA",
+                "category": "QA",
+                "subcategory": "Mixed",
+                "subtopicGroup": SECTIONAL_GROUP["subtopicGroup"],
+                "durationMin": DURATION_MIN,
+                "questionCount": PAPER_SIZE,
+                "correct": 4,
+                "negative": 1,
+                "negativeSA": 0,
+                "locked": False,
+                "note": note,
+                "difficulty": "Sectional · IIM Indore level · MCQ only",
+                "sections": [{
+                    "key": "main",
+                    "short": "QA",
+                    "label": title,
+                    "qtype": "mcq",
+                    "count": PAPER_SIZE,
+                    "durationMin": DURATION_MIN,
+                    "questionIds": qids,
+                }],
+                "stream": "QA",
+            },
+            "items": items,
+        }
+    return out
+
+
 def payload(chosen=None, data=None):
-    return {"group": SECTIONAL_GROUP, "papers": papers(chosen, data)}
+    pl = papers(chosen, data)
+    pl.update(caseless_papers())
+    return {"group": SECTIONAL_GROUP, "papers": pl}
 
 
 # --------------------------------------------------------------------------- #
@@ -922,6 +1004,16 @@ def validate(pl):
                 errs.append(f"{it['id']}: same four options as {options[ok]}")
             if ok is not None:
                 options.setdefault(ok, it["id"])
+        if n in CASELET_PAPERS:
+            # The caselet papers are authored with the key first. Rotate by a
+            # shift fixed off the question id, exactly as the archive's own
+            # builder does, so the key does not sit in one slot all paper; the
+            # key's text is carried across and its new position recorded.
+            for it in items:
+                shift = sum(ord(c) for c in it["id"]) % 4
+                key_text = it["options"][it["answer"]]
+                it["options"] = it["options"][shift:] + it["options"][:shift]
+                it["answer"] = it["options"].index(key_text)
         slots = [it["answer"] for it in items]
         if max(slots.count(k) for k in range(4)) > PAPER_SIZE * 0.4:
             errs.append(f"paper {n}: answer positions unbalanced {slots}")

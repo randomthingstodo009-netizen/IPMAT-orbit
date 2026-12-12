@@ -224,12 +224,12 @@ setTimeout(()=>{
   const cardText=mockBody.querySelector('.mx-card-section').textContent.replace(/\s+/g,' ');
   console.log('   card:', cardText.slice(0,150));
   ok('card announces the SA block', /short-answer block/i.test(cardText), cardText.slice(0,150));
-  // Switching to MCQ must show exactly the six sectional papers, and they must
+  // Switching to MCQ must show exactly the eight sectional papers, and they must
   // be startable from here — this is the regression that shipped in PR #40.
   const mcqTab=[...mockBody.querySelectorAll('.mx-block-tab')].find(b=>/MCQ/.test(b.textContent));
   mcqTab.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   const mcqCards=[...mockBody.querySelectorAll('.mx-card')].filter(c=>/Sectional QA 0\d/.test(c.textContent));
-  ok('the MCQ block lists the six sectionals', mcqCards.length===6, String(mcqCards.length));
+  ok('the MCQ block lists the eight sectionals', mcqCards.length===8, String(mcqCards.length));
   ok('each MCQ card offers Start paper',
      mcqCards.length>0 && mcqCards.every(c=>[...c.querySelectorAll('button')].some(b=>/Start paper/.test(b.textContent))));
   ok('MCQ cards are 30 questions at 40 minutes',
