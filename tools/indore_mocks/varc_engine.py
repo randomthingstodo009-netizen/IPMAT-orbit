@@ -1244,6 +1244,12 @@ def _set_for(paper: int):
         # carries the way set D carries its filler.
         return (E5.RC_E, [E5.FILLER_E], E5.ERROR_E, E5.COMPLETION_E, E5.MULTI_E,
                 E5.JUMBLES_E, E5.PHRASAL_E, E5.IDIOMS_E, [])
+    if paper == 8:
+        import varc_set_f as F6
+        # Set F, written whole for the sixth paper: two passages of six, so no
+        # extra-RC block and no bolt-on completion.
+        return (F6.RC_F1 + F6.RC_F2, [F6.FILLER_F], F6.ERROR_F, F6.COMPLETION_F,
+                F6.MULTI_F, F6.JUMBLES_F, F6.PHRASAL_F, F6.IDIOMS_F, [])
     if paper == 3:
         import varc_set_c as C
         return (C.RC_C + RCX.extra_rc(3), C.VOCAB_C, C.ERROR_C,
@@ -1272,6 +1278,10 @@ def _conversation_for(paper: int):
         import varc_set_e as E5
         return [dict(q, passage=E5.CONVERSATION_E)
                 for q in E5.CONVERSATION_QUESTIONS_E]
+    if paper == 8:
+        import varc_set_f as F6
+        return [dict(q, passage=F6.CONVERSATION_F)
+                for q in F6.CONVERSATION_QUESTIONS_F]
     import varc_conversation as CONV
     return CONV.conversation_nodes(paper)[1]
 

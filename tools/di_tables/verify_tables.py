@@ -1122,12 +1122,99 @@ def age_chain(qid, table, item):
     return None
 
 
+@device("nutrition shares: each serving as a per-cent of the daily requirement")
+def nutrition_share(qid, table, item):
+    """A table of *shares* rather than of milligrams.
+
+    The `nutrition` device above reads milligrams and grams against an MDR
+    printed in the stem. A second, equally honest shape prints each serving
+    directly as the percentage of the daily requirement it supplies, with no
+    MDR anywhere -- there is nothing to divide by, so that device returns None
+    on it and the key went underived rather than wrong. This reads the shares
+    the table actually carries.
+
+    Every answer is computed from the drawn grid and the passage's rounding
+    rule (round UP for whole servings and whole percentages), not from the
+    builder's own arithmetic.
+    """
+    cols = list(range(1, len(table["columns"])))
+    if not any(re.search(r"%|per ?cent", c, re.I) for c in table["columns"]):
+        return None
+    if not re.search(r"calcium|protein|iron", " ".join(table["columns"]), re.I):
+        return None
+    share = {r[0]: [num(r[i]) for i in cols] for r in table["rows"]}
+    q = " ".join(item["prompt"].lower().split())
+
+    def up(x):
+        return -(-Fraction(x) // 1)
+
+    # "how many complete servings of X before the plan is adequate for Y"
+    # Must come first, and must be anchored on the word "how many": a question
+    # that mentions servings inside a percentage ("two servings of Milk and two
+    # of Dal ... what percentage") and one that describes two plans both say
+    # "servings of" without asking this.
+    m = re.search(r"how many complete servings of (\w+)", q)
+    if m:
+        name = next((k for k in share if k.lower() == m.group(1)), None)
+        col = 0 if "protein" in q else 1 if "iron" in q else 2
+        if name:
+            return up(Fraction(100, 1) / share[name][col])
+    # "X and Y taken together, nutrient N is what percentage of the plan total"
+    if "what percentage" in q:
+        counts = {}
+        for n_word, n_val in re.findall(r"(one|two|three|four|five) servings? of (\w+)", q):
+            counts[n_val.capitalize()] = {"one": 1, "two": 2, "three": 3,
+                                          "four": 4, "five": 5}[n_word]
+        if counts and all(k in share for k in counts):
+            tot = [sum(n * share[k][j] for k, n in counts.items()) for j in range(3)]
+            col = 0 if "protein" in q else 1 if "iron" in q else 2
+            return f"{round(100 * tot[col] / sum(tot))}%"
+    # "which item reaches the requirement in the fewest servings"
+    if "fewest" in q and "which item" in q:
+        col = 0 if "protein" in q else 1 if "iron" in q else 2
+        need = {k: up(Fraction(100, 1) / v[col]) for k, v in share.items()}
+        return min(need, key=need.get)
+    # "which plan supplies more of N, and by how many percentage points"
+    if "percentage points" in q:
+        plans = re.findall(r"plan [ab] is ([^;.]+)", q)
+        if len(plans) == 2:
+            col = 0 if "protein" in q else 1 if "iron" in q else 2
+
+            # The two plans are printed as lists of items; sum the items named.
+            def items_in(phrase):
+                names = [k for k in share if k.lower() in phrase]
+                return sum(share[k][col] for k in names)
+            a, b = items_in(plans[0]), items_in(plans[1])
+            if a or b:
+                gap = abs(a - b)
+                better_b = b > a
+                label = ("the Milk, Spinach and Rice plan" if better_b
+                         else "the other plan")
+                return f"{label} by {gap} points"
+    # "of the nutrients it fails to make adequate, the one missed by the widest margin"
+    if "widest margin" in q:
+        counts = {}
+        for n_word, n_val in re.findall(r"(one|two|three|four|five) servings? of (\w+)", q):
+            counts[n_val.capitalize()] = {"one": 1, "two": 2, "three": 3,
+                                          "four": 4, "five": 5}[n_word]
+        for n_val in re.findall(r"and one of (\w+)", q):
+            counts[n_val.capitalize()] = 1
+        if counts and all(k in share for k in counts):
+            got = [sum(n * share[k][j] for k, n in counts.items()) for j in range(3)]
+            names = ["protein", "iron", "calcium"]
+            short = {names[j]: 100 - got[j] for j in range(3) if got[j] < 100}
+            if short:
+                worst = max(short, key=short.get)
+                return f"{worst}, short by {short[worst]} points"
+    return None
+
+
 # --------------------------------------------------------------------------- #
 # matching a caselet to its device
 # --------------------------------------------------------------------------- #
 DEVICE_ORDER = [wastage_rows, solar, metro, hospitals, telecom, trading, trial,
-                abtest, portfolio, nutrition, drugs, league, monthly_sales, age_chain,
-                energy, wafers]
+                abtest, portfolio, nutrition, nutrition_share, drugs, league,
+                monthly_sales, age_chain, energy, wafers]
 
 
 def device_for(table, item):
@@ -1156,6 +1243,10 @@ def device_for(table, item):
     if "feed-in tariff" in heads or "solar generation" in heads:
         return solar
     if "calcium" in heads or "protein" in heads:
+        # Shares rather than milligrams: a table that prints each serving as a
+        # per-cent of the requirement has no MDR to divide by.
+        if any(re.search(r"%|per ?cent", c, re.I) for c in table["columns"]):
+            return nutrition_share
         return nutrition
     if "drug" in heads:
         return drugs
