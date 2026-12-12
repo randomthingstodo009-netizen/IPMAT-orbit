@@ -413,6 +413,16 @@ jobs:
       - name: Typed verbal questions are marked like the papers mark them
         run: node tools/varc_sectional_probe.js
 
+      # The rule itself, asked directly on each kind of paper rather than
+      # inferred from one marking bar. The two kinds of section that hold typed
+      # questions declare different things -- a quant short-answer section says
+      # qtype 'sa' and exempts, a verbal section says 'mixed' and does not -- and
+      # a key-name rule gets the SA sectionals wrong the way a key-name rule
+      # already did. This also checks that the copy inlined into the built page
+      # is the only one, and that the smoke test's own score model agrees.
+      - name: The typed-answer marking rule holds on every kind of paper
+        run: node tools/typed_marking_probe.js
+
       # The motion layer is opt-in by data attribute, so the thing most likely
       # to go wrong is not how a card tilts but where the effects reach. This
       # probe opens a real paper and asserts that nothing inside the runner

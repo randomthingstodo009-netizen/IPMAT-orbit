@@ -291,18 +291,32 @@ window.initOrbitMocks = function (deps) {
      question (five typed in every paper since 2023) and it carries -1. The app
      had it reading `negativeSA`, which is 0 for Indore, so five questions of
      every paper were scored +4/0 -- a candidate could type five orderings and
-     pay nothing for being wrong on all five. The written pattern is on the
-     paper (`patternFor(paper)`), and a typed item outside a quant short-answer
-     section is penalised.
-     `paper` may be missing where a caller only has the item; the caller then
-     passes the section key instead. */
+     pay nothing for being wrong on all five.
+
+     The test is the section's own `qtype`, not its key name. A quant
+     short-answer section declares 'sa' (the 'QA (SA)' block of a full mock, the
+     single 'main' section of an SA sectional); a section holding typed verbal
+     questions declares 'mixed' (the VARC block of a full mock, every VARC
+     sectional). Key names were the first attempt and they were wrong in both
+     directions: an SA sectional calls its section 'main', so a key-name rule
+     removed the exemption from six QC papers that do not have one.
+     `index.html` carries a copy of this function for the pre-app shell; change
+     both, and tools/typed_marking_probe.js checks them against each other. */
   function typedIsFree(paper, sectionKey) {
-    if (!paper) return sectionKey ? String(sectionKey).startsWith('qa-sa') : true;
-    const sec = sectionKey || (session && paper.sections && paper.sections[session.currentSection]
-      ? paper.sections[session.currentSection].key : '');
-    // A practice set run inside the exam shell has no pattern; its own sections
-    // decide, and the sectionals' typed items are quant items.
-    return !sec || String(sec).startsWith('qa-sa');
+    const secs = (paper && paper.sections) || [];
+    let sec = null;
+    if (sectionKey) {
+      sec = secs.find(s => s.key === sectionKey) || null;
+    } else if (session && secs[session.currentSection]) {
+      sec = secs[session.currentSection];
+    }
+    if (!sec) {
+      // No section to read (a caller holding only an item): fall back to the
+      // older behaviour, which is to exempt the typed answer rather than
+      // penalise a quant item that the section might have exempted.
+      return true;
+    }
+    return String(sec.qtype || '') === 'sa';
   }
   function patternFor(paper) {
     if (paper.practiceId) {
@@ -3191,6 +3205,10 @@ window.initOrbitMocks = function (deps) {
     // The Mock card and the section tabs both land here. Passing nothing
     // opens the three-row menu: Full Length / Sectional / Previous Year.
     openCatalogue: (format) => { reviewFilter = 'all'; renderCatalogue(format || null); },
+    // Exposed so tools/typed_marking_probe.js can ask the shipped rule what a
+    // typed answer is worth on each kind of paper, rather than inferring it
+    // from a screenshot of a marking bar.
+    typedMarking: typedIsFree,
     openSectionalCatalogue: (stream) => { reviewFilter = 'all'; renderCatalogue('section', stream); },
     openPractice: (stream) => { reviewFilter = 'all'; renderPracticeCatalogue(stream || 'QA', null); },
     resumeIfAny: () => { const s = loadSession(); if (s && !s.finished) resumeSession(s); }
