@@ -38,6 +38,7 @@ WHOLE_SECTION_GROUPS = {
     "Sectional Mocks",                    # six 30-question QA sectionals
     "IPMAT Indore VARC — Exam Standard",  # five 45-question VARC papers
     "VARC Sectionals — Starter",          # six 45-question VARC papers
+    "IPMAT Indore VARC — 2025–26 pattern",  # two 45-question VARC papers
 }
 
 

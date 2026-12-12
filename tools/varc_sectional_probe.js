@@ -109,13 +109,21 @@ async function main() {
     { name: 'IPMAT Indore VARC \u2014 Exam Standard', papers: 5, rcPerPaper: 12, readings: 2 },
     { name: 'VARC Easy Practice \u2014 Warm-up', papers: 1, rcPerPaper: 12, readings: 2 },
     { name: 'VARC Sectionals \u2014 Starter', papers: 6, rcPerPaper: 18, readings: 3 },
+    // The two papers built to the 2025-26 composition. Same 45 slots and the
+    // same two readings of six, but a different verbal mix inside those slots,
+    // so they are gated by tools/verify_varc_latest.py against the real papers
+    // rather than by the MIX_GATE below, which describes the older profile.
+    { name: 'IPMAT Indore VARC \u2014 2025\u201326 pattern', papers: 2, rcPerPaper: 12, readings: 2 },
   ];
 
   /* ---- 1. merged into the app ---------------------------------------- */
   check('the sectional module loaded', !!w.ORBIT_VARC_SECTIONAL);
-  check('twelve papers are registered: five exam-standard, one warm-up and six starter',
-    report.papers === 12, String(report.papers));
-  check('the file contributed every question', report.questions >= 540, String(report.questions));
+  check('fourteen papers are registered: five exam-standard, one warm-up, six starter and two on the 2025-26 pattern',
+    report.papers + ((w.ORBIT_VARC_LATEST || {}).papers || 0) === 14,
+    String(report.papers) + '+' + String((w.ORBIT_VARC_LATEST || {}).papers));
+  check('the file contributed every question',
+    report.questions + ((w.ORBIT_VARC_LATEST || {}).questions || 0) >= 630,
+    String(report.questions) + '+' + String((w.ORBIT_VARC_LATEST || {}).questions));
 
   const stream = (DATA.practice || []).find((p) => p.stream === 'VARC');
   const group = stream && (stream.groups || []).find((g) => g.group === 'IPMAT Indore VARC \u2014 Exam Standard');
@@ -272,6 +280,12 @@ async function main() {
     const t = {};
     ids.forEach((qid) => { const topic = (DATA.bank[qid] || {}).topic || '?'; t[topic] = (t[topic] || 0) + 1; });
     if (it.mix === 'easy') { legacy.push(it.id + ' [' + ids.length + ']'); return; }
+    // The 2025-26 papers are gated on composition by tools/verify_varc_latest.py
+    // against the real 2025 and 2026 papers. MIX_GATE below encodes the profile
+    // of the previous five papers (four idioms, five confusing words, and so
+    // on), which the current paper does not carry; applying it here would fail
+    // a paper for matching the latest paper instead of the previous one.
+    if (it.pattern === 'indore-2026') return;
     Object.keys(MIX_GATE).forEach((block) => {
       if ((t[block] || 0) < MIX_GATE[block]) {
         mixFails.push(it.id + ': ' + block + ' ' + (t[block] || 0) + '<' + MIX_GATE[block]);

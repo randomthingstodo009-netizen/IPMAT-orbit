@@ -38,6 +38,7 @@ const WHOLE_SECTION_GROUPS = [
   'IPMAT Indore VARC \u2014 Exam Standard',      // five 45-question VARC papers
   'VARC Sectionals \u2014 Starter',              // six 45-question VARC papers
   'VARC Easy Practice \u2014 Warm-up',           // one 45-question VARC paper
+  'IPMAT Indore VARC \u2014 2025\u201326 pattern', // two 45-question VARC papers
 ];
 
 function boot() {

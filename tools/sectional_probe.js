@@ -147,7 +147,7 @@ setTimeout(()=>{
   // +4/-1: the argument work the paper spreads across the verbal section, but
   // drilled as its own product because twenty arguments in one sitting is a
   // different exercise from a mixed paper.
-  ok('VARC shows three topic areas plus nine shelves', varcTiles.length===12, varcAreas);
+  ok('VARC shows three topic areas plus ten shelves', varcTiles.length===13, varcAreas);
   ok('the RC block shelf is first, Advanced RC second, the rest after',
      varcAreas[0]==='Reading Comprehension \u2014 12-Question Exam Blocks' &&
      varcAreas[1]==='Advanced RC' &&
@@ -155,7 +155,8 @@ setTimeout(()=>{
       'IPMAT Indore VARC \u2014 Exam Standard','VARC Easy Practice \u2014 Warm-up',
       'VARC Sectionals \u2014 Starter','Cloze Passages',
       'Fill in the Blanks','Para Jumbles (typed)',
-      'Critical Reasoning (exam sets)'].every(a=>varcAreas.includes(a)),
+      'Critical Reasoning (exam sets)',
+      'IPMAT Indore VARC \u2014 2025\u201326 pattern'].every(a=>varcAreas.includes(a)),
      varcAreas);
   ok('the retired Reading comprehension shelf is gone', !varcAreas.includes('Reading comprehension'), varcAreas);
   ok('VARC topic areas are the named ones',
