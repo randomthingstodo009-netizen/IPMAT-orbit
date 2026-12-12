@@ -81,6 +81,20 @@ PAPERS[6] = {
     ),
 }
 
+PAPERS[7] = {
+    "id": "indore-exam-09",
+    "title": "IPMAT Indore Pattern \u2014 Exam Mock 07",
+    "subtitle": (
+        "The fifth paper, and the one drafted against a coaching mock as well as "
+        "the real papers: the 2026 area spread at a harder grade. An "
+        "output-and-cost caselet closes the quant MCQs, the short answers carry "
+        "hard items against the published paper's none, and the verbal section "
+        "keeps the 2026 block split with 12 reading, a six-question "
+        "conversation, 7 sentence completions, 6 word items, 5 error "
+        "corrections, 4 completions and 5 typed jumbles."
+    ),
+}
+
 # Papers 01 and 02 are retired. Every one of the five mocks has to print its own
 # questions — a candidate who sits two of them must not meet the same item
 # twice — and there are only three complete verbal sets (A, B, C) written. The
@@ -254,7 +268,17 @@ def build_items(paper: int, avoid=None):
     and produce a genuinely new stem instead of the whole paper being refused
     once the last collision is found.
     """
-    qa = qa_engine.build_qa(paper, avoid=avoid)
+    # Paper 7 is authored rather than dealt. The generator stock cannot fill a
+    # fifth paper without reprinting the first four, which is the overlap the
+    # clone gate exists to catch, so its forty-five quant items are written out
+    # in mock07_qa.py. Everything downstream -- balancing, validation, the
+    # record, the gates -- is the same code path, so the authored half gets no
+    # exemption from any check.
+    if paper == 7:
+        import mock07_qa
+        qa = mock07_qa.short_answers() + mock07_qa.multiple_choice()
+    else:
+        qa = qa_engine.build_qa(paper, avoid=avoid)
     varc = varc_engine.build_varc(paper)
     # Do this BEFORE anything rotates the options.
     name_options_instead_of_letters(varc)
@@ -394,6 +418,12 @@ def _arrangement_text(items):
     n = sum(1 for i in items if i["topic"].startswith("Logical Reasoning"))
     if not n:
         return ""
+    if n == 1:
+        # The singular read used to print "The last 1 share a single floor
+        # grid, so a wrong reading costs all 1", which is what a template built
+        # for a three-question set says when the set is one question long.
+        return ("The closing question is a single floor grid, so a wrong "
+                "reading costs the whole item. ")
     return (f"The last {n} share a single floor grid, so a wrong reading costs "
             f"all {n}. ")
 
@@ -426,6 +456,40 @@ def _varc_text(items):
         if n:
             labels.append(f"{n} {verb}")
     return _join(labels) if labels else "vocabulary"
+
+
+def _varc_note(varc):
+    """The verbal-shape note, counted from the items actually built.
+
+    Typed prose drifted away from the items in every paper it appeared in, so
+    this sentence is assembled from the section itself and cannot.
+    """
+    from collections import Counter
+    c = Counter(i["topic"] for i in varc if i.get("topic"))
+    rc = c.get("Reading Comprehension", 0)
+    passages = {i.get("passage") for i in varc
+                if i["topic"] == "Reading Comprehension"}
+    npassages = len(passages)
+    per = rc // npassages if npassages else 0
+    words = (c.get("Phrasal Verbs", 0) + c.get("Idioms", 0))
+    if npassages == 1:
+        rc_phrase = f"{rc} reading questions on one passage"
+    elif per * npassages == rc:
+        rc_phrase = (f"{rc} reading questions in {npassages} passages of {per}")
+    else:
+        rc_phrase = f"{rc} reading questions across {npassages} passages"
+    parts = [
+        rc_phrase,
+        f"{c.get('Conversation Analysis', 0)} conversation-analysis questions "
+        f"on one transcript",
+        f"{c.get('Sentence Completion', 0)} sentence completions",
+        f"{words} word items ({c.get('Phrasal Verbs', 0)} phrasal verbs and "
+        f"{c.get('Idioms', 0)} idioms)",
+        f"{c.get('Error Correction', 0)} error corrections",
+        f"{c.get('Paragraph Completion', 0)} paragraph completions",
+        f"{c.get('Para Jumbles', 0)} typed paragraph jumbles",
+    ]
+    return "Verbal Ability follows the 2026 block split: " + _join(parts) + "."
 
 
 def build_record(paper: int, items):
@@ -467,11 +531,13 @@ def build_record(paper: int, items):
             "The five data-interpretation questions are the last five of the MCQ "
             "section: table read-offs with one stated rounding rule, exactly as "
             "in 2026, and deliberately easier than the standalone questions.",
-            "Verbal Ability follows the 2025-26 block split: reading "
-            "comprehension 18 (three passages of six), vocabulary 12 (six "
-            "double-or-triple-blank fillers, three phrasal verbs, three idioms), "
-            "error correction 5, paragraph completion 5, and five typed "
-            "paragraph jumbles last.",
+            # This note was typed, and it was wrong in every one of the five
+            # papers: it said "reading comprehension 18 (three passages of six)"
+            # and "paragraph completion 5" while every paper prints 12 reading
+            # questions in two passages and 4 completions. It was invisible for
+            # the same reason the blueprint drift was -- nothing generated it,
+            # so nothing could disagree with it. It is now built from the items.
+            _varc_note(varc),
             "Every key was computed by a script, and every explanation repeats the "
             "arithmetic so you can check it without trusting the paper.",
         ],
