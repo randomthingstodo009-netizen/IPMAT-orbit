@@ -510,12 +510,17 @@ FOOD = {
 
 
 def _table_text(food):
-    width = max(len(k) for k in food) + 2
-    head = "Item".ljust(width) + "Protein %".rjust(12) + "Iron %".rjust(9) + "Calcium %".rjust(12)
-    rule = "-" * len(head)
-    rows = [head, rule]
-    for name, (p, i, c) in food.items():
-        rows.append(name.ljust(width) + f"{p}".rjust(12) + f"{i}".rjust(9) + f"{c}".rjust(12))
+    """The grid as pipe rows, which is the form `tools/di_tables/extract.py` reads.
+
+    It is deliberately NOT drawn by hand here: that pipeline parses these rows
+    into a `data-table` exhibit with a caption, removes them from the passage,
+    and re-derives every key against the drawn table. A space-padded grid, which
+    this used to be, does not parse -- the caselet then shipped with its data in
+    a paragraph and no exhibit at all, and `verify_figures.py` reported it.
+    """
+    rows = ["Item | Protein % | Iron % | Calcium %"]
+    for name, (p_, i, c) in food.items():
+        rows.append(f"{name} | {p_} | {i} | {c}")
     return "\n".join(rows)
 
 
@@ -1236,24 +1241,13 @@ def multiple_choice():
         f"the 100% requirement, which makes calcium look short too.",
         passage=EXHIBIT))
 
-    # The table is printed as a `data-table` exhibit, which is how the app draws
-    # a caselet's figures; the passage states the rule the questions obey.
-    figures = {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-            "columns": ["Item", "Protein %", "Iron %", "Calcium %"],
-            "rows": [[k, str(v[0]), str(v[1]), str(v[2])] for k, v in F.items()],
-            "alt": ("A table of 5 rows over the columns: Item, Protein %, "
-                    "Iron %, Calcium %. " + "; ".join(
-                        f"{k}: protein {v[0]}%, iron {v[1]}%, calcium {v[2]}%"
-                        for k, v in F.items())),
-        },
-    }
-    for it in out:
-        if it.get("passage"):
-            it["figures"] = [figures]
-
+    # The table is NOT attached as a figure here. `tools/di_tables/extract.py`
+    # owns the drawn exhibits: it reads the pipe grid out of the passage and
+    # writes the figure, with a caption taken from the passage's own opening
+    # line, after every rebuild. Attaching one by hand as well produced two
+    # exhibits for the same caselet -- one captioned, one not -- and
+    # `tools/verify_figures.py` caught it by finding the drawn grid reprinted
+    # as pipe rows in the same passage.
     assert len(out) == 30, len(out)
     return out
 
