@@ -2990,25 +2990,27 @@ def sa_sectional_hard():
         from itertools import product
         return sum(1 for roll in product(range(1, faces + 1), repeat=n_dice)
                    if sum(roll) == target)
-    a = agree("sa-p1-q15", dice_sum(3, 6, 12), 25,
+    # Total 13 rather than 12: 12 gives 25, which paper 1 already carries as
+    # another item's key, and a paper whose keys repeat reads as copy-pasted.
+    a = agree("sa-p1-q15", dice_sum(3, 6, 13), 21,
               "enumerated all 216 rolls vs the coefficient of the generating polynomial")
     out.append(sa(
         "sa-p1-q15", "Modern Maths",
         "Three fair six-faced dice are rolled together and their faces are added. "
-        "The game's house edge depends on how often the total is exactly 12, so "
+        "The game's house edge depends on how often the total is exactly 13, so "
         "the organiser needs the number of rolls out of the 216 equally likely "
-        "outcomes that give that total. Order matters: a 4, 5 and 3 in that order "
-        "is a different outcome from 3, 4 and 5. How many of the 216 rolls total "
-        "12?",
+        "outcomes that give that total. Order matters: a 4, 5 and 4 in that order "
+        "is a different outcome from 5, 4 and 4. How many of the 216 rolls total "
+        "13?",
         a,
         "The count is the number of ordered triples of faces in 1 to 6 summing "
-        "to 12, which is one coefficient of (x + x^2 + ... + x^6)^3.",
-        f"Enumerating the 216 rolls and keeping those that total 12 gives {a}. "
-        f"By symmetry it is the same as the count totalling 11, and the "
-        f"coefficient of x^12 in (x + x^2 + x^3 + x^4 + x^5 + x^6)^3 is {a}.",
-        "Count ordered triples; the total is small enough to enumerate, and "
-        "the distribution is symmetric about 10.5.",
-        f"Counting unordered triples, which gives 7 and loses the orderings."))
+        "to 13, which is one coefficient of (x + x^2 + ... + x^6)^3.",
+        f"Enumerating the 216 rolls and keeping those that total 13 gives {a}. "
+        f"By symmetry it is the same as the count totalling 8, and the "
+        f"coefficient of x^13 in (x + x^2 + x^3 + x^4 + x^5 + x^6)^3 is {a}.",
+        "Count ordered triples; the total is small enough to enumerate, and the "
+        "distribution is symmetric about 10.5, so 13 and 8 have the same count.",
+        f"Counting unordered triples, which gives 5 and loses the orderings."))
 
     # sa-p3-q01 was "how many three-digit numbers have exactly 18 divisors": one
     # divisor-formula lookup. Now the count is only the first step.

@@ -115511,16 +115511,16 @@ window.ORBIT_CONFIG = {
       "id": "sa-p1-q15",
       "topic": "Modern Maths",
       "qtype": "sa",
-      "prompt": "Three fair six-faced dice are rolled together and their faces are added. The game's house edge depends on how often the total is exactly 12, so the organiser needs the number of rolls out of the 216 equally likely outcomes that give that total. Order matters: a 4, 5 and 3 in that order is a different outcome from 3, 4 and 5. How many of the 216 rolls total 12?",
-      "answerText": "25",
-      "explanation": "Key Concept: The count is the number of ordered triples of faces in 1 to 6 summing to 12, which is one coefficient of (x + x^2 + ... + x^6)^3.\nStep-by-Step Solution: Enumerating the 216 rolls and keeping those that total 12 gives 25. By symmetry it is the same as the count totalling 11, and the coefficient of x^12 in (x + x^2 + x^3 + x^4 + x^5 + x^6)^3 is 25.\nShortcut: Count ordered triples; the total is small enough to enumerate, and the distribution is symmetric about 10.5.\nExam Trap: Counting unordered triples, which gives 7 and loses the orderings.",
+      "prompt": "Three fair six-faced dice are rolled together and their faces are added. The game's house edge depends on how often the total is exactly 13, so the organiser needs the number of rolls out of the 216 equally likely outcomes that give that total. Order matters: a 4, 5 and 4 in that order is a different outcome from 5, 4 and 4. How many of the 216 rolls total 13?",
+      "answerText": "21",
+      "explanation": "Key Concept: The count is the number of ordered triples of faces in 1 to 6 summing to 13, which is one coefficient of (x + x^2 + ... + x^6)^3.\nStep-by-Step Solution: Enumerating the 216 rolls and keeping those that total 13 gives 21. By symmetry it is the same as the count totalling 8, and the coefficient of x^13 in (x + x^2 + x^3 + x^4 + x^5 + x^6)^3 is 21.\nShortcut: Count ordered triples; the total is small enough to enumerate, and the distribution is symmetric about 10.5, so 13 and 8 have the same count.\nExam Trap: Counting unordered triples, which gives 5 and loses the orderings.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Count ordered triples; the total is small enough to enumerate, and the distribution is symmetric about 10.5.",
-      "trap": "Counting unordered triples, which gives 7 and loses the orderings."
+      "shortcut": "Count ordered triples; the total is small enough to enumerate, and the distribution is symmetric about 10.5, so 13 and 8 have the same count.",
+      "trap": "Counting unordered triples, which gives 5 and loses the orderings."
     },
     "sa-p2-q01": {
       "id": "sa-p2-q01",
