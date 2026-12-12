@@ -26,7 +26,7 @@
  * THE STRUCTURE IS MEASURED TOO
  * -----------------------------
  * The 2026 paper sets 45 questions in 40 minutes as one locked section: 40 MCQs
- * at +4/−1 and five typed para-jumbles at +4/0. Its 45 questions divide as
+ * at +4/−1, typed para-jumbles included. Its 45 questions divide as
  *
  *     two reading passages of six questions each        (12)
  *     one host-and-guest dialogue of six questions       (6)
@@ -71,7 +71,7 @@
       id: 'sec-varc-latest-01',
       title: 'Sectional VARC 07 — Maps, Repair & the Water Commons',
       subtitle: 'What a map omits, why things get repaired rather than replaced, and who owns a well',
-      note: 'Built to the 2025–26 Indore composition: 2 reading passages of 6, one host–guest dialogue of 6 conversation-analysis items, 27 standalone items including 5 typed para-jumbles. 45 questions in 40 minutes, 40 at +4 / −1 and 5 typed at +4 / 0. Vocabulary is 13% of this paper, not the 40% our earlier papers carried.',
+      note: 'Built to the 2025–26 Indore composition: 2 reading passages of 6, one host–guest dialogue of 6 conversation-analysis items, 27 standalone items including 5 typed para-jumbles. 45 questions in 40 minutes, every one at +4 / −1 including the five typed para-jumbles. Vocabulary is 13% of this paper, not the 40% our earlier papers carried.',
       shelf: 'exam',
       mix: 'latest',
       pattern: 'indore-2026',
@@ -129,7 +129,7 @@
       id: 'sec-varc-latest-02',
       title: 'Sectional VARC 08 — Best Practice, Archives & Cooling',
       subtitle: 'Why a guideline outlives its evidence, what a record cannot say, and the shade a street tree gives',
-      note: 'The second paper on the 2025–26 composition, with a different balance inside the same envelope: 10 completion items against paper 07’s 11, and 4 idioms against its 3. 45 questions in 40 minutes, 40 MCQ and 5 typed para-jumbles.',
+      note: 'The second paper on the 2025–26 composition, with a different balance inside the same envelope: 10 completion items against paper 07’s 11, and 4 idioms against its 3. 45 questions in 40 minutes, 40 MCQ and 5 typed para-jumbles, every one at +4 / −1.',
       shelf: 'exam',
       mix: 'latest',
       pattern: 'indore-2026',
@@ -1719,9 +1719,9 @@
         key: 'main',
         short: 'VARC',
         label: paper.title,
-        // 40 MCQs at +4 / -1, then 5 typed para-jumbles at +4 / 0, which is the
-        // marking the real Indore verbal section uses. Declared 'mixed' so the
-        // engine offers a text box for the typed items.
+        // 40 MCQs and 5 typed para-jumbles, every one at +4 / -1: a typed
+        // answer is exempt only in a quant short-answer section, which this
+        // is not. Declared 'mixed' so the engine offers a text box.
         qtype: 'mixed',
         count: paper.ids.length,
         durationMin: paper.durationMin,

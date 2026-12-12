@@ -149109,12 +149109,25 @@ window.ORBIT_CONFIG = {
   <script>/*
  * ORBIT VARC SECTIONAL MOCKS
  *
- * Six full-length VARC sectionals in the IPMAT Indore shape: 30 questions,
- * 40 minutes, +4 / −1, MCQ only. Each one is built to the mix the real section
- * uses — four reading passages carrying 17 questions, nine standalone verbal
- * items (vocabulary in context, grammar and usage, critical reasoning) and four
- * paragraph-ordering items — because a sectional that is 30 RC questions is not
- * a sectional, it is a reading drill with a timer.
+ * Twelve full-length VARC sectionals in the IPMAT Indore shape: 45 questions
+ * in 40 minutes, marked +4 / −1 on every question, MCQ and typed alike. Each
+ * one holds five typed para-jumbles and either two or three reading passages of
+ * six questions, the rest being standalone verbal items (vocabulary, idioms,
+ * grammar, completion) — because a sectional that is all RC is not a sectional,
+ * it is a reading drill with a timer.
+ *
+ * These twelve predate the 2025 change in the section's shape and keep the
+ * older, vocabulary-heavy balance on purpose: they are harder-than-required
+ * practice, not a model of the current paper. src/varc-sectionals-latest.js is
+ * the pair built to the measured 2025-26 composition; do not read the mix here
+ * as a prediction of the paper.
+ *
+ * MARKING: the typed para-jumbles here carry the −1, and that is deliberate.
+ * A typed answer is exempt from the penalty only in a QUANT short-answer
+ * section, which declares qtype 'sa'; a verbal section is one scheme, and
+ * src/mocks.js typedIsFree() reads the section's qtype to the same effect.
+ * Every paper below declares 'mixed', so its five typed jumbles are scored
+ * +4 / −1. The notes used to say "+4/0" and the notes were wrong.
  *
  * Why a separate file: src/mock-data.js is generated from the curated bank and
  * carries its own audit history. Adding authored papers here keeps that file
@@ -149145,7 +149158,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-indore-a1",
       title: "VARC 01 — Easy Practice Set",
       subtitle: "Expertise and accountability, and the institutional case against inherited advantage",
-      note: "Two passages of six questions each, then 33 verbal-ability items. 45 questions in 40 minutes, 40 at +4/−1 and 5 typed para-jumbles at +4/0. Every option is defensible until the passage is read closely.",
+      note: "Two passages of six questions each, then 33 verbal-ability items. 45 questions in 40 minutes, every one marked +4/−1 including the five typed para-jumbles. Every option is defensible until the passage is read closely.",
       shelf: "starter",
       mix: "easy",
       group: "VARC Easy Practice — Warm-up",
@@ -149202,7 +149215,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-indore-02",
       title: "IPMAT Indore VARC 02 — Exam Standard",
       subtitle: "The attention economy and what an index measures; verbal ability in six blocks",
-      note: "Two passages of six questions each, then 33 verbal-ability items including paragraph cloze, a four-blank matrix, confusing words and typed para-jumbles. 45 questions in 40 minutes, 40 at +4/−1 and 5 typed at +4/0.",
+      note: "Two passages of six questions each, then 33 verbal-ability items including paragraph cloze, a four-blank matrix, confusing words and typed para-jumbles. 45 questions in 40 minutes, every one marked +4/−1 including the five typed para-jumbles.",
       shelf: "exam",
       mix: "exam",
       group: "IPMAT Indore VARC — Exam Standard",
@@ -149259,7 +149272,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-indore-03",
       title: "IPMAT Indore VARC 03 — Exam Standard",
       subtitle: "Forecasts that authorise rather than inform; waiting lists and the rule behind them",
-      note: "Two passages of six questions each, then 33 verbal-ability items in six blocks: confusing words, phrasal verbs, idioms, grammar, double-blank fillers, paragraph cloze, completion and summary, and five typed para-jumbles. 45 questions in 40 minutes, 40 at +4/−1 and 5 typed at +4/0.",
+      note: "Two passages of six questions each, then 33 verbal-ability items in six blocks: confusing words, phrasal verbs, idioms, grammar, double-blank fillers, paragraph cloze, completion and summary, and five typed para-jumbles. 45 questions in 40 minutes, every one marked +4/−1 including the five typed para-jumbles.",
       shelf: "exam",
       mix: "exam",
       group: "IPMAT Indore VARC — Exam Standard",
@@ -149316,7 +149329,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-indore-04",
       title: "IPMAT Indore VARC 04 — Exam Standard",
       subtitle: "Citation counts and the language of mandate",
-      note: "Two passages of six questions each, then 33 verbal-ability items in six blocks: confusing words, phrasal verbs, idioms, grammar, double-blank fillers, paragraph cloze, completion and summary, and five typed para-jumbles. 45 questions in 40 minutes, 40 at +4/−1 and 5 typed at +4/0.",
+      note: "Two passages of six questions each, then 33 verbal-ability items in six blocks: confusing words, phrasal verbs, idioms, grammar, double-blank fillers, paragraph cloze, completion and summary, and five typed para-jumbles. 45 questions in 40 minutes, every one marked +4/−1 including the five typed para-jumbles.",
       shelf: "exam",
       mix: "exam",
       group: "IPMAT Indore VARC — Exam Standard",
@@ -149373,7 +149386,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-indore-05",
       title: "IPMAT Indore VARC 05 — Exam Standard",
       subtitle: "Benchmarks and their life cycle; archives that keep everything",
-      note: "Two passages of six questions each, then 33 verbal-ability items in six blocks: confusing words, phrasal verbs, idioms, grammar, double-blank fillers, paragraph cloze, completion and summary, and five typed para-jumbles. 45 questions in 40 minutes, 40 at +4/−1 and 5 typed at +4/0.",
+      note: "Two passages of six questions each, then 33 verbal-ability items in six blocks: confusing words, phrasal verbs, idioms, grammar, double-blank fillers, paragraph cloze, completion and summary, and five typed para-jumbles. 45 questions in 40 minutes, every one marked +4/−1 including the five typed para-jumbles.",
       shelf: "exam",
       mix: "exam",
       group: "IPMAT Indore VARC — Exam Standard",
@@ -149430,7 +149443,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-indore-06",
       title: "IPMAT Indore VARC 06 — Exam Standard",
       subtitle: "The scope of expertise; written rules and applied rules",
-      note: "Two passages of six questions each, then 33 verbal-ability items in six blocks: confusing words, phrasal verbs, idioms, grammar, double-blank fillers, paragraph cloze, completion and summary, and five typed para-jumbles. 45 questions in 40 minutes, 40 at +4/−1 and 5 typed at +4/0.",
+      note: "Two passages of six questions each, then 33 verbal-ability items in six blocks: confusing words, phrasal verbs, idioms, grammar, double-blank fillers, paragraph cloze, completion and summary, and five typed para-jumbles. 45 questions in 40 minutes, every one marked +4/−1 including the five typed para-jumbles.",
       shelf: "exam",
       mix: "exam",
       group: "IPMAT Indore VARC — Exam Standard",
@@ -149487,7 +149500,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-mock-01",
       title: "Sectional VARC 01 — Markets, Instruments & Precaution",
       subtitle: "Hayek and the limits of prices, instrumentation in science, and the precautionary principle",
-      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1, then 5 typed para-jumbles with no negative marking. Three passages carrying 18 questions, then 22 standalone verbal items. Every reading key is anchored to a sentence quoted from its passage.",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs and 5 typed para-jumbles, every one at +4 / −1 — a typed answer is exempt from the penalty only in a quant short-answer section, not here. Three passages carrying 18 questions, then 22 standalone verbal items. Every reading key is anchored to a sentence quoted from its passage.",
       shelf: "starter",
       mix: "exam",
       durationMin: 40,
@@ -149543,7 +149556,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-mock-02",
       title: "Sectional VARC 02 — Resilience, Peer Review & Simplicity",
       subtitle: "What resilience hides, the two different jobs called peer review, and the costs of the simple life",
-      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1 and 5 typed para-jumbles at +4 / 0. Three passages carrying 18 questions, then 22 standalone items weighted towards idioms, phrasal verbs and sentence correction.",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs and 5 typed para-jumbles, every one at +4 / −1. Three passages carrying 18 questions, then 22 standalone items weighted towards idioms, phrasal verbs and sentence correction.",
       shelf: "starter",
       mix: "exam",
       durationMin: 40,
@@ -149599,7 +149612,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-mock-03",
       title: "Sectional VARC 03 — Metrics, Nature & Attention",
       subtitle: "What counting does to judgement, the two jobs of “natural”, and the price of distraction",
-      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1 and 5 typed para-jumbles at +4 / 0. The passages are longer and more argumentative than a drill set; the standalone block covers vocabulary, idioms, grammar and verbal logic.",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs and 5 typed para-jumbles, every one at +4 / −1. The passages are longer and more argumentative than a drill set; the standalone block covers vocabulary, idioms, grammar and verbal logic.",
       shelf: "starter",
       mix: "exam",
       durationMin: 40,
@@ -149655,7 +149668,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-mock-04",
       title: "Sectional VARC 04 — Numbers, Forgetting & Repair",
       subtitle: "Misleading true statistics, what search did to publication, and why legislation cannot redesign a phone",
-      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1 and 5 typed para-jumbles at +4 / 0. Stem variety is deliberate: inference, tone, function of an example, and “which would the author accept” items, not just factual recall.",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs and 5 typed para-jumbles, every one at +4 / −1. Stem variety is deliberate: inference, tone, function of an example, and “which would the author accept” items, not just factual recall.",
       shelf: "starter",
       mix: "exam",
       durationMin: 40,
@@ -149711,7 +149724,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-mock-05",
       title: "Sectional VARC 05 — Translation, Reading & Institutional Memory",
       subtitle: "Why fidelity is a decision, what surveys of reading actually measure, and how institutions forget",
-      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1 and 5 typed para-jumbles at +4 / 0. The passages reward close reading of concessions and scope words; several stems turn on a single clause.",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs and 5 typed para-jumbles, every one at +4 / −1. The passages reward close reading of concessions and scope words; several stems turn on a single clause.",
       shelf: "starter",
       mix: "exam",
       durationMin: 40,
@@ -149767,7 +149780,7 @@ window.ORBIT_CONFIG = {
       id: "sec-varc-mock-06",
       title: "Sectional VARC 06 — Prediction, Nature & Consensus",
       subtitle: "What a market price and a poll each report, the unearned work of “artificial”, and when agreement is evidence",
-      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1 and 5 typed para-jumbles at +4 / 0. Several items test the author’s qualifications, which is where the real paper separates candidates.",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs and 5 typed para-jumbles, every one at +4 / −1. Several items test the author’s qualifications, which is where the real paper separates candidates.",
       shelf: "starter",
       mix: "exam",
       durationMin: 40,
@@ -153164,7 +153177,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. Every further decision made on that figure inherits the limitation, whatever its precision.\nB. What this view leaves out is that a number answers only the question it was built to ask.\nC. Measurement is often proposed as the answer to disagreement, on the ground that a number settles what an argument cannot.\nD. A city that counts waiting times at its clinics will learn how long patients wait and nothing at all about whether the care was any good.\nE. It is not that the measurement was inaccurate; it is that accuracy is not the same as relevance.\nF. The precision of the instrument is what makes the mistake so hard to see.",
     answerText: "CBDEAF",
     traps: ["EBDCAF", "ABDECF", "CBDEFA"],
-    explanation: "Exam Trap: B before A reads smoothly but loses the turn that A exists to make, leaving C with nothing to expose.",
+    explanation: "Key Concept: A paragraph about measurement turns on the sentence that states the proposal and the sentence that carries the objection to it.\nStep-by-Step Solution: C makes the proposal, that a number settles what an argument cannot. B names what the view leaves out, “a number answers only the question it was built to ask”, and D gives the case: a clinic count that learns how long patients wait and nothing about the care. E rules out the wrong diagnosis, inaccuracy, in favour of irrelevance. A draws the consequence for later decisions, and F closes on why the mistake is hard to see: the precision of the instrument. Order: C-B-D-E-A-F.\nWhy not C-B-D-E-F-A? That puts F, the explanation of why the mistake is invisible, before A, which is the consequence a reader is meant to act on, so the paragraph ends on a remark about instruments rather than on the limitation.",
   };
 
   BANK["va2-j2"] = {
@@ -153173,7 +153186,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The temptation to frame a claim this way is understandable, because a claim that cannot fail cannot be embarrassed.\nB. The difficulty is not that such a hypothesis is false, but that it forbids nothing.\nC. This is the oldest objection in the philosophy of science and it remains the hardest to answer in practice.\nD. But an unfalsifiable claim cannot be relied on either, since it will be equally consistent with the next observation as with the last.\nE. A theory that survives every test has not been confirmed; it has been excused from being tested.\nF. A hypothesis that explains every possible observation explains nothing in particular.",
     answerText: "FCBEAD",
     traps: ["ECBFAD", "CFBEAD", "DCBEAF"],
-    explanation: "Exam Trap: D first collapses the paragraph, because the wording “the difficulty” has no difficulty to refer back to.",
+    explanation: "Key Concept: An objection must be made before it is named, so the history of an argument cannot open the paragraph.\nStep-by-Step Solution: F states the claim, that a hypothesis explaining every possible observation explains nothing in particular. C then names the objection historically, which is possible only once it has been put, and B says precisely why the hypothesis forbids nothing. E restates B as a verdict, so B must precede E. A explains the temptation to frame a claim so that it cannot fail, and D supplies the positive half: such a claim cannot be relied on either. Order: F-C-B-E-A-D.\nWhy not E-C-B-F-A-D? That opens on the verdict, that a theory surviving every test has been “excused from being tested”, before the claim it is a verdict on has been stated.",
   };
 
   BANK["va2-j3"] = {
@@ -153182,7 +153195,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. Groups asked to deliberate longer tend to converge on the view held with most confidence before the discussion began.\nB. It is widely assumed that a longer deliberation produces a better decision.\nC. Yet the empirical record gives this assumption much less support than its popularity suggests.\nD. The discussion is not pointless, since it can surface information the group did not have.\nE. What it rarely does is revise the judgement the group was already inclined to make.\nF. In one study of expert panels, six additional hours of discussion changed the final recommendation in roughly one case in twenty.",
     answerText: "BCAFDE",
     traps: ["BCADFE", "BACFDE", "BEAFDC"],
-    explanation: "Exam Trap: F before C leaves the evidence supporting a claim the paragraph has not yet made.",
+    explanation: "Key Concept: Where a paragraph concedes a point before limiting it, the concession must be complete before the limitation arrives.\nStep-by-Step Solution: B states the assumption, that longer deliberation produces better decisions, and C turns against it (“Yet the empirical record”). A generalises what the record shows, and F supplies the study: six extra hours changed one recommendation in twenty. D concedes that the discussion is not pointless, and E delivers the qualification that it rarely revises the judgement the group already held. Order: B-C-A-F-D-E.\nWhy not B-C-A-D-F-E? That concedes the value of discussion (D) before F has given the finding the concession is measured against, so “not pointless” is generous rather than precise.",
   };
 
   BANK["va2-j4"] = {
@@ -153191,7 +153204,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. But a design that ignores them will keep producing them accidentally, which is worse than producing them deliberately.\nB. A norm is not the same thing as a rule, although the two are constantly confused in institutional writing.\nC. A colleague who is quietly not invited again has been sanctioned, and no procedure was followed.\nD. This distinction matters because sanctions of the second kind are administered by people who are not aware of administering them.\nE. A rule specifies what will happen to you if you do a certain thing; a norm specifies what will be thought of you.\nF. The objection is that such informal penalties are too vague to count as institutional design.",
     answerText: "BEDCFA",
     traps: ["BEACFD", "BECDFA", "DEBCFA"],
-    explanation: "Exam Trap: F before B presents an example of a significance that has not been claimed yet.",
+    explanation: "Key Concept: A definition-and-distinction paragraph needs the definition, then the reason it matters, then the case, then the objection and its answer.\nStep-by-Step Solution: B states the difference to be drawn, and E draws it: a rule specifies what will happen to you, a norm what will be thought of you. D gives the reason the distinction matters, that sanctions of the second kind are administered by people unaware of administering them. C supplies the case, the colleague who is quietly not invited again, and F raises the objection that such penalties are too vague to count as design. A answers it. Order: B-E-D-C-F-A.\nWhy not B-E-C-D-F-A? That gives the case of the uninvited colleague (C) before D has said what the case is an instance of, so the illustration arrives before the point.",
   };
 
   BANK["va2-j5"] = {
@@ -153200,7 +153213,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The lesson for anyone reading such an account is to ask, at each decision, what the alternatives looked like before the ending was known.\nB. The history of a successful institution is usually written backwards from its success.\nC. What it does produce is a systematic overestimate of how much of the outcome was intended.\nD. This is not dishonest, and it is not even avoidable, since the historian knows how the story ends.\nE. A choice that happened to work is remembered as a choice that was wise.\nF. The result is a narrative in which each early decision looks like a step towards an outcome that nobody at the time could have named.",
     answerText: "BFEDCA",
     traps: ["EFBDCA", "BAEDCF", "BDEFCA"],
-    explanation: "Exam Trap: C before B inserts a defence of the historian before the charge has been made.",
+    explanation: "Key Concept: A paragraph describing a bias must name the process that produces it before it reports the effect, and can only then excuse the people involved.\nStep-by-Step Solution: B makes the claim, that the history of a successful institution is written backwards from its success. F spells out the resulting narrative, in which every early decision looks like a step towards an outcome nobody could then have named. E gives the mechanism, a choice that happened to work remembered as one that was wise. D then excuses the historians, who know how the story ends, and C states what the account nevertheless produces, a systematic overestimate of intent. A closes with the lesson for a reader. Order: B-F-E-D-C-A.\nWhy not E-F-B-D-C-A? That opens on the mechanism, a choice remembered as wise, before B has said what it is a mechanism of, so the reader meets the effect before the claim it explains.",
   };
 
   BANK["va3-a1"] = {
@@ -153592,7 +153605,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. That silence is the whole problem, and it is invisible in the figure itself.\nB. The mechanism is not corruption but attention: what is measured becomes what is discussed, and what is discussed becomes what is funded.\nC. A ranking of universities by graduate salary will, within a few years, be a ranking that universities manage themselves towards.\nD. The number was accurate about salaries and silent about everything else a degree does.\nE. Departments that are cheap to run and weak in earnings data quietly lose ground to departments that are expensive and strong in it.\nF. Nobody decided that the humanities were less valuable; a number was published and the decisions followed.",
     answerText: "CBEFDA",
     traps: ["CAEFDB", "CBEADF", "CBEDFA"],
-    explanation: "Exam Trap: B first is tempting, but the mechanism has no outcome to explain until D is stated.",
+    explanation: "Key Concept: A causal account of a ranking runs from the ranking, to the mechanism, to the loss, to the silence that is the real problem.\nStep-by-Step Solution: C sets out the mechanism, a ranking that universities manage themselves towards. B names the driver, attention: what is measured becomes discussed, and what is discussed becomes funded. E shows the loss, cheap departments weak in earnings data giving ground to expensive ones strong in it, and F denies the charge of intent. D records what the number was accurate about and what it was silent about, and A turns that silence into the whole problem. Order: C-B-E-F-D-A.\nWhy not C-B-E-D-F-A? That interrupts the link between D and A: A’s “That silence” must point at D’s account of what the number left out, and F’s denial of bad faith between them breaks the reference.",
   };
 
   BANK["va3-j2"] = {
@@ -153601,7 +153614,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The difference matters for anyone choosing between two options now.\nB. If passion precedes work, the choice is a matter of introspection; if it follows, the choice is a matter of trying something.\nC. Advice to “follow your passion” assumes that a passion exists before the work that would reveal it.\nD. What looks like a discovery of vocation is usually a recognition, on finally doing the thing, that one is good at it.\nE. The second account is less comforting and gives much better advice.\nF. In most biographies the passion appears late, after years of indifferent work in an adjacent field.",
     answerText: "CFDABE",
     traps: ["CFDBAE", "BFDACE", "CFADBE"],
-    explanation: "Exam Trap: A before C explains a consequence that has not been drawn yet.",
+    explanation: "Key Concept: When a paragraph sets two accounts of the same thing against each other, the practical stake comes before the restatement and the verdict.\nStep-by-Step Solution: C states the assumption behind the advice, that a passion exists before the work which would reveal it. F gives the biographical evidence, the passion appearing late after years of indifferent work, and D names what that amounts to: a recognition, on doing the thing, that one is good at it. A states the stake for anyone choosing between two options now, B restates the two accounts as introspection against trial, and E delivers the verdict, less comforting and better advice. Order: C-F-D-A-B-E.\nWhy not C-F-D-B-A-E? That gives B’s restatement, if passion precedes work or follows it, before A has said why the difference matters to anyone, so the two accounts are numbered before the reader has a reason to care which is true.",
   };
 
   BANK["va3-j3"] = {
@@ -153610,7 +153623,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The case for open-plan offices rested on an experiment whose results were published in the wrong direction.\nB. The error propagated because it was useful: open plan was cheaper, and a study supported it.\nC. By the time the correction was published, the design had been installed in several hundred buildings.\nD. The study found that face-to-face interaction fell when walls were removed, and the finding was widely reported as the opposite.\nE. It was not a fabrication; the paper’s conclusion described an increase in “electronic interaction” and readers took that for conversation.\nF. A useful error is harder to correct than a useless one, because correcting it costs money that has already been spent.",
     answerText: "ADEBCF",
     traps: ["EDABCF", "ADEBFC", "ACEBDF"],
-    explanation: "Exam Trap: B before D narrates the uptake before the explanation of why uptake was easy.",
+    explanation: "Key Concept: In a narrative of error, the study must be described before it is misreported, and the defence of the authors before the explanation of the cost.\nStep-by-Step Solution: A introduces the case and the experiment behind it. D says what the study found, that face-to-face interaction fell when walls came down, and E defends the authors: the paper reported a rise in “electronic interaction” and readers took that for conversation, which needs D’s finding first. B gives the reason the error propagated, that open plan was cheaper and a study supported it, C dates the cost, and F generalises. Order: A-D-E-B-C-F.\nWhy not E-D-A-B-C-F? That opens on the defence of the authors before the study has been described, so the reader is asked to excuse a misreporting they have not yet seen.",
   };
 
   BANK["va3-j4"] = {
@@ -153619,7 +153632,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. But the same is true of two engineers describing a bridge, one of whom thinks it will hold.\nB. Agreement about the description does not settle the evaluation in either case, and it does not follow that neither evaluation is arguable.\nC. This is usually taken to show that judgements of taste are merely preferences.\nD. Two people can give identical descriptions of a painting and disagree about whether it is good.\nE. A reason about structural load can be examined; a reason about a painting can be examined too, only not in the same way.\nF. What distinguishes the cases is not certainty but the kind of reason that can be offered.",
     answerText: "DCABFE",
     traps: ["CDABFE", "DBACFE", "FCABDE"],
-    explanation: "Exam Trap: E before F states the difference before the argument has established that there is one.",
+    explanation: "Key Concept: An analogy paragraph runs from the case, to the conclusion drawn from it, to the parallel case, to the difference between them.\nStep-by-Step Solution: D gives the case: identical descriptions of a painting, disagreement about whether it is good. C states what is usually concluded, that judgements of taste are merely preferences, and A supplies the parallel case of two engineers and a bridge, which needs C’s conclusion to be the thing it unsettles. F names what distinguishes the cases, the kind of reason available, E gives that reason in each, and B refuses both the sceptical and the dogmatic reading. Order: D-C-A-B-F-E.\nWhy not C-D-A-B-F-E? That states the conclusion (“This is usually taken to show”) before the painting case it draws on, so C’s “This” has no referent.",
   };
 
   BANK["va3-j5"] = {
@@ -153628,7 +153641,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. That is still worth doing, and it is not the same as keeping the language alive.\nB. A grammar and a dictionary recorded from a fluent elderly speaker preserve the language as a description, not as a practice.\nC. The expectation that archives can rescue a language is therefore a category error, and a consoling one.\nD. A language dies when the last speaker stops using it in ordinary conversation, not when the last speaker dies.\nE. This distinction matters because it changes what documentation can achieve.\nF. What rescues a language is a reason for children to speak it, which is a question about schools, work and status, not about recording.",
     answerText: "DEBACF",
     traps: ["DECABF", "FEBACD", "DCBAEF"],
-    explanation: "Exam Trap: C before A concedes a point whose limit has not yet been described, so the concession reads as agreement.",
+    explanation: "Key Concept: When the pivot of a paragraph is a distinction, the distinction must be drawn before either side of it is applied.\nStep-by-Step Solution: D draws the distinction: a language dies when the last speaker stops using it in ordinary conversation, not when the last speaker dies. E marks why it matters, that it changes what documentation can achieve, and B applies it, a grammar and a dictionary preserving the language as a description rather than a practice. A concedes that this is still worth doing, C names the category error of expecting archives to rescue a language, and F says what would rescue it. Order: D-E-B-A-C-F.\nWhy not D-E-C-A-B-F? That names the category error (C) before B has described the archival work that commits it, so the charge is made before the evidence for it exists.",
   };
 
   BANK["va4-a1"] = {
@@ -154018,7 +154031,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. A minister who has visited three schools has evidence; a trial has different evidence.\nB. The phrase “evidence-based policy” implies that policy is otherwise made without evidence, which is rarely true.\nC. The phrase is therefore less a description than a preference, and the preference has to be argued for.\nD. Until it is, the slogan will be used to close arguments it was meant to open.\nE. What distinguishes the two is not the presence of evidence but the kind that is admitted.\nF. The first is vivid, unrepresentative and fast; the second is dull, representative and slow.",
     answerText: "BEAFCD",
     traps: ["BEADCF", "BEFACD", "BFAECD"],
-    explanation: "Exam Trap: F before B presents instances before the distinction they illustrate.",
+    explanation: "Key Concept: A phrase is defined by its contrast, so the sentence naming the two kinds of evidence is the hinge of the paragraph.\nStep-by-Step Solution: B states what “evidence-based policy” implies, that policy is otherwise made without evidence, which is rarely true. E draws the distinction the phrase hides, not the presence of evidence but the kind admitted, and A puts the two kinds side by side, a minister who has visited three schools against a trial. F names their properties, vivid and unrepresentative against dull and representative, C concludes that the phrase is a preference rather than a description, and D says what happens while it goes unargued. Order: B-E-A-F-C-D.\nWhy not B-E-A-D-C-F? That inserts the consequence (D, the slogan closing arguments) between the two examples and the account of what distinguishes them, so F’s “the first” and “the second” are separated from the pair they point at.",
   };
 
   BANK["va4-j2"] = {
@@ -154027,7 +154040,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. Transparency would let us see the variables; accountability would let us ask someone to answer for the decision.\nB. The model can be asked what variables it weighted, and the answer tells you nothing about what it took them to mean.\nC. Only the second is available for a judge, and only the first is available for a model.\nD. This is usually presented as a problem of transparency, and it is better described as a problem of accountability.\nE. The judge can be asked why, and the answer, even when wrong, can be examined.\nF. A machine-learning model that predicts recidivism accurately and a judge who predicts it accurately are not doing the same thing.",
     answerText: "FEBDAC",
     traps: ["CEBDAF", "FEBCAD", "FEBDCA"],
-    explanation: "Exam Trap: E before C renames a problem whose two halves have not both been described.",
+    explanation: "Key Concept: Two things compared point by point must each be established before the asymmetry between them is named.\nStep-by-Step Solution: F sets up the comparison, a model and a judge who predict recidivism equally well and are not doing the same thing. E states what the judge can be asked, why, and B what the model can be asked, which variables it weighted. D renames the problem, usually presented as transparency and better described as accountability, and A defines the two: transparency lets us see the variables, accountability lets us ask someone to answer. C closes with the asymmetry, only the second for a judge and only the first for a model. Order: F-E-B-D-A-C.\nWhy not F-E-B-D-C-A? That closes on the asymmetry (C) before A has supplied the two terms it trades on, so “the second” and “the first” refer to a contrast the reader has only inferred.",
   };
 
   BANK["va4-j3"] = {
@@ -154036,7 +154049,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The trouble with this response is arithmetic: adding measures does not resolve a disagreement about weight.\nB. A country that scores well on income and badly on leisure can be ranked either way depending on a coefficient nobody voted for.\nC. It is an argument for publishing the weights alongside the result, since the weights are the argument.\nD. Every index of national wellbeing has been criticised for what it leaves out, and each criticism has been answered by adding a column.\nE. This is not an argument against indexes, which are more informative than a single figure and usually more honest than a speech.\nF. The ranking therefore conceals a political judgement inside what looks like a measurement.",
     answerText: "DABFEC",
     traps: ["DABFCE", "DFBAEC", "CABFED"],
-    explanation: "Exam Trap: A before F states the conclusion before the example that generates it.",
+    explanation: "Key Concept: Criticism, reply and counter-reply run in a fixed chain; the concession comes before the remedy.\nStep-by-Step Solution: D states the standing criticism of every index and the standing reply to it, which is to add a column. A names the arithmetical trouble with that reply, that adding measures does not settle a disagreement about weight, and B shows it in a ranking, a country scored well on income and badly on leisure and ranked either way on a coefficient nobody voted for. F draws out what is concealed, E concedes that indexes are worth having, and C delivers the remedy, publishing the weights because the weights are the argument. Order: D-A-B-F-E-C.\nWhy not D-A-B-F-C-E? That prescribes publishing the weights (C) before conceding that indexes are worth publishing at all, so the remedy is issued before the objection to indexes has been answered.",
   };
 
   BANK["va4-j4"] = {
@@ -154045,7 +154058,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. Structured tests can rank candidates on the skills a job requires; an interview can establish whether the candidate can be worked with.\nB. The criticism that interviews are unscientific therefore misses a real function, even as it correctly identifies the weakness.\nC. An interview is a poor instrument for predicting performance and an excellent one for establishing rapport.\nD. What follows is not that interviews should be abandoned, but that they should stop being asked to do a job they are bad at.\nE. Doing both, and keeping the evidence separate, is more work than doing one badly and calling it a decision.\nF. Firms keep using it because rapport is what a hiring manager will have to live with, and no test measures it.",
     answerText: "CFBDAE",
     traps: ["CEBDAF", "CFDBAE", "CABDFE"],
-    explanation: "Exam Trap: B before D praises a function before the criticism that overlooks it has been made.",
+    explanation: "Key Concept: A paragraph rescuing a practice from a fair criticism states the practice’s other function first, then answers the criticism on its own ground.\nStep-by-Step Solution: C claims that an interview is a poor instrument for predicting performance and an excellent one for establishing rapport. F explains why firms keep using it, that rapport is what the hiring manager lives with and no test measures it, and B answers the criticism: it misses a real function while correctly identifying the weakness. D draws the conclusion, not abandonment but a different job, A assigns the two jobs, and E prices the arrangement honestly. Order: C-F-B-D-A-E.\nWhy not C-F-D-B-A-E? That draws the conclusion (D, stop asking interviews to do a job they are bad at) before B has conceded the criticism and its limit, so the prescription arrives before the case for it.",
   };
 
   BANK["va4-j5"] = {
@@ -154054,7 +154067,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The convenience is real, and it is also a transfer of authority: the judgement moves from the board to the share price.\nB. The serious objection is that it removes a decision from the people who were appointed to make it.\nC. A single number is easier to report than a balance of obligations, and it makes a board’s decisions look like arithmetic.\nD. Critics who attack the doctrine as greedy are answered easily, because greed is not what it recommends.\nE. The idea that a company exists to maximise shareholder value is younger than most of the companies that now cite it.\nF. It became dominant in the 1970s, largely because it gave managers a single number to defend.",
     answerText: "EFCADB",
     traps: ["EFACDB", "EFCABD", "BFCADE"],
-    explanation: "Exam Trap: F before B answers a criticism that the paragraph has not yet set aside.",
+    explanation: "Key Concept: A doctrine’s provenance and its appeal come before the objection it attracts, and the objection comes before the rebuttal.\nStep-by-Step Solution: E names the doctrine and how young it is compared with the companies citing it, and F dates its dominance to the 1970s, when it gave managers a single number to defend. C explains that number’s attraction, easier to report than a balance of obligations and making a board’s decisions look like arithmetic. A turns the convenience into a transfer of authority, from the board to the share price, which B sharpens into the serious objection. D clears away the objection critics usually make. Order: E-F-C-A-D-B.\nWhy not E-F-A-C-D-B? That calls the convenience real (A) before C has described what the convenience is, so the transfer of authority is announced before the reader knows what is being transferred.",
   };
 
   BANK["va5-a1"] = {
@@ -154445,7 +154458,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. This is the difficulty with the ordinary use of “art”, which is applied to a novel, a shampoo advertisement and a child’s drawing alike.\nB. What settles it is an argument about what the category is for, which is a question the dictionary was never asked.\nC. A definition that fits every case is usually a definition that has stopped distinguishing anything.\nD. Appealing to usage, in such an argument, is a way of changing the subject without appearing to.\nE. The word is not therefore meaningless, but its meaning has to be recovered from the way it is used, not from what it is applied to.\nF. A critic who says a film is not art is making a claim about a category, and the ordinary use of the word will not settle it.",
     answerText: "CAEFBD",
     traps: ["CAEFDB", "EACFBD", "CAFEBD"],
-    explanation: "Exam Trap: C before B answers a question the critic has not yet raised.",
+    explanation: "Key Concept: An argument about a category moves from the ordinary use of a word, to what that use cannot do, to what would settle the question.\nStep-by-Step Solution: C states the general trouble, that a definition fitting every case has stopped distinguishing anything. A applies it to “art”, which covers a novel, a shampoo advertisement and a child’s drawing alike, and E blocks the wrong conclusion, that the word is therefore meaningless, in favour of recovering its meaning from use. F puts the case that matters, a critic denying that a film is art, and B says what would settle it: an argument about what the category is for. D closes by diagnosing the appeal to usage as a change of subject. Order: C-A-E-F-B-D.\nWhy not C-A-E-F-D-B? That closes on D, the diagnosis of the appeal to usage, before B has said what would settle the question instead, so the paragraph ends on what will not work without saying what will.",
   };
 
   BANK["va5-j2"] = {
@@ -154454,7 +154467,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The idea that a dictionary should record the language as it is spoken came later, and it was contested.\nB. What replaced it was a division of labour: dictionaries record, and the judgement is left to the reader.\nC. The objection has never been fully answered, and it has been quietly abandoned rather than resolved.\nD. Johnson’s dictionary was commissioned by booksellers, and its purpose was commercial: readers needed to understand the books they were buying.\nE. The first dictionaries were not attempts to fix a language but to explain words that readers were likely to find difficult.\nF. Critics objected that recording usage without judging it would license error.",
     answerText: "EDAFCB",
     traps: ["ADEFCB", "EDFACB", "EADFCB"],
-    explanation: "Exam Trap: E before D objects to a principle that has not yet been stated.",
+    explanation: "Key Concept: A short history of an idea must put each purpose before the purpose that replaced it, and a “later” claim must have something to be later than.\nStep-by-Step Solution: E states the first purpose of a dictionary, explaining words readers would find difficult, and D gives the case: Johnson’s, commissioned by booksellers for a commercial reason. A then marks the later idea, that a dictionary should record the language as it is spoken, which is only later once the earlier purpose is on the page. F gives the objection to recording without judging, C records that the objection was abandoned rather than answered, and B ends with the division of labour. Order: E-D-A-F-C-B.\nWhy not A-D-E-F-C-B? That announces the later idea first, so “came later” has nothing to be later than, and it separates Johnson from the commercial purpose that explains him.",
   };
 
   BANK["va5-j3"] = {
@@ -154463,7 +154476,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. This is a poor trade in the accounting of a museum and a good one in the accounting of a collection.\nB. The difference is between counting what is held and counting what can be borrowed.\nC. A museum that returns an object to its country of origin loses an exhibit and gains a relationship.\nD. The second count is larger, less certain and much harder to put in an annual report.\nE. This is why restitution is resisted by institutions that are not, in any ordinary sense, acting in bad faith.\nF. They are measuring the thing the report measures, and the report was designed before restitution was a question.",
     answerText: "CABDEF",
     traps: ["CAEDBF", "FABDEC", "CBADEF"],
-    explanation: "Exam Trap: F before B explains the resistance before the second count has been described.",
+    explanation: "Key Concept: The distinction at the centre of a paragraph must be named after both of its terms have been shown.\nStep-by-Step Solution: C sets out the exchange a restitution makes, an exhibit lost and a relationship gained, and A weighs it: a poor trade in the museum’s accounting and a good one in the collection’s. B names the difference the two accounting systems come down to, counting what is held against counting what can be borrowed, and D observes that the second count is larger, less certain and harder to report. E explains why institutions resist, and F shows them measuring what the report was designed to measure. Order: C-A-B-D-E-F.\nWhy not C-A-E-D-B-F? That explains institutional resistance (E, “This is why”) before B has named the distinction and D has developed the second count that the resistance is a response to.",
   };
 
   BANK["va5-j4"] = {
@@ -154472,7 +154485,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The disguise works because content is easy to argue about and time is not.\nB. Nobody proposes this, and everybody votes for it.\nC. Most arguments about school curricula are arguments about time, disguised as arguments about content.\nD. The result is that each subject is taught more thinly than its syllabus claims.\nE. A subject is added and nothing is removed, so the hours available to every existing subject quietly fall.\nF. Making the cost visible, by requiring a subject to be removed whenever one is added, would improve the argument and make it much harder to win.",
     answerText: "CEBDAF",
     traps: ["CDBEAF", "CEDBAF", "CEFDAB"],
-    explanation: "Exam Trap: F before D comments on voting before the consequence of the votes is stated.",
+    explanation: "Key Concept: A disguised argument is exposed by naming the mechanism before its result, and the disguise is explained before the remedy.\nStep-by-Step Solution: C makes the claim, that curriculum arguments are arguments about time disguised as arguments about content. E gives the mechanism: a subject is added and nothing removed, so the hours available to every existing subject quietly fall. D states the result, each subject taught more thinly than its syllabus claims, B puts it sharply, that nobody proposes this and everybody votes for it, and A explains why the disguise holds, content being easy to argue about and time not. F prescribes making the cost visible. Order: C-E-B-D-A-F.\nWhy not C-E-D-B-A-F? That gives the consequence (D, subjects taught more thinly) before B has put the paradox, so “The result” is asserted of a trade the reader has not yet been told nobody proposes.",
   };
 
   BANK["va5-j5"] = {
@@ -154481,7 +154494,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The remedy is institutional rather than individual, since no single researcher is rewarded for doing it.\nB. A field that never reports a failure is either very lucky or not trying.\nC. Replication is unattractive work: it is slow, it is rarely cited, and it cannot produce a novel finding.\nD. Journals that publish replications, and funders that pay for them, are doing more for a field than any number of new outlets.\nE. The most reliable sign that a field is mature is not the number of its journals but the number of its failed replications.\nF. This is why it is under-supplied, and why its absence is not evidence of rigour.",
     answerText: "EBCFAD",
     traps: ["DBCFAE", "EBCFDA", "EACFBD"],
-    explanation: "Exam Trap: B before A proposes a remedy before the shortage has been explained.",
+    explanation: "Key Concept: A claim about what a field should do needs its supporting fact, its explanation, and then its prescription.\nStep-by-Step Solution: E states the claim, that failed replications rather than journal count mark a mature field, and B offers the supporting observation, that a field which never reports a failure is lucky or not trying. C explains why replication is under-supplied, D draws the conclusion that its absence is not evidence of rigour, and A announces that the remedy is institutional rather than individual. D names the institutions that would supply it. Order: E-B-C-F-A-D.\nWhy not E-B-C-F-D-A? That names the journals and funders (D) before A has announced that the remedy is institutional, so the answer arrives before the question and the paragraph ends on an example instead of on a conclusion.",
   };
 
   BANK["va6-a1"] = {
@@ -154872,7 +154885,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. Two economists can agree on every figure in a report and disagree about what should be done.\nB. This is usually treated as a sign that economics is not a science.\nC. Learning to tell the two apart is most of what economic literacy consists of.\nD. A policy that maximises growth and one that maximises employment can use identical data.\nE. It is a sign instead that the figures do not determine the objective, and disagreement about objectives is not a disagreement about facts.\nF. The interesting disputes are the ones where the objectives are shared and the data are contested, since those can be settled.",
     answerText: "ABEDFC",
     traps: ["AFEDBC", "ABFDEC", "ABECFD"],
-    explanation: "Exam Trap: C before F offers an explanation before the misdiagnosis it answers.",
+    explanation: "Key Concept: A paragraph correcting a diagnosis must state the phenomenon, the diagnosis, and only then the correction and the disputes it settles.\nStep-by-Step Solution: A sets out the phenomenon: two economists agreeing on every figure and disagreeing about what should be done. B reports the diagnosis usually made of it, that economics is not a science, and E supplies the correction, that the figures do not determine the objective (“a sign instead”). D makes E concrete, two policies with different objectives and identical data, F names the disputes that can be settled, and C closes with what follows for economic literacy. Order: A-B-E-D-F-C.\nWhy not A-B-F-D-E-C? That offers the observation about which disputes can be settled (F) before the correction (E) that makes it true, so the paragraph explains how disputes differ before saying why they do.",
   };
 
   BANK["va6-j2"] = {
@@ -154881,7 +154894,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. A review that lists everything a book contains is not a review but a description.\nB. Most reviewing avoids the risk by summarising, which cannot be wrong and cannot be useful.\nC. The exception is the review that quarrels with a book on its own terms, which is the only kind an author reads twice.\nD. Readers would be better served by fewer reviews of that kind than by more of the other.\nE. The reviewer’s task is to say what the book attempts and whether the attempt succeeds.\nF. This requires a judgement, and a judgement requires that the reviewer risk being wrong.",
     answerText: "AEFBCD",
     traps: ["AEFDCB", "AEFCBD", "BEFACD"],
-    explanation: "Exam Trap: A before C demands a risk before the task that creates it has been described.",
+    explanation: "Key Concept: A definition of a practice precedes the cost of performing it, the evasion of that cost, and the one exception.\nStep-by-Step Solution: A draws the line between a review and a description, and E states the task so defined, to say what the book attempts and whether the attempt succeeds. F attaches the cost to the task, that judgement requires risking being wrong, and B describes the general evasion, most reviewing summarising because it cannot be wrong and cannot be useful. C names the exception, and D draws the conclusion for readers. Order: A-E-F-B-C-D.\nWhy not A-E-F-D-C-B? That draws the conclusion for readers (D, “fewer reviews of that kind”) before C has named the kind, so “that kind” points at the wrong review.",
   };
 
   BANK["va6-j3"] = {
@@ -154890,7 +154903,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. Induced demand is not a paradox; it is what happens when a system is measured at one point and optimised at that point.\nB. The reason is that the new capacity makes the city reachable at a greater distance, and people move further out.\nC. The traffic returns to the level the roads were built to relieve, having spread over a larger area.\nD. The same model is applied to hospital beds and to airport terminals, with the same result.\nE. A city that builds more roads to reduce congestion usually finds congestion unchanged a decade later.\nF. This is not a failure of engineering but of a model that treats demand as fixed.",
     answerText: "EBCFDA",
     traps: ["EBCFAD", "DBCFEA", "EBFCDA"],
-    explanation: "Exam Trap: B before A reports the effect before the cause that explains it.",
+    explanation: "Key Concept: An explanation runs from the observation to its mechanism to its result before naming the phenomenon.\nStep-by-Step Solution: E states the observation, that a city building roads to relieve congestion finds congestion unchanged a decade later. B supplies the mechanism, new capacity making the city reachable at a greater distance, and C gives the result, traffic returning to its old level over a larger area. F rules out the engineering explanation in favour of a model that treats demand as fixed, D extends the model to beds and terminals, and A closes by naming the phenomenon. Order: E-B-C-F-D-A.\nWhy not E-B-C-F-A-D? That names induced demand (A) and then extends to beds and terminals (D), ending on the extension rather than on the name; the name is earned only once the mechanism has been described, so the paragraph should close on it.",
   };
 
   BANK["va6-j4"] = {
@@ -154899,7 +154912,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. A fact-check can establish that a number is wrong and cannot establish that a policy is unwise.\nB. This is a selection effect, and it flatters one side of an argument without anyone intending it.\nC. A verdict that is silent about its own scope is read as a verdict on everything.\nD. The remedy is not to abandon checking but to say plainly which claims were not checked and why.\nE. Campaigns therefore tend to check the claims that are checkable, which are rarely the claims that matter most.\nF. The idea of a fact-check is older than the phrase and narrower than the practice.",
     answerText: "FAEBDC",
     traps: ["FADBEC", "FCEBDA", "FDEBAC"],
-    explanation: "Exam Trap: C before B praises the remedy before the problem it addresses is described.",
+    explanation: "Key Concept: A scope problem runs from the narrow power, to the selection it produces, to the misreading, to the remedy.\nStep-by-Step Solution: F makes the claim, that the idea of a fact-check is older than the phrase and narrower than the practice, and A spells the narrowness out: it can establish that a number is wrong and cannot establish that a policy is unwise. E draws the consequence, that campaigns check what is checkable, and B names it a selection effect that flatters one side without anyone intending it. D prescribes the remedy, saying plainly which claims were not checked, and C explains the misreading that makes the remedy necessary. Order: F-A-E-B-D-C.\nWhy not F-A-D-B-E-C? That offers the remedy (D) before E has shown the selection effect it is meant to correct, so the paragraph reaches its prescription with the diagnosis only half made.",
   };
 
   BANK["va6-j5"] = {
@@ -154908,7 +154921,7 @@ window.ORBIT_CONFIG = {
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. Both choices are defensible, and neither is neutral.\nB. The error is to present one of them as the text itself, rather than as one reading of it.\nC. A translation that reads smoothly in English and a translation that is accurate are frequently the same translation, and sometimes they are not.\nD. Where they diverge, the choice is a decision about the reader rather than about the text.\nE. A smoother version asks less of its reader and conceals more of the original’s difficulty.\nF. A rougher version transfers the difficulty to the reader, who may then mistake difficulty for fidelity.",
     answerText: "CDEFAB",
     traps: ["CFEDAB", "CBEFAD", "DCEFAB"],
-    explanation: "Exam Trap: A before D presents a choice before the divergence that generates it.",
+    explanation: "Key Concept: Two options must both be described before they can be weighed, and weighed before a mistaken reading of them can be corrected.\nStep-by-Step Solution: C sets up the two translations, smooth and accurate, and notes that they are frequently the same and sometimes not. D locates the divergence, where the choice is a decision about the reader rather than the text, and the pair then describes each version: E the smoother, which asks less of its reader and conceals more, and F the rougher, which transfers the difficulty and invites the reader to mistake it for fidelity. A delivers the verdict, both defensible and neither neutral, and B names the error. Order: C-D-E-F-A-B.\nWhy not C-F-E-D-A-B? That describes the rougher version (F) before the smoother one it is rougher than, so the comparison runs backwards and “the difficulty” has not been established.",
   };
 
   /* END:BANK */
@@ -154945,7 +154958,7 @@ window.ORBIT_CONFIG = {
   var GROUPS = [
     {
       name: 'IPMAT Indore VARC \u2014 Exam Standard',
-      blurb: 'Exam-standard sectionals: two readings of six questions each, 45 questions in 40 minutes, +4 / \u22121 and +4 / 0 on the typed jumbles.'
+      blurb: 'Exam-standard sectionals: two readings of six questions each, 45 questions in 40 minutes, everything marked +4 / \u22121.'
     },
     {
       name: 'VARC Easy Practice \u2014 Warm-up',
@@ -155008,16 +155021,16 @@ window.ORBIT_CONFIG = {
       // Carried through so the catalogue and the probes can tell a paper that
       // meets the block gate from one written before the gate existed.
       mix: paper.mix || 'exam',
-      difficulty: paper.difficulty || 'Sectional \u00b7 IIM Indore level \u00b7 MCQ only',
+      difficulty: paper.difficulty || 'Sectional \u00b7 IIM Indore level \u00b7 40 MCQ + 5 typed',
       stream: 'VARC',
       sections: [{
         key: 'main',
         short: 'VARC',
         label: paper.title,
-        // 40 MCQs at +4 / -1, then 5 typed para-jumbles at +4 / 0, which is how
-        // the Indore verbal section is actually marked. Declared 'mixed' so the
-        // engine offers a text box for the typed items and the Sectional tab
-        // lists the paper as a mixed block rather than as pure MCQ.
+        // 40 MCQs and 5 typed para-jumbles, every one at +4 / -1: a typed
+        // answer is exempt only in a quant short-answer section. Declared
+        // 'mixed' so the engine offers a text box for the typed items and the
+        // Sectional tab lists the paper as a mixed block rather than pure MCQ.
         qtype: 'mixed',
         count: paper.ids.length,
         durationMin: paper.durationMin || 40,
@@ -155059,7 +155072,7 @@ window.ORBIT_CONFIG = {
  * THE STRUCTURE IS MEASURED TOO
  * -----------------------------
  * The 2026 paper sets 45 questions in 40 minutes as one locked section: 40 MCQs
- * at +4/−1 and five typed para-jumbles at +4/0. Its 45 questions divide as
+ * at +4/−1, typed para-jumbles included. Its 45 questions divide as
  *
  *     two reading passages of six questions each        (12)
  *     one host-and-guest dialogue of six questions       (6)
@@ -155104,7 +155117,7 @@ window.ORBIT_CONFIG = {
       id: 'sec-varc-latest-01',
       title: 'Sectional VARC 07 — Maps, Repair & the Water Commons',
       subtitle: 'What a map omits, why things get repaired rather than replaced, and who owns a well',
-      note: 'Built to the 2025–26 Indore composition: 2 reading passages of 6, one host–guest dialogue of 6 conversation-analysis items, 27 standalone items including 5 typed para-jumbles. 45 questions in 40 minutes, 40 at +4 / −1 and 5 typed at +4 / 0. Vocabulary is 13% of this paper, not the 40% our earlier papers carried.',
+      note: 'Built to the 2025–26 Indore composition: 2 reading passages of 6, one host–guest dialogue of 6 conversation-analysis items, 27 standalone items including 5 typed para-jumbles. 45 questions in 40 minutes, every one at +4 / −1 including the five typed para-jumbles. Vocabulary is 13% of this paper, not the 40% our earlier papers carried.',
       shelf: 'exam',
       mix: 'latest',
       pattern: 'indore-2026',
@@ -155162,7 +155175,7 @@ window.ORBIT_CONFIG = {
       id: 'sec-varc-latest-02',
       title: 'Sectional VARC 08 — Best Practice, Archives & Cooling',
       subtitle: 'Why a guideline outlives its evidence, what a record cannot say, and the shade a street tree gives',
-      note: 'The second paper on the 2025–26 composition, with a different balance inside the same envelope: 10 completion items against paper 07’s 11, and 4 idioms against its 3. 45 questions in 40 minutes, 40 MCQ and 5 typed para-jumbles.',
+      note: 'The second paper on the 2025–26 composition, with a different balance inside the same envelope: 10 completion items against paper 07’s 11, and 4 idioms against its 3. 45 questions in 40 minutes, 40 MCQ and 5 typed para-jumbles, every one at +4 / −1.',
       shelf: 'exam',
       mix: 'latest',
       pattern: 'indore-2026',
@@ -156752,9 +156765,9 @@ window.ORBIT_CONFIG = {
         key: 'main',
         short: 'VARC',
         label: paper.title,
-        // 40 MCQs at +4 / -1, then 5 typed para-jumbles at +4 / 0, which is the
-        // marking the real Indore verbal section uses. Declared 'mixed' so the
-        // engine offers a text box for the typed items.
+        // 40 MCQs and 5 typed para-jumbles, every one at +4 / -1: a typed
+        // answer is exempt only in a quant short-answer section, which this
+        // is not. Declared 'mixed' so the engine offers a text box.
         qtype: 'mixed',
         count: paper.ids.length,
         durationMin: paper.durationMin,
@@ -224866,6 +224879,27 @@ window.initOrbitMocks = function (deps) {
     if (paper.kind === 'topic' || paper.kind === 'sectional') return { correct: paper.correct || 4, negative: paper.negative || 1, negativeSA: 0, locked: false, durationMin: paper.durationMin };
     return DATA.patterns[paper.patternKey];
   }
+  /* What a paper's typed answers are worth, said in the fewest characters a
+     card has room for. The card used to infer this from the section's qtype --
+     any 'mixed' section meant a short-answer row -- and qtype is the wrong
+     question: 'mixed' says a section HAS typed questions, not that they are
+     exempt. typedIsFree() asks the question that matters, so the card asks it
+     too. Fourteen VARC sectionals were advertising "SA +4 / 0" while the engine
+     charged -1, and the card was the only place left saying so. */
+  function typedMarkingText(paper, pat, hasMCQ) {
+    const secs = (paper && paper.sections) || [];
+    const typed = secs.some(s => (s.questionIds || []).some(qid => {
+      const q = DATA.bank[qid];
+      return q && (q.qtype === 'sa' || q.qtype === 'pj');
+    }));
+    if (!typed) return '';
+    if (secs.some(s => typedIsFree(paper, s.key))) {
+      return 'SA: +' + fmtScore(pat.correct) + ' / 0';
+    }
+    // Not exempt, so the typed answers carry the same -1 as the MCQs and one
+    // rate line already says it. Printing it twice reads as two schemes.
+    return hasMCQ ? '' : '+' + fmtScore(pat.correct) + ' / \u2212' + fmtScore(pat.negative);
+  }
   // Questions the paper dropped, or whose key cannot be derived. They are asked
   // but not marked, so every place that prints a question count or a maximum
   // has to know about them -- otherwise the card advertises 240 marks for a
@@ -225676,12 +225710,15 @@ window.initOrbitMocks = function (deps) {
           const m = h('div', 'mx-meta');
           m.append(h('span', '', set.questionCount + ' questions'));
           m.append(h('span', '', set.durationMin + ' min'));
-          // Typed answers carry no penalty, so a mixed paper shows both rates
-          // rather than advertising a −1 that half its questions never charge.
-          m.append(h('span', '', hasSA && hasMCQ
-            ? 'MCQ +' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative || 1) +
-              ' · SA +' + fmtScore(set.correct || 4) + ' / 0'
-            : '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative || 1)));
+          // The typed row comes from typedIsFree(), not from 'mixed': a verbal
+          // paper holds typed questions and still charges the -1 for them.
+          const built = practiceAsPaper(set) || { sections: [] };
+          const pat = patternFor(built);
+          const saText = typedMarkingText(built, pat, true);
+          m.append(h('span', '', saText
+            ? 'MCQ +' + fmtScore(pat.correct) + ' / −' + fmtScore(pat.negative) +
+              ' · ' + saText
+            : '+' + fmtScore(pat.correct) + ' / −' + fmtScore(pat.negative)));
           pc.append(m);
           if (set.note) pc.append(h('p', 'mx-sub', set.note));
           const actions = h('div', 'mx-row');
@@ -225795,9 +225832,11 @@ window.initOrbitMocks = function (deps) {
         const meta = h('div', 'mx-meta');
         meta.append(h('span', '', paper.questionCount + ' questions'));
         meta.append(h('span', '', paper.durationMin + ' min'));
-        const hasSA = paper.sections.some(s => s.qtype === 'sa' || s.qtype === 'mixed');
         const hasMCQ = paper.sections.some(s => s.qtype === 'mcq' || s.qtype === 'mixed');
-        const markStr = (hasMCQ ? '+' + fmtScore(pat.correct) + ' / −' + fmtScore(pat.negative) : '') + (hasSA ? (hasMCQ ? ' · ' : '') + 'SA: +' + fmtScore(pat.correct) + ' / 0' : '');
+        // The typed row asks typedIsFree() rather than reading qtype, so a
+        // verbal paper stops advertising an exemption the engine never gives.
+        const saText = typedMarkingText(paper, pat, hasMCQ);
+        const markStr = (hasMCQ ? '+' + fmtScore(pat.correct) + ' / −' + fmtScore(pat.negative) : '') + (saText ? (hasMCQ ? ' · ' : '') + saText : '');
         meta.append(h('span', '', markStr));
         // Say the maximum, not just the marking. A dropped question still costs
         // a student clock time, and the total is smaller than questions x 4.

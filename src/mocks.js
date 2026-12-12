@@ -326,6 +326,27 @@ window.initOrbitMocks = function (deps) {
     if (paper.kind === 'topic' || paper.kind === 'sectional') return { correct: paper.correct || 4, negative: paper.negative || 1, negativeSA: 0, locked: false, durationMin: paper.durationMin };
     return DATA.patterns[paper.patternKey];
   }
+  /* What a paper's typed answers are worth, said in the fewest characters a
+     card has room for. The card used to infer this from the section's qtype --
+     any 'mixed' section meant a short-answer row -- and qtype is the wrong
+     question: 'mixed' says a section HAS typed questions, not that they are
+     exempt. typedIsFree() asks the question that matters, so the card asks it
+     too. Fourteen VARC sectionals were advertising "SA +4 / 0" while the engine
+     charged -1, and the card was the only place left saying so. */
+  function typedMarkingText(paper, pat, hasMCQ) {
+    const secs = (paper && paper.sections) || [];
+    const typed = secs.some(s => (s.questionIds || []).some(qid => {
+      const q = DATA.bank[qid];
+      return q && (q.qtype === 'sa' || q.qtype === 'pj');
+    }));
+    if (!typed) return '';
+    if (secs.some(s => typedIsFree(paper, s.key))) {
+      return 'SA: +' + fmtScore(pat.correct) + ' / 0';
+    }
+    // Not exempt, so the typed answers carry the same -1 as the MCQs and one
+    // rate line already says it. Printing it twice reads as two schemes.
+    return hasMCQ ? '' : '+' + fmtScore(pat.correct) + ' / \u2212' + fmtScore(pat.negative);
+  }
   // Questions the paper dropped, or whose key cannot be derived. They are asked
   // but not marked, so every place that prints a question count or a maximum
   // has to know about them -- otherwise the card advertises 240 marks for a
@@ -1136,12 +1157,15 @@ window.initOrbitMocks = function (deps) {
           const m = h('div', 'mx-meta');
           m.append(h('span', '', set.questionCount + ' questions'));
           m.append(h('span', '', set.durationMin + ' min'));
-          // Typed answers carry no penalty, so a mixed paper shows both rates
-          // rather than advertising a −1 that half its questions never charge.
-          m.append(h('span', '', hasSA && hasMCQ
-            ? 'MCQ +' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative || 1) +
-              ' · SA +' + fmtScore(set.correct || 4) + ' / 0'
-            : '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative || 1)));
+          // The typed row comes from typedIsFree(), not from 'mixed': a verbal
+          // paper holds typed questions and still charges the -1 for them.
+          const built = practiceAsPaper(set) || { sections: [] };
+          const pat = patternFor(built);
+          const saText = typedMarkingText(built, pat, true);
+          m.append(h('span', '', saText
+            ? 'MCQ +' + fmtScore(pat.correct) + ' / −' + fmtScore(pat.negative) +
+              ' · ' + saText
+            : '+' + fmtScore(pat.correct) + ' / −' + fmtScore(pat.negative)));
           pc.append(m);
           if (set.note) pc.append(h('p', 'mx-sub', set.note));
           const actions = h('div', 'mx-row');
@@ -1255,9 +1279,11 @@ window.initOrbitMocks = function (deps) {
         const meta = h('div', 'mx-meta');
         meta.append(h('span', '', paper.questionCount + ' questions'));
         meta.append(h('span', '', paper.durationMin + ' min'));
-        const hasSA = paper.sections.some(s => s.qtype === 'sa' || s.qtype === 'mixed');
         const hasMCQ = paper.sections.some(s => s.qtype === 'mcq' || s.qtype === 'mixed');
-        const markStr = (hasMCQ ? '+' + fmtScore(pat.correct) + ' / −' + fmtScore(pat.negative) : '') + (hasSA ? (hasMCQ ? ' · ' : '') + 'SA: +' + fmtScore(pat.correct) + ' / 0' : '');
+        // The typed row asks typedIsFree() rather than reading qtype, so a
+        // verbal paper stops advertising an exemption the engine never gives.
+        const saText = typedMarkingText(paper, pat, hasMCQ);
+        const markStr = (hasMCQ ? '+' + fmtScore(pat.correct) + ' / −' + fmtScore(pat.negative) : '') + (saText ? (hasMCQ ? ' · ' : '') + saText : '');
         meta.append(h('span', '', markStr));
         // Say the maximum, not just the marking. A dropped question still costs
         // a student clock time, and the total is smaller than questions x 4.
