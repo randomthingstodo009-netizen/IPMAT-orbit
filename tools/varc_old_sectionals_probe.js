@@ -2,10 +2,15 @@
 /*
  * The twelve VARC sectionals written before the 2025-26 pattern.
  *
- * tools/varc_sectional_probe.js walks the Exam Standard shelf, and its shelf
- * list is dead code, so papers 02-06 are not reached by it; the Starter shelf
- * (mock 01-06) is reached by nothing at all. That is how three defects survived
- * in twelve published papers:
+ * tools/varc_sectional_probe.js declares four shelves and uses none of them: it
+ * resolves the Exam Standard group by name and runs its checks over that group
+ * only, so the Starter shelf (mock 01-06) is never opened and never sat. (An
+ * earlier version of this comment said the Starter shelf was "walked by
+ * nothing", which was wrong: tools/sectional_scope_probe.js and
+ * tools/practice_not_sectional.py both iterate that group. What neither does is
+ * look at a single word of its copy, which is where all three defects lived.)
+ *
+ * That gap is how three defects survived in twelve published papers:
  *
  *   1. Every note promised the five typed para-jumbles at "+4/0". They are
  *      marked +4/-1. The engine is right and the notes were wrong: a typed
@@ -15,7 +20,9 @@
  *   2. The difficulty label said "MCQ only" on twelve papers that each hold
  *      five typed questions.
  *   3. Twenty-five of the sixty typed jumbles -- all of them in mocks 02-06 --
- *      carried a one-line "Exam Trap" in place of an explanation.
+ *      carried a one-line "Exam Trap" in place of an explanation. The gate that
+ *      does read every paper (varc_sectional_probe.js, on the shelf it walks)
+ *      asked only for an explanation of 40 characters, which these passed.
  *
  * The papers are NOT retuned to the 2025-26 composition. They are the previous
  * pattern deliberately, kept as harder-than-required vocabulary practice, and
