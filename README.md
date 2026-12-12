@@ -555,10 +555,13 @@ paper declares `'mixed'`); the difficulty label called twelve papers holding fiv
 questions each "MCQ only"; and twenty-five of the sixty typed jumbles — all of them in mocks
 02–06 — carried a one-line "Exam Trap" where a full explanation belongs.
 
-`tools/varc_sectional_probe.js` could not catch any of it. Its shelf list is dead code, so it
-walks the Exam Standard shelf only, and the Starter shelf — six of the twelve papers — is
-walked by nothing. The new probe covers all twelve and does not take the marking on trust: it
-sits a paper, types five wrong orders, and requires the score to be −5.
+`tools/varc_sectional_probe.js` could not catch any of it. It declares four shelves and uses
+none of them: it resolves the Exam Standard group by name and runs its checks over that group
+only, so the Starter shelf — six of the twelve papers — is never opened and never sat. Two
+scope checks do iterate that group (`sectional_scope_probe.js`, `practice_not_sectional.py`),
+but neither reads its copy, which is where all three defects lived. The new probe covers all
+twelve and does not take the marking on trust: it sits a paper, types five wrong orders, and
+requires the score to be −5.
 
 ## Phone layout
 
