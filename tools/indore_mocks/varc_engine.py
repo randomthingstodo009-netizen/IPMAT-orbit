@@ -1260,6 +1260,14 @@ def _set_for(paper: int):
         # extra-RC block and no bolt-on completion.
         return (F6.RC_F1 + F6.RC_F2, [F6.FILLER_F], F6.ERROR_F, F6.COMPLETION_F,
                 F6.MULTI_F, F6.JUMBLES_F, F6.PHRASAL_F, F6.IDIOMS_F, [])
+    if paper == 10:
+        import varc_set_h as H
+        # Set H, written whole for the eighth paper. Its sentence completions are
+        # split the way set G's are -- one travels in the `vocab` slot, six in
+        # MULTI_H -- so the block counts come out at 7 completions, 3 phrasal
+        # verbs and 3 idioms whatever the labelling.
+        return (H.RC_H, [H.FILLER_H], H.ERROR_H, H.COMPLETION_H,
+                H.MULTI_H, H.JUMBLES_H, H.PHRASAL_H, H.IDIOMS_H, [])
     if paper == 3:
         import varc_set_c as C
         return (C.RC_C + RCX.extra_rc(3), C.VOCAB_C, C.ERROR_C,
@@ -1296,6 +1304,10 @@ def _conversation_for(paper: int):
         import varc_set_f as F6
         return [dict(q, passage=F6.CONVERSATION_F)
                 for q in F6.CONVERSATION_QUESTIONS_F]
+    if paper == 10:
+        import varc_set_h as H
+        return [dict(q, passage=H.CONVERSATION_H)
+                for q in H.CONV_QUESTIONS_H]
     import varc_conversation as CONV
     return CONV.conversation_nodes(paper)[1]
 

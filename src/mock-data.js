@@ -33253,6 +33253,2100 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Collapsing a disagreement about sequencing into a disagreement about goals.",
       "section": "VARC"
     },
+    "ind10-mcq-01": {
+      "id": "ind10-mcq-01",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Profit & Loss",
+      "difficulty": "Hard",
+      "prompt": "A trader sells two articles at Rs 990 each. He gains 10% on the first and loses 10% on the second. What is his overall result?",
+      "options": [
+        "A loss of 2%",
+        "A gain of 1%",
+        "A loss of 1%",
+        "No profit and no loss"
+      ],
+      "answer": 2,
+      "explanation": "The cost prices are 990/1.10 = 900 and 990/0.90 = 1100, so the total cost is 2000 against receipts of 1980. The result is a loss of 20 on 2000, which is 1%.",
+      "shortcut": "Equal selling prices with equal and opposite percentages always give a loss of (x/10)^2 per cent. With x = 10 that is 1%, with no working.",
+      "trap": "Answering 'no profit and no loss' because the percentages cancel. They are taken on different bases, 900 and 1100, so they do not cancel.",
+      "tags": [
+        "Arithmetic — Profit & Loss"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-02": {
+      "id": "ind10-mcq-02",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Speed, Time & Distance",
+      "difficulty": "Easy",
+      "prompt": "A car travels 240 km in 4 hours. What is its average speed?",
+      "options": [
+        "50 km/h",
+        "70 km/h",
+        "80 km/h",
+        "60 km/h"
+      ],
+      "answer": 3,
+      "explanation": "Average speed is distance divided by time: 240/4 = 60 km/h.",
+      "shortcut": "Halve twice: 240/4 is 120/2, which is 60.",
+      "trap": "Answering 960 by multiplying the two figures instead of dividing.",
+      "tags": [
+        "Arithmetic — Speed, Time & Distance"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-03": {
+      "id": "ind10-mcq-03",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Mixtures & Alligation",
+      "difficulty": "Hard",
+      "prompt": "A vessel holds 60 litres of a mixture that is 5/6 milk and 1/6 water. How much water must be added so that the milk becomes 2/3 of the mixture?",
+      "options": [
+        "15 litres",
+        "12 litres",
+        "20 litres",
+        "30 litres"
+      ],
+      "answer": 0,
+      "explanation": "The vessel holds 50 litres of milk, and adding water does not change that. For the milk to be 2/3 of the mixture, the mixture must be 50 x 3/2 = 75 litres. Water added is 75 - 60 = 15 litres.",
+      "shortcut": "Fix the component that does not change -- the milk. Then the final total is milk divided by its new share.",
+      "trap": "Answering 12 or 20 by scaling the original water. The milk is constant here; only the water and the total change.",
+      "tags": [
+        "Arithmetic — Mixtures & Alligation"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-04": {
+      "id": "ind10-mcq-04",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Averages",
+      "difficulty": "Moderate",
+      "prompt": "The mean of 10 numbers is 24. When one number is removed, the mean of the remaining 9 is 25. Which number was removed?",
+      "options": [
+        "9",
+        "15",
+        "12",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "The original total is 10 x 24 = 240 and the reduced total is 9 x 25 = 225. The number removed is 240 - 225 = 15.",
+      "shortcut": "Work with totals, never with means. Multiply out before subtracting.",
+      "trap": "Reporting the change in the mean itself, 1, or assuming the removed number must lie below both means.",
+      "tags": [
+        "Arithmetic — Averages"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-05": {
+      "id": "ind10-mcq-05",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratic Equations",
+      "difficulty": "Hard",
+      "prompt": "A quadratic equation has the form x^2 - 6x + k = 0, and its two real roots differ by 4. The constant k is known to be a positive integer. What is the value of k?",
+      "options": [
+        "9",
+        "4",
+        "5",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "Call the roots r and r + 4. Their sum is fixed by the coefficient of x, so 2r + 4 = 6 and r = 1. The two roots are therefore 1 and 5, and their product, which is the constant term k, is 5 -- a positive integer as given.",
+      "shortcut": "The sum of the roots is the coefficient of x with its sign changed. That one relation settles r, and multiplying the two roots gives k.",
+      "trap": "Answering 9, the constant that makes the two roots equal at 3. Equal roots are the case where the difference is zero, not 4.",
+      "tags": [
+        "Algebra — Quadratic Equations"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-06": {
+      "id": "ind10-mcq-06",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "difficulty": "Moderate",
+      "prompt": "An arithmetic progression has its fifth term equal to 19 and its twelfth term equal to 47. The progression continues in the same way. What is the value of its twentieth term?",
+      "options": [
+        "75",
+        "83",
+        "71",
+        "79"
+      ],
+      "answer": 3,
+      "explanation": "The gap between the twelfth and fifth terms spans 7 steps, so 47 - 19 = 28 over 7 steps gives a common difference of 4. The twentieth term is 8 steps beyond the twelfth, so it is 47 + 8 x 4 = 79.",
+      "shortcut": "Never find the first term. Step straight from a known term to the one asked for, multiplying the common difference by the number of steps between them.",
+      "trap": "Answering 75 by stepping 7 steps from the twelfth term, which reaches the nineteenth rather than the twentieth.",
+      "tags": [
+        "Algebra — Sequences & Series"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-07": {
+      "id": "ind10-mcq-07",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "difficulty": "Moderate",
+      "prompt": "In a geometric progression the third term equals 12 and the sixth term equals 96, and every term is positive. The progression is summed as far as the sixth term. What is that sum?",
+      "options": [
+        "189",
+        "192",
+        "168",
+        "126"
+      ],
+      "answer": 0,
+      "explanation": "Dividing the sixth term by the third gives r^3 = 96/12 = 8, so the common ratio r is 2 and the first term is 12/4 = 3. The sum of six terms is 3(2^6 - 1)/(2 - 1) = 3 x 63 = 189.",
+      "shortcut": "The ratio of two terms three steps apart is the cube of the common ratio, so one cube root gives r without any trial and error.",
+      "trap": "Answering 192 by reading the last term as the sum, or applying the infinite-sum formula, which requires |r| below 1 and here r is 2.",
+      "tags": [
+        "Algebra — Sequences & Series"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-08": {
+      "id": "ind10-mcq-08",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions",
+      "difficulty": "Hard",
+      "prompt": "A function is defined for every real number by the rule f(x) = x^2 - 3x + 4. The function is applied twice in succession, the second application taking the first result as its input. What is the value of f(f(1))?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "The inner value is f(1) = 1 - 3 + 4 = 2. Feeding that back gives f(2) = 4 - 6 + 4 = 2. So f(f(1)) = 2, and the value happens to be a fixed point of the rule.",
+      "shortcut": "Evaluate from the inside out, one application at a time, and do not simplify f(f(x)) algebraically -- the substitution is cheaper.",
+      "trap": "Answering 4 by squaring the inner value instead of feeding it back through the rule.",
+      "tags": [
+        "Algebra — Functions"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-09": {
+      "id": "ind10-mcq-09",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities",
+      "difficulty": "Hard",
+      "prompt": "A number x must satisfy two conditions at the same time. The first is that the value of x^2 + 3x - 10 is negative. The second is that x is itself a negative integer rather than a fraction or a positive number. Counting each admissible value of x once, how many such integers are there?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "Factorising gives (x + 5)(x - 2), which is negative strictly between the roots, so the first condition means -5 < x < 2. The negative integers inside that open interval are -4, -3, -2 and -1, which is four of them.",
+      "shortcut": "Factorise, read the open interval from the two roots, then keep only the negative integers inside it. The strict sign is what excludes both endpoints.",
+      "trap": "Answering 5 by including -5, which makes the expression exactly zero and so does not satisfy a strict inequality.",
+      "tags": [
+        "Algebra — Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-10": {
+      "id": "ind10-mcq-10",
+      "qtype": "mcq",
+      "topic": "Algebra — Logarithms",
+      "difficulty": "Moderate",
+      "prompt": "Three terms are given: log base 2 of 12, log base 2 of 3, and log base 2 of 9. Taking the first and the second as a sum and then subtracting the third, what single value does the expression reduce to?",
+      "options": [
+        "3",
+        "1",
+        "4",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "A sum of logarithms is the logarithm of the product, and a difference is the logarithm of the quotient, so the expression is log base 2 of (12 x 3 / 9). That argument is 4, and log base 2 of 4 is 2.",
+      "shortcut": "Combine into a single argument first: 12 x 3 / 9 = 4. Then read off the power of 2 that produces 4.",
+      "trap": "Answering 3 by adding 12 and 3 and ignoring the third term, or dividing the answer by 2 at the end because the base is 2.",
+      "tags": [
+        "Algebra — Logarithms"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-11": {
+      "id": "ind10-mcq-11",
+      "qtype": "mcq",
+      "topic": "Algebra — Matrices & Determinants",
+      "difficulty": "Hard",
+      "prompt": "A two-by-two matrix has first row (2, 3) and second row (1, k). Its determinant is given as 10, and k is a positive number. What is the value of k, as a fraction if necessary?",
+      "options": [
+        "6.5",
+        "4",
+        "3.5",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "The determinant of a matrix with rows (a, b) and (c, d) is ad - bc, so here it is 2k - 3. Setting 2k - 3 = 10 gives 2k = 13 and k = 6.5, which is positive as the stem requires.",
+      "shortcut": "Write ad - bc with the entries in their printed positions, then solve the one-line equation. The sign on the bc term is where this goes wrong.",
+      "trap": "Computing 3k - 2 instead by reading the entries column-wise, which gives k = 4 -- the value the second option was built from.",
+      "tags": [
+        "Algebra — Matrices & Determinants"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-12": {
+      "id": "ind10-mcq-12",
+      "qtype": "mcq",
+      "topic": "Geometry — Circles",
+      "difficulty": "Hard",
+      "prompt": "A circle is given by x squared plus y squared equals 25, so its centre is the origin and its radius is 5. From the point (13, 0), which lies outside the circle, a tangent is drawn to touch the circle. How long is that tangent?",
+      "options": [
+        "8",
+        "12",
+        "13",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "The distance from (13, 0) to the centre is 13 and the radius is 5. The tangent, the radius to the point of contact and the line to the centre form a right triangle with the tangent as a leg, so the tangent is the square root of 169 - 25 = 144, which is 12.",
+      "shortcut": "The tangent length is the square root of (distance to centre)^2 minus r^2. Here 5-12-13 is a Pythagorean triple, so no arithmetic is needed.",
+      "trap": "Answering 13, the distance to the centre, which is the hypotenuse rather than a leg of the right triangle.",
+      "tags": [
+        "Geometry — Circles"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-13": {
+      "id": "ind10-mcq-13",
+      "qtype": "mcq",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "Hard",
+      "prompt": "A straight line passes through the points (2, 5) and (6, 13). It continues until it crosses the x-axis, where its y-coordinate becomes zero. At what value of x does that crossing occur?",
+      "options": [
+        "-2",
+        "2",
+        "-1/2",
+        "1/2"
+      ],
+      "answer": 2,
+      "explanation": "The gradient is (13 - 5)/(6 - 2) = 8/4 = 2. Using y - 5 = 2(x - 2) gives y = 2x + 1. Setting y = 0 gives 2x = -1, so x = -1/2.",
+      "shortcut": "The line rises 8 while running 4, so it reaches the x-axis half a unit of x before the point where y is 1.",
+      "trap": "Answering 1/2 by ignoring the direction of the intercept, or -2 by dividing the intercept by the gradient the wrong way round.",
+      "tags": [
+        "Geometry — Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-14": {
+      "id": "ind10-mcq-14",
+      "qtype": "mcq",
+      "topic": "Geometry — Triangles",
+      "difficulty": "Moderate",
+      "prompt": "In a triangle the three sides measure 9, 12 and 15 centimetres, and the angle between the sides of length 9 and 12 is a right angle. Two altitudes are drawn in this triangle: one to the side of length 15 centimetres and one to the side of length 12 centimetres. By how many centimetres is the first of these altitudes shorter than the second?",
+      "options": [
+        "2.4",
+        "3",
+        "0.9",
+        "1.8"
+      ],
+      "answer": 3,
+      "explanation": "The area computed from the two legs is 9 x 12 / 2 = 54 square centimetres. Using the side of length 15 as the base, 54 = 15 x h / 2 gives h = 7.2. Using the side of length 12 as the base, 54 = 12 x h / 2 gives h = 9. The first is shorter than the second by 9 - 7.2 = 1.8.",
+      "shortcut": "Compute the area once and divide it by each base in turn. Altitude and base are inversely related, so the longer base carries the shorter altitude automatically.",
+      "trap": "Answering 2.4 by comparing the altitude to the side of length 15 with the side of length 9, which is a side rather than an altitude.",
+      "tags": [
+        "Geometry — Triangles"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-15": {
+      "id": "ind10-mcq-15",
+      "qtype": "mcq",
+      "topic": "Number System — Remainders",
+      "difficulty": "Hard",
+      "prompt": "Consider the number 2 raised to the power 50. When this number is divided by 7, a remainder is left. The powers of 2 taken in order leave remainders that eventually repeat, and it is that repetition that makes the question answerable without computing the number. What is the remainder?",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "Modulo 7 the powers of 2 run 2, 4, 1 and then repeat, so the period is 3. Since 50 = 3 x 16 + 2, the remainder for 2^50 is the same as for 2^2, which is 4.",
+      "shortcut": "Find the period first: 2 x 2 x 2 = 8 leaves 1 modulo 7, so the cycle has length 3. Then reduce the exponent modulo 3.",
+      "trap": "Reducing 50 modulo 7 to get 1 and reporting 2, which uses the divisor as though it were the period.",
+      "tags": [
+        "Number System — Remainders"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-16": {
+      "id": "ind10-mcq-16",
+      "qtype": "mcq",
+      "topic": "Number System — Divisor Counts",
+      "difficulty": "Moderate",
+      "prompt": "A number is given in prime factorised form as 2^3 x 3^2 x 5, and each of its positive divisors is written once on a separate card. The cards are sorted into two piles, one for the divisors that are perfect squares and the other for the rest. The question concerns the perfect-square pile. How many cards are in that pile, given that 2^3 x 3^2 x 5 has exactly twenty-four divisors in total?",
+      "options": [
+        "8",
+        "4",
+        "6",
+        "24"
+      ],
+      "answer": 1,
+      "explanation": "A divisor is a perfect square exactly when every exponent in it is even. The exponent of 2 can be 0 or 2 (two choices), the exponent of 3 can be 0 or 2 (two choices), and the exponent of 5 can be 0 only (one choice), since 5 appears to the power 1. The count is 2 x 2 x 1 = 4.",
+      "shortcut": "Halve each exponent's count: from e+1 choices keep only the evens, which is floor(e/2)+1. Here that is 2, 2 and 1, giving 4.",
+      "trap": "Answering 24, the total number of divisors, by forgetting that only the even exponents give squares.",
+      "tags": [
+        "Number System — Divisor Counts"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-17": {
+      "id": "ind10-mcq-17",
+      "qtype": "mcq",
+      "topic": "Number System — HCF & LCM",
+      "difficulty": "Moderate",
+      "prompt": "Two distinct positive integers have highest common factor 12 and lowest common multiple 180. The pair is counted once however the two numbers are ordered. Of the pairs that satisfy both conditions, what is the sum of the two numbers in the pair whose numbers are closest together?",
+      "options": [
+        "120",
+        "168",
+        "96",
+        "192"
+      ],
+      "answer": 2,
+      "explanation": "Writing the numbers as 12m and 12n with m, n coprime gives mn = 15, so the pairs are (12, 180) and (36, 60). The closer pair is (36, 60), whose sum is 96.",
+      "shortcut": "List the coprime factor pairs of the quotient 15, then compare the two pairs on the difference between their numbers rather than on their individual sizes.",
+      "trap": "Answering 192 by summing the pair (12, 180), which satisfies the conditions but is the more widely separated of the two.",
+      "tags": [
+        "Number System — HCF & LCM"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-18": {
+      "id": "ind10-mcq-18",
+      "qtype": "mcq",
+      "topic": "Number System — Divisibility",
+      "difficulty": "Easy",
+      "prompt": "How many of the numbers from 1 to 20 inclusive are divisible by 4?",
+      "options": [
+        "4",
+        "6",
+        "3",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "The multiples of 4 up to 20 are 4, 8, 12, 16 and 20, which is 5 of them.",
+      "shortcut": "Divide 20 by 4 and take the whole part: 20/4 = 5 exactly, so 20 itself is included.",
+      "trap": "Answering 4 by stopping at 16 and forgetting that 20 is also a multiple.",
+      "tags": [
+        "Number System — Divisibility"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-19": {
+      "id": "ind10-mcq-19",
+      "qtype": "mcq",
+      "topic": "Modern Math — Probability",
+      "difficulty": "Moderate",
+      "prompt": "Two fair dice are thrown together and the two scores are added. It is known that the total is an even number. Given that information, and counting the thirty-six equally likely ordered outcomes, what is the probability that the total is at least 10?",
+      "options": [
+        "2/9",
+        "1/4",
+        "1/3",
+        "1/6"
+      ],
+      "answer": 0,
+      "explanation": "An even total requires both dice to have the same parity, which happens in 18 of the 36 outcomes. Within those 18, totals of 10 or 12 arise from (4,6), (6,4), (5,5) and (6,6) -- four outcomes. The probability is 4/18, which reduces to 2/9.",
+      "shortcut": "The condition shrinks the sample space to 18 before any favourable outcome is counted. Count inside that 18, not inside 36.",
+      "trap": "Answering 1/6, which is 6/36 -- the favourable count taken over the whole space, ignoring the condition entirely.",
+      "tags": [
+        "Modern Math — Probability"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-20": {
+      "id": "ind10-mcq-20",
+      "qtype": "mcq",
+      "topic": "Modern Math — Permutation & Combination",
+      "difficulty": "Moderate",
+      "prompt": "A committee of five people is to be chosen from a group of six men and five women. The committee must contain at least one woman, and it must also contain at least one man, so neither a group of five men nor a group of five women is admissible. Counting each possible committee once, however its members happen to be ordered, how many such committees are possible?",
+      "options": [
+        "450",
+        "455",
+        "456",
+        "462"
+      ],
+      "answer": 1,
+      "explanation": "All the committees of five from eleven people number C(11,5) = 462. The all-male ones number C(6,5) = 6, and the all-female ones number C(5,5) = 1, and these two families cannot overlap because a committee cannot be both. So the answer is 462 - 6 - 1 = 455.",
+      "shortcut": "Take all the committees and subtract the two extremes. Where a condition says 'at least one of each', the complement is two short sums rather than a case split over the number of women.",
+      "trap": "Answering 456 by subtracting only the all-male committees. The second condition excludes one more committee, the single all-female one.",
+      "tags": [
+        "Modern Math — Permutation & Combination"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-21": {
+      "id": "ind10-mcq-21",
+      "qtype": "mcq",
+      "topic": "Modern Math — Sets & Venn Diagrams",
+      "difficulty": "Moderate",
+      "prompt": "In a survey of 60 people, 35 read a newspaper, 30 read a magazine, and 10 read both. How many read exactly one of the two?",
+      "options": [
+        "40",
+        "35",
+        "45",
+        "55"
+      ],
+      "answer": 2,
+      "explanation": "Those reading both are 10, so the newspaper-only group is 35 - 10 = 25 and the magazine-only group is 30 - 10 = 20. Exactly one is 25 + 20 = 45.",
+      "shortcut": "Exactly one is the union minus the intersection: 55 - 10 = 45. You never need the 'neither' group.",
+      "trap": "Answering 55, which is the union and therefore counts the 10 who read both -- the opposite of what was asked.",
+      "tags": [
+        "Modern Math — Sets & Venn Diagrams"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-22": {
+      "id": "ind10-mcq-22",
+      "qtype": "mcq",
+      "topic": "Modern Math — Permutation & Combination",
+      "difficulty": "Easy",
+      "prompt": "How many different arrangements can be made from all three letters of the word CAT?",
+      "options": [
+        "3",
+        "9",
+        "12",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "Three distinct letters give 3! = 3 x 2 x 1 = 6 arrangements: CAT, CTA, ACT, ATC, TCA and TAC.",
+      "shortcut": "The number of arrangements of n distinct objects is n!. For three letters that is six, and the list is short enough to check.",
+      "trap": "Answering 3 by choosing a first letter and stopping, or 9 by cubing the number of letters.",
+      "tags": [
+        "Modern Math — Permutation & Combination"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-23": {
+      "id": "ind10-mcq-23",
+      "qtype": "mcq",
+      "topic": "Modern Math — Permutation & Combination",
+      "difficulty": "Easy",
+      "prompt": "In how many ways can 2 people be selected from a group of 5?",
+      "options": [
+        "10",
+        "20",
+        "5",
+        "25"
+      ],
+      "answer": 0,
+      "explanation": "Choosing 2 from 5 without regard to order is C(5,2) = (5 x 4)/2 = 10.",
+      "shortcut": "Halve the product of the two largest counts: 5 x 4 = 20, then divide by 2 because the two chosen people are not ordered.",
+      "trap": "Answering 20 by counting ordered pairs, which counts each pair twice.",
+      "tags": [
+        "Modern Math — Permutation & Combination"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-24": {
+      "id": "ind10-mcq-24",
+      "qtype": "mcq",
+      "topic": "Modern Math — Statistics",
+      "difficulty": "Hard",
+      "prompt": "Five numbers are given as 4, 7, 7, 9 and 13. Their mean and their median are computed and then compared, each to the other. By how much does the mean of the five numbers exceed their median?",
+      "options": [
+        "2",
+        "1",
+        "0.5",
+        "1.5"
+      ],
+      "answer": 1,
+      "explanation": "The five numbers total 40, so the mean is 40/5 = 8. Written in order they are 4, 7, 7, 9, 13, so the median is the third value, 7. The excess of mean over median is 8 - 7 = 1.",
+      "shortcut": "With an odd count the median is simply the middle value, not an average of two. Total divided by five gives the mean in one step.",
+      "trap": "Answering 0.5 by averaging the two middle values, which is the rule for an even count of numbers.",
+      "tags": [
+        "Modern Math — Statistics"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-25": {
+      "id": "ind10-mcq-25",
+      "qtype": "mcq",
+      "topic": "Modern Math — Sets & Counting",
+      "difficulty": "Easy",
+      "prompt": "A set has four elements. How many subsets does it have?",
+      "options": [
+        "4",
+        "12",
+        "16",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "A set with four elements has 2^4 = 16 subsets, counting the empty set and the set itself.",
+      "shortcut": "The number of subsets is 2 raised to the number of elements. Four elements means 2 x 2 x 2 x 2 = 16.",
+      "trap": "Answering 15 by dropping the empty set, or 8 by doubling only three times.",
+      "tags": [
+        "Modern Math — Sets & Counting"
+      ],
+      "section": "QA"
+    },
+    "ind10-mcq-26": {
+      "id": "ind10-mcq-26",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tables",
+      "difficulty": "Hard",
+      "prompt": "Using the table above, which region earns the most per order?",
+      "options": [
+        "West",
+        "North",
+        "South",
+        "East"
+      ],
+      "answer": 3,
+      "explanation": "Revenue per order is 1200 lakh over 4800 orders = Rs 25,000 in North, 900 over 6000 = Rs 15,000 in South, 1500 over 5000 = Rs 30,000 in East and 600 over 4000 = Rs 15,000 in West. East is highest.",
+      "shortcut": "East has the largest revenue and the second-smallest order count, so it wins on both halves of the ratio. Rank without dividing.",
+      "trap": "Choosing North because its revenue is a round number, or ranking on revenue alone when the question asks for revenue per order.",
+      "tags": [
+        "Data Interpretation — Tables"
+      ],
+      "passage": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders.\n\nRevenue per order is a region's revenue divided by that region's orders. The returns column counts orders that were sent back.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Region",
+            "Revenue (Rs lakh)",
+            "Orders",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "North",
+              "1200",
+              "4800",
+              "300"
+            ],
+            [
+              "South",
+              "900",
+              "6000",
+              "480"
+            ],
+            [
+              "East",
+              "1500",
+              "5000",
+              "250"
+            ],
+            [
+              "West",
+              "600",
+              "4000",
+              "600"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Region, Revenue (Rs lakh), Orders, Returns. Every number in it is the one the question paper prints.",
+          "caption": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders."
+        },
+        "caption": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders."
+      }
+    },
+    "ind10-mcq-27": {
+      "id": "ind10-mcq-27",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tables",
+      "difficulty": "Hard",
+      "prompt": "By what percentage does East's revenue per order exceed South's?",
+      "options": [
+        "100%",
+        "50%",
+        "66.7%",
+        "200%"
+      ],
+      "answer": 0,
+      "explanation": "East is Rs 30,000 per order and South is Rs 15,000. East is 15000 above South on a base of 15000, which is 100%.",
+      "shortcut": "South and West share the same figure, Rs 15,000, so the comparison collapses to 30000 against 15000.",
+      "trap": "Answering 50%, which divides by East's own figure. A percentage increase is always taken on the lower, or original, base.",
+      "tags": [
+        "Data Interpretation — Tables"
+      ],
+      "passage": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders.\n\nRevenue per order is a region's revenue divided by that region's orders. The returns column counts orders that were sent back.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Region",
+            "Revenue (Rs lakh)",
+            "Orders",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "North",
+              "1200",
+              "4800",
+              "300"
+            ],
+            [
+              "South",
+              "900",
+              "6000",
+              "480"
+            ],
+            [
+              "East",
+              "1500",
+              "5000",
+              "250"
+            ],
+            [
+              "West",
+              "600",
+              "4000",
+              "600"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Region, Revenue (Rs lakh), Orders, Returns. Every number in it is the one the question paper prints.",
+          "caption": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders."
+        },
+        "caption": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders."
+      }
+    },
+    "ind10-mcq-28": {
+      "id": "ind10-mcq-28",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tables",
+      "difficulty": "Hard",
+      "prompt": "East's revenue is what percentage of the chain's total revenue, to one decimal place?",
+      "options": [
+        "26.7%",
+        "35.7%",
+        "30.0%",
+        "40.0%"
+      ],
+      "answer": 1,
+      "explanation": "Total revenue is 1200 + 900 + 1500 + 600 = 4200 lakh. East's share is 1500/4200 = 5/14 = 0.35714..., which is 35.7%.",
+      "shortcut": "Divide by 42 rather than 4200: 15/42 = 5/14, and 1/14 is about 7.14%, so 5/14 is about 35.7%.",
+      "trap": "Answering 26.7%, which is North's share of the same total. North and East are the two largest rows and easy to swap under time.",
+      "tags": [
+        "Data Interpretation — Tables"
+      ],
+      "passage": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders.\n\nRevenue per order is a region's revenue divided by that region's orders. The returns column counts orders that were sent back.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Region",
+            "Revenue (Rs lakh)",
+            "Orders",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "North",
+              "1200",
+              "4800",
+              "300"
+            ],
+            [
+              "South",
+              "900",
+              "6000",
+              "480"
+            ],
+            [
+              "East",
+              "1500",
+              "5000",
+              "250"
+            ],
+            [
+              "West",
+              "600",
+              "4000",
+              "600"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Region, Revenue (Rs lakh), Orders, Returns. Every number in it is the one the question paper prints.",
+          "caption": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders."
+        },
+        "caption": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders."
+      }
+    },
+    "ind10-mcq-29": {
+      "id": "ind10-mcq-29",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tables",
+      "difficulty": "Hard",
+      "prompt": "If West's order count rose by 25% next quarter while its revenue stayed exactly the same, what would its revenue per order become?",
+      "options": [
+        "Rs 9,600",
+        "Rs 11,250",
+        "Rs 12,000",
+        "Rs 15,000"
+      ],
+      "answer": 2,
+      "explanation": "West's orders are 4000, so a 25% rise takes them to 5000. With revenue unchanged at 600 lakh, revenue per order becomes 600 lakh over 5000, which is Rs 12,000.",
+      "shortcut": "A 25% rise in the denominator is a fall of one fifth in the ratio: 15000 x 4/5 = 12000. No division needed.",
+      "trap": "Answering Rs 11,250 by first deducting West's 600 returns. That answers a different question, and the returns column is not needed anywhere here.",
+      "tags": [
+        "Data Interpretation — Tables"
+      ],
+      "passage": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders.\n\nRevenue per order is a region's revenue divided by that region's orders. The returns column counts orders that were sent back.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Region",
+            "Revenue (Rs lakh)",
+            "Orders",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "North",
+              "1200",
+              "4800",
+              "300"
+            ],
+            [
+              "South",
+              "900",
+              "6000",
+              "480"
+            ],
+            [
+              "East",
+              "1500",
+              "5000",
+              "250"
+            ],
+            [
+              "West",
+              "600",
+              "4000",
+              "600"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Region, Revenue (Rs lakh), Orders, Returns. Every number in it is the one the question paper prints.",
+          "caption": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders."
+        },
+        "caption": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders."
+      }
+    },
+    "ind10-mcq-30": {
+      "id": "ind10-mcq-30",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tables",
+      "difficulty": "Hard",
+      "prompt": "How many of the four regions have a revenue per order above Rs 20,000?",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "The four figures are Rs 25,000, Rs 15,000, Rs 30,000 and Rs 15,000. North and East are the two above Rs 20,000.",
+      "shortcut": "The threshold is a fixed rupee figure, not the chain average, so compare each region against 20000 and stop.",
+      "trap": "Answering 1 by comparing instead against the chain-wide revenue per order, which is about Rs 21,212. That is a different question; the stem sets its own threshold.",
+      "tags": [
+        "Data Interpretation — Tables"
+      ],
+      "passage": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders.\n\nRevenue per order is a region's revenue divided by that region's orders. The returns column counts orders that were sent back.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Region",
+            "Revenue (Rs lakh)",
+            "Orders",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "North",
+              "1200",
+              "4800",
+              "300"
+            ],
+            [
+              "South",
+              "900",
+              "6000",
+              "480"
+            ],
+            [
+              "East",
+              "1500",
+              "5000",
+              "250"
+            ],
+            [
+              "West",
+              "600",
+              "4000",
+              "600"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Region, Revenue (Rs lakh), Orders, Returns. Every number in it is the one the question paper prints.",
+          "caption": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders."
+        },
+        "caption": "A retail chain reports one quarter of trading across four regions. Revenue is in rupees lakh; orders and returns are counts of orders."
+      }
+    },
+    "ind10-sa-01": {
+      "id": "ind10-sa-01",
+      "qtype": "sa",
+      "topic": "Arithmetic — Averages",
+      "difficulty": "Easy",
+      "prompt": "The average of five numbers is 18 and one of them is 26. What is the average of the other four?",
+      "answerText": "16",
+      "explanation": "The five numbers total 5 x 18 = 90, so the other four total 90 - 26 = 64 and their average is 64/4 = 16.",
+      "shortcut": "Go through the total, never through the means. One subtraction, then divide by four rather than five.",
+      "trap": "Reporting the mean itself, 18. Removing a value above the mean must pull the average of the rest below it.",
+      "tags": [
+        "Arithmetic — Averages"
+      ],
+      "section": "QA"
+    },
+    "ind10-sa-02": {
+      "id": "ind10-sa-02",
+      "qtype": "sa",
+      "topic": "Arithmetic ' + D + ' Percentages",
+      "difficulty": "Easy",
+      "prompt": "What is 15% of 240?",
+      "answerText": "36",
+      "explanation": "Ten per cent of 240 is 24 and five per cent is 12, so fifteen per cent is 24 + 12 = 36.",
+      "shortcut": "Split the percentage into ten and five. Both are reachable by moving the decimal point and halving.",
+      "trap": "Answering 24 by taking only the ten per cent, or 16 by dividing 240 by 15.",
+      "tags": [
+        "Arithmetic ' + D + ' Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind10-sa-03": {
+      "id": "ind10-sa-03",
+      "qtype": "sa",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "Easy",
+      "prompt": "A line cuts the x-axis at six and the y-axis at four. What is the area of the triangle it forms with the axes?",
+      "answerText": "12",
+      "explanation": "The intercepts are 6 and 4, and they meet at right angles at the origin, so the triangle has legs 6 and 4. Its area is 6 x 4 / 2 = 12.",
+      "shortcut": "The two intercepts are the legs of a right triangle. Halve their product; there is nothing to work out beyond that.",
+      "trap": "Answering 24 by taking the product of the intercepts and dropping the factor of a half.",
+      "tags": [
+        "Geometry — Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind10-sa-04": {
+      "id": "ind10-sa-04",
+      "qtype": "sa",
+      "topic": "Arithmetic — Profit & Loss",
+      "difficulty": "Easy",
+      "prompt": "After a 1% discount is taken off a bill, the amount paid is Rs 1485. What was the bill, in rupees?",
+      "answerText": "1500",
+      "explanation": "Rs 1485 is 99% of the bill, so the bill is 1485/0.99 = 1500. Check: 1% of 1500 is 15, and 1500 - 15 = 1485.",
+      "shortcut": "A 1% discount means the amount paid is 99% of the bill. Divide by 0.99; do not take 1% of the amount paid.",
+      "trap": "Subtracting 1% of 1485 to get 1470.15. That takes the discount off the discounted figure, so the base is wrong.",
+      "tags": [
+        "Arithmetic — Profit & Loss"
+      ],
+      "section": "QA"
+    },
+    "ind10-sa-05": {
+      "id": "ind10-sa-05",
+      "qtype": "sa",
+      "topic": "Modern Math — Probability",
+      "difficulty": "Easy",
+      "prompt": "A fair coin is tossed twice. What is the probability that both tosses show heads?",
+      "answerText": "25",
+      "explanation": "The two tosses are independent, so the probability is 1/2 x 1/2 = 1/4, which as a percentage is 25.",
+      "shortcut": "Multiply the probabilities of independent events. Two halves give a quarter.",
+      "trap": "Answering 50 by adding the two probabilities, which is the chance of heads on ONE of the two tosses in some readings, not both.",
+      "tags": [
+        "Modern Math — Probability"
+      ],
+      "section": "QA"
+    },
+    "ind10-sa-06": {
+      "id": "ind10-sa-06",
+      "qtype": "sa",
+      "topic": "Modern Math — Probability",
+      "difficulty": "Moderate",
+      "prompt": "A bag holds four red and six blue balls. Two balls are drawn at random, without replacement. What is the probability, as a percentage, that at least one of the two is red?",
+      "answerText": "67",
+      "explanation": "The complement is easier: both balls blue. Its probability is (6/10) x (5/9) = 30/90 = 1/3. So at least one red has probability 2/3, which is 66.67%, and that rounds to 67 per cent.",
+      "shortcut": "'At least one' means one minus 'none'. Two blue draws are 6/10 then 5/9, and the second denominator falls because the first ball is not replaced.",
+      "trap": "Answering 40, the probability that a SINGLE draw is red. A second draw makes at least one red much more likely than one draw alone, or computing 1 - (6/10)^2 by forgetting that the draws are without replacement.",
+      "tags": [
+        "Modern Math — Probability"
+      ],
+      "section": "QA"
+    },
+    "ind10-sa-07": {
+      "id": "ind10-sa-07",
+      "qtype": "sa",
+      "topic": "Algebra — Quadratic Equations",
+      "difficulty": "Hard",
+      "prompt": "The equation x^2 - 6x + k = 0 has two real roots that differ by 4, and the equation x^2 - 8x + m = 0 has two real roots that differ by 2. Both k and m are positive. What is the sum k + m?",
+      "answerText": "20",
+      "explanation": "For the first equation the roots sum to 6 and differ by 4, so they are 1 and 5 and their product k is 5. For the second the roots sum to 8 and differ by 2, so they are 3 and 5 and their product m is 15. The sum k + m is 20.",
+      "shortcut": "The sum of the roots gives the coefficient of x and the difference gives the two roots by adding and halving. Both equations are solved the same way, so only the arithmetic changes.",
+      "trap": "Answering 5 or 15 by reporting one of the two constants, or 24 by taking m as 19 from a mis-solved pair.",
+      "tags": [
+        "Algebra — Quadratic Equations"
+      ],
+      "section": "QA"
+    },
+    "ind10-sa-08": {
+      "id": "ind10-sa-08",
+      "qtype": "sa",
+      "topic": "Algebra — Sequences & Series",
+      "difficulty": "Moderate",
+      "prompt": "An arithmetic progression starts at 7 and rises by 6, and a geometric progression starts at 3 and doubles. How many terms of the geometric progression are smaller than the 20th term of the arithmetic one?",
+      "answerText": "6",
+      "explanation": "The 20th term of the arithmetic progression is 7 + 19 x 6 = 121. The geometric terms are 3, 6, 12, 24, 48, 96, 192, ..., so six of them are below 121.",
+      "shortcut": "Get the target first -- the 20th arithmetic term is 121 -- then double from 3 until you pass it. Six doublings reach 96 and the seventh overshoots.",
+      "trap": "Counting the term that equals or first exceeds 121, which gives 7, or using the 19th term because the stem says 'starts at 7'.",
+      "tags": [
+        "Algebra — Sequences & Series"
+      ],
+      "section": "QA"
+    },
+    "ind10-sa-09": {
+      "id": "ind10-sa-09",
+      "qtype": "sa",
+      "topic": "Arithmetic — Unitary Method",
+      "difficulty": "Hard",
+      "prompt": "The depot records exactly one stop for every parcel it delivers, and no stop delivers more than one parcel. How many stops does the fleet record in the week shown in the table?",
+      "answerText": "960",
+      "explanation": "One stop per parcel, so the number of stops is the total of the parcel column: 420 + 300 + 240 = 960.",
+      "shortcut": "If the conversion is one stop per parcel, the distance column is not part of the answer at all.",
+      "trap": "Reporting 2010, the total of the distance column. It is the number that looks most like a total, and it is the wrong column.",
+      "tags": [
+        "Arithmetic — Unitary Method"
+      ],
+      "passage": "A courier depot runs three vans over one week. The table gives, for each van, the number of parcels carried and the total distance driven.\n\nA van's own figure is its distance divided by its parcels. The depot's figure is its total distance divided by its total parcels. Round UP wherever a whole number is asked for.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Van",
+            "Parcels carried",
+            "Distance (km)"
+          ],
+          "rows": [
+            [
+              "P",
+              "420",
+              "630"
+            ],
+            [
+              "Q",
+              "300",
+              "900"
+            ],
+            [
+              "R",
+              "240",
+              "480"
+            ]
+          ],
+          "alt": "A table of 3 rows over the columns: Van, Parcels carried, Distance (km). Every number in it is the one the question paper prints.",
+          "caption": "A courier depot runs three vans over one week. The table gives, for each van, the number of parcels carried and the total distance driven."
+        },
+        "caption": "A courier depot runs three vans over one week. The table gives, for each van, the number of parcels carried and the total distance driven."
+      }
+    },
+    "ind10-sa-10": {
+      "id": "ind10-sa-10",
+      "qtype": "sa",
+      "topic": "Algebra — Linear Equations",
+      "difficulty": "Moderate",
+      "prompt": "A plumber charges a fixed Rs 300 for a visit plus Rs 45 for each hour worked. A bill comes to Rs 660. How many hours did the work take?",
+      "answerText": "8",
+      "explanation": "Take the call-out charge off first: 660 - 300 = 360. At Rs 45 an hour that is 360/45 = 8 hours.",
+      "shortcut": "Strip the fixed charge, then divide by the hourly rate. Two lines, and the fixed charge never divides.",
+      "trap": "Dividing 660 by 45 to get 14.67, which puts the call-out charge on an hourly footing that the stem does not give it.",
+      "tags": [
+        "Algebra — Linear Equations"
+      ],
+      "section": "QA"
+    },
+    "ind10-sa-11": {
+      "id": "ind10-sa-11",
+      "qtype": "sa",
+      "topic": "Number System — Divisors & Factors",
+      "difficulty": "Moderate",
+      "prompt": "For each integer n from 60 to 90 inclusive, let d(n) be the number of positive divisors of n, and group the thirty-one integers by the value of d(n) they produce. Some groups hold a single integer and some hold several. Counting each singleton group once, how many singleton groups are there?",
+      "answerText": "3",
+      "explanation": "Counting divisors for every n from 60 to 90 gives the grouping 2 divisors: 7 integers, 4 divisors: 9 integers, 5 divisors: 1 integers, 6 divisors: 4 integers, 7 divisors: 1 integers, 8 divisors: 4 integers, 10 divisors: 1 integers, 12 divisors: 4 integers. The groups holding exactly one integer are the ones for 5, 7, 10 divisors, so there are 3 of them.",
+      "shortcut": "Build the grouping rather than the list of values. The question is about how often each value occurs, which a set of distinct values cannot answer.",
+      "trap": "Answering 8, the number of distinct divisor counts. That drops the condition that the group must hold exactly one integer, and most of those counts are reached many times over.",
+      "tags": [
+        "Number System — Divisors & Factors"
+      ],
+      "section": "QA"
+    },
+    "ind10-sa-12": {
+      "id": "ind10-sa-12",
+      "qtype": "sa",
+      "topic": "Modern Math — Sets & Venn Diagrams",
+      "difficulty": "Hard",
+      "prompt": "In a survey of 300 households, 180 own a refrigerator, 150 own a washing machine and 120 own a microwave. Exactly 90 of the households own two of the three appliances, and exactly 30 own all three. How many own exactly one of the three?",
+      "answerText": "180",
+      "explanation": "The 300 households split into three groups that do not overlap: those owning one, those owning two and those owning three. The stem gives the last two, so the first is 300 - 90 - 30 = 180. The totals 180, 150 and 120 are not needed at all.",
+      "shortcut": "Count the partition rather than the sets. Exactly-one plus exactly-two plus all-three accounts for everyone, so one subtraction finishes it.",
+      "trap": "Running inclusion-exclusion on 180, 150 and 120. That needs pairwise overlaps the stem never gives; the 90 counts households owning two, and is not the sum of the three pairwise intersections.",
+      "tags": [
+        "Modern Math — Sets & Venn Diagrams"
+      ],
+      "section": "QA"
+    },
+    "ind10-sa-13": {
+      "id": "ind10-sa-13",
+      "qtype": "sa",
+      "topic": "Arithmetic — Averages",
+      "difficulty": "Hard",
+      "prompt": "Using the table above, how many kilometres does the depot cover per 1000 parcels, to the nearest whole kilometre?",
+      "answerText": "2094",
+      "explanation": "Total parcels = 960 and total distance = 2010 km, so the depot figure is 2010/960 = 2.09375 km per parcel. Per 1000 parcels that is 2093.75 km, which rounds to 2094.",
+      "shortcut": "Pool the two columns and divide once. A rate taken over a whole fleet is a weighted rate, and the weights are the parcel counts.",
+      "trap": "Averaging the three vans' own figures, 1.5, 3.0 and 2.0, to get 2.1667 and reporting 2167. That gives a van carrying 240 parcels the same weight as one carrying 420.",
+      "tags": [
+        "Arithmetic — Averages"
+      ],
+      "passage": "A courier depot runs three vans over one week. The table gives, for each van, the number of parcels carried and the total distance driven.\n\nA van's own figure is its distance divided by its parcels. The depot's figure is its total distance divided by its total parcels. Round UP wherever a whole number is asked for.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Van",
+            "Parcels carried",
+            "Distance (km)"
+          ],
+          "rows": [
+            [
+              "P",
+              "420",
+              "630"
+            ],
+            [
+              "Q",
+              "300",
+              "900"
+            ],
+            [
+              "R",
+              "240",
+              "480"
+            ]
+          ],
+          "alt": "A table of 3 rows over the columns: Van, Parcels carried, Distance (km). Every number in it is the one the question paper prints.",
+          "caption": "A courier depot runs three vans over one week. The table gives, for each van, the number of parcels carried and the total distance driven."
+        },
+        "caption": "A courier depot runs three vans over one week. The table gives, for each van, the number of parcels carried and the total distance driven."
+      }
+    },
+    "ind10-sa-14": {
+      "id": "ind10-sa-14",
+      "qtype": "sa",
+      "topic": "Arithmetic — Ratio & Proportion",
+      "difficulty": "Hard",
+      "prompt": "For each van, compare that van's own figure with the depot figure from question 13 and take the size of the gap. Expressed in hundredths of a kilometre per parcel and rounded to the nearest whole number, how large is the widest of the three gaps?",
+      "answerText": "91",
+      "explanation": "The depot figure is 2.09375 km per parcel. The vans' own figures are P = 1.50; Q = 3.00; R = 2.00. The gaps are P = 0.5938; Q = 0.9062; R = 0.0938. The widest is van Q at 0.9062 km per parcel, which is 90.62 hundredths and rounds to 91.",
+      "shortcut": "Read the unit the stem asks for: hundredths of a kilometre per parcel. Scale the gap by 100, not the van's own figure.",
+      "trap": "Reporting 300, which is van Q's own figure of 3.0 km per parcel written in hundredths. That is the rate itself, not its distance from the depot figure.",
+      "tags": [
+        "Arithmetic — Ratio & Proportion"
+      ],
+      "passage": "A courier depot runs three vans over one week. The table gives, for each van, the number of parcels carried and the total distance driven.\n\nA van's own figure is its distance divided by its parcels. The depot's figure is its total distance divided by its total parcels. Round UP wherever a whole number is asked for.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Van",
+            "Parcels carried",
+            "Distance (km)"
+          ],
+          "rows": [
+            [
+              "P",
+              "420",
+              "630"
+            ],
+            [
+              "Q",
+              "300",
+              "900"
+            ],
+            [
+              "R",
+              "240",
+              "480"
+            ]
+          ],
+          "alt": "A table of 3 rows over the columns: Van, Parcels carried, Distance (km). Every number in it is the one the question paper prints.",
+          "caption": "A courier depot runs three vans over one week. The table gives, for each van, the number of parcels carried and the total distance driven."
+        },
+        "caption": "A courier depot runs three vans over one week. The table gives, for each van, the number of parcels carried and the total distance driven."
+      }
+    },
+    "ind10-sa-15": {
+      "id": "ind10-sa-15",
+      "qtype": "sa",
+      "topic": "Number System — Prime Numbers",
+      "difficulty": "Easy",
+      "prompt": "How many prime numbers are less than 20?",
+      "answerText": "8",
+      "explanation": "The primes below 20 are 2, 3, 5, 7, 11, 13, 17 and 19, which is 8 of them.",
+      "shortcut": "Recite them in blocks of ten: 2, 3, 5, 7 below ten, then 11, 13, 17 and 19. It stops being a counting exercise.",
+      "trap": "Including 1, which is not prime, or leaving out 2 because it is even.",
+      "tags": [
+        "Number System — Prime Numbers"
+      ],
+      "section": "QA"
+    },
+    "ind10-varc-01": {
+      "id": "ind10-varc-01",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The first passage is chiefly concerned to",
+      "passage": "Waiting is usually treated as a symptom. A queue at a hospital, a delay at a passport office, a backlog of cases: each is read as a shortfall of capacity, and the remedy proposed is always more of it. The diagnosis is often right and the inference from it is not, because a queue is also a way of allocating something scarce without anybody deciding who gets it. Remove the queue and the allocation has to happen some other way -- by price, by favour, by who arrives first with the right form -- and every one of those alternatives has its own losers.\n\nThe point is easiest to see where the queue has been formally abolished. When a service begins selling priority, the waiting time of those who can pay falls and the waiting time of those who cannot rises, often by more than the first group's saving. Nobody has been made worse off in a way the accounts can see, because the second group's loss is measured in time and time is not on the invoice. An administrator comparing total minutes waited across the system may find that the total has barely moved, and conclude that nothing has happened.\n\nThere is a second reason the queue attracts the wrong remedy. Waiting is visible and capacity is not. A minister can be photographed beside a newly opened ward; nobody can be photographed beside the queue that did not form. This asymmetry rewards building and punishes the quieter work of making an existing process faster, which is usually cheaper and sometimes impossible to announce. The queue that gets abolished is therefore often the one with a photograph attached to it, not the one that costs the most to keep.\n\nNone of this is an argument for queues. It is an argument for being precise about what abolishing one would do, and for noticing that the people who benefit from a queue's removal and the people who bear its cost are not always the same people. A society that decided, explicitly, who should wait would probably not choose the arrangement it currently has. That it has never made the choice is the strongest evidence that the queue has been making it instead.",
+      "options": [
+        "show that a queue allocates a scarce good, so abolishing one moves the loss rather than removing it.",
+        "demonstrate that administrators cannot measure waiting time.",
+        "explain why priority pricing is more efficient than a waiting list.",
+        "argue that queues should be preserved wherever they exist."
+      ],
+      "answer": 0,
+      "explanation": "The passage twice refuses the position “argue that queues should be preserved wherever they ...” names: 'None of this is an argument for queues', and the closing sentence's regret that the choice was never made explicitly. Its own claim is that a queue 'is also a way of allocating something scarce without anybody deciding who gets it', and that the alternatives have their own losers -- “show that a queue allocates a scarce good ...” option. “Demonstrate that administrators cannot measure ...” overstates a point the author makes about invoices, not about measurement in general. “Explain why priority pricing is more efficient than ...” is the opposite of the passage's example, in which priority pricing makes those who cannot pay worse off.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Two explicit disclaimers ('None of this is an argument for queues') tell you which options to eliminate before you read the body of the argument.",
+      "trap": "The first option is the mirror image of the author's conclusion, and three paragraphs of criticism of capacity-building make an anti-reform reading feel right.",
+      "section": "VARC"
+    },
+    "ind10-varc-02": {
+      "id": "ind10-varc-02",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The priority-pricing example is used to show that",
+      "passage": "Waiting is usually treated as a symptom. A queue at a hospital, a delay at a passport office, a backlog of cases: each is read as a shortfall of capacity, and the remedy proposed is always more of it. The diagnosis is often right and the inference from it is not, because a queue is also a way of allocating something scarce without anybody deciding who gets it. Remove the queue and the allocation has to happen some other way -- by price, by favour, by who arrives first with the right form -- and every one of those alternatives has its own losers.\n\nThe point is easiest to see where the queue has been formally abolished. When a service begins selling priority, the waiting time of those who can pay falls and the waiting time of those who cannot rises, often by more than the first group's saving. Nobody has been made worse off in a way the accounts can see, because the second group's loss is measured in time and time is not on the invoice. An administrator comparing total minutes waited across the system may find that the total has barely moved, and conclude that nothing has happened.\n\nThere is a second reason the queue attracts the wrong remedy. Waiting is visible and capacity is not. A minister can be photographed beside a newly opened ward; nobody can be photographed beside the queue that did not form. This asymmetry rewards building and punishes the quieter work of making an existing process faster, which is usually cheaper and sometimes impossible to announce. The queue that gets abolished is therefore often the one with a photograph attached to it, not the one that costs the most to keep.\n\nNone of this is an argument for queues. It is an argument for being precise about what abolishing one would do, and for noticing that the people who benefit from a queue's removal and the people who bear its cost are not always the same people. A society that decided, explicitly, who should wait would probably not choose the arrangement it currently has. That it has never made the choice is the strongest evidence that the queue has been making it instead.",
+      "options": [
+        "selling priority raises the total time waited across the system.",
+        "a cost can fall on one group while the system's aggregate looks unchanged.",
+        "administrators deliberately conceal the effects of pricing.",
+        "poorer users place less value on their time than richer ones."
+      ],
+      "answer": 1,
+      "explanation": "The paragraph's own summary is that 'the second group's loss is measured in time and time is not on the invoice', and that an administrator 'may find that the total has barely moved' -- a redistribution invisible in the aggregate, which is “a cost can fall on one group while the system's ...” option. “Selling priority raises the total time waited ...” contradicts the text: the total may barely move; it is not said to rise. The third converts an accounting limitation into a motive, which the passage never asserts. “Poorer users place less value on their time than ...” is never claimed -- the passage says the group cannot pay, not that it values time less.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The example is followed by the sentence that states its moral. Read forward from the example, not backward into the diagnosis.",
+      "trap": "Option one is attractive because 'the queue got longer for someone' feels like the point, but the paragraph is careful to say the total may not move at all.",
+      "section": "VARC"
+    },
+    "ind10-varc-03": {
+      "id": "ind10-varc-03",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The 'asymmetry' referred to in the third paragraph is between",
+      "passage": "Waiting is usually treated as a symptom. A queue at a hospital, a delay at a passport office, a backlog of cases: each is read as a shortfall of capacity, and the remedy proposed is always more of it. The diagnosis is often right and the inference from it is not, because a queue is also a way of allocating something scarce without anybody deciding who gets it. Remove the queue and the allocation has to happen some other way -- by price, by favour, by who arrives first with the right form -- and every one of those alternatives has its own losers.\n\nThe point is easiest to see where the queue has been formally abolished. When a service begins selling priority, the waiting time of those who can pay falls and the waiting time of those who cannot rises, often by more than the first group's saving. Nobody has been made worse off in a way the accounts can see, because the second group's loss is measured in time and time is not on the invoice. An administrator comparing total minutes waited across the system may find that the total has barely moved, and conclude that nothing has happened.\n\nThere is a second reason the queue attracts the wrong remedy. Waiting is visible and capacity is not. A minister can be photographed beside a newly opened ward; nobody can be photographed beside the queue that did not form. This asymmetry rewards building and punishes the quieter work of making an existing process faster, which is usually cheaper and sometimes impossible to announce. The queue that gets abolished is therefore often the one with a photograph attached to it, not the one that costs the most to keep.\n\nNone of this is an argument for queues. It is an argument for being precise about what abolishing one would do, and for noticing that the people who benefit from a queue's removal and the people who bear its cost are not always the same people. A society that decided, explicitly, who should wait would probably not choose the arrangement it currently has. That it has never made the choice is the strongest evidence that the queue has been making it instead.",
+      "options": [
+        "what ministers promise and what administrators deliver.",
+        "the cost of building capacity and the cost of making a process faster.",
+        "what can be shown to have been done and what can only be observed as absent.",
+        "the waiting times of rich and poor users of the same service."
+      ],
+      "answer": 2,
+      "explanation": "The paragraph defines it in two sentences: 'Waiting is visible and capacity is not', and 'nobody can be photographed beside the queue that did not form'. That is the contrast between a visible act and a visible absence, which is “what can be shown to have been done and what can ...” option. “The cost of building capacity and the cost of ...” is a cost comparison the paragraph does make, but it is offered as a reason the quieter work is neglected, not as the asymmetry itself. The third belongs to the previous paragraph. “What ministers promise and what administrators ...” is not in the passage at all.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The word 'asymmetry' is defined by the two sentences that follow it. The first gives one side, the second gives the other.",
+      "trap": "The opening sentence of the paragraph mentions capacity and the paragraph later mentions cost, so an option built from those two words reads plausibly.",
+      "section": "VARC"
+    },
+    "ind10-varc-04": {
+      "id": "ind10-varc-04",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "Which of the following would the author be most likely to regard as a sound reason for abolishing a particular queue?",
+      "passage": "Waiting is usually treated as a symptom. A queue at a hospital, a delay at a passport office, a backlog of cases: each is read as a shortfall of capacity, and the remedy proposed is always more of it. The diagnosis is often right and the inference from it is not, because a queue is also a way of allocating something scarce without anybody deciding who gets it. Remove the queue and the allocation has to happen some other way -- by price, by favour, by who arrives first with the right form -- and every one of those alternatives has its own losers.\n\nThe point is easiest to see where the queue has been formally abolished. When a service begins selling priority, the waiting time of those who can pay falls and the waiting time of those who cannot rises, often by more than the first group's saving. Nobody has been made worse off in a way the accounts can see, because the second group's loss is measured in time and time is not on the invoice. An administrator comparing total minutes waited across the system may find that the total has barely moved, and conclude that nothing has happened.\n\nThere is a second reason the queue attracts the wrong remedy. Waiting is visible and capacity is not. A minister can be photographed beside a newly opened ward; nobody can be photographed beside the queue that did not form. This asymmetry rewards building and punishes the quieter work of making an existing process faster, which is usually cheaper and sometimes impossible to announce. The queue that gets abolished is therefore often the one with a photograph attached to it, not the one that costs the most to keep.\n\nNone of this is an argument for queues. It is an argument for being precise about what abolishing one would do, and for noticing that the people who benefit from a queue's removal and the people who bear its cost are not always the same people. A society that decided, explicitly, who should wait would probably not choose the arrangement it currently has. That it has never made the choice is the strongest evidence that the queue has been making it instead.",
+      "options": [
+        "that a photograph of the abolished queue would attract favourable attention.",
+        "that the people waiting in it are disproportionately poor.",
+        "that the queue is the most visible sign of a shortage in the service.",
+        "that the queue's total cost, including time that never reaches an invoice, exceeds the cost of the alternative."
+      ],
+      "answer": 3,
+      "explanation": "The author's complaint is not that queues are good but that they are abolished for reasons that do not count the right costs. A calculation that did count the time cost would meet the objection the passage actually makes, which is “that the queue's total cost ...” option. The first and “that a photograph of the abolished queue would ...” are exactly the visibility-driven reasoning the third paragraph criticises. “That the people waiting in it are ...” names a real feature of a queue but the passage treats it as a reason to be careful, not as a reason to abolish -- indeed the queue is described as already allocating to that group.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Ask what would satisfy the author's objection, not what the author approves of. The objection is that the wrong costs are counted, so the right answer counts the right ones.",
+      "trap": "The last option sounds like the author's concern and is the opposite of a solution: the author's point is that abolishing the queue would hurt exactly those people.",
+      "section": "VARC"
+    },
+    "ind10-varc-05": {
+      "id": "ind10-varc-05",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The final sentence ('That it has never made the choice...') suggests that the author regards the present arrangement as",
+      "passage": "Waiting is usually treated as a symptom. A queue at a hospital, a delay at a passport office, a backlog of cases: each is read as a shortfall of capacity, and the remedy proposed is always more of it. The diagnosis is often right and the inference from it is not, because a queue is also a way of allocating something scarce without anybody deciding who gets it. Remove the queue and the allocation has to happen some other way -- by price, by favour, by who arrives first with the right form -- and every one of those alternatives has its own losers.\n\nThe point is easiest to see where the queue has been formally abolished. When a service begins selling priority, the waiting time of those who can pay falls and the waiting time of those who cannot rises, often by more than the first group's saving. Nobody has been made worse off in a way the accounts can see, because the second group's loss is measured in time and time is not on the invoice. An administrator comparing total minutes waited across the system may find that the total has barely moved, and conclude that nothing has happened.\n\nThere is a second reason the queue attracts the wrong remedy. Waiting is visible and capacity is not. A minister can be photographed beside a newly opened ward; nobody can be photographed beside the queue that did not form. This asymmetry rewards building and punishes the quieter work of making an existing process faster, which is usually cheaper and sometimes impossible to announce. The queue that gets abolished is therefore often the one with a photograph attached to it, not the one that costs the most to keep.\n\nNone of this is an argument for queues. It is an argument for being precise about what abolishing one would do, and for noticing that the people who benefit from a queue's removal and the people who bear its cost are not always the same people. A society that decided, explicitly, who should wait would probably not choose the arrangement it currently has. That it has never made the choice is the strongest evidence that the queue has been making it instead.",
+      "options": [
+        "the product of a decision that was made but never acknowledged.",
+        "an accident that could be corrected by better administration.",
+        "a compromise that satisfies both those who wait and those who do not.",
+        "preferable to any arrangement that could be chosen explicitly."
+      ],
+      "answer": 0,
+      "explanation": "The sentence contrasts a society that decided explicitly with one that has never made the choice, and concludes that the queue 'has been making it instead' -- an allocation that is real but undeliberated, which is “the product of a decision that was made but never ...” option. “An accident that could be corrected by better ...” reverses the author's point that the arrangement is functioning as a decision. “A compromise that satisfies both those who wait and ...” is contradicted by the passage's insistence that there are losers. The fourth goes further than the text: the author says an explicit choice would 'probably' differ, not that the present one is best.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The word 'instead' carries the argument. Something is doing the choosing, and it is the queue.",
+      "trap": "The sentence is grammatically about an absence -- a choice never made -- and it is easy to read as saying that no decision exists.",
+      "section": "VARC"
+    },
+    "ind10-varc-06": {
+      "id": "ind10-varc-06",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The author would most likely agree that a proposal to reduce waiting times by making an existing process faster would",
+      "passage": "Waiting is usually treated as a symptom. A queue at a hospital, a delay at a passport office, a backlog of cases: each is read as a shortfall of capacity, and the remedy proposed is always more of it. The diagnosis is often right and the inference from it is not, because a queue is also a way of allocating something scarce without anybody deciding who gets it. Remove the queue and the allocation has to happen some other way -- by price, by favour, by who arrives first with the right form -- and every one of those alternatives has its own losers.\n\nThe point is easiest to see where the queue has been formally abolished. When a service begins selling priority, the waiting time of those who can pay falls and the waiting time of those who cannot rises, often by more than the first group's saving. Nobody has been made worse off in a way the accounts can see, because the second group's loss is measured in time and time is not on the invoice. An administrator comparing total minutes waited across the system may find that the total has barely moved, and conclude that nothing has happened.\n\nThere is a second reason the queue attracts the wrong remedy. Waiting is visible and capacity is not. A minister can be photographed beside a newly opened ward; nobody can be photographed beside the queue that did not form. This asymmetry rewards building and punishes the quieter work of making an existing process faster, which is usually cheaper and sometimes impossible to announce. The queue that gets abolished is therefore often the one with a photograph attached to it, not the one that costs the most to keep.\n\nNone of this is an argument for queues. It is an argument for being precise about what abolishing one would do, and for noticing that the people who benefit from a queue's removal and the people who bear its cost are not always the same people. A society that decided, explicitly, who should wait would probably not choose the arrangement it currently has. That it has never made the choice is the strongest evidence that the queue has been making it instead.",
+      "options": [
+        "be adopted more readily than a proposal to build new capacity.",
+        "face a disadvantage in being harder to publicise than a new building.",
+        "be rejected because it does not change who waits.",
+        "raise the total time waited elsewhere in the system."
+      ],
+      "answer": 1,
+      "explanation": "The third paragraph says the visibility asymmetry 'rewards building and punishes the quieter work of making an existing process faster', which is “face a disadvantage in being harder to publicise ...” option. “Be adopted more readily than a proposal to build ...” states the reverse of that. “Be rejected because it does not change who waits” imports a criterion the passage never applies to this proposal. “Raise the total time waited elsewhere in the system” is a claim about time that the passage makes only about priority pricing, and does not generalise.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The paragraph names this exact proposal and says what happens to it. The word 'punishes' settles the direction.",
+      "trap": "The passage is generally sceptical of reform, so it is tempting to make the author oppose this proposal too -- but this is the reform the author approves of.",
+      "section": "VARC"
+    },
+    "ind10-varc-07": {
+      "id": "ind10-varc-07",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The second passage argues that the decisive choice in an automated decision",
+      "passage": "The standard complaint about automated decisions is that they are opaque. A model assigns a credit limit, a school place, a risk score, and no one can say why. The remedy follows from the diagnosis: explain the model, publish its weights, and the wrong will be righted. It is a reasonable demand and it is aimed at the wrong target, because the decisive choice in these systems is made before any model exists.\n\nConsider what a lending model is asked to predict. It is asked to predict repayment, but repayment is not the same thing as creditworthiness, and the gap between them is a decision about what the lender wants. If the training data records who repaid, the model will learn to reproduce the lending practices that produced the data, including the ones that excluded people who would have repaid had they been lent to. An explanation of that model can be perfect and still tell you nothing about whether the target was the right one. The model is a faithful answer to a question nobody examined.\n\nThis is why the most useful documents in a well-run system are not the model cards but the data definitions. A definition that counts a person as a defaulter after thirty days' delay, in a system where payments arrive on the thirty-first, measures the payment calendar and not the borrower. Nobody chose that; a definition was inherited, or copied from a vendor, or written when the system processed far fewer accounts. The choice is real and it is made, but it is made in a meeting about data quality rather than a meeting about fairness, and so it is not recognised as a choice at all.\n\nNone of this makes transparency worthless. An explanation is what lets an outsider discover that the target was wrong in the first place, and a system that cannot be questioned at all is worse than one that can. But the demand for explainability has a tendency to become a demand for a particular kind of artefact -- a chart, a feature list, a sentence in plain English -- and the artefact can be produced for a system whose real problem was settled long before, in a definition that no chart will show.",
+      "options": [
+        "data definitions are always written by vendors.",
+        "explainability requirements are unnecessary because models are accurate.",
+        "the choice that matters most in an automated decision is made before the model is built.",
+        "lenders should not use models to decide whom to lend to."
+      ],
+      "answer": 2,
+      "explanation": "The first paragraph states it almost verbatim -- 'the decisive choice in these systems is made before any model exists' -- and the rest of the passage elaborates it, which is “the choice that matters most in an automated ...” option. “Explainability requirements are unnecessary because ...” is explicitly refused: 'None of this makes transparency worthless'. “Lenders should not use models to decide whom to ...” is far beyond the passage, which uses lending as an illustration and never proposes abandoning models. “Data definitions are always written by vendors” is one of three origins the passage offers for a definition, offered as a possibility, not a rule.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The thesis arrives in the first paragraph's final clause, before any example. Read the paragraph's last sentence before choosing.",
+      "trap": "Three paragraphs of criticism of model opacity make 'explainability is unnecessary' feel like the conclusion, but the author concedes its value directly.",
+      "section": "VARC"
+    },
+    "ind10-varc-08": {
+      "id": "ind10-varc-08",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The gap between 'repayment' and 'creditworthiness' is important because it",
+      "passage": "The standard complaint about automated decisions is that they are opaque. A model assigns a credit limit, a school place, a risk score, and no one can say why. The remedy follows from the diagnosis: explain the model, publish its weights, and the wrong will be righted. It is a reasonable demand and it is aimed at the wrong target, because the decisive choice in these systems is made before any model exists.\n\nConsider what a lending model is asked to predict. It is asked to predict repayment, but repayment is not the same thing as creditworthiness, and the gap between them is a decision about what the lender wants. If the training data records who repaid, the model will learn to reproduce the lending practices that produced the data, including the ones that excluded people who would have repaid had they been lent to. An explanation of that model can be perfect and still tell you nothing about whether the target was the right one. The model is a faithful answer to a question nobody examined.\n\nThis is why the most useful documents in a well-run system are not the model cards but the data definitions. A definition that counts a person as a defaulter after thirty days' delay, in a system where payments arrive on the thirty-first, measures the payment calendar and not the borrower. Nobody chose that; a definition was inherited, or copied from a vendor, or written when the system processed far fewer accounts. The choice is real and it is made, but it is made in a meeting about data quality rather than a meeting about fairness, and so it is not recognised as a choice at all.\n\nNone of this makes transparency worthless. An explanation is what lets an outsider discover that the target was wrong in the first place, and a system that cannot be questioned at all is worse than one that can. But the demand for explainability has a tendency to become a demand for a particular kind of artefact -- a chart, a feature list, a sentence in plain English -- and the artefact can be produced for a system whose real problem was settled long before, in a definition that no chart will show.",
+      "options": [
+        "proves that lenders intend to exclude certain groups.",
+        "explains why lending models cannot be explained.",
+        "shows that training data is frequently recorded inaccurately.",
+        "means a model can be accurate about the wrong question."
+      ],
+      "answer": 3,
+      "explanation": "The passage's sentence is that 'the model is a faithful answer to a question nobody examined' -- accuracy preserved, target unexamined, which is “means a model can be accurate about the wrong ...” option. The first misreads the point: the data need not be inaccurate, it need only record past practice. The third turns a structural effect into an intention, and the passage says of a related case that 'nobody chose that'. “Explains why lending models cannot be explained” contradicts the passage, which says an explanation of such a model 'can be perfect'.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The paragraph's closing metaphor does the work: a faithful answer to the wrong question is still a right answer.",
+      "trap": "The phrase 'learn to reproduce the lending practices' invites a story about bias in the data, when the point is that the data are a record of decisions, not errors.",
+      "section": "VARC"
+    },
+    "ind10-varc-09": {
+      "id": "ind10-varc-09",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The example of the thirty-day default definition illustrates",
+      "passage": "The standard complaint about automated decisions is that they are opaque. A model assigns a credit limit, a school place, a risk score, and no one can say why. The remedy follows from the diagnosis: explain the model, publish its weights, and the wrong will be righted. It is a reasonable demand and it is aimed at the wrong target, because the decisive choice in these systems is made before any model exists.\n\nConsider what a lending model is asked to predict. It is asked to predict repayment, but repayment is not the same thing as creditworthiness, and the gap between them is a decision about what the lender wants. If the training data records who repaid, the model will learn to reproduce the lending practices that produced the data, including the ones that excluded people who would have repaid had they been lent to. An explanation of that model can be perfect and still tell you nothing about whether the target was the right one. The model is a faithful answer to a question nobody examined.\n\nThis is why the most useful documents in a well-run system are not the model cards but the data definitions. A definition that counts a person as a defaulter after thirty days' delay, in a system where payments arrive on the thirty-first, measures the payment calendar and not the borrower. Nobody chose that; a definition was inherited, or copied from a vendor, or written when the system processed far fewer accounts. The choice is real and it is made, but it is made in a meeting about data quality rather than a meeting about fairness, and so it is not recognised as a choice at all.\n\nNone of this makes transparency worthless. An explanation is what lets an outsider discover that the target was wrong in the first place, and a system that cannot be questioned at all is worse than one that can. But the demand for explainability has a tendency to become a demand for a particular kind of artefact -- a chart, a feature list, a sentence in plain English -- and the artefact can be produced for a system whose real problem was settled long before, in a definition that no chart will show.",
+      "options": [
+        "a decision that is real but is not recognised as a decision.",
+        "a case where the model has been deliberately miscalibrated.",
+        "the impossibility of defining default consistently.",
+        "the value of publishing model cards alongside data definitions."
+      ],
+      "answer": 0,
+      "explanation": "The paragraph's own gloss is that 'the choice is real and it is made, but it is made in a meeting about data quality rather than a meeting about fairness', which is “a decision that is real but is not recognised as a ...” option. The second assumes a model exists and was tampered with; the example is about a definition that predates any model. The third generalises far past the example, which shows only that a particular definition measures the calendar. The fourth inverts the passage: model cards are what the author says are *not* the most useful documents.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The sentence beginning 'Nobody chose that' is immediately corrected by 'The choice is real and it is made'. That turn is the point of the example.",
+      "trap": "The example is about a mistake in a system, so an option describing a technical error looks like the answer, when the example is about a decision that went unremarked.",
+      "section": "VARC"
+    },
+    "ind10-varc-10": {
+      "id": "ind10-varc-10",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The author's attitude to explainability requirements is best described as",
+      "passage": "The standard complaint about automated decisions is that they are opaque. A model assigns a credit limit, a school place, a risk score, and no one can say why. The remedy follows from the diagnosis: explain the model, publish its weights, and the wrong will be righted. It is a reasonable demand and it is aimed at the wrong target, because the decisive choice in these systems is made before any model exists.\n\nConsider what a lending model is asked to predict. It is asked to predict repayment, but repayment is not the same thing as creditworthiness, and the gap between them is a decision about what the lender wants. If the training data records who repaid, the model will learn to reproduce the lending practices that produced the data, including the ones that excluded people who would have repaid had they been lent to. An explanation of that model can be perfect and still tell you nothing about whether the target was the right one. The model is a faithful answer to a question nobody examined.\n\nThis is why the most useful documents in a well-run system are not the model cards but the data definitions. A definition that counts a person as a defaulter after thirty days' delay, in a system where payments arrive on the thirty-first, measures the payment calendar and not the borrower. Nobody chose that; a definition was inherited, or copied from a vendor, or written when the system processed far fewer accounts. The choice is real and it is made, but it is made in a meeting about data quality rather than a meeting about fairness, and so it is not recognised as a choice at all.\n\nNone of this makes transparency worthless. An explanation is what lets an outsider discover that the target was wrong in the first place, and a system that cannot be questioned at all is worse than one that can. But the demand for explainability has a tendency to become a demand for a particular kind of artefact -- a chart, a feature list, a sentence in plain English -- and the artefact can be produced for a system whose real problem was settled long before, in a definition that no chart will show.",
+      "options": [
+        "hostile, because they distract attention from data definitions.",
+        "supportive in principle but doubtful about the form the demand usually takes.",
+        "indifferent, since explanations change nothing about outcomes.",
+        "enthusiastic, provided the explanations are published in plain English."
+      ],
+      "answer": 1,
+      "explanation": "The concession is explicit -- 'An explanation is what lets an outsider discover that the target was wrong' -- and so is the reservation, that the demand 'has a tendency to become a demand for a particular kind of artefact'. That pairing is “supportive in principle but doubtful about the form ...” option. The first picks up the criticism and drops the concession. “Indifferent, since explanations change nothing ...” contradicts 'worse than one that can be' and 'None of this makes transparency worthless'. The fourth endorses exactly the artefact-fixation the last paragraph warns against.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Look for the concession sentence. 'None of this makes X worthless' is the author telling you not to over-read the criticism.",
+      "trap": "The passage's final paragraph is entirely critical, so the last thing read suggests a hostile attitude.",
+      "section": "VARC"
+    },
+    "ind10-varc-11": {
+      "id": "ind10-varc-11",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "Which statement would the author of the second passage be LEAST likely to accept?",
+      "passage": "The standard complaint about automated decisions is that they are opaque. A model assigns a credit limit, a school place, a risk score, and no one can say why. The remedy follows from the diagnosis: explain the model, publish its weights, and the wrong will be righted. It is a reasonable demand and it is aimed at the wrong target, because the decisive choice in these systems is made before any model exists.\n\nConsider what a lending model is asked to predict. It is asked to predict repayment, but repayment is not the same thing as creditworthiness, and the gap between them is a decision about what the lender wants. If the training data records who repaid, the model will learn to reproduce the lending practices that produced the data, including the ones that excluded people who would have repaid had they been lent to. An explanation of that model can be perfect and still tell you nothing about whether the target was the right one. The model is a faithful answer to a question nobody examined.\n\nThis is why the most useful documents in a well-run system are not the model cards but the data definitions. A definition that counts a person as a defaulter after thirty days' delay, in a system where payments arrive on the thirty-first, measures the payment calendar and not the borrower. Nobody chose that; a definition was inherited, or copied from a vendor, or written when the system processed far fewer accounts. The choice is real and it is made, but it is made in a meeting about data quality rather than a meeting about fairness, and so it is not recognised as a choice at all.\n\nNone of this makes transparency worthless. An explanation is what lets an outsider discover that the target was wrong in the first place, and a system that cannot be questioned at all is worse than one that can. But the demand for explainability has a tendency to become a demand for a particular kind of artefact -- a chart, a feature list, a sentence in plain English -- and the artefact can be produced for a system whose real problem was settled long before, in a definition that no chart will show.",
+      "options": [
+        "A faithful model can answer a question that was never examined.",
+        "A model can reproduce past lending practice without anyone intending it to.",
+        "Publishing a model's feature list is a sufficient remedy for unfair automated decisions.",
+        "Data definitions are sometimes inherited rather than chosen deliberately."
+      ],
+      "answer": 2,
+      "explanation": "The whole passage argues that a published artefact can describe a system 'whose real problem was settled long before', so sufficiency is precisely what is denied -- “Publishing a model's feature list is a sufficient ...” option. The others are close paraphrases of sentences the author writes: reproduction of past practice, definitions that are 'inherited, or copied from a vendor', and 'a faithful answer to a question nobody examined'.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "For a LEAST-likely question, find the one option the passage explicitly argues against, not the one it merely fails to mention.",
+      "trap": "Three of the four options are paraphrases, so the odd one out is the one that sounds like the author's own proposed remedy.",
+      "section": "VARC"
+    },
+    "ind10-varc-12": {
+      "id": "ind10-varc-12",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The two passages share the view that",
+      "passage": "The standard complaint about automated decisions is that they are opaque. A model assigns a credit limit, a school place, a risk score, and no one can say why. The remedy follows from the diagnosis: explain the model, publish its weights, and the wrong will be righted. It is a reasonable demand and it is aimed at the wrong target, because the decisive choice in these systems is made before any model exists.\n\nConsider what a lending model is asked to predict. It is asked to predict repayment, but repayment is not the same thing as creditworthiness, and the gap between them is a decision about what the lender wants. If the training data records who repaid, the model will learn to reproduce the lending practices that produced the data, including the ones that excluded people who would have repaid had they been lent to. An explanation of that model can be perfect and still tell you nothing about whether the target was the right one. The model is a faithful answer to a question nobody examined.\n\nThis is why the most useful documents in a well-run system are not the model cards but the data definitions. A definition that counts a person as a defaulter after thirty days' delay, in a system where payments arrive on the thirty-first, measures the payment calendar and not the borrower. Nobody chose that; a definition was inherited, or copied from a vendor, or written when the system processed far fewer accounts. The choice is real and it is made, but it is made in a meeting about data quality rather than a meeting about fairness, and so it is not recognised as a choice at all.\n\nNone of this makes transparency worthless. An explanation is what lets an outsider discover that the target was wrong in the first place, and a system that cannot be questioned at all is worse than one that can. But the demand for explainability has a tendency to become a demand for a particular kind of artefact -- a chart, a feature list, a sentence in plain English -- and the artefact can be produced for a system whose real problem was settled long before, in a definition that no chart will show.",
+      "options": [
+        "public institutions are the main source of unfairness in modern systems.",
+        "measurement is valuable only when it is published.",
+        "the people who design systems intend the harms those systems cause.",
+        "technical artefacts are less important than the decisions that precede them."
+      ],
+      "answer": 3,
+      "explanation": "Passage 1 locates the real choice in whether to allocate by a queue or by price, not in the queue's management; passage 2 locates it in the choice of target and definition, not in the model. Both therefore place the decisive moment before the artefact, which is “technical artefacts are less important than the ...” option. “Public institutions are the main source of ...” is only passage 1's setting. “Measurement is valuable only when it is published” is contrary to both: passage 1 notes that aggregate measurement hides the loss, and passage 2 that a chart will not show the definition. “The people who design systems intend the harms ...” is denied by both -- 'nobody chose that' in passage 2, and the photograph in passage 1.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "For a shared-view question, find the sentence in each passage that states where the author thinks the real decision is. Both put it upstream.",
+      "trap": "Both passages discuss unfairness to identifiable groups, so an option about institutional unfairness looks shared, but neither passage blames institutions as such.",
+      "section": "VARC"
+    },
+    "ind10-varc-13": {
+      "id": "ind10-varc-13",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Easy",
+      "prompt": "The auditor refused to ______ the discrepancy, insisting that it be traced to a specific transaction.",
+      "options": [
+        "gloss over",
+        "gloss up",
+        "gloss in",
+        "gloss upon"
+      ],
+      "answer": 0,
+      "explanation": "To gloss over something is to pass over it with a brief or misleading explanation, which is what a refusal to trace a discrepancy amounts to. 'Gloss up' is not a standard phrasal verb; 'gloss in' and 'gloss upon' do not exist as idiomatic forms with this meaning. The particle that carries concealment is 'over'.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "The refusal in the main clause tells you the action is one of concealment. Match the particle to the meaning, not the verb to the noun.",
+      "trap": "'Gloss up' sounds plausible because 'up' often intensifies a verb, but with 'gloss' it is not an English idiom.",
+      "section": "VARC"
+    },
+    "ind10-varc-14": {
+      "id": "ind10-varc-14",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Moderate",
+      "prompt": "The committee was asked to ______ the proposal until the costings had been independently checked.",
+      "options": [
+        "hold back",
+        "hold over",
+        "hold out",
+        "hold down"
+      ],
+      "answer": 1,
+      "explanation": "To hold something over is to postpone it, which is what waiting for checked costings requires. 'Hold out' means to resist or to last; 'hold down' means to keep a job or to suppress; 'hold back' means to restrain, usually a person or a feeling, and does not idiomatically take a proposal as its object in this sense.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "'Until' signals a delay with a fixed end point. Find the particle that means 'to a later occasion'.",
+      "trap": "'Hold back' is the most familiar of the four and is close in meaning, but it restrains rather than postpones.",
+      "section": "VARC"
+    },
+    "ind10-varc-15": {
+      "id": "ind10-varc-15",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Easy",
+      "prompt": "The two accounts of the incident simply do not ______: one places the meeting on Tuesday and the other on Thursday.",
+      "options": [
+        "square away",
+        "square up",
+        "square with",
+        "square off"
+      ],
+      "answer": 2,
+      "explanation": "Two things square with each other when they are consistent, so 'do not square with' is the standard form for accounts that conflict. 'Square up' means to settle a debt or to take up a fighting stance; 'square off' means to prepare for a contest; 'square away' means to put in order. Only 'with' expresses consistency between two accounts.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "The subject is two accounts and the question is consistency. The preposition that means 'in agreement with' is the answer.",
+      "trap": "'Square up' is the most common of the four and is used in financial contexts, which makes it feel neutral here.",
+      "section": "VARC"
+    },
+    "ind10-varc-16": {
+      "id": "ind10-varc-16",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Moderate",
+      "prompt": "The ministry's assurance that spending was under control was ______: the same figures had been revised twice that year.",
+      "options": [
+        "a shot across the bows",
+        "a finger in the pie",
+        "a leap in the dark",
+        "cold comfort"
+      ],
+      "answer": 3,
+      "explanation": "Cold comfort is an assurance that gives little or no consolation, which fits an assurance undercut by two revisions. A leap in the dark is an action taken without knowing the outcome; a shot across the bows is a warning to an opponent; a finger in the pie is unwelcome involvement in something. Only cold comfort names the quality of a reassurance that fails to reassure.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "The colon supplies the reason. A reassurance followed by evidence against it is a reassurance that does not work.",
+      "trap": "'A shot across the bows' shares the note of warning and sounds appropriately adversarial, but nothing here is being warned.",
+      "section": "VARC"
+    },
+    "ind10-varc-17": {
+      "id": "ind10-varc-17",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "prompt": "For three years the project had been described as a pilot; when the funding was withdrawn, it emerged that the pilot had been ______ for the whole of its life.",
+      "options": [
+        "the only game in town",
+        "a flash in the pan",
+        "a wolf in sheep's clothing",
+        "the thin end of the wedge"
+      ],
+      "answer": 0,
+      "explanation": "If a project called a pilot was in fact the only thing operating, then 'the only game in town' -- the sole available option -- is what it had been. The thin end of the wedge is a small first step towards something larger; a flash in the pan is a brief success that does not last; a wolf in sheep's clothing is a dangerous thing disguised as harmless. The sentence turns on a status word concealing the project's actual role.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "'Pilot' implies something small and provisional. The revelation must be that it was neither, and the only option meaning 'the sole option' is the answer.",
+      "trap": "'A wolf in sheep's clothing' captures the idea of concealment and is the most familiar idiom of the four, but nothing here is dangerous.",
+      "section": "VARC"
+    },
+    "ind10-varc-18": {
+      "id": "ind10-varc-18",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Moderate",
+      "prompt": "The review praised the first half of the report and then, ______, devoted a single clause to the recommendations that were the report's entire purpose.",
+      "options": [
+        "by the same token",
+        "as an afterthought",
+        "in the same breath",
+        "for good measure"
+      ],
+      "answer": 1,
+      "explanation": "The contrast is between a generous first half and a single clause on the substantive part, so the treatment was perfunctory -- 'as an afterthought'. 'By the same token' introduces a parallel point, which this is not. 'In the same breath' means immediately and within one utterance, which fits the timing but not the dismissiveness. 'For good measure' means as an addition, usually a generous one, which reverses the tone.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "The phrase 'a single clause' does the work. Whatever fills the blank must explain why so little was said about so much.",
+      "trap": "'In the same breath' is close in sense and is the idiom most often used with quickly-passed-over items, but it describes adjacency rather than neglect.",
+      "section": "VARC"
+    },
+    "ind10-varc-19": {
+      "id": "ind10-varc-19",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Moderate",
+      "prompt": "The department's clearance rate rose from 61% to 88% in a single year. The number of applications did not change, the staff did not change, and no new categories were opened. What did change was the practice of closing an application once the applicant had been asked for more documents. The clearance rate measured the department's own paperwork: ______",
+      "options": [
+        "the applicant numbers had been understated in the earlier year.",
+        "the new categories should have been opened sooner.",
+        "a case that had been queried was recorded as one that had been cleared.",
+        "the department had become genuinely faster at processing applications."
+      ],
+      "answer": 2,
+      "explanation": "The paragraph traces the improvement to a change in what counted as closed, so the blank must say that the count moved without the work moving -- “a case that had been queried was recorded as one ...” option. “The department had become genuinely faster at ...” contradicts the paragraph's own account, which finds the change in a recording practice and not in processing. The third and “the new categories should have been opened sooner” are denied by the paragraph: the numbers and the categories were both unchanged.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The colon asks for the reason the rate rose while nothing else did. The paragraph has already named the only thing that changed.",
+      "trap": "The second option is what a rising clearance rate normally means, and the paragraph is written to show that it does not mean that here.",
+      "section": "VARC"
+    },
+    "ind10-varc-20": {
+      "id": "ind10-varc-20",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Moderate",
+      "prompt": "Every railway timetable in the country was built from the same survey, and the survey was commissioned in 1971. Since then the track has been realigned in eleven places and no station has been added. The timetable is accurate to the minute and wrong about the route: ______",
+      "options": [
+        "the survey should be repeated every year to keep timings reliable.",
+        "the railway has become less punctual since the survey was taken.",
+        "realigning track has no effect on journey times.",
+        "precision of timing is not the same thing as accuracy of place."
+      ],
+      "answer": 3,
+      "explanation": "The paragraph sets a precise artefact against a stale fact, and the colon asks for the general statement that reconciles them -- “precision of timing is not the same thing as ...” option. The second addresses a timing problem the passage says does not exist. “The railway has become less punctual since the ...” contradicts 'accurate to the minute'. “Realigning track has no effect on journey times” is false on the paragraph's own evidence and is not the point about the artefact's relationship to reality.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "Two clauses before the colon set up a contrast between precision and correctness. The blank should name that contrast in general terms.",
+      "trap": "The 1971 survey date invites a recommendation to update it, but the paragraph's complaint is conceptual, not procedural.",
+      "section": "VARC"
+    },
+    "ind10-varc-21": {
+      "id": "ind10-varc-21",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "The charity's annual report described its spending as 'transparent to the last rupee'. The accounts did add to the last rupee. They also recorded a grant of eleven lakh as 'programme support' when it had paid for the director's travel. Arithmetic can be exact and still conceal: ______",
+      "options": [
+        "a category, not a sum, is where a misstatement usually lives.",
+        "the director should not have travelled at the charity's expense.",
+        "the accounts were not in fact arithmetically correct.",
+        "annual reports rarely add up to the rupee."
+      ],
+      "answer": 0,
+      "explanation": "The contrast is between a total that adds and a label that misleads, so what conceals is the classification -- “a category, not a sum ...” option. “The director should not have travelled at the ...” is a judgement about conduct that the paragraph neither makes nor needs. “The accounts were not in fact arithmetically correct” contradicts 'did add to the last rupee'. “Annual reports rarely add up to the rupee” is a generalisation about reports, not an explanation of how this one concealed.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The colon asks how exact arithmetic can still conceal. The paragraph has just shown a correct sum under a wrong heading.",
+      "trap": "The travel anecdote is ethically charged, and the option that condemns it feels like the paragraph's point.",
+      "section": "VARC"
+    },
+    "ind10-varc-22": {
+      "id": "ind10-varc-22",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "A hospital's waiting-time statistics fell sharply in the quarter after the new triage system was introduced. Admission numbers were flat and staffing was unchanged. Patients who would once have waited in the corridor were now classified as 'under observation' and counted from a different starting point. The system had not made anyone wait less: ______",
+      "options": [
+        "it had been introduced too quickly to be evaluated.",
+        "it had changed where the clock began.",
+        "it had increased the number of admissions.",
+        "it had reduced staffing without anyone noticing."
+      ],
+      "answer": 1,
+      "explanation": "The paragraph locates the improvement in the starting point of the measurement -- 'counted from a different starting point' -- so the blank names the change of origin rather than a change in experience, which is “it had changed where the clock began” option. “It had increased the number of admissions” is denied by 'admission numbers were flat'. The third by 'staffing was unchanged'. The fourth concerns the pace of the rollout, which the paragraph does not discuss.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The sentence repeated just before the colon is the answer's content. Look for the option that paraphrases 'counted from a different starting point'.",
+      "trap": "'Introduced too quickly to be evaluated' sounds like a cautious methodological objection and has nothing to do with the evidence given.",
+      "section": "VARC"
+    },
+    "ind10-varc-23": {
+      "id": "ind10-varc-23",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "The panel was asked to adjudicate between the two accounts, each of which contradicted the other in almost every particular.",
+      "options": [
+        "adjudicate between the two accounts, each of which contradicted one another",
+        "adjudicate between the two accounts, both of which contradicted each other",
+        "adjudicate between the two accounts, each of which contradicted the other",
+        "adjudicate among the two accounts, each of which contradicted the other"
+      ],
+      "answer": 2,
+      "explanation": "The sentence is correct as printed. 'Between' is right for two parties, and 'each of which contradicted the other' is the standard reciprocal form for two. “Adjudicate among the two accounts ...” option replaces 'between' with 'among', which takes three or more. “Adjudicate between the two accounts ...” keeps 'between' but pairs 'each' with 'one another', mixing two reciprocal constructions. The fourth pairs 'both' with 'each other' in a clause whose subject is already 'both', doubling the reference.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "When an error-correction item offers sentences that all look grammatical, check the number-agreement of the reciprocal: two takes 'each ... the other'.",
+      "trap": "'Among' sounds more formal than 'between' and is wrong with exactly two parties.",
+      "section": "VARC"
+    },
+    "ind10-varc-24": {
+      "id": "ind10-varc-24",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "The number of applications received this year are substantially higher than the number received last year.",
+      "options": [
+        "The number of applications received this year are substantially higher than those received last year",
+        "A number of applications received this year is substantially higher than the number received last year",
+        "The number of applications received this year are substantially high than the number received last year",
+        "The number of applications received this year is substantially higher than the number received last year"
+      ],
+      "answer": 3,
+      "explanation": "'The number of' takes a singular verb, because the subject is the number and not the applications, so 'is' is correct. “The number of applications received this year are ...” keeps 'are' and mismatches 'those' with 'the number'. The third changes the subject to 'a number of', which is plural in sense and takes a plural verb, so it introduces the same error. “The number of applications received this year are ...” keeps 'are' and replaces the comparative 'higher' with the positive 'high'.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Test 'the number' against 'a number of'. The first is singular and takes 'is'; the second is plural and takes 'are'.",
+      "trap": "'Applications' sits immediately before the verb and is plural, so the ear accepts 'are'.",
+      "section": "VARC"
+    },
+    "ind10-varc-25": {
+      "id": "ind10-varc-25",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "Having completed the survey in record time, the findings were presented to the board by the research team.",
+      "options": [
+        "Having completed the survey in record time, the research team presented the findings to the board",
+        "Having completed the survey in record time, the findings were presented by the research team to the board",
+        "Having been completed in record time, the research team presented the findings to the board",
+        "Completing the survey in record time, the findings were presented to the board by the research team"
+      ],
+      "answer": 0,
+      "explanation": "The opening participle must attach to the subject of the main clause, and it is the research team that completed the survey, so the team must be the subject. The second leaves the findings as the subject and the participle dangling. The third makes the team the thing that was completed. The fourth leaves the findings completing the survey.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Ask who performed the action in the opening phrase, then check that the same party is the subject of the clause that follows.",
+      "trap": "The passive version is grammatical in its own right and reads smoothly, which is why the dangling participle survives proofreading.",
+      "section": "VARC"
+    },
+    "ind10-varc-26": {
+      "id": "ind10-varc-26",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "The committee discussed about the proposal for three hours before reaching a decision.",
+      "options": [
+        "The committee discussed about proposal for three hours before reaching a decision",
+        "The committee discussed the proposal for three hours before reaching a decision",
+        "The committee discussed about the proposal for three hours before reaching at a decision",
+        "The committee discussed on the proposal for three hours before reaching a decision"
+      ],
+      "answer": 1,
+      "explanation": "'Discuss' is transitive and takes a direct object without a preposition, so 'discussed about' is wrong and 'discussed the proposal' is right. “The committee discussed about the proposal for ...” keeps the redundant 'about' and adds a redundant 'at'. The third replaces 'about' with 'on', which is the same error in another form. “The committee discussed about proposal for three ...” keeps 'about' and drops the article.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Test whether the verb takes a direct object. 'Discuss', 'enter' and 'reach' do; 'debate about' and 'argue about' do not.",
+      "trap": "'Discuss about' is extremely common in speech, and the near-synonym 'debate about' licenses the preposition, which makes it sound correct.",
+      "section": "VARC"
+    },
+    "ind10-varc-27": {
+      "id": "ind10-varc-27",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "One of the reasons cited by the review committee were that the data had not been independently verified.",
+      "options": [
+        "One of the reason cited by the review committee was that the data had not been independently verified",
+        "One of the reasons cited by the review committee were that the data had not independently verified",
+        "One of the reasons cited by the review committee was that the data had not been independently verified",
+        "One of the reasons cited by the review committee were that the data has not been independently verified"
+      ],
+      "answer": 2,
+      "explanation": "The subject is 'one', which is singular, so the verb must be 'was'. The second leaves 'were' and also shifts to 'has not been', which conflicts with the past reporting frame. The third leaves the singular noun 'reason' where 'reasons' is required after 'one of the'. The fourth leaves 'were' and drops the auxiliary 'been'.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Delete the prepositional phrase: 'One ... was'. The verb belongs to 'one', not to 'reasons'.",
+      "trap": "'Reasons' is the last plural noun before the verb, and the intervening phrase is long enough that the ear loses the subject.",
+      "section": "VARC"
+    },
+    "ind10-varc-28": {
+      "id": "ind10-varc-28",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "Although the proposal was ______ in principle, its ______ in practice was never established, and the committee declined to fund it.",
+      "options": [
+        "doubtful ... viability",
+        "flawed ... soundness",
+        "attractive ... impossibility",
+        "sound ... feasibility"
+      ],
+      "answer": 3,
+      "explanation": "The structure is a concession followed by a reservation: something is accepted in principle and untested in practice, which is 'sound ... feasibility'. The second makes the principle doubtful, which contradicts 'Although'. The third pairs a flaw with a strength and loses the concessive shape. The fourth ends on 'impossibility', which is a finding rather than something left unestablished.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'Although' plus a refusal of funding means the first blank must be favourable and the second must be the reason it was declined.",
+      "trap": "The third option's words are both evaluative and read as a balanced judgement, but the second word reverses the first.",
+      "section": "VARC"
+    },
+    "ind10-varc-29": {
+      "id": "ind10-varc-29",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The lecture was ______ in its scholarship and ______ in its delivery: the audience left persuaded and exhausted in equal measure.",
+      "options": [
+        "impeccable ... relentless",
+        "sloppy ... brisk",
+        "narrow ... brief",
+        "original ... breezy"
+      ],
+      "answer": 0,
+      "explanation": "The colon says the audience was persuaded and exhausted, so the scholarship must be strong and the delivery punishing -- 'impeccable ... relentless'. The second pairs weak scholarship with a good delivery. The third would not persuade anyone of much. The fourth pairs originality with lightness, which cannot exhaust an audience.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'Persuaded' fixes the first blank and 'exhausted' the second. Both words in the pair must be implied by the clause after the colon.",
+      "trap": "The second option's words are plausible individually, and 'brisk' would not exhaust anyone.",
+      "section": "VARC"
+    },
+    "ind10-varc-30": {
+      "id": "ind10-varc-30",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The scheme was ______ by design and ______ in effect: the rules were written so that almost no one could qualify, and almost no one did.",
+      "options": [
+        "generous ... generous",
+        "exclusive ... exclusive",
+        "generous ... exclusive",
+        "exclusive ... generous"
+      ],
+      "answer": 1,
+      "explanation": "The colon gives the test twice over: the rules excluded nearly everyone and nearly everyone was excluded, so both blanks take the same word -- 'exclusive ... exclusive'. “Generous ... exclusive” is the flattering reading that the rest of the sentence refuses. “Generous ... generous” is its opposite. “Exclusive ... generous” reverses the pair and describes a scheme that failed to do what it was designed to do.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "When the colon restates the sentence, check whether the two blanks should agree. Here 'by design' and 'in effect' point the same way.",
+      "trap": "'Generous by design, exclusive in effect' is the shape most sentences of this form take, so the parallel pair reads wrong on a first pass.",
+      "section": "VARC"
+    },
+    "ind10-varc-31": {
+      "id": "ind10-varc-31",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The minister's answers were ______ but not ______: they gave away nothing that could be quoted against her and left the committee none the wiser.",
+      "options": [
+        "brief ... evasive",
+        "informative ... evasive",
+        "evasive ... informative",
+        "candid ... evasive"
+      ],
+      "answer": 2,
+      "explanation": "'Not' sets up a contrast, and the colon says nothing useful was conceded, so the first word describes deflection and the second describes what it was not -- 'evasive ... informative'. The second and “informative ... evasive” put the informative word first and make the sentence self-contradictory. The third loses the contrast entirely.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The 'but not' makes the two blanks opposites, and the colon tells you which way round. Nothing was given away, so the first word is the negative one.",
+      "trap": "The second option begins with the word a committee would hope for, and the sentence describes the opposite.",
+      "section": "VARC"
+    },
+    "ind10-varc-32": {
+      "id": "ind10-varc-32",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The historian's argument is ______ rather than ______: she does not claim that the treaty caused the war, only that it made the war easier to begin.",
+      "options": [
+        "sweeping ... modest",
+        "ambiguous ... precise",
+        "speculative ... evidential",
+        "modest ... sweeping"
+      ],
+      "answer": 3,
+      "explanation": "'Rather than' sets the two blanks against each other, and the clause after the colon states a limited claim as against a large one -- 'modest ... sweeping'. “Sweeping ... modest” reverses it, which would make her claim the grand one she explicitly disowns. The third and “speculative ... evidential” name different contrasts from the one the sentence makes.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The colon's 'not ... only' construction gives the two positions. The first is the one she holds, and it is the smaller.",
+      "trap": "Historians are usually criticised for over-reaching, so the sweeping word looks like the accusation the sentence is making.",
+      "section": "VARC"
+    },
+    "ind10-varc-33": {
+      "id": "ind10-varc-33",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The vaccine's protection was ______ but ______: it prevented severe illness almost completely and transmission hardly at all.",
+      "options": [
+        "narrow ... deep",
+        "broad ... shallow",
+        "comprehensive ... enduring",
+        "partial ... lasting"
+      ],
+      "answer": 0,
+      "explanation": "The colon gives the two halves: near-complete protection against one outcome and almost none against another, which is a protection narrow in the range of what it covers even while being deep where it applies -- 'narrow ... deep'. “Broad ... shallow” reverses both. The third claims breadth and durability, neither of which is mentioned. The fourth pairs partiality with duration, which the sentence does not discuss.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The colon names two outcomes. One is covered almost completely and the other hardly at all, so the first blank is about range and the second about depth.",
+      "trap": "'Broad ... shallow' uses the natural pairing of breadth and depth and inverts which half of the sentence is which.",
+      "section": "VARC"
+    },
+    "ind10-varc-34": {
+      "id": "ind10-varc-34",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The evidence was ______ enough to convict and ______ enough to leave the jury uneasy, which is why the verdict was unanimous and the sentence was not.",
+      "options": [
+        "weak ... faint",
+        "firm ... thin",
+        "thin ... firm",
+        "strong ... firm"
+      ],
+      "answer": 1,
+      "explanation": "A unanimous verdict needs firm evidence and an uneasy jury needs a thin case, so the pair must be strong then weak -- “firm ... thin” option. “Thin ... firm” reverses it; “strong ... firm” gives two strong words, which would not leave a jury uneasy; “weak ... faint” gives two weak words and could not convict anyone.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Two outcomes, two blanks: the verdict fixes the first word and the unease fixes the second.",
+      "trap": "The reversed pair is grammatical and produces a sentence that contradicts itself only on a second reading.",
+      "section": "VARC"
+    },
+    "ind10-varc-35": {
+      "id": "ind10-varc-35",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\\n1. Objectivity, in this setting, means that the number reads the same for everyone who sees it.\\n2. Organisations adopt a number because a number settles an argument.\\n3. What it does not mean is that the number measured the right thing.\\n4. The measure is then defended on the ground that it is objective.\\n5. That is a real virtue, and it is a narrower one than it sounds.",
+      "answerText": "24513",
+      "explanation": "Sentence 2 gives the reason a number is adopted and 4 gives the further defence offered for it, so 2 leads into 4. Sentence 5 comments on that virtue and 1 defines the term 5 depends on, so 5 leads into 1. Sentence 3 completes the definition with what objectivity does not mean and closes the paragraph. The order is 2-4-5-1-3.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Reason, defence, comment on the defence, the definition the comment needs, the limit of that definition.",
+      "trap": "Opening with the definition, because definitions read like openings; this one defines a term the paragraph has not yet used.",
+      "section": "VARC"
+    },
+    "ind10-varc-36": {
+      "id": "ind10-varc-36",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\\n1. The repair was cheap and the bridge reopened within a fortnight.\\n2. For forty years the bridge carried more traffic than its designers had envisaged.\\n3. The inspection that followed found a crack no one had recorded before.\\n4. That fortnight, however, was the last time the bridge was described as safe.\\n5. In its forty-first year a routine inspection was ordered after a lorry broke an axle on it.",
+      "answerText": "35214",
+      "explanation": "Sentence 3 introduces the inspection, and 5 explains why it was ordered, so 5 must precede 3. Sentence 1 reports the repair that followed the crack, and 4 turns on the 'fortnight' introduced in 1, so 1 precedes 4. Sentence 2 supplies the background that must come first. The order is 2-5-3-1-4.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Find the two pairs joined by an explicit link. 'The inspection that followed' needs an inspection already mentioned, and 'That fortnight' needs a fortnight already given.",
+      "trap": "Beginning with the forty years of traffic, because a long span reads like background; sentence 5's 'forty-first year' picks up 'forty years' and fixes the order.",
+      "section": "VARC"
+    },
+    "ind10-varc-37": {
+      "id": "ind10-varc-37",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\\n1. The result is a literature in which nothing is ever quite withdrawn.\\n2. A retraction is an admission that a claim was wrong.\\n3. Journals, however, are judged on what they publish and not on what they retract.\\n4. It follows that the incentive to retract is weaker than the incentive to publish.\\n5. So a retraction is announced quietly, if it is announced at all.",
+      "answerText": "23451",
+      "explanation": "Sentence 2 defines the act, and 3 introduces the institutional fact that bears on it, so 2 precedes 3. Sentence 4 draws the consequence of 3, and 5 gives the behavioural result of 4, so 3-4-5. Sentence 1 states the effect on the literature as a whole and must come last. The order is 2-3-4-5-1.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The connectives fix it: 'however' after the definition, 'It follows' after the incentive comparison, 'So' after the consequence, and a closing summary with no connective at all.",
+      "trap": "Sentence 1 mentions 'the result', so it looks like a consequence that belongs after 4 -- but it summarises the whole chain and closes the paragraph.",
+      "section": "VARC"
+    },
+    "ind10-varc-38": {
+      "id": "ind10-varc-38",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\\n1. What the archive records is therefore a history of who was worth recording.\\n2. A village that paid no tax appears in the register only as a gap.\\n3. The registers were compiled for revenue, and a clerk wrote down what revenue required.\\n4. Historians have learned to read those gaps as evidence, though of what is disputed.\\n5. That is a different history from the one the register seems to offer.",
+      "answerText": "32415",
+      "explanation": "Sentence 3 gives the origin of the registers and 2 gives the instance that follows from it, so 3 precedes 2. Sentence 1 generalises the instance into a claim about the archive, and 5 draws the contrast that claim sets up, so 1 precedes 5. Sentence 4 is the historian's response and closes. The order is 3-2-1-4-5.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "'Therefore' in sentence 1 needs the gap to have been established, and 'That is a different history' needs the claim to have been stated.",
+      "trap": "Ending on 5 feels right because it is a contrast, but 4 introduces a new party -- the historians -- and a paragraph does not usually return to an abstraction after introducing one.",
+      "section": "VARC"
+    },
+    "ind10-varc-39": {
+      "id": "ind10-varc-39",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\\n1. The rule was written for a fleet of twelve ships and applied to a fleet of four hundred.\\n2. Every safety rule encodes an assumption about the scale at which it will be used.\\n3. Nobody revisited the assumption, because the rule had worked.\\n4. It continued to work, in the sense that the paperwork was completed.\\n5. Accidents rose for six years before anyone connected them to the rule.",
+      "answerText": "21345",
+      "explanation": "Sentence 2 states the general principle and 1 gives the case that exposes it, so 2 precedes 1. Sentence 3 explains why the mismatch persisted and 4 qualifies 'worked', so 3 precedes 4. Sentence 5 gives the consequence and closes. The order is 2-1-3-4-5.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The general principle comes before the case, and 'It continued to work' needs the rule to have been described as working already.",
+      "trap": "Opening with the twelve-ship fleet, because concrete detail feels like a better opening than an abstraction.",
+      "section": "VARC"
+    },
+    "ind10-varc-40": {
+      "id": "ind10-varc-40",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "When the Cartographer says 'That decision is the map', she means that",
+      "passage": "The following is an edited transcript of a radio interview with a cartographer who has spent a decade mapping coastal change.\n\nInterviewer: Your maps show the coastline moving. Isn't that just erosion?\n\nCartographer: It is erosion in some places and accretion in others, and the difficulty is that a single line on a map cannot carry that distinction. When we draw one line, we have already decided which side of it counts as land. That decision is the map.\n\nInterviewer: But the line has to go somewhere.\n\nCartographer: Of course it does, and I would not want to be understood as saying otherwise. What I object to is the confidence with which the line is then used. A surveyor's line is one measurement on one tide on one day; a hundred-year trend drawn through a series of such lines is a different kind of object, and we present them in the same visual language.\n\nInterviewer: Doesn't the uncertainty band solve that? You can draw the error margins.\n\nCartographer: The band tells a careful reader how much to distrust the line. It does not tell a planning committee, which reads the line and not the band, and it does not survive being reduced to a black-and-white figure in a council report. I have sat in those rooms. Nobody leans forward to look at the shading.\n\nInterviewer: So should we stop producing the maps?\n\nCartographer: No, and that is a false alternative. The map is the only thing that lets a coastal community and a national agency argue about the same object. What I would change is the claim we make for it. If a map were presented as an argument about where the coast should be said to be, rather than as a record of where it is, the argument would move to the place it belongs, which is the meeting where the money is decided.",
+      "options": [
+        "a coastline has no position independent of a map.",
+        "the map is a record of a decision that was taken elsewhere.",
+        "drawing the line is itself the act that the map represents.",
+        "maps are decided upon by committees rather than by cartographers."
+      ],
+      "answer": 2,
+      "explanation": "She has just said that 'we have already decided which side of it counts as land' and that 'that decision is the map' -- the drawing and the deciding are the same act, which is “drawing the line is itself the act that the map ...” option. The first removes the decision from the map-making, which is what she is denying. “Maps are decided upon by committees rather than by ...” imports the committee from the end of the transcript and misreads 'decided' as 'decided upon'. “A coastline has no position independent of a map” is stronger than her claim: she says the line encodes a choice, not that the coast has no position.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "The sentence before the phrase does the work. 'We have already decided' plus 'is' makes an identity claim, not a causal one.",
+      "trap": "The first option keeps the same words and reverses the direction of the identity, so it reads as a restatement.",
+      "section": "VARC"
+    },
+    "ind10-varc-41": {
+      "id": "ind10-varc-41",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Cartographer's response to 'the line has to go somewhere' is best described as",
+      "passage": "The following is an edited transcript of a radio interview with a cartographer who has spent a decade mapping coastal change.\n\nInterviewer: Your maps show the coastline moving. Isn't that just erosion?\n\nCartographer: It is erosion in some places and accretion in others, and the difficulty is that a single line on a map cannot carry that distinction. When we draw one line, we have already decided which side of it counts as land. That decision is the map.\n\nInterviewer: But the line has to go somewhere.\n\nCartographer: Of course it does, and I would not want to be understood as saying otherwise. What I object to is the confidence with which the line is then used. A surveyor's line is one measurement on one tide on one day; a hundred-year trend drawn through a series of such lines is a different kind of object, and we present them in the same visual language.\n\nInterviewer: Doesn't the uncertainty band solve that? You can draw the error margins.\n\nCartographer: The band tells a careful reader how much to distrust the line. It does not tell a planning committee, which reads the line and not the band, and it does not survive being reduced to a black-and-white figure in a council report. I have sat in those rooms. Nobody leans forward to look at the shading.\n\nInterviewer: So should we stop producing the maps?\n\nCartographer: No, and that is a false alternative. The map is the only thing that lets a coastal community and a national agency argue about the same object. What I would change is the claim we make for it. If a map were presented as an argument about where the coast should be said to be, rather than as a record of where it is, the argument would move to the place it belongs, which is the meeting where the money is decided.",
+      "options": [
+        "a rejection of the Interviewer's premise as irrelevant.",
+        "a restatement of her original claim with an additional complaint.",
+        "a change of subject from mapping technique to committee behaviour.",
+        "a concession that the Interviewer has identified a practical constraint."
+      ],
+      "answer": 3,
+      "explanation": "She agrees at once -- 'Of course it does, and I would not want to be understood as saying otherwise' -- and then moves to a separate objection about confidence, which is “a concession that the Interviewer has identified a ...” option. “A rejection of the Interviewer's premise as ...” is the opposite of 'of course'. “A restatement of her original claim with an ...” is too strong: she concedes rather than restating. The fourth anticipates the ending but the objection she raises is about how survey lines are presented, not yet about committees.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "'Of course it does' is a concession marker. When a speaker concedes and then says 'what I object to', the concession and the objection are about different things.",
+      "trap": "Because her reply goes on to criticise something, it is easy to read the whole utterance as a rebuttal, when the first clause is agreement.",
+      "section": "VARC"
+    },
+    "ind10-varc-42": {
+      "id": "ind10-varc-42",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The comparison between 'a surveyor's line' and 'a hundred-year trend' is made to show that",
+      "passage": "The following is an edited transcript of a radio interview with a cartographer who has spent a decade mapping coastal change.\n\nInterviewer: Your maps show the coastline moving. Isn't that just erosion?\n\nCartographer: It is erosion in some places and accretion in others, and the difficulty is that a single line on a map cannot carry that distinction. When we draw one line, we have already decided which side of it counts as land. That decision is the map.\n\nInterviewer: But the line has to go somewhere.\n\nCartographer: Of course it does, and I would not want to be understood as saying otherwise. What I object to is the confidence with which the line is then used. A surveyor's line is one measurement on one tide on one day; a hundred-year trend drawn through a series of such lines is a different kind of object, and we present them in the same visual language.\n\nInterviewer: Doesn't the uncertainty band solve that? You can draw the error margins.\n\nCartographer: The band tells a careful reader how much to distrust the line. It does not tell a planning committee, which reads the line and not the band, and it does not survive being reduced to a black-and-white figure in a council report. I have sat in those rooms. Nobody leans forward to look at the shading.\n\nInterviewer: So should we stop producing the maps?\n\nCartographer: No, and that is a false alternative. The map is the only thing that lets a coastal community and a national agency argue about the same object. What I would change is the claim we make for it. If a map were presented as an argument about where the coast should be said to be, rather than as a record of where it is, the argument would move to the place it belongs, which is the meeting where the money is decided.",
+      "options": [
+        "two objects of different evidential status are presented as though they were the same kind of thing.",
+        "surveyors are insufficiently trained in trend analysis.",
+        "the sea has changed more in a century than in a day.",
+        "long-term records are less reliable than single surveys."
+      ],
+      "answer": 0,
+      "explanation": "Her words are that the trend 'is a different kind of object, and we present them in the same visual language' -- a claim about presentation and evidential type, which is “two objects of different evidential status are ...” option. The first ranks them, which she does not. The third blames training, which is not mentioned. “The sea has changed more in a century than in a day” states a truism about tides and time that misses the point about display.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "'A different kind of object' together with 'the same visual language' names the mismatch directly. The point is the presentation, not the reliability.",
+      "trap": "The first option sounds like the natural upshot of the comparison, but she never says the trend is worse -- she says it is treated as though it were the same.",
+      "section": "VARC"
+    },
+    "ind10-varc-43": {
+      "id": "ind10-varc-43",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Cartographer's answer about the uncertainty band suggests that she believes",
+      "passage": "The following is an edited transcript of a radio interview with a cartographer who has spent a decade mapping coastal change.\n\nInterviewer: Your maps show the coastline moving. Isn't that just erosion?\n\nCartographer: It is erosion in some places and accretion in others, and the difficulty is that a single line on a map cannot carry that distinction. When we draw one line, we have already decided which side of it counts as land. That decision is the map.\n\nInterviewer: But the line has to go somewhere.\n\nCartographer: Of course it does, and I would not want to be understood as saying otherwise. What I object to is the confidence with which the line is then used. A surveyor's line is one measurement on one tide on one day; a hundred-year trend drawn through a series of such lines is a different kind of object, and we present them in the same visual language.\n\nInterviewer: Doesn't the uncertainty band solve that? You can draw the error margins.\n\nCartographer: The band tells a careful reader how much to distrust the line. It does not tell a planning committee, which reads the line and not the band, and it does not survive being reduced to a black-and-white figure in a council report. I have sat in those rooms. Nobody leans forward to look at the shading.\n\nInterviewer: So should we stop producing the maps?\n\nCartographer: No, and that is a false alternative. The map is the only thing that lets a coastal community and a national agency argue about the same object. What I would change is the claim we make for it. If a map were presented as an argument about where the coast should be said to be, rather than as a record of where it is, the argument would move to the place it belongs, which is the meeting where the money is decided.",
+      "options": [
+        "uncertainty cannot be estimated reliably enough to be worth showing.",
+        "the band is adequate for careful readers but not for the audiences that decide.",
+        "planning committees are incapable of understanding maps.",
+        "error margins should be replaced by written caveats."
+      ],
+      "answer": 1,
+      "explanation": "She grants the band's purpose -- 'tells a careful reader how much to distrust the line' -- and then describes its failure in the rooms where it is used, which is “the band is adequate for careful readers but not ...” option. “Uncertainty cannot be estimated reliably enough to ...” contradicts her first clause. “Planning committees are incapable of understanding ...” is more contemptuous than her evidence: she reports what a committee reads, not what it can understand. The fourth proposes a remedy she never mentions.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Her answer has a two-part structure: what the band does, then what it fails to do. The option that preserves both halves is the answer.",
+      "trap": "The anecdote about the council report is vivid, and it is easy to over-read it into a claim about the competence of the people in the room.",
+      "section": "VARC"
+    },
+    "ind10-varc-44": {
+      "id": "ind10-varc-44",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Hard",
+      "prompt": "'Nobody leans forward to look at the shading' functions in the transcript as",
+      "passage": "The following is an edited transcript of a radio interview with a cartographer who has spent a decade mapping coastal change.\n\nInterviewer: Your maps show the coastline moving. Isn't that just erosion?\n\nCartographer: It is erosion in some places and accretion in others, and the difficulty is that a single line on a map cannot carry that distinction. When we draw one line, we have already decided which side of it counts as land. That decision is the map.\n\nInterviewer: But the line has to go somewhere.\n\nCartographer: Of course it does, and I would not want to be understood as saying otherwise. What I object to is the confidence with which the line is then used. A surveyor's line is one measurement on one tide on one day; a hundred-year trend drawn through a series of such lines is a different kind of object, and we present them in the same visual language.\n\nInterviewer: Doesn't the uncertainty band solve that? You can draw the error margins.\n\nCartographer: The band tells a careful reader how much to distrust the line. It does not tell a planning committee, which reads the line and not the band, and it does not survive being reduced to a black-and-white figure in a council report. I have sat in those rooms. Nobody leans forward to look at the shading.\n\nInterviewer: So should we stop producing the maps?\n\nCartographer: No, and that is a false alternative. The map is the only thing that lets a coastal community and a national agency argue about the same object. What I would change is the claim we make for it. If a map were presented as an argument about where the coast should be said to be, rather than as a record of where it is, the argument would move to the place it belongs, which is the meeting where the money is decided.",
+      "options": [
+        "an admission that the Cartographer's own maps are poorly designed.",
+        "a complaint about the physical conditions of committee rooms.",
+        "evidence supporting the claim that the band does not survive its audience.",
+        "a rhetorical aside with no bearing on the argument."
+      ],
+      "answer": 2,
+      "explanation": "It follows 'I have sat in those rooms' and supplies the observation behind her earlier generalisation -- the band is disregarded in practice -- which is “evidence supporting the claim that the band does ...” option. “A rhetorical aside with no bearing on the argument” is contradicted by its placement immediately after the assertion it supports. “An admission that the Cartographer's own maps are ...” is not implied: she attributes the failure to the audience and the format, not the design. “A complaint about the physical conditions of ...” takes a concrete image literally and drops its argumentative role.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Ask what claim the sentence is evidence for. The sentence before it, 'I have sat in those rooms', marks it as testimony.",
+      "trap": "The sentence is concrete and slightly wry, which makes it read as colour rather than as the support for the paragraph's claim.",
+      "section": "VARC"
+    },
+    "ind10-varc-45": {
+      "id": "ind10-varc-45",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Hard",
+      "prompt": "The Cartographer's final answer implies that the most important change would be",
+      "passage": "The following is an edited transcript of a radio interview with a cartographer who has spent a decade mapping coastal change.\n\nInterviewer: Your maps show the coastline moving. Isn't that just erosion?\n\nCartographer: It is erosion in some places and accretion in others, and the difficulty is that a single line on a map cannot carry that distinction. When we draw one line, we have already decided which side of it counts as land. That decision is the map.\n\nInterviewer: But the line has to go somewhere.\n\nCartographer: Of course it does, and I would not want to be understood as saying otherwise. What I object to is the confidence with which the line is then used. A surveyor's line is one measurement on one tide on one day; a hundred-year trend drawn through a series of such lines is a different kind of object, and we present them in the same visual language.\n\nInterviewer: Doesn't the uncertainty band solve that? You can draw the error margins.\n\nCartographer: The band tells a careful reader how much to distrust the line. It does not tell a planning committee, which reads the line and not the band, and it does not survive being reduced to a black-and-white figure in a council report. I have sat in those rooms. Nobody leans forward to look at the shading.\n\nInterviewer: So should we stop producing the maps?\n\nCartographer: No, and that is a false alternative. The map is the only thing that lets a coastal community and a national agency argue about the same object. What I would change is the claim we make for it. If a map were presented as an argument about where the coast should be said to be, rather than as a record of where it is, the argument would move to the place it belongs, which is the meeting where the money is decided.",
+      "options": [
+        "in the composition of the committees that read the maps.",
+        "in the decision to stop producing maps altogether.",
+        "in the accuracy with which coastlines are surveyed.",
+        "in the claim a map makes for itself when it is presented."
+      ],
+      "answer": 3,
+      "explanation": "She names it: 'What I would change is the claim we make for it', and proposes presenting the map 'as an argument about where the coast should be said to be, rather than as a record of where it is' -- “in the claim a map makes for itself when it is ...” option. “In the accuracy with which coastlines are surveyed” is a technical improvement she never proposes. “In the composition of the committees that read the ...” is where she wants the argument to be heard, not what she wants changed. The fourth she explicitly rejects as 'a false alternative'.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "The phrase 'what I would change' is the speaker answering the question directly. Everything after it is the content of the change.",
+      "trap": "The final clause is about the meeting where money is decided, so an option about committees looks like her conclusion, when the committee is where she wants the argument to land.",
+      "section": "VARC"
+    },
     "ind19-mc-21": {
       "id": "ind19-mc-21",
       "section": "qa-mcq",
@@ -125108,6 +127202,158 @@ window.ORBIT_MOCK_DATA = {
       "blueprint": {
         "qa-sa": "15 short answers across the paper's topics, modern math 5, arithmetic 4, algebra 3, number system 2 and geometry 1. Graded 0 Easy, 10 Moderate and 5 Hard.",
         "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (algebra 8, modern math 5, arithmetic 5, geometry 4 and number system 3), then the five-question caselet. The caselet is the harder of the two parts here (3/5 hard against 9/25 among the standalone questions), which is the reverse of the real paper and is stated rather than glossed over.",
+        "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
+      }
+    },
+    {
+      "id": "indore-exam-12",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore pattern",
+      "title": "IPMAT Indore Pattern — Exam Mock 10 (above paper standard)",
+      "subtitle": "The eighth paper, and the second set above the level of the real exam. The 2026 frame is unchanged — 15 short answers, 30 MCQs ending in a five-question caselet, 45 verbal in two passages of six — but the height is built the way the previous-year analysis says the paper builds it: four stems ask you to count and then remove the duplicates, one buried wording constraint decides five items, a courier depot carries a three-question linked set, and the caselet prints a returns column that every question declines to use. Six of the fifteen short answers stay easy so the section can still be banked.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "ind10-sa-01",
+            "ind10-sa-02",
+            "ind10-sa-03",
+            "ind10-sa-04",
+            "ind10-sa-05",
+            "ind10-sa-06",
+            "ind10-sa-07",
+            "ind10-sa-08",
+            "ind10-sa-09",
+            "ind10-sa-10",
+            "ind10-sa-11",
+            "ind10-sa-12",
+            "ind10-sa-13",
+            "ind10-sa-14",
+            "ind10-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "ind10-mcq-01",
+            "ind10-mcq-02",
+            "ind10-mcq-03",
+            "ind10-mcq-04",
+            "ind10-mcq-05",
+            "ind10-mcq-06",
+            "ind10-mcq-07",
+            "ind10-mcq-08",
+            "ind10-mcq-09",
+            "ind10-mcq-10",
+            "ind10-mcq-11",
+            "ind10-mcq-12",
+            "ind10-mcq-13",
+            "ind10-mcq-14",
+            "ind10-mcq-15",
+            "ind10-mcq-16",
+            "ind10-mcq-17",
+            "ind10-mcq-18",
+            "ind10-mcq-19",
+            "ind10-mcq-20",
+            "ind10-mcq-21",
+            "ind10-mcq-22",
+            "ind10-mcq-23",
+            "ind10-mcq-24",
+            "ind10-mcq-25",
+            "ind10-mcq-26",
+            "ind10-mcq-27",
+            "ind10-mcq-28",
+            "ind10-mcq-29",
+            "ind10-mcq-30"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "ind10-varc-01",
+            "ind10-varc-02",
+            "ind10-varc-03",
+            "ind10-varc-04",
+            "ind10-varc-05",
+            "ind10-varc-06",
+            "ind10-varc-07",
+            "ind10-varc-08",
+            "ind10-varc-09",
+            "ind10-varc-10",
+            "ind10-varc-11",
+            "ind10-varc-12",
+            "ind10-varc-13",
+            "ind10-varc-14",
+            "ind10-varc-15",
+            "ind10-varc-16",
+            "ind10-varc-17",
+            "ind10-varc-18",
+            "ind10-varc-19",
+            "ind10-varc-20",
+            "ind10-varc-21",
+            "ind10-varc-22",
+            "ind10-varc-23",
+            "ind10-varc-24",
+            "ind10-varc-25",
+            "ind10-varc-26",
+            "ind10-varc-27",
+            "ind10-varc-28",
+            "ind10-varc-29",
+            "ind10-varc-30",
+            "ind10-varc-31",
+            "ind10-varc-32",
+            "ind10-varc-33",
+            "ind10-varc-34",
+            "ind10-varc-35",
+            "ind10-varc-36",
+            "ind10-varc-37",
+            "ind10-varc-38",
+            "ind10-varc-39",
+            "ind10-varc-40",
+            "ind10-varc-41",
+            "ind10-varc-42",
+            "ind10-varc-43",
+            "ind10-varc-44",
+            "ind10-varc-45"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes across three 40-minute sections.",
+        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
+        "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, locked in that order, so you cannot return to a section once you leave it.",
+        "Built to the published paper rather than to a topic list. The 2026-31 admission procedure fixes 90 questions in three 40-minute sections; the block splits come from the post-exam analyses of the 2025 and 2026 papers, and tools/exam_standard.py checks every mock against them.",
+        "The short-answer section is the easiest of the three in the real paper, and it is graded a notch above that here rather than below it, so it carries more hard items than the real section would.",
+        "The last 5 MCQs of the section are one caselet on a single printed table, with a stated rounding rule for whole servings and whole percentages. None is a read-off: 5 of the 5 carry the Hard label. The labels here are read off the items, not typed.",
+        "Verbal Ability follows the 2026 block split: 12 reading questions in 2 passages of 6, 6 conversation-analysis questions on one transcript, 7 sentence completions, 6 word items (3 phrasal verbs and 3 idioms), 5 error corrections, 4 paragraph completions and 5 typed paragraph jumbles.",
+        "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [],
+      "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
+      "blueprint": {
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 5, modern math 3, algebra 3, number system 2, arithmetic ' + d + ' percentages 1 and geometry 1. Graded 6 Easy, 4 Moderate and 5 Hard.",
+        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (algebra 7, modern math 7, arithmetic 4, number system 4 and geometry 3), then the five-question caselet. The caselet is the harder of the two parts here (5/5 hard against 10/25 among the standalone questions), which is the reverse of the real paper and is stated rather than glossed over.",
         "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
       }
     },

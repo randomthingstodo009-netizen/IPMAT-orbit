@@ -127,6 +127,22 @@ PAPERS[9] = {
     ),
 }
 
+PAPERS[10] = {
+    "id": "indore-exam-12",
+    "title": "IPMAT Indore Pattern \u2014 Exam Mock 10 (above paper standard)",
+    "subtitle": (
+        "The eighth paper, and the second set above the level of the real exam. "
+        "The 2026 frame is unchanged \u2014 15 short answers, 30 MCQs ending in a "
+        "five-question caselet, 45 verbal in two passages of six \u2014 but the "
+        "height is built the way the previous-year analysis says the paper builds "
+        "it: four stems ask you to count and then remove the duplicates, one "
+        "buried wording constraint decides five items, a courier depot carries a "
+        "three-question linked set, and the caselet prints a returns column that "
+        "every question declines to use. Six of the fifteen short answers stay "
+        "easy so the section can still be banked."
+    ),
+}
+
 # Papers 01 and 02 are retired. Every one of the five mocks has to print its own
 # questions — a candidate who sits two of them must not meet the same item
 # twice — and there are only three complete verbal sets (A, B, C) written. The
@@ -602,6 +618,13 @@ def build_items(paper: int, avoid=None):
         import mock09_qa
         qa = mock09_qa.short_answers() + mock09_qa.multiple_choice()
         qa = mock09_qa._relabel(qa)
+    elif paper == 10:
+        # Authored for the same reason as 7, 8 and 9: the dealt stock cannot fill
+        # an eighth paper without reprinting the first seven. The difficulty
+        # label is derived from `rigor()` inside the module, so the label cannot
+        # disagree with the item the level gate measures. See mock10_qa.py.
+        import mock10_qa
+        qa = mock10_qa.all_items()
     elif paper == 8:
         # Authored for the same reason as paper 7: the stock cannot fill another
         # paper without reprinting the first five, which is what the clone gate

@@ -59,7 +59,8 @@ const DATA = ctx.window.ORBIT_MOCK_DATA;
 const BANK = DATA.bank;
 
 const MOCKS = ['indore-exam-05', 'indore-exam-06', 'indore-exam-07',
-  'indore-exam-08', 'indore-exam-09', 'indore-exam-10', 'indore-exam-11'];
+  'indore-exam-08', 'indore-exam-09', 'indore-exam-10', 'indore-exam-11',
+  'indore-exam-12'];
 // The papers a candidate sitting these mocks is rehearsing for. Three, not two:
 // two papers cannot tell a real property from one paper's accident, and 2024 is
 // still the current 90-in-120 shape.

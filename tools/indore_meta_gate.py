@@ -25,7 +25,7 @@ DATA = Path(__file__).resolve().parents[1] / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
 MOCKS = ("indore-exam-05", "indore-exam-06", "indore-exam-07",
          "indore-exam-08", "indore-exam-09", "indore-exam-10",
-         "indore-exam-11")
+         "indore-exam-11", "indore-exam-12")
 
 SECTION_COUNTS = {"qa-sa": 15, "qa-mcq": 30, "varc": 45}
 SECTION_MINUTES = {"qa-sa": 40, "qa-mcq": 40, "varc": 40}

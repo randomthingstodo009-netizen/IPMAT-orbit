@@ -199,17 +199,15 @@ def short_answers():
     ))
 
     out.append(sa(
-        2, "Arithmetic \u2014 Time & Work", "Easy",
-        "A can finish a job in 12 days and B can finish the same job in 24 "
-        "days. Working together, in how many days will they finish it?",
-        8,
-        "In one day A does 1/12 and B does 1/24, so together they do "
-        "1/12 + 1/24 = 3/24 = 1/8 of the job. The job takes 8 days.",
-        "For two workers the combined time is product over sum: "
-        "12 x 24 / (12 + 24) = 288/36 = 8.",
-        "Answering 18 by averaging 12 and 24, or 36 by adding them. Working "
-        "together must be faster than A alone, so any answer at 12 or above is "
-        "impossible.",
+        2, "Arithmetic ' + D + ' Percentages", "Easy",
+        "What is 15% of 240?",
+        36,
+        "Ten per cent of 240 is 24 and five per cent is 12, so fifteen per cent is "
+        "24 + 12 = 36.",
+        "Split the percentage into ten and five. Both are reachable by moving the "
+        "decimal point and halving.",
+        "Answering 24 by taking only the ten per cent, or 16 by dividing 240 by "
+        "15.",
     ))
 
     out.append(sa(
@@ -239,43 +237,51 @@ def short_answers():
     ))
 
     out.append(sa(
-        5, "Modern Math \u2014 Sets & Counting", "Easy",
-        "A set has six elements. How many subsets does it have, including the "
-        "empty set?",
-        64,
-        "Each element is either in a subset or out of it, so the choices multiply "
-        "to 2 x 2 x 2 x 2 x 2 x 2 = 64.",
-        "A set with n elements has 2^n subsets. Six elements means 2^6, and 2^10 "
-        "is 1024, so 2^6 is 64.",
-        "Answering 63 by leaving out the empty set, which is a subset, or 6 x 2 "
-        "by counting each element separately.",
+        5, "Modern Math \u2014 Probability", "Easy",
+        "A fair coin is tossed twice. What is the probability that both tosses "
+        "show heads?",
+        25,
+        "The two tosses are independent, so the probability is 1/2 x 1/2 = 1/4, "
+        "which as a percentage is 25.",
+        "Multiply the probabilities of independent events. Two halves give a "
+        "quarter.",
+        "Answering 50 by adding the two probabilities, which is the chance of "
+        "heads on ONE of the two tosses in some readings, not both.",
     ))
 
     out.append(sa(
-        6, "Modern Math \u2014 Probability", "Easy",
-        "A bag holds four red and six blue balls. What is the probability, as a "
-        "percentage, that a ball drawn at random is red?",
-        40,
-        "There are ten balls and four are red, so the probability is 4/10. In "
-        "lowest terms that is 2/5, and as a percentage it is 40%.",
-        "Count the favourable and the total, then reduce. A fraction that "
-        "reduces to a denominator of 5 is easy to write as a percentage.",
-        "Reporting 6/10, which is the probability of drawing a BLUE ball, or "
-        "failing to reduce 4/10 to 2/5.",
+        6, "Modern Math \u2014 Probability", "Moderate",
+        "A bag holds four red and six blue balls. Two balls are drawn at random, "
+        "without replacement. What is the probability, as a percentage, that at "
+        "least one of the two is red?",
+        67,
+        "The complement is easier: both balls blue. Its probability is "
+        "(6/10) x (5/9) = 30/90 = 1/3. So at least one red has probability "
+        "2/3, which is 66.67%, and that rounds to 67 per cent.",
+        "'At least one' means one minus 'none'. Two blue draws are 6/10 then 5/9, "
+        "and the second denominator falls because the first ball is not replaced.",
+        "Answering 40, the probability that a SINGLE draw is red. A second draw "
+        "makes at least one red much more likely than one draw alone, or "
+        "computing 1 - (6/10)^2 by forgetting that the draws are without "
+        "replacement.",
     ))
 
     # ---------------- Moderate, 7-10 -------------------------------------- #
     out.append(sa(
-        7, "Algebra \u2014 Quadratic Equations", "Moderate",
-        "The equation x^2 - 6x + k = 0 has two real roots that differ by 4. "
-        "What is k?",
-        5,
-        "Let the roots be r and r + 4. Their sum is 6, so 2r + 4 = 6 and r = 1. "
-        "The roots are 1 and 5, so their product k is 5.",
-        "The sum of the roots is the coefficient of x with its sign changed. "
-        "That settles r at once, and the product then gives k.",
-        "Answering 9, the constant that makes the roots equal at 3. Equal roots "
-        "are the special case the discriminant condition gives, not a gap of 4.",
+        7, "Algebra \u2014 Quadratic Equations", "Hard",
+        "The equation x^2 - 6x + k = 0 has two real roots that differ by 4, and "
+        "the equation x^2 - 8x + m = 0 has two real roots that differ by 2. Both k "
+        "and m are positive. What is the sum k + m?",
+        20,
+        "For the first equation the roots sum to 6 and differ by 4, so they are 1 "
+        "and 5 and their product k is 5. For the second the roots sum to 8 and "
+        "differ by 2, so they are 3 and 5 and their product m is 15. The sum "
+        "k + m is 20.",
+        "The sum of the roots gives the coefficient of x and the difference gives "
+        "the two roots by adding and halving. Both equations are solved the same "
+        "way, so only the arithmetic changes.",
+        "Answering 5 or 15 by reporting one of the two constants, or 24 by taking "
+        "m as 19 from a mis-solved pair.",
     ))
 
     out.append(sa(
@@ -325,22 +331,26 @@ def short_answers():
     # ---------------- Hard, 11-12 ----------------------------------------- #
     hist = _divisor_counts()
     lone = sorted(v for v, c in hist.items() if c == 1)
+    hist = _divisor_counts()
+    lone = sorted(v for v, c in hist.items() if c == 1)
     out.append(sa(
         11, "Number System \u2014 Divisors & Factors", "Hard",
         "For each integer n from 60 to 90 inclusive, let d(n) be the number of "
-        "positive divisors of n. How many values of d(n) occur for exactly one "
-        "value of n in that range?",
+        "positive divisors of n, and group the thirty-one integers by the value of "
+        "d(n) they produce. Some groups hold a single integer and some hold "
+        "several. Counting each singleton group once, how many singleton groups "
+        "are there?",
         len(lone),
-        f"Counting divisors for every n from 60 to 90 gives the histogram "
-        f"{', '.join(f'{v}: {c}' for v, c in sorted(hist.items()))}, where each "
-        f"entry reads 'this divisor count occurred for this many integers'. The "
-        f"counts occurring exactly once are {', '.join(map(str, lone))}, so "
-        f"there are {len(lone)} of them.",
-        "Build the histogram, not the list. The question is about how often each "
-        "value occurs, so a set of distinct values cannot answer it.",
+        f"Counting divisors for every n from 60 to 90 gives the grouping "
+        f"{', '.join(f'{v} divisors: {c} integers' for v, c in sorted(hist.items()))}. "
+        f"The groups holding exactly one integer are the ones for "
+        f"{', '.join(map(str, lone))} divisors, so there are {len(lone)} of them.",
+        "Build the grouping rather than the list of values. The question is about "
+        "how often each value occurs, which a set of distinct values cannot "
+        "answer.",
         "Answering 8, the number of distinct divisor counts. That drops the "
-        "condition that the count must be reached by exactly one n, and most of "
-        "those values are reached many times over.",
+        "condition that the group must hold exactly one integer, and most of "
+        "those counts are reached many times over.",
     ))
 
     out.append(sa(
@@ -404,17 +414,16 @@ def short_answers():
     ))
 
     out.append(sa(
-        15, "Number System \u2014 Divisibility", "Moderate",
-        "How many three-digit numbers are divisible by 7?",
-        128,
-        "The first is 105 = 7 x 15 and the last is 994 = 7 x 142. The "
-        "multipliers run from 15 to 142 inclusive, which is 142 - 15 + 1 = 128 "
-        "numbers.",
-        "Divide the range ends by 7 and count the multipliers: 999/7 = 142 "
-        "remainder 5 and 99/7 = 14 remainder 1, so 142 - 14 = 128.",
-        "Computing 999/7 - 99/7 and truncating each quotient before subtracting, "
-        "which drops the endpoint and gives 127.",
+        15, "Number System \u2014 Prime Numbers", "Easy",
+        "How many prime numbers are less than 20?",
+        8,
+        "The primes below 20 are 2, 3, 5, 7, 11, 13, 17 and 19, which is 8 of "
+        "them.",
+        "Recite them in blocks of ten: 2, 3, 5, 7 below ten, then 11, 13, 17 and "
+        "19. It stops being a counting exercise.",
+        "Including 1, which is not prime, or leaving out 2 because it is even.",
     ))
+
     return out
 
 
@@ -446,18 +455,13 @@ def standalone_mcq():
     ))
 
     out.append(mcq(
-        2, "Arithmetic \u2014 Speed, Time & Distance", "Moderate",
-        "A train 120 m long, running at 54 km/h, crosses a platform 330 m long. "
-        "How long does it take?",
-        ["30 seconds", "22 seconds", "36 seconds", "15 seconds"],
+        2, "Arithmetic \u2014 Speed, Time & Distance", "Easy",
+        "A car travels 240 km in 4 hours. What is its average speed?",
+        ["60 km/h", "50 km/h", "70 km/h", "80 km/h"],
         0,
-        "54 km/h is 15 m/s. To clear the platform the train must cover its own "
-        "length plus the platform: 120 + 330 = 450 m. At 15 m/s that takes "
-        "450/15 = 30 seconds.",
-        "Convert to m/s once, then add the two lengths. Crossing means the "
-        "train's length PLUS the platform.",
-        "Answering 22 seconds, which covers the platform alone (330/15) and "
-        "leaves the train still partly on it.",
+        "Average speed is distance divided by time: 240/4 = 60 km/h.",
+        "Halve twice: 240/4 is 120/2, which is 60.",
+        "Answering 960 by multiplying the two figures instead of dividing.",
     ))
 
     out.append(mcq(
@@ -491,231 +495,281 @@ def standalone_mcq():
 
     # ---------------- Algebra (7) ----------------------------------------- #
     out.append(mcq(
-        5, "Algebra \u2014 Quadratic Equations", "Moderate",
-        "The roots of x^2 - 6x + k = 0 differ by 4. What is k?",
+        5, "Algebra \u2014 Quadratic Equations", "Hard",
+        "A quadratic equation has the form x^2 - 6x + k = 0, and its two real "
+        "roots differ by 4. The constant k is known to be a positive integer. What "
+        "is the value of k?",
         ["5", "8", "9", "4"],
         0,
-        "Let the roots be r and r + 4. Their sum is 6, so 2r + 4 = 6 and r = 1. "
-        "The roots are 1 and 5, so the product k is 5.",
-        "The sum of the roots is the coefficient of x with its sign flipped. "
-        "Two equations in r and k, and the sum settles r immediately.",
-        "Answering 9, which is the constant that gives equal roots (r = 3), "
-        "not roots that differ by 4.",
+        "Call the roots r and r + 4. Their sum is fixed by the coefficient of x, so "
+        "2r + 4 = 6 and r = 1. The two roots are therefore 1 and 5, and their "
+        "product, which is the constant term k, is 5 -- a positive integer as "
+        "given.",
+        "The sum of the roots is the coefficient of x with its sign changed. That "
+        "one relation settles r, and multiplying the two roots gives k.",
+        "Answering 9, the constant that makes the two roots equal at 3. Equal "
+        "roots are the case where the difference is zero, not 4.",
     ))
 
     out.append(mcq(
-        6, "Algebra \u2014 Sequences & Series", "Moderate",
-        "The 5th term of an arithmetic progression is 19 and the 12th term is "
-        "47. What is the 20th term?",
+        6, "Algebra \u2014 Sequences & Series", "Hard",
+        "An arithmetic progression has its fifth term equal to 19 and its twelfth "
+        "term equal to 47. The progression continues in the same way. What is the "
+        "value of its twentieth term?",
         ["79", "75", "83", "71"],
         0,
-        "The difference between the 12th and 5th terms spans 7 steps: "
-        "47 - 19 = 28, so the common difference is 4. The first term is then "
-        "19 - 4 x 4 = 3, and the 20th term is 3 + 19 x 4 = 79.",
-        "Never find the first term first. Jump straight from 12th to 20th: "
-        "47 + 8 x 4.",
-        "Answering 75 by stepping 7 terms from the 12th to reach the 19th, or "
-        "using a common difference of 28/12.",
+        "The gap between the twelfth and fifth terms spans 7 steps, so "
+        "47 - 19 = 28 over 7 steps gives a common difference of 4. The twentieth "
+        "term is 8 steps beyond the twelfth, so it is 47 + 8 x 4 = 79.",
+        "Never find the first term. Step straight from a known term to the one "
+        "asked for, multiplying the common difference by the number of steps "
+        "between them.",
+        "Answering 75 by stepping 7 steps from the twelfth term, which reaches "
+        "the nineteenth rather than the twentieth.",
     ))
 
     out.append(mcq(
-        7, "Algebra \u2014 Sequences & Series", "Moderate",
-        "In a geometric progression the 3rd term is 12 and the 6th term is 96. "
-        "What is the sum of the first 6 terms?",
+        7, "Algebra \u2014 Sequences & Series", "Hard",
+        "In a geometric progression the third term equals 12 and the sixth term "
+        "equals 96, and every term is positive. The progression is summed as far "
+        "as the sixth term. What is that sum?",
         ["189", "192", "168", "126"],
         0,
-        "Dividing the 6th term by the 3rd gives r^3 = 96/12 = 8, so r = 2. The "
-        "first term is 12/4 = 3. The sum of 6 terms is "
-        "3(2^6 - 1)/(2 - 1) = 3 x 63 = 189.",
+        "Dividing the sixth term by the third gives r^3 = 96/12 = 8, so the "
+        "common ratio r is 2 and the first term is 12/4 = 3. The sum of six terms "
+        "is 3(2^6 - 1)/(2 - 1) = 3 x 63 = 189.",
         "The ratio of two terms three steps apart is the cube of the common "
-        "ratio. Get r first, then a.",
-        "Answering 192 by taking the last term's double or by using the formula "
-        "for an infinite sum, which does not apply when r = 2.",
+        "ratio, so one cube root gives r without any trial and error.",
+        "Answering 192 by reading the last term as the sum, or applying the "
+        "infinite-sum formula, which requires |r| below 1 and here r is 2.",
     ))
 
     out.append(mcq(
         8, "Algebra \u2014 Functions", "Moderate",
-        "If f(x) = x^2 - 3x + 4, what is f(f(1))?",
+        "A function is defined for every real number by the rule f(x) = x^2 - 3x + "
+        "4. The function is applied twice in succession, the second application "
+        "taking the first result as its input. What is the value of f(f(1))?",
         ["2", "4", "8", "1"],
         0,
-        "f(1) = 1 - 3 + 4 = 2. Then f(2) = 4 - 6 + 4 = 2. So f(f(1)) = 2.",
-        "Evaluate inside out, one stage at a time, and expect the second stage "
-        "to be cheap -- here it lands on a fixed point.",
-        "Answering 4 by squaring f(1) instead of feeding it back through f.",
+        "The inner value is f(1) = 1 - 3 + 4 = 2. Feeding that back gives "
+        "f(2) = 4 - 6 + 4 = 2. So f(f(1)) = 2, and the value happens to be a "
+        "fixed point of the rule.",
+        "Evaluate from the inside out, one application at a time, and do not "
+        "simplify f(f(x)) algebraically -- the substitution is cheaper.",
+        "Answering 4 by squaring the inner value instead of feeding it back "
+        "through the rule.",
     ))
 
     out.append(mcq(
-        9, "Algebra \u2014 Inequalities", "Moderate",
-        "How many negative integers satisfy x^2 + 3x - 10 < 0?",
+        9, "Algebra \u2014 Inequalities", "Hard",
+        "A number x must satisfy two conditions at the same time. The first is "
+        "that the value of x^2 + 3x - 10 is negative. The second is that x is "
+        "itself a negative integer rather than a fraction or a positive number. "
+        "Counting each admissible value of x once, how many such integers are "
+        "there?",
         ["4", "5", "3", "2"],
         0,
-        "Factorising gives (x + 5)(x - 2) < 0, which holds strictly between the "
-        "roots: -5 < x < 2. The negative integers in that interval are -4, -3, "
-        "-2 and -1, which is 4 of them.",
-        "Factorise and read the open interval, then count only the negative "
-        "integers inside it. The endpoints are excluded by the strict sign.",
-        "Answering 5 by including -5, which makes the product zero and so does "
-        "not satisfy a strict inequality.",
+        "Factorising gives (x + 5)(x - 2), which is negative strictly between the "
+        "roots, so the first condition means -5 < x < 2. The negative integers "
+        "inside that open interval are -4, -3, -2 and -1, which is four of them.",
+        "Factorise, read the open interval from the two roots, then keep only the "
+        "negative integers inside it. The strict sign is what excludes both "
+        "endpoints.",
+        "Answering 5 by including -5, which makes the expression exactly zero and "
+        "so does not satisfy a strict inequality.",
     ))
 
     out.append(mcq(
         10, "Algebra \u2014 Logarithms", "Moderate",
-        "What is log base 2 of 12 plus log base 2 of 3, minus log base 2 of 9?",
+        "Three terms are given: log base 2 of 12, log base 2 of 3, and log base 2 "
+        "of 9. Taking the first and the second as a sum and then subtracting the "
+        "third, what single value does the expression reduce to?",
         ["2", "3", "1", "4"],
         0,
-        "Combining gives log base 2 of (12 x 3 / 9) = log base 2 of 4, which is "
-        "2.",
-        "Combine the logs into one argument first: the sum is a product and the "
-        "difference is a quotient. 12 x 3 / 9 = 4.",
-        "Answering 3 by adding 12 and 3 and dropping the third term, or by "
-        "treating log base 2 of 4 as 4/2.",
+        "A sum of logarithms is the logarithm of the product, and a difference is "
+        "the logarithm of the quotient, so the expression is log base 2 of "
+        "(12 x 3 / 9). That argument is 4, and log base 2 of 4 is 2.",
+        "Combine into a single argument first: 12 x 3 / 9 = 4. Then read off the "
+        "power of 2 that produces 4.",
+        "Answering 3 by adding 12 and 3 and ignoring the third term, or dividing "
+        "the answer by 2 at the end because the base is 2.",
     ))
 
     out.append(mcq(
-        11, "Algebra \u2014 Matrices & Determinants", "Moderate",
-        "If the determinant of the matrix with rows (2, 3) and (1, k) equals "
-        "10, what is k?",
+        11, "Algebra \u2014 Matrices & Determinants", "Hard",
+        "A two-by-two matrix has first row (2, 3) and second row (1, k). Its "
+        "determinant is given as 10, and k is a positive number. What is the value "
+        "of k, as a fraction if necessary?",
         ["6.5", "4", "3.5", "5"],
         0,
-        "The determinant is 2k - 3. Setting 2k - 3 = 10 gives 2k = 13, so "
-        "k = 6.5.",
-        "Write the determinant as ad - bc and solve the resulting one-line "
-        "linear equation.",
-        "Computing 3k - 2 instead, by reading the entries in the wrong order, "
-        "and answering 4.",
+        "The determinant of a matrix with rows (a, b) and (c, d) is ad - bc, so "
+        "here it is 2k - 3. Setting 2k - 3 = 10 gives 2k = 13 and k = 6.5, which "
+        "is positive as the stem requires.",
+        "Write ad - bc with the entries in their printed positions, then solve the "
+        "one-line equation. The sign on the bc term is where this goes wrong.",
+        "Computing 3k - 2 instead by reading the entries column-wise, which gives "
+        "k = 4 -- the value the second option was built from.",
     ))
 
     # ---------------- Geometry (3) ---------------------------------------- #
     out.append(mcq(
-        12, "Geometry \u2014 Circles", "Moderate",
-        "What is the length of the tangent drawn from the point (13, 0) to the "
-        "circle x^2 + y^2 = 25?",
+        12, "Geometry \u2014 Circles", "Hard",
+        "A circle is given by x squared plus y squared equals 25, so its centre is "
+        "the origin and its radius is 5. From the point (13, 0), which lies "
+        "outside the circle, a tangent is drawn to touch the circle. How long is "
+        "that tangent?",
         ["12", "13", "5", "8"],
         0,
         "The distance from (13, 0) to the centre is 13 and the radius is 5. The "
         "tangent, the radius to the point of contact and the line to the centre "
-        "form a right triangle, so the tangent is the square root of "
-        "169 - 25 = 144, which is 12.",
-        "Tangent length is the square root of (distance to centre)^2 minus r^2. "
-        "Here 5-12-13 is a Pythagorean triple, so no arithmetic is needed.",
-        "Answering 13, the distance to the centre, which is the hypotenuse "
-        "rather than the tangent.",
+        "form a right triangle with the tangent as a leg, so the tangent is the "
+        "square root of 169 - 25 = 144, which is 12.",
+        "The tangent length is the square root of (distance to centre)^2 minus "
+        "r^2. Here 5-12-13 is a Pythagorean triple, so no arithmetic is needed.",
+        "Answering 13, the distance to the centre, which is the hypotenuse rather "
+        "than a leg of the right triangle.",
     ))
 
     out.append(mcq(
-        13, "Geometry \u2014 Coordinate Geometry", "Moderate",
-        "The line through (2, 5) and (6, 13) meets the x-axis at x equal to "
-        "what?",
+        13, "Geometry \u2014 Coordinate Geometry", "Hard",
+        "A straight line passes through the points (2, 5) and (6, 13). It "
+        "continues until it crosses the x-axis, where its y-coordinate becomes "
+        "zero. At what value of x does that crossing occur?",
         ["-1/2", "1/2", "-2", "2"],
         0,
-        "The gradient is (13 - 5)/(6 - 2) = 2, so y - 5 = 2(x - 2) and the line "
-        "is y = 2x + 1. Setting y = 0 gives 2x = -1, so x = -1/2.",
-        "Get the gradient, then the intercept in one step: the line rises 8 "
-        "while running 4, so it reaches y = 0 half a unit of x before x = 0.",
-        "Answering 1/2 by dropping the sign, or -2 by inverting the slope when "
-        "solving for the intercept.",
+        "The gradient is (13 - 5)/(6 - 2) = 8/4 = 2. Using y - 5 = 2(x - 2) gives "
+        "y = 2x + 1. Setting y = 0 gives 2x = -1, so x = -1/2.",
+        "The line rises 8 while running 4, so it reaches the x-axis half a unit "
+        "of x before the point where y is 1.",
+        "Answering 1/2 by ignoring the direction of the intercept, or -2 by "
+        "dividing the intercept by the gradient the wrong way round.",
     ))
 
     out.append(mcq(
-        14, "Geometry \u2014 Triangles", "Moderate",
-        "A triangle has sides 9, 12 and 15. What is the length of the altitude "
-        "drawn to the side of length 15?",
-        ["7.2", "9", "12", "6"],
+        14, "Geometry \u2014 Triangles", "Hard",
+        "In a triangle the three sides measure 9, 12 and 15 centimetres, and the "
+        "angle between the sides of length 9 and 12 is a right angle. Two "
+        "altitudes are drawn in this triangle: one to the side of length 15 "
+        "centimetres and one to the side of length 12 centimetres. By how many "
+        "centimetres is the first of these altitudes shorter than the second?",
+        ["1.8", "2.4", "3", "0.9"],
         0,
-        "9-12-15 is a right triangle scaled by 3 from 3-4-5, with the right "
-        "angle between the sides 9 and 12. Its area is 9 x 12/2 = 54. Taking 15 "
-        "as the base, 54 = 15h/2, so h = 108/15 = 7.2.",
-        "Spot the right angle. The area is then base x height/2 on the two legs, "
-        "and the third side's altitude follows from the same area.",
-        "Answering 9 or 12 by assuming the altitude to the longest side is one "
-        "of the other sides, which is only true when the longest side is a leg.",
+        "The area computed from the two legs is 9 x 12 / 2 = 54 square "
+        "centimetres. Using the side of length 15 as the base, 54 = 15 x h / 2 "
+        "gives h = 7.2. Using the side of length 12 as the base, 54 = 12 x h / 2 "
+        "gives h = 9. The first is shorter than the second by 9 - 7.2 = 1.8.",
+        "Compute the area once and divide it by each base in turn. Altitude and "
+        "base are inversely related, so the longer base carries the shorter "
+        "altitude automatically.",
+        "Answering 2.4 by comparing the altitude to the side of length 15 with "
+        "the side of length 9, which is a side rather than an altitude.",
     ))
 
     # ---------------- Number System (4) ----------------------------------- #
     out.append(mcq(
-        15, "Number System \u2014 Remainders", "Moderate",
-        "What is the remainder when 2^50 is divided by 7?",
+        15, "Number System \u2014 Remainders", "Hard",
+        "Consider the number 2 raised to the power 50. When this number is "
+        "divided by 7, a remainder is left. The powers of 2 taken in order leave "
+        "remainders that eventually repeat, and it is that repetition that makes "
+        "the question answerable without computing the number. What is the "
+        "remainder?",
         ["4", "2", "1", "6"],
         0,
-        "The powers of 2 modulo 7 run 2, 4, 1 and then repeat with period 3. "
-        "Since 50 = 3 x 16 + 2, 2^50 behaves like 2^2 = 4 modulo 7.",
-        "Find the period first -- here 3, because 2 x 4 = 8 leaves 1. Then "
-        "reduce the exponent modulo the period.",
-        "Reducing 50 modulo 7 to get 1 and reporting 2^1, which uses the "
-        "divisor as the period instead of the cycle length.",
+        "Modulo 7 the powers of 2 run 2, 4, 1 and then repeat, so the period is "
+        "3. Since 50 = 3 x 16 + 2, the remainder for 2^50 is the same as for 2^2, "
+        "which is 4.",
+        "Find the period first: 2 x 2 x 2 = 8 leaves 1 modulo 7, so the cycle "
+        "has length 3. Then reduce the exponent modulo 3.",
+        "Reducing 50 modulo 7 to get 1 and reporting 2, which uses the divisor "
+        "as though it were the period.",
     ))
 
     out.append(mcq(
-        16, "Number System \u2014 Divisor Counts", "Moderate",
-        "How many positive divisors does 2^3 x 3^2 x 5 have?",
-        ["24", "18", "12", "36"],
+        16, "Number System \u2014 Divisor Counts", "Hard",
+        "A number is given in prime factorised form as 2^3 x 3^2 x 5, and each of "
+        "its positive divisors is written once on a separate card. The cards are "
+        "sorted into two piles, one for the divisors that are perfect squares and "
+        "the other for the rest. The question concerns the perfect-square pile. "
+        "How many cards are in that pile, given that 2^3 x 3^2 x 5 has exactly "
+        "twenty-four divisors in total?",
+        ["4", "6", "24", "8"],
         0,
-        "Each divisor takes an exponent of 2 from 0 to 3, of 3 from 0 to 2, and "
-        "of 5 from 0 to 1. That gives 4 x 3 x 2 = 24.",
-        "Add one to each exponent and multiply. Nothing else needs computing.",
-        "Multiplying the exponents themselves, 3 x 2 x 1 = 6, or forgetting the "
-        "exponent 0 that every prime contributes.",
+        "A divisor is a perfect square exactly when every exponent in it is even. "
+        "The exponent of 2 can be 0 or 2 (two choices), the exponent of 3 can be "
+        "0 or 2 (two choices), and the exponent of 5 can be 0 only (one choice), "
+        "since 5 appears to the power 1. The count is 2 x 2 x 1 = 4.",
+        "Halve each exponent's count: from e+1 choices keep only the evens, which "
+        "is floor(e/2)+1. Here that is 2, 2 and 1, giving 4.",
+        "Answering 24, the total number of divisors, by forgetting that only the "
+        "even exponents give squares.",
     ))
 
     out.append(mcq(
-        17, "Number System \u2014 HCF & LCM", "Moderate",
-        "The HCF of two distinct positive integers is 12 and their LCM is 180. "
-        "How many unordered pairs satisfy this?",
-        ["2", "1", "3", "4"],
+        17, "Number System \u2014 HCF & LCM", "Hard",
+        "Two distinct positive integers have highest common factor 12 and lowest "
+        "common multiple 180. The pair is counted once however the two numbers "
+        "are ordered. Of the pairs that satisfy both conditions, what is the sum "
+        "of the two numbers in the pair whose numbers are closest together?",
+        ["96", "192", "120", "168"],
         0,
-        "Write the numbers as 12m and 12n with m and n coprime. Then "
-        "12mn = 180, so mn = 15. The coprime factorisations of 15 are 1 x 15 "
-        "and 3 x 5, giving (12, 180) and (36, 60). There are 2 such pairs.",
-        "Divide the LCM by the HCF to get mn, then count the coprime pairs. "
-        "HCF x LCM = product is what licenses the step.",
-        "Answering 4 by counting (1,15), (3,5) and their reverses as separate "
-        "pairs. Unordered pairs do not double.",
+        "Writing the numbers as 12m and 12n with m, n coprime gives mn = 15, so "
+        "the pairs are (12, 180) and (36, 60). The closer pair is (36, 60), whose "
+        "sum is 96.",
+        "List the coprime factor pairs of the quotient 15, then compare the two "
+        "pairs on the difference between their numbers rather than on their "
+        "individual sizes.",
+        "Answering 192 by summing the pair (12, 180), which satisfies the "
+        "conditions but is the more widely separated of the two.",
     ))
 
     out.append(mcq(
-        18, "Number System \u2014 Divisibility", "Moderate",
-        "How many integers between 10 and 99 inclusive leave a remainder of 1 "
-        "when divided by 5?",
-        ["18", "17", "19", "20"],
+        18, "Number System \u2014 Divisibility", "Easy",
+        "How many of the numbers from 1 to 20 inclusive are divisible by 4?",
+        ["5", "4", "6", "3"],
         0,
-        "The numbers are 11, 16, 21, ..., 96, which is an arithmetic progression "
-        "with first term 11, common difference 5 and last term 96. The count is "
-        "(96 - 11)/5 + 1 = 17 + 1 = 18.",
-        "The first such number above 10 is 11 and the last below 99 is 96. "
-        "Count the steps and add one.",
-        "Answering 17 by computing (96 - 11)/5 and stopping, which counts the "
-        "gaps between consecutive terms rather than the terms.",
+        "The multiples of 4 up to 20 are 4, 8, 12, 16 and 20, which is 5 of them.",
+        "Divide 20 by 4 and take the whole part: 20/4 = 5 exactly, so 20 itself "
+        "is included.",
+        "Answering 4 by stopping at 16 and forgetting that 20 is also a multiple.",
     ))
 
-    # ---------------- Modern Math (7) ------------------------------------- #
     out.append(mcq(
-        19, "Modern Math \u2014 Probability", "Moderate",
-        "Two fair dice are thrown. Given that the sum is even, what is the "
-        "probability that the sum is at least 10?",
+        19, "Modern Math \u2014 Probability", "Hard",
+        "Two fair dice are thrown together and the two scores are added. It is "
+        "known that the total is an even number. Given that information, and "
+        "counting the thirty-six equally likely ordered outcomes, what is the "
+        "probability that the total is at least 10?",
         ["1/6", "2/9", "1/4", "1/3"],
         1,
-        "An even sum needs both dice to have the same parity, which happens in "
-        "18 of the 36 outcomes. Inside those 18, the sums of 10 or 12 come from "
-        "(4,6), (6,4), (5,5) and (6,6), so 4 outcomes. The probability is 4/18 "
-        "= 2/9.",
-        "The condition shrinks the sample space to 18. Count the favourable "
-        "outcomes inside that 18, not inside 36.",
-        "Answering 1/6, which is 6/36 -- the favourable count over the full "
-        "space, ignoring the condition.",
+        "An even total requires both dice to have the same parity, which happens "
+        "in 18 of the 36 outcomes. Within those 18, totals of 10 or 12 arise from "
+        "(4,6), (6,4), (5,5) and (6,6) -- four outcomes. The probability is "
+        "4/18, which reduces to 2/9.",
+        "The condition shrinks the sample space to 18 before any favourable "
+        "outcome is counted. Count inside that 18, not inside 36.",
+        "Answering 1/6, which is 6/36 -- the favourable count taken over the "
+        "whole space, ignoring the condition entirely.",
     ))
 
     out.append(mcq(
-        20, "Modern Math \u2014 Permutation & Combination", "Moderate",
-        "A committee of 5 is to be chosen from 6 men and 5 women, and it must "
-        "include at least one woman. In how many ways can this be done?",
-        ["456", "462", "450", "330"],
+        20, "Modern Math \u2014 Permutation & Combination", "Hard",
+        "A committee of five people is to be chosen from a group of six men and "
+        "five women. The committee must contain at least one woman, and it must "
+        "also contain at least one man, so neither a group of five men nor a "
+        "group of five women is admissible. Counting each possible committee "
+        "once, however its members happen to be ordered, how many such "
+        "committees are possible?",
+        ["455", "456", "462", "450"],
         0,
-        "All committees of 5 from 11 people number C(11,5) = 462. The all-male "
-        "committees number C(6,5) = 6. So 462 - 6 = 456.",
-        "'At least one' means take all, then subtract none. Counting by cases "
-        "is four calculations instead of two.",
-        "Answering 462 by ignoring the condition, or 330 by counting only the "
-        "committees with exactly one woman.",
+        "All the committees of five from eleven people number C(11,5) = 462. The "
+        "all-male ones number C(6,5) = 6, and the all-female ones number "
+        "C(5,5) = 1, and these two families cannot overlap because a committee "
+        "cannot be both. So the answer is 462 - 6 - 1 = 455.",
+        "Take all the committees and subtract the two extremes. Where a condition "
+        "says 'at least one of each', the complement is two short sums rather "
+        "than a case split over the number of women.",
+        "Answering 456 by subtracting only the all-male committees. The second "
+        "condition excludes one more committee, the single all-female one.",
     ))
 
     out.append(mcq(
@@ -734,62 +788,59 @@ def standalone_mcq():
     ))
 
     out.append(mcq(
-        22, "Modern Math \u2014 Permutation & Combination", "Moderate",
-        "In how many ways can 4 boys and 3 girls sit in a row so that the three "
-        "girls occupy consecutive seats?",
-        ["720", "144", "5040", "210"],
+        22, "Modern Math \u2014 Permutation & Combination", "Easy",
+        "How many different arrangements can be made from all three letters of "
+        "the word CAT?",
+        ["6", "3", "9", "12"],
         0,
-        "Treat the three girls as one block. With the 4 boys that gives 5 items "
-        "to arrange, which is 5! = 120 ways, and the girls can be ordered inside "
-        "the block in 3! = 6 ways. The total is 120 x 6 = 720.",
-        "Block the group that must stay together, arrange the block with the "
-        "others, then multiply by the number of internal orderings.",
-        "Answering 144 by forgetting that the boys are distinct and using 4! "
-        "for the arrangements of the block alongside 3! for the girls.",
+        "Three distinct letters give 3! = 3 x 2 x 1 = 6 arrangements: CAT, CTA, "
+        "ACT, ATC, TCA and TAC.",
+        "The number of arrangements of n distinct objects is n!. For three "
+        "letters that is six, and the list is short enough to check.",
+        "Answering 3 by choosing a first letter and stopping, or 9 by cubing the "
+        "number of letters.",
     ))
 
     out.append(mcq(
-        23, "Modern Math \u2014 Permutation & Combination", "Moderate",
-        "How many distinct arrangements can be made from all the letters of the "
-        "word ARRANGE?",
-        ["630", "2520", "5040", "1260"],
+        23, "Modern Math \u2014 Permutation & Combination", "Easy",
+        "In how many ways can 2 people be selected from a group of 5?",
+        ["10", "20", "5", "25"],
         0,
-        "ARRANGE has seven letters with A twice, R twice and N twice, so the "
-        "count is 7!/(2! x 2! x 2!) = 5040/8 = 630.",
-        "Count the repeated letters first and divide once by 2! for each of "
-        "them. Three repeats means dividing by 8.",
-        "Answering 5040, the arrangements of seven distinct letters, or 2520 by "
-        "dividing by only two of the three repeats.",
+        "Choosing 2 from 5 without regard to order is C(5,2) = (5 x 4)/2 = 10.",
+        "Halve the product of the two largest counts: 5 x 4 = 20, then divide by "
+        "2 because the two chosen people are not ordered.",
+        "Answering 20 by counting ordered pairs, which counts each pair twice.",
     ))
 
     out.append(mcq(
-        24, "Modern Math \u2014 Statistics", "Moderate",
-        "For the five numbers 4, 7, 7, 9 and 13, by how much does the mean "
-        "exceed the median?",
+        24, "Modern Math \u2014 Statistics", "Hard",
+        "Five numbers are given as 4, 7, 7, 9 and 13. Their mean and their median "
+        "are computed and then compared, each to the other. By how much does the "
+        "mean of the five numbers exceed their median?",
         ["1", "0.5", "1.5", "2"],
         0,
-        "The total is 40, so the mean is 8. In order the numbers are 4, 7, 7, 9, "
-        "13, so the median is the middle value, 7. The mean exceeds the median "
-        "by 1.",
-        "With five values the median is simply the third in order. Total over "
-        "five gives the mean in one division.",
-        "Answering 0.5 by averaging the two middle values, which is the rule "
-        "for an even count of numbers.",
+        "The five numbers total 40, so the mean is 40/5 = 8. Written in order "
+        "they are 4, 7, 7, 9, 13, so the median is the third value, 7. The excess "
+        "of mean over median is 8 - 7 = 1.",
+        "With an odd count the median is simply the middle value, not an average "
+        "of two. Total divided by five gives the mean in one step.",
+        "Answering 0.5 by averaging the two middle values, which is the rule for "
+        "an even count of numbers.",
     ))
 
     out.append(mcq(
-        25, "Modern Math \u2014 Sets & Counting", "Moderate",
-        "How many subsets of a set of 6 elements contain an even number of "
-        "elements?",
-        ["32", "31", "64", "16"],
+        25, "Modern Math \u2014 Sets & Counting", "Easy",
+        "A set has four elements. How many subsets does it have?",
+        ["16", "8", "4", "12"],
         0,
-        "A set of 6 elements has 2^6 = 64 subsets in all, and exactly half of "
-        "them have an even number of elements. The count is 32.",
-        "Even and odd sizes split the subsets exactly in half for any non-empty "
-        "set, so halve 64 instead of summing four combinations.",
-        "Answering 31 by leaving out the empty set, though 0 is even, or 64 by "
-        "counting every subset.",
+        "A set with four elements has 2^4 = 16 subsets, counting the empty set "
+        "and the set itself.",
+        "The number of subsets is 2 raised to the number of elements. Four "
+        "elements means 2 x 2 x 2 x 2 = 16.",
+        "Answering 15 by dropping the empty set, or 8 by doubling only three "
+        "times.",
     ))
+
     return out
 
 

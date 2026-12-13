@@ -42,7 +42,7 @@ DATA = ROOT / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
 
 PAPERS = ["indore-exam-05", "indore-exam-06", "indore-exam-07", "indore-exam-08",
-          "indore-exam-09", "indore-exam-10"]
+          "indore-exam-09", "indore-exam-10", "indore-exam-11", "indore-exam-12"]
 # (section key, ceiling on the mean number of shared templates per paper pair)
 CEILINGS = {"qa-sa": 8.0, "qa-mcq": 24.0, "varc": 0.0}
 
