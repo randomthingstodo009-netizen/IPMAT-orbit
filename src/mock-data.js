@@ -120890,7 +120890,48 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Multiply across each row before comparing; the city with the most parcels is not automatically the biggest earner.",
       "trap": "Reporting Pune's revenue itself, 2,880,000, or the smallest city's, rather than the gap between the two.",
-      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
+      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "City",
+            "Parcels handled",
+            "Revenue per parcel (Rs)"
+          ],
+          "rows": [
+            [
+              "Pune",
+              "48000",
+              "60"
+            ],
+            [
+              "Indore",
+              "32000",
+              "45"
+            ],
+            [
+              "Surat",
+              "38000",
+              "72"
+            ],
+            [
+              "Nagpur",
+              "24000",
+              "80"
+            ],
+            [
+              "Bhopal",
+              "16000",
+              "30"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: City, Parcels handled, Revenue per parcel (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
+        },
+        "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
+      }
     },
     "sec-qa-m7-q02": {
       "id": "sec-qa-m7-q02",
@@ -120912,7 +120953,48 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "One row over the column total, rounded once at the end.",
       "trap": "Dividing by the parcels total instead of the revenue total, or reporting the unrounded figure as though it were the round number.",
-      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
+      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "City",
+            "Parcels handled",
+            "Revenue per parcel (Rs)"
+          ],
+          "rows": [
+            [
+              "Pune",
+              "48000",
+              "60"
+            ],
+            [
+              "Indore",
+              "32000",
+              "45"
+            ],
+            [
+              "Surat",
+              "38000",
+              "72"
+            ],
+            [
+              "Nagpur",
+              "24000",
+              "80"
+            ],
+            [
+              "Bhopal",
+              "16000",
+              "30"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: City, Parcels handled, Revenue per parcel (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
+        },
+        "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
+      }
     },
     "sec-qa-m7-q03": {
       "id": "sec-qa-m7-q03",
@@ -120934,7 +121016,48 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Compare each printed rate against the threshold; no arithmetic is needed beyond the comparison.",
       "trap": "Reading the parcels column, which is the larger number in each row and answers a different question.",
-      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
+      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "City",
+            "Parcels handled",
+            "Revenue per parcel (Rs)"
+          ],
+          "rows": [
+            [
+              "Pune",
+              "48000",
+              "60"
+            ],
+            [
+              "Indore",
+              "32000",
+              "45"
+            ],
+            [
+              "Surat",
+              "38000",
+              "72"
+            ],
+            [
+              "Nagpur",
+              "24000",
+              "80"
+            ],
+            [
+              "Bhopal",
+              "16000",
+              "30"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: City, Parcels handled, Revenue per parcel (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
+        },
+        "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
+      }
     },
     "sec-qa-m7-q04": {
       "id": "sec-qa-m7-q04",
@@ -120956,7 +121079,48 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Read the two extreme rates off the second column and subtract.",
       "trap": "Reporting the highest rate, 80, rather than the gap between the extremes.",
-      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
+      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "City",
+            "Parcels handled",
+            "Revenue per parcel (Rs)"
+          ],
+          "rows": [
+            [
+              "Pune",
+              "48000",
+              "60"
+            ],
+            [
+              "Indore",
+              "32000",
+              "45"
+            ],
+            [
+              "Surat",
+              "38000",
+              "72"
+            ],
+            [
+              "Nagpur",
+              "24000",
+              "80"
+            ],
+            [
+              "Bhopal",
+              "16000",
+              "30"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: City, Parcels handled, Revenue per parcel (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
+        },
+        "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
+      }
     },
     "sec-qa-m7-q05": {
       "id": "sec-qa-m7-q05",
@@ -120978,7 +121142,48 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Both numerator and denominator move, but a small participant can double its share while barely moving the total.",
       "trap": "Assuming the share is unchanged because the denominator grows too, or assuming it triples by confusing the parcels with the revenue.",
-      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
+      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "City",
+            "Parcels handled",
+            "Revenue per parcel (Rs)"
+          ],
+          "rows": [
+            [
+              "Pune",
+              "48000",
+              "60"
+            ],
+            [
+              "Indore",
+              "32000",
+              "45"
+            ],
+            [
+              "Surat",
+              "38000",
+              "72"
+            ],
+            [
+              "Nagpur",
+              "24000",
+              "80"
+            ],
+            [
+              "Bhopal",
+              "16000",
+              "30"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: City, Parcels handled, Revenue per parcel (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
+        },
+        "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
+      }
     },
     "sec-qa-m7-q06": {
       "id": "sec-qa-m7-q06",
@@ -121525,7 +121730,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Multiply across each row first; the depot holding the most litres is not automatically the one holding the most value.",
       "trap": "Reporting Depot B's value itself, 211,200, or the least valuable depot's, rather than the difference between them.",
-      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
+      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Depot",
+            "Litres held",
+            "Purchase price per litre (Rs)",
+            "Litres issued"
+          ],
+          "rows": [
+            [
+              "Depot A",
+              "1800",
+              "92",
+              "240"
+            ],
+            [
+              "Depot B",
+              "2400",
+              "88",
+              "310"
+            ],
+            [
+              "Depot C",
+              "1200",
+              "95",
+              "180"
+            ],
+            [
+              "Depot D",
+              "2000",
+              "84",
+              "420"
+            ],
+            [
+              "Depot E",
+              "1600",
+              "90",
+              "150"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Depot, Litres held, Purchase price per litre (Rs), Litres issued. Every number in it is the one the question paper prints.",
+          "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
+        },
+        "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
+      }
     },
     "sec-qa-m8-q02": {
       "id": "sec-qa-m8-q02",
@@ -121547,7 +121799,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "One row over the column total, rounded once at the end.",
       "trap": "Dividing by the litres total instead of the value total, which mixes a volume with a value.",
-      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
+      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Depot",
+            "Litres held",
+            "Purchase price per litre (Rs)",
+            "Litres issued"
+          ],
+          "rows": [
+            [
+              "Depot A",
+              "1800",
+              "92",
+              "240"
+            ],
+            [
+              "Depot B",
+              "2400",
+              "88",
+              "310"
+            ],
+            [
+              "Depot C",
+              "1200",
+              "95",
+              "180"
+            ],
+            [
+              "Depot D",
+              "2000",
+              "84",
+              "420"
+            ],
+            [
+              "Depot E",
+              "1600",
+              "90",
+              "150"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Depot, Litres held, Purchase price per litre (Rs), Litres issued. Every number in it is the one the question paper prints.",
+          "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
+        },
+        "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
+      }
     },
     "sec-qa-m8-q03": {
       "id": "sec-qa-m8-q03",
@@ -121569,7 +121868,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Divide a depot's issues by its own holding; the biggest issue in litres need not be the biggest fraction.",
       "trap": "Reading the litres issued column, where Depot D's 420 is indeed the largest, and reporting that number as a percentage of nothing in particular.",
-      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
+      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Depot",
+            "Litres held",
+            "Purchase price per litre (Rs)",
+            "Litres issued"
+          ],
+          "rows": [
+            [
+              "Depot A",
+              "1800",
+              "92",
+              "240"
+            ],
+            [
+              "Depot B",
+              "2400",
+              "88",
+              "310"
+            ],
+            [
+              "Depot C",
+              "1200",
+              "95",
+              "180"
+            ],
+            [
+              "Depot D",
+              "2000",
+              "84",
+              "420"
+            ],
+            [
+              "Depot E",
+              "1600",
+              "90",
+              "150"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Depot, Litres held, Purchase price per litre (Rs), Litres issued. Every number in it is the one the question paper prints.",
+          "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
+        },
+        "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
+      }
     },
     "sec-qa-m8-q04": {
       "id": "sec-qa-m8-q04",
@@ -121591,7 +121937,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Each depot's issue is priced at its own rate, so the column has to be multiplied row by row before it is summed.",
       "trap": "Pricing every litre at one rate, or reporting the whole holding's value 802,800 instead of the issued part.",
-      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
+      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Depot",
+            "Litres held",
+            "Purchase price per litre (Rs)",
+            "Litres issued"
+          ],
+          "rows": [
+            [
+              "Depot A",
+              "1800",
+              "92",
+              "240"
+            ],
+            [
+              "Depot B",
+              "2400",
+              "88",
+              "310"
+            ],
+            [
+              "Depot C",
+              "1200",
+              "95",
+              "180"
+            ],
+            [
+              "Depot D",
+              "2000",
+              "84",
+              "420"
+            ],
+            [
+              "Depot E",
+              "1600",
+              "90",
+              "150"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Depot, Litres held, Purchase price per litre (Rs), Litres issued. Every number in it is the one the question paper prints.",
+          "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
+        },
+        "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
+      }
     },
     "sec-qa-m8-q05": {
       "id": "sec-qa-m8-q05",
@@ -121613,7 +122006,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "A weighted average over what is left, not the plain mean of the five printed prices.",
       "trap": "Averaging the five printed prices, which weights a 1,200-litre depot the same as a 2,400-litre one.",
-      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
+      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Depot",
+            "Litres held",
+            "Purchase price per litre (Rs)",
+            "Litres issued"
+          ],
+          "rows": [
+            [
+              "Depot A",
+              "1800",
+              "92",
+              "240"
+            ],
+            [
+              "Depot B",
+              "2400",
+              "88",
+              "310"
+            ],
+            [
+              "Depot C",
+              "1200",
+              "95",
+              "180"
+            ],
+            [
+              "Depot D",
+              "2000",
+              "84",
+              "420"
+            ],
+            [
+              "Depot E",
+              "1600",
+              "90",
+              "150"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Depot, Litres held, Purchase price per litre (Rs), Litres issued. Every number in it is the one the question paper prints.",
+          "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
+        },
+        "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
+      }
     },
     "sec-qa-m8-q06": {
       "id": "sec-qa-m8-q06",
@@ -127653,7 +128093,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Revenue is a product of three columns, so compare products and not the biggest cell in any one column.",
       "trap": "Branch D has the highest conversion rate and the lowest revenue; conversion alone decides nothing.",
-      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.\n\nBranch | Footfall | Conversion (per cent) | Average bill (Rs)\nBranch A | 2400 | 18 | 1250\nBranch B | 1800 | 24 | 980\nBranch C | 3000 | 15 | 1600\nBranch D | 1500 | 30 | 750\nBranch E | 2100 | 21 | 1100"
+      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Branch",
+            "Footfall",
+            "Conversion (per cent)",
+            "Average bill (Rs)"
+          ],
+          "rows": [
+            [
+              "Branch A",
+              "2400",
+              "18",
+              "1250"
+            ],
+            [
+              "Branch B",
+              "1800",
+              "24",
+              "980"
+            ],
+            [
+              "Branch C",
+              "3000",
+              "15",
+              "1600"
+            ],
+            [
+              "Branch D",
+              "1500",
+              "30",
+              "750"
+            ],
+            [
+              "Branch E",
+              "2100",
+              "21",
+              "1100"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Branch, Footfall, Conversion (per cent), Average bill (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill."
+        },
+        "caption": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill."
+      }
     },
     "sec-qa-m9-q02": {
       "id": "sec-qa-m9-q02",
@@ -127675,7 +128162,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Read the conversion column only; footfall is irrelevant to this one.",
       "trap": "Treating 'at least 18' as 'more than 18' drops Branch A, which sits exactly on the threshold.",
-      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.\n\nBranch | Footfall | Conversion (per cent) | Average bill (Rs)\nBranch A | 2400 | 18 | 1250\nBranch B | 1800 | 24 | 980\nBranch C | 3000 | 15 | 1600\nBranch D | 1500 | 30 | 750\nBranch E | 2100 | 21 | 1100"
+      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Branch",
+            "Footfall",
+            "Conversion (per cent)",
+            "Average bill (Rs)"
+          ],
+          "rows": [
+            [
+              "Branch A",
+              "2400",
+              "18",
+              "1250"
+            ],
+            [
+              "Branch B",
+              "1800",
+              "24",
+              "980"
+            ],
+            [
+              "Branch C",
+              "3000",
+              "15",
+              "1600"
+            ],
+            [
+              "Branch D",
+              "1500",
+              "30",
+              "750"
+            ],
+            [
+              "Branch E",
+              "2100",
+              "21",
+              "1100"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Branch, Footfall, Conversion (per cent), Average bill (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill."
+        },
+        "caption": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill."
+      }
     },
     "sec-qa-m9-q03": {
       "id": "sec-qa-m9-q03",
@@ -127697,7 +128231,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Take the total once, then divide; the individual revenues are already computed for the first question.",
       "trap": "Branch C's large footfall and high bill make it feel like more than a quarter of the chain, but the other four branches together are larger.",
-      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.\n\nBranch | Footfall | Conversion (per cent) | Average bill (Rs)\nBranch A | 2400 | 18 | 1250\nBranch B | 1800 | 24 | 980\nBranch C | 3000 | 15 | 1600\nBranch D | 1500 | 30 | 750\nBranch E | 2100 | 21 | 1100"
+      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Branch",
+            "Footfall",
+            "Conversion (per cent)",
+            "Average bill (Rs)"
+          ],
+          "rows": [
+            [
+              "Branch A",
+              "2400",
+              "18",
+              "1250"
+            ],
+            [
+              "Branch B",
+              "1800",
+              "24",
+              "980"
+            ],
+            [
+              "Branch C",
+              "3000",
+              "15",
+              "1600"
+            ],
+            [
+              "Branch D",
+              "1500",
+              "30",
+              "750"
+            ],
+            [
+              "Branch E",
+              "2100",
+              "21",
+              "1100"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Branch, Footfall, Conversion (per cent), Average bill (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill."
+        },
+        "caption": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill."
+      }
     },
     "sec-qa-m9-q04": {
       "id": "sec-qa-m9-q04",
@@ -127719,7 +128300,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Divide the total revenue by the total footfall; the branch figures cancel out of the middle.",
       "trap": "Averaging the five bills, 1,136, ignores footfall altogether, and 1,250 is only Branch A's own bill.",
-      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.\n\nBranch | Footfall | Conversion (per cent) | Average bill (Rs)\nBranch A | 2400 | 18 | 1250\nBranch B | 1800 | 24 | 980\nBranch C | 3000 | 15 | 1600\nBranch D | 1500 | 30 | 750\nBranch E | 2100 | 21 | 1100"
+      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Branch",
+            "Footfall",
+            "Conversion (per cent)",
+            "Average bill (Rs)"
+          ],
+          "rows": [
+            [
+              "Branch A",
+              "2400",
+              "18",
+              "1250"
+            ],
+            [
+              "Branch B",
+              "1800",
+              "24",
+              "980"
+            ],
+            [
+              "Branch C",
+              "3000",
+              "15",
+              "1600"
+            ],
+            [
+              "Branch D",
+              "1500",
+              "30",
+              "750"
+            ],
+            [
+              "Branch E",
+              "2100",
+              "21",
+              "1100"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Branch, Footfall, Conversion (per cent), Average bill (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill."
+        },
+        "caption": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill."
+      }
     },
     "sec-qa-m9-q05": {
       "id": "sec-qa-m9-q05",
@@ -127741,7 +128369,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "The revenue moves in exact proportion to the conversion rate: it goes from 30 to 36, a fifth higher, so the rise is a fifth of 3,37,500.",
       "trap": "Multiplying 36 per cent of footfall by the bill answers what the branch would earn, not by how much it gains.",
-      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.\n\nBranch | Footfall | Conversion (per cent) | Average bill (Rs)\nBranch A | 2400 | 18 | 1250\nBranch B | 1800 | 24 | 980\nBranch C | 3000 | 15 | 1600\nBranch D | 1500 | 30 | 750\nBranch E | 2100 | 21 | 1100"
+      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Branch",
+            "Footfall",
+            "Conversion (per cent)",
+            "Average bill (Rs)"
+          ],
+          "rows": [
+            [
+              "Branch A",
+              "2400",
+              "18",
+              "1250"
+            ],
+            [
+              "Branch B",
+              "1800",
+              "24",
+              "980"
+            ],
+            [
+              "Branch C",
+              "3000",
+              "15",
+              "1600"
+            ],
+            [
+              "Branch D",
+              "1500",
+              "30",
+              "750"
+            ],
+            [
+              "Branch E",
+              "2100",
+              "21",
+              "1100"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Branch, Footfall, Conversion (per cent), Average bill (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill."
+        },
+        "caption": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill."
+      }
     },
     "sec-qa-m9-q06": {
       "id": "sec-qa-m9-q06",
@@ -128288,7 +128963,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Each plant's defective share is a percentage of its own output, so the counts differ even where the rates look similar.",
       "trap": "Applying one plant's defect rate to the total output gives a different figure; each plant has its own rate.",
-      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.\n\nPlant | Units produced | Defective (per cent) | Price per good unit (Rs)\nPlant P | 12000 | 2 | 450\nPlant Q | 9000 | 4 | 520\nPlant R | 15000 | 3 | 380\nPlant S | 7500 | 6 | 600\nPlant T | 10500 | 1 | 410"
+      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Plant",
+            "Units produced",
+            "Defective (per cent)",
+            "Price per good unit (Rs)"
+          ],
+          "rows": [
+            [
+              "Plant P",
+              "12000",
+              "2",
+              "450"
+            ],
+            [
+              "Plant Q",
+              "9000",
+              "4",
+              "520"
+            ],
+            [
+              "Plant R",
+              "15000",
+              "3",
+              "380"
+            ],
+            [
+              "Plant S",
+              "7500",
+              "6",
+              "600"
+            ],
+            [
+              "Plant T",
+              "10500",
+              "1",
+              "410"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Plant, Units produced, Defective (per cent), Price per good unit (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective."
+        },
+        "caption": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective."
+      }
     },
     "sec-qa-m10-q02": {
       "id": "sec-qa-m10-q02",
@@ -128310,7 +129032,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Value is good units times price: take the defective share off first, then price what is left.",
       "trap": "Plant R produces the most units and Plant S charges the most per unit, but neither is the most valuable.",
-      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.\n\nPlant | Units produced | Defective (per cent) | Price per good unit (Rs)\nPlant P | 12000 | 2 | 450\nPlant Q | 9000 | 4 | 520\nPlant R | 15000 | 3 | 380\nPlant S | 7500 | 6 | 600\nPlant T | 10500 | 1 | 410"
+      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Plant",
+            "Units produced",
+            "Defective (per cent)",
+            "Price per good unit (Rs)"
+          ],
+          "rows": [
+            [
+              "Plant P",
+              "12000",
+              "2",
+              "450"
+            ],
+            [
+              "Plant Q",
+              "9000",
+              "4",
+              "520"
+            ],
+            [
+              "Plant R",
+              "15000",
+              "3",
+              "380"
+            ],
+            [
+              "Plant S",
+              "7500",
+              "6",
+              "600"
+            ],
+            [
+              "Plant T",
+              "10500",
+              "1",
+              "410"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Plant, Units produced, Defective (per cent), Price per good unit (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective."
+        },
+        "caption": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective."
+      }
     },
     "sec-qa-m10-q03": {
       "id": "sec-qa-m10-q03",
@@ -128332,7 +129101,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "The total is a sum of five products; there is no shortcut past computing them.",
       "trap": "The plant with the largest output, R, is also the largest by value here, which makes the two questions easy to confuse.",
-      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.\n\nPlant | Units produced | Defective (per cent) | Price per good unit (Rs)\nPlant P | 12000 | 2 | 450\nPlant Q | 9000 | 4 | 520\nPlant R | 15000 | 3 | 380\nPlant S | 7500 | 6 | 600\nPlant T | 10500 | 1 | 410"
+      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Plant",
+            "Units produced",
+            "Defective (per cent)",
+            "Price per good unit (Rs)"
+          ],
+          "rows": [
+            [
+              "Plant P",
+              "12000",
+              "2",
+              "450"
+            ],
+            [
+              "Plant Q",
+              "9000",
+              "4",
+              "520"
+            ],
+            [
+              "Plant R",
+              "15000",
+              "3",
+              "380"
+            ],
+            [
+              "Plant S",
+              "7500",
+              "6",
+              "600"
+            ],
+            [
+              "Plant T",
+              "10500",
+              "1",
+              "410"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Plant, Units produced, Defective (per cent), Price per good unit (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective."
+        },
+        "caption": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective."
+      }
     },
     "sec-qa-m10-q04": {
       "id": "sec-qa-m10-q04",
@@ -128354,7 +129170,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Read the defect column against the threshold; production and price do not enter.",
       "trap": "'Above 3' excludes R, which sits exactly at 3.",
-      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.\n\nPlant | Units produced | Defective (per cent) | Price per good unit (Rs)\nPlant P | 12000 | 2 | 450\nPlant Q | 9000 | 4 | 520\nPlant R | 15000 | 3 | 380\nPlant S | 7500 | 6 | 600\nPlant T | 10500 | 1 | 410"
+      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Plant",
+            "Units produced",
+            "Defective (per cent)",
+            "Price per good unit (Rs)"
+          ],
+          "rows": [
+            [
+              "Plant P",
+              "12000",
+              "2",
+              "450"
+            ],
+            [
+              "Plant Q",
+              "9000",
+              "4",
+              "520"
+            ],
+            [
+              "Plant R",
+              "15000",
+              "3",
+              "380"
+            ],
+            [
+              "Plant S",
+              "7500",
+              "6",
+              "600"
+            ],
+            [
+              "Plant T",
+              "10500",
+              "1",
+              "410"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Plant, Units produced, Defective (per cent), Price per good unit (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective."
+        },
+        "caption": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective."
+      }
     },
     "sec-qa-m10-q05": {
       "id": "sec-qa-m10-q05",
@@ -128376,7 +129239,54 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "The loss is 6 percentage points of 7,500, that is 450 units.",
       "trap": "Computing the new good output answers what the plant would make, not how much it would lose.",
-      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.\n\nPlant | Units produced | Defective (per cent) | Price per good unit (Rs)\nPlant P | 12000 | 2 | 450\nPlant Q | 9000 | 4 | 520\nPlant R | 15000 | 3 | 380\nPlant S | 7500 | 6 | 600\nPlant T | 10500 | 1 | 410"
+      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Plant",
+            "Units produced",
+            "Defective (per cent)",
+            "Price per good unit (Rs)"
+          ],
+          "rows": [
+            [
+              "Plant P",
+              "12000",
+              "2",
+              "450"
+            ],
+            [
+              "Plant Q",
+              "9000",
+              "4",
+              "520"
+            ],
+            [
+              "Plant R",
+              "15000",
+              "3",
+              "380"
+            ],
+            [
+              "Plant S",
+              "7500",
+              "6",
+              "600"
+            ],
+            [
+              "Plant T",
+              "10500",
+              "1",
+              "410"
+            ]
+          ],
+          "alt": "A table of 5 rows over the columns: Plant, Units produced, Defective (per cent), Price per good unit (Rs). Every number in it is the one the question paper prints.",
+          "caption": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective."
+        },
+        "caption": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective."
+      }
     },
     "sec-qa-m10-q06": {
       "id": "sec-qa-m10-q06",
