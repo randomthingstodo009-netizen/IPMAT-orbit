@@ -142,16 +142,18 @@ RC_QUESTIONS = [
         "options": [
             "the state still owns most of the buildings concerned.",
             "private developers refuse to build without public subsidies.",
-            "the state often participates actively, as a partner offering land, relief and permission.",
-            "planning offices have grown larger than they were before.",
+            "the state often participates actively, as a partner offering land, tax relief and expedited permission.",
+            "the tower is built by private capital on land the state has sold.",
         ],
         "answer": 2,
         "explanation": (
             "The sentence immediately after the phrase supplies the reason: the "
             "state 'rearranged itself into a partner, offering land, tax relief "
-            "and expedited permission'. Option A is not claimed anywhere. B is a "
-            "stronger and different assertion than the passage makes. D concerns "
-            "agency size, which the passage never mentions."
+            "and expedited permission'. Ownership is not claimed anywhere. The "
+            "subsidy claim is a stronger and different assertion than the passage "
+            "makes. Private capital on sold land is true of the paragraph and does "
+            "not answer the question, which is what the state did instead of "
+            "withdrawing."
         ),
         "shortcut": "When a passage says a phrase is half true, the next sentence almost always completes it.",
         "trap": "B sounds like the same criticism but the passage is about what the state gives, not what developers demand.",

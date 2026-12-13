@@ -210,6 +210,17 @@ jobs:
       - name: No question defers to a set-up it does not print
         run: python3 tools/mock_answerable.py
 
+      # Option length is the one cue that decides a verbal item without the
+      # passage. Measured against the three most recent Indore papers, the six
+      # full mocks ran a cueing mean of 1.18 to 1.43 against the papers' 1.04,
+      # with 82 items over the bar and 244 distractors materially shorter than
+      # their key. Both tails are gated, because pushing distractors past the key
+      # repairs this and installs the mirror of the same cue: after the first
+      # repair the papers could be beaten by picking the SHORTEST option. The bar
+      # is computed from the real papers at run time, not written down here.
+      - name: Verbal options carry no length cue, in either direction
+        run: node tools/mock_varc_audit.js
+
       # The level gate reads the difficulty labels each mock assigns itself, so
       # a paper can pass it while being no harder than the real one. This
       # recomputes a rigor score from the text of every quant item -- numerals,
