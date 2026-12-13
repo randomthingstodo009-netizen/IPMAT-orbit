@@ -720,6 +720,23 @@ jobs:
       - name: DI sets probe
         run: node tools/di_sets/di_probe.js
 
+      # Structure and keys are not the same thing as being the right questions.
+      # The shelf was built from a stated model of the exam -- "a requirement
+      # row, thresholds, minimum servings" -- taken from ONE caselet, Q41-45 of
+      # the 2026 paper. Measured against all 38 DI items the papers actually
+      # contain across 2019-2026, half the shelf was devices the exam never
+      # asks once: a weighted mean of one column over another (17% of the
+      # shelf, 0% of the papers), a count clearing two conditions at once (15%
+      # against 0%), and "what if one cell rose by 15%" (9% against 0%), while
+      # the papers' own spine -- a single read of a named cell -- was 4% of the
+      # shelf against 50% of the papers.
+      #
+      # The gate classifies both sides with one pattern set and compares them,
+      # so it measures exam fidelity rather than a preference, and cannot drift
+      # out of step with the bank the way a typed-in table would.
+      - name: The DI mock asks what the Indore papers ask
+        run: python3 tools/di_sets/audit_mock.py --check
+
       # The per-topic LRDI shelves: Calendar, Clock and Seating Arrangement, two
       # 25-question papers each. Every calendar and clock key is re-derived from
       # `datetime` and a brute-force minute scan rather than from the generator

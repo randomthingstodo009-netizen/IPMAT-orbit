@@ -231,6 +231,72 @@ def ratio_of_totals(p, cols, rows, refs, key):
     return '%.2f' % round(a / b, 2)
 
 
+# ---- the devices added when the shelf was re-audited against the papers ----
+#
+# Each of these re-derives the key by its own route, from the prompt text and
+# the table parsed back out of the passage -- never from the emitted answer. A
+# device with no re-derivation here cannot be verified at all, which is why the
+# verifier refused to run until these existed.
+
+
+@device
+def read_cell(p, cols, rows, refs, key):
+    m = re.search(r'The number of (.+?) for (.+?) is$', p)
+    assert m, 'prompt is not a read_cell item'
+    cname, label = m.group(1), m.group(2)
+    i = cols.index(cname)
+    assert label in rows, 'row %r is not in the table' % label
+    return str(rows[label][i])
+
+
+@device
+def row_total(p, cols, rows, refs, key):
+    m = re.search(r'Total (.+?) for (.+?) was$', p)
+    assert m, 'prompt is not a row_total item'
+    label = m.group(2)
+    assert label in rows, 'row %r is not in the table' % label
+    return str(sum(rows[label]))
+
+
+@device
+def extreme_row(p, cols, rows, refs, key):
+    m = re.search(r'Which .+? had the (highest|lowest) (.+?)\?$', p)
+    assert m, 'prompt is not an extreme_row item'
+    which, cname = m.group(1), m.group(2)
+    i = cols.index(cname)
+    vals = {lab: v[i] for lab, v in rows.items()}
+    best = max(vals.values()) if which == 'highest' else min(vals.values())
+    winners = [lab for lab, v in vals.items() if v == best]
+    assert len(winners) == 1, 'extreme ties: %r' % winners
+    return winners[0]
+
+
+@device
+def column_average(p, cols, rows, refs, key):
+    m = re.search(r'The average (.+?) over the (\d+) .*?, to the nearest whole number', p)
+    assert m, 'prompt is not a column_average item'
+    cname, n = m.group(1), int(m.group(2))
+    i = cols.index(cname)
+    assert len(rows) == n, 'row count %d does not match the prompt' % len(rows)
+    total = sum(col(rows, i).values())
+    # Round half up, the way the emitter's fmt_int does, so a .5 does not
+    # disagree between the two routes.
+    return str(int(total / float(n) + 0.5))
+
+
+@device
+def period_change(p, cols, rows, refs, key):
+    m = re.search(r'By what percentage did (.+?) (?:rise|fall|increase|decline) '
+                  r'from (.+?) to (.+?)\?$', p)
+    assert m, 'prompt is not a period_change item'
+    cname, a, b = m.group(1), m.group(2), m.group(3)
+    i = cols.index(cname)
+    assert a in rows and b in rows, 'period rows are not in the table'
+    before, after = rows[a][i], rows[b][i]
+    assert before, 'a percentage change from zero is undefined'
+    return r1(pct(abs(after - before), before)) + '%'
+
+
 @device
 def biggest_drop(p, cols, rows, refs, key):
     m = re.search(r'Ranking the .*? by (.+?) from highest to lowest', p)
