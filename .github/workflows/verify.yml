@@ -231,6 +231,16 @@ jobs:
       - name: Every mock measures at or above the real Indore papers
         run: python3 tools/indore_rigor_gate.py
 
+      # Exam Mock 09's quant half is the first written ABOVE paper standard, and
+      # the rigor gate above reads its labels and its prose, not its arithmetic.
+      # Nine items in this paper shipped with a stem, an option set and an
+      # explanation that disagreed with one another -- a conditional-probability
+      # item whose sample space contained no 5, a mixture keyed 35 where the
+      # stated equation gives 5 -- and every shape gate stayed green. This
+      # re-derives all forty answers from the numbers as printed.
+      - name: Exam Mock 09's keys re-derive from its printed questions
+        run: python3 tools/verify_mock09.py
+
       # Exam Mock 07's quant half is authored rather than dealt, and it computes
       # every key. An assertion inside the builder is the builder marking its
       # own work, so every one of its forty-five keys is recomputed here from

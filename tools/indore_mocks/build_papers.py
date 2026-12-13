@@ -110,6 +110,22 @@ PAPERS[8] = {
     ),
 }
 
+PAPERS[9] = {
+    "id": "indore-exam-11",
+    "title": "IPMAT Indore Pattern \u2014 Exam Mock 09 (above paper standard)",
+    "subtitle": (
+        "The seventh paper, and the only one written to be harder than the real "
+        "exam on purpose. The 2026 block split is unchanged \u2014 15 short answers, "
+        "30 MCQs ending in a five-question caselet, 45 verbal \u2014 but every stem "
+        "carries a rule that has to be found before the arithmetic can start, the "
+        "linked set runs to three questions, thirteen of the forty quant items are "
+        "two-part, and four verbal blocks argue against the position a candidate "
+        "is likely to hold. Measured against the 2025 and 2026 papers it runs a "
+        "median rigor of 9.0 against their 7.8, with a hard share of 32% against "
+        "their 29%."
+    ),
+}
+
 # Papers 01 and 02 are retired. Every one of the five mocks has to print its own
 # questions — a candidate who sits two of them must not meet the same item
 # twice — and there are only three complete verbal sets (A, B, C) written. The
@@ -578,6 +594,13 @@ def build_items(paper: int, avoid=None):
     if paper == 7:
         import mock07_qa
         qa = mock07_qa.short_answers() + mock07_qa.multiple_choice()
+    elif paper == 9:
+        # Authored for the same reason as 7 and 8 -- the dealt stock cannot fill a
+        # seventh paper without reprinting the first six -- and graded above the
+        # real paper rather than level with it. See mock09_qa.py.
+        import mock09_qa
+        qa = mock09_qa.short_answers() + mock09_qa.multiple_choice()
+        qa = mock09_qa._relabel(qa)
     elif paper == 8:
         # Authored for the same reason as paper 7: the stock cannot fill another
         # paper without reprinting the first five, which is what the clone gate
@@ -907,7 +930,14 @@ def build_record(paper: int, items):
         ],
         "routes": ["IIM Indore"],
         "sourceIds": [],
-        "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
+        # Paper 9 is the one written ABOVE the paper on purpose, so it is
+        # labelled as such rather than inheriting the "Exam standard" line that
+        # every earlier paper carries. The claim is measured, not typed: the
+        # rigor gate prints the numbers this sentence summarises.
+        "difficulty": (
+            "A notch above exam standard \u00b7 calibrated above the 2026 Indore "
+            "paper" if paper == 9 else
+            "Exam standard \u00b7 calibrated to the 2026 Indore paper"),
         # Descriptions are written from the items that were actually built,
         # never typed by hand. Every one of these had drifted: the short-answer
         # section was described as "two hard items" while carrying five, and

@@ -30,7 +30,7 @@
  *      nothing above them. No gate saw it, because every gate that looks at
  *      shared text asks about the data caselet, and the caselet was fine.
  *
- * Plus two "ought to be there" checks: the six papers are the only papers in
+ * Plus two "ought to be there" checks: the seven papers are the only papers in
  * the set that carry a `shortcut` on every item, and the real papers carry one
  * on every item too, so an item without one is below the bar rather than a
  * matter of taste.
@@ -59,7 +59,7 @@ const DATA = ctx.window.ORBIT_MOCK_DATA;
 const BANK = DATA.bank;
 
 const MOCKS = ['indore-exam-05', 'indore-exam-06', 'indore-exam-07',
-  'indore-exam-08', 'indore-exam-09', 'indore-exam-10'];
+  'indore-exam-08', 'indore-exam-09', 'indore-exam-10', 'indore-exam-11'];
 // The papers a candidate sitting these mocks is rehearsing for. Three, not two:
 // two papers cannot tell a real property from one paper's accident, and 2024 is
 // still the current 90-in-120 shape.

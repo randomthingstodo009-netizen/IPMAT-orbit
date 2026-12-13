@@ -1246,6 +1246,14 @@ def _set_for(paper: int):
         # carries the way set D carries its filler.
         return (E5.RC_E, [E5.FILLER_E], E5.ERROR_E, E5.COMPLETION_E, E5.MULTI_E,
                 E5.JUMBLES_E, E5.PHRASAL_E, E5.IDIOMS_E, [])
+    if paper == 9:
+        import varc_set_g as G7
+        # Set G, written whole for the seventh paper. Same reasoning as sets D, E
+        # and F: any two papers sharing a passage or a stem would fail the
+        # duplicate gate, and this set is also the first written to be graded
+        # above the real paper rather than level with it.
+        return (G7.RC_G1 + G7.RC_G2, [G7.FILLER_G], G7.ERROR_G, G7.COMPLETION_G,
+                G7.MULTI_G, G7.JUMBLES_G, G7.PHRASAL_G, G7.IDIOMS_G, [])
     if paper == 8:
         import varc_set_f as F6
         # Set F, written whole for the sixth paper: two passages of six, so no
@@ -1280,6 +1288,10 @@ def _conversation_for(paper: int):
         import varc_set_e as E5
         return [dict(q, passage=E5.CONVERSATION_E)
                 for q in E5.CONVERSATION_QUESTIONS_E]
+    if paper == 9:
+        import varc_set_g as G7
+        return [dict(q, passage=G7.CONVERSATION_G)
+                for q in G7.CONV_QUESTIONS_G]
     if paper == 8:
         import varc_set_f as F6
         return [dict(q, passage=F6.CONVERSATION_F)
