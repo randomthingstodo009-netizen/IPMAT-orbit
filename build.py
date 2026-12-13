@@ -261,6 +261,7 @@ def build():
         '/*__MOCK_DATA__*/': 'src/mock-data.js',
         '/*__VARC_SECTIONAL__*/': 'src/varc-sectionals.js',
         '/*__VARC_SECTIONAL_LATEST__*/': 'src/varc-sectionals-latest.js',
+        '/*__VARC_SECTIONAL_INDORE__*/': 'src/varc-sectionals-indore.js',
         '/*__VARC_RC_SETS__*/': 'src/varc-rc-sets.js',
         '/*__VARC_RC_ADVANCED__*/': 'src/varc-rc-advanced.js',
         '/*__VARC_FILL_BLANKS__*/': 'src/varc-fill-blanks.js',

@@ -30,11 +30,14 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import indore_pyq_analysis as A  # noqa: E402
 import rohtak_standard as RS     # noqa: E402
 
-SRC = ROOT / 'src' / 'varc-sectionals-latest.js'
+SRCS = (ROOT / 'src' / 'varc-sectionals-latest.js',
+        ROOT / 'src' / 'varc-sectionals-indore.js')
 TARGET_YEARS = {'2025', '2026'}
-PAPERS = ('sec-varc-latest-01', 'sec-varc-latest-02')
+PAPERS = ('sec-varc-latest-01', 'sec-varc-latest-02',
+          'sec-varc-indore-09', 'sec-varc-indore-10')
 # Paper 07 reproduces the 2026 composition, paper 08 the 2025 one.
-PAPER_YEAR = {'sec-varc-latest-01': '2026', 'sec-varc-latest-02': '2025'}
+PAPER_YEAR = {'sec-varc-latest-01': '2026', 'sec-varc-latest-02': '2025',
+              'sec-varc-indore-09': '2025', 'sec-varc-indore-10': '2026'}
 
 # The envelope measured off the 2026 paper: 40 MCQ at +4/-1, 5 typed at +4/0,
 # 40 minutes, 45 slots. These are structural facts, not preferences.
@@ -52,7 +55,7 @@ def fail(msg):
 
 def load_source():
     """Read the JS bank back out of the source file without running node."""
-    text = SRC.read_text()
+    text = '\n'.join(f.read_text() for f in SRCS)
     ids = re.findall(r"id: '([a-z0-9-]+)'", text)
     topics = re.findall(r"topic: '([^']+)'", text)
     return text, ids, topics
@@ -104,7 +107,7 @@ const vm = require('vm');
 const ctx = { window: { ORBIT_MOCK_DATA: { papers: [], topics: [], bank: {},
                                           patterns: {}, sources: [], practice: [] } } };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), ctx);
+for (const f of process.argv.slice(1)) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx);
 const D = ctx.window.ORBIT_MOCK_DATA;
 const out = { bank: D.bank, papers: {} };
 const stream = (D.practice || []).find((p) => p.stream === 'VARC') || { groups: [] };
@@ -125,24 +128,29 @@ console.log(JSON.stringify(out));
 
 
 def authored_papers():
-    """Load the file the way the browser does and read the bank back out.
+    """Load the files the way the browser does and read the bank back out.
 
     Parsing the JavaScript with regular expressions was the first thing tried
     and it broke the moment an item put its options on one line instead of one
-    per line. Running the file in node reads exactly what ships.
+    per line. Running the files in node reads exactly what ships.
+
+    The dump script takes a list of files, because the four papers are spread
+    over two of them. Loading them one at a time would leave each file without
+    the other's items, and a paper's ids would not resolve.
     """
     import json
     import subprocess
-    proc = subprocess.run(['node', '-e', DUMP_JS, str(SRC)],
+    proc = subprocess.run(['node', '-e', DUMP_JS] + [str(f) for f in SRCS],
                           capture_output=True, text=True)
     if proc.returncode != 0:
+        names = ', '.join(f.name for f in SRCS)
         raise SystemExit('verify_varc_latest: could not load '
-                         f'{SRC.name}\n{proc.stderr[:800]}')
+                         f'{names}\n{proc.stderr[:800]}')
     dump = json.loads(proc.stdout)
     papers = {}
     for pid in PAPERS:
         if pid not in dump['papers']:
-            fail(f'{pid}: not registered by {SRC.name}')
+            fail(f'{pid}: not registered by either pattern file')
             continue
         papers[pid] = dump['papers'][pid]
     return papers, dump['bank']
@@ -331,7 +339,9 @@ def main():
         for p in problems:
             print('  - ' + p)
         return 1
-    print('\nOK: two papers, 90 items, both on the 2025-2026 Indore composition')
+    n_items = sum(len(v['ids']) for v in papers.values())
+    print('\nOK: %d papers, %d items, all on the 2025-2026 Indore composition'
+          % (len(papers), n_items))
     return 0
 
 
