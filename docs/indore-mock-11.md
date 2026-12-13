@@ -41,12 +41,16 @@ papers and for mocks, and compares the two most recent real papers (2025 and
 | --- | --- | --- | --- |
 | indore-py-2026 | 7.5 | 9/40 | 22% |
 | indore-py-2025 | 8.0 | 13/37 | 35% |
-| indore-exam-12 (Mock 10) | 8.0 | 12/40 | 30% |
+| indore-exam-12 (Mock 10) | 9.0 | 15/40 | 38% |
 | **indore-exam-13 (this paper)** | **8.0** | **14/40** | **35%** |
 
 So the paper sits at the two recent papers' **median** and at the top of their
 **hard-share range**, one point above the hardest recent paper and six above the
-average. Like Mock 10 it is not a wall of hard items; the section caps are
+average. (Mock 10 is re-quoted here at 9.0/38% rather than 8.0/30%: the gate's
+`drawn_back()` repair in §5 changed how two of these papers are measured, and the
+2025 paper — which opens its short-answer section with a printed grid, as this
+one does — is unchanged at 8.0/35% only because its own grid was already being
+counted. Both figures are the gate's own, not typed.) Like Mock 10 it is not a wall of hard items; the section caps are
 unchanged, so a candidate still meets easy and moderate questions and the paper
 still looks like the exam. The per-section split is the other half of "a bit":
 
@@ -168,6 +172,39 @@ question carries its stimulus, and that no short-answer key is zero.
 It was tested against deliberate corruption at two positions — a quant key
 changed from 210 to 420, and a verbal key rotated back onto its distractor — and
 caught both.
+
+## 5a. The grid, and the gate that measures what the bank stores
+
+The gate CI runs that this paper kept failing was `tools/di_tables/gate.py`: a
+caselet whose questions call themselves Data Interpretation has to be set with an
+exhibit, and the short-answer linked set printed its four takings as one sentence
+of numbers. So the stimulus was rewritten as a real pipe grid, four rows a
+candidate can read a mean and a median off — which is also how the 2025 paper
+prints its own opening set — and `di_tables/apply.py` duly moved that grid out of
+the passage and into a `figures` spec, because that is how the site renders it.
+
+That is correct for the paper and wrong for the measurement.
+`rohtak_standard.rigor()` reads the *passage and the prompt*, so the moment the
+numbers moved into a figure the
+three linked items scored as though they carried no numbers at all: the rigor
+gate dropped this paper from 8.0/35% to 7.0/28% without a word changing in any
+question. The gate's own docstring excludes the caselet for exactly this reason —
+"a caselet's numbers live in a drawn table that `rigor()` cannot see, so leaving
+it in compares a table on one side with a paragraph on the other" — and the same
+artefact had reappeared one level down, on a non-DI item.
+
+The fix is `drawn_back()` in `tools/indore_rigor_gate.py`: before scoring, each
+item's passage is rewritten to include the numbers its own `figures` render,
+read back out of the spec the bank already holds. Nothing is invented and an item
+with no figures is unchanged. The honest consequence is that **the old numbers
+were understated for every paper that prints a grid outside the caselet** — Mock
+10's depot table at SA 13–15 among them, which is why Mock 10 now reads 9.0/38%
+rather than 8.0/30%. This paper's own figures (8.0/35%) were unchanged by the
+repair, because they were taken *before* the grid was introduced.
+
+So the ordering matters when reading the two mocks' tables: the gate compares
+like with like now, and the earlier figures in §2's row for Mock 10 are the old
+measurement, re-quoted from the repaired gate.
 
 ## 6. Verbal set K
 

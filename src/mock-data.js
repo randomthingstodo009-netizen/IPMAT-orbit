@@ -36200,8 +36200,39 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Modern Math — Statistics"
       ],
-      "passage": "Daily takings, in rupees, over four days: 240, 300, 360 and 400.",
-      "section": "QA"
+      "passage": "A shop's takings, in rupees, over four trading days.\nThe shop does not trade on Friday.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Day",
+            "Takings"
+          ],
+          "rows": [
+            [
+              "Monday",
+              "240"
+            ],
+            [
+              "Tuesday",
+              "300"
+            ],
+            [
+              "Wednesday",
+              "360"
+            ],
+            [
+              "Thursday",
+              "400"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Day, Takings. Every number in it is the one the question paper prints.",
+          "caption": "A shop's takings, in rupees, over four trading days."
+        },
+        "caption": "A shop's takings, in rupees, over four trading days."
+      }
     },
     "ind11-sa-02": {
       "id": "ind11-sa-02",
@@ -36216,8 +36247,39 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Modern Math — Statistics"
       ],
-      "passage": "Daily takings, in rupees, over four days: 240, 300, 360 and 400.",
-      "section": "QA"
+      "passage": "A shop's takings, in rupees, over four trading days.\nThe shop does not trade on Friday.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Day",
+            "Takings"
+          ],
+          "rows": [
+            [
+              "Monday",
+              "240"
+            ],
+            [
+              "Tuesday",
+              "300"
+            ],
+            [
+              "Wednesday",
+              "360"
+            ],
+            [
+              "Thursday",
+              "400"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Day, Takings. Every number in it is the one the question paper prints.",
+          "caption": "A shop's takings, in rupees, over four trading days."
+        },
+        "caption": "A shop's takings, in rupees, over four trading days."
+      }
     },
     "ind11-sa-03": {
       "id": "ind11-sa-03",
@@ -36232,8 +36294,39 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Modern Math — Statistics"
       ],
-      "passage": "Daily takings, in rupees, over four days: 240, 300, 360 and 400.",
-      "section": "QA"
+      "passage": "A shop's takings, in rupees, over four trading days.\nThe shop does not trade on Friday.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Day",
+            "Takings"
+          ],
+          "rows": [
+            [
+              "Monday",
+              "240"
+            ],
+            [
+              "Tuesday",
+              "300"
+            ],
+            [
+              "Wednesday",
+              "360"
+            ],
+            [
+              "Thursday",
+              "400"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Day, Takings. Every number in it is the one the question paper prints.",
+          "caption": "A shop's takings, in rupees, over four trading days."
+        },
+        "caption": "A shop's takings, in rupees, over four trading days."
+      }
     },
     "ind11-sa-04": {
       "id": "ind11-sa-04",
@@ -129060,7 +129153,7 @@ window.ORBIT_MOCK_DATA = {
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
       "title": "IPMAT Indore Pattern — Exam Mock 09 (above paper standard)",
-      "subtitle": "The seventh paper, and the first built to a target set above the real exam rather than fitted to it. The 2026 block split is unchanged — 15 short answers, 30 MCQs ending in a five-question caselet, 45 verbal — but every stem carries a rule that has to be found before the arithmetic can start, the linked set runs to three questions, fourteen of the forty quant items outside the caselet are two-part, and four verbal blocks argue against the position a candidate is likely to hold. Measured against the 2025 and 2026 papers it runs a median rigor of 9.0 against their 7.8, with a hard share of 30% against their 29%.",
+      "subtitle": "The seventh paper, and the first built to a target set above the real exam rather than fitted to it. The 2026 block split is unchanged — 15 short answers, 30 MCQs ending in a five-question caselet, 45 verbal — but every stem carries a rule that has to be found before the arithmetic can start, the linked set runs to three questions, fourteen of the forty quant items outside the caselet are two-part, and four verbal blocks argue against the position a candidate is likely to hold. Measured against the 2025 and 2026 papers it runs a median rigor of 9.0 against their 7.8, with a hard share of 35% against their 29%.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [

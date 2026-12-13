@@ -262,6 +262,18 @@ jobs:
       # builder had passed: a loss-and-gain question keyed at 20% where its own
       # working gives 25%, and a matrix item whose printed rows were not the
       # matrix its explanation squared.
+      # Exam Mock 11's verbal half is where this paper's worst defect hid. Two
+      # rounds of option-length levelling brought cueing from 1.51 to 1.05, and
+      # the build's `balance_positions` rotations moved the option lists without
+      # moving the key indices: five verbal keys ended up pointing at a
+      # distractor, one of them keying "dismissive" while its own explanation
+      # argued "approval plus a limit". Every shape gate, and the cueing audit
+      # itself, was green through all of it. This recomputes all 45 quant keys
+      # from the printed text and reads every verbal key back against the
+      # sentence of its explanation that quotes it.
+      - name: Exam Mock 11's keys re-derive, and its verbal keys match their working
+        run: python3 tools/verify_mock11.py
+
       - name: Exam Mock 07's keys re-derive from its printed questions
         run: python3 tools/verify_mock07.py
 

@@ -85,12 +85,15 @@ def mcq(bank: dict, qid: str, expected, note: str = "") -> None:
 # --------------------------------------------------------------------------- #
 
 def check_short_answers(bank: dict) -> None:
-    # The stimulus for items 1-8 is printed once and shared. Read the figures
-    # back out of it rather than restating them, so a typo in the passage is
-    # caught here as well as in the item.
-    stim = get(bank, "ind11-sa-01")["passage"]
-    nums = [int(n) for n in re.findall(r"\d+", stim.split("over four days")[1])]
-    assert len(nums) == 4, (stim, nums)
+    # Items 1-3 share one printed grid. The grid is no longer in the passage --
+    # `tools/di_tables/apply.py` moves a pipe table out into a `figures` spec --
+    # so the figures are read back out of the spec the bank holds rather than
+    # restated here. That is also what makes a figure edited in either place
+    # fail this file instead of passing quietly.
+    grid = get(bank, "ind11-sa-01")["figures"]["spec"]
+    assert grid["columns"] == ["Day", "Takings"], grid["columns"]
+    nums = [int(row[1]) for row in grid["rows"]]
+    assert len(nums) == 4, grid["rows"]
 
     # 1 -- mean of the four trading days
     sa(bank, "ind11-sa-01", Fraction(sum(nums), len(nums)))

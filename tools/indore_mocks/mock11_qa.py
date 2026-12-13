@@ -158,8 +158,21 @@ ABOVE = sum(1 for t in TAKINGS if t > MEAN)      # 360 and 400
 assert ABOVE == 2
 assert (ORDERED[1] + ORDERED[2]) % 2 == 0, "median must be a whole number"
 
+# Printed as a grid, which is how the 2026 paper opens its short-answer set --
+# four rows the candidate can read a mean and a median off, not a sentence of
+# numbers that has to be re-parsed. `tools/di_tables/extract.read_passage` reads
+# any run of three or more pipe rows as a table and draws it, so this stimulus
+# now ships with an exhibit instead of a naked sentence: `tools/di_tables/gate.py`
+# fails a Data-Interpretation-tagged caselet that prints its data and draws
+# nothing, and the first version of this stimulus did exactly that.
 SET = (
-    "Daily takings, in rupees, over four days: 240, 300, 360 and 400."
+    "A shop's takings, in rupees, over four trading days.\n"
+    "Day | Takings\n"
+    "Monday | 240\n"
+    "Tuesday | 300\n"
+    "Wednesday | 360\n"
+    "Thursday | 400\n"
+    "The shop does not trade on Friday."
 )
 
 

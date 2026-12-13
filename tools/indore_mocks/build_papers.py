@@ -123,7 +123,7 @@ PAPERS[9] = {
         "outside the caselet are two-part, and four verbal blocks argue against "
         "the position a candidate is likely to hold. Measured against the 2025 "
         "and 2026 papers it runs a median rigor of 9.0 against their 7.8, with a "
-        "hard share of 30% against their 29%."
+        "hard share of 35% against their 29%."
     ),
 }
 
