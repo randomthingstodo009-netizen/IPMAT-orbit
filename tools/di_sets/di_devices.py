@@ -670,10 +670,229 @@ def biggest_drop(t, rng):
 
 
 # --------------------------------------------------------------------------
+# DEVICE: read one named cell, or a row's own total
+# PYQ analogue: 2024 Q42 and Q43 ("The number of votes obtained by B in S2 is",
+# "The number of votes obtained by A in S5 is"), 2021 Q28 ("Total points Team F
+# scored was"), 2025 Q43 read as a cell. This is the commonest shape of all in
+# the real papers -- a single named value -- and the shelf had none of it: every
+# read it carried was a share, a ratio or a comparison.
+#
+# It is deliberately the easiest device here. A DI paper needs a few items a
+# careful candidate can bank, and a mock made only of two-condition thresholds
+# and weighted means trains a candidate to skip the block.
+# --------------------------------------------------------------------------
+def read_cell(t, rng):
+    label = t.labels[rng.randrange(len(t.labels))]
+    c = rng.randrange(t.ncols)
+    v = t.val(label, c)
+    if v == 0:
+        raise Unsupported('a zero cell is not worth asking for')
+    # Distractors are the neighbouring readings: the same row in another column,
+    # and the same column in another row. Both are what a misread of the grid
+    # actually produces, so neither can be ruled out without looking.
+    # Every other cell of the same row, then every other cell of the same
+    # column, which is the set a misread of the intersection actually produces.
+    # A five-row, four-column table has enough distinct values for three; a small
+    # or repetitive one may not, so last resort is the value's own neighbours.
+    others = [t.val(label, j) for j in range(t.ncols) if j != c]
+    others += [t.val(lab, c) for lab in t.labels if lab != label]
+    others += [v + d for d in (1, -1, 10, -10, 2, -2)]
+    alts, seen = [], {fmt_int(v)}
+    for o in others:
+        if o != v and o >= 0 and fmt_int(o) not in seen:
+            seen.add(fmt_int(o))
+            alts.append(fmt_int(o))
+        if len(alts) == 3:
+            break
+    assert len(alts) == 3, 'could not build three distractors for a cell read'
+    # The column is named by its own heading rather than by its unit. A unit is
+    # not unique -- two columns can both be in thousands -- so a prompt phrased
+    # as "the number of kg in D3" cannot be re-derived from the table, and the
+    # verifier has no way to know which column was meant.
+    return finish_mcq(
+        'The number of %s for %s is' % (t.cols[c], label),
+        fmt_int(v),
+        alts,
+        'One named cell, read on the intersection of its row and its column.',
+        '%s is on row %s and column %s, and the grid reads %s there.' % (
+            t.cols[c], label, t.cols[c], fmt_int(v)),
+        'The nearby values are the same row in another column or another row in '
+        'the same column, which is the wrong intersection.',
+        'Find the row label, then the column heading, then the cell.',
+        ['Data Interpretation', 'READ'],
+    )
+
+
+# --------------------------------------------------------------------------
+# DEVICE: a row's own total across its columns
+# --------------------------------------------------------------------------
+def row_total(t, rng):
+    label = t.labels[rng.randrange(len(t.labels))]
+    total = t.rowsum(label)
+    if not total:
+        raise Unsupported('a zero row has no total')
+    alt_labs = [x for x in t.labels if x != label]
+    alts = [fmt_int(t.rowsum(alt_labs[i])) for i in range(min(3, len(alt_labs)))]
+    seen = {fmt_int(total)}
+    out = []
+    for a in alts:
+        if a not in seen:
+            seen.add(a)
+            out.append(a)
+    while len(out) < 3:
+        out.append(fmt_int(total + len(out) + 1))
+    return finish_mcq(
+        'Total %s for %s was' % (t.rowhead_plural, label),
+        fmt_int(total),
+        out[:3],
+        'A row total is every column of that one row added; it is not a column '
+        'total and it is not the row\'s largest cell.',
+        '%s reads %s across its %d columns, which sums to %s.' % (
+            label, ' + '.join(fmt_int(v) for v in t._index[label]), t.ncols,
+            fmt_int(total)),
+        'Reading down a column instead of across the row is the usual slip.',
+        'Add across the one row.',
+        ['Data Interpretation', 'ROWSUM'],
+    )
+
+
+# --------------------------------------------------------------------------
+# DEVICE: highest row on a printed column
+# PYQ analogue: 2021 Q27 "Which team has the highest number of draws", 2025
+# Q41 "Which month had the highest percentage decline ...", 2024 Q44 "the
+# lowest number of votes were in". The plainest DI item there is, and the shelf
+# did not carry it at all -- every ordering item it had was on a derived
+# measure.
+# --------------------------------------------------------------------------
+def extreme_row(t, rng):
+    c = rng.randrange(t.ncols)
+    ranked = sorted(t.col(c), key=lambda kv: -kv[1])
+    top, bottom = ranked[0], ranked[-1]
+    if top[1] == ranked[1][1]:
+        raise Unsupported('two rows tie for the top of that column')
+    want_high = rng.random() < 0.6
+    pick = top if want_high else bottom
+    word = 'highest' if want_high else 'lowest'
+    other = [lab for lab, _ in ranked if lab != pick[0]]
+    rng.shuffle(other)
+    return finish_mcq(
+        'Which %s had the %s %s?' % (t.rowhead, word, t.cols[c]),
+        pick[0],
+        other[:3],
+        'The whole column has to be compared; the answer is the row at one end '
+        'of the order, not the row with the largest total.',
+        '%s reads %s and %s reads %s, so the %s is %s.' % (
+            pick[0], fmt_int(pick[1]),
+            (bottom if want_high else top)[0],
+            fmt_int((bottom if want_high else top)[1]),
+            word, pick[0]),
+        'Picking the row that is biggest on another column is the usual slip: '
+        'these columns are not ranked together.',
+        'Scan the one column and take its end.',
+        ['Data Interpretation', 'EXTREME'],
+    )
+
+
+# --------------------------------------------------------------------------
+# DEVICE: change from the previous row
+# PYQ analogue: 2025 Q41 and Q43 ("the highest percentage decline ... as
+# compared to the previous month", "By what percentage did net sales for June
+# increase as compared to May"). The table is read as an ordered series, which
+# no other device here does.
+# --------------------------------------------------------------------------
+def period_change(t, rng):
+    c = rng.randrange(t.ncols)
+    rows = t.col(c)
+    if len(rows) < 3:
+        raise Unsupported('too few rows to compare consecutive periods')
+    steps = []
+    for i in range(1, len(rows)):
+        (la, va), (lb, vb) = rows[i - 1], rows[i]
+        if not va:
+            continue
+        steps.append((lb, la, vb - va, 100.0 * (vb - va) / va))
+    if len(steps) < 2:
+        raise Unsupported('no two comparable periods')
+    gainers = [st for st in steps if st[2] > 0 and st[3] < 300]
+    if not gainers:
+        raise Unsupported('the column only falls')
+    best = max(gainers, key=lambda st: st[3])
+    pct = 100.0 * best[2] / t.val(best[1], c)
+    # The distractors are other *positive* rises in the same column, or, when the
+    # column has too few, values a few points either side of the key. A negative
+    # number offered against a question that says "rise" is one a candidate
+    # rejects without reading the table.
+    other = [st for st in steps if st is not best and st[2] > 0 and st[3] < 300]
+    rng.shuffle(other)
+    alts = [fmt_pct(100.0 * st[2] / t.val(st[1], c)) for st in other[:3]]
+    for d in (5, -5, 10, -10, 15, -15):
+        if len(alts) >= 3:
+            break
+        cand = fmt_pct(pct + d)
+        if cand not in alts and pct + d > 0:
+            alts.append(cand)
+    assert len(alts) >= 3, 'could not build three percentage distractors'
+    return finish_mcq(
+        'By what percentage did %s rise from %s to %s?' % (
+            t.cols[c], best[1], best[0]),
+        fmt_pct(pct),
+        alts[:3],
+        'A percentage change divides the difference by the *earlier* value, not '
+        'by the later one and not by the row total.',
+        '%s reads %s and %s reads %s, a rise of %s, which is %s of %s.' % (
+            best[1], fmt_int(t.val(best[1], c)), best[0], fmt_int(t.val(best[0], c)),
+            fmt_int(best[2]), fmt_pct(pct), fmt_int(t.val(best[1], c))),
+        'Dividing by the later value gives a smaller percentage and is the '
+        'commonest wrong option on this item type.',
+        'Difference over the earlier figure, once.',
+        ['Data Interpretation', 'CHANGE'],
+    )
+
+
+# --------------------------------------------------------------------------
+# DEVICE: average of a column over the rows
+# PYQ analogue: 2019 Q56 "Average annual exports for the given period
+# (2006-2017) was approximately". A total divided by the number of rows.
+# --------------------------------------------------------------------------
+def column_average(t, rng):
+    c = rng.randrange(t.ncols)
+    total = t.colsum(c)
+    n = len(t.labels)
+    if not total or not n:
+        raise Unsupported('a zero column has no average worth asking for')
+    mean = total / float(n)
+    # Options are the neighbouring readings a candidate gets by summing wrong:
+    # the total itself, the total over one row fewer, and the largest cell.
+    biggest = max(v for _, v in t.col(c))
+    alts = [fmt_int(round(mean / 10.0) * 10),  # nearest rounded decade
+            fmt_int(round(mean) - max(1, int(round(mean * 0.1)))),
+            fmt_int(biggest if abs(biggest - mean) > 1 else total)]
+    return finish_mcq(
+        'The average %s over the %d %s, to the nearest whole number, is' % (
+            t.cols[c], n, t.rowhead_plural),
+        fmt_int(round(mean)),
+        alts,
+        'An average over the rows is the column total divided by the count of '
+        'rows -- not the total, and not the middle row.',
+        'The column totals %s over %d rows, so the mean is %s.' % (
+            fmt_int(total), n, fmt_int(round(mean))),
+        'Reporting the column total, or the middle row read off the table, '
+        'answers a different question.',
+        'Sum the column once, divide by the row count.',
+        ['Data Interpretation', 'AVERAGE'],
+    )
+
+
+# --------------------------------------------------------------------------
 # the catalogue
 # --------------------------------------------------------------------------
 CORE = [
+    read_cell,
+    row_total,
     share_of_column,
+    extreme_row,
+    column_average,
+    period_change,
     twin_condition,
     row_gap,
     rank_on_derived,
