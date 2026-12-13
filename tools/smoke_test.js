@@ -400,7 +400,16 @@ const overlayButton = (re) => {
     sectionCard ? text(sectionCard).slice(0, 90) : '<no card>');
   const saCards = Array.from(body().querySelectorAll('.mx-card'))
     .filter((c) => /SA Sectional/i.test(text(c)));
-  check('eight SA sectionals listed', saCards.length === 8, String(saCards.length));
+  // The count is checked against the bank rather than hardcoded: adding a
+  // sectional is a content change, and a smoke test that has to be edited every
+  // time one is added is a smoke test that will be edited wrongly. What matters
+  // is that every published SA sectional is reachable from this catalogue.
+  const saPublished = (data.topics || [])
+    .filter((t) => t && t.kind === 'sectional' && t.subject === 'QA'
+      && (t.sections || []).some((sec) => String(sec.qtype).toLowerCase() === 'sa'))
+    .length;
+  check('every SA sectional listed', saCards.length === saPublished,
+    `${saCards.length} cards vs ${saPublished} published`);
   const startSa = saCards.length && buttonByText(saCards[0], /Start paper/);
   check('SA paper can be started', !!startSa);
   click(startSa);

@@ -135694,6 +135694,336 @@ window.ORBIT_CONFIG = {
       "explanation": "Key Concept: 'Prodigal' means recklessly wasteful with money or resources.\nStep-by-Step Solution: The opposite of reckless spending is careful saving. 'Wasteful' and 'lavish' are synonyms of prodigal; 'abundant' describes quantity, not spending habits.\nShortcut: Three options cluster around excess; the outlier is the answer.\nExam Trap: 'Abundant' shares the sense of plenty and is often chosen, but abundance is what you have; prodigality is what you do with it. The antonym needed concerns spending, not quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
+    },
+    "sa-p9-q01": {
+      "id": "sa-p9-q01",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "For how many integer values of k does the equation (k - 2)x^2 - (2k + 1)x + (k + 3) = 0 have two integer roots? Count each value of k once rather than once per pair of roots, and remember that k = 2 does not give a quadratic equation at all because the coefficient of x^2 vanishes there.",
+      "answerText": "4",
+      "explanation": "Key Concept: A quadratic has integer roots only when its discriminant is a perfect square and each root then divides exactly. The first job is to see what the discriminant actually depends on.\nStep-by-Step Solution: Discriminant = (2k+1)^2 - 4(k-2)(k+3) = 4k^2+4k+1 - 4(k^2+k-6) = 25. The k cancels completely, so the discriminant is always 25 and the roots are always ((2k+1) +/- 5)/(2k-4), that is (k+3)/(k-2) and (k-1)/(k-2). Each is an integer only when k-2 divides both k+3 = (k-2)+5 and k-1 = (k-2)+1, so k-2 must divide 5: k-2 is one of +/-1, +/-5, giving k = 1, 3, -3 and 7. All four give a real quadratic, so the answer is 4.\nShortcut: Once the discriminant is constant, only the division can fail: k-2 divides 5 is four values, straight off.\nExam Trap: Counting k = 2, where the leading coefficient vanishes and the equation is linear rather than quadratic, or forgetting the negative divisors and so reporting 2.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "the parameter cancels, so the count is real"
+    },
+    "sa-p9-q02": {
+      "id": "sa-p9-q02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "A two-digit positive integer n is called balanced when n equals 4 times the sum of its own two digits, so 12 is balanced because 12 = 4 x (1+2), 24 is balanced as well, and 25 is not. Counting each balanced integer once, remembering that the tens digit cannot be 0 and that each digit is at most 9, what is the sum of all the balanced integers?",
+      "answerText": "120",
+      "explanation": "Key Concept: A digit condition becomes an equation in the tens digit and the units digit, and the equation is then solved over digits rather than searched over numbers.\nStep-by-Step Solution: Write n = 10a + b with a from 1 to 9 and b from 0 to 9. The condition 10a + b = 4(a + b) gives 6a = 3b, so b = 2a. Every a from 1 to 4 gives a legal b of 2, 4, 6 and 8, while a = 5 would need b = 10, which is not a digit. The balanced numbers are 12, 24, 36 and 48, and each is 12 times its own tens digit, so their sum is 12 x (1+2+3+4) = 120.\nShortcut: b = 2a is one line, and each balanced number is 12a, so the sum is 12 x (1 + 2 + 3 + 4) = 120 without testing a single number.\nExam Trap: Allowing a = 5 with b = 10, which is not a digit, or starting the tens digit at 0 and counting 00, which is not a two-digit number.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a condition applied before counting, not after"
+    },
+    "sa-p9-q03": {
+      "id": "sa-p9-q03",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The equation x^2 - 10x + k = 0 has two real roots, and the sum of the squares of those two roots is 58. What is the value of k, given that k is positive and that no root is repeated?",
+      "answerText": "21",
+      "explanation": "Key Concept: The sum of the squares of the roots is not a coefficient, so it has to be rewritten in terms of the two things that are: the sum and the product.\nStep-by-Step Solution: Write the roots as p and q. Then p + q = 10 and pq = k, and p^2 + q^2 = (p+q)^2 - 2pq = 100 - 2k. Setting that equal to 58 gives 2k = 42, so k = 21, and the roots are 3 and 7.\nShortcut: Go straight for the identity: sums of squares become squares of sums minus twice the product, and the sum is already in front of you.\nExam Trap: Reporting 100 - 58 = 42 as k, which forgets that the identity halves the difference.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a quantity that is not a coefficient"
+    },
+    "sa-p9-q04": {
+      "id": "sa-p9-q04",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "A committee of 3 people is chosen from a group of 5 men and 4 women. How many such committees contain at least one woman, counting each committee once rather than once per ordering of its members?",
+      "answerText": "74",
+      "explanation": "Key Concept: At least one is almost always a complement count: the only committees with no woman at all are the all-male ones, and those are easy to count directly.\nStep-by-Step Solution: There are C(9,3) = 84 committees in total. The all-male committees number C(5,3) = 10, so 84 - 10 = 74 contain at least one woman.\nShortcut: 84 - 10 = 74: subtract the single all-male case from the total.\nExam Trap: Counting committees with exactly one woman and then multiplying by which seat she takes, which overcounts committees with two women.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "complement, not direct count"
+    },
+    "sa-p9-q05": {
+      "id": "sa-p9-q05",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "A alone can finish a job in 12 days and B alone in 18 days. They work together for 4 days, after which A leaves and B finishes the job alone. In how many days in total, counting from the start, is the job finished?",
+      "answerText": "12",
+      "explanation": "Key Concept: Two people working together and then one working alone means the fraction completed is tracked across two phases, and the phases add to one job rather than being averaged.\nStep-by-Step Solution: Together their rate is 1/12 + 1/18 = 5/36 of the job per day. In 4 days they finish 4 x 5/36 = 5/9. That leaves 4/9, which B alone covers at 1/18 a day: (4/9) divided by (1/18) = 8 days. The job takes 4 + 8 = 12 days in total.\nShortcut: Work in 36 units: together 5 units a day, 4 days is 20 units, 16 remain, B does 2 a day, so 8 more days.\nExam Trap: Reporting B's 8 days as the answer, which is the time after A leaves rather than the total from the start.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "two phases, not an average"
+    },
+    "sa-p9-q06": {
+      "id": "sa-p9-q06",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The function f is defined by f(x) = (x + 3)/(x - 2) for every real x except x = 2, and f(f(x)) means the value of f at the number f(x). For how many integers x strictly between -20 and 40 is f(f(x)) defined and an integer, counting each such integer x once?",
+      "answerText": "5",
+      "explanation": "Key Concept: A composition has two domain conditions: x must be legal for the inner application, and the inner value must itself be legal for the outer one. Both must be applied before anything is counted.\nStep-by-Step Solution: Substituting gives f(f(x)) = ((x+3)/(x-2) + 3) / ((x+3)/(x-2) - 2) = (x+3+3x-6)/(x+3-2x+4) = (4x-3)/(7-x). So f(f(x)) is an integer exactly when 7-x divides 4x-3; writing 4x-3 = -4(7-x) + 25 shows 7-x must divide 25. The divisors +/-1, +/-5, +/-25 give the candidate x, and keeping only those strictly inside the range and clear of the two excluded values leaves 5 such integers.\nShortcut: Rewrite the numerator over the new denominator once: 4x-3 = -4(7-x) + 25, so the item is how many divisors of 25 survive two exclusions.\nExam Trap: Treating x = 7 as legal because f(7) exists, when f(f(x)) needs the inner value to be legal too -- and the inner value hits the forbidden input exactly at x = 7.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a buried exclusion in a composition"
+    },
+    "sa-p9-q07": {
+      "id": "sa-p9-q07",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many distinct arrangements of the 7 letters of the string AABBBCD keep the 2 A's apart from each other and do not have all 3 B's adjacent? Treat arrangements that differ only by swapping the two identical A's, or two of the identical B's, as the same arrangement, and count each such arrangement once rather than once per ordering of the identical letters.",
+      "answerText": "264",
+      "explanation": "Key Concept: Forbidden adjacency is counted by the complement: total distinct arrangements, minus those with AA together, minus those with BBB together, plus back the arrangements where both happen.\nStep-by-Step Solution: The multiset AABBBCD has 7!/(2! x 3!) = 420 arrangements. Fusing AA into one object leaves 6 objects with three B's, giving 6!/3! = 120. Fusing BBB leaves 5 objects with two A's, giving 5!/2! = 60. Fusing both leaves 5 distinct objects (AA, BBB, C, D) each once, giving 5! = 120. So the count is 420 - 120 - 60 + 120 = 264 -- and the last term is 120, not 60, because once both blocks are fused no letter repeats at all.\nShortcut: Count the complement: subtract the two block cases and add back the double count, checking that the double-count term is larger than either single term.\nExam Trap: Taking the double-count term as 5!/2! = 60 by analogy with the single terms, which gives 300 and is wrong.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "count, then remove what the stem forbids"
+    },
+    "sa-p9-q08": {
+      "id": "sa-p9-q08",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "The line 3x + 4y = 48 meets the x-axis at the point P and the y-axis at the point Q, and O is the origin. What is the area, in square units, of the triangle OPQ whose vertices are the two intercepts and the origin?",
+      "answerText": "96",
+      "explanation": "Key Concept: A line's intercepts come from setting one variable to zero, and the triangle they make with the axes is right-angled at the origin, so its area is half the product of the two intercepts.\nStep-by-Step Solution: At P, y = 0 gives 3x = 48 and x = 16. At Q, x = 0 gives 4y = 48 and y = 12. The legs are 16 and 12, so the area is 16 x 12/2 = 96.\nShortcut: The intercepts are 48/3 and 48/4 -- the constant over each coefficient -- so 16 and 12, and half their product is 96.\nExam Trap: Reading the coefficients 3 and 4 as the intercepts, which gives 6, or omitting the halving and reporting 192.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "an endpoint that is legal, not excluded"
+    },
+    "sa-p9-q09": {
+      "id": "sa-p9-q09",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "Rs 8,000 is invested at 10 per cent per annum compounded annually. After two years the entire amount is moved to a scheme paying 5 per cent per annum simple interest, where it stays three more years. What is the final amount, in rupees, with no rounding between the two stages?",
+      "answerText": "11132",
+      "explanation": "Key Concept: Interest under two regimes is applied in sequence, and the output of the first stage is the principal of the second. Compounding and simple interest must not be mixed across the boundary.\nStep-by-Step Solution: After two years compounded at 10 per cent, the amount is 8000 x 1.21 = 9680. That 9680 is then the principal for three years of simple interest at 5 per cent, which pays 9680 x 0.05 x 3 = 1452. The final amount is 9680 + 1452 = 11132 rupees.\nShortcut: 1.1 squared is 1.21, giving 9680; simple interest at 5 per cent for three years adds 15 per cent, so 9680 x 1.15 = 11132.\nExam Trap: Applying simple interest for all five years, which gives 12000, or compounding the second stage as well, which gives 11213.62.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "the formula you reach for first is not the one that applies"
+    },
+    "sa-p9-q10": {
+      "id": "sa-p9-q10",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "An arithmetic progression starts at 3 and rises by 5 each term, so its terms are 3, 8, 13 and so on. A geometric progression starts at 2 and doubles, so its terms are 2, 4, 8 and so on. How many terms of the arithmetic progression, counting only those that do not exceed 20,000, also appear in the geometric progression?",
+      "answerText": "3",
+      "explanation": "Key Concept: A term in both sequences must satisfy two structures at once: it is 5i + 3 for some i, and it is a power of 2. Solving those together needs a congruence, and then a count under the cap.\nStep-by-Step Solution: Terms of the AP are 5i + 3 and terms of the GP are 2^m, so 2^m = 3 modulo 5. Powers of 2 modulo 5 cycle 2, 4, 3, 1 with period 4, so m = 3 modulo 4. Below 20,000 the relevant powers are 2^3 = 8, 2^7 = 128 and 2^11 = 2048, while 2^15 = 32768 is already past the cap. So three terms are shared.\nShortcut: Only the congruence matters: check 8, 128 and 2048 by division by 5 and stop at 2^11.\nExam Trap: Counting every power of 2 below the cap, which ignores the congruence and counts far too many terms.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "count the whole set, not the first hit"
+    },
+    "sa-p9-q11": {
+      "id": "sa-p9-q11",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "A three-element subset is chosen from the integers 1 to 8. How many such subsets have an even sum, counting each subset once rather than once per ordering of its elements?",
+      "answerText": "28",
+      "explanation": "Key Concept: A sum is even exactly when the number of odd elements in it is even, so the count splits into choosing from the four even numbers and the four odd numbers separately.\nStep-by-Step Solution: Among 1 to 8 there are 4 even and 4 odd numbers. An even sum needs either 0 or 2 odd elements: choosing 3 from the 4 evens gives 4 subsets, and choosing 2 from the 4 odds with 1 from the 4 evens gives 6 x 4 = 24. The total is 4 + 24 = 28.\nShortcut: Parity alone decides it: C(4,3) + C(4,2)C(4,1) = 4 + 24 = 28, and the actual values never matter.\nExam Trap: Counting ordered triples instead of subsets, which multiplies the answer by 6, or allowing 4 odd elements when only 3 are being chosen.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a condition on parity, not on size"
+    },
+    "sa-p9-q12": {
+      "id": "sa-p9-q12",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "Two circles with radii 20 and 5 are externally tangent to each other, so their centres are exactly 25 units apart. A direct common tangent touches the larger circle at P and the smaller circle at Q, and does not cross the line joining the two centres. What is the length PQ, in units?",
+      "answerText": "20",
+      "explanation": "Key Concept: For two externally tangent circles the centres are the sum of the radii apart, and a direct common tangent forms a right triangle whose legs are PQ and the difference of the radii.\nStep-by-Step Solution: The centres are 20 + 5 = 25 apart. Dropping a perpendicular from the smaller centre to the larger radius gives a right triangle with hypotenuse 25 and one leg 20 - 5 = 15, so the other leg is sqrt(625 - 225) = 20, and that leg is PQ.\nShortcut: For tangent circles, PQ = 2 sqrt(r1 r2) = 2 sqrt(100) = 20 -- one step, and it holds only because the circles touch.\nExam Trap: Using the sum of the radii 25 as the small leg, which gives 0, or forgetting that the formula is for a direct tangent and not a transverse one.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a relation that only holds in the tangent case"
+    },
+    "sa-p9-q13": {
+      "id": "sa-p9-q13",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many four-digit numbers have all four of their digits different and are divisible by 5? Count each number once, and note that a four-digit number cannot begin with the digit 0 even though 0 may appear later.",
+      "answerText": "952",
+      "explanation": "Key Concept: Divisibility by 5 fixes the last digit to 0 or 5, and the two cases have different counts because the leading digit may not be 0 -- so the cases must be counted separately, not together.\nStep-by-Step Solution: Case 1, the number ends in 0: the first digit has 9 choices (1 to 9), the second 8 of the remaining digits, the third 7, giving 9 x 8 x 7 = 504. Case 2, the number ends in 5: the first digit has 8 choices (1 to 9 but not 5), the second 8 (0 to 9 excluding the two already used), the third 7, giving 8 x 8 x 7 = 448. The total is 504 + 448 = 952.\nShortcut: Split on the final digit, because that is the only place the two cases differ: 504 + 448, with the second case one choice lighter at the front.\nExam Trap: Treating both cases alike and computing 9 x 8 x 7 twice, which double-counts numbers beginning with 5 and comes out at 1008.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "the same rule, two different counts"
+    },
+    "sa-p9-q14": {
+      "id": "sa-p9-q14",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "For how many integers x is it true both that x^2 - 12x + 27 <= 0 and that 2x - 5 > 0, counting each integer x once and remembering that the first condition includes its own endpoints while the second excludes its boundary value at x = 2.5?",
+      "answerText": "7",
+      "explanation": "Key Concept: Two conditions on the same variable intersect: solve each for its own interval and then take the overlap. Solving the second one last does not mean it applies last.\nStep-by-Step Solution: x^2 - 12x + 27 = (x-3)(x-9) <= 0 on the closed interval [3, 9]. 2x - 5 > 0 gives x > 2.5. The overlap is 3 <= x <= 9, and both ends are included by the closed condition, so 3, 4, 5, 6, 7, 8 and 9 all qualify: seven integers.\nShortcut: The parabola's interval is closed at 3 and 9, and x > 2.5 excludes nothing inside it, so the count is 9 - 3 + 1 = 7.\nExam Trap: Treating [3, 9] as open, which drops two integers, or applying the strict inequality to x = 3, which drops one.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "combine the conditions before counting"
+    },
+    "sa-p9-q15": {
+      "id": "sa-p9-q15",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "A sum of money doubles itself in 8 years when it is invested at a fixed rate of simple interest. At that same rate, in how many years will the sum become 4 times itself, counting the years from the moment of investment rather than from the doubling?",
+      "answerText": "24",
+      "explanation": "Key Concept: Simple interest adds the same amount every year, so the time to reach a multiple is in direct proportion to the interest needed.\nStep-by-Step Solution: Doubling in 8 years means 8 years of interest equals one principal. Four times itself needs three principals of interest, which takes 3 x 8 = 24 years from the start.\nShortcut: Under simple interest, n times takes (n - 1) x 8 years: three times for four times, so 24.\nExam Trap: Answering 16 by doubling the doubling time, which is the compound-interest answer and the reason this item is here.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "linear versus compounding"
+    },
+    "sa-p10-q01": {
+      "id": "sa-p10-q01",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "A sequence has first term 1. At odd positions the next term is three times the current term less 2, and at even positions the next term is the current term plus 7, where the position counts the term being produced rather than the term in hand. What is the 12th term of the sequence?",
+      "answerText": "2542",
+      "explanation": "Key Concept: A rule that depends on the parity of the position is two recurrences that alternate, so the safe route composes two steps into one pair rule and then counts how many pairs the target needs.\nStep-by-Step Solution: Term 2 comes from an odd position: 3 x 1 - 2 = 1. Term 3 from an even position: 1 + 7 = 8. Term 4: 3 x 8 - 2 = 22. Term 5: 22 + 7 = 29. Composing a pair gives t -> 3t + 5, so six applications of the pair rule land the 12th term at 2542.\nShortcut: The pair rule is 3t + 5, and the 12th term needs six paired steps with no leftover odd step.\nExam Trap: Applying the odd-position rule to the 12th term itself rather than to the step that produces it, or applying one rule at every position.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "two rules that alternate"
+    },
+    "sa-p10-q02": {
+      "id": "sa-p10-q02",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "An arithmetic progression has fifth term 14 and tenth term 29. What is its twentieth term, given that the progression is increasing and that the same common difference applies throughout?",
+      "answerText": "59",
+      "explanation": "Key Concept: Two given terms fix the progression completely, because the gap between them is a whole number of common differences -- so find the difference first, then the first term, then anything.\nStep-by-Step Solution: The tenth term exceeds the fifth by 5 common differences, so 5d = 29 - 14 = 15 and d = 3. Then the fifth term is a + 4d = 14, so a = 2. The twentieth term is a + 19d = 2 + 57 = 59.\nShortcut: Jump straight from the tenth term: the twentieth is ten differences further on, so 29 + 10 x 3 = 59.\nExam Trap: Dividing the gap 15 by 10 instead of by 5, which gives d = 1.5, or counting the twentieth term as a + 20d rather than a + 19d.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a gap that is a known number of steps"
+    },
+    "sa-p10-q03": {
+      "id": "sa-p10-q03",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "Two triangles are similar, and corresponding sides are in the ratio 3 : 5. The difference between their areas is 96 square centimetres, the larger area being the greater of the two. What is the area of the larger triangle, in square centimetres?",
+      "answerText": "150",
+      "explanation": "Key Concept: Similar figures scale lengths by k and areas by k squared, so the areas here are in the ratio 9 : 25 and the difference of 96 is a difference of sixteen equal parts.\nStep-by-Step Solution: Areas are in the ratio 9 : 25. Their difference is 16 parts, so one part is 96/16 = 6, and the larger area is 25 x 6 = 150 square centimetres.\nShortcut: 96 divided by (25 - 9) is 6, then multiply by 25: one division, one multiplication.\nExam Trap: Applying the side ratio directly to the areas, which makes the larger area 144, or reading 96 as one part and reporting 2400.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "scale factors applied to the wrong quantity"
+    },
+    "sa-p10-q04": {
+      "id": "sa-p10-q04",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many ordered pairs of positive integers (a, b) satisfy both a + b = 90 and a < b, counting (40, 50) and (50, 40) as two different pairs wherever both satisfy the conditions, and counting each qualifying pair once?",
+      "answerText": "44",
+      "explanation": "Key Concept: A fixed sum with an order constraint is counted by halving the total and handling the middle case separately, because an even sum has one pair with equal entries.\nStep-by-Step Solution: With a + b = 90 and both positive, there are 89 ordered pairs whose entries are distinct, since a runs from 1 to 89 with b = 90 - a. The pair (45, 45) has equal entries and fails a < b. The other 88 pairs split evenly between a < b and a > b, so 44 satisfy the condition.\nShortcut: Even sum, distinct values: (89 - 1)/2 = 44, the subtraction being the equal pair.\nExam Trap: Reporting 89, which drops a < b, or 45, which keeps the equal pair the strict inequality excludes.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "an identity instead of a list"
+    },
+    "sa-p10-q05": {
+      "id": "sa-p10-q05",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "In a firm the ratio of foreign to domestic employees was 5 : 8. Ten new employees of each kind were then hired, and the ratio became 7 : 10. What was the total number of employees after the hiring, counting both kinds together?",
+      "answerText": "85",
+      "explanation": "Key Concept: A ratio that changes under equal additions is solved by writing both states with the same multiplier, because equal additions do not preserve a ratio.\nStep-by-Step Solution: Let the original counts be 5k and 8k. Then (5k + 10)/(8k + 10) = 7/10, so 50k + 100 = 56k + 70, giving 6k = 30 and k = 5. The originals were 25 and 40, and after hiring the total is 35 + 50 = 85.\nShortcut: Cross-multiply once: 6k = 30, so k = 5, and the total is 13k + 20.\nExam Trap: Adding 10 to the ratio terms, which treats a ratio as a count rather than a comparison, or reporting the original total of 65.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a ratio that does not survive the change"
+    },
+    "sa-p10-q06": {
+      "id": "sa-p10-q06",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "A 2 by 2 matrix has determinant 5 and trace 7. What is the determinant of the matrix obtained by squaring it, given that the matrix has two distinct real eigenvalues?",
+      "answerText": "25",
+      "explanation": "Key Concept: Squaring a matrix multiplies its eigenvalues, and the determinant of a matrix is the product of its eigenvalues -- so the question is about the product, not about either eigenvalue on its own.\nStep-by-Step Solution: If the eigenvalues are a and b, then a + b = 7 (the trace) and ab = 5 (the determinant). Squaring the matrix squares each eigenvalue, so the new determinant is a^2 b^2 = (ab)^2 = 25.\nShortcut: The determinant of a power is the power of the determinant: det(M^2) = det(M)^2 = 5^2 = 25, and the trace is only there to make the eigenvalues real and distinct.\nExam Trap: Using the trace instead, or trying to find the eigenvalues and cubing the wrong one -- the trace is not needed at all.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a property that survives the power"
+    },
+    "sa-p10-q07": {
+      "id": "sa-p10-q07",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The two roots of x^2 - 8x + c = 0 differ by 4, and both roots are positive. What is the value of c?",
+      "answerText": "12",
+      "explanation": "Key Concept: The difference of the roots is not a coefficient, so it has to be rewritten in terms of the sum and the product, which are.\nStep-by-Step Solution: Write the roots as p and q. Then p + q = 8 and pq = c, and (p - q)^2 = (p + q)^2 - 4pq = 64 - 4c. Since p - q = 4, we get 16 = 64 - 4c, so 4c = 48 and c = 12; the roots are 6 and 2.\nShortcut: Go from the difference straight to the product: 4c = 64 - 16, one subtraction and one division.\nExam Trap: Using (p+g)^2 + 4pq instead of minus, which gives c = 20 and roots that do not differ by 4.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a difference that is not a coefficient"
+    },
+    "sa-p10-q08": {
+      "id": "sa-p10-q08",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "A triangle has sides of length 6, 8 and 10 centimetres. What is its area, in square centimetres, given that its longest side is opposite the angle between the two shorter sides and that the angle is not obtuse?",
+      "answerText": "24",
+      "explanation": "Key Concept: The converse of Pythagoras identifies the shape: if the squares of the two shorter sides add to the square of the longest, the angle between the shorter sides is a right angle and they are the legs.\nStep-by-Step Solution: 6^2 + 8^2 = 36 + 64 = 100 = 10^2, so the triangle is right-angled with legs 6 and 8. Area = 6 x 8/2 = 24 square centimetres.\nShortcut: Recognising the 6-8-10 triple as a 3-4-5 scaled by two gives the right angle immediately, so no altitude is needed.\nExam Trap: Using Heron's formula needlessly, or taking 10 as the height and reporting 40.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "an unused figure in the stem"
+    },
+    "sa-p10-q09": {
+      "id": "sa-p10-q09",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "Six people sit around a circular table with 6 seats. Rotations count as identical, reflections do not. In how many of the seatings do two particular people, A and B, avoid sitting next to each other, counting each seating once and noting there are 5! = 120 in total?",
+      "answerText": "72",
+      "explanation": "Key Concept: Circular arrangements fix one person to remove the rotation symmetry, so n people give (n-1)! seatings. A forbidden adjacency is then removed by fusing the pair into one block.\nStep-by-Step Solution: Six people around a circle give 5! = 120 seatings. Fusing the two particular people gives 4! = 24 arrangements of the fused object and the other four, and the pair can sit in two orders inside the block, so 48 seatings have them adjacent. 120 - 48 = 72.\nShortcut: 5! - 2 x 4! = 120 - 48 = 72: fix the circle first, subtract the fused case second.\nExam Trap: Using 6! for a circular arrangement, which counts each rotation six times, or halving for reflections, which the stem does not want.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "remove the symmetry first, then the restriction"
+    },
+    "sa-p10-q10": {
+      "id": "sa-p10-q10",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The two roots of x^2 - kx + 36 = 0 are positive real numbers in the ratio 4 : 1, so one root is four times the other. What is the value of k?",
+      "answerText": "15",
+      "explanation": "Key Concept: Roots in a fixed ratio are handled by naming them 4m and m, then using both the product and the sum: the product pins m down and the sum gives k.\nStep-by-Step Solution: Roots 4m and m give product 4m^2 = 36, so m = 3 since the roots are positive. The roots are 12 and 3, and their sum is the coefficient k, so k = 15.\nShortcut: Product 36 and ratio 4 : 1 means the roots are sqrt(4 x 36) = 12 and its quarter 3, whose sum is 15.\nExam Trap: Taking m = -3, which gives negative roots and contradicts the stem, or reporting the product 36 as k.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "name the roots, then use both relations"
+    },
+    "sa-p10-q11": {
+      "id": "sa-p10-q11",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "A is 25 per cent more efficient than B. Together they finish a job in 20 days. In how many days would B alone finish it?",
+      "answerText": "45",
+      "explanation": "Key Concept: Efficiency is a rate, so 25 per cent more efficient means A's rate is 1.25 times B's. The combined rate is the sum, and the answer is a reciprocal.\nStep-by-Step Solution: Let B's rate be b per day, so A's is 1.25b. Together the rate is 2.25b, and 2.25b = 1/20, so b = 1/45. B alone takes 45 days.\nShortcut: 1.25 + 1 = 9/4, so 20 days together means B alone takes 20 x 9/4 = 45 days.\nExam Trap: Reading 25 per cent more efficient as 25 per cent less time, which gives 40 and is the error the wording is chosen to catch.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a rate stated as a relation to another rate"
+    },
+    "sa-p10-q12": {
+      "id": "sa-p10-q12",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many integers from 1 to 300 are coprime to 6, counting each integer once and noting that 1 counts as coprime to 6?",
+      "answerText": "100",
+      "explanation": "Key Concept: Coprimality to a product is coprimality to each of its prime factors, and divisibility by small primes repeats with a period equal to their product -- so the count is a count of whole periods plus a remainder.\nStep-by-Step Solution: The primes of 6 are 2 and 3, so we need integers divisible by neither. In every block of 6 consecutive integers exactly 2 are coprime to 6: 1 and 5. The range 1 to 300 is 50 such blocks, so the count is 50 x 2 = 100.\nShortcut: Euler's totient of 6 is 2 per period, and 300/6 = 50 periods, so 100.\nExam Trap: Using the totient of 300 instead of a period count, or forgetting that the range starts at 1 rather than 0.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "count whole periods"
+    },
+    "sa-p10-q13": {
+      "id": "sa-p10-q13",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The positive number x satisfies x + 1/x = 3. What is the value of x^3 + 1/x^3, given that x is not an integer, that x lies between 2 and 3, and that the cube can be expanded without ever finding x?",
+      "answerText": "18",
+      "explanation": "Key Concept: Symmetric expressions in x and 1/x are built from the sum and not from x itself, so the cube is expanded in terms of the sum that is given.\nStep-by-Step Solution: Cubing both sides of x + 1/x = 3 gives x^3 + 3x + 3/x + 1/x^3 = 27, that is x^3 + 1/x^3 + 3(x + 1/x) = 27. Since x + 1/x = 3, we get x^3 + 1/x^3 = 27 - 9 = 18.\nShortcut: The identity a^3 + b^3 = (a+b)^3 - 3ab(a+b) with ab = 1 gives 27 - 9 = 18 in one line.\nExam Trap: Solving for x first, which involves a surd, or cubing only the left side and forgetting the cross terms 3x and 3/x.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a symmetric expression, not a value"
+    },
+    "sa-p10-q14": {
+      "id": "sa-p10-q14",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "From the integers 1 to 7, how many three-element subsets contain no two consecutive integers? Count each subset once rather than once per ordering, and note that the answer comes from a gap argument rather than from subtracting the bad cases out of 35.",
+      "answerText": "10",
+      "explanation": "Key Concept: A no-two-adjacent condition is not counted by subtracting the bad cases; it is counted by a gap argument that rewrites the choice as an unrestricted one.\nStep-by-Step Solution: If the three chosen numbers are a < b < c with no two consecutive, then a, b-1 and c-2 are three numbers chosen freely from 1 to 5 with no restriction at all. The number of such subsets is C(5,3) = 10, which matches a direct enumeration.\nShortcut: The standard trick: C(n - k + 1, k) = C(7-3+1, 3) = C(5,3) = 10, one line once you have seen the shift.\nExam Trap: Subtracting adjacent pairs from C(7,3) = 35, which needs a hard inclusion-exclusion and usually gets double counted.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "a restriction rewritten as freedom"
+    },
+    "sa-p10-q15": {
+      "id": "sa-p10-q15",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "A price is first reduced by 20 per cent and the reduced price is then reduced by a further 30 per cent. What is the final price, in rupees, of an article whose original price was Rs 1,000, and not the total reduction in rupees?",
+      "answerText": "560",
+      "explanation": "Key Concept: Successive percentage changes multiply rather than add, so two reductions compose into a single factor.\nStep-by-Step Solution: After 20 per cent off, the price is 1000 x 0.8 = 800. After a further 30 per cent off that reduced price, it is 800 x 0.7 = 560 rupees.\nShortcut: 0.8 x 0.7 = 0.56, so the final price is 56 per cent of 1000, or 560.\nExam Trap: Adding 20 and 30 to get a 50 per cent reduction, which gives 500 and is the reason this item exists.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer, one notch above",
+      "approach": "percentages compose by multiplication"
     }
   },
   "papers": [
@@ -141705,6 +142035,126 @@ window.ORBIT_CONFIG = {
             "sa-p8-q13",
             "sa-p8-q14",
             "sa-p8-q15"
+          ]
+        }
+      ],
+      "correct": 4,
+      "negative": 0,
+      "dataVersion": 2
+    },
+    {
+      "id": "indore-sa-09",
+      "kind": "sectional",
+      "patternKey": "indore-sa",
+      "exam": "IPMAT Indore pattern",
+      "subject": "QA",
+      "title": "IPMAT Indore — SA Sectional 09 · The Boundary Is the Question",
+      "subtitle": "15 numeric short answers · 60 marks · 45 minutes. Answer on the on-screen number pad; no options, no negative marking.",
+      "durationMin": 45,
+      "questionCount": 15,
+      "difficulty": "IIM Indore standard · Short Answer",
+      "emphasis": "Measured mix at one notch above the real block: hard 6 of 15, median rigor 9 against the block's 8",
+      "note": "Every item turns on a boundary that a first reading hides: a count that already excludes the triple, an excluded value inside a composed function, a cheap formula that does not apply, an endpoint that is closed when it looks open. This is the hardness the previous-year analysis actually shows, turned up one step.",
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "blueprint": {
+        "main": "5 algebra + 4 modern maths + 3 arithmetic + 2 geometry + 1 number system (Algebra, Arithmetic, Geometry, Modern Maths, Number System), the mix measured over indore-py-2022 to 2026. Every key is a positive integer computed from the question, not chosen in advance."
+      },
+      "notes": [
+        "15 questions · 60 marks · 45 minutes · +4 for each correct answer.",
+        "Short answers carry no negative marking, exactly as in the IPMAT Indore SA block.",
+        "Answers are positive integers — type digits only, no fraction, decimal or sign.",
+        "The mix is fixed: three questions from each of the five QA families, so every paper tests the same skills in the same proportion.",
+        "Not an official previous-year paper. The questions are written to the published pattern and benchmarked against IPMAT Indore 2019–2024."
+      ],
+      "sections": [
+        {
+          "key": "main",
+          "short": "SA",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "durationMin": 45,
+          "questionIds": [
+            "sa-p9-q01",
+            "sa-p9-q02",
+            "sa-p9-q03",
+            "sa-p9-q04",
+            "sa-p9-q05",
+            "sa-p9-q06",
+            "sa-p9-q07",
+            "sa-p9-q08",
+            "sa-p9-q09",
+            "sa-p9-q10",
+            "sa-p9-q11",
+            "sa-p9-q12",
+            "sa-p9-q13",
+            "sa-p9-q14",
+            "sa-p9-q15"
+          ]
+        }
+      ],
+      "correct": 4,
+      "negative": 0,
+      "dataVersion": 2
+    },
+    {
+      "id": "indore-sa-10",
+      "kind": "sectional",
+      "patternKey": "indore-sa",
+      "exam": "IPMAT Indore pattern",
+      "subject": "QA",
+      "title": "IPMAT Indore — SA Sectional 10 · Two Rules at Once",
+      "subtitle": "15 numeric short answers · 60 marks · 45 minutes. Answer on the on-screen number pad; no options, no negative marking.",
+      "durationMin": 45,
+      "questionCount": 15,
+      "difficulty": "IIM Indore standard · Short Answer",
+      "emphasis": "Measured mix at one notch above the real block: hard 5 of 15, median rigor 9, with one item that can be banked",
+      "note": "Each stem carries two rules that must be held together -- a recurrence that alternates, a deficit common to three remainders, an area ratio hidden behind a side ratio, percentages that compose rather than add. No item is hard through size alone.",
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "blueprint": {
+        "main": "5 algebra + 4 modern maths + 3 arithmetic + 2 geometry + 1 number system (Algebra, Arithmetic, Geometry, Modern Maths, Number System), the mix measured over indore-py-2022 to 2026. Every key is a positive integer computed from the question, not chosen in advance."
+      },
+      "notes": [
+        "15 questions · 60 marks · 45 minutes · +4 for each correct answer.",
+        "Short answers carry no negative marking, exactly as in the IPMAT Indore SA block.",
+        "Answers are positive integers — type digits only, no fraction, decimal or sign.",
+        "The mix is fixed: three questions from each of the five QA families, so every paper tests the same skills in the same proportion.",
+        "Not an official previous-year paper. The questions are written to the published pattern and benchmarked against IPMAT Indore 2019–2024."
+      ],
+      "sections": [
+        {
+          "key": "main",
+          "short": "SA",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "durationMin": 45,
+          "questionIds": [
+            "sa-p10-q01",
+            "sa-p10-q02",
+            "sa-p10-q03",
+            "sa-p10-q04",
+            "sa-p10-q05",
+            "sa-p10-q06",
+            "sa-p10-q07",
+            "sa-p10-q08",
+            "sa-p10-q09",
+            "sa-p10-q10",
+            "sa-p10-q11",
+            "sa-p10-q12",
+            "sa-p10-q13",
+            "sa-p10-q14",
+            "sa-p10-q15"
           ]
         }
       ],
