@@ -876,19 +876,19 @@ JUMBLES_H = [
     {"topic": "Para Jumbles",
      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit "
                "number.\\n"
-               "1. What the archive records is therefore a history of who was worth recording.\\n"
-               "2. A village that paid no tax appears in the register only as a gap.\\n"
-               "3. The registers were compiled for revenue, and a clerk wrote down what revenue "
+               "1. A village that paid no tax appears in the register only as a gap.\\n"
+               "2. What the archive records is therefore a history of who was worth recording.\\n"
+               "3. That is a different history from the one the register seems to offer.\\n"
+               "4. The registers were compiled for revenue, and a clerk wrote down what revenue "
                "required.\\n"
-               "4. Historians have learned to read those gaps as evidence, though of what is "
-               "disputed.\\n"
-               "5. That is a different history from the one the register seems to offer.",
-     "answerText": "32415",
+               "5. Historians have learned to read those gaps as evidence, though of what is "
+               "disputed.",
+     "answerText": "41253",
      "explanation": (
-         "Sentence 3 gives the origin of the registers and 2 gives the instance that follows from "
-         "it, so 3 precedes 2. Sentence 1 generalises the instance into a claim about the archive, "
-         "and 5 draws the contrast that claim sets up, so 1 precedes 5. Sentence 4 is the "
-         "historian's response and closes. The order is 3-2-1-4-5."),
+         "Sentence 4 gives the origin of the registers and 1 gives the instance that follows "
+         "from it, so 4 precedes 1. Sentence 2 generalises the instance into a claim about the "
+         "archive, and 3 draws the contrast that claim sets up, so 2 precedes 3. Sentence 5 is "
+         "the historian's response and closes. The order is 4-1-2-5-3."),
      "shortcut": "'Therefore' in sentence 1 needs the gap to have been established, and 'That is a "
                  "different history' needs the claim to have been stated.",
      "trap": "Ending on 5 feels right because it is a contrast, but 4 introduces a new party -- the "
@@ -898,18 +898,19 @@ JUMBLES_H = [
     {"topic": "Para Jumbles",
      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit "
                "number.\\n"
-               "1. The rule was written for a fleet of twelve ships and applied to a fleet of "
-               "four hundred.\\n"
+               "1. Accidents rose for six years before anyone connected them to the rule.\\n"
                "2. Every safety rule encodes an assumption about the scale at which it will be "
                "used.\\n"
-               "3. Nobody revisited the assumption, because the rule had worked.\\n"
-               "4. It continued to work, in the sense that the paperwork was completed.\\n"
-               "5. Accidents rose for six years before anyone connected them to the rule.",
-     "answerText": "21345",
+               "3. It continued to work, in the sense that the paperwork was completed.\\n"
+               "4. Nobody revisited the assumption, because the rule had worked.\\n"
+               "5. The rule was written for a fleet of twelve ships and applied to a fleet of "
+               "four hundred.",
+     "answerText": "25413",
      "explanation": (
-         "Sentence 2 states the general principle and 1 gives the case that exposes it, so 2 "
-         "precedes 1. Sentence 3 explains why the mismatch persisted and 4 qualifies 'worked', so "
-         "3 precedes 4. Sentence 5 gives the consequence and closes. The order is 2-1-3-4-5."),
+         "Sentence 2 states the general principle and 5 gives the case that exposes it, so 2 "
+         "precedes 5. Sentence 4 explains why the mismatch persisted and 3 qualifies 'worked', "
+         "so 4 precedes 3. Sentence 1 gives the consequence and closes. The order is "
+         "2-5-4-1-3."),
      "shortcut": "The general principle comes before the case, and 'It continued to work' needs the "
                  "rule to have been described as working already.",
      "trap": "Opening with the twelve-ship fleet, because concrete detail feels like a better "

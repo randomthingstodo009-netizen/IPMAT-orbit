@@ -172,6 +172,16 @@ location. Every reading question carries its passage through the loop at the foo
 of the file, the omission that made Mock 06 print twelve bare questions with no
 passage above them.
 
+The para-jumbles needed a second pass. `exam_standard` measures how many sentences
+already sit in their final place in the printed order, and two of the five here
+were partly pre-solved: the queue jumble printed two sentences where they belonged
+and the fleet-safety jumble printed three. Both keys were right; the numbering
+gave the answer away. Relabelling the printed sentences and rotating the key
+(`32415` → `41253`, `21345` → `25413`) keeps the same five sentences and the same
+reasoning while leaving every position wrong at the start. That is the kind of
+fault no arithmetic check can see, which is why the shape gate reads the printed
+order rather than the intended one.
+
 Twenty-four prompts were rewritten during the build: four because they collided
 verbatim with Mock 09 (the two "main purpose" stems, one paragraph completion
 and one error correction), and the rest because they did not measure hard enough
@@ -189,8 +199,9 @@ python3 tools/build_daily_qa.py
 Then, in order: `indore_level_gate`, `indore_meta_gate`, `indore_rigor_gate`,
 `indore_stem_gate`, `indore_subtitle_gate`, `mock_clone_gate`,
 `mock_content_faults`, `cloze_gate`, `duplicate_gate`, `level_gate`,
-`mock_answerable`, `paper_duplicate_gate`, `standard_gate` and
-`node tools/mock_varc_audit.js`. All pass on `beb4d7c`.
+`mock_answerable`, `paper_duplicate_gate`, `standard_gate`, `bank_standard`,
+`exam_standard` and `node tools/mock_varc_audit.js`. All sixteen pass, together
+with `tools/verify_mock10.py`.
 
 ## 8. One gate repair
 
