@@ -171,6 +171,13 @@ setTimeout(() => {
     const q = D.bank[id];
     const figs = Array.isArray(q.figures) ? q.figures : (q.figures ? [q.figures] : []);
     if (!figs.some(f => f.kind === 'data-table')) chartBad.push(id + ':no-table');
+    // A constraint grid has no numeric series to draw. Its cells are "yes" and
+    // "not disclosed", so there is no bar to be in proportion to anything, and
+    // the real paper prints no chart beside this caselet either. The requirement
+    // is that a *numeric* caselet is drawn both ways -- the fault it was written
+    // for was 198 numeric items shipped as a bare table.
+    const isGrid = (q.tags || []).some(t => /^device:matrix_/.test(t));
+    if (isGrid) return;
     const c = figs.find(f => f.kind === 'bar-chart');
     if (!c) { noChart.push(id); return; }
     barChecked += 1;

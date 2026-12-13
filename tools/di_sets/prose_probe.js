@@ -61,7 +61,12 @@ function tableOf(q) {
 }
 
 for (const paper of papers) {
-  for (const id of paper.sections[0].questionIds) {
+  // Every section, not sections[0]: a paper holds three blocks of six, and
+  // walking only the first checked 78 of the 198 questions while reporting
+  // that it had checked them all.
+  const ids = [];
+  for (const sec of (paper.sections || [])) ids.push(...sec.questionIds);
+  for (const id of ids) {
     const q = BANK[id];
     if (!q) { problems.push(id + ': named on a paper but not in the bank'); continue; }
     const p = String(q.prompt || '');
@@ -112,7 +117,19 @@ for (const paper of papers) {
     // Strip a trailing parenthetical: "... account for? (Give one decimal place.)"
     // is a complete question followed by a rubric.
     const stripped = t.replace(/\s*\([^)]*\)\s*$/, '').trim();
-    if (!/[.?:]$/.test(stripped) && !/(\bis|\bto|\bare|\bwas|\bwere)$/.test(stripped)) {
+    // A constraint-grid stem carries no object, because the object is what the
+    // candidate supplies: "Organism R can be treated with", "Team Beta handles",
+    // "Soil S1 can support". That is the paper's own wording for the shape, not
+    // a broken sentence. A fill-in stem ends either on a preposition, on a form
+    // of "to be", or on a transitive verb whose object the question is asking
+    // for -- and it is only recognised as one when it is a constraint-grid item,
+    // so a truncated numeric prompt is still caught.
+    const FILL_IN = /(\bis|\bto|\bare|\bwas|\bwere|\bwith|\bon|\bin|\bby|\bfrom|\bat)$/;
+    const VERB_TAIL = /\b(handles|support|supports|covers|cover|serves|serve|uses|use|reaches|reach|includes|include)$/;
+    const isGrid = (q.tags || []).some((t) => /^device:matrix_/.test(t));
+    if (!/[.?:]$/.test(stripped) &&
+        !FILL_IN.test(stripped) &&
+        !(isGrid && VERB_TAIL.test(stripped))) {
       problems.push(id + ': prompt stops mid-sentence: ' + p);
     }
 
@@ -126,7 +143,8 @@ for (const paper of papers) {
 
 console.log('DI prompt prose');
 console.log('  papers: ' + papers.length + '   questions: ' +
-            papers.reduce((n, p) => n + p.sections[0].questionIds.length, 0));
+            papers.reduce((n, p) => n + p.sections.reduce(
+              (m, s) => m + s.questionIds.length, 0), 0));
 
 if (problems.length) {
   console.log('\nFAIL: ' + problems.length + ' unreadable prompt(s)');

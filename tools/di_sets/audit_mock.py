@@ -48,7 +48,8 @@ for(const p of D.papers.filter(p=>/^indore-py-/.test(p.id)))
         passage:B[id].passage}});
 const s=(D.practice||[]).find(p=>p.stream==="LRDI");
 for(const g of ((s&&s.groups)||[]).filter(g=>/Data Interpretation/.test(g.group)))
-  for(const it of g.items) for(const id of it.sections[0].questionIds)
+  for(const it of g.items) for(const sec of (it.sections||[]))
+    for(const id of sec.questionIds)
     if(B[id]) out.mine.push({paper:it.id,id,q:{prompt:B[id].prompt,
       options:B[id].options,passage:B[id].passage},
       note:it.note||'', caselets:(it.sections||[]).length,
@@ -83,8 +84,16 @@ TAXONOMY = [
                   r'compared to both|lower number .{0,40}compared)'),
     ('count',    r'(?:^how many|in how many|the number of \w+ (?:having|with|that)|'
                   r'how many \w+ (?:were|had|is|are))'),
-    ('matrix',   r'(?:can be treated with|works on|was defeated by|'
-                  r'not defeated by|satisfied by)'),
+    # A constraint grid names its subject and leaves the object for the
+    # candidate, so the prompt ends on its verb or preposition with nothing
+    # after it. Matching the scene's actual words ("works on", "can be treated
+    # with") recognised one grid out of six and left the other five to be
+    # counted as reads, understating the shelf by two thirds.
+    ('matrix',   r'(?:can be \w+(?: with| by| in)\s*$'
+                 r'|\b(?:works on|delivers to|calls at|handles|grows in'
+                 r'|is placed in|can support)\s*$'
+                 r'|\bwas defeated by|\bnot defeated by'
+                 r'|\bof these \w+ (?:\w+ )?is \(are\))'),
     ('read',     r'.*'),   # catch-all: a direct read of a cell, share or total
 ]
 
@@ -198,10 +207,24 @@ def main():
         problems.append('%d papers ask their decisions in the same order as '
                         'another paper' % sum(len(v) for v in exact.values()))
     # And no single decision may carry more than half a paper.
+    #
+    # This was coded as `n > 3`, which on an 18-item paper is a quarter, not a
+    # half -- and it rejected the very thing the exam does. A real Indore block is
+    # five or six items on ONE caselet, so it is one decision throughout: the 2023
+    # paper is 5 of its 5 DI items matrix, and the 2026 paper is 5 of its 5 read.
+    # The guard is written now as what it says, half the items in the paper, which
+    # still stops a paper being all one family while allowing a block to be.
     for paper, devs in seq.items():
         c = Counter(devs)
         name, n = c.most_common(1)[0]
-        if name != 'read' and n > 3:
+        # A single-block drill is exempt for the same reason a real block is one
+        # decision deep: it is six items on one caselet, so it cannot be mixed
+        # without printing two caselets, and the real exam prints exactly that
+        # shape. The len > 6 test is what makes this apply to a drill and not to
+        # an 18-item paper that happens to be all one family.
+        if len(devs) <= 6:
+            continue
+        if name != 'read' and n > len(devs) // 2:
             problems.append('%s asks %d of its %d items as %s'
                             % (paper, n, len(devs), name))
 

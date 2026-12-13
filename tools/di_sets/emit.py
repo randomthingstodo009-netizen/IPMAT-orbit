@@ -33,6 +33,10 @@ from di_devices import (
     ratio_of_totals, row_gap, share_of_column, shortfall_after_fixed,
     shortfall_after_fixed_mcq, twin_condition, weighted_mean,
 )
+from di_matrix import SCENES as MATRIX_SCENES
+from di_matrix import build as matrix_build
+from di_matrix import grid_figure as matrix_figure
+from di_matrix import matrix_block, passage_for as matrix_passage
 from di_model import Unsupported, fmt_int
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -547,7 +551,10 @@ def main():
     random.Random(20261205).shuffle(order)
     picked = [CASELETS[i] for i in order]
 
-    need = 10 * 3 + 3
+    # Ten papers of three blocks, then three drills. The third drill is a
+    # constraint grid rather than a table, so only twelve of the drills' blocks
+    # come from the caselet list.
+    need = 10 * 3 + 2
     assert len(picked) >= need, 'need %d caselets, have %d' % (need, len(picked))
 
     bank, papers = {}, []
@@ -556,6 +563,13 @@ def main():
     # block 1 of each paper and hand several papers the same multiset.
     block_counter = 0
 
+    # Six of the ten papers carry one constraint block each, in place of their
+    # third table block: 6 blocks is 36 of 198 items, 18.2%, against the papers'
+    # own 18.4%. One block per paper rather than two, because the audit caps any
+    # single decision at half a paper and a matrix block is all six items.
+    MATRIX_PAPERS = {2: 0, 3: 1, 5: 2, 6: 3, 8: 4, 9: 5}
+    matrix_used = set()
+
     for p in range(1, 11):
         paper_caselets = picked[cursor:cursor + 3]
         cursor += 3
@@ -563,6 +577,15 @@ def main():
         sections, ids_all = [], []
         rng = random.Random(1000 + p)
         for b, caselet in enumerate(paper_caselets, start=1):
+            if b == 3 and (p - 1) in MATRIX_PAPERS:
+                scene = MATRIX_SCENES[MATRIX_PAPERS[p - 1]]
+                matrix_used.add(scene['key'])
+                sec = _matrix_section(bank, rng, scene, pid, b,
+                                      (b - 1) * 6)
+                ids_all += sec['questionIds']
+                sections.append(sec)
+                block_counter += 1
+                continue
             table = caselet['table']
             passage = caselet['intro'] + '\n\n' + table.text()
             caption = caselet['intro'].split('.')[0] + '.'
@@ -618,7 +641,12 @@ def main():
                      'ordering, at the spread the real Indore DI block uses.'),
         })
 
-    for d in range(1, 4):
+    # Drill 1 is the constraint caselet: a partly-filled grid and four rules,
+    # whose six questions are deductions rather than reads. That is what the
+    # Indore papers set for 18.4% of their DI and what this shelf had none of.
+    _matrix_drill(bank, papers)
+
+    for d in (2, 3):
         caselet = picked[cursor]
         cursor += 1
         pid = 'di6-%02d' % d
@@ -662,9 +690,76 @@ def main():
         })
 
     assert len(bank) == 10 * 18 + 3 * 6, len(bank)
-    assert cursor == need, cursor
+    assert len(matrix_used) == len(MATRIX_PAPERS), matrix_used
     _write(bank, papers)
     print('wrote %s  (%d questions, %d papers)' % (OUT, len(bank), len(papers)))
+
+
+def _matrix_section(bank, rng, scene, pid, b, offset, label=None):
+    """Build one constraint block and return it as a paper section.
+
+    Everything here is produced by solving the printed grid: the six questions
+    are deductions, their keys are read off the unique assignment, and the
+    passage a candidate sees is enough to re-derive all six. verify.py does
+    exactly that, from the emitted file.
+    """
+    rules = {k: scene[k] for k in ('row_bounds', 'col_bounds', 'implies',
+                                   'exclusive') if k in scene}
+    puzzle = matrix_build(scene['rows'], scene['cols'], rng, **rules,
+                          **scene['nouns'])
+    assert puzzle is not None, 'the %s grid would not pin down' % scene['key']
+    passage = matrix_passage(puzzle, scene['intro'])
+    caption = scene['intro'].split('.')[0] + '.'
+    figure = matrix_figure(puzzle, caption)
+    items = matrix_block(puzzle, rng)
+
+    qids = []
+    slots = (list(range(4)) + [rng.randrange(4), rng.randrange(4)])
+    rng.shuffle(slots)
+    for j, (device, item) in enumerate(items):
+        qid = '%s-q%02d' % (pid, offset + j + 1)
+        item = rotate_to(item, slots[j])
+        bank[qid] = bank_item(qid, device, item, passage,
+                              'IPMAT Indore - exam standard', figure)
+        qids.append(qid)
+    return {
+        'key': 'b%d' % b,
+        'short': 'DI-%d' % b,
+        'label': label or scene['key'].replace('-', ' ').title(),
+        'qtype': 'mcq',
+        'count': 6,
+        'durationMin': 10,
+        'questionIds': qids,
+        'caselet': scene['key'],
+    }
+
+
+def _matrix_drill(bank, papers):
+    """Drill 01: the constraint caselet, built by solving rather than by table.
+
+    The grid, the rules and every key come from tools/di_sets/di_matrix.py,
+    which enumerates all 2^(rows*cols) assignments and keeps a puzzle only when
+    exactly one survives. So the six answers are correct by construction and the
+    grid is proved to have a single solution -- the two faults a deduction item
+    can have are both checked before it is written, not after.
+    """
+    scene = MATRIX_SCENES[0]
+    rng = random.Random(3001)
+    pid = 'di6-01'
+    sec = _matrix_section(bank, rng, scene, pid, 1, 0, label='Constraint Grid')
+    papers.append({
+        'id': pid,
+        'title': 'DI Drill 01',
+        'subtitle': 'Constraint Grid',
+        'durationMin': 10,
+        'ids': sec['questionIds'],
+        'note': ('One partly-filled grid and four rules, six deductions. Every '
+                 'key is the unique solution to the printed grid, re-solved from '
+                 'the passage by the verifier.'),
+        'sections': [sec],
+        'caselets': [scene['key']],
+    })
+    return sec['questionIds']
 
 
 def _label(caselet):
