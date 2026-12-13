@@ -53,6 +53,47 @@ def fail(msg):
     problems.append(msg)
 
 
+# Phrasings that mark an option as the one being argued FOR, and as rejected.
+# Kept narrow on purpose: a loose pattern matches "option 2 states that the
+# passage never discusses etymology", which names a distractor without
+# endorsing it, and buries the real defect in false positives.
+_EXPL_RIGHT = (
+    r"\bthat is option (\d)\b(?!'s|\u2019s)",
+    r"\bwhich is (?:exactly |precisely )?option (\d)\b(?!'s|\u2019s)",
+    r"\b(?:exactly|precisely) option (\d)\b",
+    r"\b(?:together|these|that)\s+gives?\s+(?:you\s+)?option (\d)",
+    r"\boption (\d) is (?:that|exactly that|precisely that)\b",
+    r"\boption (\d) (?:states?|names?|gives?|supplies?|reports?|restates?) "
+    r"(?:exactly |precisely )?that\b",
+)
+_EXPL_WRONG = (
+    r"\boption (\d) is (?:wrong|false|incorrect|mistaken|too strong|the opposite|the trap)",
+    r"\boption (\d) (?:overstates|understates|invents|misreads|inverts|contradicts"
+    r"|reverses|ignores|overshoots|confuses|denies|attributes|abandons|substitutes"
+    r"|reinstates|retreats|cannot be|would mean)",
+)
+
+
+def _expl_matches_key(item, pid, fail):
+    """Fail when an explanation contradicts its own answer key."""
+    expl = item.get('explanation') or ''
+    key = item.get('answer')
+    if not isinstance(key, int):
+        return
+    key_n = key + 1  # explanations number the options from 1
+    for pattern in _EXPL_WRONG:
+        for m in re.finditer(pattern, expl, re.I):
+            if int(m.group(1)) == key_n:
+                fail(f'{pid}: {item["id"]} explanation calls the correct '
+                     f'option {key_n} wrong')
+    for pattern in _EXPL_RIGHT:
+        for m in re.finditer(pattern, expl, re.I):
+            n = int(m.group(1))
+            if 1 <= n <= 4 and n != key_n:
+                fail(f'{pid}: {item["id"]} explanation names option {n} as the '
+                     f'answer but the key is option {key_n}')
+
+
 def load_source():
     """Read the JS bank back out of the source file without running node."""
     text = '\n'.join(f.read_text() for f in SRCS)
@@ -265,6 +306,11 @@ def main():
             expl = r.get('explanation') or ''
             if len(expl) < 40:
                 fail(f'{pid}: {r["id"]} has a stub explanation')
+            # The explanation must argue for the option the key marks correct.
+            # A rotation that moves option text is the one edit that breaks
+            # this silently, and six explanations shipped broken that way --
+            # telling a candidate who chose correctly that they were wrong.
+            _expl_matches_key(r, pid, fail)
             if re.search(r'<[a-z][^>]*>', r.get('prompt') or ''):
                 fail(f'{pid}: {r["id"]} has raw markup in its prompt')
             ev = r.get('evidence')
