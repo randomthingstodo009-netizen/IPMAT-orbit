@@ -494,6 +494,21 @@ jobs:
       - name: The VARC MCQs are exam-level, not merely well-formed
         run: node tools/varc_mcq_audit.js
 
+      # The other half of the same standard, and a different failure. A typed
+      # para-jumble can be internally consistent, carry a defensible key and a
+      # long explanation, and still be a question no Indore paper would print --
+      # which was true of all 70 of these. The paper numbers its sentences and
+      # answers with the digits of that numbering ("32415"); ours lettered them
+      # and answered "EDABC". The paper stacks four or five sentences, never
+      # seven. And the paper's explanations walk the order, naming the word that
+      # anchors each sentence to the last, where ours narrated the stack by
+      # letter in an order that was not the key. varc_sectional_probe.js checks
+      # that a key is a permutation; it cannot see any of this. Every threshold
+      # here is computed at run time from the real Indore jumbles of 2024-26,
+      # the years since the paper's sentences doubled in length.
+      - name: The VARC typed answers match the form the Indore paper asks for
+        run: node tools/varc_sa_audit.js
+
       # The rule itself, asked directly on each kind of paper rather than
       # inferred from one marking bar. The two kinds of section that hold typed
       # questions declare different things -- a quant short-answer section says

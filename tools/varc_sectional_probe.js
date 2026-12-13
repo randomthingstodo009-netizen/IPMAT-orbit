@@ -146,10 +146,10 @@ async function main() {
     const ids = sec.questionIds || [];
     const types = ids.map((qid) => (DATA.bank[qid] || {}).qtype);
     const mcq = types.filter((t) => t === 'mcq').length;
-    const sa = types.filter((t) => t === 'sa').length;
+    const sa = types.filter((t) => t === 'sa' || t === 'pj').length;
     const ok = it.questionCount === 45 && it.durationMin === 40 && sec.qtype === 'mixed' &&
       ids.length === 45 && mcq === 40 && sa === 5 &&
-      types.slice(0, 40).every((t) => t === 'mcq') && types.slice(40).every((t) => t === 'sa');
+      types.slice(0, 40).every((t) => t === 'mcq') && types.slice(40).every((t) => t === 'sa' || t === 'pj');
     if (ok) shapeOk += 1;
     else console.log('       ' + it.id + ': ' + [it.questionCount, it.durationMin, sec.qtype,
       mcq + 'mcq', sa + 'sa'].join('/'));
@@ -166,23 +166,24 @@ async function main() {
       if (!q) { bad.push(qid + ': missing from bank'); return; }
       if (!q.explanation || q.explanation.length < 40) bad.push(qid + ': no explanation');
       if (/<[a-z][^>]*>/i.test(q.prompt || '')) bad.push(qid + ': raw markup in prompt');
-      if (q.qtype === 'sa') {
+      if (q.qtype === 'sa' || q.qtype === 'pj') {
         saIds.push(qid);
         if (q.options) bad.push(qid + ': typed item carries options');
         if (q.answer !== undefined) bad.push(qid + ': typed item carries a numeric key');
-        // The real section uses four- and five-sentence jumbles as well as six,
-        // so the key is checked against the number of sentences the prompt
-        // actually labels rather than against a fixed length.
-        const labelled = (q.prompt || '').match(/^\s*[A-F]\.\s/gm) || [];
-        const n = labelled.length;
-        if (n < 4 || n > 6) bad.push(qid + ': prompt labels ' + n + ' sentences');
-        if (!/^[A-F]{4,6}$/.test(q.answerText || '')) bad.push(qid + ': key is not four to six letters');
+        // The Indore paper numbers its sentences and answers with the digits of
+        // that numbering, so the key is checked against the number of sentences
+        // the prompt actually numbers rather than against a fixed length.
+        const numbered = (q.prompt || '').match(/^\s*\d+\.\s/gm) || [];
+        const n = numbered.length;
+        if (n < 4 || n > 5) bad.push(qid + ': prompt numbers ' + n + ' sentences');
+        if (!/^[1-5]{4,5}$/.test(q.answerText || '')) bad.push(qid + ': key is not a four or five digit order');
         else if (q.answerText.length !== n) bad.push(qid + ': key length does not match its sentences');
-        else if (new Set(q.answerText).size !== n) bad.push(qid + ': key repeats a letter');
+        else if (new Set(q.answerText).size !== n) bad.push(qid + ': key repeats a digit');
+        else if (q.answerText.split('').some((c) => +c < 1 || +c > n)) bad.push(qid + ': key names a sentence that is not there');
         // A paper whose sentences are shown in reading order can be answered by
-        // typing the alphabet, which is how a whole set of jumbles once became
-        // free marks. The key must not be the identity permutation.
-        else if (q.answerText === 'ABCDEF'.slice(0, n)) bad.push(qid + ': key is the identity order');
+        // typing 1,2,3,4, which is how a whole set of jumbles once became free
+        // marks. The key must not be the identity permutation.
+        else if (q.answerText === [...Array(n)].map((_, i) => i + 1).join('')) bad.push(qid + ': key is the identity order');
         if (!Array.isArray(q.traps) || q.traps.length !== 3) bad.push(qid + ': no wrong orders recorded');
         else if (q.traps.some((t) => t === q.answerText || new Set(t).size !== n)) {
           bad.push(qid + ': trap is not a distinct order');
@@ -384,13 +385,22 @@ async function main() {
         text.slice(0, 200));
 
       // The typed questions are last; open one and check the input the engine
-      // offers, because a letter answer in a number pad is unanswerable.
+      // offers. The Indore paper numbers its sentences and takes the digits of
+      // that numbering, so the pad is the right instrument here -- what has to
+      // hold is that the field accepts exactly as many digits as there are
+      // sentences, and no more.
       if (pal.length === 45) {
         pal[44].dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
         await sleep(300);
         const input = $('#mx-sa-input');
         check('a typed para-jumble offers a text box', !!input);
-        check('and no number pad, whose digits mean nothing here', !d.querySelector('.mx-numpad'));
+        const opened = items.find((it) => it.id === 'sec-varc-indore-02') || items[items.length - 1];
+        const stack = DATA.bank[opened.sections[0].questionIds[44]] || {};
+        check('and a number pad, because the answer is typed as digits',
+          !!d.querySelector('.mx-numpad'));
+        check('the field accepts exactly one digit per sentence',
+          !!input && input.maxLength === String(stack.answerText || '').length,
+          (input ? String(input.maxLength) : 'no field') + ' vs key ' + String(stack.answerText || ''));
         if (input) {
           const keys = saIds.map((qid) => DATA.bank[qid].answerText);
           const q45 = (DATA.bank[(items[0].sections[0].questionIds || [])[44]] || {});
