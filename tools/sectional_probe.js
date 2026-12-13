@@ -225,12 +225,17 @@ setTimeout(()=>{
   const cardText=mockBody.querySelector('.mx-card-section').textContent.replace(/\s+/g,' ');
   console.log('   card:', cardText.slice(0,150));
   ok('card announces the SA block', /short-answer block/i.test(cardText), cardText.slice(0,150));
-  // Switching to MCQ must show exactly the eight sectional papers, and they must
-  // be startable from here — this is the regression that shipped in PR #40.
+  // Switching to MCQ must show exactly the published sectional papers, and they
+  // must be startable from here — this is the regression that shipped in PR #40.
   const mcqTab=[...mockBody.querySelectorAll('.mx-block-tab')].find(b=>/MCQ/.test(b.textContent));
   mcqTab.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  const mcqCards=[...mockBody.querySelectorAll('.mx-card')].filter(c=>/Sectional QA 0\d/.test(c.textContent));
-  ok('the MCQ block lists every sectional', mcqCards.length === 8, String(mcqCards.length));
+  // `0\d` only ever matched papers 01-09; paper 10 has no leading zero.
+  const mcqCards=[...mockBody.querySelectorAll('.mx-card')].filter(c=>/Sectional QA \d\d/.test(c.textContent));
+  const publishedMCQ = (w.ORBIT_MOCK_DATA.practice || [])
+    .find(p => p.stream === 'QA').groups
+    .find(g => g.group === 'Sectional Mocks').items.length;
+  ok('the MCQ block lists every sectional', mcqCards.length === publishedMCQ,
+     `${mcqCards.length} cards vs ${publishedMCQ} published`);
   ok('each MCQ card offers Start paper',
      mcqCards.length>0 && mcqCards.every(c=>[...c.querySelectorAll('button')].some(b=>/Start paper/.test(b.textContent))));
   ok('MCQ cards are 30 questions at 40 minutes',

@@ -476,8 +476,14 @@ def _surface_ids():
     # subject-mix gate below reads, and a pooled figure cannot fail for a reason
     # any single paper is responsible for: five papers can sit under the real
     # hard share while the sixth carries the average over the line.
-    for k in sorted({q.split("-")[2][:2] for q in sec}):
-        ids = [q for q in sec if q.split("-")[2][:2] == k]
+    # `sec-qa-m10-q07` and `sec-qa-m1-q01` both begin with "m1"; slicing the
+    # paper number to two characters therefore folded paper 10 into paper 1 and
+    # reported a surface that is no paper at all. Read the whole number.
+    def _paper_key(q):
+        return q.split("-")[2]
+
+    for k in sorted({_paper_key(q) for q in sec}, key=lambda x: int(x[1:])):
+        ids = [q for q in sec if _paper_key(q) == k]
         out.append((f"QA sectional {k}", ids, "qa"))
 
     for t in db["topics"]:

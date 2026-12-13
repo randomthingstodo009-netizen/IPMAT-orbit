@@ -788,18 +788,30 @@ PAPER_META = {
         "A second table asking different devices — value, utilisation and a "
         "weighted average over what is left — then twenty-five standalone "
         "items, none of them a repeat of paper 07's."),
+    9: ("Sectional QA 09 — Retail Caselet & Mix",
+        "A five-branch retail table asking revenue, a share of the chain, a "
+        "rate per unit of footfall and a change in one branch's conversion, "
+        "then twenty-five standalone items at the real block's level plus one "
+        "notch. The setting is deliberate: paper 07 ran 32% hard against the "
+        "real 19%, which is difficulty for the wrong reason."),
+    10: ("Sectional QA 10 — Plant Caselet & Mix",
+        "A five-plant table where each question is asked of the GOOD units "
+        "rather than the output, then twenty-five standalone items. A "
+        "different table shape from paper 09's, and no item repeated from it."),
 }
 # Papers 1-6 are assembled here from the three sources described above. Papers
-# 7 and 8 are authored whole in `tools/indore_mocks/sectional_07_08.py`, because
-# each carries a data-interpretation caselet whose table is drawn by
+# 7 to 10 are authored whole, in `tools/indore_mocks/sectional_07_08.py` and
+# `tools/indore_mocks/sectional_09_10.py`, because each carries a
+# data-interpretation caselet whose table is drawn by
 # `tools/di_tables/extract.py`; there is nothing to select, so they are taken
 # from their own builder rather than mixed from the bank.
-CASELET_PAPERS = (7, 8)
+CASELET_PAPERS = (7, 8, 9, 10)
 SECTIONAL_GROUP = {
     "group": "Sectional Mocks",
-    "blurb": "Eight full-length sectionals: 30 MCQs, 40 minutes each, "
-             "IIM Indore level, +4 / −1. The last two carry a five-question "
-             "data-interpretation caselet, as the real paper's MCQ block does.",
+    "blurb": "Ten full-length sectionals: 30 MCQs, 40 minutes each, "
+             "IIM Indore level, +4 / −1. Papers 07 to 10 carry the "
+             "five-question data-interpretation caselet the real paper's MCQ "
+             "block closes with.",
     "subtopicGroup": "Full QA Sectionals",
 }
 DURATION_MIN = 40
@@ -888,8 +900,10 @@ def papers(chosen=None, data=None):
 def caseless_papers():
     """Papers 7 and 8, in the same published shape as the mixed six."""
     from indore_mocks.sectional_07_08 import build_paper_7, build_paper_8
+    from indore_mocks.sectional_09_10 import build_paper_9, build_paper_10
     out = {}
-    for n, build in ((7, build_paper_7), (8, build_paper_8)):
+    for n, build in ((7, build_paper_7), (8, build_paper_8),
+                     (9, build_paper_9), (10, build_paper_10)):
         items = []
         for stock in build():
             i = len(items) + 1

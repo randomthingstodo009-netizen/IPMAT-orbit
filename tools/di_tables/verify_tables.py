@@ -1295,6 +1295,101 @@ def nutrition_share(qid, table, item):
     return None
 
 
+@device("retail branches: footfall, conversion per cent, average bill")
+def branches(qid, table, item):
+    """Revenue as footfall x conversion x bill, and the four readings of it."""
+    foot = header(table, r"footfall")
+    conv = header(table, r"conversion")
+    bill = header(table, r"average bill|bill value|bill")
+    if None in (foot, conv, bill):
+        return None
+    rows = {r[0].strip(): (num(r[foot]), num(r[conv]), num(r[bill]))
+            for r in table["rows"]}
+    if any(None in v for v in rows.values()):
+        return None
+    # The percentages are printed as whole numbers; revenue is the product
+    # divided by 100, in exact arithmetic so no rounding creeps in.
+    rev = {k: Fraction(f * c * b, 100) for k, (f, c, b) in rows.items()}
+    total = sum(rev.values())
+    q = item["prompt"].lower()
+    if "best-performing branch exceed" in q or ("highest-earning" in q and "exceed" in q):
+        return int(max(rev.values()) - min(rev.values()))
+    m = re.search(r"converted (more than|at least)\s*(\d+)\s*per cent", q)
+    if m:
+        strict, floor = m.group(1) == "more than", num(m.group(2))
+        count = len([k for k, (f, c, b) in rows.items()
+                     if (c > floor if strict else c >= floor)])
+        words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+        return words.get(count, str(count))
+    m = re.search(r"share of the chain.?s total revenue came from ([A-Za-z ]+)\?", q)
+    if m:
+        k = m.group(1).strip()
+        for name in rows:
+            if name.lower() == k.lower():
+                return Fraction(round(float(Fraction(rev[name], total) * 100)))
+        return None
+    if "average revenue earned per unit of footfall" in q:
+        return round(float(Fraction(total, sum(v[0] for v in rows.values()))))
+    m = re.search(r"if ([A-Za-z ]+?) raised its conversion rate to\s*(\d+)\s*per cent", q)
+    if m:
+        name, rate = m.group(1).strip(), num(m.group(2))
+        key = next((n for n in rows if n.lower() == name.lower()), None)
+        if key is None:
+            return None
+        f, c, b = rows[key]
+        new = Fraction(f * rate * b, 100)
+        return int(new - rev[key])
+    return None
+
+
+@device("plants: units produced, defective per cent, price per good unit")
+def plants(qid, table, item):
+    """Value as good units priced, defective counts and thresholds."""
+    made = header(table, r"units produced")
+    rate = header(table, r"defective")
+    price = header(table, r"price per good unit|selling price|price")
+    if None in (made, rate, price):
+        return None
+    rows = {r[0].strip(): (num(r[made]), num(r[rate]), num(r[price]))
+            for r in table["rows"]}
+    if any(None in v for v in rows.values()):
+        return None
+    good = {k: Fraction(m * (100 - d), 100) for k, (m, d, p) in rows.items()}
+    value = {k: good[k] * rows[k][2] for k in rows}
+    total = sum(value.values())
+    q = item["prompt"].lower()
+    if "how many units were defective" in q:
+        return int(sum(rows[k][0] - good[k] for k in rows))
+    if "strongest plant exceed" in q:
+        return int(max(value.values()) - min(value.values()))
+    m = re.search(r"share of the five plants' total realisable value came from ([A-Za-z ]+)\?", q)
+    if m:
+        k = m.group(1).strip()
+        for name in rows:
+            if name.lower() == k.lower():
+                return Fraction(round(float(Fraction(value[name], total) * 100)))
+        return None
+    m = re.search(r"defect rate above\s*(\d+)\s*per cent", q)
+    if m:
+        floor = num(m.group(1))
+        over = [k for k, (mo, d, p) in rows.items() if d > floor]
+        if not over:
+            return None
+        # The paper prints the plant names without their shared prefix.
+        over = [k.split()[-1] for k in over]
+        return " and ".join(over) if len(over) == 2 else ", ".join(over)
+    m = re.search(r"if ([A-Za-z ]+?)'s defect rate doubled to\s*(\d+)\s*per cent", q)
+    if m:
+        name, new_rate = m.group(1).strip(), num(m.group(2))
+        key = next((n for n in rows if n.lower() == name.lower()), None)
+        if key is None:
+            return None
+        now = good[key]
+        after = Fraction(rows[key][0] * (100 - new_rate), 100)
+        return int(now - after)
+    return None
+
+
 # --------------------------------------------------------------------------- #
 # matching a caselet to its device
 # --------------------------------------------------------------------------- #
@@ -1334,6 +1429,10 @@ def device_for(table, item):
         return courier
     if "litres held" in heads and "litres issued" in heads:
         return depots
+    if "footfall" in heads and "conversion" in heads:
+        return branches
+    if "defective" in heads and "units produced" in heads:
+        return plants
     if "calcium" in heads or "protein" in heads:
         # Shares rather than milligrams: a table that prints each serving as a
         # per-cent of the requirement has no MDR to divide by.

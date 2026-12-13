@@ -120890,48 +120890,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Multiply across each row before comparing; the city with the most parcels is not automatically the biggest earner.",
       "trap": "Reporting Pune's revenue itself, 2,880,000, or the smallest city's, rather than the gap between the two.",
-      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "City",
-            "Parcels handled",
-            "Revenue per parcel (Rs)"
-          ],
-          "rows": [
-            [
-              "Pune",
-              "48000",
-              "60"
-            ],
-            [
-              "Indore",
-              "32000",
-              "45"
-            ],
-            [
-              "Surat",
-              "38000",
-              "72"
-            ],
-            [
-              "Nagpur",
-              "24000",
-              "80"
-            ],
-            [
-              "Bhopal",
-              "16000",
-              "30"
-            ]
-          ],
-          "alt": "A table of 5 rows over the columns: City, Parcels handled, Revenue per parcel (Rs). Every number in it is the one the question paper prints.",
-          "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
-        },
-        "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
-      }
+      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
     },
     "sec-qa-m7-q02": {
       "id": "sec-qa-m7-q02",
@@ -120953,48 +120912,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "One row over the column total, rounded once at the end.",
       "trap": "Dividing by the parcels total instead of the revenue total, or reporting the unrounded figure as though it were the round number.",
-      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "City",
-            "Parcels handled",
-            "Revenue per parcel (Rs)"
-          ],
-          "rows": [
-            [
-              "Pune",
-              "48000",
-              "60"
-            ],
-            [
-              "Indore",
-              "32000",
-              "45"
-            ],
-            [
-              "Surat",
-              "38000",
-              "72"
-            ],
-            [
-              "Nagpur",
-              "24000",
-              "80"
-            ],
-            [
-              "Bhopal",
-              "16000",
-              "30"
-            ]
-          ],
-          "alt": "A table of 5 rows over the columns: City, Parcels handled, Revenue per parcel (Rs). Every number in it is the one the question paper prints.",
-          "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
-        },
-        "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
-      }
+      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
     },
     "sec-qa-m7-q03": {
       "id": "sec-qa-m7-q03",
@@ -121016,48 +120934,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Compare each printed rate against the threshold; no arithmetic is needed beyond the comparison.",
       "trap": "Reading the parcels column, which is the larger number in each row and answers a different question.",
-      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "City",
-            "Parcels handled",
-            "Revenue per parcel (Rs)"
-          ],
-          "rows": [
-            [
-              "Pune",
-              "48000",
-              "60"
-            ],
-            [
-              "Indore",
-              "32000",
-              "45"
-            ],
-            [
-              "Surat",
-              "38000",
-              "72"
-            ],
-            [
-              "Nagpur",
-              "24000",
-              "80"
-            ],
-            [
-              "Bhopal",
-              "16000",
-              "30"
-            ]
-          ],
-          "alt": "A table of 5 rows over the columns: City, Parcels handled, Revenue per parcel (Rs). Every number in it is the one the question paper prints.",
-          "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
-        },
-        "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
-      }
+      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
     },
     "sec-qa-m7-q04": {
       "id": "sec-qa-m7-q04",
@@ -121079,48 +120956,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Read the two extreme rates off the second column and subtract.",
       "trap": "Reporting the highest rate, 80, rather than the gap between the extremes.",
-      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "City",
-            "Parcels handled",
-            "Revenue per parcel (Rs)"
-          ],
-          "rows": [
-            [
-              "Pune",
-              "48000",
-              "60"
-            ],
-            [
-              "Indore",
-              "32000",
-              "45"
-            ],
-            [
-              "Surat",
-              "38000",
-              "72"
-            ],
-            [
-              "Nagpur",
-              "24000",
-              "80"
-            ],
-            [
-              "Bhopal",
-              "16000",
-              "30"
-            ]
-          ],
-          "alt": "A table of 5 rows over the columns: City, Parcels handled, Revenue per parcel (Rs). Every number in it is the one the question paper prints.",
-          "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
-        },
-        "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
-      }
+      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
     },
     "sec-qa-m7-q05": {
       "id": "sec-qa-m7-q05",
@@ -121142,48 +120978,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Both numerator and denominator move, but a small participant can double its share while barely moving the total.",
       "trap": "Assuming the share is unchanged because the denominator grows too, or assuming it triples by confusing the parcels with the revenue.",
-      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "City",
-            "Parcels handled",
-            "Revenue per parcel (Rs)"
-          ],
-          "rows": [
-            [
-              "Pune",
-              "48000",
-              "60"
-            ],
-            [
-              "Indore",
-              "32000",
-              "45"
-            ],
-            [
-              "Surat",
-              "38000",
-              "72"
-            ],
-            [
-              "Nagpur",
-              "24000",
-              "80"
-            ],
-            [
-              "Bhopal",
-              "16000",
-              "30"
-            ]
-          ],
-          "alt": "A table of 5 rows over the columns: City, Parcels handled, Revenue per parcel (Rs). Every number in it is the one the question paper prints.",
-          "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
-        },
-        "caption": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel."
-      }
+      "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
     },
     "sec-qa-m7-q06": {
       "id": "sec-qa-m7-q06",
@@ -121730,54 +121525,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Multiply across each row first; the depot holding the most litres is not automatically the one holding the most value.",
       "trap": "Reporting Depot B's value itself, 211,200, or the least valuable depot's, rather than the difference between them.",
-      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Depot",
-            "Litres held",
-            "Purchase price per litre (Rs)",
-            "Litres issued"
-          ],
-          "rows": [
-            [
-              "Depot A",
-              "1800",
-              "92",
-              "240"
-            ],
-            [
-              "Depot B",
-              "2400",
-              "88",
-              "310"
-            ],
-            [
-              "Depot C",
-              "1200",
-              "95",
-              "180"
-            ],
-            [
-              "Depot D",
-              "2000",
-              "84",
-              "420"
-            ],
-            [
-              "Depot E",
-              "1600",
-              "90",
-              "150"
-            ]
-          ],
-          "alt": "A table of 5 rows over the columns: Depot, Litres held, Purchase price per litre (Rs), Litres issued. Every number in it is the one the question paper prints.",
-          "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
-        },
-        "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
-      }
+      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
     },
     "sec-qa-m8-q02": {
       "id": "sec-qa-m8-q02",
@@ -121799,54 +121547,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "One row over the column total, rounded once at the end.",
       "trap": "Dividing by the litres total instead of the value total, which mixes a volume with a value.",
-      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Depot",
-            "Litres held",
-            "Purchase price per litre (Rs)",
-            "Litres issued"
-          ],
-          "rows": [
-            [
-              "Depot A",
-              "1800",
-              "92",
-              "240"
-            ],
-            [
-              "Depot B",
-              "2400",
-              "88",
-              "310"
-            ],
-            [
-              "Depot C",
-              "1200",
-              "95",
-              "180"
-            ],
-            [
-              "Depot D",
-              "2000",
-              "84",
-              "420"
-            ],
-            [
-              "Depot E",
-              "1600",
-              "90",
-              "150"
-            ]
-          ],
-          "alt": "A table of 5 rows over the columns: Depot, Litres held, Purchase price per litre (Rs), Litres issued. Every number in it is the one the question paper prints.",
-          "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
-        },
-        "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
-      }
+      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
     },
     "sec-qa-m8-q03": {
       "id": "sec-qa-m8-q03",
@@ -121868,54 +121569,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Divide a depot's issues by its own holding; the biggest issue in litres need not be the biggest fraction.",
       "trap": "Reading the litres issued column, where Depot D's 420 is indeed the largest, and reporting that number as a percentage of nothing in particular.",
-      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Depot",
-            "Litres held",
-            "Purchase price per litre (Rs)",
-            "Litres issued"
-          ],
-          "rows": [
-            [
-              "Depot A",
-              "1800",
-              "92",
-              "240"
-            ],
-            [
-              "Depot B",
-              "2400",
-              "88",
-              "310"
-            ],
-            [
-              "Depot C",
-              "1200",
-              "95",
-              "180"
-            ],
-            [
-              "Depot D",
-              "2000",
-              "84",
-              "420"
-            ],
-            [
-              "Depot E",
-              "1600",
-              "90",
-              "150"
-            ]
-          ],
-          "alt": "A table of 5 rows over the columns: Depot, Litres held, Purchase price per litre (Rs), Litres issued. Every number in it is the one the question paper prints.",
-          "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
-        },
-        "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
-      }
+      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
     },
     "sec-qa-m8-q04": {
       "id": "sec-qa-m8-q04",
@@ -121937,54 +121591,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Each depot's issue is priced at its own rate, so the column has to be multiplied row by row before it is summed.",
       "trap": "Pricing every litre at one rate, or reporting the whole holding's value 802,800 instead of the issued part.",
-      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Depot",
-            "Litres held",
-            "Purchase price per litre (Rs)",
-            "Litres issued"
-          ],
-          "rows": [
-            [
-              "Depot A",
-              "1800",
-              "92",
-              "240"
-            ],
-            [
-              "Depot B",
-              "2400",
-              "88",
-              "310"
-            ],
-            [
-              "Depot C",
-              "1200",
-              "95",
-              "180"
-            ],
-            [
-              "Depot D",
-              "2000",
-              "84",
-              "420"
-            ],
-            [
-              "Depot E",
-              "1600",
-              "90",
-              "150"
-            ]
-          ],
-          "alt": "A table of 5 rows over the columns: Depot, Litres held, Purchase price per litre (Rs), Litres issued. Every number in it is the one the question paper prints.",
-          "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
-        },
-        "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
-      }
+      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
     },
     "sec-qa-m8-q05": {
       "id": "sec-qa-m8-q05",
@@ -122006,54 +121613,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "A weighted average over what is left, not the plain mean of the five printed prices.",
       "trap": "Averaging the five printed prices, which weights a 1,200-litre depot the same as a 2,400-litre one.",
-      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Depot",
-            "Litres held",
-            "Purchase price per litre (Rs)",
-            "Litres issued"
-          ],
-          "rows": [
-            [
-              "Depot A",
-              "1800",
-              "92",
-              "240"
-            ],
-            [
-              "Depot B",
-              "2400",
-              "88",
-              "310"
-            ],
-            [
-              "Depot C",
-              "1200",
-              "95",
-              "180"
-            ],
-            [
-              "Depot D",
-              "2000",
-              "84",
-              "420"
-            ],
-            [
-              "Depot E",
-              "1600",
-              "90",
-              "150"
-            ]
-          ],
-          "alt": "A table of 5 rows over the columns: Depot, Litres held, Purchase price per litre (Rs), Litres issued. Every number in it is the one the question paper prints.",
-          "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
-        },
-        "caption": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price."
-      }
+      "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
     },
     "sec-qa-m8-q06": {
       "id": "sec-qa-m8-q06",
@@ -128072,6 +127632,1276 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "difficulty": "IIM Indore standard · Short answer, one notch above",
       "approach": "percentages compose by multiplication"
+    },
+    "sec-qa-m9-q01": {
+      "id": "sec-qa-m9-q01",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "By how much does the revenue of the best-performing branch exceed that of the weakest?",
+      "options": [
+        "382,500",
+        "720,000",
+        "337,500",
+        "427,500"
+      ],
+      "answer": 0,
+      "explanation": "The best branch is Branch C, at 3,000 x 15% x 1,600 = 720,000. The weakest is Branch D, at 1,500 x 30% x 750 = 337,500. The gap is 382,500.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Revenue is a product of three columns, so compare products and not the biggest cell in any one column.",
+      "trap": "Branch D has the highest conversion rate and the lowest revenue; conversion alone decides nothing.",
+      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.\n\nBranch | Footfall | Conversion (per cent) | Average bill (Rs)\nBranch A | 2400 | 18 | 1250\nBranch B | 1800 | 24 | 980\nBranch C | 3000 | 15 | 1600\nBranch D | 1500 | 30 | 750\nBranch E | 2100 | 21 | 1100"
+    },
+    "sec-qa-m9-q02": {
+      "id": "sec-qa-m9-q02",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "How many branches converted at least 18 per cent of their footfall into sales?",
+      "options": [
+        "Two",
+        "Three",
+        "Five",
+        "Four"
+      ],
+      "answer": 3,
+      "explanation": "Every branch except C is at 18 per cent or above: A is exactly 18, and B, D and E are at 24, 30 and 21. That is four branches; C is at 15.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the conversion column only; footfall is irrelevant to this one.",
+      "trap": "Treating 'at least 18' as 'more than 18' drops Branch A, which sits exactly on the threshold.",
+      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.\n\nBranch | Footfall | Conversion (per cent) | Average bill (Rs)\nBranch A | 2400 | 18 | 1250\nBranch B | 1800 | 24 | 980\nBranch C | 3000 | 15 | 1600\nBranch D | 1500 | 30 | 750\nBranch E | 2100 | 21 | 1100"
+    },
+    "sec-qa-m9-q03": {
+      "id": "sec-qa-m9-q03",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "What share of the chain's total revenue came from Branch C?",
+      "options": [
+        "23%",
+        "40%",
+        "29%",
+        "35%"
+      ],
+      "answer": 2,
+      "explanation": "The total is 2,505,960. Branch C contributes 720,000, which is 28.73 per cent, or 29 per cent to the nearest whole number.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Take the total once, then divide; the individual revenues are already computed for the first question.",
+      "trap": "Branch C's large footfall and high bill make it feel like more than a quarter of the chain, but the other four branches together are larger.",
+      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.\n\nBranch | Footfall | Conversion (per cent) | Average bill (Rs)\nBranch A | 2400 | 18 | 1250\nBranch B | 1800 | 24 | 980\nBranch C | 3000 | 15 | 1600\nBranch D | 1500 | 30 | 750\nBranch E | 2100 | 21 | 1100"
+    },
+    "sec-qa-m9-q04": {
+      "id": "sec-qa-m9-q04",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "What was the average revenue earned per unit of footfall, over all five branches taken together?",
+      "options": [
+        "302",
+        "232",
+        "1,136",
+        "1,250"
+      ],
+      "answer": 1,
+      "explanation": "The chain earned 2,505,960 in all on a footfall of 10,800. The revenue per unit of footfall is 2,505,960/10,800 = 232.03, or 232 rupees.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Divide the total revenue by the total footfall; the branch figures cancel out of the middle.",
+      "trap": "Averaging the five bills, 1,136, ignores footfall altogether, and 1,250 is only Branch A's own bill.",
+      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.\n\nBranch | Footfall | Conversion (per cent) | Average bill (Rs)\nBranch A | 2400 | 18 | 1250\nBranch B | 1800 | 24 | 980\nBranch C | 3000 | 15 | 1600\nBranch D | 1500 | 30 | 750\nBranch E | 2100 | 21 | 1100"
+    },
+    "sec-qa-m9-q05": {
+      "id": "sec-qa-m9-q05",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "If Branch D raised its conversion rate to 36 per cent with its footfall and bill unchanged, by how much would its revenue rise?",
+      "options": [
+        "67,500",
+        "405,000",
+        "79,500",
+        "1,12,500"
+      ],
+      "answer": 0,
+      "explanation": "Branch D currently earns 337,500. At 36 per cent it would earn 1,500 x 36/100 x 750 = 405,000. The rise is 67,500.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "The revenue moves in exact proportion to the conversion rate: it goes from 30 to 36, a fifth higher, so the rise is a fifth of 3,37,500.",
+      "trap": "Multiplying 36 per cent of footfall by the bill answers what the branch would earn, not by how much it gains.",
+      "passage": "A retail chain reports one month of trading at five of its branches. The table gives, for each branch, the footfall recorded in the month, the share of that footfall which converted into a sale, in per cent, and the average bill value of a sale, in rupees. A branch's revenue for the month is its footfall multiplied by its conversion rate and then by its average bill.\n\nBranch | Footfall | Conversion (per cent) | Average bill (Rs)\nBranch A | 2400 | 18 | 1250\nBranch B | 1800 | 24 | 980\nBranch C | 3000 | 15 | 1600\nBranch D | 1500 | 30 | 750\nBranch E | 2100 | 21 | 1100"
+    },
+    "sec-qa-m9-q06": {
+      "id": "sec-qa-m9-q06",
+      "topic": "Algebra — Quadratic Equations",
+      "qtype": "mcq",
+      "prompt": "The two roots of the equation x squared minus 2x plus k equals zero differ by 4. What is the value of k, and what is the smaller root?",
+      "options": [
+        "-3 and 1",
+        "5 and -1",
+        "3 and 1",
+        "-3 and -1"
+      ],
+      "answer": 3,
+      "explanation": "Let the roots be r and r + 4. Their sum is 2, so 2r + 4 = 2 and r = -1, making the roots -1 and 3. Their product is k = -3, so the smaller root is -1.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Quadratic Equations"
+      ],
+      "shortcut": "The sum of the roots is the negative of the x-coefficient, so the difference fixes both roots at once.",
+      "trap": "Taking the difference as the coefficient gives k = 3, and reading the smaller root as 1 reverses the pair."
+    },
+    "sec-qa-m9-q07": {
+      "id": "sec-qa-m9-q07",
+      "topic": "Algebra — Functions & Graphs",
+      "qtype": "mcq",
+      "prompt": "The function f is defined by f of x equals x squared minus 4x plus 7. What is the least value f takes, and at what value of x does it occur?",
+      "options": [
+        "3 at x = -2",
+        "-24 at x = 2",
+        "3 at x = 2",
+        "7 at x = 0"
+      ],
+      "answer": 2,
+      "explanation": "Complete the square: x^2 - 4x + 7 is (x - 2)^2 + 3. The square is never negative, so the least value is 3, and it occurs at x = 2.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Functions & Graphs"
+      ],
+      "shortcut": "Completing the square reads the minimum straight off the constant term left over.",
+      "trap": "Reading the constant 7 as the minimum ignores the shift, and -24 is the discriminant rather than a value of the function."
+    },
+    "sec-qa-m9-q08": {
+      "id": "sec-qa-m9-q08",
+      "topic": "Algebra — Linear Equations",
+      "qtype": "mcq",
+      "prompt": "Three numbers add up to 46. The second is three times the first, and the third is 4 more than the second. What is the largest of the three numbers, and what is the smallest?",
+      "options": [
+        "28 and 8",
+        "22 and 6",
+        "18 and 6",
+        "22 and 18"
+      ],
+      "answer": 1,
+      "explanation": "Writing the first as x, the second is 3x and the third is 3x + 4. Their sum is 7x + 4 = 46, so 7x = 42 and x = 6. The numbers are 6, 18 and 22, so the largest is 22 and the smallest 6.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Linear Equations"
+      ],
+      "shortcut": "Express all three in terms of the first, solve the single linear equation, then read off the extremes.",
+      "trap": "Reporting 18 as the largest stops at the second number, and taking the third as 4 times the first gives 28 and 8."
+    },
+    "sec-qa-m9-q09": {
+      "id": "sec-qa-m9-q09",
+      "topic": "Algebra — Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "A sequence has its nth term given by n squared minus 3n plus 5, for n starting at 1. What is the sum of its first six terms, and is the sequence arithmetic?",
+      "options": [
+        "58 and no",
+        "56 and no",
+        "58 and yes",
+        "51 and no"
+      ],
+      "answer": 0,
+      "explanation": "The first six terms are 3, 3, 5, 9, 15 and 23, whose sum is 58. The differences between consecutive terms are 0, 2, 4, 6 and 8, which are not constant, so the sequence is not arithmetic.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Sequences & Series"
+      ],
+      "shortcut": "Sum the squares, the linear term and the constant separately rather than listing.",
+      "trap": "Calling it arithmetic gives 56, and listing only five terms gives 51."
+    },
+    "sec-qa-m9-q10": {
+      "id": "sec-qa-m9-q10",
+      "topic": "Arithmetic — Profit & Loss",
+      "qtype": "mcq",
+      "prompt": "A shopkeeper sells two articles at Rs 990 each. On the first he gains 10 per cent, and on the second he loses 10 per cent. What is his overall loss percentage on the two sales taken together?",
+      "options": [
+        "1%",
+        "2%",
+        "No loss",
+        "0.5%"
+      ],
+      "answer": 0,
+      "explanation": "The first cost 990/1.1 = 900 and the second 990/0.9 = 1,100, so the total cost is 2,000 against a total sale of 1,980. The loss is 20 on 2,000, which is 1 per cent.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic — Profit & Loss"
+      ],
+      "shortcut": "Equal selling prices with equal percentage gain and loss give a loss of r^2/100 per cent.",
+      "trap": "Supposing the gain and the loss cancel ignores that each percentage acts on a different cost."
+    },
+    "sec-qa-m9-q11": {
+      "id": "sec-qa-m9-q11",
+      "topic": "Number System — Factors",
+      "qtype": "mcq",
+      "prompt": "The number 1,080 factors as 2^3 x 3^3 x 5. How many of its factors are divisible by 12 but not by 24?",
+      "options": [
+        "12",
+        "18",
+        "9",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "A factor divisible by 12 needs at least 2^2 and 3^1, leaving 2 choices for the power of 2, 3 for the power of 3 and 2 for the 5, so 12 factors. Those also divisible by 24 need 2^3, leaving 1 x 3 x 2 = 6. The answer is 12 - 6 = 6.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System — Factors"
+      ],
+      "shortcut": "Count the multiples of 12 that divide it, then remove those also divisible by 24.",
+      "trap": "Counting all 32 factors answers a different question, and 12 counts those divisible by 24 too."
+    },
+    "sec-qa-m9-q12": {
+      "id": "sec-qa-m9-q12",
+      "topic": "Geometry — Circles",
+      "qtype": "mcq",
+      "prompt": "Two circles of radii 8 cm and 3 cm touch each other internally. What is the distance between their centres, and how does it compare with the same two circles touching externally?",
+      "options": [
+        "11 cm, which is 6 cm less",
+        "5 cm, which is 3 cm less",
+        "5 cm, which is 6 cm less",
+        "5 cm, which is 11 cm less"
+      ],
+      "answer": 2,
+      "explanation": "Circles touching internally have their centres a distance equal to the difference of the radii, 8 - 3 = 5 cm. Externally the distance is the sum, 11 cm, so the internal distance is 6 cm less.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — Circles"
+      ],
+      "shortcut": "Internal contact uses the difference of the radii and external contact their sum.",
+      "trap": "Taking the sum for internal contact confuses the two cases, and subtracting the radii twice gives 3 cm less."
+    },
+    "sec-qa-m9-q13": {
+      "id": "sec-qa-m9-q13",
+      "topic": "Algebra — Quadratic Equations",
+      "qtype": "mcq",
+      "prompt": "The two roots of x squared minus 5x plus k equals zero differ by 3, and both roots are positive integers. What are the two roots, and what is k?",
+      "options": [
+        "4 and 1; k = 5",
+        "4 and 1; k = 4",
+        "3 and 2; k = 6",
+        "5 and 2; k = 10"
+      ],
+      "answer": 1,
+      "explanation": "Roots summing to 5 and differing by 3 are 4 and 1, and both are positive integers as required. Their product is k = 4, and checking, x^2 - 5x + 4 factors as (x - 1)(x - 4).",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Quadratic Equations"
+      ],
+      "shortcut": "The sum and the difference of the roots fix the pair without any discriminant.",
+      "trap": "Taking the product as the sum gives k = 5, and 3 and 2 sum to 5 but differ by 1, not 3."
+    },
+    "sec-qa-m9-q14": {
+      "id": "sec-qa-m9-q14",
+      "topic": "Algebra — Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "A geometric progression has first term 5 and a positive common ratio. The sum of its first four terms is 200. What is the common ratio, and what is its fifth term?",
+      "options": [
+        "3 and 405",
+        "4 and 1,280",
+        "3 and 135",
+        "2 and 80"
+      ],
+      "answer": 0,
+      "explanation": "The sum of the first four terms is 5(1 + r + r squared + r cubed) = 200, so 1 + r + r squared + r cubed = 40, which holds at r = 3 since 1 + 3 + 9 + 27 = 40. The fifth term is 5 x 81 = 405.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Sequences & Series"
+      ],
+      "shortcut": "Try the small positive integers in the quartic; r = 3 fits at once and no formula is needed.",
+      "trap": "Using the sum formula with r = 4 makes the fourth term 320 and the sum 425, not 200."
+    },
+    "sec-qa-m9-q15": {
+      "id": "sec-qa-m9-q15",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "Taking log 2 as 0.3010 and log 3 as 0.4771, what is the value of log 0.024?",
+      "options": [
+        "-1.6189",
+        "0.6199",
+        "-2.6199",
+        "-1.6199"
+      ],
+      "answer": 3,
+      "explanation": "0.024 = 24/1000 = 2^3 x 3/10^3. So log 0.024 = 3(0.3010) + 0.4771 - 3 = 0.9030 + 0.4771 - 3 = -1.6199.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Logarithms"
+      ],
+      "shortcut": "Write the number as a product of 2s, 3s and a power of ten, then apply the log laws.",
+      "trap": "Dropping the division by 1,000 gives 1.3801, and using two factors of 10 gives -0.6199."
+    },
+    "sec-qa-m9-q16": {
+      "id": "sec-qa-m9-q16",
+      "topic": "Modern Maths — Permutation & Combination",
+      "qtype": "mcq",
+      "prompt": "A five-letter code is to be formed from the eight letters of the word TRIANGLE, with no letter used twice. How many such codes begin with a vowel and end with a consonant, given that TRIANGLE has 3 vowels and 5 consonants?",
+      "options": [
+        "2,700",
+        "1,260",
+        "1,800",
+        "900"
+      ],
+      "answer": 2,
+      "explanation": "There are 3 choices for the vowel in the first place and 5 for the consonant in the last. The three middle places are then filled from the six letters still unused, in 6 x 5 x 4 = 120 ways. The total is 3 x 120 x 5 = 1,800.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Permutation & Combination"
+      ],
+      "shortcut": "Fill the two constrained ends first, then fill the middle from the six letters left.",
+      "trap": "Letting the last place take any of the other 7 letters overcounts to 2,520, and 8 x 7 x 6 x 5 ignores both constraints."
+    },
+    "sec-qa-m9-q17": {
+      "id": "sec-qa-m9-q17",
+      "topic": "Modern Maths — Probability",
+      "qtype": "mcq",
+      "prompt": "Two different numbers are chosen at random from the numbers 1 to 6. What is the probability that the product of the two numbers is greater than 12?",
+      "options": [
+        "4/15",
+        "1/3",
+        "2/5",
+        "1/2"
+      ],
+      "answer": 1,
+      "explanation": "There are 15 pairs. The products above 12 come from (3,5), (3,6), (4,5), (4,6) and (5,6), which is five pairs, so the probability is 5/15 = 1/3.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Probability"
+      ],
+      "shortcut": "List the pairs by their smaller number; only the rows from 3 upwards survive.",
+      "trap": "Counting (2,6) and (3,4), whose products are exactly 12, gives 7/15; the question says greater than."
+    },
+    "sec-qa-m9-q18": {
+      "id": "sec-qa-m9-q18",
+      "topic": "Modern Maths — Set Theory",
+      "qtype": "mcq",
+      "prompt": "In a class of 60 students, 30 play only cricket and 20 play only hockey. Every student plays at least one of the two games, and no student plays any other game. How many play both cricket and hockey, and how many play hockey in all?",
+      "options": [
+        "10 and 30",
+        "10 and 20",
+        "20 and 30",
+        "15 and 25"
+      ],
+      "answer": 0,
+      "explanation": "Since nobody plays neither, the class splits into three groups: cricket only, hockey only and both. Both is 60 - 30 - 20 = 10. Hockey in all is the hockey-only group plus the overlap, which is 20 + 10 = 30.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Set Theory"
+      ],
+      "shortcut": "Fill the whole class first to get the overlap, then add the overlap to the hockey-only figure for the hockey total.",
+      "trap": "Reporting 20 as the hockey total counts only those who play hockey alone and drops the ten who play both."
+    },
+    "sec-qa-m9-q19": {
+      "id": "sec-qa-m9-q19",
+      "topic": "Geometry — Trigonometry",
+      "qtype": "mcq",
+      "prompt": "From a point on level ground the angle of elevation of the top of a tower is 30 degrees. After walking 40 metres straight towards the tower the angle of elevation becomes 60 degrees. What is the height of the tower, and how far is he from the tower at the nearer point?",
+      "options": [
+        "40 sqrt 3 m and 40 m",
+        "20 m and 20 sqrt 3 m",
+        "20 sqrt 3 m and 40 m",
+        "20 sqrt 3 m and 20 m"
+      ],
+      "answer": 3,
+      "explanation": "Let the height be h and the nearer distance be x. Then h = x tan 60 = x sqrt 3, and h = (x + 40) tan 30 = (x + 40)/sqrt 3. Equating, 3x = x + 40, so x = 20 and h = 20 sqrt 3 metres.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — Trigonometry"
+      ],
+      "shortcut": "Both triangles share the height, so write it twice in terms of the horizontal distance and eliminate it.",
+      "trap": "Taking 40 sin 60 treats the 40 metres as the hypotenuse, and 40 as the nearer distance forgets the walking."
+    },
+    "sec-qa-m9-q20": {
+      "id": "sec-qa-m9-q20",
+      "topic": "Geometry — Triangles",
+      "qtype": "mcq",
+      "prompt": "A triangle has sides of length 13 cm, 14 cm and 15 cm. What is the length of the altitude drawn to the longest side?",
+      "options": [
+        "12 cm",
+        "13 cm",
+        "14 cm",
+        "11.2 cm"
+      ],
+      "answer": 3,
+      "explanation": "The semi-perimeter is 21, so by Heron's formula the area is the square root of 21 x 8 x 7 x 6, which is 84 square cm. With 15 cm as the base, half the base times the altitude equals 84, so the altitude is 168/15 = 11.2 cm.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — Triangles"
+      ],
+      "shortcut": "Find the area once with Heron, then divide twice the area by the chosen base.",
+      "trap": "Using the 14 cm side as the base gives 12 cm, which is the altitude to a different side."
+    },
+    "sec-qa-m9-q21": {
+      "id": "sec-qa-m9-q21",
+      "topic": "Geometry — Mensuration",
+      "qtype": "mcq",
+      "prompt": "A cylinder of radius 6 cm and height 18 cm is melted down and recast into cones, each of radius 3 cm and height 4 cm. How many cones are obtained, and what is the total curved surface area of one cone in multiples of pi?",
+      "options": [
+        "36 and 15 pi",
+        "54 and 24 pi",
+        "54 and 15 pi",
+        "54 and 12 pi"
+      ],
+      "answer": 2,
+      "explanation": "The cylinder holds pi x 36 x 18 = 648 pi and one cone holds (1/3) pi x 9 x 4 = 12 pi, so 648/12 = 54 cones. The slant height of each cone is the square root of 9 + 16, which is 5, so the curved surface area is pi x 3 x 5 = 15 pi.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — Mensuration"
+      ],
+      "shortcut": "Work in multiples of pi so the volumes cancel, then find the slant height before the curved area.",
+      "trap": "Using the height instead of the slant height in pi r l gives 12 pi."
+    },
+    "sec-qa-m9-q22": {
+      "id": "sec-qa-m9-q22",
+      "topic": "Geometry — 2D Mensuration",
+      "qtype": "mcq",
+      "prompt": "A rectangle has a perimeter of 68 cm and sides in the ratio 12 to 5. What is the length of its diagonal, and what is its area, in square centimetres?",
+      "options": [
+        "24 cm and 120",
+        "26 cm and 240",
+        "13 cm and 240",
+        "26 cm and 480"
+      ],
+      "answer": 1,
+      "explanation": "The sides sum to 34, so with the ratio 12 : 5 they are 34 x 12/17 = 24 and 34 x 5/17 = 10. The diagonal is the square root of 576 plus 100, which is 26 cm, and the area is 24 x 10 = 240 square cm.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — 2D Mensuration"
+      ],
+      "shortcut": "Halve the perimeter for the sum of the sides, scale the ratio to that sum, then apply Pythagoras.",
+      "trap": "Reporting 480 gives twice the area, which comes from using the half-perimeter as a side."
+    },
+    "sec-qa-m9-q23": {
+      "id": "sec-qa-m9-q23",
+      "topic": "Geometry — Coordinate Geometry",
+      "qtype": "mcq",
+      "prompt": "The points A at (3, -2) and B at (-1, 1) are given. What is the length of AB, what is the midpoint of AB, and what is the slope of the line AB?",
+      "options": [
+        "5, (1, -1/2) and -3/4",
+        "5, (2, -3) and -3/4",
+        "5, (1, -1/2) and 3/4",
+        "25, (1, -1/2) and -4/3"
+      ],
+      "answer": 0,
+      "explanation": "The differences are 4 in x and 3 in y, so AB is the square root of 16 plus 9, which is 5. The midpoint averages the coordinates to (1, -1/2), and the slope is the rise over the run, which is 3/(-4) = -3/4.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — Coordinate Geometry"
+      ],
+      "shortcut": "Three separate readings from the same two points: Pythagoras, averaging and the ratio of differences.",
+      "trap": "Reporting 25 gives the square of the length, and 3/4 puts the sign of the slope the wrong way round."
+    },
+    "sec-qa-m9-q24": {
+      "id": "sec-qa-m9-q24",
+      "topic": "Modern Maths — Probability",
+      "qtype": "mcq",
+      "prompt": "A wins a game with probability 6/11 and B wins with probability 5/11, and each game is independent of the others. What is the probability that A wins each of the first six games?",
+      "options": [
+        "(6/11)^5 x (5/11)",
+        "6 x (6/11)^5 x (5/11)",
+        "(5/11)^6",
+        "(6/11)^6"
+      ],
+      "answer": 3,
+      "explanation": "The games are fixed in advance, so there is no choice of position and no binomial coefficient: the answer is the product of six independent probabilities, (6/11)^6.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Probability"
+      ],
+      "shortcut": "When the positions are fixed, multiply the probabilities and stop.",
+      "trap": "Multiplying by 6 as though the single loss could fall anywhere answers a different question."
+    },
+    "sec-qa-m9-q25": {
+      "id": "sec-qa-m9-q25",
+      "topic": "Modern Maths — Counting",
+      "qtype": "mcq",
+      "prompt": "From five men and six women a committee of four is to be formed. In how many ways can this be done so that the committee contains at least two women and at least one man?",
+      "options": [
+        "150",
+        "115",
+        "250",
+        "265"
+      ],
+      "answer": 2,
+      "explanation": "At least two women means two, three or four. Exactly two women: C(6,2) x C(5,2) = 15 x 10 = 150. Exactly three: C(6,3) x C(5,1) = 20 x 5 = 100. Four women would leave no man, which the question forbids. The total is 150 + 100 = 250.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Counting"
+      ],
+      "shortcut": "Add the cases by number of women, and drop the all-women case because a man is required.",
+      "trap": "Ignoring the condition that a man is needed adds the all-women committee and gives 265."
+    },
+    "sec-qa-m9-q26": {
+      "id": "sec-qa-m9-q26",
+      "topic": "Number System — Factors",
+      "qtype": "mcq",
+      "prompt": "A number is written as 2^4 x 3^2 x 5, and it equals 720. How many of its factors are divisible by neither 3 nor 5?",
+      "options": [
+        "9",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "A factor divisible by neither 3 nor 5 uses no 3 and no 5, so it is a power of 2. The exponent of 2 runs from 0 to 4, which gives five factors: 1, 2, 4, 8 and 16.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System — Factors"
+      ],
+      "shortcut": "Set the exponents of the primes to avoid to zero, then count the exponent choices left.",
+      "trap": "Reading 2^4 as four factors drops the exponent zero, and counting all 30 factors answers a different question."
+    },
+    "sec-qa-m9-q27": {
+      "id": "sec-qa-m9-q27",
+      "topic": "Arithmetic — Mixtures & Alligation",
+      "qtype": "mcq",
+      "prompt": "How many litres of a 40 per cent acid solution must be mixed with 30 litres of a 70 per cent solution so that the resulting mixture is 50 per cent acid, and what is the total volume then?",
+      "options": [
+        "60 litres, 90 in all",
+        "30 litres, 60 in all",
+        "90 litres, 120 in all",
+        "45 litres, 75 in all"
+      ],
+      "answer": 0,
+      "explanation": "The acid already present is 70 per cent of 30, which is 21 litres. Adding x litres at 40 per cent gives 0.4x + 21 of acid in x + 30 litres, and 0.4x + 21 = 0.5(x + 30) gives 0.1x = 6, so x = 60 and the total is 90 litres.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic — Mixtures & Alligation"
+      ],
+      "shortcut": "Write the acid in both the parts and the whole, then solve the one linear equation.",
+      "trap": "Taking the answer as the final volume reports 90 litres of the 40 per cent solution instead of 60."
+    },
+    "sec-qa-m9-q28": {
+      "id": "sec-qa-m9-q28",
+      "topic": "Algebra — Inequalities",
+      "qtype": "mcq",
+      "prompt": "How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?",
+      "options": [
+        "0",
+        "2",
+        "4",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "The first factors as (x - 1)(x - 4) < 0, so 1 < x < 4 and the candidates are 2 and 3. The second factors as (x - 3)(x - 6) > 0, which holds outside 3 and 6, so 3 is excluded. Only 2 satisfies both.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Inequalities"
+      ],
+      "shortcut": "Solve each inequality as an interval, then intersect the two intervals.",
+      "trap": "Taking the union of the two solution sets keeps 3, which fails the second inequality."
+    },
+    "sec-qa-m9-q29": {
+      "id": "sec-qa-m9-q29",
+      "topic": "Arithmetic — Ratio & Proportion",
+      "qtype": "mcq",
+      "prompt": "The present ages of A and B are in the ratio 4 : 5. Five years ago their ages were in the ratio 3 : 4. What is the present age of B?",
+      "options": [
+        "30",
+        "24",
+        "25",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "Write the ages as 4k and 5k. Five years ago (4k - 5)/(5k - 5) = 3/4, so 16k - 20 = 15k - 15 and k = 5. B is therefore 25.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic — Ratio & Proportion"
+      ],
+      "shortcut": "Five years ago subtracts 5 from both ages; the resulting ratio gives one linear equation in k.",
+      "trap": "Reducing the ratio 4 : 5 to 3 : 4 directly ignores that both ages change by the same five years."
+    },
+    "sec-qa-m9-q30": {
+      "id": "sec-qa-m9-q30",
+      "topic": "Modern Maths — Probability",
+      "qtype": "mcq",
+      "prompt": "A bag holds 4 red, 6 green and 4 blue balls. Two are drawn without replacement. What is the probability that they are of the same colour, and which colour contributes the most to that probability?",
+      "options": [
+        "3/10, blue",
+        "14/45, green",
+        "27/91, green",
+        "27/91, red"
+      ],
+      "answer": 2,
+      "explanation": "The same-colour cases are red-red 12/182, green-green 30/182 and blue-blue 12/182, whose total is 54/182 = 27/91. Green contributes 30/182, the largest share, because there are more green balls than either other colour.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Probability"
+      ],
+      "shortcut": "Add the three cases over the common denominator 182 and compare their numerators.",
+      "trap": "Splitting the probability evenly across the three colours ignores that green is the largest group."
+    },
+    "sec-qa-m10-q01": {
+      "id": "sec-qa-m10-q01",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "How many units were defective across the five plants in the month?",
+      "options": [
+        "1,605",
+        "1,500",
+        "1,650",
+        "1,705"
+      ],
+      "answer": 0,
+      "explanation": "The defective counts are 240, 360, 450, 450, 105, which total 1,605.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Each plant's defective share is a percentage of its own output, so the counts differ even where the rates look similar.",
+      "trap": "Applying one plant's defect rate to the total output gives a different figure; each plant has its own rate.",
+      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.\n\nPlant | Units produced | Defective (per cent) | Price per good unit (Rs)\nPlant P | 12000 | 2 | 450\nPlant Q | 9000 | 4 | 520\nPlant R | 15000 | 3 | 380\nPlant S | 7500 | 6 | 600\nPlant T | 10500 | 1 | 410"
+    },
+    "sec-qa-m10-q02": {
+      "id": "sec-qa-m10-q02",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "By how much does the realisable value of the strongest plant exceed that of the weakest?",
+      "options": [
+        "5,529,000",
+        "4,230,000",
+        "1,509,000",
+        "1,299,000"
+      ],
+      "answer": 3,
+      "explanation": "Plant R makes 14,550 good units at Rs 380 each, so 5,529,000. Plant S makes 7,050 good units at Rs 600, so 4,230,000. The gap is 1,299,000.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Value is good units times price: take the defective share off first, then price what is left.",
+      "trap": "Plant R produces the most units and Plant S charges the most per unit, but neither is the most valuable.",
+      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.\n\nPlant | Units produced | Defective (per cent) | Price per good unit (Rs)\nPlant P | 12000 | 2 | 450\nPlant Q | 9000 | 4 | 520\nPlant R | 15000 | 3 | 380\nPlant S | 7500 | 6 | 600\nPlant T | 10500 | 1 | 410"
+    },
+    "sec-qa-m10-q03": {
+      "id": "sec-qa-m10-q03",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "What share of the five plants' total realisable value came from Plant R?",
+      "options": [
+        "18%",
+        "33%",
+        "23%",
+        "28%"
+      ],
+      "answer": 2,
+      "explanation": "The total is 23,805,750 and Plant R contributes 5,529,000, which is 23.23 per cent, or 23 per cent to the nearest whole number.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "The total is a sum of five products; there is no shortcut past computing them.",
+      "trap": "The plant with the largest output, R, is also the largest by value here, which makes the two questions easy to confuse.",
+      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.\n\nPlant | Units produced | Defective (per cent) | Price per good unit (Rs)\nPlant P | 12000 | 2 | 450\nPlant Q | 9000 | 4 | 520\nPlant R | 15000 | 3 | 380\nPlant S | 7500 | 6 | 600\nPlant T | 10500 | 1 | 410"
+    },
+    "sec-qa-m10-q04": {
+      "id": "sec-qa-m10-q04",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "Which plants had a defect rate above 3 per cent?",
+      "options": [
+        "Q, R and S",
+        "Q and S",
+        "S only",
+        "P and T"
+      ],
+      "answer": 1,
+      "explanation": "The rates are Plant P 2, Plant Q 4, Plant R 3, Plant S 6, Plant T 1 per cent, so Plant Q and Plant S are above 3. Plant R is exactly 3 and is not above it.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the defect column against the threshold; production and price do not enter.",
+      "trap": "'Above 3' excludes R, which sits exactly at 3.",
+      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.\n\nPlant | Units produced | Defective (per cent) | Price per good unit (Rs)\nPlant P | 12000 | 2 | 450\nPlant Q | 9000 | 4 | 520\nPlant R | 15000 | 3 | 380\nPlant S | 7500 | 6 | 600\nPlant T | 10500 | 1 | 410"
+    },
+    "sec-qa-m10-q05": {
+      "id": "sec-qa-m10-q05",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "If Plant S's defect rate doubled to 12 per cent at the same output and price, by how many units would its good output fall?",
+      "options": [
+        "450",
+        "6,600",
+        "600",
+        "1,350"
+      ],
+      "answer": 0,
+      "explanation": "Plant S now makes 7,050 good units. At a 12 per cent defect rate it would make 7,500 x 88/100 = 6,600. The fall is 450 units.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "The loss is 6 percentage points of 7,500, that is 450 units.",
+      "trap": "Computing the new good output answers what the plant would make, not how much it would lose.",
+      "passage": "A manufacturer runs five plants. The table gives, for each plant, the units produced in a month, the share of those units that came out defective, in per cent, and the selling price of one good unit, in rupees. A plant's realisable value is the value of its good units only, that is, of the units which are not defective.\n\nPlant | Units produced | Defective (per cent) | Price per good unit (Rs)\nPlant P | 12000 | 2 | 450\nPlant Q | 9000 | 4 | 520\nPlant R | 15000 | 3 | 380\nPlant S | 7500 | 6 | 600\nPlant T | 10500 | 1 | 410"
+    },
+    "sec-qa-m10-q06": {
+      "id": "sec-qa-m10-q06",
+      "topic": "Algebra — Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "The eighth term of an arithmetic progression is 37 and its twelfth term is 57. What is the sum of the first twenty terms of the progression?",
+      "options": [
+        "1,390",
+        "1,090",
+        "890",
+        "990"
+      ],
+      "answer": 3,
+      "explanation": "The eighth term is a + 7d = 37 and the twelfth is a + 11d = 57. Subtracting, 4d = 20 so d = 5, and then a = 37 - 35 = 2. The twentieth term is 2 + 19 x 5 = 97, so the twenty-term sum is 10(2 + 97) = 990.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Sequences & Series"
+      ],
+      "shortcut": "Two terms a known number of places apart fix the common difference at once; the first term then follows.",
+      "trap": "Taking 37 as the first term and summing twenty terms from there gives 1,390."
+    },
+    "sec-qa-m10-q07": {
+      "id": "sec-qa-m10-q07",
+      "topic": "Algebra — Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "The third term of a geometric progression is 12 and its sixth term is 96. What is the sum of its first seven terms, all of which are positive?",
+      "options": [
+        "765",
+        "192",
+        "381",
+        "189"
+      ],
+      "answer": 2,
+      "explanation": "The sixth term divided by the third is r^3 = 8, so r = 2, and the first term is 12/4 = 3. The seven terms are 3, 6, 12, 24, 48, 96 and 192, which sum to 381.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Sequences & Series"
+      ],
+      "shortcut": "The ratio of two terms three places apart is the cube of the common ratio.",
+      "trap": "Reading r as 8 from the term ratio gives a first term of 12/64 and a sum that is not a whole number."
+    },
+    "sec-qa-m10-q08": {
+      "id": "sec-qa-m10-q08",
+      "topic": "Algebra — Linear Equations",
+      "qtype": "mcq",
+      "prompt": "The pair of equations 3x + 4y = 29 and 2x + 3y = 21 has a unique solution. What is the value of x + y?",
+      "options": [
+        "12",
+        "8",
+        "10",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "Solving, x = 3 and y = 5, since 3(3) + 4(5) = 29 and 2(3) + 3(5) = 21. The sum is 8.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Linear Equations"
+      ],
+      "shortcut": "Subtracting one equation from the other gives x + y = 8 without finding either variable alone.",
+      "trap": "Adding the equations gives 5x + 7y = 50, which does not isolate the sum."
+    },
+    "sec-qa-m10-q09": {
+      "id": "sec-qa-m10-q09",
+      "topic": "Algebra — Identities",
+      "qtype": "mcq",
+      "prompt": "Two numbers a and b are such that their sum is 10 and their product is 21. What is the value of a squared plus b squared?",
+      "options": [
+        "58",
+        "79",
+        "100",
+        "121"
+      ],
+      "answer": 0,
+      "explanation": "a^2 + b^2 is (a + b)^2 - 2ab, which is 100 - 42 = 58.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Identities"
+      ],
+      "shortcut": "The square of the sum overcounts the product by exactly twice the product.",
+      "trap": "Subtracting the product rather than twice the product gives 79, and squaring the sum alone gives 100."
+    },
+    "sec-qa-m10-q10": {
+      "id": "sec-qa-m10-q10",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "If the logarithm of 4 to the base 3 equals a, what is the logarithm of 64 to the base 3, expressed in terms of a?",
+      "options": [
+        "3a",
+        "a^3",
+        "4a",
+        "a/3"
+      ],
+      "answer": 0,
+      "explanation": "Since 64 is 4 cubed, its logarithm is three times the logarithm of 4, which is 3a.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Logarithms"
+      ],
+      "shortcut": "A power inside the logarithm becomes a multiplier outside it.",
+      "trap": "Reading 4^3 as a^3 confuses the value with its logarithm, and 4a multiplies by the base number instead of by the power."
+    },
+    "sec-qa-m10-q11": {
+      "id": "sec-qa-m10-q11",
+      "topic": "Arithmetic — Ratio & Proportion",
+      "qtype": "mcq",
+      "prompt": "A bag holds red and blue marbles in the ratio 3 to 5. If 20 per cent of the red marbles and 40 per cent of the blue marbles are taken out, what is the ratio of red to blue marbles that remains?",
+      "options": [
+        "1 : 2",
+        "3 : 5",
+        "2 : 3",
+        "4 : 5"
+      ],
+      "answer": 3,
+      "explanation": "Take the bag to hold 300 red and 500 blue. Taking out 20 per cent of the reds leaves 240, and 40 per cent of the blues leaves 300. The remaining ratio is 240 : 300, which is 4 : 5.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic — Ratio & Proportion"
+      ],
+      "shortcut": "Put actual counts on the ratio, because only the proportions matter and the numbers make the removal easy.",
+      "trap": "Applying one percentage to both colours leaves the ratio at 3 : 5; the two percentages differ."
+    },
+    "sec-qa-m10-q12": {
+      "id": "sec-qa-m10-q12",
+      "topic": "Algebra — Quadratic Equations",
+      "qtype": "mcq",
+      "prompt": "The roots of x squared plus kx plus 12 equals zero differ by 1, and k is negative. What is the value of k?",
+      "options": [
+        "-12",
+        "-1",
+        "-7",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "If the roots are r and r + 1, then their sum -k equals 2r + 1 and their product 12 equals r(r + 1). Solving r(r + 1) = 12 gives r = 3 or r = -4. The first gives sum 7 and k = -7, the second sum -7 and k = 7. Since k is negative, k = -7.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Quadratic Equations"
+      ],
+      "shortcut": "The product fixes the pair of roots, and the sign of k settles which pair it is.",
+      "trap": "Ignoring the condition that k is negative picks the other root pair and gives k = 7."
+    },
+    "sec-qa-m10-q13": {
+      "id": "sec-qa-m10-q13",
+      "topic": "Algebra — Functions & Graphs",
+      "qtype": "mcq",
+      "prompt": "The function f is defined by f of x equals 3x minus 2. What is f of f of x, and what is its value at x = 2?",
+      "options": [
+        "9x - 8 and 4",
+        "9x - 8 and 10",
+        "9x - 2 and 16",
+        "6x - 4 and 8"
+      ],
+      "answer": 1,
+      "explanation": "Applying f twice gives 3(3x - 2) - 2, which is 9x - 8. At x = 2 that is 16 - 8 = 10, which agrees with f(2) = 4 and f(4) = 10.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Functions & Graphs"
+      ],
+      "shortcut": "Compose symbolically first, then substitute; the two orders of work agree.",
+      "trap": "Writing 9x - 2 forgets the second subtraction, and 6x - 4 doubles the coefficient instead of composing."
+    },
+    "sec-qa-m10-q14": {
+      "id": "sec-qa-m10-q14",
+      "topic": "Arithmetic — Time, Speed & Distance",
+      "qtype": "mcq",
+      "prompt": "A man walking at 5 km an hour covers a certain distance in 25 minutes. How long would he take to cover the same distance if he walked at 8 km an hour?",
+      "options": [
+        "125/8 minutes",
+        "12 minutes",
+        "16 minutes",
+        "18 minutes"
+      ],
+      "answer": 0,
+      "explanation": "At 5 km an hour for 25 minutes he covers 5 x 25/60 = 25/12 km. At 8 km an hour that takes (25/12)/8 hours, which is 25/96 hours or 125/8 minutes.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic — Time, Speed & Distance"
+      ],
+      "shortcut": "The distance is the same, so the two times are in the inverse ratio of the two speeds.",
+      "trap": "Scaling 25 minutes by 8/5 instead of by 5/8 gives 40 minutes; the shorter time belongs with the higher speed."
+    },
+    "sec-qa-m10-q15": {
+      "id": "sec-qa-m10-q15",
+      "topic": "Algebra — Inequalities",
+      "qtype": "mcq",
+      "prompt": "How many integers satisfy both x squared minus 6x plus 8 less than zero and x squared minus 7x plus 10 less than zero?",
+      "options": [
+        "Two",
+        "Three",
+        "None",
+        "One"
+      ],
+      "answer": 3,
+      "explanation": "The first factors as (x - 2)(x - 4), negative strictly between 2 and 4. The second factors as (x - 2)(x - 5), negative strictly between 2 and 5. The overlap is 2 < x < 4, and the only integer there is 3, so exactly one integer satisfies both.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra — Inequalities"
+      ],
+      "shortcut": "Solve each inequality as an interval, then take the overlap of the two intervals.",
+      "trap": "Counting 2 as a solution because both expressions vanish there gives a count that includes an excluded endpoint."
+    },
+    "sec-qa-m10-q16": {
+      "id": "sec-qa-m10-q16",
+      "topic": "Modern Maths — Probability",
+      "qtype": "mcq",
+      "prompt": "Two cards are drawn at random and without replacement from a standard pack of 52. Given that the first card is a king, what is the probability that the second card is also a king?",
+      "options": [
+        "1/13",
+        "3/52",
+        "3/51",
+        "4/51"
+      ],
+      "answer": 2,
+      "explanation": "The first card being a king removes one king and one card from the pack, so 3 of the remaining 51 cards are kings. The probability is 3/51, which is 1/17.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Probability"
+      ],
+      "shortcut": "The draw is without replacement, so both the favourable count and the total fall by one.",
+      "trap": "Leaving the denominator at 52 gives 3/52, which is the answer with replacement."
+    },
+    "sec-qa-m10-q17": {
+      "id": "sec-qa-m10-q17",
+      "topic": "Modern Maths — Permutation & Combination",
+      "qtype": "mcq",
+      "prompt": "How many distinct arrangements are there of the five letters of the word LEVEL, which has L twice and E twice?",
+      "options": [
+        "20",
+        "30",
+        "120",
+        "60"
+      ],
+      "answer": 1,
+      "explanation": "Five letters with L twice and E twice give 5!/(2! x 2!) = 120/4 = 30 distinct arrangements.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Permutation & Combination"
+      ],
+      "shortcut": "Divide the total arrangements by the repeat of each repeated letter.",
+      "trap": "Dividing once for L only gives 60, which still counts the two Es as different."
+    },
+    "sec-qa-m10-q18": {
+      "id": "sec-qa-m10-q18",
+      "topic": "Geometry — Triangles",
+      "qtype": "mcq",
+      "prompt": "A triangle has its sides in the ratio 3 to 4 to 5 and its perimeter is 84 cm. What is its area in square centimetres?",
+      "options": [
+        "294",
+        "336",
+        "420",
+        "252"
+      ],
+      "answer": 0,
+      "explanation": "The ratio parts total 12, so one part is 7 cm and the sides are 21, 28 and 35 cm. A 3 : 4 : 5 triangle is right-angled, so its area is half the product of the two shorter sides, 21 x 28/2 = 294.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — Triangles"
+      ],
+      "shortcut": "A triangle in the ratio 3 : 4 : 5 is right-angled, so no Heron's formula is needed.",
+      "trap": "Taking 28 and 35 as the legs, or forgetting the half, gives 490 or 420."
+    },
+    "sec-qa-m10-q19": {
+      "id": "sec-qa-m10-q19",
+      "topic": "Geometry — Trigonometry",
+      "qtype": "mcq",
+      "prompt": "Angles A and B are acute, with tan A equal to 3/4 and tan B equal to 5/12. What is the value of tan of the sum of A and B?",
+      "options": [
+        "33/56",
+        "1",
+        "8/9",
+        "56/33"
+      ],
+      "answer": 3,
+      "explanation": "tan(A + B) is (tan A + tan B)/(1 - tan A tan B), which is (9/12 + 5/12)/(1 - 15/48) = (14/12)/(33/48) = 56/33.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — Trigonometry"
+      ],
+      "shortcut": "Put both tangents over 12 first, so the numerator is 14/12 and the arithmetic stays exact.",
+      "trap": "Adding the two tangents and stopping at 7/6 ignores the denominator of the formula."
+    },
+    "sec-qa-m10-q20": {
+      "id": "sec-qa-m10-q20",
+      "topic": "Geometry — Circles",
+      "qtype": "mcq",
+      "prompt": "A triangle has sides of length 13 cm, 14 cm and 15 cm. Its area, inradius and circumradius are all determined by these three lengths. What is the ratio of the circumradius to the inradius?",
+      "options": [
+        "65/16",
+        "65/8",
+        "4/65",
+        "65/32"
+      ],
+      "answer": 3,
+      "explanation": "By Heron's formula the area is 84 square cm and the semi-perimeter is 21, so the inradius is 84/21 = 4 cm. The circumradius is the product of the three sides over four times the area, which is 2,730/336 = 65/8 cm. The ratio is (65/8) divided by 4, which is 65/32.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — Circles"
+      ],
+      "shortcut": "Once the area and the semi-perimeter are in hand, one formula gives each radius and the ratio follows.",
+      "trap": "Dividing the area by the perimeter instead of the semi-perimeter halves the inradius and doubles the ratio."
+    },
+    "sec-qa-m10-q21": {
+      "id": "sec-qa-m10-q21",
+      "topic": "Geometry — 2D Mensuration",
+      "qtype": "mcq",
+      "prompt": "A rectangle is 4 cm longer than it is wide, and its perimeter is 40 cm. What is the area of the rectangle in square centimetres, and how much less is that than the area of a square with the same perimeter?",
+      "options": [
+        "100 and 4",
+        "84 and 16",
+        "96 and 4",
+        "96 and 0"
+      ],
+      "answer": 2,
+      "explanation": "The sides are w and w + 4, so 2(2w + 4) = 40 and w = 8. The sides are 8 and 12, giving an area of 96. A square with perimeter 40 has side 10 and area 100, so the rectangle is 4 square cm smaller.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — 2D Mensuration"
+      ],
+      "shortcut": "Halve the perimeter for the sum of the sides, then compare with the square of the same perimeter.",
+      "trap": "Taking the square's 100 as the rectangle's area gives no difference, and 84 comes from subtracting 4 from each side."
+    },
+    "sec-qa-m10-q22": {
+      "id": "sec-qa-m10-q22",
+      "topic": "Number System — Factors",
+      "qtype": "mcq",
+      "prompt": "What is the sum of all the factors of 72, including 72 itself?",
+      "options": [
+        "216",
+        "195",
+        "90",
+        "144"
+      ],
+      "answer": 1,
+      "explanation": "72 is 2^3 x 3^2, so the sum of its factors is (1 + 2 + 4 + 8)(1 + 3 + 9), which is 15 x 13 = 195.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System — Factors"
+      ],
+      "shortcut": "The sum of the factors is the product of one geometric series for each prime.",
+      "trap": "Adding only the proper factors gives 123, and counting the factors instead of summing them gives 12."
+    },
+    "sec-qa-m10-q23": {
+      "id": "sec-qa-m10-q23",
+      "topic": "Number System — Unit Digits",
+      "qtype": "mcq",
+      "prompt": "What is the units digit of 13 raised to the power 47?",
+      "options": [
+        "7",
+        "3",
+        "9",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "The units digit of 13^47 is that of 3^47. The units digits of the powers of 3 run 3, 9, 7, 1 with period 4, and 47 leaves 3, so the digit is the third in that cycle, which is 7.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System — Unit Digits"
+      ],
+      "shortcut": "Drop the tens digit before starting; only the 3 can affect the units digit.",
+      "trap": "Reading 47 modulo 10 gives 3^7, which also ends in 7 here but for the wrong reason."
+    },
+    "sec-qa-m10-q24": {
+      "id": "sec-qa-m10-q24",
+      "topic": "Modern Maths — Probability",
+      "qtype": "mcq",
+      "prompt": "In a game A wins a round with probability 1/2, B wins with probability 1/4, and with the rest the round is a draw and is replayed. Rounds are independent. What is the probability that A eventually wins, and what is it conditional on the game ending in someone's win?",
+      "options": [
+        "1/2 and 2/3",
+        "2/3 and 1/2",
+        "3/4 and 2/3",
+        "2/3 and 2/3"
+      ],
+      "answer": 3,
+      "explanation": "Across all rounds A wins with probability 1/2 + (1/4)(1/2) + ... which sums to (1/2)/(1 - 1/4) = 2/3. Given that the game ends in a win, A holds 1/2 of the decisive probability against B's 1/4, which is again 2/3, so the two answers agree.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Probability"
+      ],
+      "shortcut": "Redistribute the draw probability in proportion to the two win probabilities; the draw cancels out.",
+      "trap": "Answering 1/2 for the first part forgets that draws are replayed rather than being a win for B."
+    },
+    "sec-qa-m10-q25": {
+      "id": "sec-qa-m10-q25",
+      "topic": "Modern Maths — Counting",
+      "qtype": "mcq",
+      "prompt": "A polygon has 54 diagonals. How many sides does it have, and how many diagonals would a polygon with two more sides have?",
+      "options": [
+        "9 sides; 44 diagonals",
+        "14 sides; 77 diagonals",
+        "12 sides; 77 diagonals",
+        "12 sides; 65 diagonals"
+      ],
+      "answer": 2,
+      "explanation": "A polygon with n sides has C(n,2) - n diagonals, which is n(n - 3)/2. Setting this equal to 54 gives n(n - 3) = 108, and n = 12 works since 12 x 9 = 108. A polygon with 14 sides has 14 x 11/2 = 77 diagonals.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Counting"
+      ],
+      "shortcut": "Solve n(n - 3)/2 = 54 by trying the nearby integers; the product 108 pins n at once.",
+      "trap": "Reading n(n - 3) = 54 gives no integer, and using n = 14 for 54 diagonals starts from the wrong polygon."
+    },
+    "sec-qa-m10-q26": {
+      "id": "sec-qa-m10-q26",
+      "topic": "Modern Maths — Permutation & Combination",
+      "qtype": "mcq",
+      "prompt": "How many ways are there to choose four letters from the seven in the word ALGEBRA, which has 7 letters of 6 distinct kinds because A appears twice?",
+      "options": [
+        "30",
+        "25",
+        "35",
+        "15"
+      ],
+      "answer": 1,
+      "explanation": "Choosing four different letters means choosing four of the six distinct kinds: C(6,4) = 15. Choosing both As leaves two places to fill from the other five letters, which is C(5,2) = 10. The total is 25.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Permutation & Combination"
+      ],
+      "shortcut": "Split by whether the repeated letter is used; three As are not available.",
+      "trap": "Counting C(7,4) = 35 treats the two As as different letters."
+    },
+    "sec-qa-m10-q27": {
+      "id": "sec-qa-m10-q27",
+      "topic": "Geometry — Circles",
+      "qtype": "mcq",
+      "prompt": "From a point 13 cm from the centre of a circle of radius 5 cm, a tangent is drawn to the circle. What is the length of the tangent, and what is the angle between the tangent and the radius at the point of contact?",
+      "options": [
+        "12 cm and 90 degrees",
+        "12 cm and 45 degrees",
+        "8 cm and 90 degrees",
+        "18 cm and 90 degrees"
+      ],
+      "answer": 0,
+      "explanation": "The radius to the point of contact is perpendicular to the tangent, so the triangle has the hypotenuse 13, one leg 5 and the other leg the tangent. Its length is the square root of 169 - 25, which is 12 cm, and the angle at the point of contact is 90 degrees.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — Circles"
+      ],
+      "shortcut": "A tangent meets the radius at right angles, so Pythagoras applies with the centre-to-point distance as the hypotenuse.",
+      "trap": "Taking 13 - 5 = 8 subtracts the radii instead of working in the right triangle."
+    },
+    "sec-qa-m10-q28": {
+      "id": "sec-qa-m10-q28",
+      "topic": "Arithmetic — Ratio & Proportion",
+      "qtype": "mcq",
+      "prompt": "A sum of money is divided between P and Q in the ratio 3 to 5. If P receives Rs 1,200 less than Q, what is the total sum of money?",
+      "options": [
+        "4,000",
+        "5,400",
+        "3,600",
+        "4,800"
+      ],
+      "answer": 3,
+      "explanation": "The two shares differ by two parts of the ratio, and those two parts are Rs 1,200, so one part is Rs 600. The total is eight parts, which is Rs 4,800.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic — Ratio & Proportion"
+      ],
+      "shortcut": "The difference in the ratio equals the difference in rupees; scale from one part.",
+      "trap": "Taking Rs 1,200 as one part makes the total Rs 9,600, double the truth."
+    },
+    "sec-qa-m10-q29": {
+      "id": "sec-qa-m10-q29",
+      "topic": "Geometry — Coordinate Geometry",
+      "qtype": "mcq",
+      "prompt": "A triangle has vertices at (0, 0), (5, 0) and (0, 4). What is its area, and what is the area of the triangle formed by its three midpoints?",
+      "options": [
+        "20 and 5",
+        "9 and 2.25",
+        "10 and 2.5",
+        "10 and 5"
+      ],
+      "answer": 2,
+      "explanation": "The legs of 5 and 4 are perpendicular, so the area is half their product, 10. The midpoint triangle has a quarter of the area of the original, so it is 2.5.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry — Coordinate Geometry"
+      ],
+      "shortcut": "The midpoint triangle always has one quarter of the original area, whatever its shape.",
+      "trap": "Using the full product 20 gives twice the area, and halving once more for the midpoint triangle is the same mistake."
+    },
+    "sec-qa-m10-q30": {
+      "id": "sec-qa-m10-q30",
+      "topic": "Modern Maths — Set Theory",
+      "qtype": "mcq",
+      "prompt": "In a survey of 500 people, 250 own a car but not a bike, 100 own a bike but not a car, and 100 own neither. How many own both a car and a bike?",
+      "options": [
+        "150",
+        "75",
+        "50",
+        "100"
+      ],
+      "answer": 2,
+      "explanation": "The number owning at least one is 500 - 100 = 400. The two exclusive groups account for 250 + 100 = 350 of them, so the overlap is 400 - 350 = 50.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths — Set Theory"
+      ],
+      "shortcut": "The three exclusive groups leave the rest of the population as the overlap.",
+      "trap": "Forgetting to take the neither group off the 500 first gives 100 as the overlap."
     }
   },
   "papers": [
@@ -137677,7 +138507,7 @@ window.ORBIT_MOCK_DATA = {
         },
         {
           "group": "Sectional Mocks",
-          "blurb": "Eight full-length sectionals: 30 MCQs, 40 minutes each, IIM Indore level, +4 / −1. The last two carry a five-question data-interpretation caselet, as the real paper's MCQ block does.",
+          "blurb": "Ten full-length sectionals: 30 MCQs, 40 minutes each, IIM Indore level, +4 / −1. Papers 07 to 10 carry the five-question data-interpretation caselet the real paper's MCQ block closes with.",
           "items": [
             {
               "id": "sec-qa-mock-01",
@@ -138154,6 +138984,126 @@ window.ORBIT_MOCK_DATA = {
                     "sec-qa-m8-q28",
                     "sec-qa-m8-q29",
                     "sec-qa-m8-q30"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "sec-qa-mock-09",
+              "kind": "sectional",
+              "title": "Sectional QA 09 — Retail Caselet & Mix",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Mixed",
+              "subtopicGroup": "Full QA Sectionals",
+              "durationMin": 40,
+              "questionCount": 30,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "A five-branch retail table asking revenue, a share of the chain, a rate per unit of footfall and a change in one branch's conversion, then twenty-five standalone items at the real block's level plus one notch. The setting is deliberate: paper 07 ran 32% hard against the real 19%, which is difficulty for the wrong reason.",
+              "difficulty": "Sectional · IIM Indore level · MCQ only",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Sectional QA 09 — Retail Caselet & Mix",
+                  "qtype": "mcq",
+                  "count": 30,
+                  "durationMin": 40,
+                  "questionIds": [
+                    "sec-qa-m9-q01",
+                    "sec-qa-m9-q02",
+                    "sec-qa-m9-q03",
+                    "sec-qa-m9-q04",
+                    "sec-qa-m9-q05",
+                    "sec-qa-m9-q06",
+                    "sec-qa-m9-q07",
+                    "sec-qa-m9-q08",
+                    "sec-qa-m9-q09",
+                    "sec-qa-m9-q10",
+                    "sec-qa-m9-q11",
+                    "sec-qa-m9-q12",
+                    "sec-qa-m9-q13",
+                    "sec-qa-m9-q14",
+                    "sec-qa-m9-q15",
+                    "sec-qa-m9-q16",
+                    "sec-qa-m9-q17",
+                    "sec-qa-m9-q18",
+                    "sec-qa-m9-q19",
+                    "sec-qa-m9-q20",
+                    "sec-qa-m9-q21",
+                    "sec-qa-m9-q22",
+                    "sec-qa-m9-q23",
+                    "sec-qa-m9-q24",
+                    "sec-qa-m9-q25",
+                    "sec-qa-m9-q26",
+                    "sec-qa-m9-q27",
+                    "sec-qa-m9-q28",
+                    "sec-qa-m9-q29",
+                    "sec-qa-m9-q30"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "sec-qa-mock-10",
+              "kind": "sectional",
+              "title": "Sectional QA 10 — Plant Caselet & Mix",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Mixed",
+              "subtopicGroup": "Full QA Sectionals",
+              "durationMin": 40,
+              "questionCount": 30,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "A five-plant table where each question is asked of the GOOD units rather than the output, then twenty-five standalone items. A different table shape from paper 09's, and no item repeated from it.",
+              "difficulty": "Sectional · IIM Indore level · MCQ only",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Sectional QA 10 — Plant Caselet & Mix",
+                  "qtype": "mcq",
+                  "count": 30,
+                  "durationMin": 40,
+                  "questionIds": [
+                    "sec-qa-m10-q01",
+                    "sec-qa-m10-q02",
+                    "sec-qa-m10-q03",
+                    "sec-qa-m10-q04",
+                    "sec-qa-m10-q05",
+                    "sec-qa-m10-q06",
+                    "sec-qa-m10-q07",
+                    "sec-qa-m10-q08",
+                    "sec-qa-m10-q09",
+                    "sec-qa-m10-q10",
+                    "sec-qa-m10-q11",
+                    "sec-qa-m10-q12",
+                    "sec-qa-m10-q13",
+                    "sec-qa-m10-q14",
+                    "sec-qa-m10-q15",
+                    "sec-qa-m10-q16",
+                    "sec-qa-m10-q17",
+                    "sec-qa-m10-q18",
+                    "sec-qa-m10-q19",
+                    "sec-qa-m10-q20",
+                    "sec-qa-m10-q21",
+                    "sec-qa-m10-q22",
+                    "sec-qa-m10-q23",
+                    "sec-qa-m10-q24",
+                    "sec-qa-m10-q25",
+                    "sec-qa-m10-q26",
+                    "sec-qa-m10-q27",
+                    "sec-qa-m10-q28",
+                    "sec-qa-m10-q29",
+                    "sec-qa-m10-q30"
                   ]
                 }
               ],
