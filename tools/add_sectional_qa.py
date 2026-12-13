@@ -7,11 +7,20 @@ writes what that check has already approved.
 The file is rewritten with `json.dumps(..., indent=2, ensure_ascii=False)`,
 which reproduces the committed file byte for byte, so the diff contains the new
 questions and nothing else. Running the script twice is a no-op.
+
+With `--check` it writes nothing and exits non-zero if the bank is not already
+in the merged state. It did not use to: it accepted any argument and wrote
+regardless, so a "check" rewrote `src/mock-data.js` and, because this script
+knows nothing about the drawn caselet tables, stripped all 221 of them back to
+prose while exiting 0. That is the worst shape a gate can have -- it reports
+success and undoes someone else's fix. Anything that runs after
+`tools/di_tables/apply.py` must leave the bank alone or re-apply.
 """
 
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -88,10 +97,39 @@ def main():
     after = len(data["bank"])
 
     text = PREFIX + json.dumps(data, indent=2, ensure_ascii=False) + ";\n"
+    if "--check" in sys.argv[1:]:
+        # Compare only the fields the payload owns. `passage`, `prompt` and
+        # `figures` are excluded deliberately: tools/di_tables/apply.py moves a
+        # caselet's grid out of the passage and into a drawn table, so those
+        # three differ on a correct tree by design. A whole-file compare would
+        # fail every run, and a gate that always fails is a gate that gets
+        # ignored -- which is how a "check" that actually rewrote the bank went
+        # unnoticed while it stripped all 221 drawn tables back to prose.
+        on_disk = load(TARGET)["bank"]
+        OWNED = ("answer", "options", "explanation", "tags", "topic",
+                 "difficulty", "qtype", "section", "shortcut", "trap")
+        drift = []
+        for paper in payload["papers"].values():
+            for want in paper["items"]:
+                have = on_disk.get(want["id"])
+                if have is None:
+                    drift.append(want["id"])
+                    continue
+                if any(have.get(k) != want.get(k) for k in OWNED):
+                    drift.append(want["id"])
+        if drift:
+            print("bank is not in the merged state (%d question(s)) -> "
+                  "run python3 tools/add_sectional_qa.py" % len(drift),
+                  file=sys.stderr)
+            return 1
+        print(f"bank already merged: {after} questions, nothing to write")
+        return 0
+
     TARGET.write_text(text, encoding="utf-8")
     print(f"bank {before} -> {after} (+{added} new, {updated} refreshed)")
     print(f"wrote {TARGET.relative_to(ROOT)} ({TARGET.stat().st_size:,} bytes)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
