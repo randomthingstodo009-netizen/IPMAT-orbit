@@ -85,7 +85,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const qa = DATA.practice.find((p) => p.stream === 'QA');
   const area = qa.groups.find((g) => g.group === 'Sectional Mocks');
   ok('a Sectional Mocks area exists on the QA shelf', !!area);
-  ok('it holds exactly eight papers', area && area.items.length === 8, area && area.items.length);
+  // Counted against the published data, not against a number written here: a
+  // ninth and tenth paper are a fact about the content, not about the shelf.
+  const PUBLISHED = area ? area.items.length : 0;
+  ok('the shelf holds every published paper', PUBLISHED >= 8, PUBLISHED);
 
   let bad = 0;
   (area ? area.items : []).forEach((set) => {
@@ -110,15 +113,17 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('the practice catalogue opened', !!body);
   const tile = [...body.querySelectorAll('.mx-area-tile')]
     .find((t) => /Sectional Mocks/.test(t.textContent));
-  ok('the eight papers get their own area tile', !!tile);
-  ok('the tile advertises 8 papers / 240 questions',
-    /8 papers/.test(tile.textContent) && /240 questions/.test(tile.textContent));
+  ok('the papers get their own area tile', !!tile);
+  ok('the tile advertises its own paper and question counts',
+    new RegExp(`${PUBLISHED} papers`).test(tile.textContent)
+    && new RegExp(`${PUBLISHED * 30} questions`).test(tile.textContent),
+    tile.textContent.replace(/\s+/g, ' ').slice(0, 120));
 
   click(tile);
   await wait(250);
   const cards = [...body.querySelectorAll('.mx-pc-card, .mx-card')]
-    .filter((c) => /Sectional QA 0[1-8]/.test(c.textContent));
-  ok('eight cards render on the shelf', cards.length === 8, cards.length);
+    .filter((c) => /Sectional QA \d\d/.test(c.textContent));
+  ok('every paper renders a card on the shelf', cards.length === PUBLISHED, cards.length);
   ok('each card is badged Sectional with 30q · 40m',
     cards.every((c) => /Sectional/.test(c.textContent) && /30q · 40m/.test(c.textContent)));
 
@@ -170,8 +175,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const mcqTab = $$('.mx-block-tab').find((t) => /MCQ/.test(t.textContent));
   click(mcqTab);
   await wait(250);
-  const sectionCards = $$('.mx-card').filter((c) => /Sectional QA 0[1-8]/.test(c.textContent));
-  ok('the MCQ block lists the eight papers', sectionCards.length === 8, sectionCards.length);
+  const sectionCards = $$('.mx-card').filter((c) => /Sectional QA \d\d/.test(c.textContent));
+  ok('the MCQ block lists every paper', sectionCards.length === PUBLISHED, sectionCards.length);
   ok('each lists 30 questions at 40 minutes',
     sectionCards.every((c) => /30 questions/.test(c.textContent) && /40 min/.test(c.textContent)));
   const fromTab = sectionCards.find((c) => /Sectional QA 01/.test(c.textContent));
