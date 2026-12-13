@@ -512,6 +512,22 @@ jobs:
       - name: The 2025-26 VARC papers match the real Indore composition
         run: python3 tools/verify_varc_latest.py --check
 
+      # An explanation has to argue for the option the key marks correct, and
+      # scripted checks rarely ask. Six explanations in the 2025-26 papers named
+      # the key's own number and called it wrong, because rebalancing answer
+      # positions moves option text and remaps `answer`, and the sentence
+      # "option 3 is wrong" has to move with them. A candidate who chose
+      # correctly then reads a solution telling them they were wrong.
+      #
+      # duplicate_gate.py cannot see these papers at all: it splits
+      # src/varc-sectionals.js on `BANK["`, a shape these files do not use, so
+      # four published papers sit outside the check whose job is catching a
+      # repeated question.
+      - name: No VARC question repeats another, and no explanation contradicts its key
+        run: |
+          node tools/varc_dupe_probe.js
+          node tools/varc_explanation_probe.js
+
       - name: A 2025-26 VARC paper opens and marks like the real section
         run: node tools/varc_latest_probe.js
 
