@@ -60,9 +60,13 @@ BLURB6 = ('Single-caselet drills: six questions on one data set in 10 minutes. U
 #
 # So the direct devices lead and the invented ones are dropped to the tail,
 # where a block of six rarely reaches them.
+# Order matters: the quota draws from the front, so the compare devices --
+# which are real exam devices but fire on every flat table -- sit behind the six
+# primaries and are reached only when a block still has a slot to fill.
 MCQ_DEVICES = [
-    read_cell, row_total, share_of_column, extreme_row, row_gap, ratio_of_totals,
-    composite_cost, column_average, period_change,
+    read_cell, share_of_column, extreme_row, column_average, period_change,
+    composite_cost, row_total,
+    row_gap, ratio_of_totals,
     rank_on_derived, biggest_drop, min_is_at_most,
     # Kept last, and only as caselet filler: no real paper asks any of these.
     count_below, count_above_mean, weighted_mean, twin_condition,
@@ -197,9 +201,9 @@ BLOCK_QUOTA = [('read', 6), ('rank', 0), ('threshold', 0)]
 # The second block on a caselet rotates: a paper should not put the same shape
 # to the candidate twice in a row, and a table with no requirement row cannot
 # carry a threshold item at all, so the slack has to be spendable on reads.
-BLOCK_QUOTA_ALT = [('read', 5), ('rank', 1), ('threshold', 0)]
+BLOCK_QUOTA_ALT = [('read', 6), ('rank', 0), ('threshold', 0)]
 
-BLOCK_QUOTA_ALT2 = [('read', 4), ('rank', 1), ('threshold', 1)]
+BLOCK_QUOTA_ALT2 = [('read', 5), ('rank', 1), ('threshold', 0)]
 
 # Devices that no paper asks. They stay in the pool only so a caselet that
 # supports nothing else still yields six items; the quota never selects them and

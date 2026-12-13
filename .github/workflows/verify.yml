@@ -737,6 +737,18 @@ jobs:
       - name: The DI mock asks what the Indore papers ask
         run: python3 tools/di_sets/audit_mock.py --check
 
+      # A key can be right and the question still unreadable, because the stem is
+      # assembled from a column heading and a unit that do not compose. Four such
+      # sentences shipped: "By how many per month did D1 exceed D5", "By how many
+      # k", "The number of Speed for D1 is", and "Total states for M2 was" -- the
+      # last of which also added millimetres to percentages to hectares.
+      #
+      # None is a structural fault: verify.py re-derives keys and never reads the
+      # prompt, di_probe.js checks wiring, audit_mock.py classifies the decision.
+      # So this reads the prose.
+      - name: Every DI prompt composes with its own table
+        run: node tools/di_sets/prose_probe.js
+
       # The per-topic LRDI shelves: Calendar, Clock and Seating Arrangement, two
       # 25-question papers each. Every calendar and clock key is re-derived from
       # `datetime` and a brute-force minute scan rather than from the generator

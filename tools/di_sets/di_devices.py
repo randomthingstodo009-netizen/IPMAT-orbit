@@ -221,9 +221,26 @@ def row_gap(t, rng):
     diff = vhi - vlo
     if diff == 0:
         raise Unsupported('the two rows are equal in that column')
+    # "By how many per month did D1 exceed D5" is not English, and neither is
+    # "by how many Mbps": a unit is not always a count noun. Where it is not, the
+    # unit is left out of the question and the column heading carries the sense.
+    # A unit is a count noun only if it names a thing that can be counted. The
+    # abbreviations below are measures, not nouns -- "by how many k" and "by how
+    # many mm" are not English, and both shipped in the first version of this.
+    unit = t.unit_for(c)
+    MEASURE_UNITS = {
+        'k', 'mn', 'cr', 'pct', 'avg', 'lpa', 'kg', 'g', 'mg', 'mm', 't', 'k t',
+        'k ha', 'MW', 'GWh', 'MHz', 'Mbps', 'mld', 'hrs', 'min', 'lakh', 'mt',
+        'k/day', 'k seats', 'per day', 'per month', 'k orders', 'k cum',
+        'k l/day', 'k sqft', 'Rs.', 'tonnes', 'k tonnes', 'mAh', 't',
+    }
+    countish = unit.isalpha() and unit.islower() and unit not in MEASURE_UNITS \
+        and unit not in ('pct', 'avg')
     return finish_sa(
-        'By how many %s did %s exceed %s in %s?' % (
-            t.unit_for(c), hi, lo, t.cols[c]),
+        ('By how many %s did %s exceed %s in %s?' if countish
+         else 'How much higher is %s than %s in %s?') % (
+            unit, hi, lo, t.cols[c]) if countish else
+        ('How much higher is %s than %s in %s?' % (hi, lo, t.cols[c])),
         fmt_int(diff),
         'Two cells from the same column; the row heading chooses each one.',
         '%s reads %s and %s reads %s in %s, so the gap is %s.' % (
@@ -710,7 +727,7 @@ def read_cell(t, rng):
     # as "the number of kg in D3" cannot be re-derived from the table, and the
     # verifier has no way to know which column was meant.
     return finish_mcq(
-        'The number of %s for %s is' % (t.cols[c], label),
+        'What is the %s recorded for %s?' % (t.cols[c], label),
         fmt_int(v),
         alts,
         'One named cell, read on the intersection of its row and its column.',
@@ -727,6 +744,13 @@ def read_cell(t, rng):
 # DEVICE: a row's own total across its columns
 # --------------------------------------------------------------------------
 def row_total(t, rng):
+    # A row total adds the columns of one row. That is only a quantity when the
+    # columns share a unit: "Total states for M2 = 966" was 640mm + 520mm + 38%
+    # + 81%, four different things added together, printed as a number. Of the 50
+    # caselets, 44 mix units across their columns, so this refuses nearly all of
+    # them rather than asking a question with no answer behind it.
+    if len(set(t.units)) != 1:
+        raise Unsupported('the row mixes units, so it has no total')
     label = t.labels[rng.randrange(len(t.labels))]
     total = t.rowsum(label)
     if not total:
@@ -742,7 +766,9 @@ def row_total(t, rng):
     while len(out) < 3:
         out.append(fmt_int(total + len(out) + 1))
     return finish_mcq(
-        'Total %s for %s was' % (t.rowhead_plural, label),
+        'The total of all %s measures for %s is' % (
+            {3: 'three', 4: 'four', 5: 'five', 6: 'six'}.get(t.ncols, str(t.ncols)),
+            label),
         fmt_int(total),
         out[:3],
         'A row total is every column of that one row added; it is not a column '
@@ -768,8 +794,14 @@ def extreme_row(t, rng):
     c = rng.randrange(t.ncols)
     ranked = sorted(t.col(c), key=lambda kv: -kv[1])
     top, bottom = ranked[0], ranked[-1]
+    # Both ends have to be unambiguous. Checking only the top let a question
+    # through that asked for the highest value in a column where G1 and G3 tied
+    # at the bottom, and then asked "which of the following had the lowest" --
+    # two correct answers, one key.
     if top[1] == ranked[1][1]:
         raise Unsupported('two rows tie for the top of that column')
+    if bottom[1] == ranked[-2][1]:
+        raise Unsupported('two rows tie for the bottom of that column')
     want_high = rng.random() < 0.6
     pick = top if want_high else bottom
     word = 'highest' if want_high else 'lowest'
