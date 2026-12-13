@@ -1,9 +1,12 @@
-# Exam Mock 09 — the paper written a notch above the real one
+# Exam Mock 09 — built to a target above the real paper
 
-`indore-exam-11` is the seventh full-length Indore paper in the bank and the
-first written with the difficulty dial deliberately turned up. Every earlier
-mock was calibrated *to* the published papers; this one is calibrated *above*
-them. That is a different job, and it needed a different set of checks.
+`indore-exam-11` is the seventh full-length Indore paper in the bank. It is not
+the first to measure hard — mocks 05 to 07 all reach the same median rigor of
+9.0, and 06 to 08 carry a *larger* hard share than this paper does — but it is
+the first built to a target stated in advance as a notch above the real papers,
+and the first whose difficulty claims are re-derived from the finished items
+instead of typed beside them. That is a different job, and it needed a
+different set of checks.
 
 Nothing here is a re-deal. The clone gate (`mock_clone_gate`) rejects a stem
 that already exists anywhere in the bank, including inside the other six mocks
@@ -54,8 +57,9 @@ hard share 29%):
 | indore-exam-10 (previous mock) | 8.5 | +0.8 | 13/40 | 32% |
 | **indore-exam-11** | **9.0** | **+1.2** | **12/40** | **30%** |
 
-So it is the hardest of the seven mocks on median rigor, and its hard share
-clears the real papers' average. It is *not* a wall of hard items: the section
+So it **ties** the highest median rigor in the bank — mocks 05, 06 and 07 also
+score 9.0 — and its hard share of 30% sits one point above the real papers'
+29%, though below mocks 06 to 08. It is *not* a wall of hard items: the section
 caps are unchanged (`qa-sa` 35%, `qa-mcq` 55%, `varc` 25%), so a candidate still
 meets easy and moderate items and the paper still looks like the exam.
 
@@ -65,8 +69,9 @@ The difficulty comes from four levers, documented in `mock09_qa.py` and
 1. **A rule has to be found before the arithmetic starts.** The ball-bounce item
    asks for the total travel *and* how many rebounds clear 1 m; the train item
    gives two platform crossings instead of a speed.
-2. **Two-part answers.** 13 of the 40 quant items ask for two quantities, so a
-   right first half with a wrong second half scores nothing.
+2. **Two-part answers.** 14 of the 40 quant items outside the caselet ask for
+   two quantities, so a right first half with a wrong second half scores
+   nothing.
 3. **Linked sets.** Three short answers share one laboratory table; missing the
    table costs three marks, not one.
 4. **Verbal blocks that argue against the likely position.** The forecast
@@ -115,21 +120,32 @@ and explanations were rewritten to match — the explanation now states only the
 final chain, never a rejected order on the way to it.
 
 Option cueing, measured by `tools/mock_varc_audit.js` against a bar drawn from
-the three most recent real papers (mean ≤ 1.14, at most two items over 1.35,
-shortest key ≥ 10, at most four under 0.74×key):
+the three most recent real papers. Both tails are barred: a key that is
+consistently the *longest* option rewards reading length, and a key that is
+consistently the *shortest* rewards it just as surely once distractors are
+stretched to hide the first cue.
 
 | paper | cueing mean | over 1.35 | worst | shortest key | under 0.74 | positional |
 | --- | --- | --- | --- | --- | --- | --- |
-| bar | ≤ 1.14 | ≤ 2 | — | ≥ 10 | ≤ 4 | ≤ 5% |
-| indore-exam-11 | 1.07 | 1 | 1.36 | 9 | 1 | 0% |
+| bar (a ceiling on each) | ≤ 1.14 | ≤ 2 | — | ≤ 9 | ≤ 4 | ≤ 5% |
+| indore-exam-11 | 1.07 | 1 | 1.36 | 2 | 1 | 0% |
 
-The key is never the longest option and never the shortest.
+On the tails, 15 of the 70 verbal MCQs have a key that is strictly the longest
+option (21%, against the 2026 paper's 17%) and 3 have one that is strictly the
+shortest (4%, against that paper's 9%) — so reading length is a worse strategy
+here than on the real paper, in the direction that punishes it.
 
 ## 5. What this paper does not claim
 
 It is not a prediction of the 2027 paper, and it is not "harder than the exam"
 in the sense of being unfair: no item needs a technique outside the published
-syllabus, every key is checked by two independent routes, and the paper's own
-notes say plainly that it runs above paper standard. The subtitle and the
-`difficulty` label carry that sentence, so a candidate is never told a paper
-this steep is the exam itself.
+syllabus, and the paper's own notes say plainly that it runs above paper
+standard. The subtitle and the `difficulty` label carry that sentence, so a
+candidate is never told a paper this steep is the exam itself.
+
+**The quant keys are checked twice; the verbal keys are not.** All 40 quant
+answers are re-derived from the printed stems by `tools/verify_mock09.py`, but
+there is no equivalent independent check for the 45 verbal keys — they rest on
+the generator's own assertions plus a read of the built page. That gap is
+recorded as debt in the issue tracker rather than papered over here, and it is
+the largest remaining risk in this paper.
