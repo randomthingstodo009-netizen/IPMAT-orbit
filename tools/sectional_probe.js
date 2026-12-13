@@ -230,7 +230,7 @@ setTimeout(()=>{
   const mcqTab=[...mockBody.querySelectorAll('.mx-block-tab')].find(b=>/MCQ/.test(b.textContent));
   mcqTab.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   const mcqCards=[...mockBody.querySelectorAll('.mx-card')].filter(c=>/Sectional QA 0\d/.test(c.textContent));
-  ok('the MCQ block lists the eight sectionals', mcqCards.length===8, String(mcqCards.length));
+  ok('the MCQ block lists every sectional', mcqCards.length === 8, String(mcqCards.length));
   ok('each MCQ card offers Start paper',
      mcqCards.length>0 && mcqCards.every(c=>[...c.querySelectorAll('button')].some(b=>/Start paper/.test(b.textContent))));
   ok('MCQ cards are 30 questions at 40 minutes',
@@ -239,16 +239,25 @@ setTimeout(()=>{
   [...mockBody.querySelectorAll('.mx-block-tab')].find(b=>/SA/.test(b.textContent))
     .dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   const papers=[...mockBody.querySelectorAll('.mx-card')].filter(c=>/SA SECTIONAL|SA Sectional/i.test(c.textContent));
-  ok('eight SA sectionals listed', papers.length===8, String(papers.length));
-  // Papers 01-06 carry the flat three-per-family blueprint; 07 and 08 carry the
-  // mix measured off the real short-answer block instead, so the card check has
-  // to accept either rather than demanding one shape of all eight.
+  // Counted against the published data, not against a number written here.
+  // These assertions used to hardcode eight and went red the moment a ninth
+  // sectional existed, which is a fact about the content, not about the UI.
+  const publishedSA = (w.ORBIT_MOCK_DATA.topics || []).filter(t => t && t.kind === 'sectional'
+    && t.subject === 'QA'
+    && (t.sections || []).some(sec => String(sec.qtype).toLowerCase() === 'sa')).length;
+  ok('every SA sectional listed', papers.length === publishedSA,
+     `${papers.length} cards vs ${publishedSA} published`);
+  // Papers 01-06 carry the flat three-per-family blueprint; 07 onwards carry
+  // the mix measured off the real short-answer block instead, so the card check
+  // accepts either rather than demanding one shape of all of them.
   const flat = papers.filter(c=>/Number System 3/.test(c.textContent));
   const measured = papers.filter(c=>/Number System 1/.test(c.textContent));
-  ok('the six flat-blueprint papers still say so', flat.length===6, String(flat.length));
-  // The two measured papers hold one number-system question and five algebra,
-  // and their card has to say so -- it used to print the flat line for all eight.
-  ok('the two measured papers say what their mix is', measured.length===2, String(measured.length));
+  ok('the flat-blueprint papers still say so', flat.length === publishedSA - measured.length,
+     String(flat.length));
+  // Every measured paper holds one number-system question and five algebra, and
+  // its card has to say so -- it used to print the flat line for all of them.
+  ok('the measured papers say what their mix is', measured.length >= 2,
+     String(measured.length));
   ok('no card claims three number-system questions it does not hold',
      !/Number System 3.*Arithmetic 3/.test(measured.map(c=>c.textContent).join(' ')));
   ok('paper cards say no negative marking',

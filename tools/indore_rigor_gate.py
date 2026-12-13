@@ -27,6 +27,20 @@ The data caselet is excluded from both sides. A caselet's numbers live in a
 drawn table that `rigor()` cannot see, so leaving it in compares a table on one
 side with a paragraph on the other.
 
+`rigor()` is measured on the item **as the bank stores it**, and the bank does
+not keep a caselet's grid in the passage: `tools/di_tables/apply.py` moves any
+run of pipe rows out of the passage and into a `figures` spec, because that is
+how the site renders it. That is a storage format, and `rigor()` reads the
+passage -- so an item whose numbers were printed as a grid is scored as though
+it carried no numbers at all. Two of these papers have such items outside the
+caselet (Mock 10's depot table at SA 13-15, Mock 11's shop takings at SA 01-03,
+which is the same construction the 2025 paper opens its own short-answer section
+with), and one does not. Comparing them without putting the drawn numbers back
+compares a table with a sentence, which is exactly what excluding the caselet
+was meant to prevent. `drawn_back()` therefore rewrites each item's passage to
+include the numbers its own `figures` render, so every paper is measured on the
+questions it prints rather than on the format it stores them in.
+
 Both are required. The median alone would let a mock stack half its items at
 the threshold and call the paper hard; the share alone would let it have one
 very hard item and a soft middle.
@@ -56,7 +70,8 @@ DATA = ROOT / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
 
 MOCKS = ("indore-exam-05", "indore-exam-06", "indore-exam-07",
-         "indore-exam-08", "indore-exam-09", "indore-exam-10", "indore-exam-11")
+         "indore-exam-08", "indore-exam-09", "indore-exam-10", "indore-exam-11",
+         "indore-exam-12", "indore-exam-13")
 # The papers a candidate sitting a mock now is rehearsing for. 2025 and 2026 are
 # the two most recent and the two hardest; averaging them avoids pinning the
 # target to one paper whose difficulty was a one-off.
@@ -91,8 +106,38 @@ def qa_items(data, pid, include_di=False):
     return items
 
 
+def drawn_back(item):
+    """The item as a candidate meets it: its passage with its own drawn table.
+
+    `di_tables/apply.py` moves a pipe-printed grid out of the passage into a
+    `figures` spec, and `rigor()` reads the passage. Left alone, that scores a
+    question whose figures were printed as a grid as though it carried no
+    figures -- the storage-format artefact this gate's docstring excludes the
+    caselet to avoid, reappearing one level down. The numbers are read back out
+    of the spec the bank already holds: nothing is invented, and an item with no
+    `figures` comes back unchanged.
+    """
+    figs = item.get("figures")
+    if not figs:
+        return item
+    figs = figs if isinstance(figs, list) else [figs]
+    cells = []
+    for fig in figs:
+        if not isinstance(fig, dict):
+            continue
+        spec = fig.get("spec") or {}
+        cells += [str(c) for c in (spec.get("columns") or [])]
+        for row in spec.get("rows") or []:
+            cells += [str(c) for c in row]
+    if not cells:
+        return item
+    shown = dict(item)
+    shown["passage"] = (str(item.get("passage") or "") + " " + " ".join(cells)).strip()
+    return shown
+
+
 def measure(data, pid):
-    items = qa_items(data, pid)
+    items = [drawn_back(i) for i in qa_items(data, pid)]
     rig = [RS.rigor(i, "qa") for i in items]
     hard = sum(1 for r in rig if r >= HARD)
     return {"n": len(items), "median": statistics.median(rig),

@@ -72,7 +72,11 @@ setTimeout(() => {
     // ---- 1. the bank really carries the six papers -----------------------
     const DATA = w.ORBIT_MOCK_DATA;
     const sa = (DATA.topics || []).filter(p => p.id.startsWith('indore-sa-'));
-    ok('eight SA sectionals in the data', sa.length === 8, String(sa.length));
+    // A floor, not an equality: the shelf grows as papers are added, and what
+    // this probe is for is that the SA shape holds for whatever is published.
+    // Pinning the exact count made it fail on content changes instead of on
+    // regressions.
+    ok('the SA sectionals are all present in the data', sa.length >= 8, String(sa.length));
     ok('every SA sectional is 15 questions', sa.every(p => p.questionCount === 15 && p.sections[0].count === 15));
     ok('every SA answer is a plain positive integer', sa.every(p =>
       p.sections[0].questionIds.every(id => /^[1-9]\d*$/.test(DATA.bank[id].answerText))));
@@ -92,7 +96,8 @@ setTimeout(() => {
     click($('#tab-section'));
     const mbody = $('#mock-dialog-body');
     const cards = [...mbody.querySelectorAll('.mx-card')].filter(c => /SA Sectional/i.test(c.textContent));
-    ok('sectional tab lists eight papers', cards.length === 8, String(cards.length));
+    ok('sectional tab lists every SA paper', cards.length === sa.length,
+       `${cards.length} cards vs ${sa.length} in the data`);
 
     const start = [...cards[0].querySelectorAll('button')].find(b => /Start paper/i.test(b.textContent));
     click(start);

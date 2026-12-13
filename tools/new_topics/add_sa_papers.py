@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import sa_papers  # noqa: E402
 import sa_07_08  # noqa: E402
+import sa_09_10  # noqa: E402
 import sa_recipes  # noqa: E402
 from lib import skeleton  # noqa: E402
 
@@ -103,6 +104,11 @@ def build_items():
     # to the real block's figures item by item.
     for pi, build in sa_07_08.PAPERS.items():
         papers[pi - 1] = build()
+    # Papers 09 and 10: the same measured mix as 07-08, but pitched one notch
+    # above the real block on purpose rather than level with it. See the header
+    # of tools/new_topics/sa_09_10.py for the measured target and its source.
+    for pi, build in sa_09_10.PAPERS.items():
+        papers[pi - 1] = build()
     return papers
 
 
@@ -121,6 +127,21 @@ MEASURED_CARDS = {
         "The second paper on the measured blueprint: same five-family mix, no "
         "question repeated, and the hardest single items are in different "
         "families from paper 7's."),
+    8: ("M09", "The Boundary Is the Question",
+        "Measured mix at one notch above the real block: hard 6 of 15, median "
+        "rigor 9 against the block's 8",
+        "Every item turns on a boundary that a first reading hides: a count that "
+        "already excludes the triple, an excluded value inside a composed "
+        "function, a cheap formula that does not apply, an endpoint that is "
+        "closed when it looks open. This is the hardness the previous-year "
+        "analysis actually shows, turned up one step."),
+    9: ("M10", "Two Rules at Once",
+        "Measured mix at one notch above the real block: hard 5 of 15, median "
+        "rigor 9, with one item that can be banked",
+        "Each stem carries two rules that must be held together -- a recurrence "
+        "that alternates, a deficit common to three remainders, an area ratio "
+        "hidden behind a side ratio, percentages that compose rather than add. "
+        "No item is hard through size alone."),
 }
 
 
@@ -204,7 +225,7 @@ def validate(bank, papers, existing_ids, existing_prompts, existing_skeletons):
         # algebra and 1.0 number system per paper -- holding those two to a
         # fifth each would be checking them against a figure the real papers
         # contradict. They carry their own expected mix.
-        if pi + 1 not in sa_07_08.PAPERS:
+        if pi + 1 not in sa_07_08.PAPERS and pi + 1 not in sa_09_10.PAPERS:
             for name, n in per_family.items():
                 if n != 3:
                     problems.append(f"paper {pi + 1}: {n} items from {name}, expected 3")

@@ -71,7 +71,8 @@ AUTHORED = (
     "dbe-01",
     "iimb-ug-01", "iimb-ug-02", "iimb-ug-03",
     "indore-exam-05", "indore-exam-06", "indore-exam-07", "indore-exam-08",
-    "indore-exam-09", "indore-exam-10",
+    "indore-exam-09", "indore-exam-10", "indore-exam-11", "indore-exam-12",
+    "indore-exam-13",
     "jipmat-01", "jipmat-02",
     "kozhikode-01",
     "rohtak-04", "rohtak-05", "rohtak-06",
@@ -108,14 +109,21 @@ ASSERTS_KEY = (
 
 # A stale explanation announces its own answer. Both forms below name the answer
 # rather than an intermediate step: "Answer = 36" and "the mean is 25".
+# The number after "the answer is" can be a fraction, and reading only its
+# numerator wrongly accuses a correct explanation. That is what happened to
+# ind9-mcq-16, whose key is 16/3: the pattern captured 16, compared it against
+# the four option values (5.33, 1.07, 2.67 and 0.36), found no match and
+# reported a stale explanation. Both patterns therefore capture the whole
+# numeric token, fraction included, and the caller parses it with `value_of`.
+NUMBER = r"-?\d+(?:\.\d+)?(?:\s*/\s*\d+)?"
 CONCLUDES = (
     re.compile(r"\b(?:the\s+)?answer\s*(?:is|=)\s*[^\d\-]{0,8}"
-               r"(-?\d+(?:\.\d+)?)(?!(?:st|nd|rd|th)\b)", re.IGNORECASE),
+               r"(" + NUMBER + r")(?!(?:st|nd|rd|th)\b)", re.IGNORECASE),
     # "the answer is the 6th member of the cycle, which is 1" announces 1, not 6:
     # the digit that follows "is" can be an ordinal or a list position, so any
     # word may intervene and only a standalone number counts.
     re.compile(r"\b(?:the\s+)?answer\s+(?:is|=)\s+(?:[a-z][a-z\s,]*?\s)?"
-               r"(?<![\d.])-?\d+(?:\.\d+)?\s*\.?\s*$", re.IGNORECASE),
+               r"(?<![\d.])" + NUMBER + r"\s*\.?\s*$", re.IGNORECASE),
 )
 
 
@@ -193,7 +201,16 @@ def check_conclusion_is_an_option(pid, qid, item, faults):
     explanation = _clean(item.get("explanation") or "")
     announced = []
     for pattern in CONCLUDES:
-        announced += [float(m.group(1)) for m in pattern.finditer(explanation)]
+        for m in pattern.finditer(explanation):
+            # The token can be a fraction ("16/3"), so parse it the way options
+            # are parsed rather than with float().
+            token = m.group(1) if m.groups() else m.group(0)
+            value = value_of(token)
+            if value is None:
+                digits = re.search(NUMBER, token)
+                value = value_of(digits.group(0)) if digits else None
+            if value is not None:
+                announced.append(value)
     if not announced:
         return
     stated = {v for v in values if v is not None}
