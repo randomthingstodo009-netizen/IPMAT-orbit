@@ -15,6 +15,9 @@ import sys
 import collections
 
 SRC = 'src/varc-sectionals.js'
+# The 2025-26 pattern papers live in two more files; a question repeated across
+# shelves is the same defect wherever its file sits.
+EXTRA = ('src/varc-sectionals-latest.js', 'src/varc-sectionals-indore.js')
 
 
 def norm(text):
