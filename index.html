@@ -68173,6 +68173,2100 @@ window.ORBIT_CONFIG = {
       "trap": "'Anecdotally' looks like evidence, which makes the data-supplying answer attractive.",
       "section": "VARC"
     },
+    "ind9-mcq-01": {
+      "id": "ind9-mcq-01",
+      "qtype": "mcq",
+      "topic": "Modern Math — Permutations",
+      "difficulty": "Hard",
+      "prompt": "The digits 1, 2, 3, 4 and 5 are each used once to form a five-digit number. Give the number of such numbers whose first digit is smaller than their last, and give the number of such numbers whose first digit is odd and whose last digit is greater than 3.",
+      "options": [
+        "60 and 36",
+        "60 and 30",
+        "60 and 24",
+        "120 and 30"
+      ],
+      "answer": 1,
+      "explanation": "There are 5! = 120 arrangements of the five digits. In exactly half of them the first digit is smaller than the last, because swapping the first and last digits pairs every arrangement with one that reverses the comparison, so the count is 60. For the second part, the last digit is 4 or 5. With 4 last, the first is 1, 3 or 5 -- 3 choices -- and the middle three digits fill 3! = 6 ways, so 18. With 5 last, the first is 1 or 3 -- 2 choices -- and the middle fills 6 ways, so 12. The total is 30.",
+      "shortcut": "For a comparison that is symmetric between two positions, half the arrangements satisfy it. For the parity-and-size part, split on the units digit, which is the one carrying both restrictions.",
+      "trap": "Answering 24 by taking half of 60, or forgetting that the digit 5 cannot be both the odd first digit and the last digit greater than 3.",
+      "tags": [
+        "Modern Math — Permutations"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-02": {
+      "id": "ind9-mcq-02",
+      "qtype": "mcq",
+      "topic": "Algebra — Polynomials",
+      "difficulty": "Hard",
+      "prompt": "The polynomial x cubed plus ax plus b leaves a remainder of 5 on division by (x - 1) and a remainder of 3 on division by (x - 2), the coefficients a and b both being integers. Give a, and give the value of b. The value of b exceeds a by more than 20, which is a check rather than a shortcut.",
+      "options": [
+        "-7 and 13",
+        "9 and 13",
+        "-9 and 13",
+        "-9 and -5"
+      ],
+      "answer": 2,
+      "explanation": "By the remainder theorem, P(1) = 1 + a + b = 5 and P(2) = 8 + 2a + b = 3. Subtracting the first equation from the second eliminates b: (8 + 2a + b) - (1 + a + b) = 7 + a = 3 - 5 = -2, so a = -9. Substituting back gives b = 13, and 13 - (-9) = 22 does exceed 20.",
+      "shortcut": "Subtract the two remainder equations to kill b, because the difference of the two powers of 2 is 7 and the a-terms differ by exactly one a.",
+      "trap": "Adding the equations instead of subtracting them, which gives 3a + 2b = -1 and admits several integer pairs.",
+      "tags": [
+        "Algebra — Polynomials"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-03": {
+      "id": "ind9-mcq-03",
+      "qtype": "mcq",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "Moderate",
+      "prompt": "The line x/3 + y/4 = 1 cuts the x-axis at P and the y-axis at Q, forming a triangle with the origin. Give the area of that triangle in square units, and give the length of the altitude from the origin to PQ in cm.",
+      "options": [
+        "6 and 5",
+        "12 and 2.4",
+        "6 and 4.8",
+        "6 and 2.4"
+      ],
+      "answer": 3,
+      "explanation": "On the x-axis y = 0, so x/3 = 1 and P = (3, 0). On the y-axis x = 0, so y/4 = 1 and Q = (0, 4). The right triangle has legs 3 and 4, so its area is 3 x 4 / 2 = 6 square units and its hypotenuse PQ is sqrt(9 + 16) = 5. The altitude h satisfies h x 5 = 3 x 4, so h = 12/5 = 2.4 cm.",
+      "shortcut": "Read the intercepts off the denominators: P = (3, 0) and Q = (0, 4). The altitude to the hypotenuse is legs' product over hypotenuse, 12/5.",
+      "trap": "Answering 12, the product of the legs, which is twice the area; or answering 5, the hypotenuse itself, which is not an altitude.",
+      "tags": [
+        "Geometry — Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-04": {
+      "id": "ind9-mcq-04",
+      "qtype": "mcq",
+      "topic": "Algebra — Progressions",
+      "difficulty": "Hard",
+      "prompt": "A ball is dropped from rest at a height of 8 m and bounces without limit. Each bounce carries it to exactly 60% of the height from which it last fell, and it never stops. Answer two things: the total distance the ball travels, and how many complete rebounds reach a height of at least 1 m, where the first rebound is the one that follows the initial drop.",
+      "options": [
+        "32 m and 4 rebounds",
+        "32 m and 5 rebounds",
+        "24 m and 4 rebounds",
+        "32 m and 3 rebounds"
+      ],
+      "answer": 0,
+      "explanation": "The initial fall is 8 m. Every later height appears twice, once going up and once coming down, so the remaining travel is 2 x (8 x 0.6 + 8 x 0.36 + ...), an infinite geometric series with first term 9.6 and ratio 0.6. Its sum is 9.6/(1 - 0.6) = 24, and adding the first fall gives 8 + 24 = 32 m. The rebounds are 4.8, 2.88, 1.728 and 1.0368 m, so 4 of them reach 1 m; the fifth is only 0.62208 m.",
+      "shortcut": "Only the bouncing part is geometric, and each height is counted TWICE. For the second part, keep multiplying by 0.6 until the value falls below 1 for the first time.",
+      "trap": "Counting the first fall twice, which gives 40 m, or counting the rebounds that merely exceed zero, which gives a different count from the ones that clear 1 m.",
+      "tags": [
+        "Algebra — Progressions"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-05": {
+      "id": "ind9-mcq-05",
+      "qtype": "mcq",
+      "topic": "Modern Math — Probability",
+      "difficulty": "Moderate",
+      "prompt": "Two fair six-sided dice are thrown together, the 36 ordered outcomes being equally likely. A bystander is told that the sum of the two faces is even, and nothing else. Give the probability that the sum is exactly 8 on that information, and give the probability that the sum is exactly 10 on the same information.",
+      "options": [
+        "1/4 and 1/9",
+        "5/18 and 1/6",
+        "1/6 and 5/18",
+        "5/36 and 1/12"
+      ],
+      "answer": 1,
+      "explanation": "An even sum means the two faces share a parity: 18 of the 36 outcomes. Both even gives 3 x 3 = 9 of them and both odd gives the other 9. A sum of 8 arises as 2 + 6, 4 + 4, 6 + 2, 5 + 3 and 3 + 5, so 5 of the 18 and a probability of 5/18. A sum of 10 arises as 4 + 6, 6 + 4 and 5 + 5, so 3 of the 18, which is 1/6.",
+      "shortcut": "Condition on the even sum first: the sample space halves to 18. Then list the ordered pairs that hit each total, remembering that odd faces add to an even sum too.",
+      "trap": "Counting 5 of 36, which answers the unconditional question; or taking only the both-even dice for the sum of 8 and missing 5 + 3 and 3 + 5.",
+      "tags": [
+        "Modern Math — Probability"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-06": {
+      "id": "ind9-mcq-06",
+      "qtype": "mcq",
+      "topic": "Algebra — Logarithms",
+      "difficulty": "Hard",
+      "prompt": "For x positive, the logarithms of x to base 2, to base 4 and to base 8 are taken and added. Their sum is 11. Give x, and give the logarithm of x to base 2.",
+      "options": [
+        "128 and 7",
+        "16 and 4",
+        "64 and 6",
+        "32 and 5"
+      ],
+      "answer": 2,
+      "explanation": "Change every base to 2: log_4 x = (log_2 x)/2 and log_8 x = (log_2 x)/3. Writing L for log_2 x, the equation is L(1 + 1/2 + 1/3) = 11, so L x 11/6 = 11 and L = 6. Then x = 2^6 = 64.",
+      "shortcut": "Put every logarithm over base 2, then factor out L. The three coefficients 1, 1/2 and 1/3 sum to 11/6, which divides the 11 exactly.",
+      "trap": "Adding the bases, 2 + 4 + 8 = 14, or treating log_4 x as twice log_2 x when it is half.",
+      "tags": [
+        "Algebra — Logarithms"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-07": {
+      "id": "ind9-mcq-07",
+      "qtype": "mcq",
+      "topic": "Number System — Indices",
+      "difficulty": "Moderate",
+      "prompt": "Writing the powers of 7 in order, their last digits repeat in a cycle. What is the last digit of 7 raised to the power 123?",
+      "options": [
+        "1",
+        "7",
+        "9",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "The last digit of powers of 7 cycles 7, 9, 3, 1 with period 4. 123 = 4 x 30 + 3, so the last digit is the third entry in the cycle, which is 3.",
+      "shortcut": "Reduce the exponent modulo the cycle length, 4, and read off the position. A remainder of 3 means the third entry.",
+      "trap": "A remainder of 0 falls at the fourth entry, not the first; here the remainder is 3, so 9 is the answer a candidate gets by reading the cycle one place out.",
+      "tags": [
+        "Number System — Indices"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-08": {
+      "id": "ind9-mcq-08",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Time and Work",
+      "difficulty": "Moderate",
+      "prompt": "A can finish a job in 12 days and B in 18 days. They work together for 4 days, after which A leaves. How many more days does B alone need to finish the job?",
+      "options": [
+        "8",
+        "6",
+        "10",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "In one day A does 1/12 and B does 1/18, so together they do 1/12 + 1/18 = 5/36. In 4 days they finish 4 x 5/36 = 5/9, leaving 4/9. B alone does 1/18 a day, so B needs (4/9)/(1/18) = 8 more days.",
+      "shortcut": "Work in fractions of the job, not in days. The question asks for the days AFTER the four, so subtract the completed work first.",
+      "trap": "Reporting the total elapsed time, 4 + 8 = 12 days, instead of the further days B needs.",
+      "tags": [
+        "Arithmetic — Time and Work"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-09": {
+      "id": "ind9-mcq-09",
+      "qtype": "mcq",
+      "topic": "Geometry — Circles",
+      "difficulty": "Moderate",
+      "prompt": "A chord of length 16 cm lies 6 cm from the centre of a circle, and a second chord of the same circle lies 8 cm from the centre. Give the diameter of the circle in cm, and give the length of the second chord in cm.",
+      "options": [
+        "20 and 8",
+        "20 and 12",
+        "20 and 16",
+        "10 and 12"
+      ],
+      "answer": 1,
+      "explanation": "Half the first chord is 8, and with the 6 cm distance it forms a right triangle whose hypotenuse is the radius: r = sqrt(64 + 36) = 10, so the diameter is 20. For the second chord, half its length is sqrt(100 - 64) = 6, so the chord itself is 12 cm. The 6, 8 and 10 triangle appears twice, once with 6 as a distance and once as a half-chord.",
+      "shortcut": "The radius is the hypotenuse of the right triangle formed by the distance, half the chord and the radius. Once r is known, the same triangle answers any chord distance.",
+      "trap": "Answering 16, which reuses the first chord's length instead of recomputing it at the new distance.",
+      "tags": [
+        "Geometry — Circles"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-10": {
+      "id": "ind9-mcq-10",
+      "qtype": "mcq",
+      "topic": "Modern Math — Sets",
+      "difficulty": "Hard",
+      "prompt": "Of 100 people, 50 read each of Hindi, English and Tamil; 20 read each pair, including those who read all three; and 8 read all three. Give the number who read exactly one language, and give the number who read exactly two.",
+      "options": [
+        "36 and 54",
+        "54 and 18",
+        "54 and 36",
+        "54 and 12"
+      ],
+      "answer": 2,
+      "explanation": "Work outwards from the centre. The 8 who read all three lie inside each pairwise overlap of 20, so 12 read exactly that pair and no third language -- 36 people across the three pairs. In a single language of 50, the exactly-one figure is 50 - 12 - 12 - 8 = 18, and three languages give 54. The check: 54 + 36 + 8 = 98 of the 100, leaving 2 who read no language at all.",
+      "shortcut": "Fill the Venn diagram from the triple outwards: 8 at the centre, then 20 - 8 = 12 in each exclusive pairwise region, then whatever is left in each single set.",
+      "trap": "Reporting 36 for exactly one, which is the exactly-two count; or subtracting the triple once per set and answering 26 per language.",
+      "tags": [
+        "Modern Math — Sets"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-11": {
+      "id": "ind9-mcq-11",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Speed",
+      "difficulty": "Moderate",
+      "prompt": "A train crosses a platform 300 m long in 30 seconds and a platform 500 m long in 40 seconds, travelling at a constant speed. Give its speed in km/h, and give its own length in metres.",
+      "options": [
+        "54 and 300",
+        "72 and 200",
+        "90 and 300",
+        "72 and 300"
+      ],
+      "answer": 3,
+      "explanation": "The extra 200 m of platform costs 10 extra seconds, so the speed is 200/10 = 20 m/s, which is 20 x 18/5 = 72 km/h. At 20 m/s the train covers 30 x 20 = 600 m in the first crossing, and that is the train plus the 300 m platform, so the train is 300 m long. The check: in 40 seconds it covers 800 m, which is 300 + 500.",
+      "shortcut": "Subtract one crossing from the other: the difference in distance over the difference in time is the speed, and the train's own length then falls out of either crossing.",
+      "trap": "Using 300/30 = 10 m/s, which divides a platform by a time and forgets that the train's own length is part of every distance it crosses.",
+      "tags": [
+        "Arithmetic — Speed"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-12": {
+      "id": "ind9-mcq-12",
+      "qtype": "mcq",
+      "topic": "Algebra — Progressions",
+      "difficulty": "Hard",
+      "prompt": "How many terms of the arithmetic progression 7, 11, 15, 19, ... must be taken for the sum to exceed 500 for the first time?",
+      "options": [
+        "15",
+        "14",
+        "16",
+        "12"
+      ],
+      "answer": 0,
+      "explanation": "The nth term is 4n + 3 and the sum of n terms is n/2 x (7 + 4n + 3) = n(2n + 5). Solving n(2n + 5) > 500: n = 14 gives 462, still below 500, and n = 15 gives 525, so 15 terms are needed.",
+      "shortcut": "Write the sum as a quadratic in n and test the two integers either side of the crossing. Solve the equation first, then take the first integer past it.",
+      "trap": "Answering 14, the last n that is still at or below 500. The question asks for the first sum that EXCEEDS 500.",
+      "tags": [
+        "Algebra — Progressions"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-13": {
+      "id": "ind9-mcq-13",
+      "qtype": "mcq",
+      "topic": "Modern Math — Permutations",
+      "difficulty": "Moderate",
+      "prompt": "8 people are seated around a circular table. Two seatings are the same when a rotation carries one into the other, and a reflection does not count as the same. 2 particular people refuse to be separated. Answer two things: the number of seatings with those 2 adjacent, and the number of seatings with those 2 adjacent in one specified internal order.",
+      "options": [
+        "2880 and 720",
+        "1440 and 720",
+        "1440 and 1440",
+        "720 and 720"
+      ],
+      "answer": 1,
+      "explanation": "Fuse the pair into one block, leaving 7 objects around the circle, which can be arranged in (7 - 1)! = 720 ways. The pair has two internal orders, giving 1440 in all. If only one internal order is permitted the answer is 720.",
+      "shortcut": "Circular arrangements of n objects are (n - 1)!. Fuse the pair first, which reduces 8 objects to 7, then multiply by the 2 internal orders.",
+      "trap": "Answering 5040, which seats seven objects in a ROW. A row has a first seat; a circle does not.",
+      "tags": [
+        "Modern Math — Permutations"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-14": {
+      "id": "ind9-mcq-14",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Percentages",
+      "difficulty": "Moderate",
+      "prompt": "An item's price is raised by 25% and the new price is then cut by 20%. Give the net percentage change in the price, and give the percentage by which the new price must be raised to return it to the peak price the rise had created.",
+      "options": [
+        "a 5% decrease; raise by 25%",
+        "a 5% increase; raise by 20%",
+        "no change; raise by 25%",
+        "no change; raise by 20%"
+      ],
+      "answer": 2,
+      "explanation": "Multiplying by 1.25 and then by 0.80 gives 1.25 x 0.80 = 1.00, so the price returns to where it started and the net change is none. The peak price is 125 against a start of 100, so returning to it means a rise of 25 on 100, that is 25%.",
+      "shortcut": "Multiply the factors, never add the percentages. 1.25 x 0.80 = 1. For the second part, the base is the price after the cut.",
+      "trap": "Answering a 5% increase, from 25 - 20, and then asking for 20% back. Percentages on different bases do not add, and the cut and the climb back do not have the same base.",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-15": {
+      "id": "ind9-mcq-15",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities",
+      "difficulty": "Moderate",
+      "prompt": "The logarithm of (x - 2) to base 3 is defined only for x above 2. Give the number of integers x for which it is defined and strictly less than 2, and give the number of those integers that are at least 3.",
+      "options": [
+        "7 and 7",
+        "9 and 9",
+        "8 and 3",
+        "8 and 8"
+      ],
+      "answer": 3,
+      "explanation": "The inequality log3(x - 2) < 2 is equivalent to 0 < x - 2 < 9, so x runs from 3 up to 10 and there are 8 integers. Every one of them is at least 3, so the second count is 8 as well.",
+      "shortcut": "Undo the logarithm with base 3: log3 of something less than 2 means the something lies below 9. Then shift by 2 and count.",
+      "trap": "Solving x - 2 < 9 as x < 11 and counting 3 to 10 as eight but then charging the endpoint 10 as excluded, which gives 7.",
+      "tags": [
+        "Algebra — Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-16": {
+      "id": "ind9-mcq-16",
+      "qtype": "mcq",
+      "topic": "Number System — HCF & LCM",
+      "difficulty": "Hard",
+      "prompt": "For a set of fractions in lowest terms, the least common multiple is the smallest positive fraction of which each is a multiple. What is the LCM of 2/3, 8/9 and 16/15, each of which is already in lowest terms?",
+      "options": [
+        "16/3",
+        "16/15",
+        "48/135",
+        "8/3"
+      ],
+      "answer": 0,
+      "explanation": "The LCM of fractions is the LCM of the numerators over the HCF of the denominators: LCM(2, 8, 16) = 16 and HCF(3, 9, 15) = 3, so the answer is 16/3.",
+      "shortcut": "Numerators take the LCM, denominators take the HCF. Doing both with the LCM is the common slip and gives a much smaller number.",
+      "trap": "Answering 16/15, which uses the LCM of the numerators over the LCM of the denominators.",
+      "tags": [
+        "Number System — HCF & LCM"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-17": {
+      "id": "ind9-mcq-17",
+      "qtype": "mcq",
+      "topic": "Geometry — Triangles",
+      "difficulty": "Hard",
+      "prompt": "A right triangle has sides 6, 8 and 10, with the right angle between the first two. A second triangle is similar to it and has perimeter 72. What is the area of the second triangle?",
+      "options": [
+        "24",
+        "216",
+        "72",
+        "144"
+      ],
+      "answer": 1,
+      "explanation": "The ratio of the perimeters is 72/24 = 3, so every length is 3 times as long and the AREA is 3^2 = 9 times as large. The original area is half of 6 x 8 = 24, and 9 x 24 = 216.",
+      "shortcut": "Similar figures: lengths scale by k, areas by k^2. Get k from the perimeters, then square it.",
+      "trap": "Answering 72, which scales the area by k instead of by k^2.",
+      "tags": [
+        "Geometry — Triangles"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-18": {
+      "id": "ind9-mcq-18",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Mixtures",
+      "difficulty": "Moderate",
+      "prompt": "A vessel holds 40 litres of a milk-and-water mixture in the ratio 3 : 1. How many litres of water must be added for the milk to be two-thirds of the new mixture?",
+      "options": [
+        "10",
+        "15",
+        "5",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "Of the 40 litres, milk is 3/4 x 40 = 30 litres and water is 10. Adding w litres of water leaves the milk at 30 but makes the total 40 + w, and the milk must be two-thirds of that: 30/(40 + w) = 2/3, so 90 = 80 + 2w and w = 5. The check: 30 of 45 is exactly two-thirds.",
+      "shortcut": "The milk never changes; only the denominator does. Write 30/(40 + w) = 2/3 and cross-multiply once.",
+      "trap": "Adding water until the WATER is one-third, which sounds the same and is not: the target is a fraction of the NEW total, not of the old one.",
+      "tags": [
+        "Arithmetic — Mixtures"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-19": {
+      "id": "ind9-mcq-19",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations",
+      "difficulty": "Moderate",
+      "prompt": "Two positive integers are related in two ways: one of them is 4 more than twice the other, and their sum is 40. What is the larger of the two integers?",
+      "options": [
+        "12",
+        "24",
+        "18",
+        "28"
+      ],
+      "answer": 3,
+      "explanation": "Let the smaller be s. The larger is 2s + 4 and s + 2s + 4 = 40, so 3s = 36 and s = 12. The larger is 2 x 12 + 4 = 28.",
+      "shortcut": "Substitute the relation into the sum instead of introducing two variables: one equation, one unknown.",
+      "trap": "Answering 12, the smaller number, when the question asks for the larger.",
+      "tags": [
+        "Algebra — Linear Equations"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-20": {
+      "id": "ind9-mcq-20",
+      "qtype": "mcq",
+      "topic": "Modern Math — Probability",
+      "difficulty": "Moderate",
+      "prompt": "4 fair coins are tossed together, all 16 outcomes being equally likely. Give the probability of at least 2 heads, and give the probability of exactly 2 heads.",
+      "options": [
+        "11/16 and 6/16",
+        "5/8 and 3/8",
+        "1/2 and 1/4",
+        "13/16 and 6/16"
+      ],
+      "answer": 0,
+      "explanation": "Counting heads: 4 heads occurs once, 3 heads occurs 4 times and 2 heads occurs C(4, 2) = 6 times, so at least 2 heads covers 1 + 4 + 6 = 11 of the 16 outcomes and has probability 11/16. Exactly 2 heads covers 6 outcomes, so 6/16.",
+      "shortcut": "'At least two' out of four sweeps 2, 3 and 4 heads. The binomial counts for 4 coins are 1, 4, 6, 4, 1.",
+      "trap": "Answering 5/8 and 3/8, which are the values for 3 coins, not 4.",
+      "tags": [
+        "Modern Math — Probability"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-21": {
+      "id": "ind9-mcq-21",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions",
+      "difficulty": "Moderate",
+      "prompt": "A function defined on the real line satisfies f(x) = f(4 - x) for every real x, and f(0) = 7. Give f(4), and give f(4) + f(0).",
+      "options": [
+        "0 and 7",
+        "7 and 14",
+        "7 and 7",
+        "4 and 11"
+      ],
+      "answer": 1,
+      "explanation": "Set x = 0 in the symmetry relation: f(0) = f(4 - 0) = f(4), so f(4) = 7, and f(4) + f(0) = 7 + 7 = 14. Setting x = 4 gives the same equation from the other end, which is a check rather than new information.",
+      "shortcut": "When a functional equation holds for every x, substitute the value you already know and read the unknown off directly.",
+      "trap": "Answering 0 for f(4), because the relation is written with a minus sign and the substitution at x = 0 is easy to read as f(4) = -f(0).",
+      "tags": [
+        "Algebra — Functions"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-22": {
+      "id": "ind9-mcq-22",
+      "qtype": "mcq",
+      "topic": "Geometry — Mensuration",
+      "difficulty": "Hard",
+      "prompt": "A quadrilateral has diagonals of lengths 10 cm and 24 cm that bisect each other at right angles. Give its area in square cm, and give the length of one of its sides in cm, so that the area falls between 1 and 1000 square cm and the side exceeds 5 cm.",
+      "options": [
+        "120 sq cm and 12 cm",
+        "120 sq cm and 6.5 cm",
+        "120 sq cm and 13 cm",
+        "240 sq cm and 13 cm"
+      ],
+      "answer": 2,
+      "explanation": "The area of any quadrilateral with perpendicular diagonals is half the product of the diagonals: (10 x 24)/2 = 120 sq cm, which does lie between 1 and 1000. The diagonals bisect each other, so each side is the hypotenuse of a right triangle with legs 5 and 12: sqrt(25 + 144) = 13, and 13 exceeds 5, so all four sides are 13 cm.",
+      "shortcut": "Half the product of the diagonals gives the area. For the side, use half of each diagonal as the two legs of a right triangle.",
+      "trap": "Answering 240, the full product of the diagonals, which is the area of the rectangle they span rather than of the rhombus.",
+      "tags": [
+        "Geometry — Mensuration"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-23": {
+      "id": "ind9-mcq-23",
+      "qtype": "mcq",
+      "topic": "Number System — Remainders",
+      "difficulty": "Moderate",
+      "prompt": "The powers of 3 leave remainders on division by 7 that repeat in a fixed cycle. What remainder does 3 raised to the power 100 leave when divided by 7?",
+      "options": [
+        "1",
+        "3",
+        "6",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "The powers of 3 modulo 7 cycle through 3, 2, 6, 4, 5, 1 with period 6. 100 = 6 x 16 + 4, so the remainder is the fourth entry in the cycle, which is 4.",
+      "shortcut": "Find the cycle of the base modulo the divisor, then reduce the exponent modulo the cycle's length. Remainder 4 means the fourth entry.",
+      "trap": "Reading the cycle from the wrong end, which gives 5, or answering 1 by treating 100 as a multiple of 6.",
+      "tags": [
+        "Number System — Remainders"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-24": {
+      "id": "ind9-mcq-24",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratic Equations",
+      "difficulty": "Moderate",
+      "prompt": "How many integers k between -20 and 20 inclusive make the quadratic x squared minus kx plus 9 = 0 have two distinct real roots, and how many of those k make both roots positive? The coefficient of x is -k, so both signs of k are in play, the product of the roots is the constant term, and the two counts need not agree.",
+      "options": [
+        "28 and 14",
+        "28 and 28",
+        "26 and 26",
+        "20 and 20"
+      ],
+      "answer": 0,
+      "explanation": "Two distinct real roots need a positive discriminant, k squared - 36 > 0, so the modulus of k exceeds 6 and the admissible k are -20 to -7 and 7 to 20, which is 28. Both roots positive needs a positive sum and a positive product: the product is 9, always positive, and the sum is k, so k must be positive, and all 14 positive values qualify. The two counts are 28 and 14, and they are not equal.",
+      "shortcut": "Write the discriminant condition first, then read the signs off the coefficients: the product is the constant term and the sum is minus the coefficient of x.",
+      "trap": "Answering 28 twice, which counts the admissible k without asking which of them force both roots positive; or counting only the positive k from the start.",
+      "tags": [
+        "Algebra — Quadratic Equations"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-25": {
+      "id": "ind9-mcq-25",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Boats & Streams",
+      "difficulty": "Moderate",
+      "prompt": "A boat covers 30 km downstream in 2 hours and the same 30 km upstream in 3 hours, its own speed and the stream's being constant. Give the speed of the stream in km/h, and give the speed of the boat in still water in km/h.",
+      "options": [
+        "5 and 12.5",
+        "2.5 and 12.5",
+        "5 and 15",
+        "2.5 and 15"
+      ],
+      "answer": 1,
+      "explanation": "Downstream the boat makes 30/2 = 15 km/h and upstream 30/3 = 10 km/h, each being the boat's own speed plus or minus the stream. Their difference is twice the stream, so the stream runs at (15 - 10)/2 = 2.5 km/h, and their mean is the boat's own speed, (15 + 10)/2 = 12.5 km/h.",
+      "shortcut": "Average the two speeds for the boat and halve their difference for the stream. The two answers must add back to the downstream speed and subtract to the upstream one.",
+      "trap": "Reporting the difference, 5, as the stream's speed, which treats the stream as acting once rather than once each way.",
+      "tags": [
+        "Arithmetic — Boats & Streams"
+      ],
+      "section": "QA"
+    },
+    "ind9-mcq-26": {
+      "id": "ind9-mcq-26",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Moderate",
+      "prompt": "What percentage of the operator's total revenue for the quarter comes from the Premium service? Give the answer to the nearest whole per cent, rounding UP.",
+      "options": [
+        "25%",
+        "30%",
+        "20%",
+        "14%"
+      ],
+      "answer": 2,
+      "explanation": "Occupied seats are 12000 on Premium, 43200 on Ordinary, 19500 on Express and 16800 on Suburban. Premium earns 65 per occupied seat and every other service 40, so Premium revenue is 780000 against a total of 3960000. That is 19.70%, which rounds UP to 20%.",
+      "shortcut": "Price matters as much as volume. Premium carries the fewest occupied seats of the four but the highest fare, so its revenue share is well above its passenger share.",
+      "trap": "Dividing Premium's occupied seats by all occupied seats and reporting 14%. That is a share of passengers, not of revenue, and the two differ by exactly the fare ratio.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "passage": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip.\n\nOccupancy is the share of offered seats that were occupied. A service is called viable when its occupancy is at least 70%. Revenue is Rs 40 per occupied seat on an ordinary service and Rs 65 per occupied seat on the premium service; every other service earns the ordinary rate.\n\nAll questions are answered from the four rows of this table. Where a question asks for a whole number of trips or a whole percentage, round UP to the next whole number.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Service",
+            "Seats offered per trip",
+            "Trips",
+            "Seats occupied per trip"
+          ],
+          "rows": [
+            [
+              "Ordinary",
+              "120",
+              "400",
+              "108"
+            ],
+            [
+              "Express",
+              "100",
+              "300",
+              "65"
+            ],
+            [
+              "Premium",
+              "60",
+              "250",
+              "48"
+            ],
+            [
+              "Suburban",
+              "150",
+              "200",
+              "84"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Service, Seats offered per trip, Trips, Seats occupied per trip. Every number in it is the one the question paper prints.",
+          "caption": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip."
+        },
+        "caption": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip."
+      }
+    },
+    "ind9-mcq-27": {
+      "id": "ind9-mcq-27",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Easy",
+      "prompt": "How many of the four services meet the operator's viability rule of at least 70% occupancy?",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "Occupancy is occupied over offered, which is the same ratio per trip as for the quarter, so the trip counts cancel: Ordinary 9/10 = 90.0%, Express 65.0%, Premium 80.0%, Suburban 56.0%. Ordinary and Premium reach 70%, so 2 services are viable.",
+      "shortcut": "Read the per-trip ratio, not the quarter's totals: 96/120 and 38,400/48,000 are the same number, and the per-trip pair is far quicker.",
+      "trap": "Counting the two services that FAIL the rule and answering 2 for that. Four minus the failures is the viable count, and here that is also 2, which is why the distractor has to be the failure count rather than a near miss.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "passage": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip.\n\nOccupancy is the share of offered seats that were occupied. A service is called viable when its occupancy is at least 70%. Revenue is Rs 40 per occupied seat on an ordinary service and Rs 65 per occupied seat on the premium service; every other service earns the ordinary rate.\n\nAll questions are answered from the four rows of this table. Where a question asks for a whole number of trips or a whole percentage, round UP to the next whole number.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Service",
+            "Seats offered per trip",
+            "Trips",
+            "Seats occupied per trip"
+          ],
+          "rows": [
+            [
+              "Ordinary",
+              "120",
+              "400",
+              "108"
+            ],
+            [
+              "Express",
+              "100",
+              "300",
+              "65"
+            ],
+            [
+              "Premium",
+              "60",
+              "250",
+              "48"
+            ],
+            [
+              "Suburban",
+              "150",
+              "200",
+              "84"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Service, Seats offered per trip, Trips, Seats occupied per trip. Every number in it is the one the question paper prints.",
+          "caption": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip."
+        },
+        "caption": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip."
+      }
+    },
+    "ind9-mcq-28": {
+      "id": "ind9-mcq-28",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Hard",
+      "prompt": "Across the services that fail the 70% rule, how many seats in all were offered but not occupied during the quarter?",
+      "options": [
+        "23700",
+        "31500",
+        "10500",
+        "13200"
+      ],
+      "answer": 0,
+      "explanation": "The two services below 70% are Express and Suburban. Express offered 30000 seats and occupied 19500, a shortfall of 10500; Suburban offered 30000 and occupied 16800, a shortfall of 13200. Together 10500 + 13200 = 23700.",
+      "shortcut": "Settle which rows qualify before adding anything. The occupancy test is a per-trip ratio, so it is decided in one division per service.",
+      "trap": "Answering 31500, the shortfall across ALL four services. The viable two contribute 7800 seats of which the question takes no account.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "passage": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip.\n\nOccupancy is the share of offered seats that were occupied. A service is called viable when its occupancy is at least 70%. Revenue is Rs 40 per occupied seat on an ordinary service and Rs 65 per occupied seat on the premium service; every other service earns the ordinary rate.\n\nAll questions are answered from the four rows of this table. Where a question asks for a whole number of trips or a whole percentage, round UP to the next whole number.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Service",
+            "Seats offered per trip",
+            "Trips",
+            "Seats occupied per trip"
+          ],
+          "rows": [
+            [
+              "Ordinary",
+              "120",
+              "400",
+              "108"
+            ],
+            [
+              "Express",
+              "100",
+              "300",
+              "65"
+            ],
+            [
+              "Premium",
+              "60",
+              "250",
+              "48"
+            ],
+            [
+              "Suburban",
+              "150",
+              "200",
+              "84"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Service, Seats offered per trip, Trips, Seats occupied per trip. Every number in it is the one the question paper prints.",
+          "caption": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip."
+        },
+        "caption": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip."
+      }
+    },
+    "ind9-mcq-29": {
+      "id": "ind9-mcq-29",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Hard",
+      "prompt": "The operator measures yield as revenue per seat OFFERED, not per seat occupied. Which service has the highest yield, and does that service also have the highest occupancy?",
+      "options": [
+        "Suburban, and it does not have the highest occupancy",
+        "Premium, and it does not have the highest occupancy",
+        "Ordinary, and it does have the highest occupancy",
+        "Premium, and it does have the highest occupancy"
+      ],
+      "answer": 1,
+      "explanation": "Yield per offered seat is Ordinary 36.00, Express 26.00, Premium 52.00, Suburban 22.40. Premium is highest at 52.00, because its fare is 65 against 40, even though its occupancy of 80.0% is beaten by Ordinary's 90.0%. So the highest-yield service is not the fullest one.",
+      "shortcut": "Yield per offered seat divides by every seat, sold or not, so a high fare can win at lower occupancy. Compute the four ratios, then read the occupancy column separately -- they are two different questions.",
+      "trap": "Assuming the fullest service must be the most valuable. Occupancy measures how much of the capacity was sold; yield measures what each unit of capacity earned.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "passage": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip.\n\nOccupancy is the share of offered seats that were occupied. A service is called viable when its occupancy is at least 70%. Revenue is Rs 40 per occupied seat on an ordinary service and Rs 65 per occupied seat on the premium service; every other service earns the ordinary rate.\n\nAll questions are answered from the four rows of this table. Where a question asks for a whole number of trips or a whole percentage, round UP to the next whole number.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Service",
+            "Seats offered per trip",
+            "Trips",
+            "Seats occupied per trip"
+          ],
+          "rows": [
+            [
+              "Ordinary",
+              "120",
+              "400",
+              "108"
+            ],
+            [
+              "Express",
+              "100",
+              "300",
+              "65"
+            ],
+            [
+              "Premium",
+              "60",
+              "250",
+              "48"
+            ],
+            [
+              "Suburban",
+              "150",
+              "200",
+              "84"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Service, Seats offered per trip, Trips, Seats occupied per trip. Every number in it is the one the question paper prints.",
+          "caption": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip."
+        },
+        "caption": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip."
+      }
+    },
+    "ind9-mcq-30": {
+      "id": "ind9-mcq-30",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Hard",
+      "prompt": "Suburban misses the viability rule. Keeping its seats offered per trip and its trips run exactly as tabulated, how many additional OCCUPIED seats per trip would lift Suburban to exactly 70% occupancy? Round UP to a whole seat.",
+      "options": [
+        "105",
+        "42",
+        "21",
+        "66"
+      ],
+      "answer": 2,
+      "explanation": "Suburban offers 150 seats per trip and occupies 84, which is 56.0%. Seventy per cent of 150 is 105, so it needs 105 - 84 = 21 more occupied seats on every trip.",
+      "shortcut": "Work per trip. Occupancy is a ratio, so the number of trips cancels and only the columns 'seats offered per trip' and 'seats occupied per trip' enter the arithmetic.",
+      "trap": "Multiplying the per-trip gap by the 200 trips and reporting the quarter's total (4200 seats), when the question asks for seats per trip.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "passage": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip.\n\nOccupancy is the share of offered seats that were occupied. A service is called viable when its occupancy is at least 70%. Revenue is Rs 40 per occupied seat on an ordinary service and Rs 65 per occupied seat on the premium service; every other service earns the ordinary rate.\n\nAll questions are answered from the four rows of this table. Where a question asks for a whole number of trips or a whole percentage, round UP to the next whole number.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Service",
+            "Seats offered per trip",
+            "Trips",
+            "Seats occupied per trip"
+          ],
+          "rows": [
+            [
+              "Ordinary",
+              "120",
+              "400",
+              "108"
+            ],
+            [
+              "Express",
+              "100",
+              "300",
+              "65"
+            ],
+            [
+              "Premium",
+              "60",
+              "250",
+              "48"
+            ],
+            [
+              "Suburban",
+              "150",
+              "200",
+              "84"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Service, Seats offered per trip, Trips, Seats occupied per trip. Every number in it is the one the question paper prints.",
+          "caption": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip."
+        },
+        "caption": "A regional rail operator runs four services and publishes, for one quarter, the seats offered and the seats occupied on each. The table gives, for each service, the seats offered per trip, the number of trips run in the quarter, and the seats occupied per trip."
+      }
+    },
+    "ind9-sa-01": {
+      "id": "ind9-sa-01",
+      "qtype": "sa",
+      "topic": "Algebra — Sequences",
+      "difficulty": "Moderate",
+      "prompt": "An arithmetic progression has a positive integer first term a below 30, a positive integer common difference d below 10, and 174 as one of its terms at position n. Fixing a and d fixes n. Two different pairs (a, d) can put 174 at the SAME position. Counting distinct positions rather than pairs, and counting each position once, how many positions are there?",
+      "answerText": "77",
+      "explanation": "The nth term is a + (n - 1)d = 174, so (174 - a) must be divisible by d for some d from 1 to 9 and some a below 30. Enumerating the admissible (a, d) pairs gives 79 of them, but some pairs land on the SAME position -- a smaller first term with a larger common difference can catch up to the same n. Collecting the values of n rather than the pairs leaves 77 distinct positions.",
+      "shortcut": "Fix d and ask which n are possible. For n > 1 the first term is 174 - (n - 1)d and must be a positive integer below 30, so sweep the d below 10 once each. That finds the distinct values directly and cannot double-count.",
+      "trap": "Answering 79, the number of (a, d) pairs. The question asks for distinct positions, and two pairs can share one.",
+      "tags": [
+        "Algebra — Sequences"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-02": {
+      "id": "ind9-sa-02",
+      "qtype": "sa",
+      "topic": "Modern Math — Counting",
+      "difficulty": "Moderate",
+      "prompt": "Three distinct integers are chosen from 1 to 9 inclusive, and the order of choice does not matter. In how many ways can the three be chosen so that their product is divisible by 4? Count each set of three once, however it is written.",
+      "answerText": "54",
+      "explanation": "There are C(9,3) = 84 sets of three distinct integers from 1 to 9. A product of three distinct integers fails to be divisible by 4 only when it carries at most one factor of 2, which happens when at most one of the three is even. The evens are 2, 4, 6 and 8, and only 4 and 8 carry two powers of 2. Counting the sets with at most one even member gives 30 failures, so the other 54 sets have a product divisible by 4.",
+      "shortcut": "Count failures, not successes. A product of three distinct integers misses divisibility by 4 exactly when at most one chosen number is even. Split by how many evens are chosen and whether 4 or 8 is among them.",
+      "trap": "Forgetting that 4 and 8 carry TWO factors of 2. A set containing 4 and no other even number already has a product divisible by 4, which the naive 'count the even numbers' argument misses.",
+      "tags": [
+        "Modern Math — Counting"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-03": {
+      "id": "ind9-sa-03",
+      "qtype": "sa",
+      "topic": "Algebra — Functions",
+      "difficulty": "Moderate",
+      "prompt": "A function f satisfies f(x) = px + q for constants p and q, the constant p being positive. Composing f with itself gives f(f(x)) = 9x + 8 for every real x. What is f(7)?",
+      "answerText": "23",
+      "explanation": "f(f(x)) = p(px + q) + q = p^2 x + q(p + 1). Matching coefficients with 9x + 8 gives p^2 = 9, so p = 3 because p is positive, and q(p + 1) = 8, so 4q = 8 and q = 2. Then f(x) = 3x + 2 and f(7) = 21 + 2 = 23.",
+      "shortcut": "Match coefficients rather than composing: the x-coefficient of f(f(x)) is p^2 and the constant term is q(p + 1). Two equations, two unknowns.",
+      "trap": "Reading p^2 = 9 as p = 9, or forgetting that the stem excludes p = -3.",
+      "tags": [
+        "Algebra — Functions"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-04": {
+      "id": "ind9-sa-04",
+      "qtype": "sa",
+      "topic": "Arithmetic — Percentages",
+      "difficulty": "Moderate",
+      "prompt": "A shopkeeper marks an article 40% above its cost price and then allows two successive discounts of 20% and 10%, the second on the price left by the first. Give his profit in thousandths of a per cent of the cost price, so that the answer is a whole number.",
+      "answerText": "800",
+      "explanation": "Take the cost price as 100. The marked price is 140, the first discount leaves 140 x 0.80 = 112, and the second leaves 112 x 0.90 = 100.8. The profit is 0.8, which is 0.8% of the cost price, and one per cent is a thousand thousandths, so 0.8% is 800 thousandths of a per cent.",
+      "shortcut": "Multiply the two discount factors, 0.80 x 0.90 = 0.72, so the final price is 1.40 x 0.72 = 1.008 times the cost. The 0.008 is 0.8%.",
+      "trap": "Reporting 8, which is 0.8 written as a decimal rather than converted to thousandths of a per cent.",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-05": {
+      "id": "ind9-sa-05",
+      "qtype": "sa",
+      "topic": "Geometry — Circles",
+      "difficulty": "Moderate",
+      "prompt": "Two circles of radii 10 cm and 17 cm have their centres 21 cm apart, so that they intersect in two distinct points. Their common chord joins those two points and is perpendicular to the line of centres. What is the length of that chord, in cm?",
+      "answerText": "16",
+      "explanation": "Let the chord meet the line of centres at a point d1 from the smaller centre and d2 from the larger, with d1 + d2 = 21. The half-chord h satisfies h^2 = 10^2 - d1^2 = 17^2 - d2^2. Substituting d2 = 21 - d1 gives 100 - d1^2 = 289 - (21 - d1)^2, which reduces to 42 d1 = 252, so d1 = 6 and h = sqrt(100 - 36) = 8. The chord is 2h = 16 cm.",
+      "shortcut": "One equation is enough. Equate the two expressions for the squared half-chord and solve for how the centre distance splits; the intersection points themselves are never needed.",
+      "trap": "Answering 8, the HALF-chord. The question asks for the whole chord.",
+      "tags": [
+        "Geometry — Circles"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-06": {
+      "id": "ind9-sa-06",
+      "qtype": "sa",
+      "topic": "Arithmetic — Interest",
+      "difficulty": "Hard",
+      "prompt": "Rs 6,000 is lent at 10% per annum simple interest and another Rs 6,000 at 10% per annum compounded annually. After 2 years the compound loan has returned 60 rupees more than the simple one, and after 3 years the gap is wider still. Give that 3-year gap in rupees.",
+      "answerText": "186",
+      "explanation": "Simple interest for 3 years is 6000 x 10 x 3/100 = 1800. Compound interest is 6000 x 1.331 - 6000 = 7986 - 6000 = 1986, since 1.1 cubed is 1.331. The gap is 1986 - 1800 = 186, and the 2-year gap of 60 that the stem quotes is the same calculation one year earlier.",
+      "shortcut": "Simple interest grows by a fixed 600 a year; compound interest grows by 10% of the balance. Extend the 2-year gap by the extra interest on interest rather than recomputing both from scratch.",
+      "trap": "Answering 66, which extends the 2-year gap by one more year of the same 600 rather than by the compounding term.",
+      "tags": [
+        "Arithmetic — Interest"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-07": {
+      "id": "ind9-sa-07",
+      "qtype": "sa",
+      "topic": "Arithmetic — Ratios",
+      "difficulty": "Hard",
+      "prompt": "In a hostel the numbers of boys and girls are in the ratio 5 : 3 and together they number 720. Some boys leave and exactly as many girls join, after which the ratio of boys to girls is 4 : 5. How many boys left?",
+      "answerText": "130",
+      "explanation": "The ratio 5 : 3 on 720 gives 450 boys and 270 girls. If b boys leave and b girls join, (450 - b)/(270 + b) = 4/5, so 5(450 - b) = 4(270 + b), that is 2250 - 5b = 1080 + 4b, giving 9b = 1170 and b = 130.",
+      "shortcut": "A person changing side does not change the TOTAL, so the new counts are 4/9 and 5/9 of 720, namely 320 and 400. The difference from the old counts is the number who moved.",
+      "trap": "Solving for the new number of boys and stopping there, rather than for the number who left.",
+      "tags": [
+        "Arithmetic — Ratios"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-08": {
+      "id": "ind9-sa-08",
+      "qtype": "sa",
+      "topic": "Number System — Divisibility",
+      "difficulty": "Moderate",
+      "prompt": "The positive divisors of 2880 include both 1 and 2880 itself, and each distinct divisor is counted once. How many of those divisors are NOT divisible by 3? The divisor 1 qualifies, since it carries no factor of 3.",
+      "answerText": "14",
+      "explanation": "2880 = 2^6 x 3^2 x 5, so it has (6+1)(2+1)(1+1) = 42 divisors in all. A divisor avoids 3 exactly when the power of 3 in it is zero, which leaves 7 x 1 x 2 = 14 choices.",
+      "shortcut": "Read the factorisation off the number and drop the exponent of 3 from the product. The divisors free of 3 are those built from 2^0..2^6 and 5^0..5^1 alone.",
+      "trap": "Answering 42, every divisor. The question excludes exactly those carrying a factor of 3, of which there are 28.",
+      "tags": [
+        "Number System — Divisibility"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-09": {
+      "id": "ind9-sa-09",
+      "qtype": "sa",
+      "topic": "Algebra — Quadratic Equations",
+      "difficulty": "Moderate",
+      "prompt": "The equation x squared minus 11x plus 28 = 0 has two distinct real roots, and both of them are integers. What is the SUM OF THE CUBES of those two roots?",
+      "answerText": "407",
+      "explanation": "The quadratic factors as (x - 4)(x - 7) = 0, so the roots are 4 and 7. Their cubes are 64 and 343, and the sum is 407.",
+      "shortcut": "Factor by inspection: the two numbers with sum 11 and product 28 are 4 and 7. Cube them rather than expanding the whole quadratic.",
+      "trap": "Cubing the sum, 11^3 = 1331, rather than summing the cubes of the two roots.",
+      "tags": [
+        "Algebra — Quadratic Equations"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-10": {
+      "id": "ind9-sa-10",
+      "qtype": "sa",
+      "topic": "Modern Math — Sets",
+      "difficulty": "Moderate",
+      "prompt": "Fifty of 100 people read each of Hindi, English and Tamil. Twenty read each pair, the all-three readers included, and 8 read all three. How many read exactly one?",
+      "answerText": "54",
+      "explanation": "Work outwards from the centre. The 8 who read all three lie inside each pairwise overlap of 20, so 12 read exactly that pair and no third language. In a single language of 50, the exactly-one figure is 50 - 12 - 12 - 8 = 18. Three languages give 3 x 18 = 54. The check: 54 read exactly one, 36 read exactly two, 8 read all three, which is 98 of the 100.",
+      "shortcut": "Fill the Venn diagram from the triple outwards: three at the centre, then the exclusive pairwise regions of 20 minus 8 = 12 each, then the singles.",
+      "trap": "Subtracting the triple once from each set and reporting 50 - 3 x 8 = 26 per language. The pairwise overlaps contain the triple and must be dealt with first.",
+      "tags": [
+        "Modern Math — Sets"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-11": {
+      "id": "ind9-sa-11",
+      "qtype": "sa",
+      "topic": "Arithmetic — Speed",
+      "difficulty": "Moderate",
+      "prompt": "A bus runs the first 240 km at 60 km/h, halts for one hour, then runs the next 120 km at 30 km/h. What is its average speed for the whole journey, halt included, in km/h?",
+      "answerText": "40",
+      "explanation": "The first leg takes 240/60 = 4 hours, the halt takes 1 hour, and the second leg takes 120/30 = 4 hours, so 360 km take 9 hours. The average speed is 360/9 = 40 km/h.",
+      "shortcut": "Total distance over total time, with the halt counted as time. Never average the two speeds, and never leave the halt out of the denominator.",
+      "trap": "Answering 45 by averaging 60 and 30, or 48 by dropping the halt and dividing 360 km by the 8 running hours.",
+      "tags": [
+        "Arithmetic — Speed"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-12": {
+      "id": "ind9-sa-12",
+      "qtype": "sa",
+      "topic": "Number System — Factorials",
+      "difficulty": "Moderate",
+      "prompt": "Let n be the smallest integer greater than 1 for which n factorial ends in at least 4 zeros, and let m be the smallest integer greater than n for which m factorial ends in strictly more zeros than n factorial. Give the value of m minus n.",
+      "answerText": "5",
+      "explanation": "Trailing zeros of n! come from factors of 5: floor(n/5) + floor(n/25) + ... At n = 20 that is 4, and at n = 19 it is 3, so n = 20 and 20! ends in exactly 4 zeros. The next zero arrives at n = 25, where floor(25/5) = 5 and the extra factor of 25 contributes a fifth, so m = 25 and m - n = 5.",
+      "shortcut": "Zeros come from 5s, not from 10s. Count floor(n/5) plus floor(n/25) and watch for the step at 25, where one new zero arrives in the middle of a block rather than at its end.",
+      "trap": "Answering 1, from assuming every new factorial adds a zero; or stopping at n = 20 and reading m as 21.",
+      "tags": [
+        "Number System — Factorials"
+      ],
+      "section": "QA"
+    },
+    "ind9-sa-13": {
+      "id": "ind9-sa-13",
+      "qtype": "sa",
+      "topic": "Modern Math — Averages",
+      "difficulty": "Hard",
+      "prompt": "Using the table above, how many further samples of condition C, each of mean mass 70 g, must be added for the overall mean mass of all the samples in the laboratory to become strictly greater than 55 g?",
+      "answerText": "5",
+      "explanation": "There are 12 + 20 + 8 = 40 samples, holding 12x40 + 20x55 + 8x70 = 2140 g, so the overall mean is 2140/40 = 53.50 g. Adding c samples of mean 70 g gives a total mass of 2140 + 70c over 40 + c samples, and the condition is (2140 + 70c)/(40 + c) > 55. Multiply out: 2140 + 70c > 55(40 + c), that is 2140 + 70c > 2200 + 55c, so 15c > 60 and c > 4.00. The smallest whole number is 5.",
+      "shortcut": "Compare the gap directly: the mean is 53.50 and the incoming samples are 70, so each addition lifts the mean by less than its own excess over the current mean. Solve 15c > 60 rather than testing c one at a time.",
+      "trap": "Answering 4 by rounding the division DOWN. The inequality is strict, so the fraction must be rounded up, and the item asks for the first integer past it.",
+      "tags": [
+        "Modern Math — Averages"
+      ],
+      "passage": "A laboratory holds samples in three conditions: A, B and C. The table gives the number of samples in each condition and the mean mass of a sample in that condition, in grams.\n\nRound UP wherever a whole number is asked for.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Condition",
+            "Samples",
+            "Mean mass (g)"
+          ],
+          "rows": [
+            [
+              "A",
+              "12",
+              "40"
+            ],
+            [
+              "B",
+              "20",
+              "55"
+            ],
+            [
+              "C",
+              "8",
+              "70"
+            ]
+          ],
+          "alt": "A table of 3 rows over the columns: Condition, Samples, Mean mass (g). Every number in it is the one the question paper prints.",
+          "caption": "A laboratory holds samples in three conditions: A, B and C. The table gives the number of samples in each condition and the mean mass of a sample in that condition, in grams."
+        },
+        "caption": "A laboratory holds samples in three conditions: A, B and C. The table gives the number of samples in each condition and the mean mass of a sample in that condition, in grams."
+      }
+    },
+    "ind9-sa-14": {
+      "id": "ind9-sa-14",
+      "qtype": "sa",
+      "topic": "Modern Math — Averages",
+      "difficulty": "Hard",
+      "prompt": "A colleague computes the laboratory's mean mass by averaging the three condition means in the table above (40, 55 and 70) instead of weighting them by the number of samples. By how many grams does her figure exceed or fall short of the true overall mean? Give the size of the error as a whole number of grams, rounded UP.",
+      "answerText": "2",
+      "explanation": "The unweighted average of the three means is (40 + 55 + 70)/3 = 55 g. The true overall mean is 2140/40 = 53.5000 g, because the conditions hold 12, 20 and 8 samples and so do not carry equal weight. The error is 55 - 53.5000 = 1.5000 g, which rounded UP is 2.",
+      "shortcut": "The naive 55 is above the true mean by 1.5 g, and 1.5 rounded UP is 2. You do not need the exact figure: 55 x 40 = 2200, which is 60 g more than the samples actually hold, and that surplus spread over 40 samples is 1.5 g.",
+      "trap": "Reporting 1, which is the error rounded DOWN, or reporting 0 because the error looks small. The rule is round UP, and the error is a full 1.5 g.",
+      "tags": [
+        "Modern Math — Averages"
+      ],
+      "passage": "A laboratory holds samples in three conditions: A, B and C. The table gives the number of samples in each condition and the mean mass of a sample in that condition, in grams.\n\nRound UP wherever a whole number is asked for.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Condition",
+            "Samples",
+            "Mean mass (g)"
+          ],
+          "rows": [
+            [
+              "A",
+              "12",
+              "40"
+            ],
+            [
+              "B",
+              "20",
+              "55"
+            ],
+            [
+              "C",
+              "8",
+              "70"
+            ]
+          ],
+          "alt": "A table of 3 rows over the columns: Condition, Samples, Mean mass (g). Every number in it is the one the question paper prints.",
+          "caption": "A laboratory holds samples in three conditions: A, B and C. The table gives the number of samples in each condition and the mean mass of a sample in that condition, in grams."
+        },
+        "caption": "A laboratory holds samples in three conditions: A, B and C. The table gives the number of samples in each condition and the mean mass of a sample in that condition, in grams."
+      }
+    },
+    "ind9-sa-15": {
+      "id": "ind9-sa-15",
+      "qtype": "sa",
+      "topic": "Modern Math — Statistics",
+      "difficulty": "Hard",
+      "prompt": "One sample is reclassified from condition C to condition B and its measured mass is corrected to condition B's mean (55 g) at the same time: the laboratory now holds one fewer 70 g sample and one more 55 g sample. By how many grams does the MEDIAN of the 40 sample masses change? Give the size of the change, so that an unchanged median is 0.",
+      "answerText": "0",
+      "explanation": "The 40 masses in order are twelve 40s, twenty 55s and eight 70s, so the 20th and 21st values are both 55 and the median is 55 g. After the move there are thirteen 40s, twenty-one 55s and seven 70s: the 20th and 21st values are still both 55, so the median is still 55 g. The change is 0.",
+      "shortcut": "The median sits on the boundary of a block of twenty identical values. Check whether the change crosses that boundary -- it moves the 20th value from 55 to 55, so it does not -- and stop there.",
+      "trap": "Recomputing the mean (which does change, from 54 to 53.1250) and reporting that, or assuming any reclassification must move the median.",
+      "tags": [
+        "Modern Math — Statistics"
+      ],
+      "passage": "A laboratory holds samples in three conditions: A, B and C. The table gives the number of samples in each condition and the mean mass of a sample in that condition, in grams.\n\nRound UP wherever a whole number is asked for.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Condition",
+            "Samples",
+            "Mean mass (g)"
+          ],
+          "rows": [
+            [
+              "A",
+              "12",
+              "40"
+            ],
+            [
+              "B",
+              "20",
+              "55"
+            ],
+            [
+              "C",
+              "8",
+              "70"
+            ]
+          ],
+          "alt": "A table of 3 rows over the columns: Condition, Samples, Mean mass (g). Every number in it is the one the question paper prints.",
+          "caption": "A laboratory holds samples in three conditions: A, B and C. The table gives the number of samples in each condition and the mean mass of a sample in that condition, in grams."
+        },
+        "caption": "A laboratory holds samples in three conditions: A, B and C. The table gives the number of samples in each condition and the mean mass of a sample in that condition, in grams."
+      }
+    },
+    "ind9-varc-01": {
+      "id": "ind9-varc-01",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "In the first passage, the author's main purpose is to",
+      "passage": "The case for standardising a professional practice is usually put in the language of safety, and usually it is a real case. Checklists, protocols and audits exist because variation between practitioners is sometimes ignorance and sometimes carelessness, and because a written standard is the cheapest way to shrink both. The argument is strongest where the work is repetitive and the failure is visible.\n\nWhat the argument cannot do is tell you what to standardise. A protocol is a choice about which of the many things a competent practitioner does should become mandatory, and that choice is made by whoever writes the standard. The writing is not a neutral act of description. When a hospital measures handover by counting the items on a form, it has decided that handover is a transfer of items, and the nurse who spends four minutes establishing that the patient's daughter is the one who will be collecting her, rather than reciting a fourth item, is now doing something the form cannot see.\n\nThis is not an argument against forms. It is an argument about what happens to them. A measure that is used to judge people will be optimised against, and the optimisation is not always dishonest: practitioners learn to do quickly what is counted and to do whatever the counted thing pushes out of the way more slowly, or not at all. The form does not have to be wrong to produce this. It only has to be incomplete and consequential at the same time, which is the ordinary condition of every form ever written.\n\nThe usual remedy proposed is to measure more, and that has a cost the safety argument never mentions. Measurement competes for the same attention as the work. A ward that documents eight indicators has eight things to hold in mind at the bedside, and the ninth thing -- the one nobody thought to write down -- does not become less important because it went unmeasured. It only becomes less visible to the people who are grading the ward. The plausible conclusion is not that we should measure less. It is that whoever writes a standard should be required to say, in the standard, what it is choosing to ignore.",
+      "options": [
+        "show that measurement makes practitioners careless.",
+        "defend the view that variation between practitioners is harmless.",
+        "attack the use of checklists and protocols in professional work.",
+        "argue that a standard conceals a judgement about what matters."
+      ],
+      "answer": 3,
+      "explanation": "The passage concedes the safety case twice -- 'usually it is a real case', 'This is not an argument against forms' -- so it is not an attack on checklists, which rules out “attack the use of checklists and protocols in ...” option. The argument it does make is that writing a protocol is 'a choice about which of the many things a competent practitioner does should become mandatory' and 'not a neutral act of description', which is the second. “Show that measurement makes practitioners careless” is a distortion: practitioners optimise, which the author says 'is not always dishonest'. “Defend the view that variation between ...” contradicts the opening sentence.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Two explicit concessions ('not an argument against forms') tell you which options are the author's own position being ruled out.",
+      "trap": "The passage spends its longest paragraph on the harm forms do, which makes an attack feel like the thesis.",
+      "section": "VARC"
+    },
+    "ind9-varc-02": {
+      "id": "ind9-varc-02",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The nurse in the second paragraph is mentioned in order to",
+      "passage": "The case for standardising a professional practice is usually put in the language of safety, and usually it is a real case. Checklists, protocols and audits exist because variation between practitioners is sometimes ignorance and sometimes carelessness, and because a written standard is the cheapest way to shrink both. The argument is strongest where the work is repetitive and the failure is visible.\n\nWhat the argument cannot do is tell you what to standardise. A protocol is a choice about which of the many things a competent practitioner does should become mandatory, and that choice is made by whoever writes the standard. The writing is not a neutral act of description. When a hospital measures handover by counting the items on a form, it has decided that handover is a transfer of items, and the nurse who spends four minutes establishing that the patient's daughter is the one who will be collecting her, rather than reciting a fourth item, is now doing something the form cannot see.\n\nThis is not an argument against forms. It is an argument about what happens to them. A measure that is used to judge people will be optimised against, and the optimisation is not always dishonest: practitioners learn to do quickly what is counted and to do whatever the counted thing pushes out of the way more slowly, or not at all. The form does not have to be wrong to produce this. It only has to be incomplete and consequential at the same time, which is the ordinary condition of every form ever written.\n\nThe usual remedy proposed is to measure more, and that has a cost the safety argument never mentions. Measurement competes for the same attention as the work. A ward that documents eight indicators has eight things to hold in mind at the bedside, and the ninth thing -- the one nobody thought to write down -- does not become less important because it went unmeasured. It only becomes less visible to the people who are grading the ward. The plausible conclusion is not that we should measure less. It is that whoever writes a standard should be required to say, in the standard, what it is choosing to ignore.",
+      "options": [
+        "show that some parts of good practice are invisible to the measure.",
+        "argue that nurses should be exempt from documentation.",
+        "prove that forms make practitioners less careful than they were.",
+        "illustrate the danger of leaving handover unmeasured."
+      ],
+      "answer": 0,
+      "explanation": "The nurse is doing something the form 'cannot see' -- establishing who will collect the patient -- and the sentence is offered as the concrete instance of the general claim that a protocol decides what counts. Nothing in the passage asks for an exemption, and the author's point is about what the form misses, not about what happens when handover goes unmeasured.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Ask what the example is evidence for in the sentence that introduces it, not what it would be nice to conclude from it.",
+      "trap": "The nurse is described approvingly, which makes an option about what SHOULD be done feel like the author's point.",
+      "section": "VARC"
+    },
+    "ind9-varc-03": {
+      "id": "ind9-varc-03",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The claim that optimisation 'is not always dishonest' does which of the following in the argument?",
+      "passage": "The case for standardising a professional practice is usually put in the language of safety, and usually it is a real case. Checklists, protocols and audits exist because variation between practitioners is sometimes ignorance and sometimes carelessness, and because a written standard is the cheapest way to shrink both. The argument is strongest where the work is repetitive and the failure is visible.\n\nWhat the argument cannot do is tell you what to standardise. A protocol is a choice about which of the many things a competent practitioner does should become mandatory, and that choice is made by whoever writes the standard. The writing is not a neutral act of description. When a hospital measures handover by counting the items on a form, it has decided that handover is a transfer of items, and the nurse who spends four minutes establishing that the patient's daughter is the one who will be collecting her, rather than reciting a fourth item, is now doing something the form cannot see.\n\nThis is not an argument against forms. It is an argument about what happens to them. A measure that is used to judge people will be optimised against, and the optimisation is not always dishonest: practitioners learn to do quickly what is counted and to do whatever the counted thing pushes out of the way more slowly, or not at all. The form does not have to be wrong to produce this. It only has to be incomplete and consequential at the same time, which is the ordinary condition of every form ever written.\n\nThe usual remedy proposed is to measure more, and that has a cost the safety argument never mentions. Measurement competes for the same attention as the work. A ward that documents eight indicators has eight things to hold in mind at the bedside, and the ninth thing -- the one nobody thought to write down -- does not become less important because it went unmeasured. It only becomes less visible to the people who are grading the ward. The plausible conclusion is not that we should measure less. It is that whoever writes a standard should be required to say, in the standard, what it is choosing to ignore.",
+      "options": [
+        "It concedes that some practitioners falsify records, then sets that aside.",
+        "It limits the author's charge, so the point survives without bad faith.",
+        "It withdraws the criticism of measurement made in the previous paragraph.",
+        "It distinguishes between two kinds of professional, the honest and the rest."
+      ],
+      "answer": 1,
+      "explanation": "The author's claim is that people adapt to what is measured. That claim is stronger if it does not depend on anyone behaving badly, and the qualification is there to make it survive without that dependence. It does not concede falsification and then abandon the point; it narrows the accusation so the argument does not need it.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "A qualification that makes an accusation narrower usually makes it harder to answer, not weaker. Ask what the author gains by conceding it.",
+      "trap": "Reading 'not always' as 'sometimes', and concluding the author has admitted falsification somewhere in the passage.",
+      "section": "VARC"
+    },
+    "ind9-varc-04": {
+      "id": "ind9-varc-04",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The phrase 'the ordinary condition of every form ever written' implies that",
+      "passage": "The case for standardising a professional practice is usually put in the language of safety, and usually it is a real case. Checklists, protocols and audits exist because variation between practitioners is sometimes ignorance and sometimes carelessness, and because a written standard is the cheapest way to shrink both. The argument is strongest where the work is repetitive and the failure is visible.\n\nWhat the argument cannot do is tell you what to standardise. A protocol is a choice about which of the many things a competent practitioner does should become mandatory, and that choice is made by whoever writes the standard. The writing is not a neutral act of description. When a hospital measures handover by counting the items on a form, it has decided that handover is a transfer of items, and the nurse who spends four minutes establishing that the patient's daughter is the one who will be collecting her, rather than reciting a fourth item, is now doing something the form cannot see.\n\nThis is not an argument against forms. It is an argument about what happens to them. A measure that is used to judge people will be optimised against, and the optimisation is not always dishonest: practitioners learn to do quickly what is counted and to do whatever the counted thing pushes out of the way more slowly, or not at all. The form does not have to be wrong to produce this. It only has to be incomplete and consequential at the same time, which is the ordinary condition of every form ever written.\n\nThe usual remedy proposed is to measure more, and that has a cost the safety argument never mentions. Measurement competes for the same attention as the work. A ward that documents eight indicators has eight things to hold in mind at the bedside, and the ninth thing -- the one nobody thought to write down -- does not become less important because it went unmeasured. It only becomes less visible to the people who are grading the ward. The plausible conclusion is not that we should measure less. It is that whoever writes a standard should be required to say, in the standard, what it is choosing to ignore.",
+      "options": [
+        "older forms were less complete than the ones used now.",
+        "forms are usually designed by people who do not understand the work.",
+        "incompleteness alone is not what makes a measure distort practice.",
+        "no standard can ever be written well enough to be worth using."
+      ],
+      "answer": 2,
+      "explanation": "The preceding sentence gives the two conditions that produce the problem: the form must be 'incomplete and consequential at the same time'. Calling incompleteness ordinary says it is not the distinguishing feature, so the consequence is what does the work. The author explicitly refuses “no standard can ever be written well enough to be ...” option elsewhere ('not an argument against forms'), and nothing is said about designers or about the past.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The sentence just before an emphatic summing-up phrase usually lists the conditions being summed up. Compare the list with each option.",
+      "trap": "The phrase sounds dismissive of forms, which makes the option that rejects all standards feel like its natural reading.",
+      "section": "VARC"
+    },
+    "ind9-varc-05": {
+      "id": "ind9-varc-05",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The author's attitude to the proposal to 'measure more' is best described as",
+      "passage": "The case for standardising a professional practice is usually put in the language of safety, and usually it is a real case. Checklists, protocols and audits exist because variation between practitioners is sometimes ignorance and sometimes carelessness, and because a written standard is the cheapest way to shrink both. The argument is strongest where the work is repetitive and the failure is visible.\n\nWhat the argument cannot do is tell you what to standardise. A protocol is a choice about which of the many things a competent practitioner does should become mandatory, and that choice is made by whoever writes the standard. The writing is not a neutral act of description. When a hospital measures handover by counting the items on a form, it has decided that handover is a transfer of items, and the nurse who spends four minutes establishing that the patient's daughter is the one who will be collecting her, rather than reciting a fourth item, is now doing something the form cannot see.\n\nThis is not an argument against forms. It is an argument about what happens to them. A measure that is used to judge people will be optimised against, and the optimisation is not always dishonest: practitioners learn to do quickly what is counted and to do whatever the counted thing pushes out of the way more slowly, or not at all. The form does not have to be wrong to produce this. It only has to be incomplete and consequential at the same time, which is the ordinary condition of every form ever written.\n\nThe usual remedy proposed is to measure more, and that has a cost the safety argument never mentions. Measurement competes for the same attention as the work. A ward that documents eight indicators has eight things to hold in mind at the bedside, and the ninth thing -- the one nobody thought to write down -- does not become less important because it went unmeasured. It only becomes less visible to the people who are grading the ward. The plausible conclusion is not that we should measure less. It is that whoever writes a standard should be required to say, in the standard, what it is choosing to ignore.",
+      "options": [
+        "hostile, because measurement is inherently a form of surveillance.",
+        "neutral, since the passage presents arguments on both sides.",
+        "dismissive, because the proposal has no evidence behind it.",
+        "sympathetic to its motive, but doubtful about its arithmetic."
+      ],
+      "answer": 3,
+      "explanation": "The author grants that measurement competes for attention and computes the cost in indicators -- 'a ward that documents eight indicators has eight things to hold in mind' -- while allowing the motive ('the usual remedy proposed'). The passage never says measurement is inherently surveillance, and it is not neutral: it argues for a specific requirement on whoever writes a standard.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "When an author describes a proposal as 'usual' and then costs it out, the attitude is qualified, not dismissive.",
+      "trap": "The word 'never mentions' in the passage's own voice invites an answer of straight dismissal.",
+      "section": "VARC"
+    },
+    "ind9-varc-06": {
+      "id": "ind9-varc-06",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "Which of the following propositions would the author of the first passage most likely accept?",
+      "passage": "The case for standardising a professional practice is usually put in the language of safety, and usually it is a real case. Checklists, protocols and audits exist because variation between practitioners is sometimes ignorance and sometimes carelessness, and because a written standard is the cheapest way to shrink both. The argument is strongest where the work is repetitive and the failure is visible.\n\nWhat the argument cannot do is tell you what to standardise. A protocol is a choice about which of the many things a competent practitioner does should become mandatory, and that choice is made by whoever writes the standard. The writing is not a neutral act of description. When a hospital measures handover by counting the items on a form, it has decided that handover is a transfer of items, and the nurse who spends four minutes establishing that the patient's daughter is the one who will be collecting her, rather than reciting a fourth item, is now doing something the form cannot see.\n\nThis is not an argument against forms. It is an argument about what happens to them. A measure that is used to judge people will be optimised against, and the optimisation is not always dishonest: practitioners learn to do quickly what is counted and to do whatever the counted thing pushes out of the way more slowly, or not at all. The form does not have to be wrong to produce this. It only has to be incomplete and consequential at the same time, which is the ordinary condition of every form ever written.\n\nThe usual remedy proposed is to measure more, and that has a cost the safety argument never mentions. Measurement competes for the same attention as the work. A ward that documents eight indicators has eight things to hold in mind at the bedside, and the ninth thing -- the one nobody thought to write down -- does not become less important because it went unmeasured. It only becomes less visible to the people who are grading the ward. The plausible conclusion is not that we should measure less. It is that whoever writes a standard should be required to say, in the standard, what it is choosing to ignore.",
+      "options": [
+        "A protocol that states what it excludes is less likely to distort practice.",
+        "A protocol that measures more indicators produces better care.",
+        "A protocol is acceptable only where the work is repetitive.",
+        "A protocol should be written by practitioners rather than by managers."
+      ],
+      "answer": 0,
+      "explanation": "The passage's closing recommendation is exactly that 'whoever writes a standard should be required to say, in the standard, what it is choosing to ignore'. “A protocol that measures more indicators produces ...” is the proposal the author has just costed out. “A protocol is acceptable only where the work is ...” overstates a concession about where the safety case is strongest. “A protocol should be written by practitioners ...” is a plausible-sounding remedy the passage never proposes: it names the writer's obligation, not the writer's profession.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The last sentence of an argument passage usually states the conclusion. Match it, not the sentence that merely sounds sensible.",
+      "trap": "The option about practitioners reads as decentralising and therefore progressive, which is a different argument from the one the passage makes.",
+      "section": "VARC"
+    },
+    "ind9-varc-07": {
+      "id": "ind9-varc-07",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "In the second passage, the author's central claim is that",
+      "passage": "Every forecasting failure produces the same demand: the forecast should have been audited. The demand is reasonable and, in an important sense, it is self-defeating. Auditing a forecast changes the forecast, and it does not always change it for the better.\n\nConsider what an audit rewards. A forecaster whose range is wide is rarely embarrassed; a forecaster whose point estimate is wrong is embarrassed publicly, on a specific date, in a document other people have read. The incentive is therefore to publish a single number that is defensible rather than an honest range, because a wide range protects the forecaster's reputation and a narrow one advances their career. The audit, installed to punish error, ends up rewarding the appearance of precision. This is well documented and it is not a story about dishonest people. It is a story about what the audit measures, which is the estimate, and what it cannot measure, which is whether the estimate was the forecaster's best judgement at the time.\n\nThere is a second effect and it is less discussed. An audit needs a vocabulary, and the vocabulary arrives before the phenomenon does. Once an organisation has a category for 'supply disruption', the events that fit the category are noticed, recorded and reviewed, and the events that do not fit are recorded as something else or not at all. Ten years later the record shows a rise in supply disruptions and a fall in everything else, and the rise is partly a rise in the word. Forecasters trained on that record will predict the phenomenon the organisation can see.\n\nNone of this is a case for leaving forecasts unaudited. An unaudited forecast is a number nobody has any reason to improve. The point is that an audit is not a neutral instrument laid over a practice: it is itself a practice, with its own incentives and its own categories, and it will produce the behaviour it rewards. The design question is therefore not whether to audit but what the audit makes visible -- and, in particular, whether it rewards the range or only the point.",
+      "options": [
+        "forecasts should not be audited, because audits cause distortion.",
+        "an audit shapes the practice it measures, for good and for ill.",
+        "forecasters are dishonest when their reputations are at stake.",
+        "wide ranges are always more useful than single point estimates."
+      ],
+      "answer": 1,
+      "explanation": "The closing paragraph states it directly: an audit 'is itself a practice, with its own incentives and its own categories, and it will produce the behaviour it rewards'. The passage explicitly refuses “forecasts should not be audited ...” option -- 'None of this is a case for leaving forecasts unaudited' -- and explicitly denies the third, 'not a story about dishonest people'. “Wide ranges are always more useful than single ...” is never claimed: the range is discussed as what the audit fails to reward, not as a rule about usefulness.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The last paragraph of an argument usually contains the thesis in its strongest form. The concession sentence before it rules out the all-or-nothing options.",
+      "trap": "Two full paragraphs of criticism make the option that rejects audits outright feel like the author's conclusion.",
+      "section": "VARC"
+    },
+    "ind9-varc-08": {
+      "id": "ind9-varc-08",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The 'second effect' differs from the first in that it",
+      "passage": "Every forecasting failure produces the same demand: the forecast should have been audited. The demand is reasonable and, in an important sense, it is self-defeating. Auditing a forecast changes the forecast, and it does not always change it for the better.\n\nConsider what an audit rewards. A forecaster whose range is wide is rarely embarrassed; a forecaster whose point estimate is wrong is embarrassed publicly, on a specific date, in a document other people have read. The incentive is therefore to publish a single number that is defensible rather than an honest range, because a wide range protects the forecaster's reputation and a narrow one advances their career. The audit, installed to punish error, ends up rewarding the appearance of precision. This is well documented and it is not a story about dishonest people. It is a story about what the audit measures, which is the estimate, and what it cannot measure, which is whether the estimate was the forecaster's best judgement at the time.\n\nThere is a second effect and it is less discussed. An audit needs a vocabulary, and the vocabulary arrives before the phenomenon does. Once an organisation has a category for 'supply disruption', the events that fit the category are noticed, recorded and reviewed, and the events that do not fit are recorded as something else or not at all. Ten years later the record shows a rise in supply disruptions and a fall in everything else, and the rise is partly a rise in the word. Forecasters trained on that record will predict the phenomenon the organisation can see.\n\nNone of this is a case for leaving forecasts unaudited. An unaudited forecast is a number nobody has any reason to improve. The point is that an audit is not a neutral instrument laid over a practice: it is itself a practice, with its own incentives and its own categories, and it will produce the behaviour it rewards. The design question is therefore not whether to audit but what the audit makes visible -- and, in particular, whether it rewards the range or only the point.",
+      "options": [
+        "is easier to document than the incentive to appear precise.",
+        "can be corrected by widening the vocabulary of the audit.",
+        "operates on the record rather than on the forecaster's incentives.",
+        "affects only organisations large enough to keep records."
+      ],
+      "answer": 2,
+      "explanation": "The first effect is about what the audit rewards in a person -- a defensible number rather than an honest range. “Affects only organisations large enough to keep ...” is about what the audit does to the organisation's record through its categories: events that fit are counted, others are 'recorded as something else or not at all'. The passage says “affects only organisations large enough to keep ...” is 'less discussed', which rules out calling it easier to document, and it identifies the vocabulary as the cause, not the cure.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The paragraph opens by naming the subject: the audit's vocabulary. Follow that noun, not the general theme of the passage.",
+      "trap": "Both effects are called distortions, which makes an option about size or resources feel like the distinction being drawn.",
+      "section": "VARC"
+    },
+    "ind9-varc-09": {
+      "id": "ind9-varc-09",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "'The rise is partly a rise in the word' means that",
+      "passage": "Every forecasting failure produces the same demand: the forecast should have been audited. The demand is reasonable and, in an important sense, it is self-defeating. Auditing a forecast changes the forecast, and it does not always change it for the better.\n\nConsider what an audit rewards. A forecaster whose range is wide is rarely embarrassed; a forecaster whose point estimate is wrong is embarrassed publicly, on a specific date, in a document other people have read. The incentive is therefore to publish a single number that is defensible rather than an honest range, because a wide range protects the forecaster's reputation and a narrow one advances their career. The audit, installed to punish error, ends up rewarding the appearance of precision. This is well documented and it is not a story about dishonest people. It is a story about what the audit measures, which is the estimate, and what it cannot measure, which is whether the estimate was the forecaster's best judgement at the time.\n\nThere is a second effect and it is less discussed. An audit needs a vocabulary, and the vocabulary arrives before the phenomenon does. Once an organisation has a category for 'supply disruption', the events that fit the category are noticed, recorded and reviewed, and the events that do not fit are recorded as something else or not at all. Ten years later the record shows a rise in supply disruptions and a fall in everything else, and the rise is partly a rise in the word. Forecasters trained on that record will predict the phenomenon the organisation can see.\n\nNone of this is a case for leaving forecasts unaudited. An unaudited forecast is a number nobody has any reason to improve. The point is that an audit is not a neutral instrument laid over a practice: it is itself a practice, with its own incentives and its own categories, and it will produce the behaviour it rewards. The design question is therefore not whether to audit but what the audit makes visible -- and, in particular, whether it rewards the range or only the point.",
+      "options": [
+        "organisations exaggerate disruption in order to justify their budgets.",
+        "the same events were recorded more carefully in later years.",
+        "the vocabulary of disruption was invented to disguise a real increase.",
+        "part of the recorded increase reflects what came to be recorded."
+      ],
+      "answer": 3,
+      "explanation": "The sentence follows the account of categories: events fitting the category are noticed and recorded, others are 'recorded as something else or not at all'. The rise in the record is therefore partly a change in recording rather than in the world. Nothing is said about disguise or budgets, and 'recorded more carefully' is not the same as 'recorded under a new heading'.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Read the sentence as the summary of the mechanism just described: a category arrives, then the counts change.",
+      "trap": "'Partly' invites a conspiracy reading, but the passage has just said the process is not about dishonest people.",
+      "section": "VARC"
+    },
+    "ind9-varc-10": {
+      "id": "ind9-varc-10",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The author would most likely agree that an audit which rewards only the point estimate",
+      "passage": "Every forecasting failure produces the same demand: the forecast should have been audited. The demand is reasonable and, in an important sense, it is self-defeating. Auditing a forecast changes the forecast, and it does not always change it for the better.\n\nConsider what an audit rewards. A forecaster whose range is wide is rarely embarrassed; a forecaster whose point estimate is wrong is embarrassed publicly, on a specific date, in a document other people have read. The incentive is therefore to publish a single number that is defensible rather than an honest range, because a wide range protects the forecaster's reputation and a narrow one advances their career. The audit, installed to punish error, ends up rewarding the appearance of precision. This is well documented and it is not a story about dishonest people. It is a story about what the audit measures, which is the estimate, and what it cannot measure, which is whether the estimate was the forecaster's best judgement at the time.\n\nThere is a second effect and it is less discussed. An audit needs a vocabulary, and the vocabulary arrives before the phenomenon does. Once an organisation has a category for 'supply disruption', the events that fit the category are noticed, recorded and reviewed, and the events that do not fit are recorded as something else or not at all. Ten years later the record shows a rise in supply disruptions and a fall in everything else, and the rise is partly a rise in the word. Forecasters trained on that record will predict the phenomenon the organisation can see.\n\nNone of this is a case for leaving forecasts unaudited. An unaudited forecast is a number nobody has any reason to improve. The point is that an audit is not a neutral instrument laid over a practice: it is itself a practice, with its own incentives and its own categories, and it will produce the behaviour it rewards. The design question is therefore not whether to audit but what the audit makes visible -- and, in particular, whether it rewards the range or only the point.",
+      "options": [
+        "is better than no audit at all, but rewards the wrong thing.",
+        "should be abandoned in favour of unaudited judgement.",
+        "is the only workable option when ranges are hard to define.",
+        "corrects itself once forecasters understand the incentives."
+      ],
+      "answer": 0,
+      "explanation": "The passage says an unaudited forecast 'is a number nobody has any reason to improve', which ranks auditing above none, and then says the design question is 'whether it rewards the range or only the point', which makes rewarding only the point the defect. “Should be abandoned in favour of unaudited judgement” is the position the passage refuses. The third and “corrects itself once forecasters understand the ...” are never suggested.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Find the sentence that ranks the alternatives explicitly. The concession about unaudited forecasts settles the comparison.",
+      "trap": "The audit is criticised for two paragraphs, so the option that keeps the audit while naming a fault is easy to skip over.",
+      "section": "VARC"
+    },
+    "ind9-varc-11": {
+      "id": "ind9-varc-11",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "Which statement about the forecaster is supported by the passage?",
+      "passage": "Every forecasting failure produces the same demand: the forecast should have been audited. The demand is reasonable and, in an important sense, it is self-defeating. Auditing a forecast changes the forecast, and it does not always change it for the better.\n\nConsider what an audit rewards. A forecaster whose range is wide is rarely embarrassed; a forecaster whose point estimate is wrong is embarrassed publicly, on a specific date, in a document other people have read. The incentive is therefore to publish a single number that is defensible rather than an honest range, because a wide range protects the forecaster's reputation and a narrow one advances their career. The audit, installed to punish error, ends up rewarding the appearance of precision. This is well documented and it is not a story about dishonest people. It is a story about what the audit measures, which is the estimate, and what it cannot measure, which is whether the estimate was the forecaster's best judgement at the time.\n\nThere is a second effect and it is less discussed. An audit needs a vocabulary, and the vocabulary arrives before the phenomenon does. Once an organisation has a category for 'supply disruption', the events that fit the category are noticed, recorded and reviewed, and the events that do not fit are recorded as something else or not at all. Ten years later the record shows a rise in supply disruptions and a fall in everything else, and the rise is partly a rise in the word. Forecasters trained on that record will predict the phenomenon the organisation can see.\n\nNone of this is a case for leaving forecasts unaudited. An unaudited forecast is a number nobody has any reason to improve. The point is that an audit is not a neutral instrument laid over a practice: it is itself a practice, with its own incentives and its own categories, and it will produce the behaviour it rewards. The design question is therefore not whether to audit but what the audit makes visible -- and, in particular, whether it rewards the range or only the point.",
+      "options": [
+        "Forecasters are trained to avoid the organisation's categories.",
+        "Forecasters publish narrow estimates because narrowness is rewarded.",
+        "Forecasters prefer wide ranges because wide ranges are more accurate.",
+        "Forecasters are unaware of the incentives the audit creates."
+      ],
+      "answer": 1,
+      "explanation": "The passage says a wide range protects reputation while a narrow one 'advances their career', and the incentive is 'to publish a single number that is defensible rather than an honest range'. It does not say forecasters believe narrow ranges are accurate, does not claim ignorance -- indeed it calls the effect 'well documented' -- and says forecasters are trained ON the organisation's record, not away from its categories.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Match the direction of the incentive as stated: narrow protects the career, wide protects the reputation.",
+      "trap": "The sentence about wide ranges protecting reputation pulls attention to the wide range, and the answer is about the narrow one.",
+      "section": "VARC"
+    },
+    "ind9-varc-12": {
+      "id": "ind9-varc-12",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The passage's tone towards forecasters is",
+      "passage": "Every forecasting failure produces the same demand: the forecast should have been audited. The demand is reasonable and, in an important sense, it is self-defeating. Auditing a forecast changes the forecast, and it does not always change it for the better.\n\nConsider what an audit rewards. A forecaster whose range is wide is rarely embarrassed; a forecaster whose point estimate is wrong is embarrassed publicly, on a specific date, in a document other people have read. The incentive is therefore to publish a single number that is defensible rather than an honest range, because a wide range protects the forecaster's reputation and a narrow one advances their career. The audit, installed to punish error, ends up rewarding the appearance of precision. This is well documented and it is not a story about dishonest people. It is a story about what the audit measures, which is the estimate, and what it cannot measure, which is whether the estimate was the forecaster's best judgement at the time.\n\nThere is a second effect and it is less discussed. An audit needs a vocabulary, and the vocabulary arrives before the phenomenon does. Once an organisation has a category for 'supply disruption', the events that fit the category are noticed, recorded and reviewed, and the events that do not fit are recorded as something else or not at all. Ten years later the record shows a rise in supply disruptions and a fall in everything else, and the rise is partly a rise in the word. Forecasters trained on that record will predict the phenomenon the organisation can see.\n\nNone of this is a case for leaving forecasts unaudited. An unaudited forecast is a number nobody has any reason to improve. The point is that an audit is not a neutral instrument laid over a practice: it is itself a practice, with its own incentives and its own categories, and it will produce the behaviour it rewards. The design question is therefore not whether to audit but what the audit makes visible -- and, in particular, whether it rewards the range or only the point.",
+      "options": [
+        "defensive of the profession.",
+        "detached to the point of irony.",
+        "explanatory rather than accusatory.",
+        "openly contemptuous."
+      ],
+      "answer": 2,
+      "explanation": "The author twice refuses the accusation: 'it is not a story about dishonest people', and the effect is 'well documented'. The interest is in the mechanism -- what the audit measures and cannot measure -- which is explanation rather than blame. Nothing is said in defence of forecasters as a group, and the tone carries no irony.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Two explicit disclaimers of bad faith set the tone. Find them before choosing between the sharper labels.",
+      "trap": "'Embarrassed publicly' and 'advances their career' sound like criticism, but the passage is describing an incentive, not a character.",
+      "section": "VARC"
+    },
+    "ind9-varc-13": {
+      "id": "ind9-varc-13",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Easy",
+      "prompt": "The committee was asked to ______ the proposal until the costings were independently checked.",
+      "options": [
+        "hold out",
+        "hold down",
+        "hold off",
+        "hold over"
+      ],
+      "answer": 3,
+      "explanation": "To hold something over is to postpone it to a later occasion, which is what awaiting checked costings requires. To hold out is to resist or to last; to hold down is to keep a job or to suppress; to hold off is to delay an action oneself, not to defer a proposal before a body.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "The object is the proposal, and the reason is a future event. Find the particle that means 'to a later time' with an object.",
+      "trap": "Hold off also means delay, but it is intransitive: one holds off, one does not hold a proposal off in this construction.",
+      "section": "VARC"
+    },
+    "ind9-varc-14": {
+      "id": "ind9-varc-14",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Moderate",
+      "prompt": "The inspector's report ______ several safety failures that the plant had known about for years.",
+      "options": [
+        "brought out",
+        "brought up",
+        "brought about",
+        "brought round"
+      ],
+      "answer": 0,
+      "explanation": "To bring out is to make evident or to reveal, which is what a report does to failures already known internally. To bring up is to raise a subject in conversation or to rear a child; to bring about is to cause; to bring round is to persuade or to restore to consciousness.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "The failures already existed and were hidden. The verb must mean 'reveal', not 'cause'.",
+      "trap": "Bring about is close in sound and is the commonest confusion, but it means to cause something, and the failures were not caused by the report.",
+      "section": "VARC"
+    },
+    "ind9-varc-15": {
+      "id": "ind9-varc-15",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Easy",
+      "prompt": "Rather than settle the matter, the second study only ______ the disagreement among the researchers.",
+      "options": [
+        "drew down",
+        "drew out",
+        "drew up",
+        "drew on"
+      ],
+      "answer": 1,
+      "explanation": "To draw out is to prolong or cause to continue, and here it extends a disagreement that the study might have settled. To draw up is to compose a document or to arrive; to draw on is to use as a resource; to draw down is to use up a reserve.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "The contrast is with 'settle'. The verb must mean 'prolong'.",
+      "trap": "Draw up is the most familiar of the four in academic prose, and it means compose or come to a halt, neither of which fits a disagreement.",
+      "section": "VARC"
+    },
+    "ind9-varc-16": {
+      "id": "ind9-varc-16",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Moderate",
+      "prompt": "The finance ministry's assurance that spending was under control was, in the committee's view, ______: the same figures had been revised twice that year.",
+      "options": [
+        "a finger in the pie",
+        "a leap in the dark",
+        "cold comfort",
+        "a shot across the bows"
+      ],
+      "answer": 2,
+      "explanation": "Cold comfort is an assurance that gives little or no consolation, which fits an assurance undercut by two revisions. A leap in the dark is an action taken without knowing the outcome; a shot across the bows is a warning to an opponent; a finger in the pie is an unwelcome involvement.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "The colon supplies the reason, and the reason is that the figures kept changing. Match the idiom to 'unconvincing consolation'.",
+      "trap": "A shot across the bows is also a negative judgement and is used in political reporting, but it describes a warning issued, not a reassurance received.",
+      "section": "VARC"
+    },
+    "ind9-varc-17": {
+      "id": "ind9-varc-17",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "prompt": "For the first year the scheme ran ______, and the second year's figures could not be compared with the first.",
+      "options": [
+        "in fits and starts",
+        "at a stretch",
+        "against the grain",
+        "by fits and starts"
+      ],
+      "answer": 3,
+      "explanation": "By fits and starts means intermittently and unevenly, which explains why the two years cannot be compared. Against the grain is against one's inclination; at a stretch means continuously, the opposite of the sentence's meaning.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "The consequence is that the years are not comparable, which requires an idiom about unevenness, not about reluctance.",
+      "trap": "In fits and starts is the same idiom written with the wrong preposition and is offered to catch a candidate who recognises the phrase but not its form.",
+      "section": "VARC"
+    },
+    "ind9-varc-18": {
+      "id": "ind9-varc-18",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Moderate",
+      "prompt": "The chair allowed the discussion to run on, ______, until the room had emptied of everyone except the two speakers.",
+      "options": [
+        "to no purpose",
+        "in the long run",
+        "on the cards",
+        "at a stretch"
+      ],
+      "answer": 0,
+      "explanation": "To no purpose means with no useful result, and the clause after it supplies the result: the discussion outlasted its audience. At a stretch means continuously; in the long run means eventually; on the cards means likely.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "The trailing clause states the outcome, and the outcome is futility. The idiom must match that, not the duration.",
+      "trap": "At a stretch is about duration and the sentence is about a long discussion, which is exactly the wrong match.",
+      "section": "VARC"
+    },
+    "ind9-varc-19": {
+      "id": "ind9-varc-19",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Moderate",
+      "prompt": "The firm had published a quality metric for eleven years, and for eleven years it improved. In the twelfth year the metric was redefined to exclude rework, and it improved faster than the manufacturing had. The improvement was real as a number and empty as a claim: ______",
+      "options": [
+        "rework had always been excluded from the published figure.",
+        "the measure had been allowed to drift away from the thing it measured.",
+        "the firm's manufacturing had genuinely become more reliable.",
+        "the metric had never been published to begin with."
+      ],
+      "answer": 1,
+      "explanation": "The evidence is a number improving faster than the work, which happens when the measure and the thing measured come apart. “The firm's manufacturing had genuinely become more ...” contradicts the paragraph's point that the improvement was empty. “The metric had never been published to begin with” contradicts the first clause. “Rework had always been excluded from the published ...” contradicts the twelfth year's redefinition.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The blank must explain why the improvement was empty. Match it to the redefinition, not to manufacturing.",
+      "trap": "The first sentence's long record of improvement pulls towards an answer that credits the manufacturing.",
+      "section": "VARC"
+    },
+    "ind9-varc-20": {
+      "id": "ind9-varc-20",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Moderate",
+      "prompt": "Every archive is a series of decisions about what to keep, and every decision about what to keep is also a decision about what to lose. This is not a scandal. It is simply what it means to keep anything at all. The scandal begins when ______",
+      "options": [
+        "historians prefer written records to oral testimony.",
+        "the decisions are documented and the archive is read as partial.",
+        "the decisions are forgotten and the archive is read as a complete record.",
+        "archives keep too much material to be catalogued properly."
+      ],
+      "answer": 2,
+      "explanation": "The paragraph distinguishes the ordinary condition from the scandal, and the ordinary condition is that loss is inherent and known. The scandal must therefore be the loss becoming invisible: the archive read as complete. “The decisions are documented and the archive is ...” option describes the opposite case, which the paragraph treats as the remedy rather than the problem.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The paragraph sets up a contrast between 'not a scandal' and 'the scandal'. The blank must invert the first half.",
+      "trap": "The fourth option describes good practice, so it reads as a sensible ending to a paragraph about archives.",
+      "section": "VARC"
+    },
+    "ind9-varc-21": {
+      "id": "ind9-varc-21",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "The lecture was advertised as an introduction, and it was one, in the sense that it introduced every question in the field and answered none of them. Two hours later the audience had a map and no territory. ______",
+      "options": [
+        "The field is too large to be introduced in two hours.",
+        "The audience had expected a longer lecture.",
+        "The lecturer had answered more questions than advertised.",
+        "An introduction can be complete without being useful."
+      ],
+      "answer": 3,
+      "explanation": "The paragraph's evidence is a map without territory: coverage without substance. The conclusion must be about that gap rather than about the field's size or the audience's expectations, and “The lecturer had answered more questions than ...” contradicts the sentence before it.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The metaphor does the work: a map is complete and useless for crossing ground. Match the abstraction to the metaphor.",
+      "trap": "The size of the field is a plausible reason and it is not what the metaphor claims.",
+      "section": "VARC"
+    },
+    "ind9-varc-22": {
+      "id": "ind9-varc-22",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "The new procedure was faster, cheaper and less accurate, and it was adopted anyway. The committee that adopted it was not careless; it had been asked to report on speed and cost. ______",
+      "options": [
+        "It had been asked the question its procedure was built to answer.",
+        "It had failed to consider accuracy at all.",
+        "It had been instructed to improve accuracy as well.",
+        "It had no authority over the procedure it adopted."
+      ],
+      "answer": 0,
+      "explanation": "The paragraph's point is that the committee measured what it was asked to measure, so the procedure answered the question put to it. Saying it 'failed to consider' accuracy reintroduces the charge of carelessness the previous sentence denies, and the third and fourth options are contradicted by the sentence before the blank.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The previous sentence says the committee was not careless and names what it was asked for. The blank must complete that, not reverse it.",
+      "trap": "'Less accurate' in the first sentence pulls towards blaming the committee for ignoring accuracy.",
+      "section": "VARC"
+    },
+    "ind9-varc-23": {
+      "id": "ind9-varc-23",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "Neither the registrar nor the two deans was willing to sign the minutes, although both of them had approved the agenda.",
+      "options": [
+        "Neither the registrar nor the two deans were willing signing the minutes",
+        "Neither the registrar nor the two deans were willing to sign the minutes",
+        "Neither the registrar nor the two deans was willing to sign the minute",
+        "Neither the registrar or the two deans was willing to sign the minutes"
+      ],
+      "answer": 1,
+      "explanation": "With 'neither ... nor', the verb agrees with the nearer subject, which is 'the two deans' and is plural, so 'were' is required. “Neither the registrar nor the two deans was willing ...” option leaves the agreement error in place and introduces one in 'minute'. The third breaks the 'neither ... nor' pair. “Neither the registrar nor the two deans were ...” keeps 'willing signing', which is not an English construction.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Find the nearer subject to the verb. With neither ... nor, that is the one that governs.",
+      "trap": "The sentence's original 'was' sounds formal and careful, which many candidates read as correct.",
+      "section": "VARC"
+    },
+    "ind9-varc-24": {
+      "id": "ind9-varc-24",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "Having been asked to review the manuscript twice, the editor's decision to return it was, the author felt, unjustified.",
+      "options": [
+        "it was the editor's decision to return it that the author felt unjustified",
+        "the editor's decision to return it was, the author felt, unjustified",
+        "the author felt that the editor's decision to return it was unjustified",
+        "the editor decided to return it, the author felt, unjustifiably"
+      ],
+      "answer": 2,
+      "explanation": "The opening participle has no subject of its own: the sentence says the editor's decision had been asked to review the manuscript. “The author felt that the editor's decision to ...” option makes the author, who was asked, the subject of the main clause. The third leaves the participle dangling and changes the meaning to unjustifiable conduct. The fourth leaves the participle dangling and produces an incomplete comparison.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "A fronted participle must be performed by the subject of the main clause. Ask who was asked to review.",
+      "trap": "The original sentence is grammatical in appearance and long, which makes the dangling participle easy to miss.",
+      "section": "VARC"
+    },
+    "ind9-varc-25": {
+      "id": "ind9-varc-25",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "The committee recommended that the report is circulated before the next meeting and that the members are given a week to respond.",
+      "options": [
+        "that the report is circulated before the next meeting and the members be given a week",
+        "that the report was circulated before the next meeting and the members are given a week",
+        "that the report should be circulated before the next meeting and the members are given a week",
+        "that the report be circulated before the next meeting and that the members be given a week"
+      ],
+      "answer": 3,
+      "explanation": "After 'recommended that', English takes the subjunctive: 'be circulated' and 'be given'. “That the report is circulated before the next ...” option drops 'that' before the second clause and mixes moods. The third shifts to past tense for a future action. The fourth mixes 'should be' with 'are given' in the same construction.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Verbs of recommendation, demand and proposal take the base form in the that-clause. Look for the pair of clauses and make both match.",
+      "trap": "'Should be circulated' is acceptable British usage, so the fourth option looks right until you reach its second clause.",
+      "section": "VARC"
+    },
+    "ind9-varc-26": {
+      "id": "ind9-varc-26",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "The number of applications received this year are more than twice the number that was received in the year before the fee was introduced.",
+      "options": [
+        "The number of applications received this year is more than twice the number",
+        "The number of applications received this year are more than double the number",
+        "A number of applications received this year are more than twice the number",
+        "The number of applications received this year is more than twice as many as the number"
+      ],
+      "answer": 0,
+      "explanation": "'The number' is singular and takes a singular verb, so 'is'. “The number of applications received this year are ...” repeats the agreement error. The third changes the subject to 'a number', which is plural but means several rather than a quantity, altering the sense. The fourth mixes the 'twice the number' and 'twice as many as' constructions.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "'The number' is one figure, so it is singular. 'A number of' means several and is plural; the article decides the verb.",
+      "trap": "The intervening phrase 'of applications received this year' makes a plural verb feel natural.",
+      "section": "VARC"
+    },
+    "ind9-varc-27": {
+      "id": "ind9-varc-27",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "Although the two studies were conducted independently, each of them reached conclusions that were more pessimistic than the other.",
+      "options": [
+        "conclusions that were more pessimistic than the other had concluded",
+        "conclusions that were more pessimistic than the other's",
+        "conclusions that were more pessimistic than each other",
+        "conclusions more pessimistic than one another were"
+      ],
+      "answer": 1,
+      "explanation": "Two things are compared, so the comparison needs a possessive to stand for the other study's conclusions: 'than the other's'. “Conclusions that were more pessimistic than each ...” option compares a set of conclusions with each other, which is not a comparison between the studies. “Conclusions more pessimistic than one another were” is ungrammatical in its closing words. The fourth adds a verb that has no object.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "When a comparison is elliptical, check that the missing noun can be recovered. Here it is 'conclusions', so the pronoun must be possessive.",
+      "trap": "'Than the other' sounds complete, and the missing possessive is one character.",
+      "section": "VARC"
+    },
+    "ind9-varc-28": {
+      "id": "ind9-varc-28",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The report was ______ in its conclusions and ______ in its evidence: it asserted a great deal and demonstrated almost nothing.",
+      "options": [
+        "vague ... copious",
+        "tentative ... sparse",
+        "emphatic ... thin",
+        "cautious ... abundant"
+      ],
+      "answer": 2,
+      "explanation": "The colon supplies the test: much assertion, little demonstration. That requires a strong first word and a weak second. “Cautious ... abundant” reverses it; the third pairs vagueness with abundance, which removes the contrast; the fourth makes both halves weak, so there is no assertion to speak of.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The colon after the second blank restates the pair. 'Asserted a great deal' fixes the first word and 'demonstrated almost nothing' the second.",
+      "trap": "The fourth option sounds suitably critical and loses the contrast the sentence is built on.",
+      "section": "VARC"
+    },
+    "ind9-varc-29": {
+      "id": "ind9-varc-29",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "Far from being ______, the new evidence was so ______ that the original hypothesis had to be abandoned altogether.",
+      "options": [
+        "equivocal ... decisive",
+        "ambiguous ... vague",
+        "conclusive ... unequivocal",
+        "decisive ... equivocal"
+      ],
+      "answer": 3,
+      "explanation": "'Far from being X' sets X against what follows. The hypothesis had to be abandoned, which requires decisive evidence, so the evidence cannot have been decisive in the first blank; the second blank must then say the evidence settled the matter. Only “decisive ... equivocal” keeps that contrast: not decisive, but unambiguous enough to force abandonment.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'Far from being' inverts. Whatever the first blank is, the sentence is about its absence.",
+      "trap": "The second option is the pair reversed, and it reads smoothly if the inversion is missed.",
+      "section": "VARC"
+    },
+    "ind9-varc-30": {
+      "id": "ind9-varc-30",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The council's ______ response to the flooding was criticised not for its speed but for its ______: help arrived within hours and then stopped.",
+      "options": [
+        "prompt ... brevity",
+        "sluggish ... haste",
+        "prompt ... generosity",
+        "delayed ... duration"
+      ],
+      "answer": 0,
+      "explanation": "'Not for its speed' concedes that the response was fast, and 'help arrived within hours and then stopped' explains the complaint, which is that it did not last. “Sluggish ... haste” contradicts the concession; “prompt ... generosity” contradicts the second clause; “delayed ... duration” contradicts both.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'Not for X but for Y' tells you the first blank must be the good quality being conceded. Speed was conceded, so the first word must mean fast.",
+      "trap": "The response is being criticised, which makes a negative first word feel consistent with the sentence.",
+      "section": "VARC"
+    },
+    "ind9-varc-31": {
+      "id": "ind9-varc-31",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "Although the two explanations are ______, they are not ______: one accounts for the pattern and the other accounts for the timing.",
+      "options": [
+        "similar ... distinct",
+        "compatible ... interchangeable",
+        "identical ... compatible",
+        "contradictory ... coherent"
+      ],
+      "answer": 1,
+      "explanation": "The clause after the colon says each explanation answers a different question, so they can both be right without being substitutes for one another. “Identical ... compatible” reverses the relation; the third says they cannot both be held, which the second clause denies; the fourth ends on 'distinct' while the clause is about a shared role.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Two explanations covering different questions are compatible but not swappable. 'Not Y' after 'although X' names the lesser relation.",
+      "trap": "The second option reads as a tidy contrast and inverts which of the two terms the sentence denies.",
+      "section": "VARC"
+    },
+    "ind9-varc-32": {
+      "id": "ind9-varc-32",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The committee's findings were ______ rather than ______: they described the pattern in the data without saying what had caused it.",
+      "options": [
+        "speculative ... cautious",
+        "detailed ... thorough",
+        "descriptive ... explanatory",
+        "explanatory ... descriptive"
+      ],
+      "answer": 2,
+      "explanation": "The clause after the colon defines the pair: a pattern described, no cause named. That is descriptive without being explanatory. “Explanatory ... descriptive” reverses it; the third and fourth do not correspond to the contrast at all.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The colon defines both blanks. 'Described without saying what caused' is the definition of descriptive rather than explanatory.",
+      "trap": "The reversed pair reads naturally to anyone who expects 'rather than' to rank the second term lower.",
+      "section": "VARC"
+    },
+    "ind9-varc-33": {
+      "id": "ind9-varc-33",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The scheme was ______ in design and ______ in execution, which is why it has been studied and never copied.",
+      "options": [
+        "clumsy ... elegant",
+        "simple ... plain",
+        "complex ... intricate",
+        "elegant ... clumsy"
+      ],
+      "answer": 3,
+      "explanation": "Being studied and never copied requires a good design and a poor record of delivery. “Clumsy ... elegant” reverses the pair; “simple ... plain” gives two neutral words with no contrast; “complex ... intricate” gives two words of the same kind.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'Studied and never copied' is the verdict, and it needs one good half and one bad. Match the order to design first.",
+      "trap": "The reversed pair is grammatical and removes the reason the scheme was studied.",
+      "section": "VARC"
+    },
+    "ind9-varc-34": {
+      "id": "ind9-varc-34",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The lecture was ______ enough to hold the room and ______ enough to be worth holding: it raised the question it could not answer.",
+      "options": [
+        "provocative ... unresolved",
+        "tedious ... settled",
+        "provocative ... conclusive",
+        "settled ... provocative"
+      ],
+      "answer": 0,
+      "explanation": "'Raised the question it could not answer' supplies both halves: it provoked interest and it stayed open. “Tedious ... settled” contradicts holding a room; “provocative ... conclusive” contradicts the unanswered question; “settled ... provocative” reverses the order.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The final clause defines both blanks at once. Interest plus openness is the pair, in that order.",
+      "trap": "'Conclusive' sounds like praise and is the opposite of the last clause.",
+      "section": "VARC"
+    },
+    "ind9-varc-35": {
+      "id": "ind9-varc-35",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. Objectivity, in this setting, means that the number reads the same for everyone who sees it.\n2. Organisations adopt a number because a number settles an argument.\n3. What it does not mean is that the number measured the right thing.\n4. The measure is then defended on the ground that it is objective.\n5. That is a real virtue, and it is a narrower one than it sounds.",
+      "answerText": "24513",
+      "explanation": "Sentence 2 gives the reason a number is adopted and 4 gives the further defence offered for it, so 2 leads into 4. Sentence 5 comments on that virtue and 1 defines the term 5 depends on, so 5 leads into 1. Sentence 3 completes the definition with what objectivity does not mean and closes. The order is 2-4-5-1-3.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Reason, defence, comment on the defence, the definition the comment needs, the limit of that definition.",
+      "trap": "Opening with the definition, because definitions read like openings; this one defines a term the paragraph has not yet used.",
+      "section": "VARC"
+    },
+    "ind9-varc-36": {
+      "id": "ind9-varc-36",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. The result is a town that is cheap to govern and expensive to live in.\n2. The cheapness is collected every year; the expense is paid by whoever lives there.\n3. Every decision about a street fixes some future cost.\n4. A drainage channel dug in one decade sets the flood risk for the next three.\n5. So the incentives at the planning stage point towards exactly the wrong things.",
+      "answerText": "34125",
+      "explanation": "Sentence 3 states the general claim and 4 is its concrete instance, so 3 leads into 4. Sentence 1 names the outcome and 2 explains it by contrasting who bears each cost, so 1 leads into 2. Sentence 5 draws the inference and closes. The order is 3-4-1-2-5.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "General claim, instance, outcome, explanation of the outcome, inference.",
+      "trap": "Opening with the outcome, which is self-contained; it cannot come before the claim it is an outcome of.",
+      "section": "VARC"
+    },
+    "ind9-varc-37": {
+      "id": "ind9-varc-37",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. A forecast that is never checked is a guess with a date on it.\n2. This is not an argument for leaving forecasts unchecked.\n3. Checking it, however, changes what gets forecast.\n4. It is an argument for checking the process rather than the number.\n5. The forecaster learns which errors are visible and avoids those.",
+      "answerText": "13524",
+      "explanation": "Sentence 1 makes the case for checking and 3 concedes the complication, so 1 leads into 3. Sentence 5 explains the mechanism of that complication and therefore follows 3. Sentence 2 marks the turn away from the concession and 4 completes it, so 2 leads into 4 and the pair closes. The order is 1-3-5-2-4.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Claim, concession, mechanism of the concession, pivot, conclusion. The pivot announces a conclusion that has to follow it.",
+      "trap": "Putting the pivot immediately after the concession, because both begin with a turn; the mechanism sentence belongs between them.",
+      "section": "VARC"
+    },
+    "ind9-varc-38": {
+      "id": "ind9-varc-38",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. An archive is described by its finding aid rather than by its holdings.\n2. What is listed becomes researchable, and what is not listed becomes a footnote in someone else's book.\n3. The index is the argument.\n4. They are carried in a document nobody thinks of as political.\n5. That is why the politics of an archive are usually invisible.",
+      "answerText": "13254",
+      "explanation": "Sentence 1 states the claim and 3 compresses it, so 1 leads into 3. Sentence 2 gives the consequence of the index being the argument and follows 3. Sentence 5 draws the inference about invisibility and 4 names where the politics are carried instead, so 5 leads into 4 and the paragraph closes on the explanation. The order is 1-3-2-5-4.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Claim, compressed claim, consequence, inference, where the thing actually sits.",
+      "trap": "Closing on the inference, because it reads like a summary; the explanation of it is what the paragraph ends on.",
+      "section": "VARC"
+    },
+    "ind9-varc-39": {
+      "id": "ind9-varc-39",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. A protocol selects some of the things a competent practitioner does and makes them mandatory.\n2. So the interesting question is not whether to standardise but who writes the standard.\n3. That selection is a judgement, and it is made before any patient is seen.\n4. Standardisation is usually defended on grounds of safety.\n5. The defence is sound, and it is silent about what gets standardised.",
+      "answerText": "45132",
+      "explanation": "Sentence 4 introduces the defence and 5 concedes and qualifies it, so 4 leads into 5. Sentence 1 states what a protocol is, which 5's silence anticipates, and 3 comments on the selection 1 describes, so 1 leads into 3. Sentence 2 draws the inference and closes. The order is 4-5-1-3-2.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The defence, its limit, the mechanism, the judgement inside the mechanism, the consequence. The concluding inference is announced by 'So'.",
+      "trap": "Closing on the judgement about selection, because it is a strong sentence; it comments on the mechanism and cannot follow the conclusion.",
+      "section": "VARC"
+    },
+    "ind9-varc-40": {
+      "id": "ind9-varc-40",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "When the Historian says the objection is 'less dramatic than it sounds', she means that",
+      "passage": "INTERVIEWER: Your book argues that the archive is not a record of the past. That sounds like the sort of claim a historian makes to annoy other historians.\n\nHISTORIAN: It is less dramatic than it sounds. Nobody believes an archive is complete. What I am objecting to is a subtler habit: treating the absence of a document as evidence about the world rather than evidence about the archive. When a clerk decides that a petition from a tenant is not worth copying into the register, the silence that follows is a decision, and we read it as a fact about tenants.\n\nINTERVIEWER: But historians have always known that records favour the powerful. Is this not just a warning to be careful?\n\nHISTORIAN: Being careful is what happens after the fact. The problem is upstream, in the finding aid. If the register is indexed by the names of property owners, then a researcher who works systematically will find property owners, and their methodology will look rigorous precisely because it is thorough within a boundary nobody wrote down. The thoroughness is not the fault. The fault is that thoroughness feels like completeness.\n\nINTERVIEWER: So the remedy is to index differently.\n\nHISTORIAN: The remedy is to index honestly, which means the index has to say what it excluded. That is administratively unpopular, because an index that admits its boundaries looks unfinished, and an unfinished index does not get funded. So we fund the confident one.\n\nINTERVIEWER: You are describing a problem with no solution.\n\nHISTORIAN: I am describing a problem with an unattractive solution. Those are different, and the difference matters for what a researcher does on Monday morning.",
+      "options": [
+        "the interview has misrepresented her argument.",
+        "the claim is a modest one about how absences are read.",
+        "her book is not as controversial as the Interviewer believes.",
+        "historians already agree that archives are incomplete."
+      ],
+      "answer": 1,
+      "explanation": "She immediately restates the claim at a lower temperature: not that archives are incomplete, which nobody disputes, but that an absence is evidence about the archive rather than about the world. “Historians already agree that archives are ...” is a true statement she makes -- 'Nobody believes an archive is complete' -- but it is her ground for the modest claim, not what 'less dramatic' refers to.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "The sentence after the phrase does the work: she names the habit she is objecting to.",
+      "trap": "'Nobody believes an archive is complete' is a true statement from the transcript that does not answer what the phrase is doing.",
+      "section": "VARC"
+    },
+    "ind9-varc-41": {
+      "id": "ind9-varc-41",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The example of the clerk and the tenant's petition is used to show that",
+      "passage": "INTERVIEWER: Your book argues that the archive is not a record of the past. That sounds like the sort of claim a historian makes to annoy other historians.\n\nHISTORIAN: It is less dramatic than it sounds. Nobody believes an archive is complete. What I am objecting to is a subtler habit: treating the absence of a document as evidence about the world rather than evidence about the archive. When a clerk decides that a petition from a tenant is not worth copying into the register, the silence that follows is a decision, and we read it as a fact about tenants.\n\nINTERVIEWER: But historians have always known that records favour the powerful. Is this not just a warning to be careful?\n\nHISTORIAN: Being careful is what happens after the fact. The problem is upstream, in the finding aid. If the register is indexed by the names of property owners, then a researcher who works systematically will find property owners, and their methodology will look rigorous precisely because it is thorough within a boundary nobody wrote down. The thoroughness is not the fault. The fault is that thoroughness feels like completeness.\n\nINTERVIEWER: So the remedy is to index differently.\n\nHISTORIAN: The remedy is to index honestly, which means the index has to say what it excluded. That is administratively unpopular, because an index that admits its boundaries looks unfinished, and an unfinished index does not get funded. So we fund the confident one.\n\nINTERVIEWER: You are describing a problem with no solution.\n\nHISTORIAN: I am describing a problem with an unattractive solution. Those are different, and the difference matters for what a researcher does on Monday morning.",
+      "options": [
+        "petitions were rarely copied into registers accurately.",
+        "tenants rarely made formal petitions at all.",
+        "a silence in the record can be a decision rather than a fact.",
+        "clerks were hostile to tenants' claims in this period."
+      ],
+      "answer": 2,
+      "explanation": "The sentence ends 'the silence that follows is a decision, and we read it as a fact about tenants'. The clerk's motive is not the subject, and nothing is said about accuracy of copying or about how often tenants petitioned.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Read the clause after the example. It states what the example is evidence for.",
+      "trap": "The clerk's decision sounds like a judgement about clerks, which turns an epistemological point into a social one.",
+      "section": "VARC"
+    },
+    "ind9-varc-42": {
+      "id": "ind9-varc-42",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Historian's response to 'Is this not just a warning to be careful?' is that",
+      "passage": "INTERVIEWER: Your book argues that the archive is not a record of the past. That sounds like the sort of claim a historian makes to annoy other historians.\n\nHISTORIAN: It is less dramatic than it sounds. Nobody believes an archive is complete. What I am objecting to is a subtler habit: treating the absence of a document as evidence about the world rather than evidence about the archive. When a clerk decides that a petition from a tenant is not worth copying into the register, the silence that follows is a decision, and we read it as a fact about tenants.\n\nINTERVIEWER: But historians have always known that records favour the powerful. Is this not just a warning to be careful?\n\nHISTORIAN: Being careful is what happens after the fact. The problem is upstream, in the finding aid. If the register is indexed by the names of property owners, then a researcher who works systematically will find property owners, and their methodology will look rigorous precisely because it is thorough within a boundary nobody wrote down. The thoroughness is not the fault. The fault is that thoroughness feels like completeness.\n\nINTERVIEWER: So the remedy is to index differently.\n\nHISTORIAN: The remedy is to index honestly, which means the index has to say what it excluded. That is administratively unpopular, because an index that admits its boundaries looks unfinished, and an unfinished index does not get funded. So we fund the confident one.\n\nINTERVIEWER: You are describing a problem with no solution.\n\nHISTORIAN: I am describing a problem with an unattractive solution. Those are different, and the difference matters for what a researcher does on Monday morning.",
+      "options": [
+        "carefulness is sufficient if it is applied systematically.",
+        "the Interviewer has misunderstood what a finding aid is.",
+        "historians are not in fact careful enough in practice.",
+        "carefulness comes too late to correct the structure of the finding aid."
+      ],
+      "answer": 3,
+      "explanation": "'Being careful is what happens after the fact' and 'the problem is upstream, in the finding aid' say that caution operates after the researcher has already been directed. She does not claim historians are careless, and she does not say the Interviewer misunderstands the finding aid.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "The first clause after a question is usually the direct answer. 'After the fact' is that answer here.",
+      "trap": "Praising thoroughness ('their methodology will look rigorous') makes the option about carelessness feel like her complaint.",
+      "section": "VARC"
+    },
+    "ind9-varc-43": {
+      "id": "ind9-varc-43",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The claim that 'thoroughness feels like completeness' is doing which work in the argument?",
+      "passage": "INTERVIEWER: Your book argues that the archive is not a record of the past. That sounds like the sort of claim a historian makes to annoy other historians.\n\nHISTORIAN: It is less dramatic than it sounds. Nobody believes an archive is complete. What I am objecting to is a subtler habit: treating the absence of a document as evidence about the world rather than evidence about the archive. When a clerk decides that a petition from a tenant is not worth copying into the register, the silence that follows is a decision, and we read it as a fact about tenants.\n\nINTERVIEWER: But historians have always known that records favour the powerful. Is this not just a warning to be careful?\n\nHISTORIAN: Being careful is what happens after the fact. The problem is upstream, in the finding aid. If the register is indexed by the names of property owners, then a researcher who works systematically will find property owners, and their methodology will look rigorous precisely because it is thorough within a boundary nobody wrote down. The thoroughness is not the fault. The fault is that thoroughness feels like completeness.\n\nINTERVIEWER: So the remedy is to index differently.\n\nHISTORIAN: The remedy is to index honestly, which means the index has to say what it excluded. That is administratively unpopular, because an index that admits its boundaries looks unfinished, and an unfinished index does not get funded. So we fund the confident one.\n\nINTERVIEWER: You are describing a problem with no solution.\n\nHISTORIAN: I am describing a problem with an unattractive solution. Those are different, and the difference matters for what a researcher does on Monday morning.",
+      "options": [
+        "It explains why a bounded search is mistaken for an exhaustive one.",
+        "It shows that thorough researchers reach correct conclusions.",
+        "It argues that completeness is impossible to achieve in practice.",
+        "It criticises researchers who work unsystematically."
+      ],
+      "answer": 0,
+      "explanation": "The preceding sentence says the researcher works 'thoroughly within a boundary nobody wrote down'. The phrase explains how a search confined to an unwritten boundary comes to be experienced as exhaustive. It is not a claim that thoroughness produces correct results, and the Historian says explicitly that 'the thoroughness is not the fault'.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Locate the phrase inside the sentence that introduces the unwritten boundary. The phrase is about a boundary, not about effort.",
+      "trap": "The word 'thoroughness' invites an answer either praising or blaming researchers, and the Historian does neither.",
+      "section": "VARC"
+    },
+    "ind9-varc-44": {
+      "id": "ind9-varc-44",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Hard",
+      "prompt": "The Historian's account of why honest indexing is unpopular rests on",
+      "passage": "INTERVIEWER: Your book argues that the archive is not a record of the past. That sounds like the sort of claim a historian makes to annoy other historians.\n\nHISTORIAN: It is less dramatic than it sounds. Nobody believes an archive is complete. What I am objecting to is a subtler habit: treating the absence of a document as evidence about the world rather than evidence about the archive. When a clerk decides that a petition from a tenant is not worth copying into the register, the silence that follows is a decision, and we read it as a fact about tenants.\n\nINTERVIEWER: But historians have always known that records favour the powerful. Is this not just a warning to be careful?\n\nHISTORIAN: Being careful is what happens after the fact. The problem is upstream, in the finding aid. If the register is indexed by the names of property owners, then a researcher who works systematically will find property owners, and their methodology will look rigorous precisely because it is thorough within a boundary nobody wrote down. The thoroughness is not the fault. The fault is that thoroughness feels like completeness.\n\nINTERVIEWER: So the remedy is to index differently.\n\nHISTORIAN: The remedy is to index honestly, which means the index has to say what it excluded. That is administratively unpopular, because an index that admits its boundaries looks unfinished, and an unfinished index does not get funded. So we fund the confident one.\n\nINTERVIEWER: You are describing a problem with no solution.\n\nHISTORIAN: I am describing a problem with an unattractive solution. Those are different, and the difference matters for what a researcher does on Monday morning.",
+      "options": [
+        "an assumption that researchers prefer confident indexes.",
+        "a claim about how funders read the appearance of incompleteness.",
+        "evidence that tenants objected to being indexed by landlords.",
+        "the view that indexes are usually funded by property owners."
+      ],
+      "answer": 1,
+      "explanation": "The chain is administrative: an index that admits boundaries 'looks unfinished', and 'an unfinished index does not get funded', so 'we fund the confident one'. The claim is about how funders respond to appearance. Nothing is said about researchers' preferences, which is “an assumption that researchers prefer confident ...” option's error, and the second and “the view that indexes are usually funded by ...” are not in the transcript at all.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Follow the causal chain to its last step. The funding decision is where the argument lands.",
+      "trap": "Researchers are discussed earlier in the transcript, so an option about their preferences feels continuous with the argument.",
+      "section": "VARC"
+    },
+    "ind9-varc-45": {
+      "id": "ind9-varc-45",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Hard",
+      "prompt": "The Historian's closing remark about 'Monday morning' is intended to",
+      "passage": "INTERVIEWER: Your book argues that the archive is not a record of the past. That sounds like the sort of claim a historian makes to annoy other historians.\n\nHISTORIAN: It is less dramatic than it sounds. Nobody believes an archive is complete. What I am objecting to is a subtler habit: treating the absence of a document as evidence about the world rather than evidence about the archive. When a clerk decides that a petition from a tenant is not worth copying into the register, the silence that follows is a decision, and we read it as a fact about tenants.\n\nINTERVIEWER: But historians have always known that records favour the powerful. Is this not just a warning to be careful?\n\nHISTORIAN: Being careful is what happens after the fact. The problem is upstream, in the finding aid. If the register is indexed by the names of property owners, then a researcher who works systematically will find property owners, and their methodology will look rigorous precisely because it is thorough within a boundary nobody wrote down. The thoroughness is not the fault. The fault is that thoroughness feels like completeness.\n\nINTERVIEWER: So the remedy is to index differently.\n\nHISTORIAN: The remedy is to index honestly, which means the index has to say what it excluded. That is administratively unpopular, because an index that admits its boundaries looks unfinished, and an unfinished index does not get funded. So we fund the confident one.\n\nINTERVIEWER: You are describing a problem with no solution.\n\nHISTORIAN: I am describing a problem with an unattractive solution. Those are different, and the difference matters for what a researcher does on Monday morning.",
+      "options": [
+        "propose a specific reform to archival practice.",
+        "end the interview on a lighter note than the argument deserved.",
+        "insist that an impractical-sounding problem still guides practice.",
+        "concede that her analysis has no practical consequence."
+      ],
+      "answer": 2,
+      "explanation": "She has just distinguished a problem with no solution from one with an unattractive solution, and the closing line says the difference 'matters for what a researcher does on Monday morning', which claims practical bearing. It is the opposite of a concession of irrelevance, and no specific reform has been proposed beyond honest indexing, which is the interview's earlier subject.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "The last line of a defence usually refuses the criticism just made. The Interviewer said 'no solution'.",
+      "trap": "Conceding difficulty earlier makes a concessive closing feel consistent, when the line is actually a refusal to concede.",
+      "section": "VARC"
+    },
     "int1-mcq-01": {
       "id": "int1-mcq-01",
       "topic": "Arithmetic — Interest (SI & CI)",
@@ -130814,6 +132908,158 @@ window.ORBIT_CONFIG = {
       "blueprint": {
         "qa-sa": "15 short answers across the paper's topics, arithmetic 6, algebra 4, sets & counting 3, geometry 1 and number system 1. Graded 6 Easy, 5 Moderate and 4 Hard.",
         "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (algebra 9, arithmetic 4, geometry 4, number system 3, permutation & combination 2, probability 1, set theory 1 and statistics 1), then the five-question caselet. The caselet is the harder of the two parts here (2/5 hard against 9/25 among the standalone questions), which is the reverse of the real paper and is stated rather than glossed over.",
+        "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
+      }
+    },
+    {
+      "id": "indore-exam-11",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore pattern",
+      "title": "IPMAT Indore Pattern — Exam Mock 09 (above paper standard)",
+      "subtitle": "The seventh paper, and the only one written to be harder than the real exam on purpose. The 2026 block split is unchanged — 15 short answers, 30 MCQs ending in a five-question caselet, 45 verbal — but every stem carries a rule that has to be found before the arithmetic can start, the linked set runs to three questions, thirteen of the forty quant items are two-part, and four verbal blocks argue against the position a candidate is likely to hold. Measured against the 2025 and 2026 papers it runs a median rigor of 9.0 against their 7.8, with a hard share of 32% against their 29%.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "ind9-sa-01",
+            "ind9-sa-02",
+            "ind9-sa-03",
+            "ind9-sa-04",
+            "ind9-sa-05",
+            "ind9-sa-06",
+            "ind9-sa-07",
+            "ind9-sa-08",
+            "ind9-sa-09",
+            "ind9-sa-10",
+            "ind9-sa-11",
+            "ind9-sa-12",
+            "ind9-sa-13",
+            "ind9-sa-14",
+            "ind9-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "ind9-mcq-01",
+            "ind9-mcq-02",
+            "ind9-mcq-03",
+            "ind9-mcq-04",
+            "ind9-mcq-05",
+            "ind9-mcq-06",
+            "ind9-mcq-07",
+            "ind9-mcq-08",
+            "ind9-mcq-09",
+            "ind9-mcq-10",
+            "ind9-mcq-11",
+            "ind9-mcq-12",
+            "ind9-mcq-13",
+            "ind9-mcq-14",
+            "ind9-mcq-15",
+            "ind9-mcq-16",
+            "ind9-mcq-17",
+            "ind9-mcq-18",
+            "ind9-mcq-19",
+            "ind9-mcq-20",
+            "ind9-mcq-21",
+            "ind9-mcq-22",
+            "ind9-mcq-23",
+            "ind9-mcq-24",
+            "ind9-mcq-25",
+            "ind9-mcq-26",
+            "ind9-mcq-27",
+            "ind9-mcq-28",
+            "ind9-mcq-29",
+            "ind9-mcq-30"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "ind9-varc-01",
+            "ind9-varc-02",
+            "ind9-varc-03",
+            "ind9-varc-04",
+            "ind9-varc-05",
+            "ind9-varc-06",
+            "ind9-varc-07",
+            "ind9-varc-08",
+            "ind9-varc-09",
+            "ind9-varc-10",
+            "ind9-varc-11",
+            "ind9-varc-12",
+            "ind9-varc-13",
+            "ind9-varc-14",
+            "ind9-varc-15",
+            "ind9-varc-16",
+            "ind9-varc-17",
+            "ind9-varc-18",
+            "ind9-varc-19",
+            "ind9-varc-20",
+            "ind9-varc-21",
+            "ind9-varc-22",
+            "ind9-varc-23",
+            "ind9-varc-24",
+            "ind9-varc-25",
+            "ind9-varc-26",
+            "ind9-varc-27",
+            "ind9-varc-28",
+            "ind9-varc-29",
+            "ind9-varc-30",
+            "ind9-varc-31",
+            "ind9-varc-32",
+            "ind9-varc-33",
+            "ind9-varc-34",
+            "ind9-varc-35",
+            "ind9-varc-36",
+            "ind9-varc-37",
+            "ind9-varc-38",
+            "ind9-varc-39",
+            "ind9-varc-40",
+            "ind9-varc-41",
+            "ind9-varc-42",
+            "ind9-varc-43",
+            "ind9-varc-44",
+            "ind9-varc-45"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes across three 40-minute sections.",
+        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
+        "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, locked in that order, so you cannot return to a section once you leave it.",
+        "Built to the published paper rather than to a topic list. The 2026-31 admission procedure fixes 90 questions in three 40-minute sections; the block splits come from the post-exam analyses of the 2025 and 2026 papers, and tools/exam_standard.py checks every mock against them.",
+        "The short-answer section is the easiest of the three in the real paper, and it is graded a notch above that here rather than below it, so it carries more hard items than the real section would.",
+        "The last 5 MCQs of the section are one caselet on a single printed table, with a stated rounding rule for whole servings and whole percentages. None is a read-off: 3 of the 5 carry the Hard label and 1 the Easy label. The labels here are read off the items, not typed.",
+        "Verbal Ability follows the 2026 block split: 12 reading questions in 2 passages of 6, 6 conversation-analysis questions on one transcript, 7 sentence completions, 6 word items (3 phrasal verbs and 3 idioms), 5 error corrections, 4 paragraph completions and 5 typed paragraph jumbles.",
+        "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [],
+      "difficulty": "A notch above exam standard · calibrated above the 2026 Indore paper",
+      "blueprint": {
+        "qa-sa": "15 short answers across the paper's topics, modern math 5, arithmetic 4, algebra 3, number system 2 and geometry 1. Graded 0 Easy, 10 Moderate and 5 Hard.",
+        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (algebra 8, modern math 5, arithmetic 5, geometry 4 and number system 3), then the five-question caselet. The caselet is the harder of the two parts here (3/5 hard against 9/25 among the standalone questions), which is the reverse of the real paper and is stated rather than glossed over.",
         "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
       }
     },

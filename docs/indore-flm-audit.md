@@ -3,7 +3,9 @@
 The fourteen VARC sectionals were audited against the previous-year IIM Indore
 papers, then the sixty typed short answers, and the analyses are in
 `docs/varc-mcq-audit.md` and `docs/varc-sa-audit.md`. This is the third pass, on
-the six **full-length mocks** — `indore-exam-05` to `indore-exam-10` — which is
+the six **full-length mocks** — `indore-exam-05` to `indore-exam-10` (a seventh,
+`indore-exam-11`, postdates this audit and is written above paper standard; see
+`docs/indore-mock-09.md`) — which is
 the last authored corpus on the site that had not been measured against the real
 papers.
 
@@ -249,7 +251,7 @@ repair agree about what a reference is.
 ## 7. Reproduction
 
 ```
-python3 tools/indore_mocks/build_papers.py --paper N --replace   # N = 1,2,3,6,7,8
+python3 tools/indore_mocks/build_papers.py --paper N --replace   # N = 1,2,3,6,7,8,9
 python3 tools/di_tables/apply.py                                 # redraw the caselet table
 node tools/mock_varc_audit.js                                    # the audit, exit 1 on any finding
 ```
@@ -259,6 +261,7 @@ indices. That is expected and unrelated.
 
 Gates that must stay green after a rebuild, all run in CI: `exam_standard`,
 `indore_rigor_gate`, `paper_standard`, `mock_clone_gate`, `mock_content_faults`,
-`mock_answerable`, `verify_mock07`, `verify_mock08`, `verify_indore_modern`,
+`mock_answerable`, `verify_mock07`, `verify_mock08`, `verify_mock09`,
+`verify_indore_modern`,
 `di_tables/gate`, `verify_figures`, `raise_standard --check`, and
 `mock_varc_audit`.
