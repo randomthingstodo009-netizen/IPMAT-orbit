@@ -107,56 +107,50 @@ def check_short_answers(bank: dict) -> None:
     mean = Fraction(sum(nums), len(nums))
     sa(bank, "ind11-sa-03", sum(1 for n in nums if n > mean))
 
-    # 4 -- area of a triangle, base 28 and height 15
-    sa(bank, "ind11-sa-04", 28 * 15 // 2)
+    # 4 -- discount in rupees on a marked price
+    sa(bank, "ind11-sa-04", 800 - 680)
 
-    # 5 -- profit on a 400 cost sold at 500
-    sa(bank, "ind11-sa-05", 500 - 400)
+    # 5 -- positive integers below 20 with 3x + 7 < 40
+    sa(bank, "ind11-sa-05",
+       sum(1 for x in range(1, 20) if 3 * x + 7 < 40))
 
-    # 6 -- log base 3 of 81
-    sa(bank, "ind11-sa-06", int(round(math.log(81, 3))))
+    # 6 -- f(f(2)) for f(x) = 2x + 3
+    f = lambda x: 2 * x + 3
+    sa(bank, "ind11-sa-06", f(f(2)))
 
-    # 7 -- positive integers with 3x + 7 < 40
-    sa(bank, "ind11-sa-07", sum(1 for x in range(1, 100) if 3 * x + 7 < 40))
+    # 7 -- larger root of x^2 - 8x + 15
+    roots = [r for r in range(1, 16) if r * r - 8 * r + 15 == 0]
+    assert roots, "x^2 - 8x + 15 has no integer roots"
+    sa(bank, "ind11-sa-07", max(roots))
 
-    # 8 -- simple interest: doubling takes 8 years, so four times takes 3x that
-    sa(bank, "ind11-sa-08", 3 * 8)
+    # 8 -- first common multiple of the three bell intervals
+    lo_cm = 1
+    for n in (12, 15, 18):
+        lo_cm = lo_cm * n // math.gcd(lo_cm, n)
+    sa(bank, "ind11-sa-08", lo_cm)
 
-    # 9 -- 15 per cent of 240
-    sa(bank, "ind11-sa-09", 240 * 15 // 100)
+    # 9 -- area of a circle of diameter 14, pi as 22/7
+    sa(bank, "ind11-sa-09", (14 // 2) * (14 // 2) * 22 // 7)
 
-    # 10 -- lattice points strictly between (1,3) and (5,11) on the line
-    (x1, y1), (x2, y2) = (1, 3), (5, 11)
-    dx, dy = x2 - x1, y2 - y1
-    g = math.gcd(dx, dy)
-    sa(bank, "ind11-sa-10", g - 1, "(gcd of the run, minus the two endpoints)")
+    # 10 -- intercept triangle of 3x + 4y = 24
+    sa(bank, "ind11-sa-10", (24 // 3) * (24 // 4) // 2)
 
-    # 11 -- discounter then profit: cost from the selling price
-    marked, disc, profit = 1250, 12, 10
-    sp = marked * (100 - disc) // 100
-    sa(bank, "ind11-sa-11", Fraction(sp * 100, 100 + profit))
+    # 11 -- profit per cent on a cost of 400 sold at 500
+    sa(bank, "ind11-sa-11", Fraction(500 - 400, 400) * 100)
 
-    # 12 -- x^2 - px + 24 with integer roots differing by 5
-    sols = [p for p in range(1, 60)
-            if any(r * (p - r) == 24 and abs(2 * r - p) == 5 for r in range(1, p))]
-    assert sols, "no root pair differs by 5 with product 24"
-    sa(bank, "ind11-sa-12", sols[0])
+    # 12 -- equal quantities of tea at 36 and 48
+    sa(bank, "ind11-sa-12", Fraction(36 + 48, 2))
 
-    # 13 -- alligation at the midpoint of 36 and 48: equal quantities
-    cheaper, dearer, qty, price = 36, 48, 30, 42
-    lo = Fraction((dearer - price) * qty, dearer - cheaper)
-    hi = Fraction((price - cheaper) * qty, dearer - cheaper)
-    assert price == Fraction(cheaper + dearer, 2), "the midpoint check the item rests on"
-    sa(bank, "ind11-sa-13", lo, f"(the dearer share is {hi})")
+    # 13 -- the fifth number, from the total the average implies
+    sa(bank, "ind11-sa-13", 5 * 18 - (12 + 15 + 20 + 21))
 
-    # 14 -- exactly one of three appliances, from the partition
-    sa(bank, "ind11-sa-14", 300 - 90 - 30,
+    # 14 -- principal from two simple-interest totals
+    yearly = Fraction(840 - 720, 2)
+    sa(bank, "ind11-sa-14", 720 - 2 * yearly)
+
+    # 15 -- exactly one of three appliances, from the partition
+    sa(bank, "ind11-sa-15", 300 - 90 - 30,
        "(every household is exactly-one, exactly-two or all-three)")
-
-    # 15 -- integers in 1..60 with exactly six divisors
-    def tau(n: int) -> int:
-        return sum(1 for d in range(1, n + 1) if n % d == 0)
-    sa(bank, "ind11-sa-15", sum(1 for n in range(1, 61) if tau(n) == 6))
 
 
 # --------------------------------------------------------------------------- #

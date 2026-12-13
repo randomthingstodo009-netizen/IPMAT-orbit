@@ -2,8 +2,9 @@
 
 The ninth full Indore mock, and the third built to a level above the real paper
 rather than level with it. This note records what was built, what it measures,
-and — in section 4 — the two places where the design brief and the gates pulled
-against each other and how each was settled.
+the places where the design brief and the gates pulled against each other and
+how each was settled (§4), and the audit that found the short-answer section
+wrong *after* every gate had passed it (§5b).
 
 ## 1. The frame
 
@@ -45,25 +46,38 @@ papers and for mocks, and compares the two most recent real papers (2025 and
 | **indore-exam-13 (this paper)** | **8.0** | **14/40** | **35%** |
 
 So the paper sits at the two recent papers' **median** and at the top of their
-**hard-share range**, one point above the hardest recent paper and six above the
-average. (Mock 10 is re-quoted here at 9.0/38% rather than 8.0/30%: the gate's
+**hard-share range** — level with 2025's 8.0/35% and six points above the pair's
+average hard share. It is not above the hardest recent paper on either figure,
+and an earlier version of this paragraph said it was; the ordinary draft of that
+sentence is what a reader should check, not the claim. (Mock 10 is re-quoted here at 9.0/38% rather than 8.0/30%: the gate's
 `drawn_back()` repair in §5 changed how two of these papers are measured, and the
 2025 paper — which opens its short-answer section with a printed grid, as this
 one does — is unchanged at 8.0/35% only because its own grid was already being
-counted. Both figures are the gate's own, not typed.) Like Mock 10 it is not a wall of hard items; the section caps are
+counted. Both figures are the gate's own, not typed.) It is not a wall of hard items. The section caps are
 unchanged, so a candidate still meets easy and moderate questions and the paper
-still looks like the exam. The per-section split is the other half of "a bit":
+still looks like the exam — and after the audit in §5b the *easy* band is the
+papers' own rather than a floor this build invented. The per-section split is the
+other half of "a bit":
 
 | section | Easy | Moderate | Hard | band (min H, max H, min E, max E) |
 | --- | --- | --- | --- | --- |
-| QA (SA) | 40% | 27% | 33% | 10 / 35 / 40 / 70 |
+| QA (SA) | 7% | 60% | 33% | 10 / 35 / 0 / 15 |
 | QA (MCQ) | 17% | 37% | 47% | 22 / 55 / 15 / 45 |
 | VARC | 16% | 67% | 18% | 6 / 25 / 10 / 40 |
 
-Six of the fifteen short answers are genuinely easy — a mean, a median, a day
-count, a triangle area, a profit, a logarithm, an inequality, a simple-interest
-doubling, a percentage — and they were checked against the measure, not labelled
-by eye. The 40% floor is a strategy claim, not a description of the exam; see §4.
+One short answer is genuinely easy — a discount in rupees — and the other
+fourteen were checked against the measure, not labelled by eye. That is the
+real papers' own shape: 2026 prints 1 easy, 9 moderate and 4 hard, 2025 prints
+0 easy, 12 moderate and 3 hard. The count is 1/9/5 here because the hard end
+was taken to the section's ceiling (35%, which both gates cap at the same
+figure) rather than to 2026's 27%.
+
+Three of those five Hard labels are the opening linked set, 1–3. The measure
+credits the shared four-row grid to each question in it, which is how a linked
+set costs a candidate — it is also how Mock 10's own set reads 12. So the
+hardest *standalone* short answers in this paper are two, not five, and this
+paragraph exists so that nobody later reads "33% hard" as a stronger claim than
+it is.
 
 ## 3. Where the difficulty actually comes from
 
@@ -109,24 +123,62 @@ the point: the obvious wrong move on a table is to use every column.
 Two constraints in this build pulled in opposite directions, and both are worth
 recording because both were settled by changing the paper rather than the gate.
 
-**The easy floor and the stem floor.** `indore_level_gate` requires at least 40%
-Easy in the short-answer section: six of fifteen. `exam_standard` requires the
-section's median stem to sit in the printed paper's range, 24–55 words.
-`rohtak_standard.rigor` computes the easy/hard label from the stem, so these are
-not independent: shortening a stem to bring it down to Easy also pulls the
-median below 24 words, and lengthening a stem to fix the median pushes it back
-up to Moderate.
+**The easy floor and the stem floor — and the floor that was wrong.** This is the
+section that had to be rewritten after the paper was already CI-green, so it is
+worth stating plainly what the first version got wrong.
 
-The first draft was at 33% Easy with an 18-word median, and four successive
-edits moved each constraint only by breaking the other. What resolved it was
-choosing *which* items to move rather than how far to move them. An item already
-long can lose a relation or a quantity and stay long; a short item cannot be
+`indore_level_gate` required at least 40% Easy in the short-answer section: six
+of fifteen. `exam_standard` requires the section's median stem to sit in the
+printed paper's range, 24–55 words. `rohtak_standard.rigor` computes the
+easy/hard label from the stem, so these are not independent: shortening a stem
+to bring it down to Easy also pulls the median below 24 words, and lengthening a
+stem to fix the median pushes it back up to Moderate. Four successive edits in
+the first build moved each constraint only by breaking the other; what resolved
+it was choosing *which* items to move, and the paper shipped at 40% Easy with a
+31-word median and every gate green.
+
+Every gate green, and the short-answer section still wrong. Six easy items is
+not a notch above the paper — it is a different section. Measured the way the
+gate measures, the 2026 paper prints one easy short answer and the 2025 paper
+prints none; the 40% floor was six times the 2026 figure and infinitely above
+the 2025 one. The floor was never derived from the papers. It was a strategy
+claim — *a candidate must have something to bank in the section where they set
+their attempt strategy* — argued at length in `docs/indore-mock-10.md` §4, and
+Mock 10 was written to it too.
+
+Two things made that claim untenable as a build target rather than a
+preference. First, it does not survive contact with the ceiling: with Hard
+capped at 35% and Easy *required* at 40%, a 15-item section has four items left
+for Moderate. The band did not describe a paper that could be built; it
+described a strip. Second, it was doing the opposite of what the brief asks.
+The brief is "a notch above the real exam", and the floor forced the section a
+candidate meets *first* — the one where the attempt strategy is set — to be
+softer than the exam's.
+
+So the band moved: `qa-sa` easy is now 0–15%, which is the papers' own 0–7%
+widened upward so a mock may be kinder than the exam without being softer than
+it. The hard band is untouched, because the hard end is what made this gate
+"above paper standard" in the first place. The paper was then rebuilt to the
+papers' shape rather than to the floor.
+
+The rest of this subsection is what survived from the first build, because it is
+still true and it still governs how the item is written: an item already long
+can lose a relation or a quantity and stay long; a short item cannot be
 lengthened cheaply, because every added clause is another clause the measure
-counts. So the linked set's three prompts were grown into the 30–35 word range
-(they print their figures in a shared stimulus, so the length is explanation
-rather than extra work, and the measure reads them at 10 rather than 11), and
-the easy items were kept short and single-step. Result: 40% Easy, median 31
-words, both gates green and no label hand-assigned.
+counts. That is why the one easy item is short and single-step while the linked
+set's three prompts carry their explanation in the stimulus. Result: 7% Easy,
+median 30 words, every gate green and no label hand-assigned.
+
+**The duplicate the duplicate gates could not see.** The rebuild's first easy
+item was "what is 15 per cent of 240?". Mock 10 already asks "what is 15% of
+240?", with the same answer, two papers apart. `mock_clone_gate` and
+`paper_duplicate_gate` both passed it: the two stems differ in enough characters
+to clear the near-duplicate threshold, and a percentage sign against the words
+"per cent" is not the kind of edit either gate is built to see. It was found by
+reading Mock 10's items beside this paper's, which is not something a build does.
+The item was replaced outright rather than reworded, because a rewording is
+exactly what got past — and the replacement, a discount in rupees, is a
+different question with a different trap.
 
 **The cueing ratio and the keys.** `mock_varc_audit.js` measures option-length
 cueing: a key written as a full qualifying clause with distractors as two-word
@@ -206,6 +258,52 @@ So the ordering matters when reading the two mocks' tables: the gate compares
 like with like now, and the earlier figures in §2's row for Mock 10 are the old
 measurement, re-quoted from the repaired gate.
 
+## 5b. The audit the gates could not run
+
+Every gate in this repository compares a paper against a band. Bands are
+percentages, and a percentage can be met while the thing it describes moves the
+wrong way — which is what happened here. This section is the check that no gate
+performs: the two sections of the four papers, item by item, on the same
+measure.
+
+| paper | SA n | SA median | SA min | SA Easy | MCQs hard | MCQ median |
+| --- | --- | --- | --- | --- | --- | --- |
+| `indore-py-2025` | 12 | 8.0 | 5 | **0** | 10/25 | 9.0 |
+| `indore-py-2026` | 15 | 8.0 | 3 | **1** | 5/25 | 7.0 |
+| `indore-exam-12` (Mock 10) | 15 | 8.0 | 2 | **6** | 10/25 | 9.0 |
+| `indore-exam-13` before the audit | 15 | 9.0 | 3 | **6** | 9/25 | 8.0 |
+| `indore-exam-13` after | 15 | 8.0 | 4 | **1** | 9/25 | 8.0 |
+
+Read the two middle columns together. The MCQ half was never in question: its
+median of 8.0 sits between the papers' 7.0 and 9.0 and its nine hard items sit
+between their five and ten. The short-answer half was the problem, and the
+median alone hid it — 9.0 is *above* both papers. It was the bottom of the
+section that was soft: six items at rigor 3–4, where the papers have none and
+one. A section can be simultaneously harder than the exam at the top and easier
+than it at the bottom, and only a distribution shows that.
+
+**The backlog this leaves.** Seven shipped papers were built to the retired 40%
+floor and still carry six-easy short-answer sections: `indore-exam-05` (47%),
+`-06` (40%), `-07` (40%), `-08` (53%), `-09` (40%), `-10` (40%) and `-12`
+(40%). `indore_level_gate` lists them in `LEGACY_SA_EASY`, prints each with its
+measurement on every run, and fails if the recorded figure stops matching the
+bank — so the note cannot rot into a cover story for a paper that was quietly
+fixed, or one that got worse. Rebuilding them is a hundred and five items across
+seven papers; it is recorded here as outstanding work rather than folded into
+this one.
+
+Two smaller things surfaced only because the rebuild was measured rather than
+eyeballed. The opening linked set reads 10 rather than the 8 its prompts suggest,
+because the measure credits the four-figure grid it shares — the same effect that
+makes Mock 10's set read 12, and the reason three of this paper's five Hard
+labels are the set. And the median stem length fell to 23 words against the
+paper's 24–55 floor the moment the prompts were trimmed, which is the coupling
+§4 describes arriving from the other direction: the fix was longer prompts on the
+grid questions, not shorter ones anywhere else, since a longer prompt on a
+stimulus-backed item adds explanation rather than work.
+
+---
+
 ## 6. Verbal set K
 
 Forty-five items in `tools/indore_mocks/varc_set_k.py` on the 2026 block split:
@@ -244,3 +342,11 @@ Then, in order: `indore_rigor_gate`, `indore_level_gate`, `indore_meta_gate`,
 `mock_answerable`, `paper_duplicate_gate`, `standard_gate`, `bank_standard`,
 `node tools/mock_varc_audit.js`, `node tools/parajumbles/pj_site_probe.js` and
 `tools/verify_mock11.py`. All pass.
+
+The rebuild that §4 and §5b describe ran that whole list twice: once with the
+first six-easy short-answer block still in place (green, and wrong), and once
+after the block was replaced item by item (green, and measured against the
+papers' distribution instead of the old floor). The second run also re-derived
+all 45 quant keys from the new stems, with a deliberately corrupted key as a
+negative control — `ind11-sa-12` set to 40 instead of 42 failed the verifier, and
+the rebuild restored it.

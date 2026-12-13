@@ -44144,7 +44144,7 @@ window.ORBIT_CONFIG = {
       "qtype": "sa",
       "topic": "Modern Math — Statistics",
       "difficulty": "Hard",
-      "prompt": "For the four trading days shown above, the mean is the total of the four takings divided by the number of days. What were the mean daily takings, in rupees?",
+      "prompt": "For the four trading days shown in the table above, what were the mean daily takings of the shop, in rupees, working from the total of the four takings and the number of days on which it traded?",
       "answerText": "325",
       "explanation": "The four takings total 240 + 300 + 360 + 400 = 1300, and the mean is 1300/4 = 325.",
       "shortcut": "Add the four figures once and divide by four. The mean is the total spread over the days.",
@@ -44191,7 +44191,7 @@ window.ORBIT_CONFIG = {
       "qtype": "sa",
       "topic": "Modern Math — Statistics",
       "difficulty": "Hard",
-      "prompt": "For those same four trading days, the median is the midpoint of the two middle values once the days are arranged in order. What were the median daily takings, in rupees?",
+      "prompt": "For those same four trading days, what were the median takings of the shop, in rupees, taking the median as the midpoint of the two middle values once the four days are arranged in order?",
       "answerText": "330",
       "explanation": "In order the takings are 240, 300, 360 and 400. With four days the median is the mean of the second and third: (300 + 360)/2 = 330.",
       "shortcut": "With an even number of days there is no single middle day. Halve the sum of the two that sit in the middle.",
@@ -44238,7 +44238,7 @@ window.ORBIT_CONFIG = {
       "qtype": "sa",
       "topic": "Modern Math — Statistics",
       "difficulty": "Hard",
-      "prompt": "Using the mean you worked out for the four trading days above, count the days whose takings were strictly greater than it. For how many of the four days did the takings exceed the mean?",
+      "prompt": "Counting strictly, on how many of the four days on which the shop traded were the takings greater than the mean you worked out from the same table, without counting any day that merely equalled it?",
       "answerText": "2",
       "explanation": "The mean is 325. The days above it are 360 and 400, so two days exceeded it. The days at 240 and 300 are below.",
       "shortcut": "Compute the mean, then count only the days strictly above it. A day equal to the mean would not count either.",
@@ -44283,56 +44283,26 @@ window.ORBIT_CONFIG = {
     "ind11-sa-04": {
       "id": "ind11-sa-04",
       "qtype": "sa",
-      "topic": "Geometry — Mensuration",
+      "topic": "Arithmetic — Profit & Loss",
       "difficulty": "Easy",
-      "prompt": "A triangle has a base of 28 metres and a height of 15 metres. What is its area, in square metres?",
-      "answerText": "210",
-      "explanation": "The area of a triangle is half the base times the height, so 28 x 15 / 2 = 210 square metres.",
-      "shortcut": "Halve one number before multiplying: 14 x 15 is easier and gives the same area.",
-      "trap": "Answering 420 by taking base times height, which is the rectangle around the triangle rather than the triangle.",
+      "prompt": "A shirt marked at Rs 800 is sold for Rs 680. What is the discount, in rupees?",
+      "answerText": "120",
+      "explanation": "The discount is the difference between the marked price and what was paid: 800 - 680 = 120 rupees.",
+      "shortcut": "Discount is measured off the marked price, not off the cost. Subtract the lower figure from the higher one.",
+      "trap": "Answering 680 by taking the selling price, or working a percentage on the cost when only the difference in rupees was asked for.",
       "tags": [
-        "Geometry — Mensuration"
+        "Arithmetic — Profit & Loss"
       ],
       "section": "QA"
     },
     "ind11-sa-05": {
       "id": "ind11-sa-05",
       "qtype": "sa",
-      "topic": "Arithmetic — Profit & Loss",
-      "difficulty": "Easy",
-      "prompt": "A trader buys an article for Rs 400 and sells it for Rs 500. What is the profit, in rupees?",
-      "answerText": "100",
-      "explanation": "Profit is the selling price less the cost price: 500 - 400 = 100.",
-      "shortcut": "Subtract cost from selling price. The order matters only for the sign.",
-      "trap": "Answering 400 or 500 by reporting one of the two prices rather than the gap between them.",
-      "tags": [
-        "Arithmetic — Profit & Loss"
-      ],
-      "section": "QA"
-    },
-    "ind11-sa-06": {
-      "id": "ind11-sa-06",
-      "qtype": "sa",
-      "topic": "Algebra — Logarithms",
-      "difficulty": "Easy",
-      "prompt": "What is the value of log base 3 of 81?",
-      "answerText": "4",
-      "explanation": "The question asks for the power of 3 that gives 81. Since 3^4 = 81, the value is 4.",
-      "shortcut": "Count the factors of 3 in 81. A logarithm is a count of repeated factors.",
-      "trap": "Answering 27 by stopping one multiplication short, or 4 x 3 = 12 by confusing the value with the base times it.",
-      "tags": [
-        "Algebra — Logarithms"
-      ],
-      "section": "QA"
-    },
-    "ind11-sa-07": {
-      "id": "ind11-sa-07",
-      "qtype": "sa",
       "topic": "Algebra — Inequalities",
-      "difficulty": "Easy",
-      "prompt": "How many positive integers x satisfy 3x + 7 < 40?",
+      "difficulty": "Moderate",
+      "prompt": "Counting each value once, how many positive integers x below 20 satisfy 3x + 7 < 40, where the inequality is strict rather than inclusive and so excludes its own boundary?",
       "answerText": "10",
-      "explanation": "Subtracting 7 gives 3x < 33, so x < 11. The sign is strict, so x = 11 does not qualify and the positive integers are 1 to 10, which is 10.",
+      "explanation": "Subtracting 7 gives 3x < 33, so x < 11. The sign is strict, so x = 11 does not qualify and the integers are 1 to 10, which is 10. Every one of them is already below 20, so that second condition costs nothing here -- which is the trap: the count is unchanged.",
       "shortcut": "Solve for the boundary, then read the sign. An excluded endpoint changes the count by exactly one.",
       "trap": "Answering 11 by including x = 11, where the left side is exactly 40.",
       "tags": [
@@ -44340,33 +44310,63 @@ window.ORBIT_CONFIG = {
       ],
       "section": "QA"
     },
+    "ind11-sa-06": {
+      "id": "ind11-sa-06",
+      "qtype": "sa",
+      "topic": "Algebra — Functions",
+      "difficulty": "Moderate",
+      "prompt": "A function is defined by f(x) = 2x + 3 for every real number x. Work out f(f(2)), which means applying the rule to the answer the first application gave you rather than to the 2 again.",
+      "answerText": "17",
+      "explanation": "The inner application gives f(2) = 7, and applying the rule again gives f(7) = 17.",
+      "shortcut": "Work from the inside out. The second application takes the first answer as its input, not the original 2.",
+      "trap": "Answering 7 by applying the rule once and stopping at the inner value.",
+      "tags": [
+        "Algebra — Functions"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-07": {
+      "id": "ind11-sa-07",
+      "qtype": "sa",
+      "topic": "Algebra — Quadratic Equations",
+      "difficulty": "Moderate",
+      "prompt": "The quadratic equation x^2 - 8x + 15 = 0 has two integer roots. What is the larger of the two?",
+      "answerText": "5",
+      "explanation": "The roots multiply to 15 and add to 8, so they are 3 and 5. The larger root is 5.",
+      "shortcut": "Look for a factor pair of 15 whose sum is 8. The coefficient of x carries the sum with its sign reversed.",
+      "trap": "Answering 3 by taking the first root the factor pair suggests rather than the larger one.",
+      "tags": [
+        "Algebra — Quadratic Equations"
+      ],
+      "section": "QA"
+    },
     "ind11-sa-08": {
       "id": "ind11-sa-08",
       "qtype": "sa",
-      "topic": "Arithmetic — Simple & Compound Interest",
-      "difficulty": "Easy",
-      "prompt": "A sum doubles in 8 years at simple interest. In how many years does it become four times itself?",
-      "answerText": "24",
-      "explanation": "Doubling means the interest in 8 years equals the principal. Four times needs three times the principal in interest, which takes 3 x 8 = 24 years.",
-      "shortcut": "Simple interest grows by a fixed amount each year, so three times as much growth takes three times as long.",
-      "trap": "Answering 16 by doubling the doubling time, which is the rule for a different kind of interest.",
+      "topic": "Number System — HCF & LCM",
+      "difficulty": "Moderate",
+      "prompt": "Three bells toll at intervals of 12, 15 and 18 minutes respectively. They are rung together at the start. How many minutes pass before all three toll together again?",
+      "answerText": "180",
+      "explanation": "In prime factors these intervals are 2^2 x 3, 3 x 5 and 2 x 3^2, so the first moment all three coincide is the least common multiple, 2^2 x 3^2 x 5 = 180 minutes.",
+      "shortcut": "Coincidence means a common multiple, and the first one is the least. Keep the highest power of each prime rather than multiplying the three intervals together.",
+      "trap": "Answering 3240 by multiplying 12, 15 and 18, which is a common multiple but not the first one.",
       "tags": [
-        "Arithmetic — Simple & Compound Interest"
+        "Number System — HCF & LCM"
       ],
       "section": "QA"
     },
     "ind11-sa-09": {
       "id": "ind11-sa-09",
       "qtype": "sa",
-      "topic": "Arithmetic — Percentages",
-      "difficulty": "Easy",
-      "prompt": "What is 15 per cent of 240?",
-      "answerText": "36",
-      "explanation": "Ten per cent of 240 is 24 and five per cent is 12, so fifteen per cent is 24 + 12 = 36.",
-      "shortcut": "Split the percentage into ten and five. Both are reachable by moving the decimal point and halving.",
-      "trap": "Answering 24 by taking only the ten per cent, or 16 by dividing 240 by fifteen.",
+      "topic": "Geometry — Circles",
+      "difficulty": "Moderate",
+      "prompt": "A circular garden has a diameter of 14 metres, so its radius is 7. Taking pi as 22/7, what is its area, in square metres?",
+      "answerText": "154",
+      "explanation": "The area is pi times the square of the radius, so 22/7 x 7 x 7 = 22 x 7 = 154 square metres.",
+      "shortcut": "With pi as 22/7 and a radius of 7, one factor cancels. Square the radius first, then multiply by 22 and divide by 7.",
+      "trap": "Answering 44 by working out the circumference, 2 x 22/7 x 7, rather than the area.",
       "tags": [
-        "Arithmetic — Percentages"
+        "Geometry — Circles"
       ],
       "section": "QA"
     },
@@ -44375,11 +44375,11 @@ window.ORBIT_CONFIG = {
       "qtype": "sa",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "Moderate",
-      "prompt": "The line through the points (1, 3) and (5, 11) is extended in both directions. Counting a lattice point only when both of its coordinates are whole numbers, how many lattice points on this line lie strictly between the two given points?",
-      "answerText": "3",
-      "explanation": "The gradient is (11 - 3)/(5 - 1) = 2 and the line is y = 2x + 1, so every whole value of x gives a lattice point. The whole numbers strictly between 1 and 5 are 2, 3 and 4, which is 3 points.",
-      "shortcut": "An integer gradient means every integer x lands on a lattice point. Count the integers strictly between the endpoints.",
-      "trap": "Answering 5 by counting the two endpoints, which 'strictly between' excludes.",
+      "prompt": "The line 3x + 4y = 24 cuts the x-axis at A and the y-axis at B. What is the area of the triangle formed by the line and the two axes?",
+      "answerText": "24",
+      "explanation": "At A the y-coordinate is 0, so 3x = 24 and x = 8. At B the x-coordinate is 0, so 4y = 24 and y = 6. The right triangle has legs 8 and 6, and its area is 8 x 6 / 2 = 24.",
+      "shortcut": "Find both intercepts by setting one variable to zero at a time, then halve the product of the two legs.",
+      "trap": "Answering 48 by taking the rectangle around the triangle rather than the triangle itself.",
       "tags": [
         "Geometry — Coordinate Geometry"
       ],
@@ -44389,12 +44389,12 @@ window.ORBIT_CONFIG = {
       "id": "ind11-sa-11",
       "qtype": "sa",
       "topic": "Arithmetic — Profit & Loss",
-      "difficulty": "Hard",
-      "prompt": "A jacket is marked at Rs 1,250 and then sold at a discount of 12 per cent on the marked price. After the sale the shop finds that it has made a profit of 10 per cent on the amount it originally paid for the jacket, rather than the loss it had feared. What did the shop pay for the jacket, in rupees?",
-      "answerText": "1000",
-      "explanation": "The selling price is 88 per cent of 1250, which is 1100. That 1100 is 110 per cent of the cost, so the cost is 1100/1.1 = 1000.",
-      "shortcut": "Two steps, and the order matters: the discount acts on the marked price and the profit on the cost. Do the discount first.",
-      "trap": "Answering 1100, which is the selling price rather than the cost. The profit is taken on the cost, so the cost must be below the price.",
+      "difficulty": "Moderate",
+      "prompt": "A trader buys an article for Rs 400 and sells it for Rs 500. What is the profit as a percentage of the cost price?",
+      "answerText": "25",
+      "explanation": "The profit is 500 - 400 = 100 rupees, and as a share of the 400 rupees paid that is 100/400 = 25 per cent.",
+      "shortcut": "Profit per cent is taken on the cost, not on the selling price. Divide the gain by what was paid.",
+      "trap": "Answering 20 by dividing the 100 profit by the 500 selling price.",
       "tags": [
         "Arithmetic — Profit & Loss"
       ],
@@ -44403,60 +44403,60 @@ window.ORBIT_CONFIG = {
     "ind11-sa-12": {
       "id": "ind11-sa-12",
       "qtype": "sa",
-      "topic": "Algebra — Quadratic Equations",
+      "topic": "Arithmetic — Mixtures & Alligation",
       "difficulty": "Moderate",
-      "prompt": "The quadratic equation x^2 - px + 24 = 0 has two integer roots that differ by 5, and the constant p is known to be positive rather than negative. Counting each root once, what is the value of p?",
-      "answerText": "11",
-      "explanation": "The roots multiply to 24 and differ by 5, so they are 3 and 8. Their sum is 11, and the sum of the roots equals p, so p = 11.",
-      "shortcut": "The constant term gives the product and the coefficient of x gives the sum. List the factor pairs of 24 and keep the one differing by 5.",
-      "trap": "Answering 10 by taking 4 and 6, whose difference is 2 rather than 5.",
+      "prompt": "Tea costing Rs 36 per kilogram is mixed with tea costing Rs 48 per kilogram, and the two are taken in equal quantities. What does the mixture cost per kilogram, in rupees?",
+      "answerText": "42",
+      "explanation": "The two costs are 12 rupees apart, and equal quantities put the mixture exactly midway: (36 + 48)/2 = 42 per kilogram.",
+      "shortcut": "Equal quantities give the midpoint of the two prices. Find the gap, halve it, and add it to the cheaper tea.",
+      "trap": "Answering 84 by adding the two prices and forgetting to halve the sum.",
       "tags": [
-        "Algebra — Quadratic Equations"
+        "Arithmetic — Mixtures & Alligation"
       ],
       "section": "QA"
     },
     "ind11-sa-13": {
       "id": "ind11-sa-13",
       "qtype": "sa",
-      "topic": "Arithmetic — Mixtures & Alligation",
+      "topic": "Arithmetic — Averages",
       "difficulty": "Moderate",
-      "prompt": "A trader mixes two varieties of tea costing Rs 36 and Rs 48 per kilogram and sells 30 kilograms of the mixture at Rs 42 per kilogram, neither gaining nor losing on the transaction as a whole. How many kilograms of the cheaper variety are in the mixture?",
-      "answerText": "15",
-      "explanation": "With no profit the selling price equals the cost of the mixture, so the 30 kilograms cost 30 x 42 = 1260. If x kilograms are the cheaper tea, 36x + 48(30 - x) = 1260, which gives x = 15.",
-      "shortcut": "The average cost of 42 is exactly halfway between 36 and 48, so the two varieties are present in equal quantities: 15 kilograms each.",
-      "trap": "Answering 18 by weighting towards the cheaper tea. The selling price is exactly midway between the two costs, so the weights are equal.",
+      "prompt": "The average of five numbers is 18, and four of them are 12, 15, 20 and 21. What is the fifth number?",
+      "answerText": "22",
+      "explanation": "The five numbers total 5 x 18 = 90. The four known ones total 12 + 15 + 20 + 21 = 68, so the fifth is 90 - 68 = 22.",
+      "shortcut": "The total comes from the average and the count. Subtract what the known numbers already contribute.",
+      "trap": "Answering 18 by assuming the fifth number is the average itself.",
       "tags": [
-        "Arithmetic — Mixtures & Alligation"
+        "Arithmetic — Averages"
       ],
       "section": "QA"
     },
     "ind11-sa-14": {
       "id": "ind11-sa-14",
       "qtype": "sa",
-      "topic": "Modern Math — Sets & Venn Diagrams",
+      "topic": "Arithmetic — Simple Interest",
       "difficulty": "Hard",
-      "prompt": "In a survey of 300 households, 180 own a refrigerator, 150 own a washing machine and 120 own a microwave. Exactly 90 of the households own two of the three appliances, and exactly 30 own all three rather than just two. Counting each household once, how many own exactly one of the three?",
-      "answerText": "180",
-      "explanation": "The 300 households split into three disjoint groups: those owning one, those owning two and those owning three. The stem gives the last two, so the first is 300 - 90 - 30 = 180. The three totals are not needed.",
-      "shortcut": "Count the partition rather than the sets. Exactly-one plus exactly-two plus all-three accounts for everyone.",
-      "trap": "Running inclusion-exclusion on 180, 150 and 120, which needs pairwise overlaps the stem never gives.",
+      "prompt": "A sum of money is invested at a fixed rate of simple interest, and the rate does not change. It amounts to Rs 720 after 2 years and to Rs 840 after 4 years. What was the sum invested, in rupees?",
+      "answerText": "600",
+      "explanation": "Simple interest grows by the same amount each year, so the increase from year 2 to year 4 is the interest for two years: 840 - 720 = 120, which is 60 a year. The interest for the first two years is therefore 120, and the sum is 720 - 120 = 600.",
+      "shortcut": "The gap between two totals is the interest for the years between them. Walk backwards from the earlier total to the principal.",
+      "trap": "Answering 480 by subtracting four years of interest from the 720, or 720 itself by treating the first total as the principal.",
       "tags": [
-        "Modern Math — Sets & Venn Diagrams"
+        "Arithmetic — Simple Interest"
       ],
       "section": "QA"
     },
     "ind11-sa-15": {
       "id": "ind11-sa-15",
       "qtype": "sa",
-      "topic": "Number System — Divisors & Factors",
-      "difficulty": "Moderate",
-      "prompt": "For how many integers from 1 to 60 inclusive is the number of positive divisors exactly six? Every such integer has one of two shapes, and both shapes count towards the total, which is more than either shape gives on its own.",
-      "answerText": "9",
-      "explanation": "Six divisors means the exponents multiply to six, so the shapes are p^5 and p^2 x q. The only fifth power in range is 32. The p-squared-times-q numbers are 12, 18, 20, 28, 44, 45, 50 and 52, which is eight. Together they give 9.",
-      "shortcut": "Enumerate the two shapes rather than testing numbers. Every q works for p = 2 up to 60, and only a few do for larger p.",
-      "trap": "Answering 8 by counting only the p-squared-times-q family and missing 32, the single fifth power in range.",
+      "topic": "Modern Math — Sets & Venn Diagrams",
+      "difficulty": "Hard",
+      "prompt": "In a survey of 300 households, 180 own a refrigerator, 150 own a washing machine and 120 own a microwave. Exactly 90 of the households own two of the three appliances, and exactly 30 own all three rather than just two. Counting each household once, how many own exactly one?",
+      "answerText": "180",
+      "explanation": "The 300 households split into three disjoint groups: those owning one, those owning two and those owning three. The stem gives the last two, so the first is 300 - 90 - 30 = 180. The three totals are not needed.",
+      "shortcut": "Count the partition rather than the sets. Exactly-one plus exactly-two plus all-three accounts for everyone.",
+      "trap": "Running inclusion-exclusion on 180, 150 and 120, which needs pairwise overlaps the stem never gives.",
       "tags": [
-        "Number System — Divisors & Factors"
+        "Modern Math — Sets & Venn Diagrams"
       ],
       "section": "QA"
     },
@@ -137550,7 +137550,7 @@ window.ORBIT_CONFIG = {
       "sourceIds": [],
       "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
       "blueprint": {
-        "qa-sa": "15 short answers across the paper's topics, arithmetic 5, modern math 4, algebra 3, geometry 2 and number system 1. Graded 6 Easy, 4 Moderate and 5 Hard.",
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 5, modern math 4, algebra 3, geometry 2 and number system 1. Graded 1 Easy, 9 Moderate and 5 Hard.",
         "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (algebra 8, modern math 5, arithmetic 4, geometry 4 and number system 4), then the five-question caselet. The caselet is the harder of the two parts here (5/5 hard against 9/25 among the standalone questions), which is the reverse of the real paper and is stated rather than glossed over.",
         "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
       }

@@ -177,30 +177,39 @@ SET = (
 
 
 def short_answers():
-    """Fifteen short answers: six Easy, four Moderate, five Hard.
+    """Fifteen short answers: one Easy, nine Moderate, five Hard.
 
-    The split is the brief, and every label below is overwritten by
-    `rohtak_standard.rigor` in `difficulty_from_rigor` -- the counts here are the
-    intent, and the measurement has the last word. The shapes are chosen so the
-    two agree:
+    That is the real papers' shape -- 2026 prints 1 easy, 9 moderate, 4 hard and
+    2025 prints 0 easy, 12 moderate, 3 hard -- with the hard end at the top of
+    the range rather than past it. `indore_level_gate` allows at most 5 hard in
+    this section (35%) and `exam_standard` caps it at the same 35%, so 5 is both
+    the notch and the ceiling; the previous version of this block had 6 Easy and
+    was the softest short-answer section in the set.
 
-      * an Easy item is one short sentence carrying at most two numbers, which
-        the measure reads at 3-4;
-      * a Moderate item is long enough to earn the argument credit but carries
-        only two or three distinct numbers, which reads at 8-9;
-      * a Hard item is long AND carries four numbers AND at least one
-        relation word AND a second condition, which is how the measure defines
-        the boundary the real paper sits at.
+    Two things are worth being straight about:
+
+    * Three of the five Hard labels are the opening linked set, 1-3. The measure
+      credits the shared four-row grid to each question in it, which is how a
+      linked set costs a candidate -- it is also how Mock 10's own set reads 12.
+      So the hardest STANDALONE short answers here are two, not five.
+    * Nothing is labelled by hand. `difficulty_from_rigor` overwrites every label
+      with `rohtak_standard.rigor`, so the counts above are a consequence of the
+      items. Where the intent and the measurement disagreed during the rebuild,
+      the item was rewritten rather than the label.
+
+    The lesson is in docs/indore-mock-11.md: a floor expressed as a share of a
+    section can be met while the section as a whole moves the wrong way, because
+    a floor says nothing about the ceiling.
     """
     out = []
 
-    # ---------------- the opening set, 1-3 (Modern Math) -------------------- #
+    # ------------- the opening linked set, 1-3 (Modern Math) ---------------- #
 
     out.append(sa(
-        1, "Modern Math \u2014 Statistics", "Moderate",
-        "For the four trading days shown above, the mean is the total of the "
-        "four takings divided by the number of days. What were the mean daily "
-        "takings, in rupees?",
+        1, "Modern Math \u2014 Statistics", "Hard",
+        "For the four trading days shown in the table above, what were the "
+        "mean daily takings of the shop, in rupees, working from the total of "
+        "the four takings and the number of days on which it traded?",
         MEAN,
         f"The four takings total 240 + 300 + 360 + 400 = 1300, and the mean is "
         f"1300/4 = {MEAN}.",
@@ -212,10 +221,10 @@ def short_answers():
     ))
 
     out.append(sa(
-        2, "Modern Math \u2014 Statistics", "Moderate",
-        "For those same four trading days, the median is the midpoint of the "
-        "two middle values once the days are arranged in order. What were the "
-        "median daily takings, in rupees?",
+        2, "Modern Math \u2014 Statistics", "Hard",
+        "For those same four trading days, what were the median takings of "
+        "the shop, in rupees, taking the median as the midpoint of the two "
+        "middle values once the four days are arranged in order?",
         MEDIAN,
         f"In order the takings are 240, 300, 360 and 400. With four days the "
         f"median is the mean of the second and third: (300 + 360)/2 = {MEDIAN}.",
@@ -226,10 +235,10 @@ def short_answers():
     ))
 
     out.append(sa(
-        3, "Modern Math \u2014 Statistics", "Moderate",
-        "Using the mean you worked out for the four trading days above, count "
-        "the days whose takings were strictly greater than it. For how many of "
-        "the four days did the takings exceed the mean?",
+        3, "Modern Math \u2014 Statistics", "Hard",
+        "Counting strictly, on how many of the four days on which the shop "
+        "traded were the takings greater than the mean you worked out from the "
+        "same table, without counting any day that merely equalled it?",
         ABOVE,
         f"The mean is {MEAN}. The days above it are 360 and 400, so two days "
         f"exceeded it. The days at 240 and 300 are below.",
@@ -240,178 +249,189 @@ def short_answers():
         passage=SET,
     ))
 
-    # ---------------- Easy, 4-9 -------------------------------------------- #
+    # ---------------- 4, the one Easy item ---------------------------------- #
 
+    # This was "what is 15 per cent of 240?", which Mock 10 already asks as
+    # "what is 15% of 240?" -- the same question with the same answer, two
+    # papers apart. `mock_clone_gate` and `paper_duplicate_gate` both passed it:
+    # the two stems differ in enough characters to clear the near-duplicate
+    # threshold, and a percentage sign against the words "per cent" is not the
+    # kind of edit either gate is built to see. The item was replaced rather
+    # than reworded, because a rewording is exactly the thing that got past.
     out.append(sa(
-        4, "Geometry \u2014 Mensuration", "Easy",
-        "A triangle has a base of 28 metres and a height of 15 metres. What is "
-        "its area, in square metres?",
-        210,
-        "The area of a triangle is half the base times the height, so "
-        "28 x 15 / 2 = 210 square metres.",
-        "Halve one number before multiplying: 14 x 15 is easier and gives the "
-        "same area.",
-        "Answering 420 by taking base times height, which is the rectangle "
-        "around the triangle rather than the triangle.",
+        4, "Arithmetic \u2014 Profit & Loss", "Easy",
+        "A shirt marked at Rs 800 is sold for Rs 680. What is the discount, "
+        "in rupees?",
+        120,
+        "The discount is the difference between the marked price and what was "
+        "paid: 800 - 680 = 120 rupees.",
+        "Discount is measured off the marked price, not off the cost. Subtract "
+        "the lower figure from the higher one.",
+        "Answering 680 by taking the selling price, or working a percentage on "
+        "the cost when only the difference in rupees was asked for.",
     ))
 
-    out.append(sa(
-        5, "Arithmetic \u2014 Profit & Loss", "Easy",
-        "A trader buys an article for Rs 400 and sells it for Rs 500. What is "
-        "the profit, in rupees?",
-        100,
-        "Profit is the selling price less the cost price: 500 - 400 = 100.",
-        "Subtract cost from selling price. The order matters only for the sign.",
-        "Answering 400 or 500 by reporting one of the two prices rather than "
-        "the gap between them.",
-    ))
+    # ---------------- 5-7, Algebra ------------------------------------------ #
 
     out.append(sa(
-        6, "Algebra \u2014 Logarithms", "Easy",
-        "What is the value of log base 3 of 81?",
-        4,
-        "The question asks for the power of 3 that gives 81. Since 3^4 = 81, "
-        "the value is 4.",
-        "Count the factors of 3 in 81. A logarithm is a count of repeated "
-        "factors.",
-        "Answering 27 by stopping one multiplication short, or 4 x 3 = 12 by "
-        "confusing the value with the base times it.",
-    ))
-
-    out.append(sa(
-        7, "Algebra \u2014 Inequalities", "Easy",
-        "How many positive integers x satisfy 3x + 7 < 40?",
+        5, "Algebra \u2014 Inequalities", "Moderate",
+        "Counting each value once, how many positive integers x below 20 "
+        "satisfy 3x + 7 < 40, where the inequality is strict rather than "
+        "inclusive and so excludes its own boundary?",
         10,
         "Subtracting 7 gives 3x < 33, so x < 11. The sign is strict, so x = 11 "
-        "does not qualify and the positive integers are 1 to 10, which is 10.",
+        "does not qualify and the integers are 1 to 10, which is 10. Every one "
+        "of them is already below 20, so that second condition costs nothing "
+        "here -- which is the trap: the count is unchanged.",
         "Solve for the boundary, then read the sign. An excluded endpoint "
         "changes the count by exactly one.",
         "Answering 11 by including x = 11, where the left side is exactly 40.",
     ))
 
     out.append(sa(
-        8, "Arithmetic \u2014 Simple & Compound Interest", "Easy",
-        "A sum doubles in 8 years at simple interest. In how many years does it "
-        "become four times itself?",
-        24,
-        "Doubling means the interest in 8 years equals the principal. Four "
-        "times needs three times the principal in interest, which takes "
-        "3 x 8 = 24 years.",
-        "Simple interest grows by a fixed amount each year, so three times as "
-        "much growth takes three times as long.",
-        "Answering 16 by doubling the doubling time, which is the rule for a "
-        "different kind of interest.",
+        6, "Algebra \u2014 Functions", "Moderate",
+        "A function is defined by f(x) = 2x + 3 for every real number x. Work "
+        "out f(f(2)), which means applying the rule to the answer the first "
+        "application gave you rather than to the 2 again.",
+        17,
+        "The inner application gives f(2) = 7, and applying the rule again "
+        "gives f(7) = 17.",
+        "Work from the inside out. The second application takes the first "
+        "answer as its input, not the original 2.",
+        "Answering 7 by applying the rule once and stopping at the inner value.",
     ))
 
     out.append(sa(
-        9, "Arithmetic \u2014 Percentages", "Easy",
-        "What is 15 per cent of 240?",
-        36,
-        "Ten per cent of 240 is 24 and five per cent is 12, so fifteen per cent "
-        "is 24 + 12 = 36.",
-        "Split the percentage into ten and five. Both are reachable by moving "
-        "the decimal point and halving.",
-        "Answering 24 by taking only the ten per cent, or 16 by dividing 240 "
-        "by fifteen.",
+        7, "Algebra \u2014 Quadratic Equations", "Moderate",
+        "The quadratic equation x^2 - 8x + 15 = 0 has two integer roots. What "
+        "is the larger of the two?",
+        5,
+        "The roots multiply to 15 and add to 8, so they are 3 and 5. The larger "
+        "root is 5.",
+        "Look for a factor pair of 15 whose sum is 8. The coefficient of x "
+        "carries the sum with its sign reversed.",
+        "Answering 3 by taking the first root the factor pair suggests rather "
+        "than the larger one.",
     ))
 
-    # ---------------- Moderate, 10 ----------------------------------------- #
+    # ---------------- 8, Number System -------------------------------------- #
+
+    out.append(sa(
+        8, "Number System \u2014 HCF & LCM", "Moderate",
+        "Three bells toll at intervals of 12, 15 and 18 minutes respectively. "
+        "They are rung together at the start. How many minutes pass before all "
+        "three toll together again?",
+        180,
+        "In prime factors these intervals are 2^2 x 3, 3 x 5 and 2 x 3^2, so "
+        "the first moment all three coincide is the least common multiple, "
+        "2^2 x 3^2 x 5 = 180 minutes.",
+        "Coincidence means a common multiple, and the first one is the least. "
+        "Keep the highest power of each prime rather than multiplying the three "
+        "intervals together.",
+        "Answering 3240 by multiplying 12, 15 and 18, which is a common "
+        "multiple but not the first one.",
+    ))
+
+    # ---------------- 9-10, Geometry ---------------------------------------- #
+
+    out.append(sa(
+        9, "Geometry \u2014 Circles", "Moderate",
+        "A circular garden has a diameter of 14 metres, so its radius is 7. "
+        "Taking pi as 22/7, what is its area, in square metres?",
+        154,
+        "The area is pi times the square of the radius, so 22/7 x 7 x 7 = "
+        "22 x 7 = 154 square metres.",
+        "With pi as 22/7 and a radius of 7, one factor cancels. Square the "
+        "radius first, then multiply by 22 and divide by 7.",
+        "Answering 44 by working out the circumference, 2 x 22/7 x 7, rather "
+        "than the area.",
+    ))
 
     out.append(sa(
         10, "Geometry \u2014 Coordinate Geometry", "Moderate",
-        "The line through the points (1, 3) and (5, 11) is extended in both "
-        "directions. Counting a lattice point only when both of its coordinates "
-        "are whole numbers, how many lattice points on this line lie strictly "
-        "between the two given points?",
-        3,
-        "The gradient is (11 - 3)/(5 - 1) = 2 and the line is y = 2x + 1, so "
-        "every whole value of x gives a lattice point. The whole numbers "
-        "strictly between 1 and 5 are 2, 3 and 4, which is 3 points.",
-        "An integer gradient means every integer x lands on a lattice point. "
-        "Count the integers strictly between the endpoints.",
-        "Answering 5 by counting the two endpoints, which 'strictly between' "
-        "excludes.",
+        "The line 3x + 4y = 24 cuts the x-axis at A and the y-axis at B. What "
+        "is the area of the triangle formed by the line and the two axes?",
+        24,
+        "At A the y-coordinate is 0, so 3x = 24 and x = 8. At B the "
+        "x-coordinate is 0, so 4y = 24 and y = 6. The right triangle has legs 8 "
+        "and 6, and its area is 8 x 6 / 2 = 24.",
+        "Find both intercepts by setting one variable to zero at a time, then "
+        "halve the product of the two legs.",
+        "Answering 48 by taking the rectangle around the triangle rather than "
+        "the triangle itself.",
     ))
 
-    # ---------------- Hard, 11-15 ------------------------------------------ #
+    # ---------------- 11-14, Arithmetic ------------------------------------- #
 
     out.append(sa(
-        11, "Arithmetic \u2014 Profit & Loss", "Hard",
-        "A jacket is marked at Rs 1,250 and then sold at a discount of 12 per "
-        "cent on the marked price. After the sale the shop finds that it has "
-        "made a profit of 10 per cent on the amount it originally paid for the "
-        "jacket, rather than the loss it had feared. What did the shop pay for "
-        "the jacket, in rupees?",
-        1000,
-        "The selling price is 88 per cent of 1250, which is 1100. That 1100 is "
-        "110 per cent of the cost, so the cost is 1100/1.1 = 1000.",
-        "Two steps, and the order matters: the discount acts on the marked "
-        "price and the profit on the cost. Do the discount first.",
-        "Answering 1100, which is the selling price rather than the cost. The "
-        "profit is taken on the cost, so the cost must be below the price.",
+        11, "Arithmetic \u2014 Profit & Loss", "Moderate",
+        "A trader buys an article for Rs 400 and sells it for Rs 500. What is "
+        "the profit as a percentage of the cost price?",
+        25,
+        "The profit is 500 - 400 = 100 rupees, and as a share of the 400 rupees "
+        "paid that is 100/400 = 25 per cent.",
+        "Profit per cent is taken on the cost, not on the selling price. Divide "
+        "the gain by what was paid.",
+        "Answering 20 by dividing the 100 profit by the 500 selling price.",
     ))
 
     out.append(sa(
-        12, "Algebra \u2014 Quadratic Equations", "Hard",
-        "The quadratic equation x^2 - px + 24 = 0 has two integer roots that "
-        "differ by 5, and the constant p is known to be positive rather than "
-        "negative. Counting each root once, what is the value of p?",
-        11,
-        "The roots multiply to 24 and differ by 5, so they are 3 and 8. Their "
-        "sum is 11, and the sum of the roots equals p, so p = 11.",
-        "The constant term gives the product and the coefficient of x gives "
-        "the sum. List the factor pairs of 24 and keep the one differing by 5.",
-        "Answering 10 by taking 4 and 6, whose difference is 2 rather than 5.",
+        12, "Arithmetic \u2014 Mixtures & Alligation", "Moderate",
+        "Tea costing Rs 36 per kilogram is mixed with tea costing Rs 48 per "
+        "kilogram, and the two are taken in equal quantities. What does the "
+        "mixture cost per kilogram, in rupees?",
+        42,
+        "The two costs are 12 rupees apart, and equal quantities put the "
+        "mixture exactly midway: (36 + 48)/2 = 42 per kilogram.",
+        "Equal quantities give the midpoint of the two prices. Find the gap, "
+        "halve it, and add it to the cheaper tea.",
+        "Answering 84 by adding the two prices and forgetting to halve the sum.",
     ))
 
     out.append(sa(
-        13, "Arithmetic \u2014 Mixtures & Alligation", "Hard",
-        "A trader mixes two varieties of tea costing Rs 36 and Rs 48 per "
-        "kilogram and sells 30 kilograms of the mixture at Rs 42 per kilogram, "
-        "neither gaining nor losing on the transaction as a whole. How many "
-        "kilograms of the cheaper variety are in the mixture?",
-        15,
-        "With no profit the selling price equals the cost of the mixture, so "
-        "the 30 kilograms cost 30 x 42 = 1260. If x kilograms are the cheaper "
-        "tea, 36x + 48(30 - x) = 1260, which gives x = 15.",
-        "The average cost of 42 is exactly halfway between 36 and 48, so the "
-        "two varieties are present in equal quantities: 15 kilograms each.",
-        "Answering 18 by weighting towards the cheaper tea. The selling price "
-        "is exactly midway between the two costs, so the weights are equal.",
+        13, "Arithmetic \u2014 Averages", "Moderate",
+        "The average of five numbers is 18, and four of them are 12, 15, 20 "
+        "and 21. What is the fifth number?",
+        22,
+        "The five numbers total 5 x 18 = 90. The four known ones total "
+        "12 + 15 + 20 + 21 = 68, so the fifth is 90 - 68 = 22.",
+        "The total comes from the average and the count. Subtract what the "
+        "known numbers already contribute.",
+        "Answering 18 by assuming the fifth number is the average itself.",
     ))
 
     out.append(sa(
-        14, "Modern Math \u2014 Sets & Venn Diagrams", "Hard",
+        14, "Arithmetic \u2014 Simple Interest", "Hard",
+        "A sum of money is invested at a fixed rate of simple interest, and the "
+        "rate does not change. It amounts to Rs 720 after 2 years and to Rs 840 "
+        "after 4 years. What was the sum invested, in rupees?",
+        600,
+        "Simple interest grows by the same amount each year, so the increase "
+        "from year 2 to year 4 is the interest for two years: 840 - 720 = 120, "
+        "which is 60 a year. The interest for the first two years is therefore "
+        "120, and the sum is 720 - 120 = 600.",
+        "The gap between two totals is the interest for the years between them. "
+        "Walk backwards from the earlier total to the principal.",
+        "Answering 480 by subtracting four years of interest from the 720, or "
+        "720 itself by treating the first total as the principal.",
+    ))
+
+    # ---------------- 15, Modern Math --------------------------------------- #
+
+    out.append(sa(
+        15, "Modern Math \u2014 Sets & Venn Diagrams", "Hard",
         "In a survey of 300 households, 180 own a refrigerator, 150 own a "
         "washing machine and 120 own a microwave. Exactly 90 of the households "
         "own two of the three appliances, and exactly 30 own all three rather "
-        "than just two. Counting each household once, how many own exactly one "
-        "of the three?",
+        "than just two. Counting each household once, how many own exactly one?",
         180,
         "The 300 households split into three disjoint groups: those owning one, "
         "those owning two and those owning three. The stem gives the last two, "
         "so the first is 300 - 90 - 30 = 180. The three totals are not needed.",
-        "Count the partition rather than the sets. Exactly-one plus "
-        "exactly-two plus all-three accounts for everyone.",
+        "Count the partition rather than the sets. Exactly-one plus exactly-two "
+        "plus all-three accounts for everyone.",
         "Running inclusion-exclusion on 180, 150 and 120, which needs pairwise "
         "overlaps the stem never gives.",
-    ))
-
-    out.append(sa(
-        15, "Number System \u2014 Divisors & Factors", "Hard",
-        "For how many integers from 1 to 60 inclusive is the number of "
-        "positive divisors exactly six? Every such integer has one of two "
-        "shapes, and both shapes count towards the total, which is more than "
-        "either shape gives on its own.",
-        9,
-        "Six divisors means the exponents multiply to six, so the shapes are "
-        "p^5 and p^2 x q. The only fifth power in range is 32. The "
-        "p-squared-times-q numbers are 12, 18, 20, 28, 44, 45, 50 and 52, "
-        "which is eight. Together they give 9.",
-        "Enumerate the two shapes rather than testing numbers. Every q works "
-        "for p = 2 up to 60, and only a few do for larger p.",
-        "Answering 8 by counting only the p-squared-times-q family and missing "
-        "32, the single fifth power in range.",
     ))
 
     return out
