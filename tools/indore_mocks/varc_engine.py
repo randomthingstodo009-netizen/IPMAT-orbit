@@ -1260,6 +1260,12 @@ def _set_for(paper: int):
         # extra-RC block and no bolt-on completion.
         return (F6.RC_F1 + F6.RC_F2, [F6.FILLER_F], F6.ERROR_F, F6.COMPLETION_F,
                 F6.MULTI_F, F6.JUMBLES_F, F6.PHRASAL_F, F6.IDIOMS_F, [])
+    if paper == 11:
+        import varc_set_k as KK
+        # Set K, written whole for the ninth paper. Same reasoning as sets D to H:
+        # any two papers sharing a passage or a stem fail the duplicate gate.
+        return (KK.RC_K, [KK.FILLER_K], KK.ERROR_K, KK.COMPLETION_K,
+                KK.MULTI_K, KK.JUMBLES_K, KK.PHRASAL_K, KK.IDIOMS_K, [])
     if paper == 10:
         import varc_set_h as H
         # Set H, written whole for the eighth paper. Its sentence completions are
@@ -1304,6 +1310,10 @@ def _conversation_for(paper: int):
         import varc_set_f as F6
         return [dict(q, passage=F6.CONVERSATION_F)
                 for q in F6.CONVERSATION_QUESTIONS_F]
+    if paper == 11:
+        import varc_set_k as KK
+        return [dict(q, passage=KK.CONVERSATION_K)
+                for q in KK.CONV_QUESTIONS_K]
     if paper == 10:
         import varc_set_h as H
         return [dict(q, passage=H.CONVERSATION_H)

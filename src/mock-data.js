@@ -35347,6 +35347,2007 @@ window.ORBIT_MOCK_DATA = {
       "trap": "The final clause is about the meeting where money is decided, so an option about committees looks like her conclusion, when the committee is where she wants the argument to land.",
       "section": "VARC"
     },
+    "ind11-mcq-01": {
+      "id": "ind11-mcq-01",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Profit & Loss",
+      "difficulty": "Hard",
+      "prompt": "A shopkeeper marks his goods at a fixed percentage above cost and then allows a discount of 25 per cent on the marked price. After a sale he finds his profit is 5 per cent of cost. What percentage above cost had he marked the goods?",
+      "options": [
+        "30%",
+        "45%",
+        "20%",
+        "40%"
+      ],
+      "answer": 3,
+      "explanation": "Take cost as 100. A profit of 5 per cent means the customer paid 105, and that is the marked price after a 25 per cent discount. So the marked price is 105/0.75 = 140, which is 40 above cost, or 40 per cent.",
+      "shortcut": "Work backwards through the single multiplication: the price paid is three quarters of the marked price. Divide by 0.75 before subtracting the cost.",
+      "trap": "Answering 30 by subtracting 25 from 5 and reversing the sign, which nets two percentages taken on different bases.",
+      "tags": [
+        "Arithmetic — Profit & Loss"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-02": {
+      "id": "ind11-mcq-02",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Speed, Time & Distance",
+      "difficulty": "Moderate",
+      "prompt": "A train 180 metres long, travelling at 54 kilometres per hour, crosses a bridge 270 metres long. How many seconds does the crossing take?",
+      "options": [
+        "30 seconds",
+        "12 seconds",
+        "18 seconds",
+        "45 seconds"
+      ],
+      "answer": 0,
+      "explanation": "The train must clear its own length as well as the bridge, so it covers 180 + 270 = 450 metres. Its speed is 54 x 5/18 = 15 metres per second, and 450/15 = 30 seconds.",
+      "shortcut": "Convert the speed first: 54 km/h is 15 m/s. Then divide the TOTAL distance -- length plus train -- by that speed.",
+      "trap": "Answering 18 by using the bridge length alone and forgetting that the rear of the train must also leave the bridge.",
+      "tags": [
+        "Arithmetic — Speed, Time & Distance"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-03": {
+      "id": "ind11-mcq-03",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Work & Time",
+      "difficulty": "Hard",
+      "prompt": "Two inlet pipes alone fill a tank in 12 hours and 18 hours, and a drain alone empties a full tank in 9 hours. All three are opened together while the tank is empty. How many times faster than the drain do the two inlets combined fill the tank?",
+      "options": [
+        "1.5 times",
+        "1.25 times",
+        "2 times",
+        "0.8 times"
+      ],
+      "answer": 1,
+      "explanation": "In one hour the inlets add 1/12 + 1/18 = 5/36 of the tank and the drain removes 1/9 = 4/36. The ratio of the inflow to the outflow is 5/4, which is 1.25. So the inlets fill 1.25 times as fast as the drain empties.",
+      "shortcut": "Add the two inlet rates as fractions over 36 first, then compare the two numerators. The comparison is between rates, not between times.",
+      "trap": "Answering 2 times by comparing 18 hours with 9 hours, which compares one inlet with the drain and ignores the other inlet.",
+      "tags": [
+        "Arithmetic — Work & Time"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-04": {
+      "id": "ind11-mcq-04",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Percentages",
+      "difficulty": "Hard",
+      "prompt": "A candidate scores 35 per cent on a test and fails by 30 marks. Another candidate scores 52 per cent on the same test and gets 4 marks more than the pass mark. How many marks is the pass mark?",
+      "options": [
+        "80",
+        "78",
+        "100",
+        "70"
+      ],
+      "answer": 2,
+      "explanation": "The two candidates differ by 17 per cent of the total, which is 30 + 4 = 34 marks, so the total is 34/0.17 = 200. A score of 35 per cent is 70, which is 30 short, so the pass mark is 100.",
+      "shortcut": "The gap between the two scores in marks equals the gap in percentages taken on the same total. That gives the total in one step, then either candidate gives the pass mark.",
+      "trap": "Answering 74 or 70 by treating one of the scores as the pass mark. Neither candidate passes at the pass mark itself -- one is short and the other clears it by four.",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-05": {
+      "id": "ind11-mcq-05",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratic Equations",
+      "difficulty": "Hard",
+      "prompt": "The equation x^2 - 8x + k = 0 has two integer roots. The constant k is a positive integer strictly below 20, and the two roots are taken to be unordered, so that a pair and its reverse count once. Counting each admissible value of k once, how many such values are there?",
+      "options": [
+        "2",
+        "5",
+        "3",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "The roots sum to 8 and multiply to k. The positive integer pairs summing to 8 are (1,7), (2,6), (3,5) and (4,4), giving k = 7, 12, 15 and 16. All four lie below 20, so there are four admissible values. The pair (0,8) would give k = 0, which is not positive.",
+      "shortcut": "List the pairs that sum to 8 and multiply each. Four values appear, and the two conditions -- positive and below 20 -- remove none of them.",
+      "trap": "Answering 3 by rejecting the repeated-root pair (4,4). A repeated root is still a root, and the stem does not ask for distinct roots.",
+      "tags": [
+        "Algebra — Quadratic Equations"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-06": {
+      "id": "ind11-mcq-06",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "difficulty": "Moderate",
+      "prompt": "In an arithmetic progression the first term is 5 and the common difference is 3. How many terms of the progression are less than 100?",
+      "options": [
+        "32",
+        "33",
+        "31",
+        "34"
+      ],
+      "answer": 0,
+      "explanation": "The n-th term is 5 + 3(n - 1). Setting it below 100 gives 3(n - 1) < 95, so n - 1 < 31.67 and n <= 32. The largest term below 100 is the 32nd, which is 5 + 93 = 98. So 32 terms qualify.",
+      "shortcut": "The 32nd term is 98 and the 33rd is 101, so 32 terms are below 100. Test the boundary term rather than trusting the inequality alone.",
+      "trap": "Answering 33 by rounding 31.67 up. The 33rd term is 101, which is not less than 100, so the count is the floor and not the ceiling.",
+      "tags": [
+        "Algebra — Sequences & Series"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-07": {
+      "id": "ind11-mcq-07",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions",
+      "difficulty": "Moderate",
+      "prompt": "A function is defined by the rule f(x) = 2x + 3 for every real number x. The function is applied to the number 2, and then applied again to the result of the first application. What number comes out?",
+      "options": [
+        "7",
+        "17",
+        "11",
+        "14"
+      ],
+      "answer": 1,
+      "explanation": "The inner value is f(2) = 2 x 2 + 3 = 7. Feeding 7 back gives f(7) = 14 + 3 = 17.",
+      "shortcut": "Work from the inside out, one application at a time. Never simplify the composition algebraically when a substitution is available.",
+      "trap": "Answering 11 by applying the rule to 2 twice as 4 + 3 + 4, or 7 by stopping after the inner application.",
+      "tags": [
+        "Algebra — Functions"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-08": {
+      "id": "ind11-mcq-08",
+      "qtype": "mcq",
+      "topic": "Algebra — Logarithms",
+      "difficulty": "Hard",
+      "prompt": "Three logarithms are to be combined: log base 2 of 16, log base 2 of 8, and log base 2 of 4. The first and second are taken as a sum and the third is then subtracted from that sum. What single value does the expression reduce to?",
+      "options": [
+        "7",
+        "3",
+        "5",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "The three logarithms are 4, 3 and 2 respectively, because 2^4 = 16, 2^3 = 8 and 2^2 = 4. So the expression is 4 + 3 - 2 = 5.",
+      "shortcut": "Convert each term to its exponent separately. Chaining the product and quotient rules also works, but three small numbers are faster.",
+      "trap": "Answering 4 by treating the expression as the logarithm of 16 + 8 - 4 = 20, which is not a power of 2 that this expression equals.",
+      "tags": [
+        "Algebra — Logarithms"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-09": {
+      "id": "ind11-mcq-09",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities",
+      "difficulty": "Moderate",
+      "prompt": "A value of x is admissible when it makes the expression x^2 - 5x + 6 zero or negative. Counting each admissible value once and including any that make the expression exactly zero, how many integers are admissible?",
+      "options": [
+        "3",
+        "4",
+        "1",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "Factorising gives (x - 2)(x - 3) <= 0, which holds between the roots INCLUSIVE of both. Between 2 and 3 there is no integer, so the integers in the closed interval are exactly 2 and 3, which is 2 of them. The closed sign is what puts both roots in the count.",
+      "shortcut": "Factorise, then read the sign: <= includes both roots, and < would exclude both. With consecutive roots those two readings differ by the whole answer.",
+      "trap": "Answering 0 by treating <= as strictly between the roots. That is the reading for <, and it leaves nothing at all here.",
+      "tags": [
+        "Algebra — Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-10": {
+      "id": "ind11-mcq-10",
+      "qtype": "mcq",
+      "topic": "Algebra — Matrices & Determinants",
+      "difficulty": "Moderate",
+      "prompt": "A two-by-two matrix has first row (k, 2) and second row (3, 4). Its determinant is zero. What is the value of k?",
+      "options": [
+        "1.5",
+        "6",
+        "-1.5",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "The determinant is k x 4 - 2 x 3 = 4k - 6. Setting it to zero gives 4k = 6 and k = 1.5.",
+      "shortcut": "A zero determinant means the rows are proportional, so k/3 = 2/4. Either route gives the same one-line equation.",
+      "trap": "Answering 6 by computing 2k - 3 = 0 from a column-wise reading of the entries, which puts the entries in the wrong places.",
+      "tags": [
+        "Algebra — Matrices & Determinants"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-11": {
+      "id": "ind11-mcq-11",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "difficulty": "Moderate",
+      "prompt": "A geometric progression has first term 4 and common ratio 1/2. What is the sum of all its terms, taken to infinity?",
+      "options": [
+        "It has no finite sum",
+        "8",
+        "4",
+        "16"
+      ],
+      "answer": 1,
+      "explanation": "The sum to infinity is a/(1 - r), which is 4/(1 - 1/2) = 4/(1/2) = 8. The ratio is below 1 in size, so the series converges.",
+      "shortcut": "The infinite sum exists only when the ratio is smaller than 1. Check that first, then divide the first term by one minus the ratio.",
+      "trap": "Choosing 'no finite sum' because the series never ends. A series with a ratio below 1 has a perfectly finite total; that is what convergence means.",
+      "tags": [
+        "Algebra — Sequences & Series"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-12": {
+      "id": "ind11-mcq-12",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations",
+      "difficulty": "Moderate",
+      "prompt": "Two numbers add up to 30, and the larger of the two is exactly twice the smaller. Counting each number once, what is the smaller of the two numbers?",
+      "options": [
+        "20",
+        "5",
+        "10",
+        "15"
+      ],
+      "answer": 2,
+      "explanation": "If the smaller number is x, the larger is 2x and 3x = 30, so x = 10. The two numbers are 10 and 20.",
+      "shortcut": "One variable is enough. Write the larger in terms of the smaller and let one equation finish it.",
+      "trap": "Answering 15 by halving the sum, which is what equal numbers would give. These are not equal.",
+      "tags": [
+        "Algebra — Linear Equations"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-13": {
+      "id": "ind11-mcq-13",
+      "qtype": "mcq",
+      "topic": "Geometry — Triangles",
+      "difficulty": "Easy",
+      "prompt": "In a triangle the two shorter sides are 6 and 8 centimetres. If the triangle is right-angled, how long is the longest side?",
+      "options": [
+        "14 cm",
+        "12 cm",
+        "9 cm",
+        "10 cm"
+      ],
+      "answer": 3,
+      "explanation": "The longest side is the hypotenuse, so it is the square root of 36 + 64 = 100, which is 10 centimetres.",
+      "shortcut": "A 6-8-10 triangle is the 3-4-5 triple scaled by two. Recognising it removes the arithmetic.",
+      "trap": "Answering 14 by adding the two sides. That is the degenerate triangle, which has no area and is not a triangle at all.",
+      "tags": [
+        "Geometry — Triangles"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-14": {
+      "id": "ind11-mcq-14",
+      "qtype": "mcq",
+      "topic": "Geometry — Circles",
+      "difficulty": "Moderate",
+      "prompt": "A chord of a circle of radius 15 centimetres is 24 centimetres long. A second chord is drawn parallel to the first, on the same side of the centre and 3 centimetres further from it. How long is the second chord?",
+      "options": [
+        "18 cm",
+        "24 cm",
+        "12 cm",
+        "21 cm"
+      ],
+      "answer": 0,
+      "explanation": "Half of the first chord is 12, so its distance from the centre is the square root of 225 - 144 = 81, which is 9. Three centimetres further from the centre is 12. At distance 12 the half-chord is the square root of 225 - 144 = 81, which is 9, so the whole chord is 18. The 9-12-15 triple serves both chords.",
+      "shortcut": "Halve the chord, then use the right triangle from the centre. Both chords give a 9-12-15 triple, and the second one swaps which leg is which.",
+      "trap": "Answering 21 by subtracting the 3 from the 24, or 12 by reporting the half-chord rather than the whole one.",
+      "tags": [
+        "Geometry — Circles"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-15": {
+      "id": "ind11-mcq-15",
+      "qtype": "mcq",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "Moderate",
+      "prompt": "Two points are plotted in the coordinate plane, at (3, 4) and at (6, 8). What is the straight-line distance between those two points, in the same units as the coordinates?",
+      "options": [
+        "3",
+        "5",
+        "7",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "The differences are 3 in x and 4 in y, so the distance is the square root of 9 + 16 = 25, which is 5.",
+      "shortcut": "A 3-4-5 right triangle appears in the coordinate differences. Read the differences first and the answer is visible.",
+      "trap": "Answering 7 by adding the two differences. Distance is the diagonal, not the sum along the axes.",
+      "tags": [
+        "Geometry — Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-16": {
+      "id": "ind11-mcq-16",
+      "qtype": "mcq",
+      "topic": "Geometry — Mensuration",
+      "difficulty": "Hard",
+      "prompt": "A cylinder has a radius of 7 centimetres and a height of 10 centimetres. A second cylinder has twice the radius and half the height. What is the ratio of the volume of the second cylinder to the volume of the first?",
+      "options": [
+        "1:2",
+        "1:1",
+        "2:1",
+        "4:1"
+      ],
+      "answer": 2,
+      "explanation": "Volume goes as the square of the radius times the height. The radius doubles, so the radius term becomes four times as large; the height halves, so the volume is 4 x 1/2 = 2 times the first. The ratio is 2:1.",
+      "shortcut": "Only the multipliers matter: volume scales with radius squared and with height. Write the two factors and multiply.",
+      "trap": "Answering 4:1 by squaring the radius and ignoring that the height halved, or 1:1 by assuming the two changes cancel.",
+      "tags": [
+        "Geometry — Mensuration"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-17": {
+      "id": "ind11-mcq-17",
+      "qtype": "mcq",
+      "topic": "Number System — Remainders",
+      "difficulty": "Hard",
+      "prompt": "The number 7 raised to the power 20 is divided by 5, and a remainder is left. The powers of 7 taken in order leave remainders that repeat, and it is that repetition which makes the question answerable without computing the number. What is the remainder?",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "Modulo 5 the powers of 7 run 2, 4, 3, 1 and then repeat, so the cycle has length 4. Since 20 is a multiple of 4, the remainder is the last element of the cycle, which is 1.",
+      "shortcut": "Reduce the base first: 7 leaves 2 modulo 5. Then the cycle of 2 modulo 5 is length 4, and a multiple of 4 lands on the cycle's last entry.",
+      "trap": "Answering 2 by taking the reduced base. That is the remainder for the power 1, not for a power that is a multiple of the cycle length.",
+      "tags": [
+        "Number System — Remainders"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-18": {
+      "id": "ind11-mcq-18",
+      "qtype": "mcq",
+      "topic": "Number System — Divisibility",
+      "difficulty": "Hard",
+      "prompt": "Among the integers from 1 to 200 inclusive, some are divisible by 4 and some of those are also divisible by 6. Counting each integer once, how many are divisible by 4 but not by 6? Both endpoints are counted where they qualify.",
+      "options": [
+        "34",
+        "50",
+        "33",
+        "17"
+      ],
+      "answer": 0,
+      "explanation": "Multiples of 4 up to 200 number 200/4 = 50. Multiples of both 4 and 6 are multiples of 12, and there are 200/12 = 16 of them. So 50 - 16 = 34.",
+      "shortcut": "Count what the 'and' gives (multiples of 12) and subtract it. The size of the excluded set is the whole question.",
+      "trap": "Answering 33 by subtracting 17 after rounding up. There are 16 multiples of 12 up to 200, since 12 x 16 = 192 and 12 x 17 = 204.",
+      "tags": [
+        "Number System — Divisibility"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-19": {
+      "id": "ind11-mcq-19",
+      "qtype": "mcq",
+      "topic": "Number System — HCF & LCM",
+      "difficulty": "Easy",
+      "prompt": "What is the highest common factor of 84 and 126?",
+      "options": [
+        "63",
+        "42",
+        "21",
+        "14"
+      ],
+      "answer": 1,
+      "explanation": "Euclid's algorithm: 126 - 84 = 42 and 84 - 2 x 42 = 0, so the highest common factor is 42. Checking, 84 = 2 x 42 and 126 = 3 x 42.",
+      "shortcut": "Subtract the smaller from the larger repeatedly. Two subtractions finish this pair entirely.",
+      "trap": "Answering 21 by stopping at a common divisor that is not the highest one. Both numbers are even, so 42 is reachable.",
+      "tags": [
+        "Number System — HCF & LCM"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-20": {
+      "id": "ind11-mcq-20",
+      "qtype": "mcq",
+      "topic": "Number System — Number Theory",
+      "difficulty": "Moderate",
+      "prompt": "A two-digit number is equal to nine times the sum of its own digits. The tens digit and the units digit are different, and neither is zero. What is the number?",
+      "options": [
+        "27",
+        "45",
+        "81",
+        "18"
+      ],
+      "answer": 2,
+      "explanation": "If the tens digit is a and the units digit is b, then 10a + b = 9(a + b), which simplifies to a = 8b. Since b is a digit and a must be non-zero, b = 1 is the only possibility and a = 8. The number is 81, and 9 times its digit sum of 9 is indeed 81.",
+      "shortcut": "Reduce to a single relation between the two digits first, then the digit range settles it. a = 8b admits exactly one pair.",
+      "trap": "Choosing 18 by reversing the digits. It is nine times its digit sum only if you read the digits backwards; 9 times 9 is 81, not 18.",
+      "tags": [
+        "Number System — Number Theory"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-21": {
+      "id": "ind11-mcq-21",
+      "qtype": "mcq",
+      "topic": "Modern Math — Probability",
+      "difficulty": "Easy",
+      "prompt": "A fair die is rolled once. Given that the result is an even number, what is the probability that it is greater than 2?",
+      "options": [
+        "1/2",
+        "1/3",
+        "5/6",
+        "2/3"
+      ],
+      "answer": 3,
+      "explanation": "The condition narrows the sample space to 2, 4 and 6, which is three outcomes. Of those, 4 and 6 are greater than 2, which is two. The probability is 2/3.",
+      "shortcut": "Rewrite the sample space first. A conditional probability is a ratio of two counts INSIDE the narrowed space, not in the original six.",
+      "trap": "Answering 4/6 or 1/2 by counting in the original six outcomes. Given the die is even, only three outcomes are still live.",
+      "tags": [
+        "Modern Math — Probability"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-22": {
+      "id": "ind11-mcq-22",
+      "qtype": "mcq",
+      "topic": "Modern Math — Permutation & Combination",
+      "difficulty": "Easy",
+      "prompt": "How many distinct arrangements can be made from all five letters of the word LEVEL, counting two arrangements as the same whenever they spell the same sequence?",
+      "options": [
+        "30",
+        "120",
+        "60",
+        "20"
+      ],
+      "answer": 0,
+      "explanation": "LEVEL has five letters with L twice and E twice, so the number of distinct arrangements is 5!/(2! x 2!) = 120/4 = 30.",
+      "shortcut": "Divide by the factorial of each repeat count. Two doublings means divide by four, not by two.",
+      "trap": "Answering 120 by treating all five letters as distinct. That counts each arrangement four times, once for each way of swapping the two Ls and the two Es.",
+      "tags": [
+        "Modern Math — Permutation & Combination"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-23": {
+      "id": "ind11-mcq-23",
+      "qtype": "mcq",
+      "topic": "Modern Math — Sets & Venn Diagrams",
+      "difficulty": "Hard",
+      "prompt": "In a class of 40 students, 25 play cricket and 20 play football. Exactly 5 of the students play neither game, and every remaining student plays at least one of the two. How many students play both games?",
+      "options": [
+        "45",
+        "10",
+        "5",
+        "15"
+      ],
+      "answer": 1,
+      "explanation": "The number playing at least one game is 40 - 5 = 35. Inclusion and exclusion gives 25 + 20 - both = 35, so both = 45 - 35 = 10.",
+      "shortcut": "Take the 'neither' group off the total first; that is the number inside the two circles. Then the overlap is what remains after subtracting.",
+      "trap": "Answering 45 by adding the two groups and forgetting the overlap entirely. The overlap is exactly what the question asks for.",
+      "tags": [
+        "Modern Math — Sets & Venn Diagrams"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-24": {
+      "id": "ind11-mcq-24",
+      "qtype": "mcq",
+      "topic": "Modern Math — Statistics",
+      "difficulty": "Easy",
+      "prompt": "A data set of eleven observations has a median of 20. If the smallest observation is decreased by 5, what is the new median?",
+      "options": [
+        "22.5",
+        "Cannot be determined",
+        "20",
+        "15"
+      ],
+      "answer": 2,
+      "explanation": "With eleven observations the median is the sixth value in order. Changing the SMALLEST value cannot move the sixth value, because the smallest is already first. The median stays 20.",
+      "shortcut": "Ask which position the changed value occupies. An eleven-item median is the sixth, and the first value never reaches it.",
+      "trap": "Answering 15 by subtracting 5 from the median. That assumes the smallest observation is the median, which it is not.",
+      "tags": [
+        "Modern Math — Statistics"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-25": {
+      "id": "ind11-mcq-25",
+      "qtype": "mcq",
+      "topic": "Modern Math — Sets & Counting",
+      "difficulty": "Moderate",
+      "prompt": "A set contains five elements. Its subsets are counted once each, counting the set itself and the empty set. How many of those subsets contain at least two elements?",
+      "options": [
+        "32",
+        "31",
+        "16",
+        "26"
+      ],
+      "answer": 3,
+      "explanation": "The set has 2^5 = 32 subsets in all. The ones with fewer than two elements are the empty set and the five singletons, which is 6. So 32 - 6 = 26 contain at least two elements.",
+      "shortcut": "'At least two' means everything except the empty set and the five single-element sets. Count the small ones and subtract.",
+      "trap": "Answering 31 by removing only the empty set, or 16 by halving the total for a boundary that is not the midpoint.",
+      "tags": [
+        "Modern Math — Sets & Counting"
+      ],
+      "section": "QA"
+    },
+    "ind11-mcq-26": {
+      "id": "ind11-mcq-26",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tables",
+      "difficulty": "Hard",
+      "prompt": "Using the table above, and ranking each faculty on the number of items it lends divided by the number of its registered members, which faculty lends the most items per member?",
+      "options": [
+        "Arts",
+        "Law",
+        "Science",
+        "Medicine"
+      ],
+      "answer": 0,
+      "explanation": "Arts is 9600 over 800, which is 12 per member. Law is 4800 over 500, which is 9.6. Science is 7500 over 1500, which is 5, and Medicine is 6300 over 2100, which is 3. Arts leads on the rate.",
+      "shortcut": "Arts leads on the rate, and Law leads on the raw number of issues relative to its size only if the divisor is forgotten. The member column is the divisor in every faculty.",
+      "trap": "Choosing Law because 4800 over 500 looks close to Arts once the figures are skimmed, or choosing Science because it has the largest member count. A rate is a division, and the member column is the divisor.",
+      "tags": [
+        "Data Interpretation — Tables"
+      ],
+      "passage": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once.\n\nIssues per member is a faculty's issues divided by its members. A renewal is a loan of an item that has already been counted as an issue.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Faculty",
+            "Issues",
+            "Members",
+            "Renewals"
+          ],
+          "rows": [
+            [
+              "Arts",
+              "9600",
+              "800",
+              "2400"
+            ],
+            [
+              "Science",
+              "7500",
+              "1500",
+              "1500"
+            ],
+            [
+              "Law",
+              "4800",
+              "500",
+              "1200"
+            ],
+            [
+              "Medicine",
+              "6300",
+              "2100",
+              "900"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Faculty, Issues, Members, Renewals. Every number in it is the one the question paper prints.",
+          "caption": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once."
+        },
+        "caption": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once."
+      }
+    },
+    "ind11-mcq-27": {
+      "id": "ind11-mcq-27",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tables",
+      "difficulty": "Hard",
+      "prompt": "Pooling all four faculties into a single figure, what is the library's overall issues-per-member rate for the year, to one decimal place?",
+      "options": [
+        "12.0",
+        "5.8",
+        "7.0",
+        "4.8"
+      ],
+      "answer": 1,
+      "explanation": "The combined issues are 9600 + 7500 + 4800 + 6300 = 28200 and the combined members are 800 + 1500 + 500 + 2100 = 4900. The rate is 28200/4900 = 5.755..., which rounds to 5.8.",
+      "shortcut": "Pool the columns and divide once. An overall rate is weighted by members, so Medicine and Science pull it down heavily.",
+      "trap": "Answering 7.0 by averaging the four faculty figures, 12, 5, 9.6 and 3, and rounding. That gives a faculty with 800 members the same weight as one with 2100.",
+      "tags": [
+        "Data Interpretation — Tables"
+      ],
+      "passage": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once.\n\nIssues per member is a faculty's issues divided by its members. A renewal is a loan of an item that has already been counted as an issue.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Faculty",
+            "Issues",
+            "Members",
+            "Renewals"
+          ],
+          "rows": [
+            [
+              "Arts",
+              "9600",
+              "800",
+              "2400"
+            ],
+            [
+              "Science",
+              "7500",
+              "1500",
+              "1500"
+            ],
+            [
+              "Law",
+              "4800",
+              "500",
+              "1200"
+            ],
+            [
+              "Medicine",
+              "6300",
+              "2100",
+              "900"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Faculty, Issues, Members, Renewals. Every number in it is the one the question paper prints.",
+          "caption": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once."
+        },
+        "caption": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once."
+      }
+    },
+    "ind11-mcq-28": {
+      "id": "ind11-mcq-28",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tables",
+      "difficulty": "Hard",
+      "prompt": "Adding the four faculties together, Law's issues are what percentage of the library's total issues for the year, to one decimal place?",
+      "options": [
+        "12.0%",
+        "26.7%",
+        "17.0%",
+        "21.0%"
+      ],
+      "answer": 2,
+      "explanation": "Total issues are 28200 and Law accounts for 4800, so the share is 4800/28200 = 0.17021..., which is 17.0 per cent.",
+      "shortcut": "Reduce the fraction before dividing: 48/282 is 8/47, and 1/47 is about 2.13 per cent, so 8/47 is about 17 per cent.",
+      "trap": "Answering 21.0 by dividing 4800 by a total that omits one faculty, or 26.7 by using Arts' issues against Law's total.",
+      "tags": [
+        "Data Interpretation — Tables"
+      ],
+      "passage": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once.\n\nIssues per member is a faculty's issues divided by its members. A renewal is a loan of an item that has already been counted as an issue.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Faculty",
+            "Issues",
+            "Members",
+            "Renewals"
+          ],
+          "rows": [
+            [
+              "Arts",
+              "9600",
+              "800",
+              "2400"
+            ],
+            [
+              "Science",
+              "7500",
+              "1500",
+              "1500"
+            ],
+            [
+              "Law",
+              "4800",
+              "500",
+              "1200"
+            ],
+            [
+              "Medicine",
+              "6300",
+              "2100",
+              "900"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Faculty, Issues, Members, Renewals. Every number in it is the one the question paper prints.",
+          "caption": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once."
+        },
+        "caption": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once."
+      }
+    },
+    "ind11-mcq-29": {
+      "id": "ind11-mcq-29",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tables",
+      "difficulty": "Hard",
+      "prompt": "If Medicine's member count fell by 25 per cent next year while its issues stayed exactly the same, what would its issues per member become?",
+      "options": [
+        "3",
+        "2.25",
+        "3.75",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "Medicine's members are 2100, so a 25 per cent fall takes them to 1575. With issues unchanged at 6300 the rate becomes 6300/1575 = 4, against 3 before.",
+      "shortcut": "A 25 per cent fall in the divisor is a rise of one third in the ratio: 3 x 4/3 = 4. No division needed.",
+      "trap": "Answering 3.75 by treating the fall as acting on the rate itself and multiplying by 5/4 in the wrong direction, or 2.25 by applying the 25 per cent to the rate.",
+      "tags": [
+        "Data Interpretation — Tables"
+      ],
+      "passage": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once.\n\nIssues per member is a faculty's issues divided by its members. A renewal is a loan of an item that has already been counted as an issue.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Faculty",
+            "Issues",
+            "Members",
+            "Renewals"
+          ],
+          "rows": [
+            [
+              "Arts",
+              "9600",
+              "800",
+              "2400"
+            ],
+            [
+              "Science",
+              "7500",
+              "1500",
+              "1500"
+            ],
+            [
+              "Law",
+              "4800",
+              "500",
+              "1200"
+            ],
+            [
+              "Medicine",
+              "6300",
+              "2100",
+              "900"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Faculty, Issues, Members, Renewals. Every number in it is the one the question paper prints.",
+          "caption": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once."
+        },
+        "caption": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once."
+      }
+    },
+    "ind11-mcq-30": {
+      "id": "ind11-mcq-30",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tables",
+      "difficulty": "Hard",
+      "prompt": "Counting renewals as additional loans, which faculty accounts for the largest total number of loans, issues and renewals together?",
+      "options": [
+        "Arts",
+        "Science",
+        "Law",
+        "Medicine"
+      ],
+      "answer": 0,
+      "explanation": "The totals are Arts 9600 + 2400 = 12000, Science 7500 + 1500 = 9000, Law 4800 + 1200 = 6000 and Medicine 6300 + 900 = 7200. Arts is largest, and it was already largest on issues alone, so the renewal column does not change the ranking here.",
+      "shortcut": "Add the two counts for each faculty and compare. Arts leads on both columns separately, so it must lead on the sum.",
+      "trap": "Choosing Science because its renewals figure is large relative to its members. The question counts loans, not loans per borrower.",
+      "tags": [
+        "Data Interpretation — Tables"
+      ],
+      "passage": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once.\n\nIssues per member is a faculty's issues divided by its members. A renewal is a loan of an item that has already been counted as an issue.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Faculty",
+            "Issues",
+            "Members",
+            "Renewals"
+          ],
+          "rows": [
+            [
+              "Arts",
+              "9600",
+              "800",
+              "2400"
+            ],
+            [
+              "Science",
+              "7500",
+              "1500",
+              "1500"
+            ],
+            [
+              "Law",
+              "4800",
+              "500",
+              "1200"
+            ],
+            [
+              "Medicine",
+              "6300",
+              "2100",
+              "900"
+            ]
+          ],
+          "alt": "A table of 4 rows over the columns: Faculty, Issues, Members, Renewals. Every number in it is the one the question paper prints.",
+          "caption": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once."
+        },
+        "caption": "A university library reports one year of circulation across four faculties. Issues are counts of items lent; members are the number of registered borrowers; renewals are further loans of items already counted once."
+      }
+    },
+    "ind11-sa-01": {
+      "id": "ind11-sa-01",
+      "qtype": "sa",
+      "topic": "Modern Math — Statistics",
+      "difficulty": "Hard",
+      "prompt": "For the four trading days shown above, the mean is the total of the four takings divided by the number of days. What were the mean daily takings, in rupees?",
+      "answerText": "325",
+      "explanation": "The four takings total 240 + 300 + 360 + 400 = 1300, and the mean is 1300/4 = 325.",
+      "shortcut": "Add the four figures once and divide by four. The mean is the total spread over the days.",
+      "trap": "Dividing by the number of different values rather than the number of days, which gives 433.",
+      "tags": [
+        "Modern Math — Statistics"
+      ],
+      "passage": "Daily takings, in rupees, over four days: 240, 300, 360 and 400.",
+      "section": "QA"
+    },
+    "ind11-sa-02": {
+      "id": "ind11-sa-02",
+      "qtype": "sa",
+      "topic": "Modern Math — Statistics",
+      "difficulty": "Hard",
+      "prompt": "For those same four trading days, the median is the midpoint of the two middle values once the days are arranged in order. What were the median daily takings, in rupees?",
+      "answerText": "330",
+      "explanation": "In order the takings are 240, 300, 360 and 400. With four days the median is the mean of the second and third: (300 + 360)/2 = 330.",
+      "shortcut": "With an even number of days there is no single middle day. Halve the sum of the two that sit in the middle.",
+      "trap": "Reporting 300, the second value, as though four days had a middle one.",
+      "tags": [
+        "Modern Math — Statistics"
+      ],
+      "passage": "Daily takings, in rupees, over four days: 240, 300, 360 and 400.",
+      "section": "QA"
+    },
+    "ind11-sa-03": {
+      "id": "ind11-sa-03",
+      "qtype": "sa",
+      "topic": "Modern Math — Statistics",
+      "difficulty": "Hard",
+      "prompt": "Using the mean you worked out for the four trading days above, count the days whose takings were strictly greater than it. For how many of the four days did the takings exceed the mean?",
+      "answerText": "2",
+      "explanation": "The mean is 325. The days above it are 360 and 400, so two days exceeded it. The days at 240 and 300 are below.",
+      "shortcut": "Compute the mean, then count only the days strictly above it. A day equal to the mean would not count either.",
+      "trap": "Answering 3 by including the day at 300, which is below the mean of 325 rather than above it.",
+      "tags": [
+        "Modern Math — Statistics"
+      ],
+      "passage": "Daily takings, in rupees, over four days: 240, 300, 360 and 400.",
+      "section": "QA"
+    },
+    "ind11-sa-04": {
+      "id": "ind11-sa-04",
+      "qtype": "sa",
+      "topic": "Geometry — Mensuration",
+      "difficulty": "Easy",
+      "prompt": "A triangle has a base of 28 metres and a height of 15 metres. What is its area, in square metres?",
+      "answerText": "210",
+      "explanation": "The area of a triangle is half the base times the height, so 28 x 15 / 2 = 210 square metres.",
+      "shortcut": "Halve one number before multiplying: 14 x 15 is easier and gives the same area.",
+      "trap": "Answering 420 by taking base times height, which is the rectangle around the triangle rather than the triangle.",
+      "tags": [
+        "Geometry — Mensuration"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-05": {
+      "id": "ind11-sa-05",
+      "qtype": "sa",
+      "topic": "Arithmetic — Profit & Loss",
+      "difficulty": "Easy",
+      "prompt": "A trader buys an article for Rs 400 and sells it for Rs 500. What is the profit, in rupees?",
+      "answerText": "100",
+      "explanation": "Profit is the selling price less the cost price: 500 - 400 = 100.",
+      "shortcut": "Subtract cost from selling price. The order matters only for the sign.",
+      "trap": "Answering 400 or 500 by reporting one of the two prices rather than the gap between them.",
+      "tags": [
+        "Arithmetic — Profit & Loss"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-06": {
+      "id": "ind11-sa-06",
+      "qtype": "sa",
+      "topic": "Algebra — Logarithms",
+      "difficulty": "Easy",
+      "prompt": "What is the value of log base 3 of 81?",
+      "answerText": "4",
+      "explanation": "The question asks for the power of 3 that gives 81. Since 3^4 = 81, the value is 4.",
+      "shortcut": "Count the factors of 3 in 81. A logarithm is a count of repeated factors.",
+      "trap": "Answering 27 by stopping one multiplication short, or 4 x 3 = 12 by confusing the value with the base times it.",
+      "tags": [
+        "Algebra — Logarithms"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-07": {
+      "id": "ind11-sa-07",
+      "qtype": "sa",
+      "topic": "Algebra — Inequalities",
+      "difficulty": "Easy",
+      "prompt": "How many positive integers x satisfy 3x + 7 < 40?",
+      "answerText": "10",
+      "explanation": "Subtracting 7 gives 3x < 33, so x < 11. The sign is strict, so x = 11 does not qualify and the positive integers are 1 to 10, which is 10.",
+      "shortcut": "Solve for the boundary, then read the sign. An excluded endpoint changes the count by exactly one.",
+      "trap": "Answering 11 by including x = 11, where the left side is exactly 40.",
+      "tags": [
+        "Algebra — Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-08": {
+      "id": "ind11-sa-08",
+      "qtype": "sa",
+      "topic": "Arithmetic — Simple & Compound Interest",
+      "difficulty": "Easy",
+      "prompt": "A sum doubles in 8 years at simple interest. In how many years does it become four times itself?",
+      "answerText": "24",
+      "explanation": "Doubling means the interest in 8 years equals the principal. Four times needs three times the principal in interest, which takes 3 x 8 = 24 years.",
+      "shortcut": "Simple interest grows by a fixed amount each year, so three times as much growth takes three times as long.",
+      "trap": "Answering 16 by doubling the doubling time, which is the rule for a different kind of interest.",
+      "tags": [
+        "Arithmetic — Simple & Compound Interest"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-09": {
+      "id": "ind11-sa-09",
+      "qtype": "sa",
+      "topic": "Arithmetic — Percentages",
+      "difficulty": "Easy",
+      "prompt": "What is 15 per cent of 240?",
+      "answerText": "36",
+      "explanation": "Ten per cent of 240 is 24 and five per cent is 12, so fifteen per cent is 24 + 12 = 36.",
+      "shortcut": "Split the percentage into ten and five. Both are reachable by moving the decimal point and halving.",
+      "trap": "Answering 24 by taking only the ten per cent, or 16 by dividing 240 by fifteen.",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-10": {
+      "id": "ind11-sa-10",
+      "qtype": "sa",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "Moderate",
+      "prompt": "The line through the points (1, 3) and (5, 11) is extended in both directions. Counting a lattice point only when both of its coordinates are whole numbers, how many lattice points on this line lie strictly between the two given points?",
+      "answerText": "3",
+      "explanation": "The gradient is (11 - 3)/(5 - 1) = 2 and the line is y = 2x + 1, so every whole value of x gives a lattice point. The whole numbers strictly between 1 and 5 are 2, 3 and 4, which is 3 points.",
+      "shortcut": "An integer gradient means every integer x lands on a lattice point. Count the integers strictly between the endpoints.",
+      "trap": "Answering 5 by counting the two endpoints, which 'strictly between' excludes.",
+      "tags": [
+        "Geometry — Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-11": {
+      "id": "ind11-sa-11",
+      "qtype": "sa",
+      "topic": "Arithmetic — Profit & Loss",
+      "difficulty": "Hard",
+      "prompt": "A jacket is marked at Rs 1,250 and then sold at a discount of 12 per cent on the marked price. After the sale the shop finds that it has made a profit of 10 per cent on the amount it originally paid for the jacket, rather than the loss it had feared. What did the shop pay for the jacket, in rupees?",
+      "answerText": "1000",
+      "explanation": "The selling price is 88 per cent of 1250, which is 1100. That 1100 is 110 per cent of the cost, so the cost is 1100/1.1 = 1000.",
+      "shortcut": "Two steps, and the order matters: the discount acts on the marked price and the profit on the cost. Do the discount first.",
+      "trap": "Answering 1100, which is the selling price rather than the cost. The profit is taken on the cost, so the cost must be below the price.",
+      "tags": [
+        "Arithmetic — Profit & Loss"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-12": {
+      "id": "ind11-sa-12",
+      "qtype": "sa",
+      "topic": "Algebra — Quadratic Equations",
+      "difficulty": "Moderate",
+      "prompt": "The quadratic equation x^2 - px + 24 = 0 has two integer roots that differ by 5, and the constant p is known to be positive rather than negative. Counting each root once, what is the value of p?",
+      "answerText": "11",
+      "explanation": "The roots multiply to 24 and differ by 5, so they are 3 and 8. Their sum is 11, and the sum of the roots equals p, so p = 11.",
+      "shortcut": "The constant term gives the product and the coefficient of x gives the sum. List the factor pairs of 24 and keep the one differing by 5.",
+      "trap": "Answering 10 by taking 4 and 6, whose difference is 2 rather than 5.",
+      "tags": [
+        "Algebra — Quadratic Equations"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-13": {
+      "id": "ind11-sa-13",
+      "qtype": "sa",
+      "topic": "Arithmetic — Mixtures & Alligation",
+      "difficulty": "Moderate",
+      "prompt": "A trader mixes two varieties of tea costing Rs 36 and Rs 48 per kilogram and sells 30 kilograms of the mixture at Rs 42 per kilogram, neither gaining nor losing on the transaction as a whole. How many kilograms of the cheaper variety are in the mixture?",
+      "answerText": "15",
+      "explanation": "With no profit the selling price equals the cost of the mixture, so the 30 kilograms cost 30 x 42 = 1260. If x kilograms are the cheaper tea, 36x + 48(30 - x) = 1260, which gives x = 15.",
+      "shortcut": "The average cost of 42 is exactly halfway between 36 and 48, so the two varieties are present in equal quantities: 15 kilograms each.",
+      "trap": "Answering 18 by weighting towards the cheaper tea. The selling price is exactly midway between the two costs, so the weights are equal.",
+      "tags": [
+        "Arithmetic — Mixtures & Alligation"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-14": {
+      "id": "ind11-sa-14",
+      "qtype": "sa",
+      "topic": "Modern Math — Sets & Venn Diagrams",
+      "difficulty": "Hard",
+      "prompt": "In a survey of 300 households, 180 own a refrigerator, 150 own a washing machine and 120 own a microwave. Exactly 90 of the households own two of the three appliances, and exactly 30 own all three rather than just two. Counting each household once, how many own exactly one of the three?",
+      "answerText": "180",
+      "explanation": "The 300 households split into three disjoint groups: those owning one, those owning two and those owning three. The stem gives the last two, so the first is 300 - 90 - 30 = 180. The three totals are not needed.",
+      "shortcut": "Count the partition rather than the sets. Exactly-one plus exactly-two plus all-three accounts for everyone.",
+      "trap": "Running inclusion-exclusion on 180, 150 and 120, which needs pairwise overlaps the stem never gives.",
+      "tags": [
+        "Modern Math — Sets & Venn Diagrams"
+      ],
+      "section": "QA"
+    },
+    "ind11-sa-15": {
+      "id": "ind11-sa-15",
+      "qtype": "sa",
+      "topic": "Number System — Divisors & Factors",
+      "difficulty": "Moderate",
+      "prompt": "For how many integers from 1 to 60 inclusive is the number of positive divisors exactly six? Every such integer has one of two shapes, and both shapes count towards the total, which is more than either shape gives on its own.",
+      "answerText": "9",
+      "explanation": "Six divisors means the exponents multiply to six, so the shapes are p^5 and p^2 x q. The only fifth power in range is 32. The p-squared-times-q numbers are 12, 18, 20, 28, 44, 45, 50 and 52, which is eight. Together they give 9.",
+      "shortcut": "Enumerate the two shapes rather than testing numbers. Every q works for p = 2 up to 60, and only a few do for larger p.",
+      "trap": "Answering 8 by counting only the p-squared-times-q family and missing 32, the single fifth power in range.",
+      "tags": [
+        "Number System — Divisors & Factors"
+      ],
+      "section": "QA"
+    },
+    "ind11-varc-01": {
+      "id": "ind11-varc-01",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "Which statement best captures what the passage is for",
+      "passage": "Precision is the cheapest form of rigour, and the most easily mistaken for it. A measurement reported to four decimal places looks more considered than the same measurement reported as \"about seven\". The extra digits cost nothing to supply and nothing to check, which is exactly why they carry so little information. What they carry is an appearance, and the appearance is persuasive in proportion to how little the reader knows about the instrument that produced it.\n\nConsider a hospital that reports average waiting times to the nearest minute. The figure is computed from admission and discharge timestamps, and every one of those timestamps records a decision: when a patient is judged to have arrived, when a bed is judged to have become free. Two hospitals with identical processes can differ by twenty minutes in their reported averages because one of them logs arrival at triage and the other at registration. The minutes are real in the arithmetic and arbitrary in the world, and no number of decimal places tells the reader which is which.\n\nThe usual remedy offered for this is a confidence interval. It is a real improvement and it is not an answer, because the interval is computed from the same timestamps. It will faithfully report that the mean lies between such and such a figure, and it will be silent about the four minutes of definitional slack that sit inside the mean. A reader who trusts the interval has been given a more honest account of the sampling error and no account at all of the error that mattered.\n\nWhat would actually help is duller. Report the definition alongside the number, in the same font and the same sentence, so that the two cannot be separated by a reader in a hurry. Say \"the median wait from triage to bed assignment was 42 minutes\" rather than \"the average wait was 41.8 minutes\", and the reader now knows what was measured, by whom, and from which end. The figure is less precise and it is more true, and the reason is that it has stopped pretending to contain information it never had.",
+      "options": [
+        "a rule for how hospitals should report their waiting times.",
+        "a distinction between precision and rigour, and what follows from it.",
+        "an account of how a confidence interval is calculated.",
+        "a case for replacing figures with verbal description."
+      ],
+      "answer": 1,
+      "explanation": "The passage opens by separating precision from rigour and returns to the distinction in every paragraph: extra digits cost nothing and carry little, the minute-level figure hides a definitional choice, and the recommended remedy is a less precise, more explicit statement. “A rule for how hospitals should report their ...” overstates a hospital example into a rule about hospitals. “An account of how a confidence interval is ...” is a detail from the second paragraph. “A case for replacing figures with verbal description” is stronger than the passage: the recommendation is to report the definition, not to abandon figures.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The first sentence states the thesis: precision is mistaken for rigour. Everything after it is that thesis applied.",
+      "trap": "The hospital is discussed at length, so an answer about hospitals reads as the main idea. The hospital is an example, and the passage says so.",
+      "section": "VARC"
+    },
+    "ind11-varc-02": {
+      "id": "ind11-varc-02",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The claim that the extra digits 'cost nothing to supply and nothing to check' is used to explain why",
+      "passage": "Precision is the cheapest form of rigour, and the most easily mistaken for it. A measurement reported to four decimal places looks more considered than the same measurement reported as \"about seven\". The extra digits cost nothing to supply and nothing to check, which is exactly why they carry so little information. What they carry is an appearance, and the appearance is persuasive in proportion to how little the reader knows about the instrument that produced it.\n\nConsider a hospital that reports average waiting times to the nearest minute. The figure is computed from admission and discharge timestamps, and every one of those timestamps records a decision: when a patient is judged to have arrived, when a bed is judged to have become free. Two hospitals with identical processes can differ by twenty minutes in their reported averages because one of them logs arrival at triage and the other at registration. The minutes are real in the arithmetic and arbitrary in the world, and no number of decimal places tells the reader which is which.\n\nThe usual remedy offered for this is a confidence interval. It is a real improvement and it is not an answer, because the interval is computed from the same timestamps. It will faithfully report that the mean lies between such and such a figure, and it will be silent about the four minutes of definitional slack that sit inside the mean. A reader who trusts the interval has been given a more honest account of the sampling error and no account at all of the error that mattered.\n\nWhat would actually help is duller. Report the definition alongside the number, in the same font and the same sentence, so that the two cannot be separated by a reader in a hurry. Say \"the median wait from triage to bed assignment was 42 minutes\" rather than \"the average wait was 41.8 minutes\", and the reader now knows what was measured, by whom, and from which end. The figure is less precise and it is more true, and the reason is that it has stopped pretending to contain information it never had.",
+      "options": [
+        "instruments are calibrated too seldom.",
+        "four-decimal figures are usually wrong.",
+        "a cheap signal cannot separate care from carelessness.",
+        "readers do not understand the extra digits."
+      ],
+      "answer": 2,
+      "explanation": "The sentence immediately before says the extra digits 'look more considered', and the one after says what they carry is 'an appearance'. The argument is that a signal which is free to produce cannot discriminate between careful and careless work. Nothing in the passage says the figures are wrong, only that they are uninformative. The third and fourth options raise reader competence and instrument calibration, neither of which appears.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Read the sentence before and the sentence after. The claim sits between 'looks more considered' and 'what they carry is an appearance'.",
+      "trap": "The first option is tempting because the passage is critical of the figures, but criticism of what a number conveys is not a claim that it is incorrect.",
+      "section": "VARC"
+    },
+    "ind11-varc-03": {
+      "id": "ind11-varc-03",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The twenty-minute difference between two hospitals with identical processes is offered as evidence that",
+      "passage": "Precision is the cheapest form of rigour, and the most easily mistaken for it. A measurement reported to four decimal places looks more considered than the same measurement reported as \"about seven\". The extra digits cost nothing to supply and nothing to check, which is exactly why they carry so little information. What they carry is an appearance, and the appearance is persuasive in proportion to how little the reader knows about the instrument that produced it.\n\nConsider a hospital that reports average waiting times to the nearest minute. The figure is computed from admission and discharge timestamps, and every one of those timestamps records a decision: when a patient is judged to have arrived, when a bed is judged to have become free. Two hospitals with identical processes can differ by twenty minutes in their reported averages because one of them logs arrival at triage and the other at registration. The minutes are real in the arithmetic and arbitrary in the world, and no number of decimal places tells the reader which is which.\n\nThe usual remedy offered for this is a confidence interval. It is a real improvement and it is not an answer, because the interval is computed from the same timestamps. It will faithfully report that the mean lies between such and such a figure, and it will be silent about the four minutes of definitional slack that sit inside the mean. A reader who trusts the interval has been given a more honest account of the sampling error and no account at all of the error that mattered.\n\nWhat would actually help is duller. Report the definition alongside the number, in the same font and the same sentence, so that the two cannot be separated by a reader in a hurry. Say \"the median wait from triage to bed assignment was 42 minutes\" rather than \"the average wait was 41.8 minutes\", and the reader now knows what was measured, by whom, and from which end. The figure is less precise and it is more true, and the reason is that it has stopped pretending to contain information it never had.",
+      "options": [
+        "triage is the more reliable point to measure from.",
+        "hospital waiting times are impossible to measure.",
+        "two hospitals can never be compared.",
+        "a reported figure can encode a choice of definition."
+      ],
+      "answer": 3,
+      "explanation": "The passage says the two hospitals 'can differ by twenty minutes' because one logs arrival at triage and the other at registration, and then that the minutes are 'real in the arithmetic and arbitrary in the world'. That is a claim about what the figure encodes. “Hospital waiting times are impossible to measure” overstates: the passage measures waiting times and criticises the reporting, not the possibility. “Two hospitals can never be compared” is a conclusion about comparison that the passage does not draw. The fourth would require a judgement about which point is better, and the passage explicitly does not make one.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The sentence that follows the example tells you what it is an example of: 'real in the arithmetic and arbitrary in the world'.",
+      "trap": "Triage appears first in the example, so an option preferring triage looks supported. The passage offers the two points as equally defensible.",
+      "section": "VARC"
+    },
+    "ind11-varc-04": {
+      "id": "ind11-varc-04",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The passage's attitude to confidence intervals is best described as",
+      "passage": "Precision is the cheapest form of rigour, and the most easily mistaken for it. A measurement reported to four decimal places looks more considered than the same measurement reported as \"about seven\". The extra digits cost nothing to supply and nothing to check, which is exactly why they carry so little information. What they carry is an appearance, and the appearance is persuasive in proportion to how little the reader knows about the instrument that produced it.\n\nConsider a hospital that reports average waiting times to the nearest minute. The figure is computed from admission and discharge timestamps, and every one of those timestamps records a decision: when a patient is judged to have arrived, when a bed is judged to have become free. Two hospitals with identical processes can differ by twenty minutes in their reported averages because one of them logs arrival at triage and the other at registration. The minutes are real in the arithmetic and arbitrary in the world, and no number of decimal places tells the reader which is which.\n\nThe usual remedy offered for this is a confidence interval. It is a real improvement and it is not an answer, because the interval is computed from the same timestamps. It will faithfully report that the mean lies between such and such a figure, and it will be silent about the four minutes of definitional slack that sit inside the mean. A reader who trusts the interval has been given a more honest account of the sampling error and no account at all of the error that mattered.\n\nWhat would actually help is duller. Report the definition alongside the number, in the same font and the same sentence, so that the two cannot be separated by a reader in a hurry. Say \"the median wait from triage to bed assignment was 42 minutes\" rather than \"the average wait was 41.8 minutes\", and the reader now knows what was measured, by whom, and from which end. The figure is less precise and it is more true, and the reason is that it has stopped pretending to contain information it never had.",
+      "options": [
+        "approving in part, because it answers only one of the two errors.",
+        "dismissive, because the timestamps behind it are unreliable.",
+        "enthusiastic, because it is the best remedy available.",
+        "indifferent, because it is not offered as a remedy."
+      ],
+      "answer": 0,
+      "explanation": "The third paragraph calls the interval 'a real improvement and it is not an answer', which is approval plus a limit, and then names the limit: it is silent about 'the four minutes of definitional slack'. The “dismissive, because the timestamps behind it are unreliable” option reads 'not an answer' as dismissal and misses 'a real improvement'. The “enthusiastic, because it is the best remedy available” option drops the limit. The “indifferent, because it is not offered as a remedy” option is factually wrong about the text.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Look for the concession. 'A real improvement and it is not an answer' is a two-part judgement, and the right option has to carry both parts.",
+      "trap": "The paragraph ends on the interval's failure, so the closing tone is negative. The opening clause is a concession, and the question asks about the whole attitude.",
+      "section": "VARC"
+    },
+    "ind11-varc-05": {
+      "id": "ind11-varc-05",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "Which of the following would the author most likely regard as the strongest reporting practice?",
+      "passage": "Precision is the cheapest form of rigour, and the most easily mistaken for it. A measurement reported to four decimal places looks more considered than the same measurement reported as \"about seven\". The extra digits cost nothing to supply and nothing to check, which is exactly why they carry so little information. What they carry is an appearance, and the appearance is persuasive in proportion to how little the reader knows about the instrument that produced it.\n\nConsider a hospital that reports average waiting times to the nearest minute. The figure is computed from admission and discharge timestamps, and every one of those timestamps records a decision: when a patient is judged to have arrived, when a bed is judged to have become free. Two hospitals with identical processes can differ by twenty minutes in their reported averages because one of them logs arrival at triage and the other at registration. The minutes are real in the arithmetic and arbitrary in the world, and no number of decimal places tells the reader which is which.\n\nThe usual remedy offered for this is a confidence interval. It is a real improvement and it is not an answer, because the interval is computed from the same timestamps. It will faithfully report that the mean lies between such and such a figure, and it will be silent about the four minutes of definitional slack that sit inside the mean. A reader who trusts the interval has been given a more honest account of the sampling error and no account at all of the error that mattered.\n\nWhat would actually help is duller. Report the definition alongside the number, in the same font and the same sentence, so that the two cannot be separated by a reader in a hurry. Say \"the median wait from triage to bed assignment was 42 minutes\" rather than \"the average wait was 41.8 minutes\", and the reader now knows what was measured, by whom, and from which end. The figure is less precise and it is more true, and the reason is that it has stopped pretending to contain information it never had.",
+      "options": [
+        "The average wait to four decimal places, with a confidence interval.",
+        "The median wait, with the two points it was measured between.",
+        "That the waiting times have improved since last year.",
+        "The mean wait to the nearest minute, with the sample size."
+      ],
+      "answer": 1,
+      "explanation": "The last paragraph recommends exactly this shape: name the measure and name the interval over which it was taken, in the same sentence. “The average wait to four decimal places ...” is the practice the whole passage criticises. “That the waiting times have improved since last year” gives no definition and no figure. The fourth improves on the first but still omits the definitional endpoints, which the passage identifies as the error that matters.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The recommendation is in the last paragraph and it has two parts: the statistic and the definition. The right option has both.",
+      "trap": "The fourth option sounds careful because it adds the sample size, but the passage never mentions sample size as the missing information.",
+      "section": "VARC"
+    },
+    "ind11-varc-06": {
+      "id": "ind11-varc-06",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The phrase 'the error that mattered' in the third paragraph refers to",
+      "passage": "Precision is the cheapest form of rigour, and the most easily mistaken for it. A measurement reported to four decimal places looks more considered than the same measurement reported as \"about seven\". The extra digits cost nothing to supply and nothing to check, which is exactly why they carry so little information. What they carry is an appearance, and the appearance is persuasive in proportion to how little the reader knows about the instrument that produced it.\n\nConsider a hospital that reports average waiting times to the nearest minute. The figure is computed from admission and discharge timestamps, and every one of those timestamps records a decision: when a patient is judged to have arrived, when a bed is judged to have become free. Two hospitals with identical processes can differ by twenty minutes in their reported averages because one of them logs arrival at triage and the other at registration. The minutes are real in the arithmetic and arbitrary in the world, and no number of decimal places tells the reader which is which.\n\nThe usual remedy offered for this is a confidence interval. It is a real improvement and it is not an answer, because the interval is computed from the same timestamps. It will faithfully report that the mean lies between such and such a figure, and it will be silent about the four minutes of definitional slack that sit inside the mean. A reader who trusts the interval has been given a more honest account of the sampling error and no account at all of the error that mattered.\n\nWhat would actually help is duller. Report the definition alongside the number, in the same font and the same sentence, so that the two cannot be separated by a reader in a hurry. Say \"the median wait from triage to bed assignment was 42 minutes\" rather than \"the average wait was 41.8 minutes\", and the reader now knows what was measured, by whom, and from which end. The figure is less precise and it is more true, and the reason is that it has stopped pretending to contain information it never had.",
+      "options": [
+        "the sampling error that the confidence interval quantifies.",
+        "the gap between the reported mean and the true mean.",
+        "the slack that a choice of start and end point opens up.",
+        "the error that rounding to one decimal place introduces."
+      ],
+      "answer": 2,
+      "explanation": "The sentence contrasts the interval's silence about 'the four minutes of definitional slack' with what it does report, and the phrase closes that contrast. The first and second options name the error the interval does quantify, which is the opposite of the contrast. “The error that rounding to one decimal place ...” is a rounding artefact and is never mentioned.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The referent is the thing the interval is said to be silent about, named earlier in the same sentence.",
+      "trap": "Both first options are types of error and both appear in the passage. The question asks which one the interval does NOT address.",
+      "section": "VARC"
+    },
+    "ind11-varc-07": {
+      "id": "ind11-varc-07",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The passage's main purpose is to",
+      "passage": "An organisation is often said to have a memory. The phrase is generous. What most organisations have is a filing system and a set of habits about what is worth filing, and the second is doing most of the work. A minute is kept of a meeting that reached a decision and not of the meeting that postponed one; a project is documented while it is funded and abandoned quietly when it is not. The archive that results is not a record of what happened. It is a record of what was concluded, which is a much smaller and much tidier thing.\n\nThe consequence is not merely that the record is incomplete, which everyone expects. It is that the incompleteness has a shape, and the shape points the same way every time. Failures that were resolved leave paperwork; failures that were absorbed leave nothing, because absorbing a failure means continuing to work around it. Ten years later the first kind is a lesson and the second kind is a mystery, and the organisation will confidently attribute the mystery to bad luck, to a predecessor, or to a change in circumstances. All three explanations are available precisely because the evidence for the real one was never written down.\n\nThere is a temptation here to recommend better record-keeping, and it should be resisted, at least in the form it usually takes. An organisation that files everything is an organisation that has moved the selection problem from the person who decides what matters to the person who decides what to search for, and it has added a large cost on the way. The failure records that would matter most are the ones nobody knew to create.\n\nA cheaper intervention is to record the workarounds. When a process is being routed around, the route is the finding, and it is almost never written down because the people using it do not think of it as a decision. They think of it as the way things are done. Asking why a form is filled in twice will get an answer that nobody has written anywhere, and that answer is the closest thing to a memory of the failure the organisation has.",
+      "options": [
+        "an explanation of why archives fill up slowly.",
+        "a criticism of employees who document nothing.",
+        "a case for minuting every meeting an organisation holds.",
+        "an account of what records keep, what they lose, and what to do."
+      ],
+      "answer": 3,
+      "explanation": "The passage sets out what gets recorded and what does not, names the consequence -- a shaped incompleteness that produces three wrong explanations -- rejects the obvious remedy, and offers recording workarounds instead. The “an account of what records keep, what they lose, and what to do” option carries the diagnosis and the proposal. The “a case for minuting every meeting an organisation holds” option is rejected in the third paragraph. The “an explanation of why archives fill up slowly” option is a partial statement of the second paragraph. The “a criticism of employees who document nothing” option blames individuals, which the passage pointedly does not do: it says people do not think of a workaround as a decision.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The first paragraph diagnoses, the second states the consequence, the third rejects a remedy, the fourth offers one. A main-purpose option has to account for the last paragraph.",
+      "trap": "The first option names a practice the passage discusses, and the passage does open on what is minuted. But the third paragraph calls total record-keeping the wrong remedy.",
+      "section": "VARC"
+    },
+    "ind11-varc-08": {
+      "id": "ind11-varc-08",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The claim that the record 'is a record of what was concluded' rather than of what happened implies that",
+      "passage": "An organisation is often said to have a memory. The phrase is generous. What most organisations have is a filing system and a set of habits about what is worth filing, and the second is doing most of the work. A minute is kept of a meeting that reached a decision and not of the meeting that postponed one; a project is documented while it is funded and abandoned quietly when it is not. The archive that results is not a record of what happened. It is a record of what was concluded, which is a much smaller and much tidier thing.\n\nThe consequence is not merely that the record is incomplete, which everyone expects. It is that the incompleteness has a shape, and the shape points the same way every time. Failures that were resolved leave paperwork; failures that were absorbed leave nothing, because absorbing a failure means continuing to work around it. Ten years later the first kind is a lesson and the second kind is a mystery, and the organisation will confidently attribute the mystery to bad luck, to a predecessor, or to a change in circumstances. All three explanations are available precisely because the evidence for the real one was never written down.\n\nThere is a temptation here to recommend better record-keeping, and it should be resisted, at least in the form it usually takes. An organisation that files everything is an organisation that has moved the selection problem from the person who decides what matters to the person who decides what to search for, and it has added a large cost on the way. The failure records that would matter most are the ones nobody knew to create.\n\nA cheaper intervention is to record the workarounds. When a process is being routed around, the route is the finding, and it is almost never written down because the people using it do not think of it as a decision. They think of it as the way things are done. Asking why a form is filled in twice will get an answer that nobody has written anywhere, and that answer is the closest thing to a memory of the failure the organisation has.",
+      "options": [
+        "undecided meetings leave no trace, though they happened.",
+        "conclusions matter more than the events behind them.",
+        "organisations should record more of their decisions.",
+        "the records are deliberately falsified."
+      ],
+      "answer": 0,
+      "explanation": "The preceding sentence gives the two examples -- a decision is minuted and a postponement is not -- so 'what was concluded' means the subset of events that produced a resolution. “The records are deliberately falsified” option converts a structural omission into a dishonest act, which the passage never suggests. The third restates the phrase without the implication. “Organisations should record more of their decisions” takes a description as advice.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The sentence before supplies the contrast the phrase compresses: a decision is minuted, a postponement is not.",
+      "trap": "The phrase sounds like an accusation, and 'falsified' is the accusatory reading. The passage describes a selection effect, not an intention.",
+      "section": "VARC"
+    },
+    "ind11-varc-09": {
+      "id": "ind11-varc-09",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "Why does the passage say that the three explanations for the mystery are 'available precisely because' the evidence was never written down?",
+      "passage": "An organisation is often said to have a memory. The phrase is generous. What most organisations have is a filing system and a set of habits about what is worth filing, and the second is doing most of the work. A minute is kept of a meeting that reached a decision and not of the meeting that postponed one; a project is documented while it is funded and abandoned quietly when it is not. The archive that results is not a record of what happened. It is a record of what was concluded, which is a much smaller and much tidier thing.\n\nThe consequence is not merely that the record is incomplete, which everyone expects. It is that the incompleteness has a shape, and the shape points the same way every time. Failures that were resolved leave paperwork; failures that were absorbed leave nothing, because absorbing a failure means continuing to work around it. Ten years later the first kind is a lesson and the second kind is a mystery, and the organisation will confidently attribute the mystery to bad luck, to a predecessor, or to a change in circumstances. All three explanations are available precisely because the evidence for the real one was never written down.\n\nThere is a temptation here to recommend better record-keeping, and it should be resisted, at least in the form it usually takes. An organisation that files everything is an organisation that has moved the selection problem from the person who decides what matters to the person who decides what to search for, and it has added a large cost on the way. The failure records that would matter most are the ones nobody knew to create.\n\nA cheaper intervention is to record the workarounds. When a process is being routed around, the route is the finding, and it is almost never written down because the people using it do not think of it as a decision. They think of it as the way things are done. Asking why a form is filled in twice will get an answer that nobody has written anywhere, and that answer is the closest thing to a memory of the failure the organisation has.",
+      "options": [
+        "Because people prefer a simple explanation to a complex one.",
+        "Because nothing in the record rules a candidate cause out.",
+        "Because bad luck and predecessor failures are the usual causes.",
+        "Because the organisation has concealed the evidence."
+      ],
+      "answer": 1,
+      "explanation": "'Available' is the operative word: the explanations are available, not true. With no record, nothing excludes a candidate, and the passage lists three that cost nothing to believe. “Because people prefer a simple explanation to a ...” is a general claim about cognition the passage does not make. The third asserts frequencies the passage never gives. The fourth again imports intention.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The word 'available' is doing the work. Ask what makes an explanation available rather than true: the absence of anything that would rule it out.",
+      "trap": "The first option is a familiar idea and reads like the kind of thing such a passage would say. The passage's claim is about missing evidence, not about cognitive preference.",
+      "section": "VARC"
+    },
+    "ind11-varc-10": {
+      "id": "ind11-varc-10",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The objection to an organisation that 'files everything' is that it",
+      "passage": "An organisation is often said to have a memory. The phrase is generous. What most organisations have is a filing system and a set of habits about what is worth filing, and the second is doing most of the work. A minute is kept of a meeting that reached a decision and not of the meeting that postponed one; a project is documented while it is funded and abandoned quietly when it is not. The archive that results is not a record of what happened. It is a record of what was concluded, which is a much smaller and much tidier thing.\n\nThe consequence is not merely that the record is incomplete, which everyone expects. It is that the incompleteness has a shape, and the shape points the same way every time. Failures that were resolved leave paperwork; failures that were absorbed leave nothing, because absorbing a failure means continuing to work around it. Ten years later the first kind is a lesson and the second kind is a mystery, and the organisation will confidently attribute the mystery to bad luck, to a predecessor, or to a change in circumstances. All three explanations are available precisely because the evidence for the real one was never written down.\n\nThere is a temptation here to recommend better record-keeping, and it should be resisted, at least in the form it usually takes. An organisation that files everything is an organisation that has moved the selection problem from the person who decides what matters to the person who decides what to search for, and it has added a large cost on the way. The failure records that would matter most are the ones nobody knew to create.\n\nA cheaper intervention is to record the workarounds. When a process is being routed around, the route is the finding, and it is almost never written down because the people using it do not think of it as a decision. They think of it as the way things are done. Asking why a form is filled in twice will get an answer that nobody has written anywhere, and that answer is the closest thing to a memory of the failure the organisation has.",
+      "options": [
+        "makes employees less willing to document their work.",
+        "costs more than the organisation can afford.",
+        "moves the selection problem into the search instead of removing it.",
+        "produces records that nobody ever reads."
+      ],
+      "answer": 2,
+      "explanation": "The third paragraph makes two distinct objections: the selection problem is moved from filing to searching, and 'the failure records that would matter most are the ones nobody knew to create'. “Costs more than the organisation can afford” option picks up 'a large cost' but misses that the cost is secondary to the two structural objections. The third and “makes employees less willing to document their work” are plausible-sounding consequences that the passage does not state.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Two objections are joined by 'and' in the paragraph. The right option has to carry both; the others carry at most a fragment.",
+      "trap": "'Large cost' is explicit in the text, so an option about cost looks directly supported. The passage calls it a cost 'on the way', not the objection.",
+      "section": "VARC"
+    },
+    "ind11-varc-11": {
+      "id": "ind11-varc-11",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The recommendation to ask why a form is filled in twice works because",
+      "passage": "An organisation is often said to have a memory. The phrase is generous. What most organisations have is a filing system and a set of habits about what is worth filing, and the second is doing most of the work. A minute is kept of a meeting that reached a decision and not of the meeting that postponed one; a project is documented while it is funded and abandoned quietly when it is not. The archive that results is not a record of what happened. It is a record of what was concluded, which is a much smaller and much tidier thing.\n\nThe consequence is not merely that the record is incomplete, which everyone expects. It is that the incompleteness has a shape, and the shape points the same way every time. Failures that were resolved leave paperwork; failures that were absorbed leave nothing, because absorbing a failure means continuing to work around it. Ten years later the first kind is a lesson and the second kind is a mystery, and the organisation will confidently attribute the mystery to bad luck, to a predecessor, or to a change in circumstances. All three explanations are available precisely because the evidence for the real one was never written down.\n\nThere is a temptation here to recommend better record-keeping, and it should be resisted, at least in the form it usually takes. An organisation that files everything is an organisation that has moved the selection problem from the person who decides what matters to the person who decides what to search for, and it has added a large cost on the way. The failure records that would matter most are the ones nobody knew to create.\n\nA cheaper intervention is to record the workarounds. When a process is being routed around, the route is the finding, and it is almost never written down because the people using it do not think of it as a decision. They think of it as the way things are done. Asking why a form is filled in twice will get an answer that nobody has written anywhere, and that answer is the closest thing to a memory of the failure the organisation has.",
+      "options": [
+        "duplicated forms are the commonest workaround.",
+        "asking the question writes the record by itself.",
+        "the answer is recorded somewhere in the files already.",
+        "its users know something they do not count as knowing."
+      ],
+      "answer": 3,
+      "explanation": "The passage says the route 'is almost never written down because the people using it do not think of it as a decision. They think of it as the way things are done.' The question works because the knowledge exists and is not treated as knowledge. “The answer is recorded somewhere in the files ...” contradicts the paragraph. The third adds a frequency claim. The fourth confuses the interview with the filing.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The clause after 'because' in the text gives the reason, and it is about how the users classify their own knowledge.",
+      "trap": "The recommendation is practical, so an option about process -- creating a record -- looks like the point. The point is what the question surfaces, not what it files.",
+      "section": "VARC"
+    },
+    "ind11-varc-12": {
+      "id": "ind11-varc-12",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "Which statement would the author be least likely to accept?",
+      "passage": "An organisation is often said to have a memory. The phrase is generous. What most organisations have is a filing system and a set of habits about what is worth filing, and the second is doing most of the work. A minute is kept of a meeting that reached a decision and not of the meeting that postponed one; a project is documented while it is funded and abandoned quietly when it is not. The archive that results is not a record of what happened. It is a record of what was concluded, which is a much smaller and much tidier thing.\n\nThe consequence is not merely that the record is incomplete, which everyone expects. It is that the incompleteness has a shape, and the shape points the same way every time. Failures that were resolved leave paperwork; failures that were absorbed leave nothing, because absorbing a failure means continuing to work around it. Ten years later the first kind is a lesson and the second kind is a mystery, and the organisation will confidently attribute the mystery to bad luck, to a predecessor, or to a change in circumstances. All three explanations are available precisely because the evidence for the real one was never written down.\n\nThere is a temptation here to recommend better record-keeping, and it should be resisted, at least in the form it usually takes. An organisation that files everything is an organisation that has moved the selection problem from the person who decides what matters to the person who decides what to search for, and it has added a large cost on the way. The failure records that would matter most are the ones nobody knew to create.\n\nA cheaper intervention is to record the workarounds. When a process is being routed around, the route is the finding, and it is almost never written down because the people using it do not think of it as a decision. They think of it as the way things are done. Asking why a form is filled in twice will get an answer that nobody has written anywhere, and that answer is the closest thing to a memory of the failure the organisation has.",
+      "options": [
+        "Total documentation is the surest route to memory.",
+        "A habit can be evidence of what went wrong.",
+        "An archive reflects an organisation's priorities.",
+        "A worked-around failure is the harder one to learn from."
+      ],
+      "answer": 0,
+      "explanation": "The third paragraph rejects exactly this: filing everything moves the selection problem and cannot capture the records nobody knew to create, and the fourth paragraph calls recording workarounds the cheaper intervention. The other three are all positions the passage advances or assumes.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The 'least likely to accept' question is answered by the one option that reverses a rejected remedy. The third paragraph is the rejection.",
+      "trap": "The option is stated in the passage's own vocabulary -- documentation, institutional memory -- so it reads as a summary of the author's view.",
+      "section": "VARC"
+    },
+    "ind11-varc-13": {
+      "id": "ind11-varc-13",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Easy",
+      "prompt": "The inquiry was asked to ______ the complaints it had received, on the ground that a pattern across forty complaints would be more useful than forty separate findings.",
+      "options": [
+        "roll up",
+        "tally up",
+        "sum up",
+        "boil down"
+      ],
+      "answer": 1,
+      "explanation": "To tally up is to count or add up a set of items, which is what collating forty complaints into a pattern requires. 'Boil down' means to reduce to essentials and takes an argument or a text, not a count. 'Roll up' means to arrive, often casually. 'Sum up' means to summarise a case, which is the next step rather than the counting one.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "The clause after 'on the ground that' tells you the operation is counting. Match the particle to counting rather than to summarising.",
+      "trap": "'Sum up' is close in meaning and is the word an inquiry does use -- but it summarises. The stem asks for the collation that comes before the summary.",
+      "section": "VARC"
+    },
+    "ind11-varc-14": {
+      "id": "ind11-varc-14",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Moderate",
+      "prompt": "The two departments had been told to coordinate, but the arrangement ______ within a month and each went back to its own system.",
+      "options": [
+        "fell out",
+        "fell off",
+        "fell through",
+        "fell in"
+      ],
+      "answer": 2,
+      "explanation": "For an arrangement or plan to fall through is for it to fail to be carried out, which is what returning to separate systems describes. 'Fall off' means to decline in quantity. 'Fall out' means to quarrel, which needs people as its subject. 'Fall in' means to take one's place in formation, a military usage that takes people as its subject too.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "The subject is an arrangement, not people. Only one of the four particles makes a phrasal verb that fails when its subject is a plan.",
+      "trap": "'Fell out' is common and would explain the split, but it describes people quarrelling and the stem's subject is the arrangement.",
+      "section": "VARC"
+    },
+    "ind11-varc-15": {
+      "id": "ind11-varc-15",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Easy",
+      "prompt": "The auditor was unwilling to sign the accounts until every unexplained entry had been ______ to a source document.",
+      "options": [
+        "put back",
+        "set back",
+        "held back",
+        "traced back"
+      ],
+      "answer": 3,
+      "explanation": "To trace something back to a source is to follow it to its origin, which is what evidencing an entry requires. 'Put back' means to return to a place; 'set back' means to delay or to cost; 'held back' means to withhold. None of the last three expresses following a line of provenance.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "The stem supplies the destination -- 'to a source document'. Find the particle that means following a line to an origin.",
+      "trap": "'Held back' has an auditing flavour and is close to withholding, but an entry that is held back is not evidenced at all.",
+      "section": "VARC"
+    },
+    "ind11-varc-16": {
+      "id": "ind11-varc-16",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Moderate",
+      "prompt": "The committee's promise of a review was ______: the same review had been promised in each of the previous four reports.",
+      "options": [
+        "a broken reed",
+        "a mare's nest",
+        "a wild goose chase",
+        "a rod in pickle"
+      ],
+      "answer": 0,
+      "explanation": "A broken reed is a person or promise that proves unreliable when relied upon, which fits a promise repeated four times without a review. 'A mare's nest' is a discovery that turns out to be false or nonexistent. 'A wild goose chase' is a futile search. 'A rod in pickle' is a punishment held in readiness, an archaic form.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "The colon gives the evidence. A promise repeated without being kept is a promise that cannot bear weight.",
+      "trap": "'A wild goose chase' is familiar and negative, so it reads as the right tone. It describes a search, and nothing here is being searched for.",
+      "section": "VARC"
+    },
+    "ind11-varc-17": {
+      "id": "ind11-varc-17",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "prompt": "His objection was ______: he had argued the opposite position in the same meeting an hour earlier.",
+      "options": [
+        "neither here nor there",
+        "hoist with his own petard",
+        "beside the point",
+        "cutting both ways"
+      ],
+      "answer": 1,
+      "explanation": "To be hoist with one's own petard is to be caught by one's own argument or device, which is precisely the position of a speaker who is contradicted by what he said an hour before. 'Neither here nor there' means irrelevant. 'Beside the point' also means irrelevant. 'Cutting both ways' means having two possible effects, which is not what the colon explains.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "The colon shows the man being undone by his own earlier words. Find the idiom about being caught by your own device.",
+      "trap": "Two options mean 'irrelevant', and the objection is not irrelevant -- it is self-defeating. The colon is evidence against him, not a reason to ignore him.",
+      "section": "VARC"
+    },
+    "ind11-varc-18": {
+      "id": "ind11-varc-18",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Moderate",
+      "prompt": "The reform was intended to simplify the tax code, but the drafting was so intricate that it merely ______.",
+      "options": [
+        "gilded the lily",
+        "left well alone",
+        "made confusion worse confounded",
+        "set the cat among the pigeons"
+      ],
+      "answer": 2,
+      "explanation": "'Confusion worse confounded' describes a state made more confused by an attempt to improve it, which is what an intricate simplification produces. 'Gild the lily' means to adorn something already beautiful. 'Set the cat among the pigeons' means to cause an uproar. 'Leave well alone' recommends inaction, which is not a result.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "'Merely' signals that the effect is the opposite of the intent. Find the idiom for an attempt that worsens what it meant to improve.",
+      "trap": "'Gilding the lily' also describes superfluous effort, so it looks close. It adds ornament to something fine, and a confused tax code is not fine.",
+      "section": "VARC"
+    },
+    "ind11-varc-19": {
+      "id": "ind11-varc-19",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Moderate",
+      "prompt": "A city that widens a road to relieve congestion reliably finds the congestion returns within a few years. Drivers who had avoided the route now use it, and journeys that were previously made by other means are now made by car. The capacity was real; what the planners had assumed was that the number of journeys was fixed. ______",
+      "options": [
+        "Public transport is a better use of the same money in every case, so cities should stop building.",
+        "The solution is to build the road and then ration access to it, so the space cannot be filled.",
+        "Widening a road is therefore always a mistake, because the congestion it relieves returns.",
+        "Until travel demand is treated as a variable, extra capacity will be absorbed by the traffic it relieves."
+      ],
+      "answer": 3,
+      "explanation": "The paragraph has set up exactly one distinction: capacity was real, but the number of journeys was not fixed. “Until travel demand is treated as a variable ...” draws that conclusion and names the assumption that failed. “Widening a road is therefore always a mistake ...” overstates into a universal rule the paragraph does not support. The third introduces a comparison with public transport that the paragraph never makes. The fourth proposes a policy the paragraph's reasoning does not reach.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The last sentence before the blank names the broken assumption. Complete the paragraph by saying what follows from that assumption being wrong.",
+      "trap": "The first option follows from the paragraph's logic in direction but not in degree: 'reliably returns' does not make widening 'always a mistake'.",
+      "section": "VARC"
+    },
+    "ind11-varc-20": {
+      "id": "ind11-varc-20",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Moderate",
+      "prompt": "Peer review is often defended as a filter, and as a filter it works reasonably well: it removes work with obvious errors and work that no reader could use. What it does not do is certify that what survives is correct, and the two claims are constantly confused. A paper that passes review has cleared a low bar, not a high one. ______",
+      "options": [
+        "The confusion matters because a cleared bar says nothing about how far above it the work sits.",
+        "Peer review should be abolished in favour of post-publication comment, which filters better.",
+        "Most published papers contain no errors at all, which is what a working filter should produce.",
+        "Reviewers should therefore be paid for their time, since the filtering is skilled work."
+      ],
+      "answer": 0,
+      "explanation": "The paragraph's argument is that a filter and a certificate are different things, and “The confusion matters because a cleared bar says ...” states why the difference matters: passing a low bar carries no information about clearance. The first raises a related but separate question about payment. The third proposes a remedy the paragraph does not argue for. “Most published papers contain no errors at all ...” contradicts the paragraph's own concession that a filter removes only obvious errors.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The paragraph is about a confusion between two claims. The completion should say what follows from the distinction, not propose a reform.",
+      "trap": "The third option sounds decisive and the paragraph is critical of peer review, so abolition reads as the natural conclusion. The paragraph criticises a defence, not the practice.",
+      "section": "VARC"
+    },
+    "ind11-varc-21": {
+      "id": "ind11-varc-21",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "When a language loses its last speakers, what is lost is not simply a set of words for things. Every language carries a way of dividing the world that its speakers never had to state, because everyone around them already knew it. A grammar encodes which distinctions are obligatory. ______",
+      "options": [
+        "Linguists should therefore learn these languages before it is too late, and record what they can.",
+        "The loss is therefore better described as a way of attending than as a set of words.",
+        "Most languages have fewer than ten thousand speakers, and that number is still falling fast.",
+        "Translation between languages is impossible in principle, since no language maps onto another."
+      ],
+      "answer": 1,
+      "explanation": "The paragraph has moved from vocabulary to grammar and to what a grammar makes obligatory. “The loss is therefore better described as a way of ...” option completes that movement by reframing the loss in terms of attention rather than words, which is the paragraph's own distinction. “Linguists should therefore learn these languages ...” is a recommendation the paragraph does not make. The third introduces a statistic of a different kind. “Translation between languages is impossible in ...” overstates the paragraph into a claim about translatability that it never approaches.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The paragraph contrasts words with something else twice. The completion has to name that something else.",
+      "trap": "The first option is the practical response everyone has to this argument, which makes it feel like the conclusion. The paragraph is doing analysis, not advocacy.",
+      "section": "VARC"
+    },
+    "ind11-varc-22": {
+      "id": "ind11-varc-22",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "A forecast that is never scored is a guess with a date attached. The discipline is not in making the forecast but in writing down what would count as having been wrong and then checking. Organisations that forecast continuously and never audit their forecasts are not learning; they are producing a record of their confidence. ______",
+      "options": [
+        "Confidence is usually well calibrated in practice, so the record of it can be trusted.",
+        "Forecasting is therefore a waste of time for any body with no appetite for being shown wrong.",
+        "A forecast differs from an opinion in being open to correction afterwards.",
+        "Accurate forecasting requires better data, and a body that forecasts badly should collect it."
+      ],
+      "answer": 2,
+      "explanation": "The paragraph's whole weight is on the audit rather than the prediction, and “A forecast differs from an opinion in being open to ...” states that distinction as a definition. The first negates the paragraph, which is arguing for scoring, not against forecasting. The third substitutes data quality for the auditing the paragraph is about. “Confidence is usually well calibrated in practice ...” contradicts the paragraph's implication that confidence is recorded without being tested.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The paragraph defines a forecast against an opinion in its first sentence. The completion restates that definition after the argument has earned it.",
+      "trap": "The third option is a familiar claim in this area and sounds supportive. It answers a question about accuracy, while the paragraph is about accountability.",
+      "section": "VARC"
+    },
+    "ind11-varc-23": {
+      "id": "ind11-varc-23",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "Choose the best replacement for the underlined part: The committee, having considered the report for three months, their conclusions were published in June.",
+      "options": [
+        "report for three months, conclusions publishing in June.",
+        "report for three months, and its conclusions publishing in June.",
+        "report for three months, their conclusions were published in June.",
+        "report for three months, published its conclusions in June."
+      ],
+      "answer": 3,
+      "explanation": "The sentence opens with a participial phrase modifying 'the committee', so the committee must be the subject of the main clause. The original switches to 'their conclusions', which leaves the phrase dangling and also gives a singular body a plural pronoun. “Report for three months ...” option supplies the committee as subject and the singular 'its'. “Report for three months ...” has no subject for 'publishing'. The fourth still leaves the conclusions as the subject of a clause with no verb.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Find the subject the opening phrase describes -- the committee -- and check that the main clause starts with it.",
+      "trap": "The original reads smoothly because 'their conclusions were published' is a well-formed clause. Smoothness is not agreement, and the phrase at the front has nothing to attach to.",
+      "section": "VARC"
+    },
+    "ind11-varc-24": {
+      "id": "ind11-varc-24",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "Choose the best replacement for the underlined part: Neither the manager nor the supervisors was aware of the change in procedure.",
+      "options": [
+        "nor the supervisors were aware",
+        "nor the supervisors is aware",
+        "nor the supervisors being aware",
+        "nor the supervisors was aware"
+      ],
+      "answer": 0,
+      "explanation": "With 'neither ... nor' the verb agrees with the nearer subject, which here is 'the supervisors', a plural, so the verb must be 'were'. “Nor the supervisors was aware” keeps the singular 'was'. “Nor the supervisors is aware” is singular again and present tense. “Nor the supervisors being aware” has no finite verb at all, so the sentence has no main verb.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Cover the first half of the pair. The verb agrees with whatever follows 'nor'.",
+      "trap": "Many writers apply a rule that the whole subject is singular because 'neither' is singular. That applies when there is no 'nor' clause with its own subject.",
+      "section": "VARC"
+    },
+    "ind11-varc-25": {
+      "id": "ind11-varc-25",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "Choose the best replacement for the underlined part: The report recommends that the department reviews its staffing levels every quarter.",
+      "options": [
+        "that the department reviews its staffing levels",
+        "that the department review its staffing levels",
+        "that the department will review its staffing levels",
+        "that the department is reviewing its staffing levels"
+      ],
+      "answer": 1,
+      "explanation": "Verbs of recommendation, insistence and demand take the subjunctive in a 'that' clause: 'recommends that the department review'. “That the department reviews its staffing levels” option uses the ordinary indicative, which is common in speech but is the error being tested. The third and fourth replace the subjunctive with a future and a progressive, neither of which expresses the recommendation.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "'Recommends that' plus a subject is the frame for the mandative subjunctive. The verb in the clause appears in its base form.",
+      "trap": "The first option is what most speakers would say, and it is closer to the original. The original is the faulty version.",
+      "section": "VARC"
+    },
+    "ind11-varc-26": {
+      "id": "ind11-varc-26",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "Choose the best replacement for the underlined part: The number of applications have risen sharply since the fee was reduced.",
+      "options": [
+        "A number of applications has risen",
+        "The number of applications have risen",
+        "The number of applications has risen",
+        "The numbers of applications has risen"
+      ],
+      "answer": 2,
+      "explanation": "The subject is 'the number', which is singular, so the verb is 'has'. 'Applications' is inside a prepositional phrase and does not govern the verb. “The number of applications have risen” option follows the plural noun. The third changes the subject to a plural while keeping a singular verb. The fourth means 'several applications', which is a different claim and would take a plural verb anyway.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Strike out the prepositional phrase and read the sentence: 'The number ... has risen'.",
+      "trap": "'A number of' does take a plural verb, so the first option can look defensible. The stem uses 'the number of', which is singular.",
+      "section": "VARC"
+    },
+    "ind11-varc-27": {
+      "id": "ind11-varc-27",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "Choose the best replacement for the underlined part: Walking through the archive, the catalogue's omissions became obvious to the researcher.",
+      "options": [
+        "the catalogue's omissions were becoming obvious.",
+        "obvious to the researcher were the catalogue's omissions.",
+        "the catalogue's omissions became obvious to the researcher.",
+        "the researcher found the catalogue's omissions obvious."
+      ],
+      "answer": 3,
+      "explanation": "The opening phrase 'walking through the archive' must modify the person doing the walking, so the main clause has to begin with the researcher. “The researcher found the catalogue's omissions ...” option does that. The first leaves the omissions walking. “The catalogue's omissions were becoming obvious” has no researcher in the clause that the phrase modifies. The fourth inverts the sentence but still makes the omissions the subject.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "An opening participle needs its subject immediately after the comma. Ask who was walking.",
+      "trap": "The fourth option is a legitimate inversion and sounds formal, so it looks like a repair. It still attributes the walking to the omissions.",
+      "section": "VARC"
+    },
+    "ind11-varc-28": {
+      "id": "ind11-varc-28",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The scheme was ______ in its ambition and ______ in its execution, so that a proposal designed to reorganise the whole service ended as two pilot projects and a committee.",
+      "options": [
+        "sweeping ... modest",
+        "modest ... sweeping",
+        "ambitious ... ambitious",
+        "narrow ... cautious"
+      ],
+      "answer": 0,
+      "explanation": "The second half says the proposal was designed to reorganise everything and ended as two pilots, so the ambition was large and the execution small. 'Sweeping ... modest' is the only pair in that order. The “modest ... sweeping” option reverses it. The “narrow ... cautious” option makes both small, which contradicts the claim that it was designed to reorganise the whole service. The “ambitious ... ambitious” option makes both large, which contradicts the ending.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The two clauses after the comma assign the size of each. Match them in order: designed to reorganise everything is the ambition; two pilots is the execution.",
+      "trap": "The first option's words are individually apt, and only the order is wrong. Read the order of the blanks against the order of the evidence.",
+      "section": "VARC"
+    },
+    "ind11-varc-29": {
+      "id": "ind11-varc-29",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "Far from being ______, the criticism was ______: it named the specific clause that would fail and the reading of it that would fail first.",
+      "options": [
+        "harsh ... gentle",
+        "vague ... precise",
+        "general ... general",
+        "precise ... vague"
+      ],
+      "answer": 1,
+      "explanation": "'Far from being' sets up a contrast, so the two words must oppose each other, and the clause after the colon describes specificity. The criticism was not vague but precise, which is the “vague ... precise” option. The “precise ... vague” option reverses that order. The “harsh ... gentle” option contrasts severity rather than specificity, which the colon does not support. The “general ... general” option repeats one adjective and has no contrast at all.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'Far from being X, it was Y' requires X and Y to be opposed. Then check which opposition the colon supports: it describes how specific the criticism was.",
+      "trap": "The “harsh ... gentle” option is opposed and reads naturally. The colon, however, describes how specific the criticism was, not how kind.",
+      "section": "VARC"
+    },
+    "ind11-varc-30": {
+      "id": "ind11-varc-30",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The evidence was ______ enough to establish that the substance was present and ______ enough to establish how it had got there, which is why the inquiry ordered a second round of testing.",
+      "options": [
+        "ample ... abundant",
+        "clear ... stronger",
+        "firm ... thin",
+        "thin ... firm"
+      ],
+      "answer": 2,
+      "explanation": "The second testing round is ordered because something was missing, so one blank must be strong and the other weak. Presence was established, so that blank is firm; provenance was not, so that blank is thin. The “thin ... firm” option reverses the assignment. The “ample ... abundant” option gives two strong words and cannot explain the second round. The “clear ... stronger” option is not a contrast at all.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Ask what the second round of testing is for. It fills the gap, so the blank that precedes the gap must be weak and the other strong.",
+      "trap": "The second option supplies an opposition and sounds balanced. It attributes the weakness to presence, which the passage says was established.",
+      "section": "VARC"
+    },
+    "ind11-varc-31": {
+      "id": "ind11-varc-31",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The minister's statement was calculated to be ______: it conceded the fact while denying the inference, so that both the critics and the department could read it as agreement.",
+      "options": [
+        "unequivocal",
+        "conciliatory",
+        "definitive",
+        "ambiguous"
+      ],
+      "answer": 3,
+      "explanation": "A statement that can be read as agreement by two opposed audiences is ambiguous, and 'calculated to be' says the ambiguity was deliberate. 'Unequivocal' and 'definitive' both mean unambiguous and are the opposite. 'Conciliatory' names an intention to soothe, which does not explain why both sides could claim it.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'Both ... could read it as agreement' is the definition of the word wanted. Two readings, one text.",
+      "trap": "'Conciliatory' follows from the two audiences being satisfied, so it reads like the effect. The sentence is about the two readings, not the tone.",
+      "section": "VARC"
+    },
+    "ind11-varc-32": {
+      "id": "ind11-varc-32",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The archive is ______ precisely because it is ______: a collection that had been assembled with care would have excluded the very receipts that now make it possible to reconstruct the accounts.",
+      "options": [
+        "valuable ... indiscriminate",
+        "worthless ... partial",
+        "useful ... selective",
+        "famous ... catalogued"
+      ],
+      "answer": 0,
+      "explanation": "The colon explains a paradox: what makes the archive useful is that it was not curated, so the receipts survived. The “valuable ... indiscriminate” option gives value as the effect and lack of selection as the cause. The “worthless ... partial” option calls it worthless, which the colon contradicts. The “useful ... selective” option makes selection the cause of usefulness, reversing the colon's claim. The “famous ... catalogued” option substitutes fame and cataloguing for the contrast entirely.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'Precisely because' signals a non-obvious cause. The colon then tells you the cause is the absence of curation.",
+      "trap": "The “useful ... selective” option is the intuitive pairing -- a selective collection is a useful one -- and the colon denies exactly that.",
+      "section": "VARC"
+    },
+    "ind11-varc-33": {
+      "id": "ind11-varc-33",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The two accounts are ______, not ______: they disagree about why the bridge failed while agreeing on every fact about how it was built.",
+      "options": [
+        "detailed ... vague",
+        "complementary ... contradictory",
+        "incompatible ... compatible",
+        "identical ... similar"
+      ],
+      "answer": 1,
+      "explanation": "The colon describes agreement on facts and disagreement on explanation, which is what complementary rather than contradictory means: the accounts fit together on the facts and differ on the interpretation. The “incompatible ... compatible” option makes them unable to coexist, which the shared facts contradict. The “identical ... similar” option makes them the same. The “detailed ... vague” option contrasts level of detail, which the colon does not mention.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The colon gives you two relations: agreement on facts, disagreement on cause. Only one pair names a difference that is not a conflict.",
+      "trap": "The second option also contains an opposition and reads as a strong claim about two incompatible views. The colon says the accounts agree where it matters for the facts.",
+      "section": "VARC"
+    },
+    "ind11-varc-34": {
+      "id": "ind11-varc-34",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The tribunal's findings were ______ rather than punitive: it recommended that the practice cease, and said nothing about penalties.",
+      "options": [
+        "speculative",
+        "exemplary",
+        "remedial",
+        "vindictive"
+      ],
+      "answer": 2,
+      "explanation": "The colon explains the word: the tribunal asked for the practice to stop and imposed nothing. That is remedial, meaning aimed at correction. 'Exemplary' would suggest the findings were meant as a warning to others, which the silence on penalties argues against. 'Vindictive' is what the sentence contrasts with. 'Speculative' describes the basis of a claim, not the aim of a finding.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The colon is a definition. Read what follows it and find the single word that means 'aimed at putting something right without punishing'.",
+      "trap": "'Exemplary' is close because it is a word tribunals use, but it describes a function as a deterrent, and a deterrent needs a penalty to be credible.",
+      "section": "VARC"
+    },
+    "ind11-varc-35": {
+      "id": "ind11-varc-35",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. The repair was carried out at night, in three stages, and the road was never fully closed.\n2. A bridge carries more than traffic; it carries the expectation that a journey will be possible.\n3. That expectation is what makes an inspection report readable as good news, however qualified its language.\n4. When the report finally arrived it found twelve defects and recommended that the bridge be repainted.\n5. Nobody read the repainting as a warning, and the twelve defects were read as routine.",
+      "answerText": "23451",
+      "explanation": "Sentence 2 states the general claim and 3 draws out what follows from it, so 2 precedes 3. Sentence 4 gives the report that tests the claim, and 5 records how it was read, so 4 precedes 5. Sentence 1 supplies the detail about the repair and closes. The order is 2-3-4-5-1.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Start from the abstraction in 2 and follow the chain of reference: the expectation in 3 needs 2, the report in 4 needs the inspection implied by 3, and 5 reads the report.",
+      "trap": "Sentence 1 mentions work on the road and reads like a scene-setter, so it looks like an opening. It is a detail about a repair that the paragraph has not yet introduced.",
+      "section": "VARC"
+    },
+    "ind11-varc-36": {
+      "id": "ind11-varc-36",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. Within a decade the compilers had become the arbiters of which data was worth supplying.\n2. A ranking of universities is not a measurement of universities.\n3. The index was cheap to compile and impossible to check.\n4. What it measures is the willingness of institutions to supply the data its compilers asked for.\n5. That is a real quantity, and it is not the one the ranking is used for.",
+      "answerText": "24135",
+      "explanation": "Sentence 2 makes the claim and 4 says what is measured instead, so 2 precedes 4. Sentence 5 comments on that substitute quantity and must follow it. Sentence 1 states the consequence, and 3 gives the detail that explains why the consequence was possible. The order is 2-4-5-1-3.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The argument runs claim, substitute measure, comment on the substitute, then the consequence and the detail behind it.",
+      "trap": "Sentence 3 mentions compiling and reads like the mechanism that should come first. The mechanism follows the consequence, not the claim.",
+      "section": "VARC"
+    },
+    "ind11-varc-37": {
+      "id": "ind11-varc-37",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. A protocol selects some of the things a competent practitioner does and treats them as the things a competent practitioner does.\n2. The rest is not forbidden; it simply stops being visible in the record.\n3. That is how a checklist can raise consistency and lower skill at the same time.\n4. The practitioners trained on the protocol learn the selected part thoroughly.\n5. They have no reason to learn the part that the record no longer shows.",
+      "answerText": "14523",
+      "explanation": "Sentence 1 defines what a protocol does and 4 gives its effect on the people trained on it, so 1 precedes 4. Sentence 5 explains what that effect leaves out, and 2 generalises it beyond the practitioners. Sentence 3 draws the conclusion and closes. The order is 1-4-5-2-3.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The pronouns and definite articles chain it: 'the protocol' in 4 needs 1, 'they' in 5 needs 4, and 'the rest' in 2 needs what 5 says was not learned.",
+      "trap": "Sentence 3 names the paradox and feels like a summary that belongs at the end. It belongs there, but only once 2 has said what the practice loses.",
+      "section": "VARC"
+    },
+    "ind11-varc-38": {
+      "id": "ind11-varc-38",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. An agenda is therefore a statement of what has already been settled and what has not.\n2. That is why the hard items sit where the room is fullest and the easy ones where it is thinning.\n3. Most of what a committee decides is decided before it meets.\n4. Reading an agenda backwards, from the last item to the first, tells you which of the two the chair expects to be difficult.\n5. The meeting is where a decision is recorded, not where it is made.",
+      "answerText": "35124",
+      "explanation": "Sentence 3 makes the claim and 5 restates it as a distinction between recording and making, so 3 precedes 5. Sentence 1 draws the inference about agendas with 'therefore'. Sentence 2 explains the placement that follows from it, and 4 closes with the technique that makes the placement readable. The order is 3-5-1-2-4.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "'Therefore' in 1 needs the claim in 3 and 5 first. 'That is why' in 2 then explains the placement, and 4 gives the technique that reads it.",
+      "trap": "Sentence 1 sounds like a definition that should open the paragraph, because it is the sentence that names the topic. The 'therefore' makes it a conclusion, not a premise.",
+      "section": "VARC"
+    },
+    "ind11-varc-39": {
+      "id": "ind11-varc-39",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. Nothing in the report was false and the conclusion did not follow.\n2. What had gone wrong was the arrangement: the sentences that supported the conclusion were the ones marked as exceptions.\n3. A report can be accurate in every particular and wrong in its argument.\n4. Accuracy is a property of sentences, and an argument is not a sentence.\n5. Each of its sentences had been checked against a source and each source had been read correctly.",
+      "answerText": "31524",
+      "explanation": "Sentence 3 states the claim and 1 gives the instance, so 3 leads. Sentence 5 supplies the checking that makes the instance striking, and 2 identifies what actually failed. Sentence 4 generalises the distinction and closes. Read in order the labels are 3, 1, 5, 2, 4.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The claim comes first, then the case, then the reason the case is possible: accuracy in parts, error in arrangement.",
+      "trap": "Sentence 1 sounds like an opening, because it states the puzzle in plain words. The puzzle needs the general claim in 3 to be a puzzle at all.",
+      "section": "VARC"
+    },
+    "ind11-varc-40": {
+      "id": "ind11-varc-40",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "When the Statistician says 'I would put the problem somewhere else', she is",
+      "passage": "The following is an edited transcript of a seminar discussion between a historian of science and a working statistician.\n\nHistorian: You publish a result with a margin of error, and the margin does a great deal of work in your argument. I am not sure it would survive the use it gets.\n\nStatistician: That is a fair suspicion, but I would put the problem somewhere else. The margin describes how much the estimate would move if you drew the sample again. It says nothing about whether you measured the right thing.\n\nHistorian: Then why publish it at all?\n\nStatistician: Because the alternative is not a number without a margin. The alternative is a number with an unstated margin, which is worse. I am not defending the margin as sufficient. I am defending it as the only part of the uncertainty we can currently put a figure on.\n\nHistorian: That sounds like a defence of a practice by comparison with a worse one.\n\nStatistician: It is exactly that, and I do not think it is a weak form of argument. Most methodological choices are defended that way. The question is whether there is a better practice available now, not whether the current one is ideal.\n\nHistorian: I would accept that if the margin were not so often read as a statement about the measurement rather than about the sampling.\n\nStatistician: On that we agree, and I would go further. The misreading is not a failure of the reader. It is a failure of the presentation, and it will not be fixed by asking readers to be more careful. A figure that invites a misreading will be misread at scale.",
+      "options": [
+        "changing the subject rather than answering.",
+        "agreeing that margins should never be published.",
+        "denying that a problem has been identified at all.",
+        "granting the worry while moving what it is a worry about."
+      ],
+      "answer": 3,
+      "explanation": "She concedes the suspicion is 'fair' and then says the problem sits elsewhere: the margin describes resampling, not whether the right thing was measured. That is a relocation, and it keeps the concern. “Denying that a problem has been identified at all” option drops the concession. The third misreads a redirection as an evasion, but she answers the point directly. “Agreeing that margins should never be published” is the opposite of her later position.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Two moves in one sentence: 'a fair suspicion' concedes, 'somewhere else' relocates. The right option has to carry both.",
+      "trap": "The first option sounds like disagreement and she does disagree about the location -- but the sentence opens with a concession the option throws away.",
+      "section": "VARC"
+    },
+    "ind11-varc-41": {
+      "id": "ind11-varc-41",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Historian's question 'Then why publish it at all?' functions as",
+      "passage": "The following is an edited transcript of a seminar discussion between a historian of science and a working statistician.\n\nHistorian: You publish a result with a margin of error, and the margin does a great deal of work in your argument. I am not sure it would survive the use it gets.\n\nStatistician: That is a fair suspicion, but I would put the problem somewhere else. The margin describes how much the estimate would move if you drew the sample again. It says nothing about whether you measured the right thing.\n\nHistorian: Then why publish it at all?\n\nStatistician: Because the alternative is not a number without a margin. The alternative is a number with an unstated margin, which is worse. I am not defending the margin as sufficient. I am defending it as the only part of the uncertainty we can currently put a figure on.\n\nHistorian: That sounds like a defence of a practice by comparison with a worse one.\n\nStatistician: It is exactly that, and I do not think it is a weak form of argument. Most methodological choices are defended that way. The question is whether there is a better practice available now, not whether the current one is ideal.\n\nHistorian: I would accept that if the margin were not so often read as a statement about the measurement rather than about the sampling.\n\nStatistician: On that we agree, and I would go further. The misreading is not a failure of the reader. It is a failure of the presentation, and it will not be fixed by asking readers to be more careful. A figure that invites a misreading will be misread at scale.",
+      "options": [
+        "a challenge that drives the concession to its limit.",
+        "an accusation of dishonesty, plainly made.",
+        "an attempt to change the subject.",
+        "a real request for information about publication."
+      ],
+      "answer": 0,
+      "explanation": "'At all' is doing the work: it takes the Statistician's admission that the margin has a limit and drives it towards abandoning the margin. The reply confirms this reading, because it is shaped as a defence against exactly that extreme. “A real request for information about publication” option underreads the 'at all'. The third charges bad faith that the Historian never expresses. “An attempt to change the subject” has no basis in the exchange.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "The words 'at all' mark an extreme case. The reply is a defence, so the question was a challenge rather than an enquiry.",
+      "trap": "It is grammatically a question, and the first option takes the grammar at face value. In a seminar exchange the function is what the reply treats it as.",
+      "section": "VARC"
+    },
+    "ind11-varc-42": {
+      "id": "ind11-varc-42",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Statistician's argument that 'the alternative is a number with an unstated margin' is best characterised as",
+      "passage": "The following is an edited transcript of a seminar discussion between a historian of science and a working statistician.\n\nHistorian: You publish a result with a margin of error, and the margin does a great deal of work in your argument. I am not sure it would survive the use it gets.\n\nStatistician: That is a fair suspicion, but I would put the problem somewhere else. The margin describes how much the estimate would move if you drew the sample again. It says nothing about whether you measured the right thing.\n\nHistorian: Then why publish it at all?\n\nStatistician: Because the alternative is not a number without a margin. The alternative is a number with an unstated margin, which is worse. I am not defending the margin as sufficient. I am defending it as the only part of the uncertainty we can currently put a figure on.\n\nHistorian: That sounds like a defence of a practice by comparison with a worse one.\n\nStatistician: It is exactly that, and I do not think it is a weak form of argument. Most methodological choices are defended that way. The question is whether there is a better practice available now, not whether the current one is ideal.\n\nHistorian: I would accept that if the margin were not so often read as a statement about the measurement rather than about the sampling.\n\nStatistician: On that we agree, and I would go further. The misreading is not a failure of the reader. It is a failure of the presentation, and it will not be fixed by asking readers to be more careful. A figure that invites a misreading will be misread at scale.",
+      "options": [
+        "an appeal to authority.",
+        "a defence by comparison with the alternatives.",
+        "a claim that margins are always reported correctly.",
+        "a concession that margins are of no use."
+      ],
+      "answer": 1,
+      "explanation": "She says she is not defending the margin as sufficient but as the only part of the uncertainty that can currently carry a figure, and later calls the argument 'exactly' a defence by comparison and says she does not consider that weak. “An appeal to authority” names a move she does not make. “A claim that margins are always reported correctly” overstates into infallibility. “A concession that margins are of no use” reverses her position.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "She names the structure herself two turns later: 'It is exactly that'. Read that turn as the label for this argument.",
+      "trap": "The Historian calls it a defence by comparison with a worse one, which sounds like a criticism. The Statistician accepts the description and disputes only that it is weak.",
+      "section": "VARC"
+    },
+    "ind11-varc-43": {
+      "id": "ind11-varc-43",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "When the Statistician says the misreading is 'a failure of the presentation', she is",
+      "passage": "The following is an edited transcript of a seminar discussion between a historian of science and a working statistician.\n\nHistorian: You publish a result with a margin of error, and the margin does a great deal of work in your argument. I am not sure it would survive the use it gets.\n\nStatistician: That is a fair suspicion, but I would put the problem somewhere else. The margin describes how much the estimate would move if you drew the sample again. It says nothing about whether you measured the right thing.\n\nHistorian: Then why publish it at all?\n\nStatistician: Because the alternative is not a number without a margin. The alternative is a number with an unstated margin, which is worse. I am not defending the margin as sufficient. I am defending it as the only part of the uncertainty we can currently put a figure on.\n\nHistorian: That sounds like a defence of a practice by comparison with a worse one.\n\nStatistician: It is exactly that, and I do not think it is a weak form of argument. Most methodological choices are defended that way. The question is whether there is a better practice available now, not whether the current one is ideal.\n\nHistorian: I would accept that if the margin were not so often read as a statement about the measurement rather than about the sampling.\n\nStatistician: On that we agree, and I would go further. The misreading is not a failure of the reader. It is a failure of the presentation, and it will not be fixed by asking readers to be more careful. A figure that invites a misreading will be misread at scale.",
+      "options": [
+        "arguing that the Historian has misread her.",
+        "blaming readers for not taking more care.",
+        "moving the fault from the reader to the figure.",
+        "retracting her earlier defence of publication."
+      ],
+      "answer": 2,
+      "explanation": "The sentence explicitly denies the reader-blaming reading: 'it will not be fixed by asking readers to be more careful'. A figure that invites a misreading will be misread at scale, which locates the fault in the design. “Blaming readers for not taking more care” is the reading she rejects in the same sentence. The third would require her to abandon the comparative defence, which she does not. “Arguing that the Historian has misread her” is not at issue: they have just agreed.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "The next sentence says what she is NOT claiming -- 'not a failure of the reader'. The right option is the one left after removing it.",
+      "trap": "'Failure' sounds like blame, so the first option follows the word rather than the sentence that qualifies it.",
+      "section": "VARC"
+    },
+    "ind11-varc-44": {
+      "id": "ind11-varc-44",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Hard",
+      "prompt": "The Historian's final turn ('I would accept that if...') does which of the following?",
+      "passage": "The following is an edited transcript of a seminar discussion between a historian of science and a working statistician.\n\nHistorian: You publish a result with a margin of error, and the margin does a great deal of work in your argument. I am not sure it would survive the use it gets.\n\nStatistician: That is a fair suspicion, but I would put the problem somewhere else. The margin describes how much the estimate would move if you drew the sample again. It says nothing about whether you measured the right thing.\n\nHistorian: Then why publish it at all?\n\nStatistician: Because the alternative is not a number without a margin. The alternative is a number with an unstated margin, which is worse. I am not defending the margin as sufficient. I am defending it as the only part of the uncertainty we can currently put a figure on.\n\nHistorian: That sounds like a defence of a practice by comparison with a worse one.\n\nStatistician: It is exactly that, and I do not think it is a weak form of argument. Most methodological choices are defended that way. The question is whether there is a better practice available now, not whether the current one is ideal.\n\nHistorian: I would accept that if the margin were not so often read as a statement about the measurement rather than about the sampling.\n\nStatistician: On that we agree, and I would go further. The misreading is not a failure of the reader. It is a failure of the presentation, and it will not be fixed by asking readers to be more careful. A figure that invites a misreading will be misread at scale.",
+      "options": [
+        "Concedes that the Statistician was right throughout.",
+        "Introduces a topic unrelated to the exchange.",
+        "Withdraws the objection entirely.",
+        "Accepts the argument, but only on a stated condition."
+      ],
+      "answer": 3,
+      "explanation": "'I would accept that if' grants the argument subject to a condition, and the condition is that the margin not be read as a claim about measurement. The first and third options drop the condition. The fourth ignores that the condition is the same issue raised in the opening turn, which is why the Statistician can agree with it.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Conditional acceptance is a two-part move: the grant and the 'if'. An option with only the grant has lost half the sentence.",
+      "trap": "'I would accept' sounds like agreement, and the first option stops there. The sentence turns on the condition that follows.",
+      "section": "VARC"
+    },
+    "ind11-varc-45": {
+      "id": "ind11-varc-45",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Hard",
+      "prompt": "Which best describes how the exchange ends?",
+      "passage": "The following is an edited transcript of a seminar discussion between a historian of science and a working statistician.\n\nHistorian: You publish a result with a margin of error, and the margin does a great deal of work in your argument. I am not sure it would survive the use it gets.\n\nStatistician: That is a fair suspicion, but I would put the problem somewhere else. The margin describes how much the estimate would move if you drew the sample again. It says nothing about whether you measured the right thing.\n\nHistorian: Then why publish it at all?\n\nStatistician: Because the alternative is not a number without a margin. The alternative is a number with an unstated margin, which is worse. I am not defending the margin as sufficient. I am defending it as the only part of the uncertainty we can currently put a figure on.\n\nHistorian: That sounds like a defence of a practice by comparison with a worse one.\n\nStatistician: It is exactly that, and I do not think it is a weak form of argument. Most methodological choices are defended that way. The question is whether there is a better practice available now, not whether the current one is ideal.\n\nHistorian: I would accept that if the margin were not so often read as a statement about the measurement rather than about the sampling.\n\nStatistician: On that we agree, and I would go further. The misreading is not a failure of the reader. It is a failure of the presentation, and it will not be fixed by asking readers to be more careful. A figure that invites a misreading will be misread at scale.",
+      "options": [
+        "In agreement on the diagnosis, and a continuing difference over blame.",
+        "In the Historian conceding that the argument held in every respect.",
+        "In the Statistician withdrawing her comparative defence.",
+        "In unresolved disagreement over whether margins should be published."
+      ],
+      "answer": 0,
+      "explanation": "The Statistician says 'On that we agree, and I would go further', so the diagnosis is shared. But the Historian's condition was about how the margin is read, and the Statistician moves the cause from the reader to the presentation -- a difference of emphasis that is not resolved. “In unresolved disagreement over whether margins ...” is too strong: publication is not back in dispute. “In the Historian conceding that the argument held ...” overstates a conditional acceptance. The fourth never happens.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "The last two turns: agreement is announced on the diagnosis, then the Statistician 'goes further'. The difference is in the 'further', not in the diagnosis.",
+      "trap": "'On that we agree' invites an answer of full agreement. The following clause moves the explanation somewhere the Historian had not put it.",
+      "section": "VARC"
+    },
     "ind19-mc-21": {
       "id": "ind19-mc-21",
       "section": "qa-mcq",
@@ -127354,6 +129355,158 @@ window.ORBIT_MOCK_DATA = {
       "blueprint": {
         "qa-sa": "15 short answers across the paper's topics, arithmetic 5, modern math 3, algebra 3, number system 2, arithmetic ' + d + ' percentages 1 and geometry 1. Graded 6 Easy, 4 Moderate and 5 Hard.",
         "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (algebra 7, modern math 7, arithmetic 4, number system 4 and geometry 3), then the five-question caselet. The caselet is the harder of the two parts here (5/5 hard against 10/25 among the standalone questions), which is the reverse of the real paper and is stated rather than glossed over.",
+        "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
+      }
+    },
+    {
+      "id": "indore-exam-13",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore pattern",
+      "title": "IPMAT Indore Pattern — Exam Mock 11 (above paper standard)",
+      "subtitle": "The ninth paper, and the third set above the real exam. This one is built on the boundary: eleven of the fifteen short answers and nine of the twenty-five standalone MCQs turn on whether an endpoint counts or an interval is open, which the previous-year analysis identifies as the most common way the real paper separates candidates. The 2026 frame is unchanged -- 15 short answers, 30 MCQs ending in a five-question caselet, 45 verbal in two passages of six -- and the short-answer section now OPENS with the three-question statistics set the real paper opens with. Six of the fifteen short answers stay easy so the first section can still be banked.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "ind11-sa-01",
+            "ind11-sa-02",
+            "ind11-sa-03",
+            "ind11-sa-04",
+            "ind11-sa-05",
+            "ind11-sa-06",
+            "ind11-sa-07",
+            "ind11-sa-08",
+            "ind11-sa-09",
+            "ind11-sa-10",
+            "ind11-sa-11",
+            "ind11-sa-12",
+            "ind11-sa-13",
+            "ind11-sa-14",
+            "ind11-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "ind11-mcq-01",
+            "ind11-mcq-02",
+            "ind11-mcq-03",
+            "ind11-mcq-04",
+            "ind11-mcq-05",
+            "ind11-mcq-06",
+            "ind11-mcq-07",
+            "ind11-mcq-08",
+            "ind11-mcq-09",
+            "ind11-mcq-10",
+            "ind11-mcq-11",
+            "ind11-mcq-12",
+            "ind11-mcq-13",
+            "ind11-mcq-14",
+            "ind11-mcq-15",
+            "ind11-mcq-16",
+            "ind11-mcq-17",
+            "ind11-mcq-18",
+            "ind11-mcq-19",
+            "ind11-mcq-20",
+            "ind11-mcq-21",
+            "ind11-mcq-22",
+            "ind11-mcq-23",
+            "ind11-mcq-24",
+            "ind11-mcq-25",
+            "ind11-mcq-26",
+            "ind11-mcq-27",
+            "ind11-mcq-28",
+            "ind11-mcq-29",
+            "ind11-mcq-30"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "ind11-varc-01",
+            "ind11-varc-02",
+            "ind11-varc-03",
+            "ind11-varc-04",
+            "ind11-varc-05",
+            "ind11-varc-06",
+            "ind11-varc-07",
+            "ind11-varc-08",
+            "ind11-varc-09",
+            "ind11-varc-10",
+            "ind11-varc-11",
+            "ind11-varc-12",
+            "ind11-varc-13",
+            "ind11-varc-14",
+            "ind11-varc-15",
+            "ind11-varc-16",
+            "ind11-varc-17",
+            "ind11-varc-18",
+            "ind11-varc-19",
+            "ind11-varc-20",
+            "ind11-varc-21",
+            "ind11-varc-22",
+            "ind11-varc-23",
+            "ind11-varc-24",
+            "ind11-varc-25",
+            "ind11-varc-26",
+            "ind11-varc-27",
+            "ind11-varc-28",
+            "ind11-varc-29",
+            "ind11-varc-30",
+            "ind11-varc-31",
+            "ind11-varc-32",
+            "ind11-varc-33",
+            "ind11-varc-34",
+            "ind11-varc-35",
+            "ind11-varc-36",
+            "ind11-varc-37",
+            "ind11-varc-38",
+            "ind11-varc-39",
+            "ind11-varc-40",
+            "ind11-varc-41",
+            "ind11-varc-42",
+            "ind11-varc-43",
+            "ind11-varc-44",
+            "ind11-varc-45"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes across three 40-minute sections.",
+        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
+        "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, locked in that order, so you cannot return to a section once you leave it.",
+        "Built to the published paper rather than to a topic list. The 2026-31 admission procedure fixes 90 questions in three 40-minute sections; the block splits come from the post-exam analyses of the 2025 and 2026 papers, and tools/exam_standard.py checks every mock against them.",
+        "The short-answer section is the easiest of the three in the real paper, and it is graded a notch above that here rather than below it, so it carries more hard items than the real section would.",
+        "The last 5 MCQs of the section are one caselet on a single printed table, with a stated rounding rule for whole servings and whole percentages. None is a read-off: 5 of the 5 carry the Hard label. The labels here are read off the items, not typed.",
+        "Verbal Ability follows the 2026 block split: 12 reading questions in 2 passages of 6, 6 conversation-analysis questions on one transcript, 7 sentence completions, 6 word items (3 phrasal verbs and 3 idioms), 5 error corrections, 4 paragraph completions and 5 typed paragraph jumbles.",
+        "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [],
+      "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
+      "blueprint": {
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 5, modern math 4, algebra 3, geometry 2 and number system 1. Graded 6 Easy, 4 Moderate and 5 Hard.",
+        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (algebra 8, modern math 5, arithmetic 4, geometry 4 and number system 4), then the five-question caselet. The caselet is the harder of the two parts here (5/5 hard against 9/25 among the standalone questions), which is the reverse of the real paper and is stated rather than glossed over.",
         "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
       }
     },

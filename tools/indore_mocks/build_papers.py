@@ -143,6 +143,23 @@ PAPERS[10] = {
     ),
 }
 
+PAPERS[11] = {
+    "id": "indore-exam-13",
+    "title": "IPMAT Indore Pattern \u2014 Exam Mock 11 (above paper standard)",
+    "subtitle": (
+        "The ninth paper, and the third set above the real exam. This one is "
+        "built on the boundary: eleven of the fifteen short answers and nine of "
+        "the twenty-five standalone MCQs turn on whether an endpoint counts or "
+        "an interval is open, which the previous-year analysis identifies as the "
+        "most common way the real paper separates candidates. The 2026 frame is "
+        "unchanged -- 15 short answers, 30 MCQs ending in a five-question "
+        "caselet, 45 verbal in two passages of six -- and the short-answer "
+        "section now OPENS with the three-question statistics set the real paper "
+        "opens with. Six of the fifteen short answers stay easy so the first "
+        "section can still be banked."
+    ),
+}
+
 # Papers 01 and 02 are retired. Every one of the five mocks has to print its own
 # questions — a candidate who sits two of them must not meet the same item
 # twice — and there are only three complete verbal sets (A, B, C) written. The
@@ -618,6 +635,13 @@ def build_items(paper: int, avoid=None):
         import mock09_qa
         qa = mock09_qa.short_answers() + mock09_qa.multiple_choice()
         qa = mock09_qa._relabel(qa)
+    elif paper == 11:
+        # Authored for the same reason as 7 to 10 -- the dealt stock cannot fill
+        # a ninth paper without reprinting the first eight. The difficulty label
+        # is derived from `rigor()` inside the module. See mock11_qa.py for the
+        # boundary-inclusion idea this paper is built on.
+        import mock11_qa
+        qa = mock11_qa.all_items()
     elif paper == 10:
         # Authored for the same reason as 7, 8 and 9: the dealt stock cannot fill
         # an eighth paper without reprinting the first seven. The difficulty
@@ -1031,10 +1055,16 @@ def main() -> int:
     # numbers moved when papers 01 and 02 were retired. Any surviving mock
     # whose items use the same prefix is being replaced too, whatever its paper
     # id, or the new items collide with the old ones.
-    rebuilt_prefixes = {f"ind{n}-" for n in wanted}
+    # Prefix matching must stop at the dash. `"ind11-varc-20".startswith("ind1-")`
+    # is True, so building paper 11 also "rebuilt" paper 1 and every one of the
+    # eleven's verbal items collided with paper 1's own -- 45 spurious "prompt
+    # already in the bank" failures on the first build. The prefix is therefore
+    # derived from the paper NUMBER (which is what the item ids carry) and
+    # compared on the leading token, never with a bare string prefix.
+    rebuilt_prefixes = {f"ind{n}" for n in wanted}
     rebuilt_ids = {PAPERS[n]["id"] for n in wanted}
     rebuilt_ids |= {p["id"] for p in data["papers"]
-                    if any(q.startswith(tuple(rebuilt_prefixes))
+                    if any(str(q).split("-")[0] in rebuilt_prefixes
                            for s in p.get("sections", [])
                            for q in s.get("questionIds", []))}
     drop_ids, drop_prompts = set(), set()
