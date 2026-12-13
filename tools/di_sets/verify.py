@@ -143,6 +143,9 @@ def twin_condition(p, cols, rows, refs, key):
 @device
 def row_gap(p, cols, rows, refs, key):
     m = re.search(r'did (.+?) exceed (.+?) in (.+?)\?', p)
+    if not m:
+        # the unit-less form, used where the unit is not a count noun
+        m = re.search(r'How much higher is (.+?) than (.+?) in (.+?)\?', p)
     assert m, 'prompt is not a row_gap item'
     hi, lo, cname = m.group(1), m.group(2), m.group(3)
     i = cols.index(cname)
@@ -241,7 +244,7 @@ def ratio_of_totals(p, cols, rows, refs, key):
 
 @device
 def read_cell(p, cols, rows, refs, key):
-    m = re.search(r'The number of (.+?) for (.+?) is$', p)
+    m = re.search(r'What is the (.+?) recorded for (.+?)\?$', p)
     assert m, 'prompt is not a read_cell item'
     cname, label = m.group(1), m.group(2)
     i = cols.index(cname)
@@ -251,9 +254,9 @@ def read_cell(p, cols, rows, refs, key):
 
 @device
 def row_total(p, cols, rows, refs, key):
-    m = re.search(r'Total (.+?) for (.+?) was$', p)
+    m = re.search(r'The total of all \w+ measures for (.+?) is$', p)
     assert m, 'prompt is not a row_total item'
-    label = m.group(2)
+    label = m.group(1)
     assert label in rows, 'row %r is not in the table' % label
     return str(sum(rows[label]))
 
