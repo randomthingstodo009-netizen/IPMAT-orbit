@@ -141,7 +141,7 @@ async function main() {
     ids.forEach((id) => {
       const q = DATA.bank[id];
       if (!q) { missing.push(id); return; }
-      if (q.qtype === 'sa') typed.push(q); else mcq.push(q);
+      if (q.qtype === 'sa' || q.qtype === 'pj') typed.push(q); else mcq.push(q);
     });
     check(tag + 'every id resolves in the bank', missing.length === 0, missing.slice(0, 3).join(','));
     check(tag + 'has 40 MCQ and 5 typed', mcq.length === 40 && typed.length === 5,
@@ -150,8 +150,8 @@ async function main() {
       typed.every((q) => !q.options && !Number.isInteger(q.answer)));
     check(tag + 'typed items each record three wrong orders',
       typed.every((q) => Array.isArray(q.traps) && q.traps.length === 3));
-    check(tag + 'no typed key is the alphabet in order',
-      typed.every((q) => q.answerText !== 'ABCDEF'.slice(0, q.answerText.length)));
+    check(tag + 'no typed key is the sentences in their printed order',
+      typed.every((q) => q.answerText !== [...Array(q.answerText.length)].map((_, i) => i + 1).join('')));
     check(tag + 'asks no question twice', new Set(ids).size === ids.length,
       ids.length - new Set(ids).size);
   });
@@ -211,8 +211,9 @@ async function main() {
       check('the palette lists all 45 questions', pal.length === 45, String(pal.length));
 
       // The typed questions are last. Open the 45th and check that the engine
-      // offers a letter field and no number pad: a letter answer in a numeric
-      // keypad would be unanswerable.
+      // offers what the Indore paper asks for: the sentences are numbered, the
+      // answer is the digits of that numbering, so the pad is the right
+      // instrument and the field must hold exactly one digit per sentence.
       if (pal.length === 45) {
         const target = papers.find((p) => p.id === 'sec-varc-latest-01') || papers[0];
         const key = DATA.bank[target.sections[0].questionIds[44]].answerText;
@@ -220,12 +221,19 @@ async function main() {
         await sleep(300);
         const input = $('#mx-sa-input');
         check('a typed para-jumble offers a text box', !!input);
-        check('and no number pad, whose digits mean nothing here', !$('.mx-numpad'));
+        check('and a number pad, because the answer is typed as digits', !!$('.mx-numpad'));
+        check('the field is capped at one digit per sentence',
+          !!input && input.maxLength === key.length, input ? String(input.maxLength) : 'no field');
         if (input) {
           input.value = key;
           input.dispatchEvent(new w.Event('input', { bubbles: true }));
           await sleep(150);
-          check('the field keeps a typed letter order', input.value === key, input.value);
+          check('the field keeps a typed digit order', input.value === key, input.value);
+          // and it refuses to take more digits than there are sentences
+          input.value = key + '9';
+          input.dispatchEvent(new w.Event('input', { bubbles: true }));
+          await sleep(150);
+          check('and refuses a digit longer than the stack', input.value === key, input.value);
         }
       }
 

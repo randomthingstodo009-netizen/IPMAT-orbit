@@ -889,53 +889,53 @@
   });
 
   add({
-    id: 'vnc1-j1', topic: 'Para-jumbles', qtype: 'sa',
-    difficulty: 'IPMAT Indore · 2025–26 pattern · typed answer',
-    prompt: 'Arrange the sentences into a coherent paragraph. Type the order as five letters, for example A B C D E.\n\nA. But a subsidy that lowers the price of a pump does not lower the price of the water it lifts, and the farmer who installs one has no reason to pump less.\nB. Groundwater is, in most of India, a resource nobody owns until somebody pumps it.\nC. The result is a subsidy that increases the very extraction it was meant to make affordable.\nD. State after state has therefore tried to address falling water tables by subsidising electric pumps for irrigation.\nE. The logic is that cheaper pumping helps the small farmer, who is the person the policy is meant to help.',
-    answerText: 'BDECA',
-    traps: ['BDEAC', 'BDACE', 'DBEAC'],
-    explanation: 'Key Concept: A jumble is decided by the mandatory pair and by whichever sentence can only come first.\nStep-by-Step Solution: B sets out the premise — nobody owns the water — and nothing can precede it, since every other sentence refers back to a policy or a price. D draws the policy consequence ("therefore"), and E supplies the policy\'s own justification. A opens with "But", which must follow the justification it is about to undercut, and C delivers the verdict ("The result"). Order: B-D-E-A-C.\nWhy not B-D-A-C-E? That places the verdict (C) before the objection it is the verdict on, so C refers to a result that has not been described.',
-    shortcut: '"Therefore" in D has to follow the premise in B; "But" in A has to follow the justification in E; "The result" in C has to come last.'
+    id: "vnc1-j1", topic: "Para-jumbles", qtype: "pj",
+    difficulty: "IPMAT Indore \u00b7 2025\u201326 pattern \u00b7 typed answer",
+    prompt: "1. State after state has therefore tried to address falling water tables by subsidising electric pumps for irrigation, on the logic that cheaper pumping helps the small farmer.\n2. Groundwater is, in most of India, a resource nobody owns until somebody pumps it, which is a legal fact with an electrical consequence that is paid for by the state.\n3. The result is a subsidy that increases the very extraction it was meant to make affordable, and the increase is paid for twice, once in the subsidy and once in the water.\n4. But a subsidy that lowers the price of a pump does not lower the price of the water it lifts, and the farmer who installs one has no reason to pump less.",
+    answerText: "2143",
+    traps: ["2413","1243","2314"],
+    explanation: "2 sets the premise, that nobody owns the water until it is pumped, and nothing can precede it: every other sentence refers back to a policy or a price. 1 draws the policy consequence, and 'therefore' attaches to 2 alone. 4 supplies the justification and then turns on it with 'But'. 3 delivers the verdict, and 'The result' needs the turn to have happened.\n1 cannot precede 2: 'therefore' would be drawing a conclusion from a premise not yet stated.",
+    shortcut: "'Therefore' in 1 follows 2; 'But' in 4 undercuts the logic; 'The result' in 3 needs the turn.",
   });
 
   add({
-    id: 'vnc1-j2', topic: 'Para-jumbles', qtype: 'sa',
-    difficulty: 'IPMAT Indore · 2025–26 pattern · typed answer',
-    prompt: 'Arrange the sentences into a coherent paragraph. Type the order as five letters, for example A B C D E.\n\nA. A city that plants trees for its image and not for its shade will plant them where they will be seen.\nB. Every municipal tree programme begins with a map of where the trees will go.\nC. The map is not a neutral document: it is a decision about which streets will be hot in twenty years.\nD. The trees along the arterial road are photographed; the ones that would have shaded a school are not planted at all.\nE. Twenty years later, the difference between those two streets is a difference in who can walk outdoors in June.',
-    answerText: 'BCADE',
-    traps: ['BACDE', 'BCDAE', 'CBADE'],
-    explanation: 'Key Concept: The paragraph builds from a programme to a document to a decision to its consequences.\nStep-by-Step Solution: B introduces the programme and the map. C comments on the map and makes it consequential, so it must follow B immediately — it says "The map", referring to the one just introduced. A then generalises the effect of image-driven planting, and D gives the concrete instance of A ("photographed" against "not planted"). E closes with the long-run consequence, which needs both streets to have been described. Order: B-C-A-D-E.\nWhy not B-A-C-D-E? That puts the abstraction of A before the comment on the map in C, so A\'s "for its image" arrives before anything has been said about what a map decides.',
-    shortcut: 'The definite "The map" forces C to follow B; "those two streets" in E forces it to follow D.'
+    id: "vnc1-j2", topic: "Para-jumbles", qtype: "pj",
+    difficulty: "IPMAT Indore \u00b7 2025\u201326 pattern \u00b7 typed answer",
+    prompt: "1. The map is not a neutral document: it is a decision about which streets will be hot in twenty years.\n2. The trees along the arterial road are photographed; the ones that would have shaded a school are not planted at all, and their absence is not recorded anywhere, and nobody misses them because nobody knows.\n3. Every municipal tree programme begins with a map of where the trees will go, and the map is the only part of the programme that is decided in advance and in public.\n4. A city that plants trees for its image and not for its shade will plant them where they will be seen, and where they will be seen is where the traffic is.\n5. Twenty years later, the difference between those two streets is a difference in who can walk outdoors in June.",
+    answerText: "31425",
+    traps: ["24135","24315","42135"],
+    explanation: "3 introduces the programme and the map. 1 makes the map consequential, and 'The map' refers to the one just introduced, so the two are adjacent. 4 generalises the effect of image-driven planting. 2 gives the concrete instance, photographed against not planted. 5 closes with the long-run consequence, and 'those two streets' needs both to have been described.\n1 cannot follow 4: 'The map' has nothing to refer to until 3 has supplied one.",
+    shortcut: "'The map' in 1 forces it after 3; 'those two streets' in 5 forces it after 2.",
   });
 
   add({
-    id: 'vnc1-j3', topic: 'Para-jumbles', qtype: 'sa',
-    difficulty: 'IPMAT Indore · 2025–26 pattern · typed answer',
-    prompt: 'Arrange the sentences into a coherent paragraph. Type the order as five letters, for example A B C D E.\n\nA. What such a test can establish is that a candidate can do a task under observation.\nB. Every profession claims that its entrance examination tests something more than memory.\nC. What it cannot establish is that the candidate can do the task when nobody is watching, which is the only condition under which the work is actually done.\nD. The claim is usually true of the examination and false of the profession.\nE. Surgery, for instance, is not performed in the presence of an examiner.',
-    answerText: 'BDACE',
-    traps: ['BDAEC', 'DBAEC', 'BADCE'],
-    explanation: 'Key Concept: The paragraph works by paired contrast — a claim, its correction, what a test does establish, and the matching negative.\nStep-by-Step Solution: B states the claim. D corrects it at once: "The claim is usually true of the examination and false of the profession", which is the spine of the paragraph. A then says what the test does establish, and C is its paired negative — "What it cannot establish" answers "What such a test can establish" in A, so the two are adjacent and in that order. E supplies the profession that C requires. Order: B-D-A-C-E.\nWhy not B-D-A-E-C? That puts the example before the condition it illustrates, so the reader is told about surgery before being told the profession is done unobserved.',
-    shortcut: 'The pair "What such a test can establish" / "What it cannot establish" is mandatory and adjacent; the example follows the negative that names its profession.'
+    id: "vnc1-j3", topic: "Para-jumbles", qtype: "pj",
+    difficulty: "IPMAT Indore \u00b7 2025\u201326 pattern \u00b7 typed answer",
+    prompt: "1. Every profession claims that its entrance examination tests something more than memory, and the claim is made with the confidence of people who have passed it.\n2. What such a test can establish is that a candidate can do a task under observation, and observation is a condition that concentrates the mind wonderfully.\n3. Surgery, for instance, is not performed in the presence of an examiner, and neither is teaching.\n4. The claim is usually true of the examination and false of the profession, which is a distinction the profession has a standing interest in not making.\n5. What it cannot establish is that the candidate can do the task when nobody is watching, which is the only condition under which the work is actually done.",
+    answerText: "14253",
+    traps: ["13524","13254","31524"],
+    explanation: "1 states the claim every profession makes. 2 says what the test does establish. 3 names a profession, which the paragraph needs before the contrast can be drawn. 4 corrects the claim, separating the examination from the profession. 5 is the paired negative, and 'What it cannot establish' answers 'What such a test can establish' in 2.\n5 cannot precede 2: it is the second half of a pair, and 2 is the first half.",
+    shortcut: "'What such a test can establish' in 2 and 'What it cannot establish' in 5 are a pair, in that order.",
   });
 
   add({
-    id: 'vnc1-j4', topic: 'Para-jumbles', qtype: 'sa',
-    difficulty: 'IPMAT Indore · 2025–26 pattern · typed answer',
-    prompt: 'Arrange the sentences into a coherent paragraph. Type the order as five letters, for example A B C D E.\n\nA. The archives of a bureaucracy are therefore a record of what it was worried about.\nB. A file is opened when something has gone wrong, or is about to.\nC. Nothing is filed about the decisions that worked without incident, because there was no reason to write them down.\nD. A historian who reads a full archive as a full picture of an institution is reading its anxieties as its life.\nE. That is why the calmest periods of an institution are the ones about which we know least.',
-    answerText: 'BACDE',
-    traps: ['BCADE', 'ABCDE', 'BACED'],
-    explanation: 'Key Concept: The paragraph moves from a mechanism to its consequence for archives, then to its consequence for historians, and closes on a paradox.\nStep-by-Step Solution: B gives the mechanism — a file begins with trouble. A draws the first consequence, and its "therefore" attaches to B alone, so it follows immediately. C explains why the record contains only worries, D applies that to the historian, and E states the paradox that only follows once C has established that nothing is filed about the untroubled. Order: B-A-C-D-E.\nWhy not B-C-A-D-E? That puts the mechanism and its stated consequence on either side of an explanation, so A\'s "therefore" reads as a summary of a paragraph that has moved on.',
-    shortcut: '"Therefore" in A attaches to B; "That is why" in E attaches to D; "the decisions that worked" in C belongs between them.'
+    id: "vnc1-j4", topic: "Para-jumbles", qtype: "pj",
+    difficulty: "IPMAT Indore \u00b7 2025\u201326 pattern \u00b7 typed answer",
+    prompt: "1. A file is opened when something has gone wrong, or is about to, and the opening of the file is the moment the institution begins to pay attention and to record.\n2. A historian who reads a full archive as a full picture of an institution is reading its anxieties as its life.\n3. The archives of a bureaucracy are therefore a record of what it was worried about, and the worries are catalogued with a thoroughness the routine never receives.\n4. Nothing is filed about the decisions that worked without incident, because there was no reason to write them down.\n5. That is why the calmest periods of an institution are the ones about which we know least, and why the periods of crisis are the ones we know best.",
+    answerText: "13425",
+    traps: ["14235","14253","41235"],
+    explanation: "1 gives the mechanism, that a file begins with trouble. 2 applies it to the historian, and 'a full archive' needs the archive described. 3 draws the first consequence, and its 'therefore' attaches to 1. 4 explains why only worries are recorded. 5 states the paradox, 'That is why' pointing back at 4.\n3 cannot precede 1, because 'therefore' would be concluding from a mechanism not yet stated.",
+    shortcut: "'Therefore' in 3 attaches to 1; 'nothing is filed' in 4 explains it; 5's paradox closes.",
   });
 
   add({
-    id: 'vnc1-j5', topic: 'Para-jumbles', qtype: 'sa',
-    difficulty: 'IPMAT Indore · 2025–26 pattern · typed answer',
-    prompt: 'Arrange the sentences into a coherent paragraph. Type the order as five letters, for example A B C D E.\n\nA. The better question is why the forecast was right or wrong: which assumption did the work.\nB. Most forecasts are judged by whether they were right, which is the least informative question to ask of one.\nC. A forecast that was right for the wrong reason teaches nothing and will fail next time.\nD. A forecast is useful only if it is wrong in a way somebody can learn from.\nE. That is why the useful output of a forecasting exercise is often a list of assumptions rather than a number.',
-    answerText: 'BADCE',
-    traps: ['ABCDE', 'BADEC', 'ABDCE'],
-    explanation: 'Key Concept: The paragraph contrasts the usual way of judging a forecast with a better one, then generalises and closes.\nStep-by-Step Solution: B states the usual practice and calls it uninformative. A offers the correction, "The better question", which must follow the practice it corrects. D generalises that into a condition on usefulness, and C gives the case that makes the condition vivid — right for the wrong reason. E draws the conclusion with "That is why", which needs D and C behind it. Order: B-A-D-C-E.\nWhy not A-B-D-C-E? That opens with the remedy before the practice has been described, so "The better question" has no question to be better than.',
-    shortcut: '"The better question" in A must follow the criticism in B; "That is why" in E closes, and needs C (right for the wrong reason) immediately before it.'
+    id: "vnc1-j5", topic: "Para-jumbles", qtype: "pj",
+    difficulty: "IPMAT Indore \u00b7 2025\u201326 pattern \u00b7 typed answer",
+    prompt: "1. Most forecasts are judged by whether they were right, which is the least informative question to ask of one, and the question is asked because it has a yes-or-no answer.\n2. A forecast is useful only if it is wrong in a way somebody can learn from, which is a condition most forecasts are not designed to meet and few are read for.\n3. The better question is why the forecast was right or wrong: which assumption did the work.\n4. That is why the useful output of a forecasting exercise is often a list of assumptions rather than a number.\n5. A forecast that was right for the wrong reason teaches nothing and will fail next time, and the failure will surprise everyone who read the first result.",
+    answerText: "13254",
+    traps: ["13524","31254","12534"],
+    explanation: "1 states the usual practice and calls it uninformative. 2 generalises that into a condition on usefulness. 3 offers the correction, and 'The better question' must follow the practice it corrects. 4 draws the conclusion, 'That is why' needing the condition behind it. 5 gives the case that makes the condition vivid.\n3 cannot open: 'The better question' has no question to be better than until 1 has described one.",
+    shortcut: "'The better question' in 3 needs 1; 'That is why' in 4 closes, with 5's case just before it.",
   });
 
   /* =====================================================================
@@ -1613,53 +1613,53 @@
   });
 
   add({
-    id: 'vnc2-j1', topic: 'Para-jumbles', qtype: 'sa',
-    difficulty: 'IPMAT Indore · 2025–26 pattern · typed answer',
-    prompt: 'Arrange the sentences into a coherent paragraph. Type the order as five letters, for example A B C D E.\n\nA. A photograph is often described as a record of what was there.\nB. The frame excludes, the exposure decides, and the moment is chosen by someone who had a reason to choose it.\nC. What it records is a set of decisions about what would be shown.\nD. The interesting question about a photograph is therefore not whether it is true but whose decisions it preserves.\nE. None of those decisions is usually visible in the image itself.',
-    answerText: 'ACBED',
-    traps: ['CABED', 'ABCED', 'ACDBE'],
-    explanation: 'Key Concept: The paragraph moves from a common description to a correction, to the list of decisions, to their invisibility, and closes on the question worth asking.\nStep-by-Step Solution: A states the common description, and C corrects it immediately ("What it records is..." must follow the claim about what it records). B lists the three decisions C has announced, E says they are invisible, and D asks the question that follows from the invisibility. Order: A-C-B-E-D.\nWhy not A-C-B-D-E? That asks the question before establishing that the decisions are hidden, which is the reason the question is interesting.',
-    shortcut: '"What it records" in C must follow "record of what was there" in A; "therefore" in D needs E\'s invisibility behind it.'
+    id: "vnc2-j1", topic: "Para-jumbles", qtype: "pj",
+    difficulty: "IPMAT Indore \u00b7 2025\u201326 pattern \u00b7 typed answer",
+    prompt: "1. What it records is a set of decisions about what would be shown, and the decisions are made quickly and recorded nowhere else.\n2. A photograph is often described as a record of what was there, which is a description that the photograph itself does nothing at all to discourage.\n3. The interesting question about a photograph is therefore not whether it is true but whose decisions it preserves.\n4. The frame excludes, the exposure decides, and the moment is chosen by someone who had a reason to choose it.\n5. None of those decisions is usually visible in the image itself, which is what makes the image look like a record rather than a claim.",
+    answerText: "21453",
+    traps: ["21534","21543","12534"],
+    explanation: "2 states what a photograph is often taken to be. 1 counters with what it records in fact, and 'What it records' takes up the claim about recording. 3 draws the question that follows, and 'therefore' attaches to 1. 4 lists the decisions 1 has named. 5 says why the list matters, since none of it is visible in the image.\n4 cannot precede 1: 'those decisions' has nothing to refer to until 1 has called what a photograph records a set of decisions.",
+    shortcut: "'What it records' in 1 needs 2; 'those decisions' in 4 needs 1; 'therefore' in 3 concludes.",
   });
 
   add({
-    id: 'vnc2-j2', topic: 'Para-jumbles', qtype: 'sa',
-    difficulty: 'IPMAT Indore · 2025–26 pattern · typed answer',
-    prompt: 'Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. Textbooks are commissioned, not discovered.\nB. A publisher decides what a course needs, finds an author to supply it, and markets the result to teachers.\nC. Those choices are made by people who have a view about what the course is for.\nD. The book that reaches a classroom is therefore a settled answer to a contested question.\nE. It appears to be a description of a field, because a description is what it is presented as.\nF. What it actually contains is a set of choices about what belongs in the field and what does not.',
-    answerText: 'AFECBD',
-    traps: ['AEBCFD', 'ABFECD', 'AFCEBD'],
-    explanation: 'Key Concept: The paragraph pairs an appearance with what it actually is, then explains how the choices are made, and closes on the consequence.\nStep-by-Step Solution: A makes the claim. F says what it actually contains, and E gives the appearance it is presented as — the pair "actually" / "appears" is tighter than the pair in the reverse order, since E\'s "It" needs the book\'s content to have been named. C draws out who makes the choices, B describes the sequence, and D delivers the consequence with "therefore". Order: A-F-E-C-B-D.\nWhy not A-F-C-E-B-D? That names the decision-makers before the reader has been told that the book\'s contents are decisions rather than descriptions.',
-    shortcut: '"actually" in F answers the claim in A directly; "therefore" in D requires B\'s sequence to be complete.'
+    id: "vnc2-j2", topic: "Para-jumbles", qtype: "pj",
+    difficulty: "IPMAT Indore \u00b7 2025\u201326 pattern \u00b7 typed answer",
+    prompt: "1. What it actually contains is a set of choices about what belongs in the field and what does not.\n2. Textbooks are commissioned, not discovered, which is a distinction that the finished object is designed to conceal behind a great deal of production.\n3. The book that reaches a classroom is therefore a settled answer to a contested question.\n4. A publisher decides what a course needs, finds an author to supply it, and markets the result to teachers who have a view about what the course is for.\n5. It appears to be a description of a field, because a description is what it is presented as.",
+    answerText: "24351",
+    traps: ["51423","51243","15423"],
+    explanation: "2 makes the claim in six words: commissioned, not discovered. 4 draws the conclusion, and 'therefore' attaches to the commissioning just described. 3 describes the commissioning and who does it. 5 grants the appearance, and 'It appears' needs the book in view. 1 corrects the appearance with what the book actually contains.\n1 cannot precede 5: 'What it actually contains' is the correction of an appearance that 5 has to state first.",
+    shortcut: "5 and 1 are an appears/actually pair, in that order; 'therefore' in 4 needs 2's claim.",
   });
 
   add({
-    id: 'vnc2-j3', topic: 'Para-jumbles', qtype: 'sa',
-    difficulty: 'IPMAT Indore · 2025–26 pattern · typed answer',
-    prompt: 'Arrange the sentences into a coherent paragraph. Type the order as five letters, for example A B C D E.\n\nA. Waiting times are the number the patient experiences and the number the manager is judged on.\nB. A hospital that shortens its waiting list by redefining who counts as waiting has improved its numbers and changed nothing else.\nC. Every measured process is exposed to that substitution.\nD. The measure moves, and it moves most easily at the point where the definition is written.\nE. It is therefore worth knowing who writes the definition before congratulating anyone on the improvement.',
-    answerText: 'BACDE',
-    traps: ['BADCE', 'ABDCE', 'BDACE'],
-    explanation: 'Key Concept: A concrete case, the general rule it illustrates, the mechanism, and the conclusion.\nStep-by-Step Solution: B gives the case. A explains why this measure matters — it is both experienced and judged on — so it must come before the generalisation, which is C. D states where the measure is most movable, and E closes with the practical consequence. Order: B-A-C-D-E.\nWhy not B-A-D-C-E? That puts the mechanism before the general rule it is a mechanism for, so "that substitution" in C arrives after the substitution has been explained rather than being introduced by the rule.',
-    shortcut: '"that substitution" in C needs B; "It is therefore worth knowing" in E closes and needs D\'s "point where the definition is written".'
+    id: "vnc2-j3", topic: "Para-jumbles", qtype: "pj",
+    difficulty: "IPMAT Indore \u00b7 2025\u201326 pattern \u00b7 typed answer",
+    prompt: "1. Waiting times are the number the patient experiences and the number the manager is judged on, which is why the number is contested by everyone who touches it.\n2. A hospital that shortens its waiting list by redefining who counts as waiting has improved its numbers and changed nothing else.\n3. Every measured process is exposed to that substitution, and the exposure is a property of measurement rather than of hospitals.\n4. The measure moves, and it moves most easily at the point where the definition is written.\n5. It is therefore worth knowing who writes the definition before congratulating anyone on the improvement.",
+    answerText: "14523",
+    traps: ["14532","15423","41523"],
+    explanation: "1 names the number and its double role, and nothing can precede it. 2 says where the measure is most easily moved. 3 draws the practical conclusion, and 'therefore' follows from 2. 4 gives the case that shows the substitution at work. 5 generalises from the case, and 'that substitution' refers back to 4.\n3 cannot precede 2: 'therefore' would be concluding before the claim it rests on.",
+    shortcut: "'therefore' in 3 needs 2's point of definition; 'that substitution' in 5 needs 4's case.",
   });
 
   add({
-    id: 'vnc2-j4', topic: 'Para-jumbles', qtype: 'sa',
-    difficulty: 'IPMAT Indore · 2025–26 pattern · typed answer',
-    prompt: 'Arrange the sentences into a coherent paragraph. Type the order as five letters, for example A B C D E.\n\nA. An apology is a speech act with a condition attached: it must be possible to have done otherwise.\nB. We do not accept an apology from someone who had no choice, because there is nothing for the apology to be about.\nC. This is why institutions apologise so badly.\nD. An institution rarely has a moment at which it could have done otherwise; it has procedures, and procedures do not choose.\nE. What it offers instead is regret, which requires no such condition.',
-    answerText: 'ABDCE',
-    traps: ['ABCDE', 'ABDEC', 'BACDE'],
-    explanation: 'Key Concept: A definition, its everyday confirmation, its application to a hard case, and the substitute that follows.\nStep-by-Step Solution: A states the condition. B confirms it with an ordinary case, so it must follow A directly. D applies the condition to an institution, C announces the consequence ("This is why institutions apologise so badly"), and E supplies what they offer instead. Order: A-B-D-C-E.\nWhy not A-B-C-D-E? That announces the conclusion before the case it is a conclusion about, so "This is why" points at nothing.',
-    shortcut: '"This is why" in C requires D; "instead" in E requires the failure C has just named.'
+    id: "vnc2-j4", topic: "Para-jumbles", qtype: "pj",
+    difficulty: "IPMAT Indore \u00b7 2025\u201326 pattern \u00b7 typed answer",
+    prompt: "1. An apology is a speech act with a condition attached: it must be possible to have done otherwise, and the condition is not a formality of the ceremony.\n2. What it offers instead is regret, which requires no such condition, and which the audience is expected to receive as an apology.\n3. We do not accept an apology from someone who had no choice, because there is nothing for the apology to be about.\n4. An institution rarely has a moment at which it could have done otherwise; it has procedures, and procedures do not choose.\n5. This is why institutions apologise so badly, and why the badness is not a failure of sincerity.",
+    answerText: "13542",
+    traps: ["15243","15423","51243"],
+    explanation: "1 states the condition an apology carries. 2 says what an institution offers instead, and 'instead' needs the institution's difficulty in view. 3 shows the condition operating on a person who had no choice. 4 explains why an institution cannot meet it. 5 draws the conclusion, and 'This is why' follows from 3 and 4.\n5 cannot precede 3 and 4: 'This is why' would be pointing at a claim not yet made.",
+    shortcut: "'This is why' in 5 needs 4's procedures; 'instead' in 2 needs something it is instead of.",
   });
 
   add({
-    id: 'vnc2-j5', topic: 'Para-jumbles', qtype: 'sa',
-    difficulty: 'IPMAT Indore · 2025–26 pattern · typed answer',
-    prompt: 'Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. A city\'s climate plan is a document about the future written by people with a mandate of four years.\nB. Bicycle lanes cost money now and deliver safety later.\nC. This is not cynicism; it is what the incentive structure selects for.\nD. The measures that survive that mismatch are the ones whose costs fall inside the mandate and whose benefits fall outside it.\nE. Both are therefore easier to fund than a measure whose costs are immediate and whose benefits are visible before the next election.\nF. A flood defence costs money now and may deliver nothing at all, because it may never be needed.',
-    answerText: 'ADCBFE',
-    traps: ['ADBCFE', 'DABCFE', 'ADCBEF'],
-    explanation: 'Key Concept: The paragraph runs from the mismatch, to which measures survive it, to a defence of that claim, to two instances, to a comparison of them.\nStep-by-Step Solution: A states the mismatch between the document\'s horizon and the mandate. D says which measures survive it, and "that mismatch" cannot follow anything but A. C defends D against the charge of cynicism. B and F supply the two instances, and E\'s "Both" requires both to be present. Order: A-D-C-B-F-E.\nWhy not A-D-C-F-B-E? That is also coherent on the instances, but the pair that E calls "both" has to be complete before E, and only B-F-E and F-B-E satisfy that; the order above keeps bicycle lanes first, which is the shorter and simpler instance and sets up the sharper one.',
-    shortcut: '"that mismatch" in D needs A; "Both" in E requires two instances before it; "This is not cynicism" in C defends the claim in D.'
+    id: "vnc2-j5", topic: "Para-jumbles", qtype: "pj",
+    difficulty: "IPMAT Indore \u00b7 2025\u201326 pattern \u00b7 typed answer",
+    prompt: "1. A flood defence costs money now and may deliver nothing at all, because it may never be needed.\n2. The measures that survive the mismatch between a plan's horizon and a mandate are the ones whose costs fall inside the mandate and whose benefits fall outside it.\n3. This is not cynicism; it is what the incentive structure selects for, and the people doing the selecting would deny it if they were asked.\n4. Both are therefore easier to fund than a measure whose costs are immediate and whose benefits are visible before the next election.\n5. A city's climate plan is a document about the future written by people with a mandate of four years.",
+    answerText: "25314",
+    traps: ["41352","41532","14352"],
+    explanation: "4 supplies the mismatch: a plan written by people with a four-year mandate. 5 says what survives that mismatch. 3 denies that the observation is cynicism. 1 draws the conclusion, and 'Both' counts the two cases of cost now and benefit later. 2 gives the second of those cases.\n5 cannot precede 4, because the mismatch between plan and mandate has to be stated before anything can be said to survive it.",
+    shortcut: "'that mismatch' in 1 needs 2; 'This is not cynicism' in 3 defends the pattern; 'Both' in 5 counts the cases.",
   });
 
   /* ---------------------------------------------------------------------

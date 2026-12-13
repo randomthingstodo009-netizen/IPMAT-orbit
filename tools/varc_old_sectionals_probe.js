@@ -142,7 +142,7 @@ async function main() {
     if (!p) return;
     const sec = p.sections[0] || {};
     const ids = sec.questionIds || [];
-    const typed = ids.map((qid) => bank[qid]).filter((q) => q && q.qtype === 'sa');
+    const typed = ids.map((qid) => bank[qid]).filter((q) => q && (q.qtype === 'sa' || q.qtype === 'pj'));
 
     if (typed.length) withTyped.push({ p, typed });
 
@@ -185,8 +185,15 @@ async function main() {
     //    item's own data.
     typed.forEach((q) => {
       const e = String(q.explanation || '');
-      const okShape = /Key Concept:/.test(e) && /Step-by-Step Solution:/.test(e)
-        && /(Why not |Exam Trap:)/.test(e);
+      // The real Indore explanation is not sectioned. It walks the order and
+      // accounts for every sentence, which is what makes the key derivable
+      // rather than assertable: 31 of the 34 real jumbles name every sentence
+      // number, and none of them letters a sentence. Both of those are checked,
+      // because a narration that letters the stack is the misfire this rewrite
+      // existed to remove -- and it is invisible if only the key is checked.
+      const n = (String(q.prompt || '').match(/^\s*\d+\.\s/gm) || []).length;
+      const numbered = new Set((e.match(/\b([1-9])\b/g) || []).map(Number));
+      const okShape = n >= 4 && numbered.size >= n - 1 && !/\bSentence [A-F]\b/.test(e);
       if (!okShape || e.length < 300) shortExpl.push(q.id + ' (' + e.length + ')');
       const norm = (s) => String(s || '').replace(/-/g, '');
       // The order the solution claims to have arrived at must be the key.
@@ -288,7 +295,7 @@ async function main() {
         let typedAnswered = 0;
         for (const qid of ids) {
           const q = bank[qid];
-          if (!q || q.qtype !== 'sa') continue;
+          if (!q || (q.qtype !== 'sa' && q.qtype !== 'pj')) continue;
           const idx = ids.indexOf(qid);
           pal[idx].dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
           await sleep(220);
