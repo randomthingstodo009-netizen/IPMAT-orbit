@@ -361,6 +361,200 @@ DEVICES['shortfall_after_fixed_mcq'] = shortfall_after_fixed
 
 
 # --------------------------------------------------------------------------
+# constraint grids: re-solve the printed puzzle, do not trust the generator
+# --------------------------------------------------------------------------
+# These items print a partly-filled grid and a list of rules, and ask for a
+# deduction. So the check cannot be arithmetic -- it has to re-read the grid and
+# the rules out of the passage and solve the puzzle again, from nothing.
+#
+# That is stronger than re-deriving a number, and it is the check this bank
+# needed: an item of this kind can have a perfectly well-formed key that is
+# simply not the unique solution, and no arithmetic check would see it.
+
+_YES = {'yes', 'y', 'true', '1'}
+
+
+def parse_grid_passage(passage):
+    """Grid and rule sentences, read back out of the printed passage."""
+    lines = [ln for ln in passage.splitlines() if '|' in ln]
+    assert lines, 'matrix passage carries no grid'
+    grid = [[c.strip() for c in ln.split('|')] for ln in lines]
+    cols = grid[0][1:]
+    given = {}
+    rowlab = []
+    # The header is the first line by construction; its corner cell holds the row
+    # noun. This used to skip the header by comparing the corner against a list
+    # of expected nouns, which silently swallowed the first real row ("Team" was
+    # not on the list, so Alpha became a heading) the moment a scene used a noun
+    # off the list.
+    for cells in grid[1:]:
+        assert len(cells) == len(grid[0]), 'crooked matrix row: %r' % (cells,)
+        rowlab.append(cells[0])
+        for j, v in enumerate(cells[1:]):
+            if v.lower() in _YES:
+                given[(len(rowlab) - 1, j)] = True
+    rules, caps = [], []
+    for ln in passage.splitlines():
+        ln = ln.strip()
+        if not ln.startswith('- '):
+            continue
+        body = ln[2:].strip().rstrip('.')
+        # The four printed rule shapes. Each is matched on its structure, with
+        # the scene's own nouns and verb left as wildcards, so a new scene does
+        # not need a new regex here -- and a rule sentence the parser does not
+        # understand is a failure rather than a silently-dropped constraint.
+        # The verb phrase is whatever the scene uses -- "works on", "delivers
+        # to", "can be treated with" -- so it is matched as a run of words
+        # rather than as one optional token, which is what dropped the column
+        # cap the first time.
+        m = re.match(r'Each of the (\w+) (.+?) at least (\w+) and at most '
+                     r'(\w+) of the (\w+)$', body)
+        if m:
+            # What the sentence quantifies over decides which cap it is: "each of
+            # the drugs ... of the organisms" bounds the drugs, whose headings are
+            # the rows. That is read off the grid the passage already carries,
+            # rather than from a list of expected nouns.
+            caps.append((m.group(1), m.group(5), _num(m.group(3)),
+                         _num(m.group(4))))
+            continue
+        m = re.match(r'Any \w+ that (\w+) .+? is one that (\w+)', body)
+        if m:
+            rules.append(('implies', (m.group(1), m.group(2))))
+            continue
+        m = re.match(r'No \w+ .+?both (\w+) and (\w+)$', body)
+        if m:
+            rules.append(('exclusive', (m.group(1), m.group(2))))
+            continue
+        raise AssertionError('unrecognised rule sentence: %r' % ln)
+    # Which cap is which: the sentence quantifies over `subject` and says
+    # "of the <other noun>". The grid's own two headings say which of those is
+    # the row noun -- comparing the subject against the row *labels* does not
+    # work, because a scene's rows can be single letters while the noun is
+    # plural ("drugs" against rows A..E).
+    head_row = lines[0].split('|')[0].strip().lower().rstrip('s')
+    for subject, other, lo, hi in caps:
+        rules.append(('row_bounds' if subject.rstrip('s') == head_row
+                      else 'col_bounds', (lo, hi)))
+    return rowlab, cols, given, rules
+
+
+_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
+          'seven': 7, 'eight': 8}
+
+
+def _num(w):
+    w = w.lower()
+    return _WORDS[w] if w in _WORDS else int(w)
+
+
+def solve_grid(rowlab, cols, given, rules, limit=2):
+    """Every assignment satisfying the printed grid and the printed rules."""
+    nr, nc = len(rowlab), len(cols)
+    out = []
+    for a in range(1 << (nr * nc)):
+        def on(i, j, a=a):
+            return bool(a & (1 << (i * nc + j)))
+        if any(on(i, j) != v for (i, j), v in given.items()):
+            continue
+        ok = True
+        for kind, args in rules:
+            if kind == 'row_bounds':
+                lo, hi = args
+                if not all(lo <= sum(on(i, j) for j in range(nc)) <= hi
+                           for i in range(nr)):
+                    ok = False
+                    break
+            elif kind == 'col_bounds':
+                lo, hi = args
+                if not all(lo <= sum(on(i, j) for i in range(nr)) <= hi
+                           for j in range(nc)):
+                    ok = False
+                    break
+            elif kind == 'implies':
+                src, dst = args
+                i1, i2 = rowlab.index(src), rowlab.index(dst)
+                if not all(not on(i1, j) or on(i2, j) for j in range(nc)):
+                    ok = False
+                    break
+            elif kind == 'exclusive':
+                x, y = args
+                i1, i2 = rowlab.index(x), rowlab.index(y)
+                if any(on(i1, j) and on(i2, j) for j in range(nc)):
+                    ok = False
+                    break
+        if ok:
+            out.append(a)
+            if len(out) >= limit:
+                break
+    return out
+
+
+def _grid_sets(rowlab, cols, a, nc):
+    on = lambda i, j: bool(a & (1 << (i * nc + j)))
+    rowsets = {rowlab[i]: [cols[j] for j in range(len(cols)) if on(i, j)]
+               for i in range(len(rowlab))}
+    colsets = {cols[j]: [rowlab[i] for i in range(len(rowlab)) if on(i, j)]
+               for j in range(len(cols))}
+    return rowsets, colsets
+
+
+def _join(labels):
+    labels = list(labels)
+    if not labels:
+        return 'None of these'
+    if len(labels) == 1:
+        return 'Only ' + labels[0]
+    if len(labels) == 2:
+        return '%s and %s' % (labels[0], labels[1])
+    return '%s and %s' % (', '.join(labels[:-1]), labels[-1])
+
+
+@device
+def matrix_col_set(p, passage, rows, refs, key):
+    rowlab, gcols, given, rules = parse_grid_passage(passage)
+    sols = solve_grid(rowlab, gcols, given, rules, limit=2)
+    assert len(sols) == 1, 'the printed grid has %d solutions, not one' % len(sols)
+    _, colsets = _grid_sets(rowlab, gcols, sols[0], len(gcols))
+    hit = [c for c in gcols if re.search(r'\b%s\b' % re.escape(c), p)]
+    assert len(hit) == 1, 'prompt names %r, not one of the grid columns %r' % (
+        hit, gcols)
+    return _join(colsets[hit[0]])
+
+
+@device
+def matrix_row_set(p, passage, rows, refs, key):
+    rowlab, gcols, given, rules = parse_grid_passage(passage)
+    sols = solve_grid(rowlab, gcols, given, rules, limit=2)
+    assert len(sols) == 1, 'the printed grid has %d solutions, not one' % len(sols)
+    rowsets, _ = _grid_sets(rowlab, gcols, sols[0], len(gcols))
+    hit = [r for r in rowlab if re.search(r'\b%s\b' % re.escape(r), p)]
+    assert len(hit) == 1, 'prompt names %r, not one of the grid rows %r' % (
+        hit, rowlab)
+    return _join(rowsets[hit[0]])
+
+
+@device
+def matrix_argmax(p, passage, rows, refs, key):
+    rowlab, gcols, given, rules = parse_grid_passage(passage)
+    sols = solve_grid(rowlab, gcols, given, rules, limit=2)
+    assert len(sols) == 1, 'the printed grid has %d solutions, not one' % len(sols)
+    _, colsets = _grid_sets(rowlab, gcols, sols[0], len(gcols))
+    counts = {c: len(v) for c, v in colsets.items()}
+    top = max(counts.values())
+    # "with two of these" in one scene, "can be handled by three of these" in
+    # another: the count is the word before "of these", whatever precedes it.
+    m = re.search(r'\b(%s) of these' % '|'.join(_WORDS), p)
+    assert m, 'prompt is not a matrix_argmax item'
+    asked = _num(m.group(1))
+    # The stem states the count it wants, so it has to be the count the grid
+    # actually holds as its maximum -- otherwise the printed question and its
+    # key disagree about what is being asked, which no key check would see.
+    assert asked == top, ('the prompt asks for the columns with %s drugs, but the '
+                          'largest the grid holds is %s' % (asked, top))
+    return _join([c for c, n in counts.items() if n == top])
+
+
+# --------------------------------------------------------------------------
 # checks
 # --------------------------------------------------------------------------
 def main():
@@ -416,7 +610,6 @@ def main():
             bad('%s key outside its options' % qid)
             continue
 
-        cols, rows, refs = parse_table(q['passage'])
         tags = [t for t in q['tags'] if t.startswith('device:')]
         if len(tags) != 1:
             bad('%s does not name exactly one device' % qid)
@@ -426,6 +619,27 @@ def main():
         if fn is None:
             bad('%s names unknown device %r' % (qid, name))
             continue
+        # A constraint grid is not a table of numbers: there is nothing to
+        # parse into row totals, and its key comes from re-solving the puzzle.
+        # Dispatching on the device rather than sniffing the passage keeps a
+        # numeric item from ever reaching the grid parser by accident.
+        if name.startswith('matrix_'):
+            # The grid and the rules are in the passage; the prompt only names
+            # the subject being asked about. Passing the prompt where the
+            # passage belongs is what made every matrix item report "passage
+            # carries no grid" while the passage was in fact complete.
+            try:
+                derived = fn(q['prompt'], q['passage'], None, None,
+                             q['options'][q['answer']])
+            except AssertionError as e:
+                bad('%s (%s): %s' % (qid, name, e))
+                continue
+            checked += 1
+            if str(derived).strip() != q['options'][q['answer']].strip():
+                bad('%s (%s): derived %r but keyed %r' % (
+                    qid, name, derived, q['options'][q['answer']]))
+            continue
+        cols, rows, refs = parse_table(q['passage'])
         try:
             derived = fn(q['prompt'], cols, rows, refs, q['options'][q['answer']])
         except AssertionError as e:

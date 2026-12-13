@@ -737,6 +737,36 @@ jobs:
       - name: The DI mock asks what the Indore papers ask
         run: python3 tools/di_sets/audit_mock.py --check
 
+      # The constraint-grid items are the only ones whose key is not a quantity.
+      # Each prints a partly-filled grid and four rules, and asks for a deduction,
+      # so verify.py re-reads the grid and the rules out of the passage and
+      # re-solves the puzzle from nothing. That is a stronger check than
+      # re-deriving arithmetic: an item of this kind can carry a well-formed key
+      # that is simply not the unique solution, and no arithmetic check sees it.
+      #
+      # It also asserts that every grid has exactly ONE solution. A deduction
+      # item with two surviving grids has two right answers and one key.
+      - name: Every constraint grid has exactly one solution
+        run: |
+          set -e
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, "tools/di_sets")
+          import re, verify as V
+          bank, _ = V.load()
+          grids, six = set(), 0
+          for qid, q in sorted(bank.items()):
+              if not any(t.startswith("device:matrix_") for t in q.get("tags", [])):
+                  continue
+              rowlab, cols, given, rules = V.parse_grid_passage(q["passage"])
+              sols = V.solve_grid(rowlab, cols, given, rules, limit=2)
+              assert len(sols) == 1, "%s: %d solutions, not one" % (qid, len(sols))
+              grids.add(q["passage"])
+          assert len(grids) >= 6, "only %d constraint grids" % len(grids)
+          print("constraint grids: %d distinct, every one with exactly one solution"
+                % len(grids))
+          PY
+
       # A key can be right and the question still unreadable, because the stem is
       # assembled from a column heading and a unit that do not compose. Four such
       # sentences shipped: "By how many per month did D1 exceed D5", "By how many

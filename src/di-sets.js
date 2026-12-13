@@ -6797,142 +6797,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "The ratio of the total Records to the total Digitised across all rows is closest to",
+  "prompt": "Organism P can be treated with",
   "options": [
-   "2.50",
-   "3.01",
-   "1.50",
-   "0.67"
+   "A, B, C and E",
+   "A, B and D",
+   "A and E",
+   "A, B and E"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: Both sides of a ratio are totals of their own column, not one cell each.\nStep-by-Step Solution: Records totals 173000 and Digitised totals 115100, so the ratio is 1.50.\nExam Trap: Inverting the ratio is offered, so the direction has to be read from the wording.",
-  "shortcut": "Total each column, then divide once.",
-  "trap": "Inverting the ratio is offered, so the direction has to be read from the wording.",
-  "passage": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned.\n\nCollection | Records | Digitised | Queries | Staff\nL1 | 42000 | 28600 | 1240 | 18\nL2 | 31000 | 17200 | 860 | 12\nL3 | 56000 | 41800 | 1860 | 24\nL4 | 18000 | 9400 | 420 | 8\nL5 | 26000 | 18100 | 680 | 14",
+  "answer": 3,
+  "explanation": "Key Concept: A column of a constraint grid is the set of drugs the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that A works on P.\n2. Each organism can be treated with at least two and at most three of the drugs, and P ends up with three of them.\n3. So P can be treated with A, B and E.\n\nExam Trap: Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | yes | - | yes\nB | - | - | -\nC | - | - | -\nD | - | - | yes\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
   "tags": [
    "Data Interpretation",
-   "RATIO",
-   "device:ratio_of_totals"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Collection",
-      "Records",
-      "Digitised",
-      "Queries",
-      "Staff"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "L1",
-       "42000",
-       "28600",
-       "1240",
-       "18"
-      ],
-      [
-       "L2",
-       "31000",
-       "17200",
-       "860",
-       "12"
-      ],
-      [
-       "L3",
-       "56000",
-       "41800",
-       "1860",
-       "24"
-      ],
-      [
-       "L4",
-       "18000",
-       "9400",
-       "420",
-       "8"
-      ],
-      [
-       "L5",
-       "26000",
-       "18100",
-       "680",
-       "14"
-      ]
+     [
+      "B",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
-     "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
-    },
-    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "-",
+      "yes"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
-     ],
-     "series": [
-      {
-       "name": "Records",
-       "values": [
-        42000,
-        31000,
-        56000,
-        18000,
-        26000
-       ]
-      },
-      {
-       "name": "Digitised",
-       "values": [
-        28600,
-        17200,
-        41800,
-        9400,
-        18100
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Records and Digitised",
-     "rows": [
-      [
-       "L1",
-       42000,
-       28600
-      ],
-      [
-       "L2",
-       31000,
-       17200
-      ],
-      [
-       "L3",
-       56000,
-       41800
-      ],
-      [
-       "L4",
-       18000,
-       9400
-      ],
-      [
-       "L5",
-       26000,
-       18100
-      ]
-     ],
-     "alt": "Records against Digitised, collection by collections, as bars.",
-     "caption": "Records and Digitised for each collection."
-    }
-   }
-  ]
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
  },
  "di18-03-q14": {
   "id": "di18-03-q14",
@@ -6940,142 +6867,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "By what percentage did Records rise from L2 to L3?",
+  "prompt": "Organism R can be treated with",
   "options": [
-   "85.6%",
-   "75.6%",
-   "80.6%",
-   "44.4%"
+   "C and E",
+   "A, B and D",
+   "A, D and E",
+   "A and D"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: A percentage change divides the difference by the *earlier* value, not by the later one and not by the row total.\nStep-by-Step Solution: L2 reads 31000 and L3 reads 56000, a rise of 25000, which is 80.6% of 31000.\nExam Trap: Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "shortcut": "Difference over the earlier figure, once.",
-  "trap": "Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "passage": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned.\n\nCollection | Records | Digitised | Queries | Staff\nL1 | 42000 | 28600 | 1240 | 18\nL2 | 31000 | 17200 | 860 | 12\nL3 | 56000 | 41800 | 1860 | 24\nL4 | 18000 | 9400 | 420 | 8\nL5 | 26000 | 18100 | 680 | 14",
+  "answer": 1,
+  "explanation": "Key Concept: A column of a constraint grid is the set of drugs the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that R can be treated with A and D.\n2. Each organism can be treated with at least two and at most three of the drugs, and R ends up with three of them.\n3. So R can be treated with A, B and D.\n\nExam Trap: Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | yes | - | yes\nB | - | - | -\nC | - | - | -\nD | - | - | yes\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
   "tags": [
    "Data Interpretation",
-   "CHANGE",
-   "device:period_change"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Collection",
-      "Records",
-      "Digitised",
-      "Queries",
-      "Staff"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "L1",
-       "42000",
-       "28600",
-       "1240",
-       "18"
-      ],
-      [
-       "L2",
-       "31000",
-       "17200",
-       "860",
-       "12"
-      ],
-      [
-       "L3",
-       "56000",
-       "41800",
-       "1860",
-       "24"
-      ],
-      [
-       "L4",
-       "18000",
-       "9400",
-       "420",
-       "8"
-      ],
-      [
-       "L5",
-       "26000",
-       "18100",
-       "680",
-       "14"
-      ]
+     [
+      "B",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
-     "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
-    },
-    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "-",
+      "yes"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
-     ],
-     "series": [
-      {
-       "name": "Records",
-       "values": [
-        42000,
-        31000,
-        56000,
-        18000,
-        26000
-       ]
-      },
-      {
-       "name": "Digitised",
-       "values": [
-        28600,
-        17200,
-        41800,
-        9400,
-        18100
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Records and Digitised",
-     "rows": [
-      [
-       "L1",
-       42000,
-       28600
-      ],
-      [
-       "L2",
-       31000,
-       17200
-      ],
-      [
-       "L3",
-       56000,
-       41800
-      ],
-      [
-       "L4",
-       18000,
-       9400
-      ],
-      [
-       "L5",
-       26000,
-       18100
-      ]
-     ],
-     "alt": "Records against Digitised, collection by collections, as bars.",
-     "caption": "Records and Digitised for each collection."
-    }
-   }
-  ]
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
  },
  "di18-03-q15": {
   "id": "di18-03-q15",
@@ -7083,142 +6937,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "Which Collection had the highest Records?",
+  "prompt": "Drug A works on",
   "options": [
-   "L1",
-   "L3",
-   "L2",
-   "L5"
+   "Q and R",
+   "P, Q and R",
+   "P and R",
+   "Only R"
   ],
-  "answer": 1,
-  "explanation": "Key Concept: The whole column has to be compared; the answer is the row at one end of the order, not the row with the largest total.\nStep-by-Step Solution: L3 reads 56000 and L4 reads 18000, so the highest is L3.\nExam Trap: Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "shortcut": "Scan the one column and take its end.",
-  "trap": "Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "passage": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned.\n\nCollection | Records | Digitised | Queries | Staff\nL1 | 42000 | 28600 | 1240 | 18\nL2 | 31000 | 17200 | 860 | 12\nL3 | 56000 | 41800 | 1860 | 24\nL4 | 18000 | 9400 | 420 | 8\nL5 | 26000 | 18100 | 680 | 14",
+  "answer": 2,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why drug can look possible on one more organism and not be.\nStep-by-Step Solution:\n1. The grid confirms that A works on P and R.\n2. It does not reach Q: the grid already confirms the full complement of A, and each of the drugs is capped at two of the organisms.\n3. So A works on P and R.\n\nExam Trap: The per-drug cap is what closes this row, so a further organism only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-drug cap is what closes this row, so a further organism only looks possible until the implications are applied.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | yes | - | yes\nB | - | - | -\nC | - | - | -\nD | - | - | yes\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
   "tags": [
    "Data Interpretation",
-   "EXTREME",
-   "device:extreme_row"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Collection",
-      "Records",
-      "Digitised",
-      "Queries",
-      "Staff"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "L1",
-       "42000",
-       "28600",
-       "1240",
-       "18"
-      ],
-      [
-       "L2",
-       "31000",
-       "17200",
-       "860",
-       "12"
-      ],
-      [
-       "L3",
-       "56000",
-       "41800",
-       "1860",
-       "24"
-      ],
-      [
-       "L4",
-       "18000",
-       "9400",
-       "420",
-       "8"
-      ],
-      [
-       "L5",
-       "26000",
-       "18100",
-       "680",
-       "14"
-      ]
+     [
+      "B",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
-     "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
-    },
-    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "-",
+      "yes"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
-     ],
-     "series": [
-      {
-       "name": "Records",
-       "values": [
-        42000,
-        31000,
-        56000,
-        18000,
-        26000
-       ]
-      },
-      {
-       "name": "Digitised",
-       "values": [
-        28600,
-        17200,
-        41800,
-        9400,
-        18100
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Records and Digitised",
-     "rows": [
-      [
-       "L1",
-       42000,
-       28600
-      ],
-      [
-       "L2",
-       31000,
-       17200
-      ],
-      [
-       "L3",
-       56000,
-       41800
-      ],
-      [
-       "L4",
-       18000,
-       9400
-      ],
-      [
-       "L5",
-       26000,
-       18100
-      ]
-     ],
-     "alt": "Records against Digitised, collection by collections, as bars.",
-     "caption": "Records and Digitised for each collection."
-    }
-   }
-  ]
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
  },
  "di18-03-q16": {
   "id": "di18-03-q16",
@@ -7226,142 +7007,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What percentage of the total Digitised recorded across all 5 collections did L2 account for? (Give one decimal place.)",
+  "prompt": "Drug B works on",
   "options": [
-   "35.1%",
-   "85.1%",
-   "36.3%",
-   "14.9%"
+   "P and R",
+   "Only P",
+   "P, Q and R",
+   "Only R"
   ],
-  "answer": 3,
-  "explanation": "Key Concept: The base is the column total, not the row total. L2 contributed 17200 out of 115100.\nStep-by-Step Solution: 17200 divides by 115100, giving 14.9%.\nExam Trap: Dividing by the row total of L2 (49072) answers a different question.",
-  "shortcut": "Divide the single cell by the column total, once.",
-  "trap": "Dividing by the row total of L2 (49072) answers a different question.",
-  "passage": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned.\n\nCollection | Records | Digitised | Queries | Staff\nL1 | 42000 | 28600 | 1240 | 18\nL2 | 31000 | 17200 | 860 | 12\nL3 | 56000 | 41800 | 1860 | 24\nL4 | 18000 | 9400 | 420 | 8\nL5 | 26000 | 18100 | 680 | 14",
+  "answer": 0,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why drug can look possible on one more organism and not be.\nStep-by-Step Solution:\n1. It does not reach Q: every organism that A works on is one that B works on as well, so the other rules already fill B with P and R and the cap of two forbids one more.\n2. So B works on P and R.\n\nExam Trap: The per-drug cap is what closes this row, so a further organism only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-drug cap is what closes this row, so a further organism only looks possible until the implications are applied.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | yes | - | yes\nB | - | - | -\nC | - | - | -\nD | - | - | yes\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
   "tags": [
    "Data Interpretation",
-   "PERCENT",
-   "device:share_of_column"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Collection",
-      "Records",
-      "Digitised",
-      "Queries",
-      "Staff"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "L1",
-       "42000",
-       "28600",
-       "1240",
-       "18"
-      ],
-      [
-       "L2",
-       "31000",
-       "17200",
-       "860",
-       "12"
-      ],
-      [
-       "L3",
-       "56000",
-       "41800",
-       "1860",
-       "24"
-      ],
-      [
-       "L4",
-       "18000",
-       "9400",
-       "420",
-       "8"
-      ],
-      [
-       "L5",
-       "26000",
-       "18100",
-       "680",
-       "14"
-      ]
+     [
+      "B",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
-     "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
-    },
-    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "-",
+      "yes"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
-     ],
-     "series": [
-      {
-       "name": "Records",
-       "values": [
-        42000,
-        31000,
-        56000,
-        18000,
-        26000
-       ]
-      },
-      {
-       "name": "Digitised",
-       "values": [
-        28600,
-        17200,
-        41800,
-        9400,
-        18100
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Records and Digitised",
-     "rows": [
-      [
-       "L1",
-       42000,
-       28600
-      ],
-      [
-       "L2",
-       31000,
-       17200
-      ],
-      [
-       "L3",
-       56000,
-       41800
-      ],
-      [
-       "L4",
-       18000,
-       9400
-      ],
-      [
-       "L5",
-       26000,
-       18100
-      ]
-     ],
-     "alt": "Records against Digitised, collection by collections, as bars.",
-     "caption": "Records and Digitised for each collection."
-    }
-   }
-  ]
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
  },
  "di18-03-q17": {
   "id": "di18-03-q17",
@@ -7369,142 +7077,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "By how many staff did L1 exceed L5 in Staff?",
+  "prompt": "The organisms that can be treated with three of these five drugs is (are)",
   "options": [
-   "4",
-   "8",
-   "9",
-   "2"
+   "P and R",
+   "Only Q",
+   "Q and R",
+   "Only P"
   ],
   "answer": 0,
-  "explanation": "Key Concept: Two cells from the same column; the row heading chooses each one.\nStep-by-Step Solution: L1 reads 18 and L5 reads 14 in Staff, so the gap is 4.\nExam Trap: Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "shortcut": "Subtract the two printed cells; nothing has to be converted first.",
-  "trap": "Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "passage": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned.\n\nCollection | Records | Digitised | Queries | Staff\nL1 | 42000 | 28600 | 1240 | 18\nL2 | 31000 | 17200 | 860 | 12\nL3 | 56000 | 41800 | 1860 | 24\nL4 | 18000 | 9400 | 420 | 8\nL5 | 26000 | 18100 | 680 | 14",
+  "explanation": "Key Concept: A count over a organism has to be taken on the completed grid. The printed cells alone give a partial count, and the organism with the most \"yes\" marks need not be the one with the most drugs.\nStep-by-Step Solution:\n1. Reading the completed grid: P is held by three drugs; Q is held by two drugs; R is held by three drugs.\n2. The largest is three, held by P and R.\n\nExam Trap: Counting only the confirmed cells picks the organism with the most \"yes\" marks, which is not the organism with the most drugs.",
+  "shortcut": "Count every column before comparing. The tempting answer is the column with the most confirmed cells, which is not the same thing as the column with the most drugs.",
+  "trap": "Counting only the confirmed cells picks the organism with the most \"yes\" marks, which is not the organism with the most drugs.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | yes | - | yes\nB | - | - | -\nC | - | - | -\nD | - | - | yes\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
   "tags": [
    "Data Interpretation",
-   "DIFF",
-   "device:row_gap"
+   "Constraint grid",
+   "device:matrix_argmax"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Collection",
-      "Records",
-      "Digitised",
-      "Queries",
-      "Staff"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "L1",
-       "42000",
-       "28600",
-       "1240",
-       "18"
-      ],
-      [
-       "L2",
-       "31000",
-       "17200",
-       "860",
-       "12"
-      ],
-      [
-       "L3",
-       "56000",
-       "41800",
-       "1860",
-       "24"
-      ],
-      [
-       "L4",
-       "18000",
-       "9400",
-       "420",
-       "8"
-      ],
-      [
-       "L5",
-       "26000",
-       "18100",
-       "680",
-       "14"
-      ]
+     [
+      "B",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
-     "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
-    },
-    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "-",
+      "yes"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
-     ],
-     "series": [
-      {
-       "name": "Records",
-       "values": [
-        42000,
-        31000,
-        56000,
-        18000,
-        26000
-       ]
-      },
-      {
-       "name": "Digitised",
-       "values": [
-        28600,
-        17200,
-        41800,
-        9400,
-        18100
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Records and Digitised",
-     "rows": [
-      [
-       "L1",
-       42000,
-       28600
-      ],
-      [
-       "L2",
-       31000,
-       17200
-      ],
-      [
-       "L3",
-       56000,
-       41800
-      ],
-      [
-       "L4",
-       18000,
-       9400
-      ],
-      [
-       "L5",
-       26000,
-       18100
-      ]
-     ],
-     "alt": "Records against Digitised, collection by collections, as bars.",
-     "caption": "Records and Digitised for each collection."
-    }
-   }
-  ]
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
  },
  "di18-03-q18": {
   "id": "di18-03-q18",
@@ -7512,142 +7147,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "The average Queries over the 5 collections, to the nearest whole number, is",
+  "prompt": "Organism Q can be treated with",
   "options": [
-   "1012",
-   "1010",
-   "911",
-   "1860"
+   "B, C and E",
+   "C and D",
+   "C, D and E",
+   "A, C and D"
   ],
-  "answer": 0,
-  "explanation": "Key Concept: An average over the rows is the column total divided by the count of rows -- not the total, and not the middle row.\nStep-by-Step Solution: The column totals 5060 over 5 rows, so the mean is 1012.\nExam Trap: Reporting the column total, or the middle row read off the table, answers a different question.",
-  "shortcut": "Sum the column once, divide by the row count.",
-  "trap": "Reporting the column total, or the middle row read off the table, answers a different question.",
-  "passage": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned.\n\nCollection | Records | Digitised | Queries | Staff\nL1 | 42000 | 28600 | 1240 | 18\nL2 | 31000 | 17200 | 860 | 12\nL3 | 56000 | 41800 | 1860 | 24\nL4 | 18000 | 9400 | 420 | 8\nL5 | 26000 | 18100 | 680 | 14",
+  "answer": 1,
+  "explanation": "Key Concept: A column of a constraint grid is the set of drugs the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. Each organism can be treated with at least two and at most three of the drugs, and Q ends up with two of them.\n2. So Q can be treated with C and D.\n\nExam Trap: Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | yes | - | yes\nB | - | - | -\nC | - | - | -\nD | - | - | yes\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
   "tags": [
    "Data Interpretation",
-   "AVERAGE",
-   "device:column_average"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Collection",
-      "Records",
-      "Digitised",
-      "Queries",
-      "Staff"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "L1",
-       "42000",
-       "28600",
-       "1240",
-       "18"
-      ],
-      [
-       "L2",
-       "31000",
-       "17200",
-       "860",
-       "12"
-      ],
-      [
-       "L3",
-       "56000",
-       "41800",
-       "1860",
-       "24"
-      ],
-      [
-       "L4",
-       "18000",
-       "9400",
-       "420",
-       "8"
-      ],
-      [
-       "L5",
-       "26000",
-       "18100",
-       "680",
-       "14"
-      ]
+     [
+      "B",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
-     "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
-    },
-    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "-",
+      "yes"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
-     ],
-     "series": [
-      {
-       "name": "Records",
-       "values": [
-        42000,
-        31000,
-        56000,
-        18000,
-        26000
-       ]
-      },
-      {
-       "name": "Digitised",
-       "values": [
-        28600,
-        17200,
-        41800,
-        9400,
-        18100
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Records and Digitised",
-     "rows": [
-      [
-       "L1",
-       42000,
-       28600
-      ],
-      [
-       "L2",
-       31000,
-       17200
-      ],
-      [
-       "L3",
-       56000,
-       41800
-      ],
-      [
-       "L4",
-       18000,
-       9400
-      ],
-      [
-       "L5",
-       26000,
-       18100
-      ]
-     ],
-     "alt": "Records against Digitised, collection by collections, as bars.",
-     "caption": "Records and Digitised for each collection."
-    }
-   }
-  ]
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
  },
  "di18-04-q01": {
   "id": "di18-04-q01",
@@ -9191,127 +8753,68 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "Which Circle had the lowest Subscribers?",
+  "prompt": "Town X can be served by",
   "options": [
-   "Central",
-   "West",
-   "South",
-   "East"
+   "F and G",
+   "F, H and J",
+   "F, G, H and J",
+   "F, G and H"
   ],
-  "answer": 0,
-  "explanation": "Key Concept: The whole column has to be compared; the answer is the row at one end of the order, not the row with the largest total.\nStep-by-Step Solution: Central reads 41 and South reads 96, so the lowest is Central.\nExam Trap: Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "shortcut": "Scan the one column and take its end.",
-  "trap": "Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "passage": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate.\n\nCircle | Subscribers | ARPU | Towers | Churn\nNorth | 88 | 148 | 42 | 2\nWest | 74 | 172 | 38 | 3\nSouth | 96 | 136 | 51 | 2\nEast | 52 | 118 | 28 | 4\nCentral | 41 | 126 | 21 | 5",
+  "answer": 3,
+  "explanation": "Key Concept: A column of a constraint grid is the set of riders the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that X can be served by F and H.\n2. Each town can be served by at least one and at most three of the riders, and X ends up with three of them.\n3. So X can be served by F, G and H.\n\nExam Trap: Stopping at the confirmed cells leaves out a rider that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a rider that no printed cell mentions.",
+  "passage": "A courier firm serves four towns through its riders. The table below reports which rider delivers to which town. Some cells the firm has confirmed; the rest it has not disclosed.\n\nRider | W | X | Y | Z\nF | - | yes | - | yes\nG | - | - | - | -\nH | - | yes | - | yes\nJ | - | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the riders delivers to at least one and at most two of the towns.\n- Each of the towns can be served by at least one and at most three of the riders.\n- Any town that F delivers to is one that G delivers to as well.\n- No town can be served by both F and J.",
   "tags": [
    "Data Interpretation",
-   "EXTREME",
-   "device:extreme_row"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Circle",
-      "Subscribers",
-      "ARPU",
-      "Towers",
-      "Churn"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Rider",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "rows": [
+     [
+      "F",
+      "-",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "North",
-       "88",
-       "148",
-       "42",
-       "2"
-      ],
-      [
-       "West",
-       "74",
-       "172",
-       "38",
-       "3"
-      ],
-      [
-       "South",
-       "96",
-       "136",
-       "51",
-       "2"
-      ],
-      [
-       "East",
-       "52",
-       "118",
-       "28",
-       "4"
-      ],
-      [
-       "Central",
-       "41",
-       "126",
-       "21",
-       "5"
-      ]
+     [
+      "G",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
-     "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
-    },
-    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+     [
+      "H",
+      "-",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "J",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A courier firm serves four towns through its riders: 4 riders against four towns, part of the grid confirmed.",
+    "caption": "A courier firm serves four towns through its riders."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "North",
-      "West",
-      "South",
-      "East",
-      "Central"
-     ],
-     "series": [
-      {
-       "name": "Towers",
-       "values": [
-        42,
-        38,
-        51,
-        28,
-        21
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Towers",
-     "rows": [
-      [
-       "North",
-       42
-      ],
-      [
-       "West",
-       38
-      ],
-      [
-       "South",
-       51
-      ],
-      [
-       "East",
-       28
-      ],
-      [
-       "Central",
-       21
-      ]
-     ],
-     "alt": "Towers, circle by circles, as bars.",
-     "caption": "Towers for each circle."
-    }
-   }
-  ]
+   "caption": "A courier firm serves four towns through its riders."
+  }
  },
  "di18-04-q14": {
   "id": "di18-04-q14",
@@ -9319,127 +8822,68 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What is the Towers recorded for West?",
+  "prompt": "Town Z can be served by",
   "options": [
-   "172",
-   "3",
-   "38",
-   "74"
+   "H and J",
+   "F, G and H",
+   "F, H and J",
+   "F and G"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: One named cell, read on the intersection of its row and its column.\nStep-by-Step Solution: Towers is on row West and column Towers, and the grid reads 38 there.\nExam Trap: The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "shortcut": "Find the row label, then the column heading, then the cell.",
-  "trap": "The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "passage": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate.\n\nCircle | Subscribers | ARPU | Towers | Churn\nNorth | 88 | 148 | 42 | 2\nWest | 74 | 172 | 38 | 3\nSouth | 96 | 136 | 51 | 2\nEast | 52 | 118 | 28 | 4\nCentral | 41 | 126 | 21 | 5",
+  "answer": 1,
+  "explanation": "Key Concept: A column of a constraint grid is the set of riders the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that Z can be served by F and H.\n2. Each town can be served by at least one and at most three of the riders, and Z ends up with three of them.\n3. So Z can be served by F, G and H.\n\nExam Trap: Stopping at the confirmed cells leaves out a rider that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a rider that no printed cell mentions.",
+  "passage": "A courier firm serves four towns through its riders. The table below reports which rider delivers to which town. Some cells the firm has confirmed; the rest it has not disclosed.\n\nRider | W | X | Y | Z\nF | - | yes | - | yes\nG | - | - | - | -\nH | - | yes | - | yes\nJ | - | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the riders delivers to at least one and at most two of the towns.\n- Each of the towns can be served by at least one and at most three of the riders.\n- Any town that F delivers to is one that G delivers to as well.\n- No town can be served by both F and J.",
   "tags": [
    "Data Interpretation",
-   "READ",
-   "device:read_cell"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Circle",
-      "Subscribers",
-      "ARPU",
-      "Towers",
-      "Churn"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Rider",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "rows": [
+     [
+      "F",
+      "-",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "North",
-       "88",
-       "148",
-       "42",
-       "2"
-      ],
-      [
-       "West",
-       "74",
-       "172",
-       "38",
-       "3"
-      ],
-      [
-       "South",
-       "96",
-       "136",
-       "51",
-       "2"
-      ],
-      [
-       "East",
-       "52",
-       "118",
-       "28",
-       "4"
-      ],
-      [
-       "Central",
-       "41",
-       "126",
-       "21",
-       "5"
-      ]
+     [
+      "G",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
-     "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
-    },
-    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+     [
+      "H",
+      "-",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "J",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A courier firm serves four towns through its riders: 4 riders against four towns, part of the grid confirmed.",
+    "caption": "A courier firm serves four towns through its riders."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "North",
-      "West",
-      "South",
-      "East",
-      "Central"
-     ],
-     "series": [
-      {
-       "name": "Towers",
-       "values": [
-        42,
-        38,
-        51,
-        28,
-        21
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Towers",
-     "rows": [
-      [
-       "North",
-       42
-      ],
-      [
-       "West",
-       38
-      ],
-      [
-       "South",
-       51
-      ],
-      [
-       "East",
-       28
-      ],
-      [
-       "Central",
-       21
-      ]
-     ],
-     "alt": "Towers, circle by circles, as bars.",
-     "caption": "Towers for each circle."
-    }
-   }
-  ]
+   "caption": "A courier firm serves four towns through its riders."
+  }
  },
  "di18-04-q15": {
   "id": "di18-04-q15",
@@ -9447,127 +8891,68 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "By what percentage did Churn rise from South to East?",
+  "prompt": "Rider F delivers to",
   "options": [
-   "50.0%",
-   "105.0%",
-   "100.0%",
-   "25.0%"
+   "W and Z",
+   "X and Z",
+   "X and Y",
+   "Only W"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: A percentage change divides the difference by the *earlier* value, not by the later one and not by the row total.\nStep-by-Step Solution: South reads 2 and East reads 4, a rise of 2, which is 100.0% of 2.\nExam Trap: Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "shortcut": "Difference over the earlier figure, once.",
-  "trap": "Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "passage": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate.\n\nCircle | Subscribers | ARPU | Towers | Churn\nNorth | 88 | 148 | 42 | 2\nWest | 74 | 172 | 38 | 3\nSouth | 96 | 136 | 51 | 2\nEast | 52 | 118 | 28 | 4\nCentral | 41 | 126 | 21 | 5",
+  "answer": 1,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why rider can look possible on one more town and not be.\nStep-by-Step Solution:\n1. The grid confirms that F delivers to X and Z.\n2. It does not reach W or Y: the grid already confirms the full complement of F, and each of the riders is capped at two of the towns.\n3. So F delivers to X and Z.\n\nExam Trap: The per-rider cap is what closes this row, so a further town only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-rider cap is what closes this row, so a further town only looks possible until the implications are applied.",
+  "passage": "A courier firm serves four towns through its riders. The table below reports which rider delivers to which town. Some cells the firm has confirmed; the rest it has not disclosed.\n\nRider | W | X | Y | Z\nF | - | yes | - | yes\nG | - | - | - | -\nH | - | yes | - | yes\nJ | - | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the riders delivers to at least one and at most two of the towns.\n- Each of the towns can be served by at least one and at most three of the riders.\n- Any town that F delivers to is one that G delivers to as well.\n- No town can be served by both F and J.",
   "tags": [
    "Data Interpretation",
-   "CHANGE",
-   "device:period_change"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Circle",
-      "Subscribers",
-      "ARPU",
-      "Towers",
-      "Churn"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Rider",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "rows": [
+     [
+      "F",
+      "-",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "North",
-       "88",
-       "148",
-       "42",
-       "2"
-      ],
-      [
-       "West",
-       "74",
-       "172",
-       "38",
-       "3"
-      ],
-      [
-       "South",
-       "96",
-       "136",
-       "51",
-       "2"
-      ],
-      [
-       "East",
-       "52",
-       "118",
-       "28",
-       "4"
-      ],
-      [
-       "Central",
-       "41",
-       "126",
-       "21",
-       "5"
-      ]
+     [
+      "G",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
-     "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
-    },
-    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+     [
+      "H",
+      "-",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "J",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A courier firm serves four towns through its riders: 4 riders against four towns, part of the grid confirmed.",
+    "caption": "A courier firm serves four towns through its riders."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "North",
-      "West",
-      "South",
-      "East",
-      "Central"
-     ],
-     "series": [
-      {
-       "name": "Towers",
-       "values": [
-        42,
-        38,
-        51,
-        28,
-        21
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Towers",
-     "rows": [
-      [
-       "North",
-       42
-      ],
-      [
-       "West",
-       38
-      ],
-      [
-       "South",
-       51
-      ],
-      [
-       "East",
-       28
-      ],
-      [
-       "Central",
-       21
-      ]
-     ],
-     "alt": "Towers, circle by circles, as bars.",
-     "caption": "Towers for each circle."
-    }
-   }
-  ]
+   "caption": "A courier firm serves four towns through its riders."
+  }
  },
  "di18-04-q16": {
   "id": "di18-04-q16",
@@ -9575,127 +8960,68 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What percentage of the total Churn recorded across all 5 circles did West account for? (Give one decimal place.)",
+  "prompt": "Rider G delivers to",
   "options": [
-   "12.5%",
-   "18.8%",
-   "1.0%",
-   "81.3%"
+   "X and Z",
+   "W and X",
+   "Only Z",
+   "Only X"
   ],
-  "answer": 1,
-  "explanation": "Key Concept: The base is the column total, not the row total. West contributed 3 out of 16.\nStep-by-Step Solution: 3 divides by 16, giving 18.8%.\nExam Trap: Dividing by the row total of West (287) answers a different question.",
-  "shortcut": "Divide the single cell by the column total, once.",
-  "trap": "Dividing by the row total of West (287) answers a different question.",
-  "passage": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate.\n\nCircle | Subscribers | ARPU | Towers | Churn\nNorth | 88 | 148 | 42 | 2\nWest | 74 | 172 | 38 | 3\nSouth | 96 | 136 | 51 | 2\nEast | 52 | 118 | 28 | 4\nCentral | 41 | 126 | 21 | 5",
+  "answer": 0,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why rider can look possible on one more town and not be.\nStep-by-Step Solution:\n1. It does not reach W or Y: every town that F delivers to is one that G delivers to as well, so the other rules already fill G with X and Z and the cap of two forbids one more.\n2. So G delivers to X and Z.\n\nExam Trap: The per-rider cap is what closes this row, so a further town only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-rider cap is what closes this row, so a further town only looks possible until the implications are applied.",
+  "passage": "A courier firm serves four towns through its riders. The table below reports which rider delivers to which town. Some cells the firm has confirmed; the rest it has not disclosed.\n\nRider | W | X | Y | Z\nF | - | yes | - | yes\nG | - | - | - | -\nH | - | yes | - | yes\nJ | - | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the riders delivers to at least one and at most two of the towns.\n- Each of the towns can be served by at least one and at most three of the riders.\n- Any town that F delivers to is one that G delivers to as well.\n- No town can be served by both F and J.",
   "tags": [
    "Data Interpretation",
-   "PERCENT",
-   "device:share_of_column"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Circle",
-      "Subscribers",
-      "ARPU",
-      "Towers",
-      "Churn"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Rider",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "rows": [
+     [
+      "F",
+      "-",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "North",
-       "88",
-       "148",
-       "42",
-       "2"
-      ],
-      [
-       "West",
-       "74",
-       "172",
-       "38",
-       "3"
-      ],
-      [
-       "South",
-       "96",
-       "136",
-       "51",
-       "2"
-      ],
-      [
-       "East",
-       "52",
-       "118",
-       "28",
-       "4"
-      ],
-      [
-       "Central",
-       "41",
-       "126",
-       "21",
-       "5"
-      ]
+     [
+      "G",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
-     "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
-    },
-    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+     [
+      "H",
+      "-",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "J",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A courier firm serves four towns through its riders: 4 riders against four towns, part of the grid confirmed.",
+    "caption": "A courier firm serves four towns through its riders."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "North",
-      "West",
-      "South",
-      "East",
-      "Central"
-     ],
-     "series": [
-      {
-       "name": "Towers",
-       "values": [
-        42,
-        38,
-        51,
-        28,
-        21
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Towers",
-     "rows": [
-      [
-       "North",
-       42
-      ],
-      [
-       "West",
-       38
-      ],
-      [
-       "South",
-       51
-      ],
-      [
-       "East",
-       28
-      ],
-      [
-       "Central",
-       21
-      ]
-     ],
-     "alt": "Towers, circle by circles, as bars.",
-     "caption": "Towers for each circle."
-    }
-   }
-  ]
+   "caption": "A courier firm serves four towns through its riders."
+  }
  },
  "di18-04-q17": {
   "id": "di18-04-q17",
@@ -9703,127 +9029,68 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "How much higher is North than East in Towers?",
+  "prompt": "The towns that can be served by three of these four riders is (are)",
   "options": [
-   "12",
-   "16",
-   "11",
-   "14"
+   "W, X and Z",
+   "W and Z",
+   "X and Z",
+   "Only Z"
   ],
-  "answer": 3,
-  "explanation": "Key Concept: Two cells from the same column; the row heading chooses each one.\nStep-by-Step Solution: North reads 42 and East reads 28 in Towers, so the gap is 14.\nExam Trap: Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "shortcut": "Subtract the two printed cells; nothing has to be converted first.",
-  "trap": "Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "passage": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate.\n\nCircle | Subscribers | ARPU | Towers | Churn\nNorth | 88 | 148 | 42 | 2\nWest | 74 | 172 | 38 | 3\nSouth | 96 | 136 | 51 | 2\nEast | 52 | 118 | 28 | 4\nCentral | 41 | 126 | 21 | 5",
+  "answer": 2,
+  "explanation": "Key Concept: A count over a town has to be taken on the completed grid. The printed cells alone give a partial count, and the town with the most \"yes\" marks need not be the one with the most riders.\nStep-by-Step Solution:\n1. Reading the completed grid: W is held by one riders; X is held by three riders; Y is held by one riders; Z is held by three riders.\n2. The largest is three, held by X and Z.\n\nExam Trap: Counting only the confirmed cells picks the town with the most \"yes\" marks, which is not the town with the most riders.",
+  "shortcut": "Count every column before comparing. The tempting answer is the column with the most confirmed cells, which is not the same thing as the column with the most drugs.",
+  "trap": "Counting only the confirmed cells picks the town with the most \"yes\" marks, which is not the town with the most riders.",
+  "passage": "A courier firm serves four towns through its riders. The table below reports which rider delivers to which town. Some cells the firm has confirmed; the rest it has not disclosed.\n\nRider | W | X | Y | Z\nF | - | yes | - | yes\nG | - | - | - | -\nH | - | yes | - | yes\nJ | - | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the riders delivers to at least one and at most two of the towns.\n- Each of the towns can be served by at least one and at most three of the riders.\n- Any town that F delivers to is one that G delivers to as well.\n- No town can be served by both F and J.",
   "tags": [
    "Data Interpretation",
-   "DIFF",
-   "device:row_gap"
+   "Constraint grid",
+   "device:matrix_argmax"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Circle",
-      "Subscribers",
-      "ARPU",
-      "Towers",
-      "Churn"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Rider",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "rows": [
+     [
+      "F",
+      "-",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "North",
-       "88",
-       "148",
-       "42",
-       "2"
-      ],
-      [
-       "West",
-       "74",
-       "172",
-       "38",
-       "3"
-      ],
-      [
-       "South",
-       "96",
-       "136",
-       "51",
-       "2"
-      ],
-      [
-       "East",
-       "52",
-       "118",
-       "28",
-       "4"
-      ],
-      [
-       "Central",
-       "41",
-       "126",
-       "21",
-       "5"
-      ]
+     [
+      "G",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
-     "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
-    },
-    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+     [
+      "H",
+      "-",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "J",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A courier firm serves four towns through its riders: 4 riders against four towns, part of the grid confirmed.",
+    "caption": "A courier firm serves four towns through its riders."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "North",
-      "West",
-      "South",
-      "East",
-      "Central"
-     ],
-     "series": [
-      {
-       "name": "Towers",
-       "values": [
-        42,
-        38,
-        51,
-        28,
-        21
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Towers",
-     "rows": [
-      [
-       "North",
-       42
-      ],
-      [
-       "West",
-       38
-      ],
-      [
-       "South",
-       51
-      ],
-      [
-       "East",
-       28
-      ],
-      [
-       "Central",
-       21
-      ]
-     ],
-     "alt": "Towers, circle by circles, as bars.",
-     "caption": "Towers for each circle."
-    }
-   }
-  ]
+   "caption": "A courier firm serves four towns through its riders."
+  }
  },
  "di18-04-q18": {
   "id": "di18-04-q18",
@@ -9831,127 +9098,68 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "How many circles were above the average Subscribers of all 5 rows?",
+  "prompt": "Town W can be served by",
   "options": [
-   "4",
-   "5",
-   "3",
-   "2"
+   "F and G",
+   "Only J",
+   "Only F",
+   "H and J"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: The average is over every row, including the ones below it.\nStep-by-Step Solution: The column totals 351 over 5 rows, so the average is 70.2, and 3 rows sit above it.\nExam Trap: Half the rows being above average is only true when the values are symmetric; here they are not.",
-  "shortcut": "Total the column, divide by the row count, then count the rows above it.",
-  "trap": "Half the rows being above average is only true when the values are symmetric; here they are not.",
-  "passage": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate.\n\nCircle | Subscribers | ARPU | Towers | Churn\nNorth | 88 | 148 | 42 | 2\nWest | 74 | 172 | 38 | 3\nSouth | 96 | 136 | 51 | 2\nEast | 52 | 118 | 28 | 4\nCentral | 41 | 126 | 21 | 5",
+  "answer": 1,
+  "explanation": "Key Concept: A column of a constraint grid is the set of riders the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. Each town can be served by at least one and at most three of the riders, and W ends up with one of them.\n2. So W can be served by J alone.\n\nExam Trap: Stopping at the confirmed cells leaves out a rider that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a rider that no printed cell mentions.",
+  "passage": "A courier firm serves four towns through its riders. The table below reports which rider delivers to which town. Some cells the firm has confirmed; the rest it has not disclosed.\n\nRider | W | X | Y | Z\nF | - | yes | - | yes\nG | - | - | - | -\nH | - | yes | - | yes\nJ | - | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the riders delivers to at least one and at most two of the towns.\n- Each of the towns can be served by at least one and at most three of the riders.\n- Any town that F delivers to is one that G delivers to as well.\n- No town can be served by both F and J.",
   "tags": [
    "Data Interpretation",
-   "COUNT",
-   "device:count_above_mean"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Circle",
-      "Subscribers",
-      "ARPU",
-      "Towers",
-      "Churn"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Rider",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "rows": [
+     [
+      "F",
+      "-",
+      "yes",
+      "-",
+      "yes"
      ],
-     "rows": [
-      [
-       "North",
-       "88",
-       "148",
-       "42",
-       "2"
-      ],
-      [
-       "West",
-       "74",
-       "172",
-       "38",
-       "3"
-      ],
-      [
-       "South",
-       "96",
-       "136",
-       "51",
-       "2"
-      ],
-      [
-       "East",
-       "52",
-       "118",
-       "28",
-       "4"
-      ],
-      [
-       "Central",
-       "41",
-       "126",
-       "21",
-       "5"
-      ]
+     [
+      "G",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
-     "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
-    },
-    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+     [
+      "H",
+      "-",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "J",
+      "-",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A courier firm serves four towns through its riders: 4 riders against four towns, part of the grid confirmed.",
+    "caption": "A courier firm serves four towns through its riders."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "North",
-      "West",
-      "South",
-      "East",
-      "Central"
-     ],
-     "series": [
-      {
-       "name": "Towers",
-       "values": [
-        42,
-        38,
-        51,
-        28,
-        21
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Towers",
-     "rows": [
-      [
-       "North",
-       42
-      ],
-      [
-       "West",
-       38
-      ],
-      [
-       "South",
-       51
-      ],
-      [
-       "East",
-       28
-      ],
-      [
-       "Central",
-       21
-      ]
-     ],
-     "alt": "Towers, circle by circles, as bars.",
-     "caption": "Towers for each circle."
-    }
-   }
-  ]
+   "caption": "A courier firm serves four towns through its riders."
+  }
  },
  "di18-05-q01": {
   "id": "di18-05-q01",
@@ -14069,127 +13277,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "By what percentage did Wages rise from S2 to S3?",
+  "prompt": "Task R1 can be handled by",
   "options": [
-   "36.2%",
-   "26.2%",
-   "31.2%",
-   "23.1%"
+   "Beta and Kappa",
+   "Alpha, Beta and Kappa",
+   "Alpha, Beta and Gamma",
+   "Alpha and Gamma"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: A percentage change divides the difference by the *earlier* value, not by the later one and not by the row total.\nStep-by-Step Solution: S2 reads 18900 and S3 reads 24800, a rise of 5900, which is 31.2% of 18900.\nExam Trap: Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "shortcut": "Difference over the earlier figure, once.",
-  "trap": "Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "passage": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year.\n\nSector | Workers | Formal | Wages | Growth\nS1 | 420 | 96 | 21400 | 4\nS2 | 310 | 41 | 18900 | 2\nS3 | 560 | 128 | 24800 | 6\nS4 | 180 | 22 | 15600 | 1\nS5 | 260 | 58 | 19200 | 3",
+  "answer": 1,
+  "explanation": "Key Concept: A column of a constraint grid is the set of teams the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that Alpha handles R1.\n2. Each task can be handled by at least two and at most three of the teams, and R1 ends up with three of them.\n3. So R1 can be handled by Alpha, Beta and Kappa.\n\nExam Trap: Stopping at the confirmed cells leaves out a team that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a team that no printed cell mentions.",
+  "passage": "An office assigns five tasks to three project teams. The table below reports which team has taken up which task. Some cells the office has confirmed; the rest it has not disclosed.\n\nTeam | R1 | R2 | R3\nAlpha | yes | yes | -\nBeta | - | - | -\nGamma | - | - | -\nDelta | - | yes | -\nKappa | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the teams handles at least one and at most two of the tasks.\n- Each of the tasks can be handled by at least two and at most three of the teams.\n- Any task that Alpha handles is one that Beta handles as well.\n- Any task that Gamma handles is one that Delta handles as well.\n- No task can be handled by both Delta and Kappa.",
   "tags": [
    "Data Interpretation",
-   "CHANGE",
-   "device:period_change"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Sector",
-      "Workers",
-      "Formal",
-      "Wages",
-      "Growth"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "R1",
+     "R2",
+     "R3"
+    ],
+    "rows": [
+     [
+      "Alpha",
+      "yes",
+      "yes",
+      "-"
      ],
-     "rows": [
-      [
-       "S1",
-       "420",
-       "96",
-       "21400",
-       "4"
-      ],
-      [
-       "S2",
-       "310",
-       "41",
-       "18900",
-       "2"
-      ],
-      [
-       "S3",
-       "560",
-       "128",
-       "24800",
-       "6"
-      ],
-      [
-       "S4",
-       "180",
-       "22",
-       "15600",
-       "1"
-      ],
-      [
-       "S5",
-       "260",
-       "58",
-       "19200",
-       "3"
-      ]
+     [
+      "Beta",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
-     "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
-    },
-    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+     [
+      "Gamma",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "Delta",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "Kappa",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An office assigns five tasks to three project teams: 5 teams against three tasks, part of the grid confirmed.",
+    "caption": "An office assigns five tasks to three project teams."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "S1",
-      "S2",
-      "S3",
-      "S4",
-      "S5"
-     ],
-     "series": [
-      {
-       "name": "Formal",
-       "values": [
-        96,
-        41,
-        128,
-        22,
-        58
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Formal",
-     "rows": [
-      [
-       "S1",
-       96
-      ],
-      [
-       "S2",
-       41
-      ],
-      [
-       "S3",
-       128
-      ],
-      [
-       "S4",
-       22
-      ],
-      [
-       "S5",
-       58
-      ]
-     ],
-     "alt": "Formal, sector by sectors, as bars.",
-     "caption": "Formal for each sector."
-    }
-   }
-  ]
+   "caption": "An office assigns five tasks to three project teams."
+  }
  },
  "di18-06-q14": {
   "id": "di18-06-q14",
@@ -14197,127 +13347,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "The average Formal over the 5 sectors, to the nearest whole number, is",
+  "prompt": "Task R2 can be handled by",
   "options": [
-   "128",
-   "69",
-   "70",
-   "62"
+   "Beta and Kappa",
+   "Beta, Gamma, Delta and Kappa",
+   "Delta and Kappa",
+   "Alpha, Beta and Delta"
   ],
-  "answer": 1,
-  "explanation": "Key Concept: An average over the rows is the column total divided by the count of rows -- not the total, and not the middle row.\nStep-by-Step Solution: The column totals 345 over 5 rows, so the mean is 69.\nExam Trap: Reporting the column total, or the middle row read off the table, answers a different question.",
-  "shortcut": "Sum the column once, divide by the row count.",
-  "trap": "Reporting the column total, or the middle row read off the table, answers a different question.",
-  "passage": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year.\n\nSector | Workers | Formal | Wages | Growth\nS1 | 420 | 96 | 21400 | 4\nS2 | 310 | 41 | 18900 | 2\nS3 | 560 | 128 | 24800 | 6\nS4 | 180 | 22 | 15600 | 1\nS5 | 260 | 58 | 19200 | 3",
+  "answer": 3,
+  "explanation": "Key Concept: A column of a constraint grid is the set of teams the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that R2 can be handled by Alpha and Delta.\n2. Each task can be handled by at least two and at most three of the teams, and R2 ends up with three of them.\n3. So R2 can be handled by Alpha, Beta and Delta.\n\nExam Trap: Stopping at the confirmed cells leaves out a team that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a team that no printed cell mentions.",
+  "passage": "An office assigns five tasks to three project teams. The table below reports which team has taken up which task. Some cells the office has confirmed; the rest it has not disclosed.\n\nTeam | R1 | R2 | R3\nAlpha | yes | yes | -\nBeta | - | - | -\nGamma | - | - | -\nDelta | - | yes | -\nKappa | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the teams handles at least one and at most two of the tasks.\n- Each of the tasks can be handled by at least two and at most three of the teams.\n- Any task that Alpha handles is one that Beta handles as well.\n- Any task that Gamma handles is one that Delta handles as well.\n- No task can be handled by both Delta and Kappa.",
   "tags": [
    "Data Interpretation",
-   "AVERAGE",
-   "device:column_average"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Sector",
-      "Workers",
-      "Formal",
-      "Wages",
-      "Growth"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "R1",
+     "R2",
+     "R3"
+    ],
+    "rows": [
+     [
+      "Alpha",
+      "yes",
+      "yes",
+      "-"
      ],
-     "rows": [
-      [
-       "S1",
-       "420",
-       "96",
-       "21400",
-       "4"
-      ],
-      [
-       "S2",
-       "310",
-       "41",
-       "18900",
-       "2"
-      ],
-      [
-       "S3",
-       "560",
-       "128",
-       "24800",
-       "6"
-      ],
-      [
-       "S4",
-       "180",
-       "22",
-       "15600",
-       "1"
-      ],
-      [
-       "S5",
-       "260",
-       "58",
-       "19200",
-       "3"
-      ]
+     [
+      "Beta",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
-     "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
-    },
-    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+     [
+      "Gamma",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "Delta",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "Kappa",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An office assigns five tasks to three project teams: 5 teams against three tasks, part of the grid confirmed.",
+    "caption": "An office assigns five tasks to three project teams."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "S1",
-      "S2",
-      "S3",
-      "S4",
-      "S5"
-     ],
-     "series": [
-      {
-       "name": "Formal",
-       "values": [
-        96,
-        41,
-        128,
-        22,
-        58
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Formal",
-     "rows": [
-      [
-       "S1",
-       96
-      ],
-      [
-       "S2",
-       41
-      ],
-      [
-       "S3",
-       128
-      ],
-      [
-       "S4",
-       22
-      ],
-      [
-       "S5",
-       58
-      ]
-     ],
-     "alt": "Formal, sector by sectors, as bars.",
-     "caption": "Formal for each sector."
-    }
-   }
-  ]
+   "caption": "An office assigns five tasks to three project teams."
+  }
  },
  "di18-06-q15": {
   "id": "di18-06-q15",
@@ -14325,127 +13417,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What is the Workers recorded for S1?",
+  "prompt": "Team Alpha handles",
   "options": [
-   "96",
-   "21400",
-   "4",
-   "420"
+   "R1 and R2",
+   "R1, R2 and R3",
+   "Only R1",
+   "R2 and R3"
   ],
-  "answer": 3,
-  "explanation": "Key Concept: One named cell, read on the intersection of its row and its column.\nStep-by-Step Solution: Workers is on row S1 and column Workers, and the grid reads 420 there.\nExam Trap: The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "shortcut": "Find the row label, then the column heading, then the cell.",
-  "trap": "The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "passage": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year.\n\nSector | Workers | Formal | Wages | Growth\nS1 | 420 | 96 | 21400 | 4\nS2 | 310 | 41 | 18900 | 2\nS3 | 560 | 128 | 24800 | 6\nS4 | 180 | 22 | 15600 | 1\nS5 | 260 | 58 | 19200 | 3",
+  "answer": 0,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why team can look possible on one more task and not be.\nStep-by-Step Solution:\n1. The grid confirms that Alpha handles R1 and R2.\n2. It does not reach R3: the grid already confirms the full complement of Alpha, and each of the teams is capped at two of the tasks.\n3. So Alpha handles R1 and R2.\n\nExam Trap: The per-team cap is what closes this row, so a further task only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-team cap is what closes this row, so a further task only looks possible until the implications are applied.",
+  "passage": "An office assigns five tasks to three project teams. The table below reports which team has taken up which task. Some cells the office has confirmed; the rest it has not disclosed.\n\nTeam | R1 | R2 | R3\nAlpha | yes | yes | -\nBeta | - | - | -\nGamma | - | - | -\nDelta | - | yes | -\nKappa | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the teams handles at least one and at most two of the tasks.\n- Each of the tasks can be handled by at least two and at most three of the teams.\n- Any task that Alpha handles is one that Beta handles as well.\n- Any task that Gamma handles is one that Delta handles as well.\n- No task can be handled by both Delta and Kappa.",
   "tags": [
    "Data Interpretation",
-   "READ",
-   "device:read_cell"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Sector",
-      "Workers",
-      "Formal",
-      "Wages",
-      "Growth"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "R1",
+     "R2",
+     "R3"
+    ],
+    "rows": [
+     [
+      "Alpha",
+      "yes",
+      "yes",
+      "-"
      ],
-     "rows": [
-      [
-       "S1",
-       "420",
-       "96",
-       "21400",
-       "4"
-      ],
-      [
-       "S2",
-       "310",
-       "41",
-       "18900",
-       "2"
-      ],
-      [
-       "S3",
-       "560",
-       "128",
-       "24800",
-       "6"
-      ],
-      [
-       "S4",
-       "180",
-       "22",
-       "15600",
-       "1"
-      ],
-      [
-       "S5",
-       "260",
-       "58",
-       "19200",
-       "3"
-      ]
+     [
+      "Beta",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
-     "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
-    },
-    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+     [
+      "Gamma",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "Delta",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "Kappa",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An office assigns five tasks to three project teams: 5 teams against three tasks, part of the grid confirmed.",
+    "caption": "An office assigns five tasks to three project teams."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "S1",
-      "S2",
-      "S3",
-      "S4",
-      "S5"
-     ],
-     "series": [
-      {
-       "name": "Formal",
-       "values": [
-        96,
-        41,
-        128,
-        22,
-        58
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Formal",
-     "rows": [
-      [
-       "S1",
-       96
-      ],
-      [
-       "S2",
-       41
-      ],
-      [
-       "S3",
-       128
-      ],
-      [
-       "S4",
-       22
-      ],
-      [
-       "S5",
-       58
-      ]
-     ],
-     "alt": "Formal, sector by sectors, as bars.",
-     "caption": "Formal for each sector."
-    }
-   }
-  ]
+   "caption": "An office assigns five tasks to three project teams."
+  }
  },
  "di18-06-q16": {
   "id": "di18-06-q16",
@@ -14453,127 +13487,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What percentage of the total Formal recorded across all 5 sectors did S4 account for? (Give one decimal place.)",
+  "prompt": "Team Beta handles",
   "options": [
-   "93.6%",
-   "16.8%",
-   "6.4%",
-   "0.1%"
+   "Only R1",
+   "R2 and R3",
+   "R1, R2 and R3",
+   "R1 and R2"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: The base is the column total, not the row total. S4 contributed 22 out of 345.\nStep-by-Step Solution: 22 divides by 345, giving 6.4%.\nExam Trap: Dividing by the row total of S4 (15803) answers a different question.",
-  "shortcut": "Divide the single cell by the column total, once.",
-  "trap": "Dividing by the row total of S4 (15803) answers a different question.",
-  "passage": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year.\n\nSector | Workers | Formal | Wages | Growth\nS1 | 420 | 96 | 21400 | 4\nS2 | 310 | 41 | 18900 | 2\nS3 | 560 | 128 | 24800 | 6\nS4 | 180 | 22 | 15600 | 1\nS5 | 260 | 58 | 19200 | 3",
+  "answer": 3,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why team can look possible on one more task and not be.\nStep-by-Step Solution:\n1. It does not reach R3: every task that Alpha handles is one that Beta handles as well, so the other rules already fill Beta with R1 and R2 and the cap of two forbids one more.\n2. So Beta handles R1 and R2.\n\nExam Trap: The per-team cap is what closes this row, so a further task only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-team cap is what closes this row, so a further task only looks possible until the implications are applied.",
+  "passage": "An office assigns five tasks to three project teams. The table below reports which team has taken up which task. Some cells the office has confirmed; the rest it has not disclosed.\n\nTeam | R1 | R2 | R3\nAlpha | yes | yes | -\nBeta | - | - | -\nGamma | - | - | -\nDelta | - | yes | -\nKappa | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the teams handles at least one and at most two of the tasks.\n- Each of the tasks can be handled by at least two and at most three of the teams.\n- Any task that Alpha handles is one that Beta handles as well.\n- Any task that Gamma handles is one that Delta handles as well.\n- No task can be handled by both Delta and Kappa.",
   "tags": [
    "Data Interpretation",
-   "PERCENT",
-   "device:share_of_column"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Sector",
-      "Workers",
-      "Formal",
-      "Wages",
-      "Growth"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "R1",
+     "R2",
+     "R3"
+    ],
+    "rows": [
+     [
+      "Alpha",
+      "yes",
+      "yes",
+      "-"
      ],
-     "rows": [
-      [
-       "S1",
-       "420",
-       "96",
-       "21400",
-       "4"
-      ],
-      [
-       "S2",
-       "310",
-       "41",
-       "18900",
-       "2"
-      ],
-      [
-       "S3",
-       "560",
-       "128",
-       "24800",
-       "6"
-      ],
-      [
-       "S4",
-       "180",
-       "22",
-       "15600",
-       "1"
-      ],
-      [
-       "S5",
-       "260",
-       "58",
-       "19200",
-       "3"
-      ]
+     [
+      "Beta",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
-     "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
-    },
-    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+     [
+      "Gamma",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "Delta",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "Kappa",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An office assigns five tasks to three project teams: 5 teams against three tasks, part of the grid confirmed.",
+    "caption": "An office assigns five tasks to three project teams."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "S1",
-      "S2",
-      "S3",
-      "S4",
-      "S5"
-     ],
-     "series": [
-      {
-       "name": "Formal",
-       "values": [
-        96,
-        41,
-        128,
-        22,
-        58
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Formal",
-     "rows": [
-      [
-       "S1",
-       96
-      ],
-      [
-       "S2",
-       41
-      ],
-      [
-       "S3",
-       128
-      ],
-      [
-       "S4",
-       22
-      ],
-      [
-       "S5",
-       58
-      ]
-     ],
-     "alt": "Formal, sector by sectors, as bars.",
-     "caption": "Formal for each sector."
-    }
-   }
-  ]
+   "caption": "An office assigns five tasks to three project teams."
+  }
  },
  "di18-06-q17": {
   "id": "di18-06-q17",
@@ -14581,127 +13557,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "Which Sector had the highest Workers?",
+  "prompt": "The tasks that can be handled by three of these five teams is (are)",
   "options": [
-   "S5",
-   "S2",
-   "S4",
-   "S3"
+   "Only R1",
+   "R2 and R3",
+   "R1 and R2",
+   "Only R3"
   ],
-  "answer": 3,
-  "explanation": "Key Concept: The whole column has to be compared; the answer is the row at one end of the order, not the row with the largest total.\nStep-by-Step Solution: S3 reads 560 and S4 reads 180, so the highest is S3.\nExam Trap: Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "shortcut": "Scan the one column and take its end.",
-  "trap": "Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "passage": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year.\n\nSector | Workers | Formal | Wages | Growth\nS1 | 420 | 96 | 21400 | 4\nS2 | 310 | 41 | 18900 | 2\nS3 | 560 | 128 | 24800 | 6\nS4 | 180 | 22 | 15600 | 1\nS5 | 260 | 58 | 19200 | 3",
+  "answer": 2,
+  "explanation": "Key Concept: A count over a task has to be taken on the completed grid. The printed cells alone give a partial count, and the task with the most \"yes\" marks need not be the one with the most teams.\nStep-by-Step Solution:\n1. Reading the completed grid: R1 is held by three teams; R2 is held by three teams; R3 is held by two teams.\n2. The largest is three, held by R1 and R2.\n\nExam Trap: Counting only the confirmed cells picks the task with the most \"yes\" marks, which is not the task with the most teams.",
+  "shortcut": "Count every column before comparing. The tempting answer is the column with the most confirmed cells, which is not the same thing as the column with the most drugs.",
+  "trap": "Counting only the confirmed cells picks the task with the most \"yes\" marks, which is not the task with the most teams.",
+  "passage": "An office assigns five tasks to three project teams. The table below reports which team has taken up which task. Some cells the office has confirmed; the rest it has not disclosed.\n\nTeam | R1 | R2 | R3\nAlpha | yes | yes | -\nBeta | - | - | -\nGamma | - | - | -\nDelta | - | yes | -\nKappa | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the teams handles at least one and at most two of the tasks.\n- Each of the tasks can be handled by at least two and at most three of the teams.\n- Any task that Alpha handles is one that Beta handles as well.\n- Any task that Gamma handles is one that Delta handles as well.\n- No task can be handled by both Delta and Kappa.",
   "tags": [
    "Data Interpretation",
-   "EXTREME",
-   "device:extreme_row"
+   "Constraint grid",
+   "device:matrix_argmax"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Sector",
-      "Workers",
-      "Formal",
-      "Wages",
-      "Growth"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "R1",
+     "R2",
+     "R3"
+    ],
+    "rows": [
+     [
+      "Alpha",
+      "yes",
+      "yes",
+      "-"
      ],
-     "rows": [
-      [
-       "S1",
-       "420",
-       "96",
-       "21400",
-       "4"
-      ],
-      [
-       "S2",
-       "310",
-       "41",
-       "18900",
-       "2"
-      ],
-      [
-       "S3",
-       "560",
-       "128",
-       "24800",
-       "6"
-      ],
-      [
-       "S4",
-       "180",
-       "22",
-       "15600",
-       "1"
-      ],
-      [
-       "S5",
-       "260",
-       "58",
-       "19200",
-       "3"
-      ]
+     [
+      "Beta",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
-     "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
-    },
-    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+     [
+      "Gamma",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "Delta",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "Kappa",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An office assigns five tasks to three project teams: 5 teams against three tasks, part of the grid confirmed.",
+    "caption": "An office assigns five tasks to three project teams."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "S1",
-      "S2",
-      "S3",
-      "S4",
-      "S5"
-     ],
-     "series": [
-      {
-       "name": "Formal",
-       "values": [
-        96,
-        41,
-        128,
-        22,
-        58
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Formal",
-     "rows": [
-      [
-       "S1",
-       96
-      ],
-      [
-       "S2",
-       41
-      ],
-      [
-       "S3",
-       128
-      ],
-      [
-       "S4",
-       22
-      ],
-      [
-       "S5",
-       58
-      ]
-     ],
-     "alt": "Formal, sector by sectors, as bars.",
-     "caption": "Formal for each sector."
-    }
-   }
-  ]
+   "caption": "An office assigns five tasks to three project teams."
+  }
  },
  "di18-06-q18": {
   "id": "di18-06-q18",
@@ -14709,127 +13627,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "How much higher is S3 than S2 in Formal?",
+  "prompt": "Task R3 can be handled by",
   "options": [
-   "87",
-   "81",
-   "93",
-   "70"
+   "Alpha and Gamma",
+   "Alpha, Beta and Gamma",
+   "Alpha, Gamma and Kappa",
+   "Gamma and Delta"
   ],
-  "answer": 0,
-  "explanation": "Key Concept: Two cells from the same column; the row heading chooses each one.\nStep-by-Step Solution: S3 reads 128 and S2 reads 41 in Formal, so the gap is 87.\nExam Trap: Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "shortcut": "Subtract the two printed cells; nothing has to be converted first.",
-  "trap": "Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "passage": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year.\n\nSector | Workers | Formal | Wages | Growth\nS1 | 420 | 96 | 21400 | 4\nS2 | 310 | 41 | 18900 | 2\nS3 | 560 | 128 | 24800 | 6\nS4 | 180 | 22 | 15600 | 1\nS5 | 260 | 58 | 19200 | 3",
+  "answer": 3,
+  "explanation": "Key Concept: A column of a constraint grid is the set of teams the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. Each task can be handled by at least two and at most three of the teams, and R3 ends up with two of them.\n2. So R3 can be handled by Gamma and Delta.\n\nExam Trap: Stopping at the confirmed cells leaves out a team that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a team that no printed cell mentions.",
+  "passage": "An office assigns five tasks to three project teams. The table below reports which team has taken up which task. Some cells the office has confirmed; the rest it has not disclosed.\n\nTeam | R1 | R2 | R3\nAlpha | yes | yes | -\nBeta | - | - | -\nGamma | - | - | -\nDelta | - | yes | -\nKappa | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the teams handles at least one and at most two of the tasks.\n- Each of the tasks can be handled by at least two and at most three of the teams.\n- Any task that Alpha handles is one that Beta handles as well.\n- Any task that Gamma handles is one that Delta handles as well.\n- No task can be handled by both Delta and Kappa.",
   "tags": [
    "Data Interpretation",
-   "DIFF",
-   "device:row_gap"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Sector",
-      "Workers",
-      "Formal",
-      "Wages",
-      "Growth"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "R1",
+     "R2",
+     "R3"
+    ],
+    "rows": [
+     [
+      "Alpha",
+      "yes",
+      "yes",
+      "-"
      ],
-     "rows": [
-      [
-       "S1",
-       "420",
-       "96",
-       "21400",
-       "4"
-      ],
-      [
-       "S2",
-       "310",
-       "41",
-       "18900",
-       "2"
-      ],
-      [
-       "S3",
-       "560",
-       "128",
-       "24800",
-       "6"
-      ],
-      [
-       "S4",
-       "180",
-       "22",
-       "15600",
-       "1"
-      ],
-      [
-       "S5",
-       "260",
-       "58",
-       "19200",
-       "3"
-      ]
+     [
+      "Beta",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
-     "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
-    },
-    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+     [
+      "Gamma",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "Delta",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "Kappa",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An office assigns five tasks to three project teams: 5 teams against three tasks, part of the grid confirmed.",
+    "caption": "An office assigns five tasks to three project teams."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "S1",
-      "S2",
-      "S3",
-      "S4",
-      "S5"
-     ],
-     "series": [
-      {
-       "name": "Formal",
-       "values": [
-        96,
-        41,
-        128,
-        22,
-        58
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Formal",
-     "rows": [
-      [
-       "S1",
-       96
-      ],
-      [
-       "S2",
-       41
-      ],
-      [
-       "S3",
-       128
-      ],
-      [
-       "S4",
-       22
-      ],
-      [
-       "S5",
-       58
-      ]
-     ],
-     "alt": "Formal, sector by sectors, as bars.",
-     "caption": "Formal for each sector."
-    }
-   }
-  ]
+   "caption": "An office assigns five tasks to three project teams."
+  }
  },
  "di18-07-q01": {
   "id": "di18-07-q01",
@@ -16505,142 +15365,75 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "How much higher is R3 than R4 in Vehicles?",
+  "prompt": "Soil S1 can support",
   "options": [
-   "805",
-   "855",
-   "772",
-   "830"
+   "L and P",
+   "L, M and P",
+   "K, M and N",
+   "K, L and P"
   ],
-  "answer": 3,
-  "explanation": "Key Concept: Two cells from the same column; the row heading chooses each one.\nStep-by-Step Solution: R3 reads 1240 and R4 reads 410 in Vehicles, so the gap is 830.\nExam Trap: Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "shortcut": "Subtract the two printed cells; nothing has to be converted first.",
-  "trap": "Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "passage": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month.\n\nRoute | Trips | Passengers | Vehicles | Revenue\nR1 | 14 | 4200 | 860 | 96\nR2 | 10 | 2800 | 540 | 62\nR3 | 18 | 6100 | 1240 | 142\nR4 | 8 | 1900 | 410 | 41\nR5 | 12 | 3400 | 720 | 78",
+  "answer": 0,
+  "explanation": "Key Concept: A column of a constraint grid is the set of crops the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that S1 can support L and P.\n2. Each soil can support at least one and at most two of the crops, and S1 ends up with two of them.\n3. So S1 can support L and P.\n\nExam Trap: Stopping at the confirmed cells leaves out a crop that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a crop that no printed cell mentions.",
+  "passage": "An agronomy trial has sown five crops across four soils. The table below reports which crop was found to grow in which soil. Some cells the trial has confirmed; the rest it has not disclosed.\n\nCrop | S1 | S2 | S3 | S4\nK | - | - | - | -\nL | yes | - | - | -\nM | - | - | - | -\nN | - | - | yes | -\nP | yes | yes | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the crops grows in at least one and at most two of the soils.\n- Each of the soils can support at least one and at most two of the crops.\n- Any soil that K grows in is one that L grows in as well.\n- No soil can support both M and N.",
   "tags": [
    "Data Interpretation",
-   "DIFF",
-   "device:row_gap"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Route",
-      "Trips",
-      "Passengers",
-      "Vehicles",
-      "Revenue"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "S1",
+     "S2",
+     "S3",
+     "S4"
+    ],
+    "rows": [
+     [
+      "K",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "R1",
-       "14",
-       "4200",
-       "860",
-       "96"
-      ],
-      [
-       "R2",
-       "10",
-       "2800",
-       "540",
-       "62"
-      ],
-      [
-       "R3",
-       "18",
-       "6100",
-       "1240",
-       "142"
-      ],
-      [
-       "R4",
-       "8",
-       "1900",
-       "410",
-       "41"
-      ],
-      [
-       "R5",
-       "12",
-       "3400",
-       "720",
-       "78"
-      ]
+     [
+      "L",
+      "yes",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
-     "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
-    },
-    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+     [
+      "M",
+      "-",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "N",
+      "-",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "P",
+      "yes",
+      "yes",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An agronomy trial has sown five crops across four soils: 5 crops against four soils, part of the grid confirmed.",
+    "caption": "An agronomy trial has sown five crops across four soils."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "R1",
-      "R2",
-      "R3",
-      "R4",
-      "R5"
-     ],
-     "series": [
-      {
-       "name": "Passengers",
-       "values": [
-        4200,
-        2800,
-        6100,
-        1900,
-        3400
-       ]
-      },
-      {
-       "name": "Vehicles",
-       "values": [
-        860,
-        540,
-        1240,
-        410,
-        720
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Passengers and Vehicles",
-     "rows": [
-      [
-       "R1",
-       4200,
-       860
-      ],
-      [
-       "R2",
-       2800,
-       540
-      ],
-      [
-       "R3",
-       6100,
-       1240
-      ],
-      [
-       "R4",
-       1900,
-       410
-      ],
-      [
-       "R5",
-       3400,
-       720
-      ]
-     ],
-     "alt": "Passengers against Vehicles, route by routes, as bars.",
-     "caption": "Passengers and Vehicles for each route."
-    }
-   }
-  ]
+   "caption": "An agronomy trial has sown five crops across four soils."
+  }
  },
  "di18-07-q14": {
   "id": "di18-07-q14",
@@ -16648,142 +15441,75 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What percentage of the total Passengers recorded across all 5 routes did R3 account for? (Give one decimal place.)",
+  "prompt": "Soil S2 can support",
   "options": [
-   "66.8%",
-   "10.3%",
-   "33.2%",
-   "81.3%"
+   "K, N and P",
+   "K, M and P",
+   "K, M and N",
+   "M and P"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: The base is the column total, not the row total. R3 contributed 6100 out of 18400.\nStep-by-Step Solution: 6100 divides by 18400, giving 33.2%.\nExam Trap: Dividing by the row total of R3 (7500) answers a different question.",
-  "shortcut": "Divide the single cell by the column total, once.",
-  "trap": "Dividing by the row total of R3 (7500) answers a different question.",
-  "passage": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month.\n\nRoute | Trips | Passengers | Vehicles | Revenue\nR1 | 14 | 4200 | 860 | 96\nR2 | 10 | 2800 | 540 | 62\nR3 | 18 | 6100 | 1240 | 142\nR4 | 8 | 1900 | 410 | 41\nR5 | 12 | 3400 | 720 | 78",
+  "answer": 3,
+  "explanation": "Key Concept: A column of a constraint grid is the set of crops the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that P grows in S2.\n2. Each soil can support at least one and at most two of the crops, and S2 ends up with two of them.\n3. So S2 can support M and P.\n\nExam Trap: Stopping at the confirmed cells leaves out a crop that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a crop that no printed cell mentions.",
+  "passage": "An agronomy trial has sown five crops across four soils. The table below reports which crop was found to grow in which soil. Some cells the trial has confirmed; the rest it has not disclosed.\n\nCrop | S1 | S2 | S3 | S4\nK | - | - | - | -\nL | yes | - | - | -\nM | - | - | - | -\nN | - | - | yes | -\nP | yes | yes | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the crops grows in at least one and at most two of the soils.\n- Each of the soils can support at least one and at most two of the crops.\n- Any soil that K grows in is one that L grows in as well.\n- No soil can support both M and N.",
   "tags": [
    "Data Interpretation",
-   "PERCENT",
-   "device:share_of_column"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Route",
-      "Trips",
-      "Passengers",
-      "Vehicles",
-      "Revenue"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "S1",
+     "S2",
+     "S3",
+     "S4"
+    ],
+    "rows": [
+     [
+      "K",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "R1",
-       "14",
-       "4200",
-       "860",
-       "96"
-      ],
-      [
-       "R2",
-       "10",
-       "2800",
-       "540",
-       "62"
-      ],
-      [
-       "R3",
-       "18",
-       "6100",
-       "1240",
-       "142"
-      ],
-      [
-       "R4",
-       "8",
-       "1900",
-       "410",
-       "41"
-      ],
-      [
-       "R5",
-       "12",
-       "3400",
-       "720",
-       "78"
-      ]
+     [
+      "L",
+      "yes",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
-     "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
-    },
-    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+     [
+      "M",
+      "-",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "N",
+      "-",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "P",
+      "yes",
+      "yes",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An agronomy trial has sown five crops across four soils: 5 crops against four soils, part of the grid confirmed.",
+    "caption": "An agronomy trial has sown five crops across four soils."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "R1",
-      "R2",
-      "R3",
-      "R4",
-      "R5"
-     ],
-     "series": [
-      {
-       "name": "Passengers",
-       "values": [
-        4200,
-        2800,
-        6100,
-        1900,
-        3400
-       ]
-      },
-      {
-       "name": "Vehicles",
-       "values": [
-        860,
-        540,
-        1240,
-        410,
-        720
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Passengers and Vehicles",
-     "rows": [
-      [
-       "R1",
-       4200,
-       860
-      ],
-      [
-       "R2",
-       2800,
-       540
-      ],
-      [
-       "R3",
-       6100,
-       1240
-      ],
-      [
-       "R4",
-       1900,
-       410
-      ],
-      [
-       "R5",
-       3400,
-       720
-      ]
-     ],
-     "alt": "Passengers against Vehicles, route by routes, as bars.",
-     "caption": "Passengers and Vehicles for each route."
-    }
-   }
-  ]
+   "caption": "An agronomy trial has sown five crops across four soils."
+  }
  },
  "di18-07-q15": {
   "id": "di18-07-q15",
@@ -16791,142 +15517,75 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "The ratio of the total Trips to the total Passengers across all rows is closest to",
+  "prompt": "Crop L grows in",
   "options": [
-   "0.00",
-   "296.77",
-   "1.00",
-   "0.01"
+   "Only S3",
+   "S1 and S4",
+   "S2 and S4",
+   "Only S2"
   ],
-  "answer": 0,
-  "explanation": "Key Concept: Both sides of a ratio are totals of their own column, not one cell each.\nStep-by-Step Solution: Trips totals 62 and Passengers totals 18400, so the ratio is 0.00.\nExam Trap: Inverting the ratio is offered, so the direction has to be read from the wording.",
-  "shortcut": "Total each column, then divide once.",
-  "trap": "Inverting the ratio is offered, so the direction has to be read from the wording.",
-  "passage": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month.\n\nRoute | Trips | Passengers | Vehicles | Revenue\nR1 | 14 | 4200 | 860 | 96\nR2 | 10 | 2800 | 540 | 62\nR3 | 18 | 6100 | 1240 | 142\nR4 | 8 | 1900 | 410 | 41\nR5 | 12 | 3400 | 720 | 78",
+  "answer": 1,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why crop can look possible on one more soil and not be.\nStep-by-Step Solution:\n1. The grid confirms that L grows in S1.\n2. It does not reach S2 or S3: each of the crops is capped at two of the soils, and the other rules already fix L at S1 and S4.\n3. So L grows in S1 and S4.\n\nExam Trap: The per-crop cap is what closes this row, so a further soil only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-crop cap is what closes this row, so a further soil only looks possible until the implications are applied.",
+  "passage": "An agronomy trial has sown five crops across four soils. The table below reports which crop was found to grow in which soil. Some cells the trial has confirmed; the rest it has not disclosed.\n\nCrop | S1 | S2 | S3 | S4\nK | - | - | - | -\nL | yes | - | - | -\nM | - | - | - | -\nN | - | - | yes | -\nP | yes | yes | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the crops grows in at least one and at most two of the soils.\n- Each of the soils can support at least one and at most two of the crops.\n- Any soil that K grows in is one that L grows in as well.\n- No soil can support both M and N.",
   "tags": [
    "Data Interpretation",
-   "RATIO",
-   "device:ratio_of_totals"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Route",
-      "Trips",
-      "Passengers",
-      "Vehicles",
-      "Revenue"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "S1",
+     "S2",
+     "S3",
+     "S4"
+    ],
+    "rows": [
+     [
+      "K",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "R1",
-       "14",
-       "4200",
-       "860",
-       "96"
-      ],
-      [
-       "R2",
-       "10",
-       "2800",
-       "540",
-       "62"
-      ],
-      [
-       "R3",
-       "18",
-       "6100",
-       "1240",
-       "142"
-      ],
-      [
-       "R4",
-       "8",
-       "1900",
-       "410",
-       "41"
-      ],
-      [
-       "R5",
-       "12",
-       "3400",
-       "720",
-       "78"
-      ]
+     [
+      "L",
+      "yes",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
-     "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
-    },
-    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+     [
+      "M",
+      "-",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "N",
+      "-",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "P",
+      "yes",
+      "yes",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An agronomy trial has sown five crops across four soils: 5 crops against four soils, part of the grid confirmed.",
+    "caption": "An agronomy trial has sown five crops across four soils."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "R1",
-      "R2",
-      "R3",
-      "R4",
-      "R5"
-     ],
-     "series": [
-      {
-       "name": "Passengers",
-       "values": [
-        4200,
-        2800,
-        6100,
-        1900,
-        3400
-       ]
-      },
-      {
-       "name": "Vehicles",
-       "values": [
-        860,
-        540,
-        1240,
-        410,
-        720
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Passengers and Vehicles",
-     "rows": [
-      [
-       "R1",
-       4200,
-       860
-      ],
-      [
-       "R2",
-       2800,
-       540
-      ],
-      [
-       "R3",
-       6100,
-       1240
-      ],
-      [
-       "R4",
-       1900,
-       410
-      ],
-      [
-       "R5",
-       3400,
-       720
-      ]
-     ],
-     "alt": "Passengers against Vehicles, route by routes, as bars.",
-     "caption": "Passengers and Vehicles for each route."
-    }
-   }
-  ]
+   "caption": "An agronomy trial has sown five crops across four soils."
+  }
  },
  "di18-07-q16": {
   "id": "di18-07-q16",
@@ -16934,142 +15593,75 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What is the Vehicles recorded for R2?",
+  "prompt": "Crop P grows in",
   "options": [
-   "62",
-   "540",
-   "10",
-   "2800"
+   "Only S4",
+   "S2 and S3",
+   "S1 and S3",
+   "S1 and S2"
   ],
-  "answer": 1,
-  "explanation": "Key Concept: One named cell, read on the intersection of its row and its column.\nStep-by-Step Solution: Vehicles is on row R2 and column Vehicles, and the grid reads 540 there.\nExam Trap: The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "shortcut": "Find the row label, then the column heading, then the cell.",
-  "trap": "The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "passage": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month.\n\nRoute | Trips | Passengers | Vehicles | Revenue\nR1 | 14 | 4200 | 860 | 96\nR2 | 10 | 2800 | 540 | 62\nR3 | 18 | 6100 | 1240 | 142\nR4 | 8 | 1900 | 410 | 41\nR5 | 12 | 3400 | 720 | 78",
+  "answer": 3,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why crop can look possible on one more soil and not be.\nStep-by-Step Solution:\n1. The grid confirms that P grows in S1 and S2.\n2. It does not reach S3 or S4: the grid already confirms the full complement of P, and each of the crops is capped at two of the soils.\n3. So P grows in S1 and S2.\n\nExam Trap: The per-crop cap is what closes this row, so a further soil only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-crop cap is what closes this row, so a further soil only looks possible until the implications are applied.",
+  "passage": "An agronomy trial has sown five crops across four soils. The table below reports which crop was found to grow in which soil. Some cells the trial has confirmed; the rest it has not disclosed.\n\nCrop | S1 | S2 | S3 | S4\nK | - | - | - | -\nL | yes | - | - | -\nM | - | - | - | -\nN | - | - | yes | -\nP | yes | yes | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the crops grows in at least one and at most two of the soils.\n- Each of the soils can support at least one and at most two of the crops.\n- Any soil that K grows in is one that L grows in as well.\n- No soil can support both M and N.",
   "tags": [
    "Data Interpretation",
-   "READ",
-   "device:read_cell"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Route",
-      "Trips",
-      "Passengers",
-      "Vehicles",
-      "Revenue"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "S1",
+     "S2",
+     "S3",
+     "S4"
+    ],
+    "rows": [
+     [
+      "K",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "R1",
-       "14",
-       "4200",
-       "860",
-       "96"
-      ],
-      [
-       "R2",
-       "10",
-       "2800",
-       "540",
-       "62"
-      ],
-      [
-       "R3",
-       "18",
-       "6100",
-       "1240",
-       "142"
-      ],
-      [
-       "R4",
-       "8",
-       "1900",
-       "410",
-       "41"
-      ],
-      [
-       "R5",
-       "12",
-       "3400",
-       "720",
-       "78"
-      ]
+     [
+      "L",
+      "yes",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
-     "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
-    },
-    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+     [
+      "M",
+      "-",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "N",
+      "-",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "P",
+      "yes",
+      "yes",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An agronomy trial has sown five crops across four soils: 5 crops against four soils, part of the grid confirmed.",
+    "caption": "An agronomy trial has sown five crops across four soils."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "R1",
-      "R2",
-      "R3",
-      "R4",
-      "R5"
-     ],
-     "series": [
-      {
-       "name": "Passengers",
-       "values": [
-        4200,
-        2800,
-        6100,
-        1900,
-        3400
-       ]
-      },
-      {
-       "name": "Vehicles",
-       "values": [
-        860,
-        540,
-        1240,
-        410,
-        720
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Passengers and Vehicles",
-     "rows": [
-      [
-       "R1",
-       4200,
-       860
-      ],
-      [
-       "R2",
-       2800,
-       540
-      ],
-      [
-       "R3",
-       6100,
-       1240
-      ],
-      [
-       "R4",
-       1900,
-       410
-      ],
-      [
-       "R5",
-       3400,
-       720
-      ]
-     ],
-     "alt": "Passengers against Vehicles, route by routes, as bars.",
-     "caption": "Passengers and Vehicles for each route."
-    }
-   }
-  ]
+   "caption": "An agronomy trial has sown five crops across four soils."
+  }
  },
  "di18-07-q17": {
   "id": "di18-07-q17",
@@ -17077,142 +15669,75 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "By what percentage did Trips rise from R2 to R3?",
+  "prompt": "The soils that can support two of these five crops is (are)",
   "options": [
-   "50.0%",
-   "85.0%",
-   "75.0%",
-   "80.0%"
+   "Only S4",
+   "S3 and S4",
+   "S1, S2 and S4",
+   "S2 and S3"
   ],
-  "answer": 3,
-  "explanation": "Key Concept: A percentage change divides the difference by the *earlier* value, not by the later one and not by the row total.\nStep-by-Step Solution: R2 reads 10 and R3 reads 18, a rise of 8, which is 80.0% of 10.\nExam Trap: Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "shortcut": "Difference over the earlier figure, once.",
-  "trap": "Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "passage": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month.\n\nRoute | Trips | Passengers | Vehicles | Revenue\nR1 | 14 | 4200 | 860 | 96\nR2 | 10 | 2800 | 540 | 62\nR3 | 18 | 6100 | 1240 | 142\nR4 | 8 | 1900 | 410 | 41\nR5 | 12 | 3400 | 720 | 78",
+  "answer": 2,
+  "explanation": "Key Concept: A count over a soil has to be taken on the completed grid. The printed cells alone give a partial count, and the soil with the most \"yes\" marks need not be the one with the most crops.\nStep-by-Step Solution:\n1. Reading the completed grid: S1 is held by two crops; S2 is held by two crops; S3 is held by one crops; S4 is held by two crops.\n2. The largest is two, held by S1, S2 and S4.\n\nExam Trap: Counting only the confirmed cells picks the soil with the most \"yes\" marks, which is not the soil with the most crops.",
+  "shortcut": "Count every column before comparing. The tempting answer is the column with the most confirmed cells, which is not the same thing as the column with the most drugs.",
+  "trap": "Counting only the confirmed cells picks the soil with the most \"yes\" marks, which is not the soil with the most crops.",
+  "passage": "An agronomy trial has sown five crops across four soils. The table below reports which crop was found to grow in which soil. Some cells the trial has confirmed; the rest it has not disclosed.\n\nCrop | S1 | S2 | S3 | S4\nK | - | - | - | -\nL | yes | - | - | -\nM | - | - | - | -\nN | - | - | yes | -\nP | yes | yes | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the crops grows in at least one and at most two of the soils.\n- Each of the soils can support at least one and at most two of the crops.\n- Any soil that K grows in is one that L grows in as well.\n- No soil can support both M and N.",
   "tags": [
    "Data Interpretation",
-   "CHANGE",
-   "device:period_change"
+   "Constraint grid",
+   "device:matrix_argmax"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Route",
-      "Trips",
-      "Passengers",
-      "Vehicles",
-      "Revenue"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "S1",
+     "S2",
+     "S3",
+     "S4"
+    ],
+    "rows": [
+     [
+      "K",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "R1",
-       "14",
-       "4200",
-       "860",
-       "96"
-      ],
-      [
-       "R2",
-       "10",
-       "2800",
-       "540",
-       "62"
-      ],
-      [
-       "R3",
-       "18",
-       "6100",
-       "1240",
-       "142"
-      ],
-      [
-       "R4",
-       "8",
-       "1900",
-       "410",
-       "41"
-      ],
-      [
-       "R5",
-       "12",
-       "3400",
-       "720",
-       "78"
-      ]
+     [
+      "L",
+      "yes",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
-     "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
-    },
-    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+     [
+      "M",
+      "-",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "N",
+      "-",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "P",
+      "yes",
+      "yes",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An agronomy trial has sown five crops across four soils: 5 crops against four soils, part of the grid confirmed.",
+    "caption": "An agronomy trial has sown five crops across four soils."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "R1",
-      "R2",
-      "R3",
-      "R4",
-      "R5"
-     ],
-     "series": [
-      {
-       "name": "Passengers",
-       "values": [
-        4200,
-        2800,
-        6100,
-        1900,
-        3400
-       ]
-      },
-      {
-       "name": "Vehicles",
-       "values": [
-        860,
-        540,
-        1240,
-        410,
-        720
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Passengers and Vehicles",
-     "rows": [
-      [
-       "R1",
-       4200,
-       860
-      ],
-      [
-       "R2",
-       2800,
-       540
-      ],
-      [
-       "R3",
-       6100,
-       1240
-      ],
-      [
-       "R4",
-       1900,
-       410
-      ],
-      [
-       "R5",
-       3400,
-       720
-      ]
-     ],
-     "alt": "Passengers against Vehicles, route by routes, as bars.",
-     "caption": "Passengers and Vehicles for each route."
-    }
-   }
-  ]
+   "caption": "An agronomy trial has sown five crops across four soils."
+  }
  },
  "di18-07-q18": {
   "id": "di18-07-q18",
@@ -17220,142 +15745,75 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "Which Route had the highest Revenue?",
+  "prompt": "Soil S4 can support",
   "options": [
-   "R5",
-   "R1",
-   "R3",
-   "R4"
+   "L, M and P",
+   "K, L and N",
+   "K and L",
+   "L and M"
   ],
   "answer": 2,
-  "explanation": "Key Concept: The whole column has to be compared; the answer is the row at one end of the order, not the row with the largest total.\nStep-by-Step Solution: R3 reads 142 and R4 reads 41, so the highest is R3.\nExam Trap: Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "shortcut": "Scan the one column and take its end.",
-  "trap": "Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "passage": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month.\n\nRoute | Trips | Passengers | Vehicles | Revenue\nR1 | 14 | 4200 | 860 | 96\nR2 | 10 | 2800 | 540 | 62\nR3 | 18 | 6100 | 1240 | 142\nR4 | 8 | 1900 | 410 | 41\nR5 | 12 | 3400 | 720 | 78",
+  "explanation": "Key Concept: A column of a constraint grid is the set of crops the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. Each soil can support at least one and at most two of the crops, and S4 ends up with two of them.\n2. So S4 can support K and L.\n\nExam Trap: Stopping at the confirmed cells leaves out a crop that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a crop that no printed cell mentions.",
+  "passage": "An agronomy trial has sown five crops across four soils. The table below reports which crop was found to grow in which soil. Some cells the trial has confirmed; the rest it has not disclosed.\n\nCrop | S1 | S2 | S3 | S4\nK | - | - | - | -\nL | yes | - | - | -\nM | - | - | - | -\nN | - | - | yes | -\nP | yes | yes | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the crops grows in at least one and at most two of the soils.\n- Each of the soils can support at least one and at most two of the crops.\n- Any soil that K grows in is one that L grows in as well.\n- No soil can support both M and N.",
   "tags": [
    "Data Interpretation",
-   "EXTREME",
-   "device:extreme_row"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Route",
-      "Trips",
-      "Passengers",
-      "Vehicles",
-      "Revenue"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "S1",
+     "S2",
+     "S3",
+     "S4"
+    ],
+    "rows": [
+     [
+      "K",
+      "-",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "R1",
-       "14",
-       "4200",
-       "860",
-       "96"
-      ],
-      [
-       "R2",
-       "10",
-       "2800",
-       "540",
-       "62"
-      ],
-      [
-       "R3",
-       "18",
-       "6100",
-       "1240",
-       "142"
-      ],
-      [
-       "R4",
-       "8",
-       "1900",
-       "410",
-       "41"
-      ],
-      [
-       "R5",
-       "12",
-       "3400",
-       "720",
-       "78"
-      ]
+     [
+      "L",
+      "yes",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
-     "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
-    },
-    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+     [
+      "M",
+      "-",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "N",
+      "-",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "P",
+      "yes",
+      "yes",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "An agronomy trial has sown five crops across four soils: 5 crops against four soils, part of the grid confirmed.",
+    "caption": "An agronomy trial has sown five crops across four soils."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "R1",
-      "R2",
-      "R3",
-      "R4",
-      "R5"
-     ],
-     "series": [
-      {
-       "name": "Passengers",
-       "values": [
-        4200,
-        2800,
-        6100,
-        1900,
-        3400
-       ]
-      },
-      {
-       "name": "Vehicles",
-       "values": [
-        860,
-        540,
-        1240,
-        410,
-        720
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Passengers and Vehicles",
-     "rows": [
-      [
-       "R1",
-       4200,
-       860
-      ],
-      [
-       "R2",
-       2800,
-       540
-      ],
-      [
-       "R3",
-       6100,
-       1240
-      ],
-      [
-       "R4",
-       1900,
-       410
-      ],
-      [
-       "R5",
-       3400,
-       720
-      ]
-     ],
-     "alt": "Passengers against Vehicles, route by routes, as bars.",
-     "caption": "Passengers and Vehicles for each route."
-    }
-   }
-  ]
+   "caption": "An agronomy trial has sown five crops across four soils."
+  }
  },
  "di18-08-q01": {
   "id": "di18-08-q01",
@@ -21377,157 +19835,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What percentage of the total Attrition recorded across all 6 companies did Flip The Cart account for? (Give one decimal place.)",
+  "prompt": "Port Panaji can be served by",
   "options": [
-   "16.1%",
-   "21.0%",
-   "1.2%",
-   "79.0%"
+   "M1, M2 and M3",
+   "M2 and M4",
+   "M4 and M5",
+   "M2 and M5"
   ],
-  "answer": 1,
-  "explanation": "Key Concept: The base is the column total, not the row total. Flip The Cart contributed 26 out of 124.\nStep-by-Step Solution: 26 divides by 124, giving 21.0%.\nExam Trap: Dividing by the row total of Flip The Cart (2086) answers a different question.",
-  "shortcut": "Divide the single cell by the column total, once.",
-  "trap": "Dividing by the row total of Flip The Cart (2086) answers a different question.",
-  "passage": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year.\n\nCompany | Opening | Joiners | Resignations | Attrition\nAlan Sorry | 3000 | 640 | 410 | 14\nPeptin | 2400 | 380 | 520 | 22\nDaikun | 1800 | 410 | 250 | 11\nFlip The Cart | 1200 | 560 | 300 | 26\nFedUp | 900 | 210 | 180 | 20\nKingfudger | 600 | 180 | 240 | 31",
+  "answer": 0,
+  "explanation": "Key Concept: A column of a constraint grid is the set of vessels the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that M3 calls at Panaji.\n2. Each port can be served by at least two and at most three of the vessels, and Panaji ends up with three of them.\n3. So Panaji can be served by M1, M2 and M3.\n\nExam Trap: Stopping at the confirmed cells leaves out a vessel that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a vessel that no printed cell mentions.",
+  "passage": "A shipping line runs five vessels and calls them at three ports. The table below reports which vessel calls at which port. Some cells the line has confirmed; the rest it has not disclosed.\n\nVessel | Kochi | Panaji | Tuticorin\nM1 | - | - | -\nM2 | - | - | -\nM3 | - | yes | yes\nM4 | yes | - | yes\nM5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the vessels calls at at least one and at most two of the ports.\n- Each of the ports can be served by at least two and at most three of the vessels.\n- Any port that M1 calls at is one that M2 calls at as well.\n- Any port that M4 calls at is one that M5 calls at as well.\n- No port can be served by both M2 and M5.",
   "tags": [
    "Data Interpretation",
-   "PERCENT",
-   "device:share_of_column"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Company",
-      "Opening",
-      "Joiners",
-      "Resignations",
-      "Attrition"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Vessel",
+     "Kochi",
+     "Panaji",
+     "Tuticorin"
+    ],
+    "rows": [
+     [
+      "M1",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "Alan Sorry",
-       "3000",
-       "640",
-       "410",
-       "14"
-      ],
-      [
-       "Peptin",
-       "2400",
-       "380",
-       "520",
-       "22"
-      ],
-      [
-       "Daikun",
-       "1800",
-       "410",
-       "250",
-       "11"
-      ],
-      [
-       "Flip The Cart",
-       "1200",
-       "560",
-       "300",
-       "26"
-      ],
-      [
-       "FedUp",
-       "900",
-       "210",
-       "180",
-       "20"
-      ],
-      [
-       "Kingfudger",
-       "600",
-       "180",
-       "240",
-       "31"
-      ]
+     [
+      "M2",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
-     "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
-    },
-    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+     [
+      "M3",
+      "-",
+      "yes",
+      "yes"
+     ],
+     [
+      "M4",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "M5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A shipping line runs five vessels and calls them at three ports: 5 vessels against three ports, part of the grid confirmed.",
+    "caption": "A shipping line runs five vessels and calls them at three ports."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Alan Sorry",
-      "Peptin",
-      "Daikun",
-      "Flip The Cart",
-      "FedUp",
-      "Kingfudger"
-     ],
-     "series": [
-      {
-       "name": "Opening",
-       "values": [
-        3000,
-        2400,
-        1800,
-        1200,
-        900,
-        600
-       ]
-      },
-      {
-       "name": "Joiners",
-       "values": [
-        640,
-        380,
-        410,
-        560,
-        210,
-        180
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Opening and Joiners",
-     "rows": [
-      [
-       "Alan Sorry",
-       3000,
-       640
-      ],
-      [
-       "Peptin",
-       2400,
-       380
-      ],
-      [
-       "Daikun",
-       1800,
-       410
-      ],
-      [
-       "Flip The Cart",
-       1200,
-       560
-      ],
-      [
-       "FedUp",
-       900,
-       210
-      ],
-      [
-       "Kingfudger",
-       600,
-       180
-      ]
-     ],
-     "alt": "Opening against Joiners, company by companies, as bars.",
-     "caption": "Opening and Joiners for each company."
-    }
-   }
-  ]
+   "caption": "A shipping line runs five vessels and calls them at three ports."
+  }
  },
  "di18-09-q14": {
   "id": "di18-09-q14",
@@ -21535,157 +19905,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "By what percentage did Resignations rise from FedUp to Kingfudger?",
+  "prompt": "Port Tuticorin can be served by",
   "options": [
-   "26.8%",
-   "38.3%",
-   "33.3%",
-   "20.0%"
+   "M3, M4 and M5",
+   "M1 and M3",
+   "M2, M4 and M5",
+   "M3 and M4"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: A percentage change divides the difference by the *earlier* value, not by the later one and not by the row total.\nStep-by-Step Solution: FedUp reads 180 and Kingfudger reads 240, a rise of 60, which is 33.3% of 180.\nExam Trap: Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "shortcut": "Difference over the earlier figure, once.",
-  "trap": "Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "passage": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year.\n\nCompany | Opening | Joiners | Resignations | Attrition\nAlan Sorry | 3000 | 640 | 410 | 14\nPeptin | 2400 | 380 | 520 | 22\nDaikun | 1800 | 410 | 250 | 11\nFlip The Cart | 1200 | 560 | 300 | 26\nFedUp | 900 | 210 | 180 | 20\nKingfudger | 600 | 180 | 240 | 31",
+  "answer": 0,
+  "explanation": "Key Concept: A column of a constraint grid is the set of vessels the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that Tuticorin can be served by M3 and M4.\n2. Each port can be served by at least two and at most three of the vessels, and Tuticorin ends up with three of them.\n3. So Tuticorin can be served by M3, M4 and M5.\n\nExam Trap: Stopping at the confirmed cells leaves out a vessel that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a vessel that no printed cell mentions.",
+  "passage": "A shipping line runs five vessels and calls them at three ports. The table below reports which vessel calls at which port. Some cells the line has confirmed; the rest it has not disclosed.\n\nVessel | Kochi | Panaji | Tuticorin\nM1 | - | - | -\nM2 | - | - | -\nM3 | - | yes | yes\nM4 | yes | - | yes\nM5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the vessels calls at at least one and at most two of the ports.\n- Each of the ports can be served by at least two and at most three of the vessels.\n- Any port that M1 calls at is one that M2 calls at as well.\n- Any port that M4 calls at is one that M5 calls at as well.\n- No port can be served by both M2 and M5.",
   "tags": [
    "Data Interpretation",
-   "CHANGE",
-   "device:period_change"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Company",
-      "Opening",
-      "Joiners",
-      "Resignations",
-      "Attrition"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Vessel",
+     "Kochi",
+     "Panaji",
+     "Tuticorin"
+    ],
+    "rows": [
+     [
+      "M1",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "Alan Sorry",
-       "3000",
-       "640",
-       "410",
-       "14"
-      ],
-      [
-       "Peptin",
-       "2400",
-       "380",
-       "520",
-       "22"
-      ],
-      [
-       "Daikun",
-       "1800",
-       "410",
-       "250",
-       "11"
-      ],
-      [
-       "Flip The Cart",
-       "1200",
-       "560",
-       "300",
-       "26"
-      ],
-      [
-       "FedUp",
-       "900",
-       "210",
-       "180",
-       "20"
-      ],
-      [
-       "Kingfudger",
-       "600",
-       "180",
-       "240",
-       "31"
-      ]
+     [
+      "M2",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
-     "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
-    },
-    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+     [
+      "M3",
+      "-",
+      "yes",
+      "yes"
+     ],
+     [
+      "M4",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "M5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A shipping line runs five vessels and calls them at three ports: 5 vessels against three ports, part of the grid confirmed.",
+    "caption": "A shipping line runs five vessels and calls them at three ports."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Alan Sorry",
-      "Peptin",
-      "Daikun",
-      "Flip The Cart",
-      "FedUp",
-      "Kingfudger"
-     ],
-     "series": [
-      {
-       "name": "Opening",
-       "values": [
-        3000,
-        2400,
-        1800,
-        1200,
-        900,
-        600
-       ]
-      },
-      {
-       "name": "Joiners",
-       "values": [
-        640,
-        380,
-        410,
-        560,
-        210,
-        180
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Opening and Joiners",
-     "rows": [
-      [
-       "Alan Sorry",
-       3000,
-       640
-      ],
-      [
-       "Peptin",
-       2400,
-       380
-      ],
-      [
-       "Daikun",
-       1800,
-       410
-      ],
-      [
-       "Flip The Cart",
-       1200,
-       560
-      ],
-      [
-       "FedUp",
-       900,
-       210
-      ],
-      [
-       "Kingfudger",
-       600,
-       180
-      ]
-     ],
-     "alt": "Opening against Joiners, company by companies, as bars.",
-     "caption": "Opening and Joiners for each company."
-    }
-   }
-  ]
+   "caption": "A shipping line runs five vessels and calls them at three ports."
+  }
  },
  "di18-09-q15": {
   "id": "di18-09-q15",
@@ -21693,157 +19975,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "By how many staff did Kingfudger exceed FedUp in Resignations?",
+  "prompt": "Vessel M3 calls at",
   "options": [
-   "48",
-   "72",
-   "56",
-   "60"
+   "Only Tuticorin",
+   "Only Panaji",
+   "Only Kochi",
+   "Panaji and Tuticorin"
   ],
   "answer": 3,
-  "explanation": "Key Concept: Two cells from the same column; the row heading chooses each one.\nStep-by-Step Solution: Kingfudger reads 240 and FedUp reads 180 in Resignations, so the gap is 60.\nExam Trap: Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "shortcut": "Subtract the two printed cells; nothing has to be converted first.",
-  "trap": "Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "passage": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year.\n\nCompany | Opening | Joiners | Resignations | Attrition\nAlan Sorry | 3000 | 640 | 410 | 14\nPeptin | 2400 | 380 | 520 | 22\nDaikun | 1800 | 410 | 250 | 11\nFlip The Cart | 1200 | 560 | 300 | 26\nFedUp | 900 | 210 | 180 | 20\nKingfudger | 600 | 180 | 240 | 31",
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why vessel can look possible on one more port and not be.\nStep-by-Step Solution:\n1. The grid confirms that M3 calls at Panaji and Tuticorin.\n2. It does not reach Kochi: the grid already confirms the full complement of M3, and each of the vessels is capped at two of the ports.\n3. So M3 calls at Panaji and Tuticorin.\n\nExam Trap: The per-vessel cap is what closes this row, so a further port only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-vessel cap is what closes this row, so a further port only looks possible until the implications are applied.",
+  "passage": "A shipping line runs five vessels and calls them at three ports. The table below reports which vessel calls at which port. Some cells the line has confirmed; the rest it has not disclosed.\n\nVessel | Kochi | Panaji | Tuticorin\nM1 | - | - | -\nM2 | - | - | -\nM3 | - | yes | yes\nM4 | yes | - | yes\nM5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the vessels calls at at least one and at most two of the ports.\n- Each of the ports can be served by at least two and at most three of the vessels.\n- Any port that M1 calls at is one that M2 calls at as well.\n- Any port that M4 calls at is one that M5 calls at as well.\n- No port can be served by both M2 and M5.",
   "tags": [
    "Data Interpretation",
-   "DIFF",
-   "device:row_gap"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Company",
-      "Opening",
-      "Joiners",
-      "Resignations",
-      "Attrition"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Vessel",
+     "Kochi",
+     "Panaji",
+     "Tuticorin"
+    ],
+    "rows": [
+     [
+      "M1",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "Alan Sorry",
-       "3000",
-       "640",
-       "410",
-       "14"
-      ],
-      [
-       "Peptin",
-       "2400",
-       "380",
-       "520",
-       "22"
-      ],
-      [
-       "Daikun",
-       "1800",
-       "410",
-       "250",
-       "11"
-      ],
-      [
-       "Flip The Cart",
-       "1200",
-       "560",
-       "300",
-       "26"
-      ],
-      [
-       "FedUp",
-       "900",
-       "210",
-       "180",
-       "20"
-      ],
-      [
-       "Kingfudger",
-       "600",
-       "180",
-       "240",
-       "31"
-      ]
+     [
+      "M2",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
-     "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
-    },
-    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+     [
+      "M3",
+      "-",
+      "yes",
+      "yes"
+     ],
+     [
+      "M4",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "M5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A shipping line runs five vessels and calls them at three ports: 5 vessels against three ports, part of the grid confirmed.",
+    "caption": "A shipping line runs five vessels and calls them at three ports."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Alan Sorry",
-      "Peptin",
-      "Daikun",
-      "Flip The Cart",
-      "FedUp",
-      "Kingfudger"
-     ],
-     "series": [
-      {
-       "name": "Opening",
-       "values": [
-        3000,
-        2400,
-        1800,
-        1200,
-        900,
-        600
-       ]
-      },
-      {
-       "name": "Joiners",
-       "values": [
-        640,
-        380,
-        410,
-        560,
-        210,
-        180
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Opening and Joiners",
-     "rows": [
-      [
-       "Alan Sorry",
-       3000,
-       640
-      ],
-      [
-       "Peptin",
-       2400,
-       380
-      ],
-      [
-       "Daikun",
-       1800,
-       410
-      ],
-      [
-       "Flip The Cart",
-       1200,
-       560
-      ],
-      [
-       "FedUp",
-       900,
-       210
-      ],
-      [
-       "Kingfudger",
-       600,
-       180
-      ]
-     ],
-     "alt": "Opening against Joiners, company by companies, as bars.",
-     "caption": "Opening and Joiners for each company."
-    }
-   }
-  ]
+   "caption": "A shipping line runs five vessels and calls them at three ports."
+  }
  },
  "di18-09-q16": {
   "id": "di18-09-q16",
@@ -21851,157 +20045,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "The ratio of the total Opening to the total Joiners across all rows is closest to",
+  "prompt": "Vessel M4 calls at",
   "options": [
-   "4.16",
-   "0.24",
-   "5.16",
-   "8.32"
+   "Only Tuticorin",
+   "Kochi and Tuticorin",
+   "Kochi and Panaji",
+   "Kochi, Panaji and Tuticorin"
   ],
-  "answer": 0,
-  "explanation": "Key Concept: Both sides of a ratio are totals of their own column, not one cell each.\nStep-by-Step Solution: Opening totals 9900 and Joiners totals 2380, so the ratio is 4.16.\nExam Trap: Inverting the ratio is offered, so the direction has to be read from the wording.",
-  "shortcut": "Total each column, then divide once.",
-  "trap": "Inverting the ratio is offered, so the direction has to be read from the wording.",
-  "passage": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year.\n\nCompany | Opening | Joiners | Resignations | Attrition\nAlan Sorry | 3000 | 640 | 410 | 14\nPeptin | 2400 | 380 | 520 | 22\nDaikun | 1800 | 410 | 250 | 11\nFlip The Cart | 1200 | 560 | 300 | 26\nFedUp | 900 | 210 | 180 | 20\nKingfudger | 600 | 180 | 240 | 31",
+  "answer": 1,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why vessel can look possible on one more port and not be.\nStep-by-Step Solution:\n1. The grid confirms that M4 calls at Kochi and Tuticorin.\n2. It does not reach Panaji: the grid already confirms the full complement of M4, and each of the vessels is capped at two of the ports.\n3. So M4 calls at Kochi and Tuticorin.\n\nExam Trap: The per-vessel cap is what closes this row, so a further port only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-vessel cap is what closes this row, so a further port only looks possible until the implications are applied.",
+  "passage": "A shipping line runs five vessels and calls them at three ports. The table below reports which vessel calls at which port. Some cells the line has confirmed; the rest it has not disclosed.\n\nVessel | Kochi | Panaji | Tuticorin\nM1 | - | - | -\nM2 | - | - | -\nM3 | - | yes | yes\nM4 | yes | - | yes\nM5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the vessels calls at at least one and at most two of the ports.\n- Each of the ports can be served by at least two and at most three of the vessels.\n- Any port that M1 calls at is one that M2 calls at as well.\n- Any port that M4 calls at is one that M5 calls at as well.\n- No port can be served by both M2 and M5.",
   "tags": [
    "Data Interpretation",
-   "RATIO",
-   "device:ratio_of_totals"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Company",
-      "Opening",
-      "Joiners",
-      "Resignations",
-      "Attrition"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Vessel",
+     "Kochi",
+     "Panaji",
+     "Tuticorin"
+    ],
+    "rows": [
+     [
+      "M1",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "Alan Sorry",
-       "3000",
-       "640",
-       "410",
-       "14"
-      ],
-      [
-       "Peptin",
-       "2400",
-       "380",
-       "520",
-       "22"
-      ],
-      [
-       "Daikun",
-       "1800",
-       "410",
-       "250",
-       "11"
-      ],
-      [
-       "Flip The Cart",
-       "1200",
-       "560",
-       "300",
-       "26"
-      ],
-      [
-       "FedUp",
-       "900",
-       "210",
-       "180",
-       "20"
-      ],
-      [
-       "Kingfudger",
-       "600",
-       "180",
-       "240",
-       "31"
-      ]
+     [
+      "M2",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
-     "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
-    },
-    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+     [
+      "M3",
+      "-",
+      "yes",
+      "yes"
+     ],
+     [
+      "M4",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "M5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A shipping line runs five vessels and calls them at three ports: 5 vessels against three ports, part of the grid confirmed.",
+    "caption": "A shipping line runs five vessels and calls them at three ports."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Alan Sorry",
-      "Peptin",
-      "Daikun",
-      "Flip The Cart",
-      "FedUp",
-      "Kingfudger"
-     ],
-     "series": [
-      {
-       "name": "Opening",
-       "values": [
-        3000,
-        2400,
-        1800,
-        1200,
-        900,
-        600
-       ]
-      },
-      {
-       "name": "Joiners",
-       "values": [
-        640,
-        380,
-        410,
-        560,
-        210,
-        180
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Opening and Joiners",
-     "rows": [
-      [
-       "Alan Sorry",
-       3000,
-       640
-      ],
-      [
-       "Peptin",
-       2400,
-       380
-      ],
-      [
-       "Daikun",
-       1800,
-       410
-      ],
-      [
-       "Flip The Cart",
-       1200,
-       560
-      ],
-      [
-       "FedUp",
-       900,
-       210
-      ],
-      [
-       "Kingfudger",
-       600,
-       180
-      ]
-     ],
-     "alt": "Opening against Joiners, company by companies, as bars.",
-     "caption": "Opening and Joiners for each company."
-    }
-   }
-  ]
+   "caption": "A shipping line runs five vessels and calls them at three ports."
+  }
  },
  "di18-09-q17": {
   "id": "di18-09-q17",
@@ -22009,157 +20115,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What is the Attrition recorded for Daikun?",
+  "prompt": "The ports that can be served by three of these five vessels is (are)",
   "options": [
-   "250",
-   "11",
-   "1800",
-   "410"
+   "Only Kochi",
+   "Kochi and Panaji",
+   "Panaji and Tuticorin",
+   "Only Panaji"
   ],
-  "answer": 1,
-  "explanation": "Key Concept: One named cell, read on the intersection of its row and its column.\nStep-by-Step Solution: Attrition is on row Daikun and column Attrition, and the grid reads 11 there.\nExam Trap: The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "shortcut": "Find the row label, then the column heading, then the cell.",
-  "trap": "The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "passage": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year.\n\nCompany | Opening | Joiners | Resignations | Attrition\nAlan Sorry | 3000 | 640 | 410 | 14\nPeptin | 2400 | 380 | 520 | 22\nDaikun | 1800 | 410 | 250 | 11\nFlip The Cart | 1200 | 560 | 300 | 26\nFedUp | 900 | 210 | 180 | 20\nKingfudger | 600 | 180 | 240 | 31",
+  "answer": 2,
+  "explanation": "Key Concept: A count over a port has to be taken on the completed grid. The printed cells alone give a partial count, and the port with the most \"yes\" marks need not be the one with the most vessels.\nStep-by-Step Solution:\n1. Reading the completed grid: Kochi is held by two vessels; Panaji is held by three vessels; Tuticorin is held by three vessels.\n2. The largest is three, held by Panaji and Tuticorin.\n\nExam Trap: Counting only the confirmed cells picks the port with the most \"yes\" marks, which is not the port with the most vessels.",
+  "shortcut": "Count every column before comparing. The tempting answer is the column with the most confirmed cells, which is not the same thing as the column with the most drugs.",
+  "trap": "Counting only the confirmed cells picks the port with the most \"yes\" marks, which is not the port with the most vessels.",
+  "passage": "A shipping line runs five vessels and calls them at three ports. The table below reports which vessel calls at which port. Some cells the line has confirmed; the rest it has not disclosed.\n\nVessel | Kochi | Panaji | Tuticorin\nM1 | - | - | -\nM2 | - | - | -\nM3 | - | yes | yes\nM4 | yes | - | yes\nM5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the vessels calls at at least one and at most two of the ports.\n- Each of the ports can be served by at least two and at most three of the vessels.\n- Any port that M1 calls at is one that M2 calls at as well.\n- Any port that M4 calls at is one that M5 calls at as well.\n- No port can be served by both M2 and M5.",
   "tags": [
    "Data Interpretation",
-   "READ",
-   "device:read_cell"
+   "Constraint grid",
+   "device:matrix_argmax"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Company",
-      "Opening",
-      "Joiners",
-      "Resignations",
-      "Attrition"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Vessel",
+     "Kochi",
+     "Panaji",
+     "Tuticorin"
+    ],
+    "rows": [
+     [
+      "M1",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "Alan Sorry",
-       "3000",
-       "640",
-       "410",
-       "14"
-      ],
-      [
-       "Peptin",
-       "2400",
-       "380",
-       "520",
-       "22"
-      ],
-      [
-       "Daikun",
-       "1800",
-       "410",
-       "250",
-       "11"
-      ],
-      [
-       "Flip The Cart",
-       "1200",
-       "560",
-       "300",
-       "26"
-      ],
-      [
-       "FedUp",
-       "900",
-       "210",
-       "180",
-       "20"
-      ],
-      [
-       "Kingfudger",
-       "600",
-       "180",
-       "240",
-       "31"
-      ]
+     [
+      "M2",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
-     "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
-    },
-    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+     [
+      "M3",
+      "-",
+      "yes",
+      "yes"
+     ],
+     [
+      "M4",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "M5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A shipping line runs five vessels and calls them at three ports: 5 vessels against three ports, part of the grid confirmed.",
+    "caption": "A shipping line runs five vessels and calls them at three ports."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Alan Sorry",
-      "Peptin",
-      "Daikun",
-      "Flip The Cart",
-      "FedUp",
-      "Kingfudger"
-     ],
-     "series": [
-      {
-       "name": "Opening",
-       "values": [
-        3000,
-        2400,
-        1800,
-        1200,
-        900,
-        600
-       ]
-      },
-      {
-       "name": "Joiners",
-       "values": [
-        640,
-        380,
-        410,
-        560,
-        210,
-        180
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Opening and Joiners",
-     "rows": [
-      [
-       "Alan Sorry",
-       3000,
-       640
-      ],
-      [
-       "Peptin",
-       2400,
-       380
-      ],
-      [
-       "Daikun",
-       1800,
-       410
-      ],
-      [
-       "Flip The Cart",
-       1200,
-       560
-      ],
-      [
-       "FedUp",
-       900,
-       210
-      ],
-      [
-       "Kingfudger",
-       600,
-       180
-      ]
-     ],
-     "alt": "Opening against Joiners, company by companies, as bars.",
-     "caption": "Opening and Joiners for each company."
-    }
-   }
-  ]
+   "caption": "A shipping line runs five vessels and calls them at three ports."
+  }
  },
  "di18-09-q18": {
   "id": "di18-09-q18",
@@ -22167,157 +20185,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "Which Company had the lowest Attrition?",
+  "prompt": "Port Kochi can be served by",
   "options": [
-   "Daikun",
-   "FedUp",
-   "Kingfudger",
-   "Peptin"
+   "M3, M4 and M5",
+   "M4 and M5",
+   "M3 and M4",
+   "M1, M4 and M5"
   ],
-  "answer": 0,
-  "explanation": "Key Concept: The whole column has to be compared; the answer is the row at one end of the order, not the row with the largest total.\nStep-by-Step Solution: Daikun reads 11 and Kingfudger reads 31, so the lowest is Daikun.\nExam Trap: Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "shortcut": "Scan the one column and take its end.",
-  "trap": "Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "passage": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year.\n\nCompany | Opening | Joiners | Resignations | Attrition\nAlan Sorry | 3000 | 640 | 410 | 14\nPeptin | 2400 | 380 | 520 | 22\nDaikun | 1800 | 410 | 250 | 11\nFlip The Cart | 1200 | 560 | 300 | 26\nFedUp | 900 | 210 | 180 | 20\nKingfudger | 600 | 180 | 240 | 31",
+  "answer": 1,
+  "explanation": "Key Concept: A column of a constraint grid is the set of vessels the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that M4 calls at Kochi.\n2. Each port can be served by at least two and at most three of the vessels, and Kochi ends up with two of them.\n3. So Kochi can be served by M4 and M5.\n\nExam Trap: Stopping at the confirmed cells leaves out a vessel that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a vessel that no printed cell mentions.",
+  "passage": "A shipping line runs five vessels and calls them at three ports. The table below reports which vessel calls at which port. Some cells the line has confirmed; the rest it has not disclosed.\n\nVessel | Kochi | Panaji | Tuticorin\nM1 | - | - | -\nM2 | - | - | -\nM3 | - | yes | yes\nM4 | yes | - | yes\nM5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the vessels calls at at least one and at most two of the ports.\n- Each of the ports can be served by at least two and at most three of the vessels.\n- Any port that M1 calls at is one that M2 calls at as well.\n- Any port that M4 calls at is one that M5 calls at as well.\n- No port can be served by both M2 and M5.",
   "tags": [
    "Data Interpretation",
-   "EXTREME",
-   "device:extreme_row"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Company",
-      "Opening",
-      "Joiners",
-      "Resignations",
-      "Attrition"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Vessel",
+     "Kochi",
+     "Panaji",
+     "Tuticorin"
+    ],
+    "rows": [
+     [
+      "M1",
+      "-",
+      "-",
+      "-"
      ],
-     "rows": [
-      [
-       "Alan Sorry",
-       "3000",
-       "640",
-       "410",
-       "14"
-      ],
-      [
-       "Peptin",
-       "2400",
-       "380",
-       "520",
-       "22"
-      ],
-      [
-       "Daikun",
-       "1800",
-       "410",
-       "250",
-       "11"
-      ],
-      [
-       "Flip The Cart",
-       "1200",
-       "560",
-       "300",
-       "26"
-      ],
-      [
-       "FedUp",
-       "900",
-       "210",
-       "180",
-       "20"
-      ],
-      [
-       "Kingfudger",
-       "600",
-       "180",
-       "240",
-       "31"
-      ]
+     [
+      "M2",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
-     "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
-    },
-    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+     [
+      "M3",
+      "-",
+      "yes",
+      "yes"
+     ],
+     [
+      "M4",
+      "yes",
+      "-",
+      "yes"
+     ],
+     [
+      "M5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A shipping line runs five vessels and calls them at three ports: 5 vessels against three ports, part of the grid confirmed.",
+    "caption": "A shipping line runs five vessels and calls them at three ports."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Alan Sorry",
-      "Peptin",
-      "Daikun",
-      "Flip The Cart",
-      "FedUp",
-      "Kingfudger"
-     ],
-     "series": [
-      {
-       "name": "Opening",
-       "values": [
-        3000,
-        2400,
-        1800,
-        1200,
-        900,
-        600
-       ]
-      },
-      {
-       "name": "Joiners",
-       "values": [
-        640,
-        380,
-        410,
-        560,
-        210,
-        180
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Opening and Joiners",
-     "rows": [
-      [
-       "Alan Sorry",
-       3000,
-       640
-      ],
-      [
-       "Peptin",
-       2400,
-       380
-      ],
-      [
-       "Daikun",
-       1800,
-       410
-      ],
-      [
-       "Flip The Cart",
-       1200,
-       560
-      ],
-      [
-       "FedUp",
-       900,
-       210
-      ],
-      [
-       "Kingfudger",
-       600,
-       180
-      ]
-     ],
-     "alt": "Opening against Joiners, company by companies, as bars.",
-     "caption": "Opening and Joiners for each company."
-    }
-   }
-  ]
+   "caption": "A shipping line runs five vessels and calls them at three ports."
+  }
  },
  "di18-10-q01": {
   "id": "di18-10-q01",
@@ -23951,140 +21881,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "The average Berths over the 6 ports, to the nearest whole number, is",
+  "prompt": "Raag Bhairav can be sung by",
   "options": [
-   "11",
-   "21",
-   "12",
-   "10"
+   "S1 and S3",
+   "S1, S2, S4 and S5",
+   "S2, S3 and S4",
+   "S1, S2, S3 and S5"
   ],
   "answer": 2,
-  "explanation": "Key Concept: An average over the rows is the column total divided by the count of rows -- not the total, and not the middle row.\nStep-by-Step Solution: The column totals 69 over 6 rows, so the mean is 12.\nExam Trap: Reporting the column total, or the middle row read off the table, answers a different question.",
-  "shortcut": "Sum the column once, divide by the row count.",
-  "trap": "Reporting the column total, or the middle row read off the table, answers a different question.",
-  "passage": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service.\n\nPort | Tonnage | Rate | Dwell | Berths\nKandla | 420 | 12 | 38 | 14\nMundra | 560 | 9 | 26 | 21\nMumbai | 180 | 21 | 44 | 8\nChennai | 300 | 15 | 31 | 11\nVizag | 240 | 18 | 36 | 9\nKochi | 140 | 24 | 29 | 6",
+  "explanation": "Key Concept: A column of a constraint grid is the set of students the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that S2 is placed in Bhairav.\n2. Each raag can be sung by at least two and at most three of the students, and Bhairav ends up with three of them.\n3. So Bhairav can be sung by S2, S3 and S4.\n\nExam Trap: Stopping at the confirmed cells leaves out a student that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a student that no printed cell mentions.",
+  "passage": "A music school places five students with three raags for the annual recital. The table below reports which student has been placed in which raag. Some cells the school has confirmed; the rest it has not disclosed.\n\nStudent | Bhairav | Darbari | Todi\nS1 | - | yes | yes\nS2 | yes | yes | -\nS3 | - | - | -\nS4 | - | - | -\nS5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the students is placed in at least one and at most two of the raags.\n- Each of the raags can be sung by at least two and at most three of the students.\n- Any raag that S2 is placed in is one that S3 is placed in as well.\n- No raag can be sung by both S1 and S4.",
   "tags": [
    "Data Interpretation",
-   "AVERAGE",
-   "device:column_average"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Port",
-      "Tonnage",
-      "Rate",
-      "Dwell",
-      "Berths"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Student",
+     "Bhairav",
+     "Darbari",
+     "Todi"
+    ],
+    "rows": [
+     [
+      "S1",
+      "-",
+      "yes",
+      "yes"
      ],
-     "rows": [
-      [
-       "Kandla",
-       "420",
-       "12",
-       "38",
-       "14"
-      ],
-      [
-       "Mundra",
-       "560",
-       "9",
-       "26",
-       "21"
-      ],
-      [
-       "Mumbai",
-       "180",
-       "21",
-       "44",
-       "8"
-      ],
-      [
-       "Chennai",
-       "300",
-       "15",
-       "31",
-       "11"
-      ],
-      [
-       "Vizag",
-       "240",
-       "18",
-       "36",
-       "9"
-      ],
-      [
-       "Kochi",
-       "140",
-       "24",
-       "29",
-       "6"
-      ]
+     [
+      "S2",
+      "yes",
+      "yes",
+      "-"
      ],
-     "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
-     "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
-    },
-    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+     [
+      "S3",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S4",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A music school places five students with three raags for the annual recital: 5 students against three raags, part of the grid confirmed.",
+    "caption": "A music school places five students with three raags for the annual recital."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Kandla",
-      "Mundra",
-      "Mumbai",
-      "Chennai",
-      "Vizag",
-      "Kochi"
-     ],
-     "series": [
-      {
-       "name": "Tonnage",
-       "values": [
-        420,
-        560,
-        180,
-        300,
-        240,
-        140
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Tonnage",
-     "rows": [
-      [
-       "Kandla",
-       420
-      ],
-      [
-       "Mundra",
-       560
-      ],
-      [
-       "Mumbai",
-       180
-      ],
-      [
-       "Chennai",
-       300
-      ],
-      [
-       "Vizag",
-       240
-      ],
-      [
-       "Kochi",
-       140
-      ]
-     ],
-     "alt": "Tonnage, port by ports, as bars.",
-     "caption": "Tonnage for each port."
-    }
-   }
-  ]
+   "caption": "A music school places five students with three raags for the annual recital."
+  }
  },
  "di18-10-q14": {
   "id": "di18-10-q14",
@@ -24092,140 +21951,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What is the Berths recorded for Kandla?",
+  "prompt": "Raag Darbari can be sung by",
   "options": [
-   "38",
-   "14",
-   "420",
-   "12"
+   "S2 and S3",
+   "S1, S2 and S3",
+   "S2, S3 and S5",
+   "S3 and S5"
   ],
   "answer": 1,
-  "explanation": "Key Concept: One named cell, read on the intersection of its row and its column.\nStep-by-Step Solution: Berths is on row Kandla and column Berths, and the grid reads 14 there.\nExam Trap: The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "shortcut": "Find the row label, then the column heading, then the cell.",
-  "trap": "The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "passage": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service.\n\nPort | Tonnage | Rate | Dwell | Berths\nKandla | 420 | 12 | 38 | 14\nMundra | 560 | 9 | 26 | 21\nMumbai | 180 | 21 | 44 | 8\nChennai | 300 | 15 | 31 | 11\nVizag | 240 | 18 | 36 | 9\nKochi | 140 | 24 | 29 | 6",
+  "explanation": "Key Concept: A column of a constraint grid is the set of students the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that Darbari can be sung by S1 and S2.\n2. Each raag can be sung by at least two and at most three of the students, and Darbari ends up with three of them.\n3. So Darbari can be sung by S1, S2 and S3.\n\nExam Trap: Stopping at the confirmed cells leaves out a student that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a student that no printed cell mentions.",
+  "passage": "A music school places five students with three raags for the annual recital. The table below reports which student has been placed in which raag. Some cells the school has confirmed; the rest it has not disclosed.\n\nStudent | Bhairav | Darbari | Todi\nS1 | - | yes | yes\nS2 | yes | yes | -\nS3 | - | - | -\nS4 | - | - | -\nS5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the students is placed in at least one and at most two of the raags.\n- Each of the raags can be sung by at least two and at most three of the students.\n- Any raag that S2 is placed in is one that S3 is placed in as well.\n- No raag can be sung by both S1 and S4.",
   "tags": [
    "Data Interpretation",
-   "READ",
-   "device:read_cell"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Port",
-      "Tonnage",
-      "Rate",
-      "Dwell",
-      "Berths"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Student",
+     "Bhairav",
+     "Darbari",
+     "Todi"
+    ],
+    "rows": [
+     [
+      "S1",
+      "-",
+      "yes",
+      "yes"
      ],
-     "rows": [
-      [
-       "Kandla",
-       "420",
-       "12",
-       "38",
-       "14"
-      ],
-      [
-       "Mundra",
-       "560",
-       "9",
-       "26",
-       "21"
-      ],
-      [
-       "Mumbai",
-       "180",
-       "21",
-       "44",
-       "8"
-      ],
-      [
-       "Chennai",
-       "300",
-       "15",
-       "31",
-       "11"
-      ],
-      [
-       "Vizag",
-       "240",
-       "18",
-       "36",
-       "9"
-      ],
-      [
-       "Kochi",
-       "140",
-       "24",
-       "29",
-       "6"
-      ]
+     [
+      "S2",
+      "yes",
+      "yes",
+      "-"
      ],
-     "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
-     "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
-    },
-    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+     [
+      "S3",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S4",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A music school places five students with three raags for the annual recital: 5 students against three raags, part of the grid confirmed.",
+    "caption": "A music school places five students with three raags for the annual recital."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Kandla",
-      "Mundra",
-      "Mumbai",
-      "Chennai",
-      "Vizag",
-      "Kochi"
-     ],
-     "series": [
-      {
-       "name": "Tonnage",
-       "values": [
-        420,
-        560,
-        180,
-        300,
-        240,
-        140
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Tonnage",
-     "rows": [
-      [
-       "Kandla",
-       420
-      ],
-      [
-       "Mundra",
-       560
-      ],
-      [
-       "Mumbai",
-       180
-      ],
-      [
-       "Chennai",
-       300
-      ],
-      [
-       "Vizag",
-       240
-      ],
-      [
-       "Kochi",
-       140
-      ]
-     ],
-     "alt": "Tonnage, port by ports, as bars.",
-     "caption": "Tonnage for each port."
-    }
-   }
-  ]
+   "caption": "A music school places five students with three raags for the annual recital."
+  }
  },
  "di18-10-q15": {
   "id": "di18-10-q15",
@@ -24233,140 +22021,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "How much higher is Chennai than Mundra in Rate?",
+  "prompt": "Student S1 is placed in",
   "options": [
-   "6",
-   "1",
-   "11",
-   "2"
+   "Darbari and Todi",
+   "Only Darbari",
+   "Only Todi",
+   "Bhairav, Darbari and Todi"
   ],
   "answer": 0,
-  "explanation": "Key Concept: Two cells from the same column; the row heading chooses each one.\nStep-by-Step Solution: Chennai reads 15 and Mundra reads 9 in Rate, so the gap is 6.\nExam Trap: Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "shortcut": "Subtract the two printed cells; nothing has to be converted first.",
-  "trap": "Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
-  "passage": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service.\n\nPort | Tonnage | Rate | Dwell | Berths\nKandla | 420 | 12 | 38 | 14\nMundra | 560 | 9 | 26 | 21\nMumbai | 180 | 21 | 44 | 8\nChennai | 300 | 15 | 31 | 11\nVizag | 240 | 18 | 36 | 9\nKochi | 140 | 24 | 29 | 6",
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why student can look possible on one more raag and not be.\nStep-by-Step Solution:\n1. The grid confirms that S1 is placed in Darbari and Todi.\n2. It does not reach Bhairav: the grid already confirms the full complement of S1, and each of the students is capped at two of the raags.\n3. So S1 is placed in Darbari and Todi.\n\nExam Trap: The per-student cap is what closes this row, so a further raag only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-student cap is what closes this row, so a further raag only looks possible until the implications are applied.",
+  "passage": "A music school places five students with three raags for the annual recital. The table below reports which student has been placed in which raag. Some cells the school has confirmed; the rest it has not disclosed.\n\nStudent | Bhairav | Darbari | Todi\nS1 | - | yes | yes\nS2 | yes | yes | -\nS3 | - | - | -\nS4 | - | - | -\nS5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the students is placed in at least one and at most two of the raags.\n- Each of the raags can be sung by at least two and at most three of the students.\n- Any raag that S2 is placed in is one that S3 is placed in as well.\n- No raag can be sung by both S1 and S4.",
   "tags": [
    "Data Interpretation",
-   "DIFF",
-   "device:row_gap"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Port",
-      "Tonnage",
-      "Rate",
-      "Dwell",
-      "Berths"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Student",
+     "Bhairav",
+     "Darbari",
+     "Todi"
+    ],
+    "rows": [
+     [
+      "S1",
+      "-",
+      "yes",
+      "yes"
      ],
-     "rows": [
-      [
-       "Kandla",
-       "420",
-       "12",
-       "38",
-       "14"
-      ],
-      [
-       "Mundra",
-       "560",
-       "9",
-       "26",
-       "21"
-      ],
-      [
-       "Mumbai",
-       "180",
-       "21",
-       "44",
-       "8"
-      ],
-      [
-       "Chennai",
-       "300",
-       "15",
-       "31",
-       "11"
-      ],
-      [
-       "Vizag",
-       "240",
-       "18",
-       "36",
-       "9"
-      ],
-      [
-       "Kochi",
-       "140",
-       "24",
-       "29",
-       "6"
-      ]
+     [
+      "S2",
+      "yes",
+      "yes",
+      "-"
      ],
-     "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
-     "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
-    },
-    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+     [
+      "S3",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S4",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A music school places five students with three raags for the annual recital: 5 students against three raags, part of the grid confirmed.",
+    "caption": "A music school places five students with three raags for the annual recital."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Kandla",
-      "Mundra",
-      "Mumbai",
-      "Chennai",
-      "Vizag",
-      "Kochi"
-     ],
-     "series": [
-      {
-       "name": "Tonnage",
-       "values": [
-        420,
-        560,
-        180,
-        300,
-        240,
-        140
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Tonnage",
-     "rows": [
-      [
-       "Kandla",
-       420
-      ],
-      [
-       "Mundra",
-       560
-      ],
-      [
-       "Mumbai",
-       180
-      ],
-      [
-       "Chennai",
-       300
-      ],
-      [
-       "Vizag",
-       240
-      ],
-      [
-       "Kochi",
-       140
-      ]
-     ],
-     "alt": "Tonnage, port by ports, as bars.",
-     "caption": "Tonnage for each port."
-    }
-   }
-  ]
+   "caption": "A music school places five students with three raags for the annual recital."
+  }
  },
  "di18-10-q16": {
   "id": "di18-10-q16",
@@ -24374,140 +22091,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What percentage of the total Rate recorded across all 6 ports did Vizag account for? (Give one decimal place.)",
+  "prompt": "Student S2 is placed in",
   "options": [
-   "81.8%",
-   "24.2%",
-   "18.2%",
-   "5.9%"
+   "Bhairav, Darbari and Todi",
+   "Bhairav and Darbari",
+   "Only Darbari",
+   "Bhairav and Todi"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: The base is the column total, not the row total. Vizag contributed 18 out of 99.\nStep-by-Step Solution: 18 divides by 99, giving 18.2%.\nExam Trap: Dividing by the row total of Vizag (303) answers a different question.",
-  "shortcut": "Divide the single cell by the column total, once.",
-  "trap": "Dividing by the row total of Vizag (303) answers a different question.",
-  "passage": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service.\n\nPort | Tonnage | Rate | Dwell | Berths\nKandla | 420 | 12 | 38 | 14\nMundra | 560 | 9 | 26 | 21\nMumbai | 180 | 21 | 44 | 8\nChennai | 300 | 15 | 31 | 11\nVizag | 240 | 18 | 36 | 9\nKochi | 140 | 24 | 29 | 6",
+  "answer": 1,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why student can look possible on one more raag and not be.\nStep-by-Step Solution:\n1. The grid confirms that S2 is placed in Bhairav and Darbari.\n2. It does not reach Todi: the grid already confirms the full complement of S2, and each of the students is capped at two of the raags.\n3. So S2 is placed in Bhairav and Darbari.\n\nExam Trap: The per-student cap is what closes this row, so a further raag only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-student cap is what closes this row, so a further raag only looks possible until the implications are applied.",
+  "passage": "A music school places five students with three raags for the annual recital. The table below reports which student has been placed in which raag. Some cells the school has confirmed; the rest it has not disclosed.\n\nStudent | Bhairav | Darbari | Todi\nS1 | - | yes | yes\nS2 | yes | yes | -\nS3 | - | - | -\nS4 | - | - | -\nS5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the students is placed in at least one and at most two of the raags.\n- Each of the raags can be sung by at least two and at most three of the students.\n- Any raag that S2 is placed in is one that S3 is placed in as well.\n- No raag can be sung by both S1 and S4.",
   "tags": [
    "Data Interpretation",
-   "PERCENT",
-   "device:share_of_column"
+   "Constraint grid",
+   "device:matrix_row_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Port",
-      "Tonnage",
-      "Rate",
-      "Dwell",
-      "Berths"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Student",
+     "Bhairav",
+     "Darbari",
+     "Todi"
+    ],
+    "rows": [
+     [
+      "S1",
+      "-",
+      "yes",
+      "yes"
      ],
-     "rows": [
-      [
-       "Kandla",
-       "420",
-       "12",
-       "38",
-       "14"
-      ],
-      [
-       "Mundra",
-       "560",
-       "9",
-       "26",
-       "21"
-      ],
-      [
-       "Mumbai",
-       "180",
-       "21",
-       "44",
-       "8"
-      ],
-      [
-       "Chennai",
-       "300",
-       "15",
-       "31",
-       "11"
-      ],
-      [
-       "Vizag",
-       "240",
-       "18",
-       "36",
-       "9"
-      ],
-      [
-       "Kochi",
-       "140",
-       "24",
-       "29",
-       "6"
-      ]
+     [
+      "S2",
+      "yes",
+      "yes",
+      "-"
      ],
-     "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
-     "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
-    },
-    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+     [
+      "S3",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S4",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A music school places five students with three raags for the annual recital: 5 students against three raags, part of the grid confirmed.",
+    "caption": "A music school places five students with three raags for the annual recital."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Kandla",
-      "Mundra",
-      "Mumbai",
-      "Chennai",
-      "Vizag",
-      "Kochi"
-     ],
-     "series": [
-      {
-       "name": "Tonnage",
-       "values": [
-        420,
-        560,
-        180,
-        300,
-        240,
-        140
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Tonnage",
-     "rows": [
-      [
-       "Kandla",
-       420
-      ],
-      [
-       "Mundra",
-       560
-      ],
-      [
-       "Mumbai",
-       180
-      ],
-      [
-       "Chennai",
-       300
-      ],
-      [
-       "Vizag",
-       240
-      ],
-      [
-       "Kochi",
-       140
-      ]
-     ],
-     "alt": "Tonnage, port by ports, as bars.",
-     "caption": "Tonnage for each port."
-    }
-   }
-  ]
+   "caption": "A music school places five students with three raags for the annual recital."
+  }
  },
  "di18-10-q17": {
   "id": "di18-10-q17",
@@ -24515,140 +22161,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "Which Port had the highest Rate?",
+  "prompt": "The raags that can be sung by three of these five students is (are)",
   "options": [
-   "Kandla",
-   "Chennai",
-   "Mumbai",
-   "Kochi"
+   "Darbari and Todi",
+   "Only Darbari",
+   "Only Todi",
+   "Bhairav and Darbari"
   ],
   "answer": 3,
-  "explanation": "Key Concept: The whole column has to be compared; the answer is the row at one end of the order, not the row with the largest total.\nStep-by-Step Solution: Kochi reads 24 and Mundra reads 9, so the highest is Kochi.\nExam Trap: Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "shortcut": "Scan the one column and take its end.",
-  "trap": "Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "passage": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service.\n\nPort | Tonnage | Rate | Dwell | Berths\nKandla | 420 | 12 | 38 | 14\nMundra | 560 | 9 | 26 | 21\nMumbai | 180 | 21 | 44 | 8\nChennai | 300 | 15 | 31 | 11\nVizag | 240 | 18 | 36 | 9\nKochi | 140 | 24 | 29 | 6",
+  "explanation": "Key Concept: A count over a raag has to be taken on the completed grid. The printed cells alone give a partial count, and the raag with the most \"yes\" marks need not be the one with the most students.\nStep-by-Step Solution:\n1. Reading the completed grid: Bhairav is held by three students; Darbari is held by three students; Todi is held by two students.\n2. The largest is three, held by Bhairav and Darbari.\n\nExam Trap: Counting only the confirmed cells picks the raag with the most \"yes\" marks, which is not the raag with the most students.",
+  "shortcut": "Count every column before comparing. The tempting answer is the column with the most confirmed cells, which is not the same thing as the column with the most drugs.",
+  "trap": "Counting only the confirmed cells picks the raag with the most \"yes\" marks, which is not the raag with the most students.",
+  "passage": "A music school places five students with three raags for the annual recital. The table below reports which student has been placed in which raag. Some cells the school has confirmed; the rest it has not disclosed.\n\nStudent | Bhairav | Darbari | Todi\nS1 | - | yes | yes\nS2 | yes | yes | -\nS3 | - | - | -\nS4 | - | - | -\nS5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the students is placed in at least one and at most two of the raags.\n- Each of the raags can be sung by at least two and at most three of the students.\n- Any raag that S2 is placed in is one that S3 is placed in as well.\n- No raag can be sung by both S1 and S4.",
   "tags": [
    "Data Interpretation",
-   "EXTREME",
-   "device:extreme_row"
+   "Constraint grid",
+   "device:matrix_argmax"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Port",
-      "Tonnage",
-      "Rate",
-      "Dwell",
-      "Berths"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Student",
+     "Bhairav",
+     "Darbari",
+     "Todi"
+    ],
+    "rows": [
+     [
+      "S1",
+      "-",
+      "yes",
+      "yes"
      ],
-     "rows": [
-      [
-       "Kandla",
-       "420",
-       "12",
-       "38",
-       "14"
-      ],
-      [
-       "Mundra",
-       "560",
-       "9",
-       "26",
-       "21"
-      ],
-      [
-       "Mumbai",
-       "180",
-       "21",
-       "44",
-       "8"
-      ],
-      [
-       "Chennai",
-       "300",
-       "15",
-       "31",
-       "11"
-      ],
-      [
-       "Vizag",
-       "240",
-       "18",
-       "36",
-       "9"
-      ],
-      [
-       "Kochi",
-       "140",
-       "24",
-       "29",
-       "6"
-      ]
+     [
+      "S2",
+      "yes",
+      "yes",
+      "-"
      ],
-     "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
-     "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
-    },
-    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+     [
+      "S3",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S4",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A music school places five students with three raags for the annual recital: 5 students against three raags, part of the grid confirmed.",
+    "caption": "A music school places five students with three raags for the annual recital."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Kandla",
-      "Mundra",
-      "Mumbai",
-      "Chennai",
-      "Vizag",
-      "Kochi"
-     ],
-     "series": [
-      {
-       "name": "Tonnage",
-       "values": [
-        420,
-        560,
-        180,
-        300,
-        240,
-        140
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Tonnage",
-     "rows": [
-      [
-       "Kandla",
-       420
-      ],
-      [
-       "Mundra",
-       560
-      ],
-      [
-       "Mumbai",
-       180
-      ],
-      [
-       "Chennai",
-       300
-      ],
-      [
-       "Vizag",
-       240
-      ],
-      [
-       "Kochi",
-       140
-      ]
-     ],
-     "alt": "Tonnage, port by ports, as bars.",
-     "caption": "Tonnage for each port."
-    }
-   }
-  ]
+   "caption": "A music school places five students with three raags for the annual recital."
+  }
  },
  "di18-10-q18": {
   "id": "di18-10-q18",
@@ -24656,140 +22231,69 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "By what percentage did Berths rise from Kandla to Mundra?",
+  "prompt": "Raag Todi can be sung by",
   "options": [
-   "55.0%",
-   "45.0%",
-   "50.0%",
-   "37.5%"
+   "S1 and S5",
+   "S1, S2 and S5",
+   "S3 and S5",
+   "S2, S3 and S5"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: A percentage change divides the difference by the *earlier* value, not by the later one and not by the row total.\nStep-by-Step Solution: Kandla reads 14 and Mundra reads 21, a rise of 7, which is 50.0% of 14.\nExam Trap: Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "shortcut": "Difference over the earlier figure, once.",
-  "trap": "Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "passage": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service.\n\nPort | Tonnage | Rate | Dwell | Berths\nKandla | 420 | 12 | 38 | 14\nMundra | 560 | 9 | 26 | 21\nMumbai | 180 | 21 | 44 | 8\nChennai | 300 | 15 | 31 | 11\nVizag | 240 | 18 | 36 | 9\nKochi | 140 | 24 | 29 | 6",
+  "answer": 0,
+  "explanation": "Key Concept: A column of a constraint grid is the set of students the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that S1 is placed in Todi.\n2. Each raag can be sung by at least two and at most three of the students, and Todi ends up with two of them.\n3. So Todi can be sung by S1 and S5.\n\nExam Trap: Stopping at the confirmed cells leaves out a student that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a student that no printed cell mentions.",
+  "passage": "A music school places five students with three raags for the annual recital. The table below reports which student has been placed in which raag. Some cells the school has confirmed; the rest it has not disclosed.\n\nStudent | Bhairav | Darbari | Todi\nS1 | - | yes | yes\nS2 | yes | yes | -\nS3 | - | - | -\nS4 | - | - | -\nS5 | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the students is placed in at least one and at most two of the raags.\n- Each of the raags can be sung by at least two and at most three of the students.\n- Any raag that S2 is placed in is one that S3 is placed in as well.\n- No raag can be sung by both S1 and S4.",
   "tags": [
    "Data Interpretation",
-   "CHANGE",
-   "device:period_change"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Port",
-      "Tonnage",
-      "Rate",
-      "Dwell",
-      "Berths"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Student",
+     "Bhairav",
+     "Darbari",
+     "Todi"
+    ],
+    "rows": [
+     [
+      "S1",
+      "-",
+      "yes",
+      "yes"
      ],
-     "rows": [
-      [
-       "Kandla",
-       "420",
-       "12",
-       "38",
-       "14"
-      ],
-      [
-       "Mundra",
-       "560",
-       "9",
-       "26",
-       "21"
-      ],
-      [
-       "Mumbai",
-       "180",
-       "21",
-       "44",
-       "8"
-      ],
-      [
-       "Chennai",
-       "300",
-       "15",
-       "31",
-       "11"
-      ],
-      [
-       "Vizag",
-       "240",
-       "18",
-       "36",
-       "9"
-      ],
-      [
-       "Kochi",
-       "140",
-       "24",
-       "29",
-       "6"
-      ]
+     [
+      "S2",
+      "yes",
+      "yes",
+      "-"
      ],
-     "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
-     "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
-    },
-    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+     [
+      "S3",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S4",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "S5",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A music school places five students with three raags for the annual recital: 5 students against three raags, part of the grid confirmed.",
+    "caption": "A music school places five students with three raags for the annual recital."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Kandla",
-      "Mundra",
-      "Mumbai",
-      "Chennai",
-      "Vizag",
-      "Kochi"
-     ],
-     "series": [
-      {
-       "name": "Tonnage",
-       "values": [
-        420,
-        560,
-        180,
-        300,
-        240,
-        140
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Tonnage",
-     "rows": [
-      [
-       "Kandla",
-       420
-      ],
-      [
-       "Mundra",
-       560
-      ],
-      [
-       "Mumbai",
-       180
-      ],
-      [
-       "Chennai",
-       300
-      ],
-      [
-       "Vizag",
-       240
-      ],
-      [
-       "Kochi",
-       140
-      ]
-     ],
-     "alt": "Tonnage, port by ports, as bars.",
-     "caption": "Tonnage for each port."
-    }
-   }
-  ]
+   "caption": "A music school places five students with three raags for the annual recital."
+  }
  },
  "di6-01-q01": {
   "id": "di6-01-q01",
@@ -24797,130 +22301,422 @@
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "By what percentage did Revenue rise from Convenience to Online?",
+  "prompt": "Organism Q can be treated with",
   "options": [
-   "121.4%",
-   "126.4%",
-   "116.4%",
-   "131.4%"
+   "A, B and D",
+   "A, B, C and D",
+   "A, B and C",
+   "A and E"
   ],
   "answer": 0,
-  "explanation": "Key Concept: A percentage change divides the difference by the *earlier* value, not by the later one and not by the row total.\nStep-by-Step Solution: Convenience reads 1400 and Online reads 3100, a rise of 1700, which is 121.4% of 1400.\nExam Trap: Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "shortcut": "Difference over the earlier figure, once.",
-  "trap": "Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "passage": "Five retail formats report revenue, store count, floor area and staff. The online format has no stores, which is the point of it.\n\nFormat | Revenue | Stores | Floor | Staff\nHypermarket | 4200 | 24 | 180 | 1900\nSupermarket | 2600 | 68 | 95 | 1450\nConvenience | 1400 | 210 | 38 | 980\nOnline | 3100 | 0 | 12 | 760\nCash and carry | 1800 | 14 | 140 | 620",
+  "explanation": "Key Concept: A column of a constraint grid is the set of drugs the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that Q can be treated with A and D.\n2. Each organism can be treated with at least two and at most three of the drugs, and Q ends up with three of them.\n3. So Q can be treated with A, B and D.\n\nExam Trap: Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | - | yes | yes\nB | - | - | -\nC | - | - | -\nD | - | yes | -\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
   "tags": [
    "Data Interpretation",
-   "CHANGE",
-   "device:period_change"
+   "Constraint grid",
+   "device:matrix_col_set"
   ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Format",
-      "Revenue",
-      "Stores",
-      "Floor",
-      "Staff"
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "-",
+      "yes",
+      "yes"
      ],
-     "rows": [
-      [
-       "Hypermarket",
-       "4200",
-       "24",
-       "180",
-       "1900"
-      ],
-      [
-       "Supermarket",
-       "2600",
-       "68",
-       "95",
-       "1450"
-      ],
-      [
-       "Convenience",
-       "1400",
-       "210",
-       "38",
-       "980"
-      ],
-      [
-       "Online",
-       "3100",
-       "0",
-       "12",
-       "760"
-      ],
-      [
-       "Cash and carry",
-       "1800",
-       "14",
-       "140",
-       "620"
-      ]
+     [
+      "B",
+      "-",
+      "-",
+      "-"
      ],
-     "alt": "Five retail formats report revenue, store count, floor area and staff: 5 rows over the columns Revenue, Stores, Floor, Staff.",
-     "caption": "Five retail formats report revenue, store count, floor area and staff."
-    },
-    "caption": "Five retail formats report revenue, store count, floor area and staff."
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
    },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Hypermarket",
-      "Supermarket",
-      "Convenience",
-      "Online",
-      "Cash and carry"
-     ],
-     "series": [
-      {
-       "name": "Stores",
-       "values": [
-        24,
-        68,
-        210,
-        0,
-        14
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Stores",
-     "rows": [
-      [
-       "Hypermarket",
-       24
-      ],
-      [
-       "Supermarket",
-       68
-      ],
-      [
-       "Convenience",
-       210
-      ],
-      [
-       "Online",
-       0
-      ],
-      [
-       "Cash and carry",
-       14
-      ]
-     ],
-     "alt": "Stores, format by formats, as bars.",
-     "caption": "Stores for each format."
-    }
-   }
-  ]
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
  },
  "di6-01-q02": {
   "id": "di6-01-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Data Interpretation",
+  "difficulty": "IPMAT Indore - exam standard",
+  "prompt": "Organism R can be treated with",
+  "options": [
+   "B, C, D and E",
+   "D and E",
+   "A, B and E",
+   "A and B"
+  ],
+  "answer": 2,
+  "explanation": "Key Concept: A column of a constraint grid is the set of drugs the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. The grid confirms that A works on R.\n2. Each organism can be treated with at least two and at most three of the drugs, and R ends up with three of them.\n3. So R can be treated with A, B and E.\n\nExam Trap: Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | - | yes | yes\nB | - | - | -\nC | - | - | -\nD | - | yes | -\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
+  "tags": [
+   "Data Interpretation",
+   "Constraint grid",
+   "device:matrix_col_set"
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "-",
+      "yes",
+      "yes"
+     ],
+     [
+      "B",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
+   },
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
+ },
+ "di6-01-q03": {
+  "id": "di6-01-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Data Interpretation",
+  "difficulty": "IPMAT Indore - exam standard",
+  "prompt": "Drug A works on",
+  "options": [
+   "Only P",
+   "P and R",
+   "P, Q and R",
+   "Q and R"
+  ],
+  "answer": 3,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why drug can look possible on one more organism and not be.\nStep-by-Step Solution:\n1. The grid confirms that A works on Q and R.\n2. It does not reach P: the grid already confirms the full complement of A, and each of the drugs is capped at two of the organisms.\n3. So A works on Q and R.\n\nExam Trap: The per-drug cap is what closes this row, so a further organism only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-drug cap is what closes this row, so a further organism only looks possible until the implications are applied.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | - | yes | yes\nB | - | - | -\nC | - | - | -\nD | - | yes | -\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
+  "tags": [
+   "Data Interpretation",
+   "Constraint grid",
+   "device:matrix_row_set"
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "-",
+      "yes",
+      "yes"
+     ],
+     [
+      "B",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
+   },
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
+ },
+ "di6-01-q04": {
+  "id": "di6-01-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Data Interpretation",
+  "difficulty": "IPMAT Indore - exam standard",
+  "prompt": "Drug B works on",
+  "options": [
+   "Q and R",
+   "Only P",
+   "P and Q",
+   "P, Q and R"
+  ],
+  "answer": 0,
+  "explanation": "Key Concept: A row is capped, so it fills up and then stops. Once the cap is reached every remaining cell is settled by the cap itself, which is why drug can look possible on one more organism and not be.\nStep-by-Step Solution:\n1. It does not reach P: every organism that A works on is one that B works on as well, so the other rules already fill B with Q and R and the cap of two forbids one more.\n2. So B works on Q and R.\n\nExam Trap: The per-drug cap is what closes this row, so a further organism only looks possible until the implications are applied.",
+  "shortcut": "Work row by row and stop when the row is full: once two organisms are forced, the rest are settled and no further rule can add a third.",
+  "trap": "The per-drug cap is what closes this row, so a further organism only looks possible until the implications are applied.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | - | yes | yes\nB | - | - | -\nC | - | - | -\nD | - | yes | -\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
+  "tags": [
+   "Data Interpretation",
+   "Constraint grid",
+   "device:matrix_row_set"
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "-",
+      "yes",
+      "yes"
+     ],
+     [
+      "B",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
+   },
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
+ },
+ "di6-01-q05": {
+  "id": "di6-01-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Data Interpretation",
+  "difficulty": "IPMAT Indore - exam standard",
+  "prompt": "The organisms that can be treated with three of these five drugs is (are)",
+  "options": [
+   "Q and R",
+   "P and R",
+   "Only P",
+   "P, Q and R"
+  ],
+  "answer": 0,
+  "explanation": "Key Concept: A count over a organism has to be taken on the completed grid. The printed cells alone give a partial count, and the organism with the most \"yes\" marks need not be the one with the most drugs.\nStep-by-Step Solution:\n1. Reading the completed grid: P is held by two drugs; Q is held by three drugs; R is held by three drugs.\n2. The largest is three, held by Q and R.\n\nExam Trap: Counting only the confirmed cells picks the organism with the most \"yes\" marks, which is not the organism with the most drugs.",
+  "shortcut": "Count every column before comparing. The tempting answer is the column with the most confirmed cells, which is not the same thing as the column with the most drugs.",
+  "trap": "Counting only the confirmed cells picks the organism with the most \"yes\" marks, which is not the organism with the most drugs.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | - | yes | yes\nB | - | - | -\nC | - | - | -\nD | - | yes | -\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
+  "tags": [
+   "Data Interpretation",
+   "Constraint grid",
+   "device:matrix_argmax"
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "-",
+      "yes",
+      "yes"
+     ],
+     [
+      "B",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
+   },
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
+ },
+ "di6-01-q06": {
+  "id": "di6-01-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Data Interpretation",
+  "difficulty": "IPMAT Indore - exam standard",
+  "prompt": "Organism P can be treated with",
+  "options": [
+   "A, D and E",
+   "C and D",
+   "Only D",
+   "A, C and E"
+  ],
+  "answer": 1,
+  "explanation": "Key Concept: A column of a constraint grid is the set of drugs the rules put on it. Only some of those cells are printed, so the answer is the set after the rules are applied, never the set of \"yes\" marks.\nStep-by-Step Solution:\n1. Each organism can be treated with at least two and at most three of the drugs, and P ends up with two of them.\n2. So P can be treated with C and D.\n\nExam Trap: Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "shortcut": "Fix the column and read the rules that mention only it. Each drug carries a cap of two, so a column cannot be grown without emptying another one somewhere.",
+  "trap": "Stopping at the confirmed cells leaves out a drug that no printed cell mentions.",
+  "passage": "A pharmaceutical company has tested five drugs on three organisms. The table below reports which drug works on which organism. Some cells the company has confirmed; the rest it has not disclosed.\n\nDrug | P | Q | R\nA | - | yes | yes\nB | - | - | -\nC | - | - | -\nD | - | yes | -\nE | - | - | -\n\nIn the table, \"yes\" marks a case that has been confirmed and a dash marks one that has not been disclosed.\n\nAdditional information:\n- Each of the drugs works on at least one and at most two of the organisms.\n- Each of the organisms can be treated with at least two and at most three of the drugs.\n- Any organism that A works on is one that B works on as well.\n- Any organism that C works on is one that D works on as well.\n- No organism can be treated with both D and E.",
+  "tags": [
+   "Data Interpretation",
+   "Constraint grid",
+   "device:matrix_col_set"
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Drug",
+     "P",
+     "Q",
+     "R"
+    ],
+    "rows": [
+     [
+      "A",
+      "-",
+      "yes",
+      "yes"
+     ],
+     [
+      "B",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "C",
+      "-",
+      "-",
+      "-"
+     ],
+     [
+      "D",
+      "-",
+      "yes",
+      "-"
+     ],
+     [
+      "E",
+      "-",
+      "-",
+      "-"
+     ]
+    ],
+    "alt": "A pharmaceutical company has tested five drugs on three organisms: 5 drugs against three organisms, part of the grid confirmed.",
+    "caption": "A pharmaceutical company has tested five drugs on three organisms."
+   },
+   "caption": "A pharmaceutical company has tested five drugs on three organisms."
+  }
+ },
+ "di6-02-q01": {
+  "id": "di6-02-q01",
   "section": "QADI",
   "qtype": "mcq",
   "topic": "Data Interpretation",
@@ -25047,21 +22843,21 @@
    }
   ]
  },
- "di6-01-q03": {
-  "id": "di6-01-q03",
+ "di6-02-q02": {
+  "id": "di6-02-q02",
   "section": "QADI",
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "Which Format had the highest Stores?",
+  "prompt": "Which Format had the highest Floor?",
   "options": [
-   "Supermarket",
-   "Online",
    "Hypermarket",
-   "Convenience"
+   "Convenience",
+   "Supermarket",
+   "Online"
   ],
-  "answer": 3,
-  "explanation": "Key Concept: The whole column has to be compared; the answer is the row at one end of the order, not the row with the largest total.\nStep-by-Step Solution: Convenience reads 210 and Online reads 0, so the highest is Convenience.\nExam Trap: Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
+  "answer": 0,
+  "explanation": "Key Concept: The whole column has to be compared; the answer is the row at one end of the order, not the row with the largest total.\nStep-by-Step Solution: Hypermarket reads 180 and Online reads 12, so the highest is Hypermarket.\nExam Trap: Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
   "shortcut": "Scan the one column and take its end.",
   "trap": "Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
   "passage": "Five retail formats report revenue, store count, floor area and staff. The online format has no stores, which is the point of it.\n\nFormat | Revenue | Stores | Floor | Staff\nHypermarket | 4200 | 24 | 180 | 1900\nSupermarket | 2600 | 68 | 95 | 1450\nConvenience | 1400 | 210 | 38 | 980\nOnline | 3100 | 0 | 12 | 760\nCash and carry | 1800 | 14 | 140 | 620",
@@ -25175,23 +22971,279 @@
    }
   ]
  },
- "di6-01-q04": {
-  "id": "di6-01-q04",
+ "di6-02-q03": {
+  "id": "di6-02-q03",
   "section": "QADI",
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What percentage of the total Staff recorded across all 5 formats did Online account for? (Give one decimal place.)",
+  "prompt": "What is the Staff recorded for Convenience?",
   "options": [
-   "86.7%",
-   "10.9%",
-   "13.3%",
-   "19.6%"
+   "210",
+   "38",
+   "980",
+   "1400"
   ],
   "answer": 2,
-  "explanation": "Key Concept: The base is the column total, not the row total. Online contributed 760 out of 5710.\nStep-by-Step Solution: 760 divides by 5710, giving 13.3%.\nExam Trap: Dividing by the row total of Online (3872) answers a different question.",
+  "explanation": "Key Concept: One named cell, read on the intersection of its row and its column.\nStep-by-Step Solution: Staff is on row Convenience and column Staff, and the grid reads 980 there.\nExam Trap: The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
+  "shortcut": "Find the row label, then the column heading, then the cell.",
+  "trap": "The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
+  "passage": "Five retail formats report revenue, store count, floor area and staff. The online format has no stores, which is the point of it.\n\nFormat | Revenue | Stores | Floor | Staff\nHypermarket | 4200 | 24 | 180 | 1900\nSupermarket | 2600 | 68 | 95 | 1450\nConvenience | 1400 | 210 | 38 | 980\nOnline | 3100 | 0 | 12 | 760\nCash and carry | 1800 | 14 | 140 | 620",
+  "tags": [
+   "Data Interpretation",
+   "READ",
+   "device:read_cell"
+  ],
+  "figures": [
+   {
+    "kind": "data-table",
+    "spec": {
+     "columns": [
+      "Format",
+      "Revenue",
+      "Stores",
+      "Floor",
+      "Staff"
+     ],
+     "rows": [
+      [
+       "Hypermarket",
+       "4200",
+       "24",
+       "180",
+       "1900"
+      ],
+      [
+       "Supermarket",
+       "2600",
+       "68",
+       "95",
+       "1450"
+      ],
+      [
+       "Convenience",
+       "1400",
+       "210",
+       "38",
+       "980"
+      ],
+      [
+       "Online",
+       "3100",
+       "0",
+       "12",
+       "760"
+      ],
+      [
+       "Cash and carry",
+       "1800",
+       "14",
+       "140",
+       "620"
+      ]
+     ],
+     "alt": "Five retail formats report revenue, store count, floor area and staff: 5 rows over the columns Revenue, Stores, Floor, Staff.",
+     "caption": "Five retail formats report revenue, store count, floor area and staff."
+    },
+    "caption": "Five retail formats report revenue, store count, floor area and staff."
+   },
+   {
+    "kind": "bar-chart",
+    "spec": {
+     "categories": [
+      "Hypermarket",
+      "Supermarket",
+      "Convenience",
+      "Online",
+      "Cash and carry"
+     ],
+     "series": [
+      {
+       "name": "Stores",
+       "values": [
+        24,
+        68,
+        210,
+        0,
+        14
+       ]
+      }
+     ],
+     "unit": "",
+     "axis": "Stores",
+     "rows": [
+      [
+       "Hypermarket",
+       24
+      ],
+      [
+       "Supermarket",
+       68
+      ],
+      [
+       "Convenience",
+       210
+      ],
+      [
+       "Online",
+       0
+      ],
+      [
+       "Cash and carry",
+       14
+      ]
+     ],
+     "alt": "Stores, format by formats, as bars.",
+     "caption": "Stores for each format."
+    }
+   }
+  ]
+ },
+ "di6-02-q04": {
+  "id": "di6-02-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Data Interpretation",
+  "difficulty": "IPMAT Indore - exam standard",
+  "prompt": "By what percentage did Revenue rise from Convenience to Online?",
+  "options": [
+   "116.4%",
+   "131.4%",
+   "121.4%",
+   "126.4%"
+  ],
+  "answer": 2,
+  "explanation": "Key Concept: A percentage change divides the difference by the *earlier* value, not by the later one and not by the row total.\nStep-by-Step Solution: Convenience reads 1400 and Online reads 3100, a rise of 1700, which is 121.4% of 1400.\nExam Trap: Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
+  "shortcut": "Difference over the earlier figure, once.",
+  "trap": "Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
+  "passage": "Five retail formats report revenue, store count, floor area and staff. The online format has no stores, which is the point of it.\n\nFormat | Revenue | Stores | Floor | Staff\nHypermarket | 4200 | 24 | 180 | 1900\nSupermarket | 2600 | 68 | 95 | 1450\nConvenience | 1400 | 210 | 38 | 980\nOnline | 3100 | 0 | 12 | 760\nCash and carry | 1800 | 14 | 140 | 620",
+  "tags": [
+   "Data Interpretation",
+   "CHANGE",
+   "device:period_change"
+  ],
+  "figures": [
+   {
+    "kind": "data-table",
+    "spec": {
+     "columns": [
+      "Format",
+      "Revenue",
+      "Stores",
+      "Floor",
+      "Staff"
+     ],
+     "rows": [
+      [
+       "Hypermarket",
+       "4200",
+       "24",
+       "180",
+       "1900"
+      ],
+      [
+       "Supermarket",
+       "2600",
+       "68",
+       "95",
+       "1450"
+      ],
+      [
+       "Convenience",
+       "1400",
+       "210",
+       "38",
+       "980"
+      ],
+      [
+       "Online",
+       "3100",
+       "0",
+       "12",
+       "760"
+      ],
+      [
+       "Cash and carry",
+       "1800",
+       "14",
+       "140",
+       "620"
+      ]
+     ],
+     "alt": "Five retail formats report revenue, store count, floor area and staff: 5 rows over the columns Revenue, Stores, Floor, Staff.",
+     "caption": "Five retail formats report revenue, store count, floor area and staff."
+    },
+    "caption": "Five retail formats report revenue, store count, floor area and staff."
+   },
+   {
+    "kind": "bar-chart",
+    "spec": {
+     "categories": [
+      "Hypermarket",
+      "Supermarket",
+      "Convenience",
+      "Online",
+      "Cash and carry"
+     ],
+     "series": [
+      {
+       "name": "Stores",
+       "values": [
+        24,
+        68,
+        210,
+        0,
+        14
+       ]
+      }
+     ],
+     "unit": "",
+     "axis": "Stores",
+     "rows": [
+      [
+       "Hypermarket",
+       24
+      ],
+      [
+       "Supermarket",
+       68
+      ],
+      [
+       "Convenience",
+       210
+      ],
+      [
+       "Online",
+       0
+      ],
+      [
+       "Cash and carry",
+       14
+      ]
+     ],
+     "alt": "Stores, format by formats, as bars.",
+     "caption": "Stores for each format."
+    }
+   }
+  ]
+ },
+ "di6-02-q05": {
+  "id": "di6-02-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Data Interpretation",
+  "difficulty": "IPMAT Indore - exam standard",
+  "prompt": "What percentage of the total Staff recorded across all 5 formats did Cash and carry account for? (Give one decimal place.)",
+  "options": [
+   "89.1%",
+   "33.3%",
+   "10.9%",
+   "24.1%"
+  ],
+  "answer": 2,
+  "explanation": "Key Concept: The base is the column total, not the row total. Cash and carry contributed 620 out of 5710.\nStep-by-Step Solution: 620 divides by 5710, giving 10.9%.\nExam Trap: Dividing by the row total of Cash and carry (2574) answers a different question.",
   "shortcut": "Divide the single cell by the column total, once.",
-  "trap": "Dividing by the row total of Online (3872) answers a different question.",
+  "trap": "Dividing by the row total of Cash and carry (2574) answers a different question.",
   "passage": "Five retail formats report revenue, store count, floor area and staff. The online format has no stores, which is the point of it.\n\nFormat | Revenue | Stores | Floor | Staff\nHypermarket | 4200 | 24 | 180 | 1900\nSupermarket | 2600 | 68 | 95 | 1450\nConvenience | 1400 | 210 | 38 | 980\nOnline | 3100 | 0 | 12 | 760\nCash and carry | 1800 | 14 | 140 | 620",
   "tags": [
    "Data Interpretation",
@@ -25303,21 +23355,21 @@
    }
   ]
  },
- "di6-01-q05": {
-  "id": "di6-01-q05",
+ "di6-02-q06": {
+  "id": "di6-02-q06",
   "section": "QADI",
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "How much higher is Hypermarket than Online in Floor?",
+  "prompt": "How much higher is Cash and carry than Convenience in Revenue?",
   "options": [
-   "148",
-   "188",
-   "156",
-   "168"
+   "372",
+   "428",
+   "388",
+   "400"
   ],
   "answer": 3,
-  "explanation": "Key Concept: Two cells from the same column; the row heading chooses each one.\nStep-by-Step Solution: Hypermarket reads 180 and Online reads 12 in Floor, so the gap is 168.\nExam Trap: Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
+  "explanation": "Key Concept: Two cells from the same column; the row heading chooses each one.\nStep-by-Step Solution: Cash and carry reads 1800 and Convenience reads 1400 in Revenue, so the gap is 400.\nExam Trap: Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
   "shortcut": "Subtract the two printed cells; nothing has to be converted first.",
   "trap": "Reading the pair from the same row instead of the same column is the mistake the item is built to catch.",
   "passage": "Five retail formats report revenue, store count, floor area and staff. The online format has no stores, which is the point of it.\n\nFormat | Revenue | Stores | Floor | Staff\nHypermarket | 4200 | 24 | 180 | 1900\nSupermarket | 2600 | 68 | 95 | 1450\nConvenience | 1400 | 210 | 38 | 980\nOnline | 3100 | 0 | 12 | 760\nCash and carry | 1800 | 14 | 140 | 620",
@@ -25431,291 +23483,20 @@
    }
   ]
  },
- "di6-01-q06": {
-  "id": "di6-01-q06",
-  "section": "QADI",
-  "qtype": "mcq",
-  "topic": "Data Interpretation",
-  "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "In how many formats is Stores at least 20% of the row total, and Revenue at least 20% of the same row total?",
-  "options": [
-   "3",
-   "0",
-   "1",
-   "2"
-  ],
-  "answer": 1,
-  "explanation": "Key Concept: Two conditions, so a row has to clear both. Clearing one is worth nothing.\nStep-by-Step Solution: Hypermarket has 0.4% and 66.6%; Supermarket has 1.6% and 61.7%; Convenience has 8.0% and 53.3%; Online has 0.0% and 80.1%; Cash and carry has 0.5% and 69.9%. A row counts only when both shares reach 20%, which gives 0.\nExam Trap: Counting the rows that clear either condition inflates the answer; the rows that clear only one are the distractors.",
-  "shortcut": "Convert each row once to a share of its base, then cross the two tests.",
-  "trap": "Counting the rows that clear either condition inflates the answer; the rows that clear only one are the distractors.",
-  "passage": "Five retail formats report revenue, store count, floor area and staff. The online format has no stores, which is the point of it.\n\nFormat | Revenue | Stores | Floor | Staff\nHypermarket | 4200 | 24 | 180 | 1900\nSupermarket | 2600 | 68 | 95 | 1450\nConvenience | 1400 | 210 | 38 | 980\nOnline | 3100 | 0 | 12 | 760\nCash and carry | 1800 | 14 | 140 | 620",
-  "tags": [
-   "Data Interpretation",
-   "COUNT",
-   "device:twin_condition"
-  ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Format",
-      "Revenue",
-      "Stores",
-      "Floor",
-      "Staff"
-     ],
-     "rows": [
-      [
-       "Hypermarket",
-       "4200",
-       "24",
-       "180",
-       "1900"
-      ],
-      [
-       "Supermarket",
-       "2600",
-       "68",
-       "95",
-       "1450"
-      ],
-      [
-       "Convenience",
-       "1400",
-       "210",
-       "38",
-       "980"
-      ],
-      [
-       "Online",
-       "3100",
-       "0",
-       "12",
-       "760"
-      ],
-      [
-       "Cash and carry",
-       "1800",
-       "14",
-       "140",
-       "620"
-      ]
-     ],
-     "alt": "Five retail formats report revenue, store count, floor area and staff: 5 rows over the columns Revenue, Stores, Floor, Staff.",
-     "caption": "Five retail formats report revenue, store count, floor area and staff."
-    },
-    "caption": "Five retail formats report revenue, store count, floor area and staff."
-   },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "Hypermarket",
-      "Supermarket",
-      "Convenience",
-      "Online",
-      "Cash and carry"
-     ],
-     "series": [
-      {
-       "name": "Stores",
-       "values": [
-        24,
-        68,
-        210,
-        0,
-        14
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Stores",
-     "rows": [
-      [
-       "Hypermarket",
-       24
-      ],
-      [
-       "Supermarket",
-       68
-      ],
-      [
-       "Convenience",
-       210
-      ],
-      [
-       "Online",
-       0
-      ],
-      [
-       "Cash and carry",
-       14
-      ]
-     ],
-     "alt": "Stores, format by formats, as bars.",
-     "caption": "Stores for each format."
-    }
-   }
-  ]
- },
- "di6-02-q01": {
-  "id": "di6-02-q01",
-  "section": "QADI",
-  "qtype": "mcq",
-  "topic": "Data Interpretation",
-  "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "The average Valid over the 5 constituencies, to the nearest whole number, is",
-  "options": [
-   "1251",
-   "783",
-   "780",
-   "705"
-  ],
-  "answer": 1,
-  "explanation": "Key Concept: An average over the rows is the column total divided by the count of rows -- not the total, and not the middle row.\nStep-by-Step Solution: The column totals 3914 over 5 rows, so the mean is 783.\nExam Trap: Reporting the column total, or the middle row read off the table, answers a different question.",
-  "shortcut": "Sum the column once, divide by the row count.",
-  "trap": "Reporting the column total, or the middle row read off the table, answers a different question.",
-  "passage": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray. All counts are in thousands except the last.\n\nConstituency | Electors | Polled | Valid | Candidates\nE1 | 1420 | 968 | 941 | 14\nE2 | 1180 | 742 | 719 | 11\nE3 | 1860 | 1284 | 1251 | 18\nE4 | 640 | 392 | 381 | 8\nE5 | 980 | 641 | 622 | 12",
-  "tags": [
-   "Data Interpretation",
-   "AVERAGE",
-   "device:column_average"
-  ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Constituency",
-      "Electors",
-      "Polled",
-      "Valid",
-      "Candidates"
-     ],
-     "rows": [
-      [
-       "E1",
-       "1420",
-       "968",
-       "941",
-       "14"
-      ],
-      [
-       "E2",
-       "1180",
-       "742",
-       "719",
-       "11"
-      ],
-      [
-       "E3",
-       "1860",
-       "1284",
-       "1251",
-       "18"
-      ],
-      [
-       "E4",
-       "640",
-       "392",
-       "381",
-       "8"
-      ],
-      [
-       "E5",
-       "980",
-       "641",
-       "622",
-       "12"
-      ]
-     ],
-     "alt": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray: 5 rows over the columns Electors, Polled, Valid, Candidates.",
-     "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
-    },
-    "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
-   },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "E1",
-      "E2",
-      "E3",
-      "E4",
-      "E5"
-     ],
-     "series": [
-      {
-       "name": "Electors",
-       "values": [
-        1420,
-        1180,
-        1860,
-        640,
-        980
-       ]
-      },
-      {
-       "name": "Polled",
-       "values": [
-        968,
-        742,
-        1284,
-        392,
-        641
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Electors and Polled",
-     "rows": [
-      [
-       "E1",
-       1420,
-       968
-      ],
-      [
-       "E2",
-       1180,
-       742
-      ],
-      [
-       "E3",
-       1860,
-       1284
-      ],
-      [
-       "E4",
-       640,
-       392
-      ],
-      [
-       "E5",
-       980,
-       641
-      ]
-     ],
-     "alt": "Electors against Polled, constituency by constituencies, as bars.",
-     "caption": "Electors and Polled for each constituency."
-    }
-   }
-  ]
- },
- "di6-02-q02": {
-  "id": "di6-02-q02",
+ "di6-03-q01": {
+  "id": "di6-03-q01",
   "section": "QADI",
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
   "prompt": "The ratio of the total Electors to the total Polled across all rows is closest to",
   "options": [
-   "1.51",
    "0.66",
    "2.51",
-   "3.02"
+   "3.02",
+   "1.51"
   ],
-  "answer": 0,
+  "answer": 3,
   "explanation": "Key Concept: Both sides of a ratio are totals of their own column, not one cell each.\nStep-by-Step Solution: Electors totals 6080 and Polled totals 4027, so the ratio is 1.51.\nExam Trap: Inverting the ratio is offered, so the direction has to be read from the wording.",
   "shortcut": "Total each column, then divide once.",
   "trap": "Inverting the ratio is offered, so the direction has to be read from the wording.",
@@ -25845,28 +23626,28 @@
    }
   ]
  },
- "di6-02-q03": {
-  "id": "di6-02-q03",
+ "di6-03-q02": {
+  "id": "di6-03-q02",
   "section": "QADI",
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "Which Constituency had the highest Electors?",
+  "prompt": "The average Valid over the 5 constituencies, to the nearest whole number, is",
   "options": [
-   "E4",
-   "E5",
-   "E3",
-   "E1"
+   "783",
+   "780",
+   "705",
+   "1251"
   ],
-  "answer": 2,
-  "explanation": "Key Concept: The whole column has to be compared; the answer is the row at one end of the order, not the row with the largest total.\nStep-by-Step Solution: E3 reads 1860 and E4 reads 640, so the highest is E3.\nExam Trap: Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "shortcut": "Scan the one column and take its end.",
-  "trap": "Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
+  "answer": 0,
+  "explanation": "Key Concept: An average over the rows is the column total divided by the count of rows -- not the total, and not the middle row.\nStep-by-Step Solution: The column totals 3914 over 5 rows, so the mean is 783.\nExam Trap: Reporting the column total, or the middle row read off the table, answers a different question.",
+  "shortcut": "Sum the column once, divide by the row count.",
+  "trap": "Reporting the column total, or the middle row read off the table, answers a different question.",
   "passage": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray. All counts are in thousands except the last.\n\nConstituency | Electors | Polled | Valid | Candidates\nE1 | 1420 | 968 | 941 | 14\nE2 | 1180 | 742 | 719 | 11\nE3 | 1860 | 1284 | 1251 | 18\nE4 | 640 | 392 | 381 | 8\nE5 | 980 | 641 | 622 | 12",
   "tags": [
    "Data Interpretation",
-   "EXTREME",
-   "device:extreme_row"
+   "AVERAGE",
+   "device:column_average"
   ],
   "figures": [
    {
@@ -25988,21 +23769,21 @@
    }
   ]
  },
- "di6-02-q04": {
-  "id": "di6-02-q04",
+ "di6-03-q03": {
+  "id": "di6-03-q03",
   "section": "QADI",
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What is the Candidates recorded for E3?",
+  "prompt": "What is the Electors recorded for E1?",
   "options": [
-   "1860",
-   "1284",
-   "1251",
-   "18"
+   "14",
+   "1420",
+   "968",
+   "941"
   ],
-  "answer": 3,
-  "explanation": "Key Concept: One named cell, read on the intersection of its row and its column.\nStep-by-Step Solution: Candidates is on row E3 and column Candidates, and the grid reads 18 there.\nExam Trap: The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
+  "answer": 1,
+  "explanation": "Key Concept: One named cell, read on the intersection of its row and its column.\nStep-by-Step Solution: Electors is on row E1 and column Electors, and the grid reads 1420 there.\nExam Trap: The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
   "shortcut": "Find the row label, then the column heading, then the cell.",
   "trap": "The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
   "passage": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray. All counts are in thousands except the last.\n\nConstituency | Electors | Polled | Valid | Candidates\nE1 | 1420 | 968 | 941 | 14\nE2 | 1180 | 742 | 719 | 11\nE3 | 1860 | 1284 | 1251 | 18\nE4 | 640 | 392 | 381 | 8\nE5 | 980 | 641 | 622 | 12",
@@ -26131,28 +23912,28 @@
    }
   ]
  },
- "di6-02-q05": {
-  "id": "di6-02-q05",
+ "di6-03-q04": {
+  "id": "di6-03-q04",
   "section": "QADI",
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "By what percentage did Electors rise from E2 to E3?",
+  "prompt": "Which Constituency had the lowest Valid?",
   "options": [
-   "57.6%",
-   "53.1%",
-   "62.6%",
-   "52.6%"
+   "E3",
+   "E5",
+   "E1",
+   "E4"
   ],
-  "answer": 0,
-  "explanation": "Key Concept: A percentage change divides the difference by the *earlier* value, not by the later one and not by the row total.\nStep-by-Step Solution: E2 reads 1180 and E3 reads 1860, a rise of 680, which is 57.6% of 1180.\nExam Trap: Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "shortcut": "Difference over the earlier figure, once.",
-  "trap": "Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
+  "answer": 3,
+  "explanation": "Key Concept: The whole column has to be compared; the answer is the row at one end of the order, not the row with the largest total.\nStep-by-Step Solution: E4 reads 381 and E3 reads 1251, so the lowest is E4.\nExam Trap: Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
+  "shortcut": "Scan the one column and take its end.",
+  "trap": "Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
   "passage": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray. All counts are in thousands except the last.\n\nConstituency | Electors | Polled | Valid | Candidates\nE1 | 1420 | 968 | 941 | 14\nE2 | 1180 | 742 | 719 | 11\nE3 | 1860 | 1284 | 1251 | 18\nE4 | 640 | 392 | 381 | 8\nE5 | 980 | 641 | 622 | 12",
   "tags": [
    "Data Interpretation",
-   "CHANGE",
-   "device:period_change"
+   "EXTREME",
+   "device:extreme_row"
   ],
   "figures": [
    {
@@ -26274,21 +24055,21 @@
    }
   ]
  },
- "di6-02-q06": {
-  "id": "di6-02-q06",
+ "di6-03-q05": {
+  "id": "di6-03-q05",
   "section": "QADI",
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What percentage of the total Candidates recorded across all 5 constituencies did E5 account for? (Give one decimal place.)",
+  "prompt": "What percentage of the total Electors recorded across all 5 constituencies did E5 account for? (Give one decimal place.)",
   "options": [
-   "81.0%",
-   "22.2%",
-   "19.0%",
-   "0.5%"
+   "83.9%",
+   "23.4%",
+   "16.1%",
+   "43.5%"
   ],
   "answer": 2,
-  "explanation": "Key Concept: The base is the column total, not the row total. E5 contributed 12 out of 63.\nStep-by-Step Solution: 12 divides by 63, giving 19.0%.\nExam Trap: Dividing by the row total of E5 (2255) answers a different question.",
+  "explanation": "Key Concept: The base is the column total, not the row total. E5 contributed 980 out of 6080.\nStep-by-Step Solution: 980 divides by 6080, giving 16.1%.\nExam Trap: Dividing by the row total of E5 (2255) answers a different question.",
   "shortcut": "Divide the single cell by the column total, once.",
   "trap": "Dividing by the row total of E5 (2255) answers a different question.",
   "passage": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray. All counts are in thousands except the last.\n\nConstituency | Electors | Polled | Valid | Candidates\nE1 | 1420 | 968 | 941 | 14\nE2 | 1180 | 742 | 719 | 11\nE3 | 1860 | 1284 | 1251 | 18\nE4 | 640 | 392 | 381 | 8\nE5 | 980 | 641 | 622 | 12",
@@ -26417,664 +24198,24 @@
    }
   ]
  },
- "di6-03-q01": {
-  "id": "di6-03-q01",
-  "section": "QADI",
-  "qtype": "mcq",
-  "topic": "Data Interpretation",
-  "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "The ratio of the total Issues to the total Overdue across all rows is closest to",
-  "options": [
-   "0.02",
-   "46.85",
-   "91.69",
-   "45.85"
-  ],
-  "answer": 3,
-  "explanation": "Key Concept: Both sides of a ratio are totals of their own column, not one cell each.\nStep-by-Step Solution: Issues totals 64000 and Overdue totals 1396, so the ratio is 45.85.\nExam Trap: Inverting the ratio is offered, so the direction has to be read from the wording.",
-  "shortcut": "Total each column, then divide once.",
-  "trap": "Inverting the ratio is offered, so the direction has to be read from the wording.",
-  "passage": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue.\n\nSection | Titles | Issues | Members | Overdue\nL1 | 4200 | 18600 | 1240 | 380\nL2 | 3100 | 9200 | 860 | 240\nL3 | 5600 | 24800 | 1860 | 512\nL4 | 1800 | 4100 | 420 | 96\nL5 | 2600 | 7300 | 680 | 168",
-  "tags": [
-   "Data Interpretation",
-   "RATIO",
-   "device:ratio_of_totals"
-  ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Section",
-      "Titles",
-      "Issues",
-      "Members",
-      "Overdue"
-     ],
-     "rows": [
-      [
-       "L1",
-       "4200",
-       "18600",
-       "1240",
-       "380"
-      ],
-      [
-       "L2",
-       "3100",
-       "9200",
-       "860",
-       "240"
-      ],
-      [
-       "L3",
-       "5600",
-       "24800",
-       "1860",
-       "512"
-      ],
-      [
-       "L4",
-       "1800",
-       "4100",
-       "420",
-       "96"
-      ],
-      [
-       "L5",
-       "2600",
-       "7300",
-       "680",
-       "168"
-      ]
-     ],
-     "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
-     "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
-    },
-    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
-   },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
-     ],
-     "series": [
-      {
-       "name": "Issues",
-       "values": [
-        18600,
-        9200,
-        24800,
-        4100,
-        7300
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Issues",
-     "rows": [
-      [
-       "L1",
-       18600
-      ],
-      [
-       "L2",
-       9200
-      ],
-      [
-       "L3",
-       24800
-      ],
-      [
-       "L4",
-       4100
-      ],
-      [
-       "L5",
-       7300
-      ]
-     ],
-     "alt": "Issues, section by sections, as bars.",
-     "caption": "Issues for each section."
-    }
-   }
-  ]
- },
- "di6-03-q02": {
-  "id": "di6-03-q02",
-  "section": "QADI",
-  "qtype": "mcq",
-  "topic": "Data Interpretation",
-  "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "The average Members over the 5 sections, to the nearest whole number, is",
-  "options": [
-   "1012",
-   "1010",
-   "911",
-   "1860"
-  ],
-  "answer": 0,
-  "explanation": "Key Concept: An average over the rows is the column total divided by the count of rows -- not the total, and not the middle row.\nStep-by-Step Solution: The column totals 5060 over 5 rows, so the mean is 1012.\nExam Trap: Reporting the column total, or the middle row read off the table, answers a different question.",
-  "shortcut": "Sum the column once, divide by the row count.",
-  "trap": "Reporting the column total, or the middle row read off the table, answers a different question.",
-  "passage": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue.\n\nSection | Titles | Issues | Members | Overdue\nL1 | 4200 | 18600 | 1240 | 380\nL2 | 3100 | 9200 | 860 | 240\nL3 | 5600 | 24800 | 1860 | 512\nL4 | 1800 | 4100 | 420 | 96\nL5 | 2600 | 7300 | 680 | 168",
-  "tags": [
-   "Data Interpretation",
-   "AVERAGE",
-   "device:column_average"
-  ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Section",
-      "Titles",
-      "Issues",
-      "Members",
-      "Overdue"
-     ],
-     "rows": [
-      [
-       "L1",
-       "4200",
-       "18600",
-       "1240",
-       "380"
-      ],
-      [
-       "L2",
-       "3100",
-       "9200",
-       "860",
-       "240"
-      ],
-      [
-       "L3",
-       "5600",
-       "24800",
-       "1860",
-       "512"
-      ],
-      [
-       "L4",
-       "1800",
-       "4100",
-       "420",
-       "96"
-      ],
-      [
-       "L5",
-       "2600",
-       "7300",
-       "680",
-       "168"
-      ]
-     ],
-     "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
-     "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
-    },
-    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
-   },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
-     ],
-     "series": [
-      {
-       "name": "Issues",
-       "values": [
-        18600,
-        9200,
-        24800,
-        4100,
-        7300
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Issues",
-     "rows": [
-      [
-       "L1",
-       18600
-      ],
-      [
-       "L2",
-       9200
-      ],
-      [
-       "L3",
-       24800
-      ],
-      [
-       "L4",
-       4100
-      ],
-      [
-       "L5",
-       7300
-      ]
-     ],
-     "alt": "Issues, section by sections, as bars.",
-     "caption": "Issues for each section."
-    }
-   }
-  ]
- },
- "di6-03-q03": {
-  "id": "di6-03-q03",
-  "section": "QADI",
-  "qtype": "mcq",
-  "topic": "Data Interpretation",
-  "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What is the Titles recorded for L1?",
-  "options": [
-   "380",
-   "4200",
-   "18600",
-   "1240"
-  ],
-  "answer": 1,
-  "explanation": "Key Concept: One named cell, read on the intersection of its row and its column.\nStep-by-Step Solution: Titles is on row L1 and column Titles, and the grid reads 4200 there.\nExam Trap: The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "shortcut": "Find the row label, then the column heading, then the cell.",
-  "trap": "The nearby values are the same row in another column or another row in the same column, which is the wrong intersection.",
-  "passage": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue.\n\nSection | Titles | Issues | Members | Overdue\nL1 | 4200 | 18600 | 1240 | 380\nL2 | 3100 | 9200 | 860 | 240\nL3 | 5600 | 24800 | 1860 | 512\nL4 | 1800 | 4100 | 420 | 96\nL5 | 2600 | 7300 | 680 | 168",
-  "tags": [
-   "Data Interpretation",
-   "READ",
-   "device:read_cell"
-  ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Section",
-      "Titles",
-      "Issues",
-      "Members",
-      "Overdue"
-     ],
-     "rows": [
-      [
-       "L1",
-       "4200",
-       "18600",
-       "1240",
-       "380"
-      ],
-      [
-       "L2",
-       "3100",
-       "9200",
-       "860",
-       "240"
-      ],
-      [
-       "L3",
-       "5600",
-       "24800",
-       "1860",
-       "512"
-      ],
-      [
-       "L4",
-       "1800",
-       "4100",
-       "420",
-       "96"
-      ],
-      [
-       "L5",
-       "2600",
-       "7300",
-       "680",
-       "168"
-      ]
-     ],
-     "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
-     "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
-    },
-    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
-   },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
-     ],
-     "series": [
-      {
-       "name": "Issues",
-       "values": [
-        18600,
-        9200,
-        24800,
-        4100,
-        7300
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Issues",
-     "rows": [
-      [
-       "L1",
-       18600
-      ],
-      [
-       "L2",
-       9200
-      ],
-      [
-       "L3",
-       24800
-      ],
-      [
-       "L4",
-       4100
-      ],
-      [
-       "L5",
-       7300
-      ]
-     ],
-     "alt": "Issues, section by sections, as bars.",
-     "caption": "Issues for each section."
-    }
-   }
-  ]
- },
- "di6-03-q04": {
-  "id": "di6-03-q04",
-  "section": "QADI",
-  "qtype": "mcq",
-  "topic": "Data Interpretation",
-  "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "Which Section had the lowest Members?",
-  "options": [
-   "L3",
-   "L5",
-   "L1",
-   "L4"
-  ],
-  "answer": 3,
-  "explanation": "Key Concept: The whole column has to be compared; the answer is the row at one end of the order, not the row with the largest total.\nStep-by-Step Solution: L4 reads 420 and L3 reads 1860, so the lowest is L4.\nExam Trap: Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "shortcut": "Scan the one column and take its end.",
-  "trap": "Picking the row that is biggest on another column is the usual slip: these columns are not ranked together.",
-  "passage": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue.\n\nSection | Titles | Issues | Members | Overdue\nL1 | 4200 | 18600 | 1240 | 380\nL2 | 3100 | 9200 | 860 | 240\nL3 | 5600 | 24800 | 1860 | 512\nL4 | 1800 | 4100 | 420 | 96\nL5 | 2600 | 7300 | 680 | 168",
-  "tags": [
-   "Data Interpretation",
-   "EXTREME",
-   "device:extreme_row"
-  ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Section",
-      "Titles",
-      "Issues",
-      "Members",
-      "Overdue"
-     ],
-     "rows": [
-      [
-       "L1",
-       "4200",
-       "18600",
-       "1240",
-       "380"
-      ],
-      [
-       "L2",
-       "3100",
-       "9200",
-       "860",
-       "240"
-      ],
-      [
-       "L3",
-       "5600",
-       "24800",
-       "1860",
-       "512"
-      ],
-      [
-       "L4",
-       "1800",
-       "4100",
-       "420",
-       "96"
-      ],
-      [
-       "L5",
-       "2600",
-       "7300",
-       "680",
-       "168"
-      ]
-     ],
-     "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
-     "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
-    },
-    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
-   },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
-     ],
-     "series": [
-      {
-       "name": "Issues",
-       "values": [
-        18600,
-        9200,
-        24800,
-        4100,
-        7300
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Issues",
-     "rows": [
-      [
-       "L1",
-       18600
-      ],
-      [
-       "L2",
-       9200
-      ],
-      [
-       "L3",
-       24800
-      ],
-      [
-       "L4",
-       4100
-      ],
-      [
-       "L5",
-       7300
-      ]
-     ],
-     "alt": "Issues, section by sections, as bars.",
-     "caption": "Issues for each section."
-    }
-   }
-  ]
- },
- "di6-03-q05": {
-  "id": "di6-03-q05",
-  "section": "QADI",
-  "qtype": "mcq",
-  "topic": "Data Interpretation",
-  "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "What percentage of the total Titles recorded across all 5 sections did L5 account for? (Give one decimal place.)",
-  "options": [
-   "85.0%",
-   "24.3%",
-   "15.0%",
-   "24.2%"
-  ],
-  "answer": 2,
-  "explanation": "Key Concept: The base is the column total, not the row total. L5 contributed 2600 out of 17300.\nStep-by-Step Solution: 2600 divides by 17300, giving 15.0%.\nExam Trap: Dividing by the row total of L5 (10748) answers a different question.",
-  "shortcut": "Divide the single cell by the column total, once.",
-  "trap": "Dividing by the row total of L5 (10748) answers a different question.",
-  "passage": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue.\n\nSection | Titles | Issues | Members | Overdue\nL1 | 4200 | 18600 | 1240 | 380\nL2 | 3100 | 9200 | 860 | 240\nL3 | 5600 | 24800 | 1860 | 512\nL4 | 1800 | 4100 | 420 | 96\nL5 | 2600 | 7300 | 680 | 168",
-  "tags": [
-   "Data Interpretation",
-   "PERCENT",
-   "device:share_of_column"
-  ],
-  "figures": [
-   {
-    "kind": "data-table",
-    "spec": {
-     "columns": [
-      "Section",
-      "Titles",
-      "Issues",
-      "Members",
-      "Overdue"
-     ],
-     "rows": [
-      [
-       "L1",
-       "4200",
-       "18600",
-       "1240",
-       "380"
-      ],
-      [
-       "L2",
-       "3100",
-       "9200",
-       "860",
-       "240"
-      ],
-      [
-       "L3",
-       "5600",
-       "24800",
-       "1860",
-       "512"
-      ],
-      [
-       "L4",
-       "1800",
-       "4100",
-       "420",
-       "96"
-      ],
-      [
-       "L5",
-       "2600",
-       "7300",
-       "680",
-       "168"
-      ]
-     ],
-     "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
-     "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
-    },
-    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
-   },
-   {
-    "kind": "bar-chart",
-    "spec": {
-     "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
-     ],
-     "series": [
-      {
-       "name": "Issues",
-       "values": [
-        18600,
-        9200,
-        24800,
-        4100,
-        7300
-       ]
-      }
-     ],
-     "unit": "",
-     "axis": "Issues",
-     "rows": [
-      [
-       "L1",
-       18600
-      ],
-      [
-       "L2",
-       9200
-      ],
-      [
-       "L3",
-       24800
-      ],
-      [
-       "L4",
-       4100
-      ],
-      [
-       "L5",
-       7300
-      ]
-     ],
-     "alt": "Issues, section by sections, as bars.",
-     "caption": "Issues for each section."
-    }
-   }
-  ]
- },
  "di6-03-q06": {
   "id": "di6-03-q06",
   "section": "QADI",
   "qtype": "mcq",
   "topic": "Data Interpretation",
   "difficulty": "IPMAT Indore - exam standard",
-  "prompt": "By what percentage did Members rise from L2 to L3?",
+  "prompt": "By what percentage did Valid rise from E2 to E3?",
   "options": [
-   "116.3%",
-   "61.9%",
-   "121.3%",
-   "111.3%"
+   "74.0%",
+   "63.3%",
+   "79.0%",
+   "69.0%"
   ],
   "answer": 0,
-  "explanation": "Key Concept: A percentage change divides the difference by the *earlier* value, not by the later one and not by the row total.\nStep-by-Step Solution: L2 reads 860 and L3 reads 1860, a rise of 1000, which is 116.3% of 860.\nExam Trap: Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
+  "explanation": "Key Concept: A percentage change divides the difference by the *earlier* value, not by the later one and not by the row total.\nStep-by-Step Solution: E2 reads 719 and E3 reads 1251, a rise of 532, which is 74.0% of 719.\nExam Trap: Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
   "shortcut": "Difference over the earlier figure, once.",
   "trap": "Dividing by the later value gives a smaller percentage and is the commonest wrong option on this item type.",
-  "passage": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue.\n\nSection | Titles | Issues | Members | Overdue\nL1 | 4200 | 18600 | 1240 | 380\nL2 | 3100 | 9200 | 860 | 240\nL3 | 5600 | 24800 | 1860 | 512\nL4 | 1800 | 4100 | 420 | 96\nL5 | 2600 | 7300 | 680 | 168",
+  "passage": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray. All counts are in thousands except the last.\n\nConstituency | Electors | Polled | Valid | Candidates\nE1 | 1420 | 968 | 941 | 14\nE2 | 1180 | 742 | 719 | 11\nE3 | 1860 | 1284 | 1251 | 18\nE4 | 640 | 392 | 381 | 8\nE5 | 980 | 641 | 622 | 12",
   "tags": [
    "Data Interpretation",
    "CHANGE",
@@ -27085,102 +24226,117 @@
     "kind": "data-table",
     "spec": {
      "columns": [
-      "Section",
-      "Titles",
-      "Issues",
-      "Members",
-      "Overdue"
+      "Constituency",
+      "Electors",
+      "Polled",
+      "Valid",
+      "Candidates"
      ],
      "rows": [
       [
-       "L1",
-       "4200",
-       "18600",
-       "1240",
-       "380"
+       "E1",
+       "1420",
+       "968",
+       "941",
+       "14"
       ],
       [
-       "L2",
-       "3100",
-       "9200",
-       "860",
-       "240"
+       "E2",
+       "1180",
+       "742",
+       "719",
+       "11"
       ],
       [
-       "L3",
-       "5600",
-       "24800",
+       "E3",
        "1860",
-       "512"
+       "1284",
+       "1251",
+       "18"
       ],
       [
-       "L4",
-       "1800",
-       "4100",
-       "420",
-       "96"
+       "E4",
+       "640",
+       "392",
+       "381",
+       "8"
       ],
       [
-       "L5",
-       "2600",
-       "7300",
-       "680",
-       "168"
+       "E5",
+       "980",
+       "641",
+       "622",
+       "12"
       ]
      ],
-     "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
-     "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+     "alt": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray: 5 rows over the columns Electors, Polled, Valid, Candidates.",
+     "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
     },
-    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+    "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
    },
    {
     "kind": "bar-chart",
     "spec": {
      "categories": [
-      "L1",
-      "L2",
-      "L3",
-      "L4",
-      "L5"
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
      ],
      "series": [
       {
-       "name": "Issues",
+       "name": "Electors",
        "values": [
-        18600,
-        9200,
-        24800,
-        4100,
-        7300
+        1420,
+        1180,
+        1860,
+        640,
+        980
+       ]
+      },
+      {
+       "name": "Polled",
+       "values": [
+        968,
+        742,
+        1284,
+        392,
+        641
        ]
       }
      ],
      "unit": "",
-     "axis": "Issues",
+     "axis": "Electors and Polled",
      "rows": [
       [
-       "L1",
-       18600
+       "E1",
+       1420,
+       968
       ],
       [
-       "L2",
-       9200
+       "E2",
+       1180,
+       742
       ],
       [
-       "L3",
-       24800
+       "E3",
+       1860,
+       1284
       ],
       [
-       "L4",
-       4100
+       "E4",
+       640,
+       392
       ],
       [
-       "L5",
-       7300
+       "E5",
+       980,
+       641
       ]
      ],
-     "alt": "Issues, section by sections, as bars.",
-     "caption": "Issues for each section."
+     "alt": "Electors against Polled, constituency by constituencies, as bars.",
+     "caption": "Electors and Polled for each constituency."
     }
    }
   ]
@@ -27421,7 +24577,7 @@
    {
     "key": "b3",
     "short": "DI-3",
-    "label": "Archive",
+    "label": "Matrix Drugs Organisms",
     "qtype": "mcq",
     "count": 6,
     "durationMin": 10,
@@ -27433,7 +24589,7 @@
      "di18-03-q17",
      "di18-03-q18"
     ],
-    "caselet": "archive"
+    "caselet": "matrix-drugs-organisms"
    }
   ],
   "caselets": [
@@ -27506,7 +24662,7 @@
    {
     "key": "b3",
     "short": "DI-3",
-    "label": "Telecom",
+    "label": "Matrix Couriers Cities",
     "qtype": "mcq",
     "count": 6,
     "durationMin": 10,
@@ -27518,7 +24674,7 @@
      "di18-04-q17",
      "di18-04-q18"
     ],
-    "caselet": "telecom"
+    "caselet": "matrix-couriers-cities"
    }
   ],
   "caselets": [
@@ -27676,7 +24832,7 @@
    {
     "key": "b3",
     "short": "DI-3",
-    "label": "Employment",
+    "label": "Matrix Teams Tasks",
     "qtype": "mcq",
     "count": 6,
     "durationMin": 10,
@@ -27688,7 +24844,7 @@
      "di18-06-q17",
      "di18-06-q18"
     ],
-    "caselet": "employment"
+    "caselet": "matrix-teams-tasks"
    }
   ],
   "caselets": [
@@ -27761,7 +24917,7 @@
    {
     "key": "b3",
     "short": "DI-3",
-    "label": "Ferry",
+    "label": "Matrix Crops Soils",
     "qtype": "mcq",
     "count": 6,
     "durationMin": 10,
@@ -27773,7 +24929,7 @@
      "di18-07-q17",
      "di18-07-q18"
     ],
-    "caselet": "ferry"
+    "caselet": "matrix-crops-soils"
    }
   ],
   "caselets": [
@@ -27931,7 +25087,7 @@
    {
     "key": "b3",
     "short": "DI-3",
-    "label": "Companies",
+    "label": "Matrix Ships Ports",
     "qtype": "mcq",
     "count": 6,
     "durationMin": 10,
@@ -27943,7 +25099,7 @@
      "di18-09-q17",
      "di18-09-q18"
     ],
-    "caselet": "companies"
+    "caselet": "matrix-ships-ports"
    }
   ],
   "caselets": [
@@ -28016,7 +25172,7 @@
    {
     "key": "b3",
     "short": "DI-3",
-    "label": "Ports",
+    "label": "Matrix Students Raags",
     "qtype": "mcq",
     "count": 6,
     "durationMin": 10,
@@ -28028,7 +25184,7 @@
      "di18-10-q17",
      "di18-10-q18"
     ],
-    "caselet": "ports"
+    "caselet": "matrix-students-raags"
    }
   ],
   "caselets": [
@@ -28041,7 +25197,7 @@
  {
   "id": "di6-01",
   "title": "DI Drill 01",
-  "subtitle": "Retail",
+  "subtitle": "Constraint Grid",
   "durationMin": 10,
   "ids": [
    "di6-01-q01",
@@ -28051,12 +25207,12 @@
    "di6-01-q05",
    "di6-01-q06"
   ],
-  "note": "One caselet, six questions, 10 minutes. A single block on one data set: use it when one device keeps costing you marks, not as a full paper.",
+  "note": "One partly-filled grid and four rules, six deductions. Every key is the unique solution to the printed grid, re-solved from the passage by the verifier.",
   "sections": [
    {
     "key": "b1",
-    "short": "DI",
-    "label": "Retail",
+    "short": "DI-1",
+    "label": "Constraint Grid",
     "qtype": "mcq",
     "count": 6,
     "durationMin": 10,
@@ -28068,17 +25224,17 @@
      "di6-01-q05",
      "di6-01-q06"
     ],
-    "caselet": "retail"
+    "caselet": "matrix-drugs-organisms"
    }
   ],
   "caselets": [
-   "retail"
+   "matrix-drugs-organisms"
   ]
  },
  {
   "id": "di6-02",
   "title": "DI Drill 02",
-  "subtitle": "Elections",
+  "subtitle": "Retail",
   "durationMin": 10,
   "ids": [
    "di6-02-q01",
@@ -28093,7 +25249,7 @@
    {
     "key": "b1",
     "short": "DI",
-    "label": "Elections",
+    "label": "Retail",
     "qtype": "mcq",
     "count": 6,
     "durationMin": 10,
@@ -28105,17 +25261,17 @@
      "di6-02-q05",
      "di6-02-q06"
     ],
-    "caselet": "elections"
+    "caselet": "retail"
    }
   ],
   "caselets": [
-   "elections"
+   "retail"
   ]
  },
  {
   "id": "di6-03",
   "title": "DI Drill 03",
-  "subtitle": "Library",
+  "subtitle": "Elections",
   "durationMin": 10,
   "ids": [
    "di6-03-q01",
@@ -28130,7 +25286,7 @@
    {
     "key": "b1",
     "short": "DI",
-    "label": "Library",
+    "label": "Elections",
     "qtype": "mcq",
     "count": 6,
     "durationMin": 10,
@@ -28142,11 +25298,11 @@
      "di6-03-q05",
      "di6-03-q06"
     ],
-    "caselet": "library"
+    "caselet": "elections"
    }
   ],
   "caselets": [
-   "library"
+   "elections"
   ]
  }
 ];
