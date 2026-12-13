@@ -994,3 +994,14 @@ jobs:
       # median and hard share rather than to the full paper's.
       - name: Sectionals 07 and 08 match the measured short-answer block
         run: python3 tools/new_topics/verify_sa_07_08.py
+
+      # Papers 09 and 10 are the same measured mix pitched one notch harder.
+      # Same discipline as the step above: every one of the thirty keys is
+      # re-derived by a second, independent route (enumeration, exact
+      # Fractions, direct simulation) and compared with the key the paper
+      # actually prints -- so a corrupted key fails here even if the builder
+      # that produced it agrees with itself. The mix is held to the real block's
+      # per-paper counts and the difficulty to median rigor 9 with five or more
+      # hard items, against the real block's 8 and 3.6.
+      - name: Sectionals 09 and 10 are one notch above the real block
+        run: python3 tools/new_topics/verify_sa_09_10.py
