@@ -35145,14 +35145,14 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\\n1. Objectivity, in this setting, means that the number reads the same for everyone who sees it.\\n2. Organisations adopt a number because a number settles an argument.\\n3. What it does not mean is that the number measured the right thing.\\n4. The measure is then defended on the ground that it is objective.\\n5. That is a real virtue, and it is a narrower one than it sounds.",
-      "answerText": "24513",
-      "explanation": "Sentence 2 gives the reason a number is adopted and 4 gives the further defence offered for it, so 2 leads into 4. Sentence 5 comments on that virtue and 1 defines the term 5 depends on, so 5 leads into 1. Sentence 3 completes the definition with what objectivity does not mean and closes the paragraph. The order is 2-4-5-1-3.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. A waiting list records demand, and a hospital that clears its list has recorded less demand than one that does not.\n2. Every measure of unmet need is also a measure of how loudly the need was expressed.\n3. So the trust that answers its letters fastest appears to have the largest problem.\n4. Staff learn this within a year and stop counting the requests they cannot answer.\n5. What then looks like progress is partly the disappearance of the evidence.",
+      "answerText": "21453",
+      "explanation": "Sentence 2 states the principle and 1 gives the case that follows from it: a list counts only what was asked for. Sentence 4 describes how staff respond once they have understood that, and 5 gives the consequence for the numbers. Sentence 3 draws the conclusion with 'So' and closes. The order is 2-1-4-5-3.",
       "tags": [
         "Para Jumbles"
       ],
-      "shortcut": "Reason, defence, comment on the defence, the definition the comment needs, the limit of that definition.",
-      "trap": "Opening with the definition, because definitions read like openings; this one defines a term the paragraph has not yet used.",
+      "shortcut": "Sentence 4 needs a lesson already stated, so it follows 1. Sentence 5's 'then' points back to the counting stopping in 4. Sentence 3 opens with 'So' and closes the argument.",
+      "trap": "Opening with 1, because a concrete hospital reads like a scene-setter; the principle in 2 is what the case is an instance of, and 1's 'and' assumes 2 has already been said.",
       "section": "VARC"
     },
     "ind10-varc-36": {
@@ -35160,7 +35160,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\\n1. The repair was cheap and the bridge reopened within a fortnight.\\n2. For forty years the bridge carried more traffic than its designers had envisaged.\\n3. The inspection that followed found a crack no one had recorded before.\\n4. That fortnight, however, was the last time the bridge was described as safe.\\n5. In its forty-first year a routine inspection was ordered after a lorry broke an axle on it.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. The repair was cheap and the bridge reopened within a fortnight.\n2. For forty years the bridge carried more traffic than its designers had envisaged.\n3. The inspection that followed found a crack no one had recorded before.\n4. That fortnight, however, was the last time the bridge was described as safe.\n5. In its forty-first year a routine inspection was ordered after a lorry broke an axle on it.",
       "answerText": "35214",
       "explanation": "Sentence 3 introduces the inspection, and 5 explains why it was ordered, so 5 must precede 3. Sentence 1 reports the repair that followed the crack, and 4 turns on the 'fortnight' introduced in 1, so 1 precedes 4. Sentence 2 supplies the background that must come first. The order is 2-5-3-1-4.",
       "tags": [
@@ -35175,7 +35175,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\\n1. The result is a literature in which nothing is ever quite withdrawn.\\n2. A retraction is an admission that a claim was wrong.\\n3. Journals, however, are judged on what they publish and not on what they retract.\\n4. It follows that the incentive to retract is weaker than the incentive to publish.\\n5. So a retraction is announced quietly, if it is announced at all.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. The result is a literature in which nothing is ever quite withdrawn.\n2. A retraction is an admission that a claim was wrong.\n3. Journals, however, are judged on what they publish and not on what they retract.\n4. It follows that the incentive to retract is weaker than the incentive to publish.\n5. So a retraction is announced quietly, if it is announced at all.",
       "answerText": "23451",
       "explanation": "Sentence 2 defines the act, and 3 introduces the institutional fact that bears on it, so 2 precedes 3. Sentence 4 draws the consequence of 3, and 5 gives the behavioural result of 4, so 3-4-5. Sentence 1 states the effect on the literature as a whole and must come last. The order is 2-3-4-5-1.",
       "tags": [
@@ -35190,7 +35190,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\\n1. A village that paid no tax appears in the register only as a gap.\\n2. What the archive records is therefore a history of who was worth recording.\\n3. That is a different history from the one the register seems to offer.\\n4. The registers were compiled for revenue, and a clerk wrote down what revenue required.\\n5. Historians have learned to read those gaps as evidence, though of what is disputed.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. A village that paid no tax appears in the register only as a gap.\n2. What the archive records is therefore a history of who was worth recording.\n3. That is a different history from the one the register seems to offer.\n4. The registers were compiled for revenue, and a clerk wrote down what revenue required.\n5. Historians have learned to read those gaps as evidence, though of what is disputed.",
       "answerText": "41253",
       "explanation": "Sentence 4 gives the origin of the registers and 1 gives the instance that follows from it, so 4 precedes 1. Sentence 2 generalises the instance into a claim about the archive, and 3 draws the contrast that claim sets up, so 2 precedes 3. Sentence 5 is the historian's response and closes. The order is 4-1-2-5-3.",
       "tags": [
@@ -35205,7 +35205,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\\n1. Accidents rose for six years before anyone connected them to the rule.\\n2. Every safety rule encodes an assumption about the scale at which it will be used.\\n3. It continued to work, in the sense that the paperwork was completed.\\n4. Nobody revisited the assumption, because the rule had worked.\\n5. The rule was written for a fleet of twelve ships and applied to a fleet of four hundred.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit number.\n1. Accidents rose for six years before anyone connected them to the rule.\n2. Every safety rule encodes an assumption about the scale at which it will be used.\n3. It continued to work, in the sense that the paperwork was completed.\n4. Nobody revisited the assumption, because the rule had worked.\n5. The rule was written for a fleet of twelve ships and applied to a fleet of four hundred.",
       "answerText": "25413",
       "explanation": "Sentence 2 states the general principle and 5 gives the case that exposes it, so 2 precedes 5. Sentence 4 explains why the mismatch persisted and 3 qualifies 'worked', so 4 precedes 3. Sentence 1 gives the consequence and closes. The order is 2-5-4-1-3.",
       "tags": [

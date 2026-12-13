@@ -808,34 +808,44 @@ COMPLETION_H = [
 # --------------------------------------------------------------------------- #
 
 JUMBLES_H = [
+    # The first entry is a five-sentence paragraph on the measurement of unmet
+    # need. An earlier draft used the objectivity paragraph and shipped it as a
+    # verbatim copy of Mock 09's jumble 35, key included: the escaped newlines
+    # below had been written as a literal backslash-n, so the two prompts were
+    # not byte-identical and no duplicate check could see the copy.
     {"topic": "Para Jumbles",
      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit "
-               "number.\\n"
-               "1. Objectivity, in this setting, means that the number reads the same for "
-               "everyone who sees it.\\n"
-               "2. Organisations adopt a number because a number settles an argument.\\n"
-               "3. What it does not mean is that the number measured the right thing.\\n"
-               "4. The measure is then defended on the ground that it is objective.\\n"
-               "5. That is a real virtue, and it is a narrower one than it sounds.",
-     "answerText": "24513",
+               "number.\n"
+               "1. A waiting list records demand, and a hospital that clears its list has "
+               "recorded less demand than one that does not.\n"
+               "2. Every measure of unmet need is also a measure of how loudly the need was "
+               "expressed.\n"
+               "3. So the trust that answers its letters fastest appears to have the largest "
+               "problem.\n"
+               "4. Staff learn this within a year and stop counting the requests they cannot "
+               "answer.\n"
+               "5. What then looks like progress is partly the disappearance of the evidence.",
+     "answerText": "21453",
      "explanation": (
-         "Sentence 2 gives the reason a number is adopted and 4 gives the further defence offered "
-         "for it, so 2 leads into 4. Sentence 5 comments on that virtue and 1 defines the term 5 "
-         "depends on, so 5 leads into 1. Sentence 3 completes the definition with what objectivity "
-         "does not mean and closes the paragraph. The order is 2-4-5-1-3."),
-     "shortcut": "Reason, defence, comment on the defence, the definition the comment needs, the "
-                 "limit of that definition.",
-     "trap": "Opening with the definition, because definitions read like openings; this one defines "
-             "a term the paragraph has not yet used."},
+         "Sentence 2 states the principle and 1 gives the case that follows from it: a list "
+         "counts only what was asked for. Sentence 4 describes how staff respond once they "
+         "have understood that, and 5 gives the consequence for the numbers. Sentence 3 draws "
+         "the conclusion with 'So' and closes. The order is 2-1-4-5-3."),
+     "shortcut": "Sentence 4 needs a lesson already stated, so it follows 1. Sentence 5's "
+                 "'then' points back to the counting stopping in 4. Sentence 3 opens with 'So' "
+                 "and closes the argument.",
+     "trap": "Opening with 1, because a concrete hospital reads like a scene-setter; the "
+             "principle in 2 is what the case is an instance of, and 1's 'and' assumes 2 has "
+             "already been said."},
 
     {"topic": "Para Jumbles",
      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit "
-               "number.\\n"
-               "1. The repair was cheap and the bridge reopened within a fortnight.\\n"
+               "number.\n"
+               "1. The repair was cheap and the bridge reopened within a fortnight.\n"
                "2. For forty years the bridge carried more traffic than its designers had "
-               "envisaged.\\n"
-               "3. The inspection that followed found a crack no one had recorded before.\\n"
-               "4. That fortnight, however, was the last time the bridge was described as safe.\\n"
+               "envisaged.\n"
+               "3. The inspection that followed found a crack no one had recorded before.\n"
+               "4. That fortnight, however, was the last time the bridge was described as safe.\n"
                "5. In its forty-first year a routine inspection was ordered after a lorry broke an "
                "axle on it.",
      "answerText": "35214",
@@ -853,13 +863,13 @@ JUMBLES_H = [
 
     {"topic": "Para Jumbles",
      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit "
-               "number.\\n"
-               "1. The result is a literature in which nothing is ever quite withdrawn.\\n"
-               "2. A retraction is an admission that a claim was wrong.\\n"
+               "number.\n"
+               "1. The result is a literature in which nothing is ever quite withdrawn.\n"
+               "2. A retraction is an admission that a claim was wrong.\n"
                "3. Journals, however, are judged on what they publish and not on what they "
-               "retract.\\n"
+               "retract.\n"
                "4. It follows that the incentive to retract is weaker than the incentive to "
-               "publish.\\n"
+               "publish.\n"
                "5. So a retraction is announced quietly, if it is announced at all.",
      "answerText": "23451",
      "explanation": (
@@ -875,12 +885,12 @@ JUMBLES_H = [
 
     {"topic": "Para Jumbles",
      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit "
-               "number.\\n"
-               "1. A village that paid no tax appears in the register only as a gap.\\n"
-               "2. What the archive records is therefore a history of who was worth recording.\\n"
-               "3. That is a different history from the one the register seems to offer.\\n"
+               "number.\n"
+               "1. A village that paid no tax appears in the register only as a gap.\n"
+               "2. What the archive records is therefore a history of who was worth recording.\n"
+               "3. That is a different history from the one the register seems to offer.\n"
                "4. The registers were compiled for revenue, and a clerk wrote down what revenue "
-               "required.\\n"
+               "required.\n"
                "5. Historians have learned to read those gaps as evidence, though of what is "
                "disputed.",
      "answerText": "41253",
@@ -897,12 +907,12 @@ JUMBLES_H = [
 
     {"topic": "Para Jumbles",
      "prompt": "The sentences below belong to one paragraph. Type the order as a five-digit "
-               "number.\\n"
-               "1. Accidents rose for six years before anyone connected them to the rule.\\n"
+               "number.\n"
+               "1. Accidents rose for six years before anyone connected them to the rule.\n"
                "2. Every safety rule encodes an assumption about the scale at which it will be "
-               "used.\\n"
-               "3. It continued to work, in the sense that the paperwork was completed.\\n"
-               "4. Nobody revisited the assumption, because the rule had worked.\\n"
+               "used.\n"
+               "3. It continued to work, in the sense that the paperwork was completed.\n"
+               "4. Nobody revisited the assumption, because the rule had worked.\n"
                "5. The rule was written for a fleet of twelve ships and applied to a fleet of "
                "four hundred.",
      "answerText": "25413",
