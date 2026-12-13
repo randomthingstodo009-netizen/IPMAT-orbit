@@ -231,6 +231,19 @@ jobs:
       - name: Every mock measures at or above the real Indore papers
         run: python3 tools/indore_rigor_gate.py
 
+      # Exam Mock 09 is the paper whose subtitle carries the most numbers, and
+      # three of them were wrong in a way no gate could see: it claimed a hard
+      # share of 32% where the rigor gate above measures 30%, "thirteen of the
+      # forty quant items are two-part" where fourteen are, and that it was the
+      # hardest of the seven mocks when three of them tie at 9.0. All three were
+      # hand-typed next to numbers the gates compute. `indore_meta_gate` checks
+      # the `blueprint` prose but never the subtitle, which is the paragraph a
+      # student reads on the shelf. This parses every numeric claim out of every
+      # subtitle and re-derives it from the finished bank, and refuses any
+      # thousand-word superlative about relative difficulty.
+      - name: Each mock's subtitle agrees with its own items
+        run: python3 tools/indore_subtitle_gate.py
+
       # Exam Mock 09's quant half is the first written ABOVE paper standard, and
       # the rigor gate above reads its labels and its prose, not its arithmetic.
       # Nine items in this paper shipped with a stem, an option set and an

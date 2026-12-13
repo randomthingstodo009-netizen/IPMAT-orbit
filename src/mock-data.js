@@ -124965,7 +124965,7 @@ window.ORBIT_MOCK_DATA = {
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
       "title": "IPMAT Indore Pattern — Exam Mock 09 (above paper standard)",
-      "subtitle": "The seventh paper, and the only one written to be harder than the real exam on purpose. The 2026 block split is unchanged — 15 short answers, 30 MCQs ending in a five-question caselet, 45 verbal — but every stem carries a rule that has to be found before the arithmetic can start, the linked set runs to three questions, thirteen of the forty quant items are two-part, and four verbal blocks argue against the position a candidate is likely to hold. Measured against the 2025 and 2026 papers it runs a median rigor of 9.0 against their 7.8, with a hard share of 32% against their 29%.",
+      "subtitle": "The seventh paper, and the first built to a target set above the real exam rather than fitted to it. The 2026 block split is unchanged — 15 short answers, 30 MCQs ending in a five-question caselet, 45 verbal — but every stem carries a rule that has to be found before the arithmetic can start, the linked set runs to three questions, fourteen of the forty quant items outside the caselet are two-part, and four verbal blocks argue against the position a candidate is likely to hold. Measured against the 2025 and 2026 papers it runs a median rigor of 9.0 against their 7.8, with a hard share of 30% against their 29%.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [

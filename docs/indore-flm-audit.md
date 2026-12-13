@@ -260,8 +260,17 @@ node tools/mock_varc_audit.js                                    # the audit, ex
 indices. That is expected and unrelated.
 
 Gates that must stay green after a rebuild, all run in CI: `exam_standard`,
-`indore_rigor_gate`, `paper_standard`, `mock_clone_gate`, `mock_content_faults`,
-`mock_answerable`, `verify_mock07`, `verify_mock08`, `verify_mock09`,
-`verify_indore_modern`,
-`di_tables/gate`, `verify_figures`, `raise_standard --check`, and
-`mock_varc_audit`.
+`indore_rigor_gate`, `indore_subtitle_gate`, `paper_standard`, `mock_clone_gate`,
+`mock_content_faults`, `mock_answerable`, `verify_mock07`, `verify_mock08`,
+`verify_mock09`, `verify_indore_modern`, `di_tables/gate`, `verify_figures`,
+`raise_standard --check`, and `mock_varc_audit`.
+
+`indore_subtitle_gate` exists because the subtitle is the one piece of prose
+about a paper that a student reads *before* opening it, and it was the only one
+no gate read. Exam Mock 09 shipped with three wrong numbers in it — a hard share
+of 32% where the rigor gate measures 30%, "thirteen" two-part items where there
+are fourteen, and a claim to be the hardest of the seven mocks when three tie at
+9.0 — and `indore_meta_gate` could not see any of them because it checks the
+`blueprint` prose only. The gate parses each numeric claim back out of the
+subtitle and re-derives it from the bank. It also refuses a claim of being the
+hardest paper, which no paper can truthfully make while 05, 06 and 07 tie.
