@@ -799,3 +799,17 @@ JUMBLES_F = [
      "shortcut": "Follow the loop: priced too low, shortage, more spaces, priced too low again, then the verdict.",
      "trap": "Putting 4 after 2, because 'those steps' seems to refer to the first two; it needs the loop closed in 5."},
 ]
+
+# Every reading question carries its passage. Set E does this at the foot of its
+# own file, and set F shipped without it: the twelve reading questions printed
+# as bare questions with nothing above them, which is the exact fault the note
+# at the end of varc_set_e.py describes. `indore_meta_gate` cannot see it,
+# because that gate only asks whether a *caselet* carries a shared passage, and
+# the reading block has no caselet. Two passages of six, attached here so the
+# two questions sets cannot drift apart again.
+for _q in RC_F1:
+    _q["passage"] = PASSAGE_F1
+for _q in RC_F2:
+    _q["passage"] = PASSAGE_F2
+
+RC_F = RC_F1 + RC_F2

@@ -198,13 +198,72 @@ def balance_positions(items, seed: int):
 #     clause leaves the following word lowercase.
 _OPTION_REF = re.compile(
     r"(?<![A-Za-z(\-])([A-D])(?![A-Za-z)])"
-    r"(?=\s+(?:is|are|does|do|explains|endorses|concerns|introduces|reverses|"
-    r"contradicts|cannot|overstates|reads|sounds|would|names|follows|"
-    r"describes|makes|has|swaps|repeats|restates|borrows|offers|turns|inverts|"
-    r"contains|gets|uses|misreads|ignores|adds|leans|argues|asserts|pairs|"
-    r"matches|attacks|attaches|strengthens|weakens|concerns|carries|presents|"
-    r"keeps|gives|states|fits|rests|treats|comes|says|puts|takes|supports))"
+    # The letter must be NAMING an option, so it is followed by punctuation that
+    # ends a list item or a clause, or by a third-person predicate that says
+    # something about it: "A, B and C", "A and D", "That is B.", "B narrows the
+    # choice". "Plan A was adopted" is not a reference.
+    #
+    # `\b` at the end of the alternation is load-bearing. Without it "A fit"
+    # matches the first three letters of "A fitter works from ...", and the
+    # rewrite then drops a quoted option into the middle of a passage quote --
+    # which is what Mock 06 shipped, reading "A designer works from assumptions
+    # ... . \u201cfitters are better educated\u201d fitter works from what the
+    # machine actually did". Same for "read" in "readers", "state" in
+    # "statement", "rest" in "rests", "come" in "comes back".
+    #
+    # Base and plural forms ("import", "distort") are deliberately NOT listed.
+    # They were added for a two-item list -- "X and D import concerns" -- and
+    # the cost was that every sentence opening "A reading of the clause ..."
+    # read as a reference to option A. That case is already handled: the head
+    # of the list is quoted by this pattern through the `and\b` lookahead, and
+    # the `_tail` pass below then quotes whatever letter stands after the
+    # closing quote. Listing the base forms here only added false positives.
+    r"(?=\s*(?:[,;.]|$|and\b|or\b|is\b|are\b|does\b|do\b|explains\b|"
+    r"endorses\b|concerns\b|introduces\b|reverses\b|contradicts\b|cannot\b|"
+    r"overstates\b|reads\b|sounds\b|would\b|names\b|follows\b|describes\b|"
+    r"makes\b|has\b|swaps\b|repeats\b|restates\b|borrows\b|offers\b|turns\b|"
+    r"inverts\b|contains\b|gets\b|uses\b|misreads\b|ignores\b|adds\b|leans\b|"
+    r"argues\b|asserts\b|pairs\b|matches\b|attacks\b|attaches\b|strengthens\b|"
+    r"weakens\b|carries\b|presents\b|keeps\b|gives\b|states\b|fits\b|rests\b|"
+    r"treats\b|comes\b|says\b|puts\b|takes\b|supports\b|imports\b|refers\b|"
+    r"proposes\b|narrows\b|reduces\b|mistakes\b|concedes\b|raises\b|applies\b|"
+    r"answers\b|assumes\b|fails\b|simply\b|also\b|both\b|instead\b|only\b|"
+    r"distorts\b|misunderstands\b|overstate\b|understates\b|denies\b|"
+    r"grants\b|draws\b|claims\b|implies\b|suggests\b|confuses\b|"
+    r"underestimates\b|exaggerates\b|reverses\b))"
 )
+
+_TRAP_REF = re.compile(
+    r"(?<![A-Za-z('\u201c\-])([A-D])(?![A-Za-z)'\u201d])"
+    r"(?=\s+(?:is|are|feels|sounds|looks|follows|offers|takes|matches|borrows|"
+    r"uses|echoes|reads|attaches|restates|reverses|contradicts|overstates|"
+    r"understates|states|names|concerns|credits|assumes|confuses|exaggerates|"
+    r"underestimates|gives|makes|has|have|would|cannot|does|repeats|imports|"
+    r"puts|keeps|treats|rests|shares|arrives|comes|goes|sits|pulls|points|"
+    r"suggests|claims|argues|works|beats|wins|distorts|misreads|ignores|"
+    r"overreads|narrows|widens|simply|also|both|instead|merely)\b)"
+)
+
+_OPTION_POSSESSIVE = re.compile(r"(?<![A-Za-z])([A-D])(?=['\u2019]s\b)")
+
+# An explanation that counts positions instead of naming them -- "Only the first
+# alternative puts the plural", "The second option draws the conclusion" -- is
+# the same defect as a bare letter: balance_positions rotates the list, and the
+# ordinal then points at whichever option happens to sit third. Two items in
+# Mock 07 shipped describing the key as "the second option" when the key was D,
+# sending the reader to a distractor. The ordinal is rewritten to quote the
+# option it counted, in the order the author wrote -- which is the order this
+# runs in, before any rotation.
+_ORDINALS = {"first": 0, "second": 1, "third": 2, "fourth": 3, "last": 3}
+
+_ORDINAL_REF = re.compile(
+    r"(?:the\s+)?(?P<ord>first|second|third|fourth|last)\s+"
+    r"(?:(?P<noun>option|choice|alternative)\b\s*)?"
+    r"(?=(?:option|choice|alternative|is|are|draws|draw|names|name|states|state|"
+    r"overstates|overstate|reverses|reverse|imports|import|puts|put|has|have|"
+    r"contradicts|contradict|grants|grant|applies|apply|fails|fail|offers|offer|"
+    r"keeps|keep|gives|give|takes|take|reads|read|repeats|repeat|swaps|swap)\b)",
+    re.IGNORECASE)
 
 
 # "That is option B", "which is exactly option A", "Option D precisely names
@@ -233,6 +292,44 @@ def _short_ref(text: str) -> str:
     return cut.rstrip(" .,-") + " ..."
 
 
+def _repair_quotes(text: str) -> str:
+    """Put the punctuation back after a substitution quotes an option in place.
+
+    Quoting an option leaves three artefacts, all three found in the six papers
+    before this existed: the quote jammed against the next word
+    ("...\u201dputs the plural"), a quote opening a sentence with a lowercase
+    letter because the option was written mid-sentence, and a doubled space
+    where a letter stood. Repaired here once, so the two call paths cannot
+    diverge -- they did, and the ordinal-only path kept all three.
+    """
+    # A closing quote is followed by a space unless punctuation already follows.
+    # The ellipsis form is the exception: `_short_ref` writes "the terms of ..."
+    # and the sentence's own full stop then sits after the closing quote, which
+    # is correct and must not be spaced apart.
+    text = re.sub(r"\u201d(?!\s|$|[.,;:!?)\u201d])", "\u201d ", text)
+    # ...but a quote whose text ends in an ellipsis, immediately followed by the
+    # sentence's own full stop, reads as a doubled stop. Collapse it.
+    text = re.sub(r"\.\.\.\u201d\.", "...\u201d", text)
+    # An opening quote needs a space before it unless punctuation already does.
+    text = re.sub(r"(?<=[^\s\u201c(])\u201c", " \u201c", text)
+    text = re.sub(r"\s{2,}", " ", text)
+    # A possessive written after a quoted option leaves an impossible
+    # construction. Quoting B's own words in place of "B's 'bland' does not
+    # follow" gives '"Controversial ... bland"'s 'bland' does not follow', and no
+    # English sentence puts a possessive on a closing quote. The option is
+    # quoted for the words it contains, so the sentence should be about those.
+    def _possessive(m):
+        before = text[:m.start()]
+        article = "The" if re.search(r"[.!?]\s+$", before) else "the"
+        return f"{article} {m.group(2)} in \u201c{m.group(1)}\u201d"
+
+    text = re.sub(r"\u201c([^\u201d]{3,120})\u201d\s*'s\s+(\S+)", _possessive, text)
+    # A quote that now opens a sentence must not begin with a lowercase letter.
+    text = re.sub(r"(?<=[.!?] )\u201c([a-z])",
+                  lambda m: "\u201c" + m.group(1).upper(), text)
+    return text.strip()
+
+
 def name_options_instead_of_letters(items):
     """Rewrite "B is too strong" as "\u201c<option B text>\u201d is too strong"."""
     changed = 0
@@ -241,9 +338,23 @@ def name_options_instead_of_letters(items):
         expl = it.get("explanation") or ""
         if len(opts) != 4:
             continue
-        refs = list(_OPTION_REF.finditer(expl)) + list(
-            _NAMED_OPTION_REF.finditer(expl))
+        # Ordinals first: they name a position in the author's order, and once
+        # the letters have been quoted it is no longer possible to tell which
+        # option "the second option" meant. Two items in Mock 07 shipped calling
+        # the key "the second option" when the key was D.
+        expl = _ORDINAL_REF.sub(
+            lambda m: "\u201c" + _short_ref(opts[_ORDINALS[m.group("ord").lower()]])
+            + "\u201d", expl)
+        refs = (list(_OPTION_REF.finditer(expl))
+                + list(_NAMED_OPTION_REF.finditer(expl))
+                + list(_OPTION_POSSESSIVE.finditer(expl)))
         if not refs:
+            # The ordinal pass may have rewritten the sentence even though a
+            # letter is left in none of it; skipping the repair there is how a
+            # quote ends up jammed against the next word.
+            if expl != (it.get("explanation") or ""):
+                it["explanation"] = _repair_quotes(expl)
+                changed += 1
             continue
         # Rewrite left to right, and do not re-quote a letter that is already
         # inside a quote the second pattern produced.
@@ -270,9 +381,184 @@ def name_options_instead_of_letters(items):
                       lambda m: "\u201c" + m.group(1).upper(), text)
         text = re.sub(r"(?<=[.!?] )(\u201c[^\u201d]+\u201d) (?=[a-z])",
                       lambda m: m.group(1) + " ", text)
-        it["explanation"] = text
+        # A second pass, because the first can leave a reference behind: it
+        # rewrites left to right and skips any match that starts inside the
+        # quote it just produced, and a letter *after* a long quoted option can
+        # fall in that window. The rewrite is idempotent -- a letter already
+        # inside a quote is not matched again -- so running it twice is safe
+        # and catches what one pass drops.
+        for _ in range(3):
+            again = list(_OPTION_REF.finditer(text)) + list(
+                _NAMED_OPTION_REF.finditer(text)) + list(
+                _OPTION_POSSESSIVE.finditer(text))
+            again = sorted({(m.start(), m.end(), m.group(1).upper())
+                            for m in again})
+            out2, last2 = [], 0
+            touched = False
+            for start, end, letter in again:
+                if start < last2:
+                    continue
+                idx = "ABCD".index(letter)
+                out2.append(text[last2:start])
+                out2.append("\u201c" + _short_ref(opts[idx]) + "\u201d")
+                last2 = end
+                touched = True
+            if not touched:
+                break
+            out2.append(text[last2:])
+            text = "".join(out2)
+            text = re.sub(r"(?<=[.!?] )\u201c([a-z])",
+                          lambda m: "\u201c" + m.group(1).upper(), text)
+        # The head of a two-item list is quoted by the passes above; the tail is
+        # then a bare letter standing immediately after that quote -- "X and D
+        # import concerns". Quote the tail too, or the sentence still points at
+        # a position. This runs last, once the head is already text.
+        for _ in range(2):
+            def _tail(m):
+                idx = "ABCD".index(m.group(2).upper())
+                return m.group(1) + "\u201c" + _short_ref(opts[idx]) + "\u201d"
+            text = re.sub(r"(\u201d(?:,)? and )([A-D])(?=\s+[a-z])", _tail, text)
+            text = re.sub(r"(\u201d, )([A-D])(?=\s+[a-z])", _tail, text)
+        it["explanation"] = _repair_quotes(text)
         changed += 1
+    # Traps carry the same defect as explanations and were not covered by the
+    # audit's first pass, because the audit read only `explanation`. A trap that
+    # says "B is what the studies are popularly taken to show" is read by a
+    # candidate in the review screen *after* `balance_positions` has rotated the
+    # list, so it points at whichever option now sits in slot B -- and more than
+    # forty traps in these six papers were left pointing at a distractor that
+    # had moved. Same repair, same reason.
+    for it in items:
+        opts = it.get("options") or []
+        trap = it.get("trap") or ""
+        if len(opts) != 4 or not trap:
+            continue
+        changed_here = False
+        trap = _ORDINAL_REF.sub(
+            lambda m: "\u201c" + _short_ref(opts[_ORDINALS[m.group("ord").lower()]])
+            + "\u201d", trap)
+
+        def _trap_letter(m):
+            return "\u201c" + _short_ref(opts["ABCD".index(m.group(1).upper())]) + "\u201d"
+
+        new_trap = _TRAP_REF.sub(_trap_letter, trap)
+        if new_trap != trap:
+            changed_here = True
+        if changed_here:
+            it["trap"] = _repair_quotes(new_trap)
+            changed += 1
     return changed
+
+
+# Which paper each cueing repair belongs to, so building one paper cannot fail
+# because another paper's prompts are absent from this build. Derived from the
+# bank's own id prefixes (ind1.. -> paper 1), which is how build_items names its
+# items; a prompt that is in the table but in no paper is a table error and is
+# reported by the audit rather than by a rebuild.
+def _cueing_for_paper(paper: int) -> dict:
+    import varc_cueing
+    out = {}
+    for prompt, spec in varc_cueing.CUES.items():
+        if spec.get("paper") in (None, paper):
+            out[prompt] = spec
+    return out
+
+
+def validate_cueing_table(table: dict) -> int:
+    """Reject malformed entries whether or not their prompt is in this build.
+
+    `apply_cueing_repairs` only inspects an entry once it has found the item it
+    belongs to, and it skips items that do not have four options. A malformed
+    entry for a paper this run is not building was therefore never read, so a
+    bad table could sit in the repository looking fine while the next rebuild of
+    that paper would abort. This checks every entry up front.
+
+    The failure it exists for: passing all four options including the key, where
+    only the three distractors are wanted.
+    """
+    for prompt, spec in table.items():
+        opts = spec.get("options")
+        if opts is None:
+            continue
+        if len(opts) != 3:
+            raise SystemExit(
+                f"cueing table entry {prompt[:60]!r}: {len(opts)} options, need "
+                f"exactly the 3 distractors (the key is carried by the item)")
+        if len({o.strip().lower() for o in opts}) != 3:
+            raise SystemExit(
+                f"cueing table entry {prompt[:60]!r}: duplicate distractors")
+        for o in opts:
+            if not o.strip():
+                raise SystemExit(
+                    f"cueing table entry {prompt[:60]!r}: empty distractor")
+    return len(table)
+
+
+def apply_cueing_repairs(items, paper: int = 0):
+    """Replace the cueing distractors of the audited items, and nothing else.
+
+    The audit (`tools/mock_varc_audit.js`) measured, for every verbal MCQ, the
+    ratio of the key's length to the mean length of the other three options.
+    The three most recent Indore papers run 1.04; the six mocks ran 1.18 to
+    1.43, so in the mocks the longest option was usually the answer. 82 items
+    were above 1.35 and their 244 distractors were materially shorter than the
+    key.
+
+    The repair is in `varc_cueing.py`: a full-clause near miss in the passage's
+    own vocabulary, in place of each short distractor. Three invariants:
+
+      * the key's TEXT is never changed -- it is the correct statement, and
+        shortening it would repair the measure by damaging the item. Asserted
+        below, per item, so a mistake in the table cannot ship.
+      * the key's identity survives, because the replacements are inserted
+        around it and the index re-derived rather than assumed.
+      * a table entry whose prompt no longer exists is an error, not a silent
+        no-op: a renamed stem would otherwise leave the old distractors in
+        place and the audit would fail later with no trace of the cause.
+
+    Runs before `balance_positions`, so the inserted distractors are rotated
+    with everything else and the key lands where the balancer puts it.
+    """
+    import varc_cueing
+
+    validate_cueing_table(varc_cueing.CUES)
+    by_prompt = {norm(i.get("prompt")): i for i in items}
+    applied, missing = 0, []
+    for prompt, spec in _cueing_for_paper(paper).items():
+        it = by_prompt.get(norm(prompt))
+        if it is None:
+            missing.append(prompt[:70])
+            continue
+        opts = it.get("options") or []
+        if len(opts) != 4:
+            continue
+        key_text = opts[it["answer"]]
+        key_slot = it["answer"]
+        new = list(spec["options"])
+        if len(new) != 3:
+            raise SystemExit(f"cueing {prompt[:40]!r}: {len(new)} distractors, need 3")
+        # The ratio, not the length, is what the audit measures, and it is
+        # checked after the swap. A hard length floor was tried here and it
+        # rejected every rewrite of a two-blank pair item, where the key is a
+        # single word ("provisional") and no near miss can be longer than it
+        # without becoming a different kind of question.
+        if len({n.strip().lower() for n in new + [key_text]}) != 4:
+            raise SystemExit(f"cueing {prompt[:40]!r}: options are not distinct")
+        # Keep the distractors in the order the table gives them, and put the
+        # key back in its own slot so nothing downstream has to re-derive it.
+        merged = new[:key_slot] + [key_text] + new[key_slot:]
+        if merged[key_slot] != key_text:
+            raise SystemExit(f"cueing {prompt[:40]!r}: key moved")
+        it["options"] = merged
+        it["answer"] = key_slot
+        for field in ("explanation", "trap"):
+            if spec.get(field):
+                it[field] = spec[field]
+        applied += 1
+    if missing:
+        raise SystemExit("cueing table refers to prompts that are not in this "
+                         "build:\n  " + "\n  ".join(missing))
+    return applied
 
 
 def build_items(paper: int, avoid=None):
@@ -305,7 +591,10 @@ def build_items(paper: int, avoid=None):
     else:
         qa = qa_engine.build_qa(paper, avoid=avoid)
     varc = varc_engine.build_varc(paper)
-    # Do this BEFORE anything rotates the options.
+    # Cueing repairs first: they replace option TEXT, and the letter rewrite
+    # below quotes option text into the explanation, so it has to see the final
+    # wording. Both run before balance_positions rotates anything.
+    apply_cueing_repairs(varc, paper)
     name_options_instead_of_letters(varc)
     items = qa + varc
     for it in items:
