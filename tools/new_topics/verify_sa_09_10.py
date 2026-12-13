@@ -53,7 +53,10 @@ TARGET = {"median": 9.0, "hard_min": 5, "easy_min": 1, "easy_max": 2}
 # Paper 9 is built one notch harder than its sibling: six hard items and no
 # giveaway item. That is only defensible if the target is stated per paper, so it
 # is stated per paper.
-PER_PAPER = {9: {"median": 9.0, "hard_min": 3, "easy_min": 0, "easy_max": 1},
+# Both papers clear the level gate's 24%-of-a-block floor as well: 4/15 is 27%
+# and 5/15 is 33%, so neither is "level" with the real block by accident of a
+# median -- the hard count is carried too.
+PER_PAPER = {9: {"median": 9.0, "hard_min": 4, "easy_min": 0, "easy_max": 1},
              10: {"median": 9.0, "hard_min": 5, "easy_min": 1, "easy_max": 1}}
 
 # The measured short-answer mix over indore-py-2022..2026, per paper:

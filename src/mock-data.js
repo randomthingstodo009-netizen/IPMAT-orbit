@@ -127890,7 +127890,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sa-p9-q14",
       "topic": "Algebra",
       "qtype": "sa",
-      "prompt": "For how many integers x is it true both that x^2 - 12x + 27 <= 0 and that 2x - 5 > 0, counting each integer x once and remembering that the first condition includes its own endpoints while the second excludes its boundary value?",
+      "prompt": "For how many integers x is it true both that x^2 - 12x + 27 <= 0 and that 2x - 5 > 0, counting each integer x once and remembering that the first condition includes its own endpoints while the second excludes its boundary value at x = 2.5?",
       "answerText": "7",
       "explanation": "Key Concept: Two conditions on the same variable intersect: solve each for its own interval and then take the overlap. Solving the second one last does not mean it applies last.\nStep-by-Step Solution: x^2 - 12x + 27 = (x-3)(x-9) <= 0 on the closed interval [3, 9]. 2x - 5 > 0 gives x > 2.5. The overlap is 3 <= x <= 9, and both ends are included by the closed condition, so 3, 4, 5, 6, 7, 8 and 9 all qualify: seven integers.\nShortcut: The parabola's interval is closed at 3 and 9, and x > 2.5 excludes nothing inside it, so the count is 9 - 3 + 1 = 7.\nExam Trap: Treating [3, 9] as open, which drops two integers, or applying the strict inequality to x = 3, which drops one.",
       "section": "QA",

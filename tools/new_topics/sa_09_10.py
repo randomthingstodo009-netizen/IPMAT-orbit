@@ -461,7 +461,7 @@ def paper_9():
         "For how many integers x is it true both that x^2 - 12x + 27 <= 0 and that "
         "2x - 5 > 0, counting each integer x once and remembering that the first "
         "condition includes its own endpoints while the second excludes its "
-        "boundary value?",
+        "boundary value at x = 2.5?",
         n_ineq,
         _tiers(
             "Two conditions on the same variable intersect: solve each for its own "
