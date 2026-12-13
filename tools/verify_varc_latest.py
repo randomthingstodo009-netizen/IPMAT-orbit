@@ -184,7 +184,7 @@ def main():
 
         rows = [items[i] for i in ids]
         mcq = [r for r in rows if r['qtype'] == 'mcq']
-        typed = [r for r in rows if r['qtype'] == 'sa']
+        typed = [r for r in rows if r['qtype'] in ('sa', 'pj')]
         if len(mcq) != MCQ_SLOTS:
             fail(f'{pid}: {len(mcq)} MCQ slots, expected {MCQ_SLOTS}')
         if len(typed) != TYPED_SLOTS:
@@ -201,8 +201,8 @@ def main():
             if isinstance(r.get('answer'), int):
                 fail(f'{pid}: {r["id"]} carries a numeric key')
             key = r.get('answerText') or ''
-            if not re.fullmatch(r'[A-F]{4,6}', key):
-                fail(f'{pid}: {r["id"]} carries no letter order')
+            if not re.fullmatch(r'[1-5]{4,5}', key):
+                fail(f'{pid}: {r["id"]} carries no digit order')
             if not isinstance(r.get('traps'), list) or len(r['traps']) != 3:
                 fail(f'{pid}: {r["id"]} does not record three wrong orders')
 
@@ -277,17 +277,17 @@ def main():
         # alphabet in order.
         for r in typed:
             key = r.get('answerText') or ''
-            labelled = len(re.findall(r'^\s*[A-F]\.\s', r.get('prompt') or '', re.M))
-            if labelled != len(key):
-                fail(f'{pid}: {r["id"]} labels {labelled} sentences but keys {len(key)} letters')
+            numbered = len(re.findall(r'^\s*\d+\.\s', r.get('prompt') or '', re.M))
+            if numbered != len(key):
+                fail(f'{pid}: {r["id"]} numbers {numbered} sentences but keys {len(key)} digits')
             if len(set(key)) != len(key):
-                fail(f'{pid}: {r["id"]} repeats a letter in its key')
+                fail(f'{pid}: {r["id"]} repeats a digit in its key')
             traps = r.get('traps') or []
             if len(set(traps)) != 3:
                 fail(f'{pid}: {r["id"]} does not record three distinct wrong orders')
-            alphabet = ''.join(chr(65 + i) for i in range(len(key)))
+            digits = ''.join(str(n) for n in range(1, len(key) + 1))
             for t in traps + [key]:
-                if sorted(t) != sorted(alphabet):
+                if sorted(t) != sorted(digits):
                     fail(f'{pid}: {r["id"]} has an order that is not a permutation: {t}')
 
         # No answer column may be guessed: a candidate who always picks the
@@ -299,19 +299,24 @@ def main():
         if worst > 0.34:
             fail(f'{pid}: answer positions {tally} put {worst:.0%} of keys in one column')
 
-        # Para-jumbles: five, all typed.
+        # Para-jumbles: five, all typed. They declare 'pj', which is what the
+        # real Indore bank uses and what the renderer's jumble path keys off --
+        # a numbered stack answered with the digits of that numbering.
         pj = [i for i in ids if items[i]['topic'] == 'Para-jumbles']
         if len(pj) != 5:
             fail(f'{pid}: {len(pj)} para-jumbles, expected 5')
         for i in pj:
-            if items[i]['qtype'] != 'sa':
+            if items[i]['qtype'] not in ('sa', 'pj'):
                 fail(f'{pid}: {i} is a jumble but not typed')
+            key = items[i].get('answerText') or ''
+            if not key.isdigit():
+                fail(f'{pid}: {i} answers with "{key}", not the digits of its numbering')
 
-        # A jumble whose key is the identity order is answerable by typing the
-        # alphabet, so no key may be ABCDEF.
+        # A jumble whose key is the order the sentences are printed in is
+        # answerable by typing 1,2,3,4, so no key may be the identity.
         for i in pj:
             key = items[i].get('answerText') or ''
-            if key and key == ''.join(chr(65 + n) for n in range(len(key))):
+            if key and key == ''.join(str(n) for n in range(1, len(key) + 1)):
                 fail(f'{pid}: {i} has the identity key {key}')
 
     # The two papers must not be the same paper: their item ids are disjoint and
