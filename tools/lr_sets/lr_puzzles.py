@@ -61,13 +61,73 @@ def as_filter(c, order='pos'):
     raise ValueError('unknown condition %r' % (k,))
 
 
+# Attributes whose formatter emits a bare value ("Chennai", "Marathi") rather
+# than a phrase, and the verb that turns that value into a sentence. Everything
+# else formats as a prepositional phrase ("on the third floor", "in seat 4",
+# "on Friday") and takes a plain copula. Declared up here because both
+# `english()` and `Spec.say()` need it -- deriving the verb from `Spec.be`
+# instead produces "is on on the second floor", since the formatters already
+# carry their own preposition.
+BARE_VALUE_VERB = {'city': 'is from', 'lang': 'speaks'}
+
+# A negative needs its own wording: "Jaya speaks not Hindi" is not English, and
+# "Jaya is not from Chennai" is. Only "speaks" needs a do-support form.
+BARE_VALUE_VERB_NOT = {'city': 'is not from', 'lang': 'does not speak'}
+
+
+def _verb(attr, negative=False):
+    """The verb that joins an entity to this attribute's formatted value."""
+    if negative:
+        return BARE_VALUE_VERB_NOT.get(attr, 'is not')
+    return BARE_VALUE_VERB.get(attr, 'is')
+
+
+# Infinitives the specs use, and the third-person singular they become. The SVO
+# subjects here are names of people or things in the singular ("Bhavna", "M4"),
+# so a fixed table is honest and a general conjugator is not needed.
+_CONJUGATED = {
+    'be': 'is',
+    'be on': 'is on',
+    'be from': 'is from',
+    'be delivered to': 'is delivered to',
+    'be seen on': 'is seen on',
+    'be seen': 'is seen',
+    'live in': 'lives in',
+    'have': 'has',
+    'work on': 'works on',
+    'work': 'works',
+    'speak': 'speaks',
+    'sit in': 'sits in',
+    'watch': 'watches',
+}
+
+
+def _conjugate(subject, verb):
+    """Turn a spec's infinitive into a finite verb for a singular subject.
+
+    Anything unlisted is returned unchanged, so the function is safe for a verb
+    a future spec writes already-finite ("is from"). If it is still an
+    infinitive it would print "X be ...", so `fact()` rejects that case rather
+    than emitting broken prose -- see the guard there.
+    """
+    mapped = _CONJUGATED.get(verb)
+    if mapped:
+        return mapped
+    if verb.startswith('be ') or verb in ('be', 'have'):
+        return verb          # caller sees it is unconjugated; `fact` guards
+    return verb
+
+
 def english(c, fmt):
     """The sentence a student reads. `fmt` renders one value in the passage."""
     k = c[0]
     if k == 'is':
-        return '%s is %s.' % (c[1], fmt(c[1], c[2], c[3]))
+        return '%s %s %s.' % (c[1], _verb(c[2]), fmt(c[1], c[2], c[3]))
     if k == 'not':
-        return '%s is not %s.' % (c[1], fmt(c[1], c[2], c[3]))
+        # A negative fact needs its own verb form, otherwise "Ishan is not
+        # Tamil" reads as a language rather than a restriction.
+        return '%s %s %s.' % (c[1], _verb(c[2], negative=True),
+                              fmt(c[1], c[2], c[3]))
     if k == 'none':
         return 'No one is %s.' % fmt(None, c[1], c[2])
     if k == 'adj':
@@ -85,9 +145,8 @@ def english(c, fmt):
     raise ValueError('unknown condition %r' % (k,))
 
 
-# ---------------------------------------------------------------------------
-# a block
-# ---------------------------------------------------------------------------
+
+
 class Block(Devices):
     def __init__(self, spec):
         self.spec = spec
@@ -122,6 +181,18 @@ class Block(Devices):
     def _det_phrase(self, attrs):
         return self.spec.nouns.get(attrs[0], attrs[0]) if len(attrs) == 1 else \
             _join([self.spec.nouns.get(a, a) for a in attrs])
+
+    def _det_stem(self, attrs):
+        """The 'how many are fully determined' stem, agreeing with its subject.
+
+        One attribute is a singular subject ("is the floor completely
+        determined"); two or more are a compound one, which takes a plural verb
+        ("are the city and language completely determined"). The stem used "is"
+        for both, which read wrong on every grid caselet.
+        """
+        return ('For how many of the %d %s %s the %s completely determined?'
+                % (len(self.spec.entities), self.spec.noun,
+                   'is' if len(attrs) == 1 else 'are', self._det_phrase(attrs)))
 
     def q_count(self, pos):
         n = len(self.sols)
@@ -181,8 +252,7 @@ class Block(Devices):
         known = '; '.join(self._say(e, tuple(next(iter({x[a][e] for x in self.sols}))
                                              for a in attrs)) for e in det) or 'nobody'
         return _mcq(
-            'For how many of the %d %s is the %s completely determined?'
-            % (len(self.spec.entities), self.spec.noun, self._det_phrase(attrs)),
+            self._det_stem(attrs),
             str(len(det)), [str(v) for v in _spread_options(len(det), pos + 3)], pos,
             'Key Concept: a value is determined only when every valid '
             'arrangement agrees on it.\n'
@@ -384,6 +454,14 @@ def reroll_mcq(q, taken):
     candidate carry an answer across from the wrong question, so the paper is
     de-duplicated per set rather than globally.
     """
+    # Only a *count* question has generic numeric options to reroll. A keyed
+    # value that merely happens to be a number -- the room questions are keyed
+    # "401" -- must keep the options it was built with. Rerolling it replaced
+    # "401, 601, 701, 801" with "401 +- 1, +- 2", inventing three rooms that do
+    # not exist and leaving the item with four correct answers.
+    if not q['prompt'].lower().startswith(
+            ('how many', 'in how many', 'for how many')):
+        return q
     try:
         n = int(q['answerText'])
     except (TypeError, ValueError):
@@ -484,6 +562,31 @@ class Spec:
 
     order = 'pos'
 
+    def fact(self, entity, attr, value):
+        """One held fact about `entity`, as a clause with its own verb.
+
+        "Bhavna is on the second floor", "Uma lives in room 401", "Ishan speaks
+        Marathi". A bare formatter call returns only the phrase ("on the second
+        floor"), which is right after a "which of the following" stem but wrong
+        mid-sentence: explanations that plugged it in read "Bhavna takes on the
+        second floor". The verb has to come from the same place `say()` gets it.
+        """
+        # `be` and `option_verb` hold infinitives ("be on", "live in", "have"),
+        # which read as "Bhavna be on the second floor" when used as a finite
+        # verb. Conjugate only the simple ones; anything longer is either
+        # already finite ("is from", "speaks") or has no safe rule, in which
+        # case the plain copula is still correct English.
+        # `option_verb` is the phrasing used for a bare-value option and is
+        # tried last: for the floor and seat attributes it means "be on" / "be
+        # in", which the formatter has already supplied, so preferring it
+        # produced "Bhavna is on on the second floor".
+        verb = (BARE_VALUE_VERB.get(attr) or self.be.get(attr)
+                or self.option_verb.get(attr))
+        if verb:
+            verb = _conjugate(str(entity), verb)
+            return '%s %s %s' % (entity, verb, self.fmt(entity, attr, value))
+        return '%s is %s' % (entity, self.fmt(entity, attr, value))
+
     def say(self, entity, values):
         """Describe one entity across its attributes, as a standalone sentence.
 
@@ -500,7 +603,25 @@ class Spec:
             parts.append((a, self.fmt(entity, a, v)))
         if not parts:
             return str(entity)
-        head = self.verb.get(parts[0][0], 'is')
+        # `self.verb` is an override and no spec uses it, so the default has to
+        # read correctly for every formatter. The formatters already carry their
+        # own preposition ("on the third floor", "in seat 4", "on Friday"), which
+        # means the head is a plain copula -- "Chirag is on the fourth floor",
+        # "Ojas is on Friday". The two attributes whose formatter produces a bare
+        # value instead need a real verb of their own.
+        head = self.verb.get(parts[0][0]) or BARE_VALUE_VERB.get(
+            parts[0][0], 'is')
+        # When more than one attribute is given and any of them formats as a bare
+        # value, each needs its own verb: "Mihir is from Delhi and speaks
+        # Marathi", not "Mihir is from Delhi, Marathi" -- the second attribute
+        # would otherwise inherit the first one's verb.
+        if len(parts) > 1 and any(a in BARE_VALUE_VERB for a, _ in parts):
+            clauses = []
+            for a, phrase in parts:
+                v = self.verb.get(a) or BARE_VALUE_VERB.get(a)
+                clauses.append('%s %s' % (v, phrase) if v else phrase)
+            return '%s %s and %s' % (entity, ', '.join(clauses[:-1]),
+                                     clauses[-1])
         return '%s %s %s' % (entity, head,
                              ', '.join(p for _, p in parts))
 
@@ -562,7 +683,7 @@ class Spec:
         for name in ['d_position', 'd_determined', 'd_cannot', 'd_must',
                      'd_pair', 'd_conditional', 'd_conditional_must',
                      'd_conditional_unique', 'd_valid_arrangement',
-                     'd_pairing', 'd_placement_count', 'd_count_arrangements']:
+                     'd_pairing', 'd_placements', 'd_count_arrangements']:
             if len(qs) >= 4:
                 break
             fn = getattr(b, name, None)

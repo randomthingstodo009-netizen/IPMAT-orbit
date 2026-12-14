@@ -68,19 +68,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the colleagues that satisfies every condition?",
-    "answerText": "Aarav on the third floor and Bhavna on the second floor",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aarav on the third floor and Bhavna on the second floor both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "Which of the following floors can Bhavna not be on?",
+    "answerText": "on the first floor",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Bhavna is on the second floor, Bhavna is on the fourth floor and Bhavna is on the sixth floor in the valid arrangements; no arrangement puts on the first floor.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
       "BOUND"
     ],
     "options": [
-      "Aarav on the second floor and Bhavna on the first floor",
-      "Aarav on the first floor and Bhavna on the third floor",
-      "Aarav on the third floor and Bhavna on the second floor",
-      "Aarav on the fifth floor and Bhavna on the fourth floor"
+      "on the second floor",
+      "on the fourth floor",
+      "on the first floor",
+      "on the sixth floor"
     ],
     "answer": 2,
     "passage": "6 colleagues - Aarav, Bhavna, Chetan, Dhruv, Esha and Farhan - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Aarav is on the third floor.\n2. Bhavna is not on the first floor.\n3. Chetan and Dhruv are on consecutive floors.\n4. Esha is on a lower floor than Aarav.\n5. Bhavna and Chetan are not on consecutive floors.\n6. Farhan is not on the sixth floor.",
@@ -92,20 +92,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Bhavna is on the second floor, how many arrangements would then satisfy every condition?",
-    "answerText": "2",
-    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 6 arrangements, 2 have Bhavna is on the second floor; the answer is that 2.\nExam Trap: answering 6, the count before the new fact was applied.",
-    "shortcut": "Filter the list you already have.",
-    "trap": "Using the unconditional count.",
+    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the colleagues that satisfies every condition?",
+    "answerText": "Aarav on the third floor and Bhavna on the second floor",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aarav is on the third floor and Bhavna is on the second floor both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "shortcut": "Look for one arrangement containing both halves.",
+    "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
-      "COUNT",
-      "PERTURB"
+      "BOUND"
     ],
     "options": [
-      "1",
-      "4",
-      "5",
-      "2"
+      "Aarav on the second floor and Bhavna on the first floor",
+      "Aarav on the first floor and Bhavna on the third floor",
+      "Aarav on the fifth floor and Bhavna on the fourth floor",
+      "Aarav on the third floor and Bhavna on the second floor"
     ],
     "answer": 3,
     "passage": "6 colleagues - Aarav, Bhavna, Chetan, Dhruv, Esha and Farhan - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Aarav is on the third floor.\n2. Bhavna is not on the first floor.\n3. Chetan and Dhruv are on consecutive floors.\n4. Esha is on a lower floor than Aarav.\n5. Bhavna and Chetan are not on consecutive floors.\n6. Farhan is not on the sixth floor.",
@@ -117,7 +116,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the days that Bhavna can be seen on?",
+    "prompt": "Which days can Bhavna be seen on?",
     "answerText": "on Tuesday",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Bhavna on Tuesday across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -160,7 +159,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the patients that satisfies every condition?",
     "answerText": "Aarav on Wednesday and Bhavna on Tuesday",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aarav on Wednesday and Bhavna on Tuesday both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aarav is seen on Wednesday and Bhavna is seen on Tuesday both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -192,9 +191,9 @@
       "PERTURB"
     ],
     "options": [
-      "2",
-      "5",
+      "4",
       "3",
+      "2",
       "1"
     ],
     "answer": 3,
@@ -207,7 +206,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the floors that Esha can work on?",
+    "prompt": "Which floors can Esha work?",
     "answerText": "on the fourth floor",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Esha on the fourth floor across all 12 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -231,7 +230,7 @@
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 6 employees is the floor and department completely determined?",
+    "prompt": "For how many of the 6 employees are the floor and department completely determined?",
     "answerText": "2",
     "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Aarav is on the third floor, Design; Bhavna is on the second floor, Accounts are fully fixed; Chetan, Dhruv, Esha and Farhan still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
     "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
@@ -314,9 +313,9 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which company can M4 not have been delivered to?",
+    "prompt": "Which company was M4 not delivered to?",
     "answerText": "Bolt",
-    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: M4 takes Aster, Cedar and Dune across the 3 arrangements; Bolt never occurs.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: M4 is delivered to Aster, M4 is delivered to Cedar and M4 is delivered to Dune in the valid arrangements; no arrangement puts Bolt.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
     "shortcut": "Cross out only what no arrangement produces.",
     "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
@@ -340,7 +339,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the machines that satisfies every condition?",
     "answerText": "M1 Cedar and M3 Dune",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: M1 Cedar and M3 Dune both hold in at least one of the 3 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: M1 is delivered to Cedar and M3 is delivered to Dune both hold in at least one of the 3 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -372,9 +371,9 @@
       "PERTURB"
     ],
     "options": [
+      "5",
+      "1",
       "4",
-      "6",
-      "3",
       "2"
     ],
     "answer": 3,
@@ -406,7 +405,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Aarav in seat 3 and Bhavna in seat 4",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aarav in seat 3 and Bhavna in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aarav is in seat 3 and Bhavna is in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -438,10 +437,10 @@
       "PERTURB"
     ],
     "options": [
-      "6",
       "1",
+      "3",
       "2",
-      "5"
+      "6"
     ],
     "answer": 2,
     "passage": "Five people - Aarav, Bhavna, Chetan, Dhruv and Esha - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Aarav is in seat 3.\n2. Esha is sitting somewhere to the left of Aarav.\n3. Dhruv is not in seat 5.\n4. Bhavna and Esha are not sitting next to each other.\n5. Bhavna and Chetan are sitting next to each other.",
@@ -477,7 +476,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the seats that Aarav can be in?",
+    "prompt": "Which seats can Aarav be?",
     "answerText": "in seat 4",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Aarav in seat 4 across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -520,7 +519,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Aarav in seat 4 and Bhavna in seat 2",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aarav in seat 4 and Bhavna in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aarav is in seat 4 and Bhavna is in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -592,7 +591,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Gita in seat 3 and Harish in seat 4",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Gita in seat 3 and Harish in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Gita is in seat 3 and Harish is in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -611,7 +610,7 @@
   "lrs2-q02": {
     "id": "lrs2-q02",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Harish is in seat 4, how many arrangements would then satisfy every condition?",
@@ -623,13 +622,20 @@
       "COUNT",
       "PERTURB"
     ],
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 0,
     "passage": "Five people - Gita, Harish, Ishan, Jaya and Kabir - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Gita is in seat 3.\n2. Kabir is sitting somewhere to the left of Gita.\n3. Jaya is not in seat 5.\n4. Harish and Kabir are not sitting next to each other.\n5. Harish and Ishan are sitting next to each other.",
     "block": 1
   },
   "lrs2-q03": {
     "id": "lrs2-q03",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "For how many of the 5 people is the seat completely determined?",
@@ -640,13 +646,6 @@
     "tags": [
       "DEDUCE"
     ],
-    "options": [
-      "2",
-      "5",
-      "3",
-      "1"
-    ],
-    "answer": 3,
     "passage": "Five people - Gita, Harish, Ishan, Jaya and Kabir - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Gita is in seat 3.\n2. Kabir is sitting somewhere to the left of Gita.\n3. Jaya is not in seat 5.\n4. Harish and Kabir are not sitting next to each other.\n5. Harish and Ishan are sitting next to each other.",
     "block": 1
   },
@@ -677,24 +676,17 @@
   "lrs2-q05": {
     "id": "lrs2-q05",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "In how many of the rooms can Ishan live in?",
     "answerText": "3",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Ishan live in 601, 701 and 801 in the 6 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Ishan lives in 601, Ishan lives in 701 and Ishan lives in 801 in the 6 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
       "COUNT"
     ],
-    "options": [
-      "4",
-      "3",
-      "2",
-      "5"
-    ],
-    "answer": 1,
     "passage": "Five MBA students - Gita, Harish, Ishan, Jaya and Kabir - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Gita is Arts.\n2. Gita is not Operations.\n3. Gita is not Retail.\n4. Harish is 501.\n5. Ishan is Science.\n6. Jaya is Operations.\n7. Kabir is Systems.\n8. Kabir is not Commerce.\n9. Gita is 401.\n10. Harish is HR.\n11. Harish is Engineering.",
     "block": 2
   },
@@ -704,9 +696,33 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which of the following rooms can Ishan not live in?",
+    "answerText": "401",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Ishan lives in 601, Ishan lives in 701 and Ishan lives in 801 in the valid arrangements; no arrangement puts 401.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "601",
+      "701",
+      "401",
+      "801"
+    ],
+    "answer": 2,
+    "passage": "Five MBA students - Gita, Harish, Ishan, Jaya and Kabir - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Gita is Arts.\n2. Gita is not Operations.\n3. Gita is not Retail.\n4. Harish is 501.\n5. Ishan is Science.\n6. Jaya is Operations.\n7. Kabir is Systems.\n8. Kabir is not Commerce.\n9. Gita is 401.\n10. Harish is HR.\n11. Harish is Engineering.",
+    "block": 2
+  },
+  "lrs2-q07": {
+    "id": "lrs2-q07",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the students that satisfies every condition?",
     "answerText": "Gita Marketing and Harish HR",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Gita Marketing and Harish HR both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Gita is Marketing and Harish is HR both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -722,10 +738,10 @@
     "passage": "Five MBA students - Gita, Harish, Ishan, Jaya and Kabir - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Gita is Arts.\n2. Gita is not Operations.\n3. Gita is not Retail.\n4. Harish is 501.\n5. Ishan is Science.\n6. Jaya is Operations.\n7. Kabir is Systems.\n8. Kabir is not Commerce.\n9. Gita is 401.\n10. Harish is HR.\n11. Harish is Engineering.",
     "block": 2
   },
-  "lrs2-q07": {
-    "id": "lrs2-q07",
+  "lrs2-q08": {
+    "id": "lrs2-q08",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Ishan is 601, how many arrangements would then satisfy every condition?",
@@ -737,28 +753,11 @@
       "COUNT",
       "PERTURB"
     ],
-    "passage": "Five MBA students - Gita, Harish, Ishan, Jaya and Kabir - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Gita is Arts.\n2. Gita is not Operations.\n3. Gita is not Retail.\n4. Harish is 501.\n5. Ishan is Science.\n6. Jaya is Operations.\n7. Kabir is Systems.\n8. Kabir is not Commerce.\n9. Gita is 401.\n10. Harish is HR.\n11. Harish is Engineering.",
-    "block": 2
-  },
-  "lrs2-q08": {
-    "id": "lrs2-q08",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the specialisations that Gita can have?",
-    "answerText": "Marketing",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Gita Marketing across all 6 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
-    "tags": [
-      "DEDUCE"
-    ],
     "options": [
-      "Marketing",
-      "Operations",
-      "HR",
-      "Retail"
+      "2",
+      "4",
+      "3",
+      "1"
     ],
     "answer": 0,
     "passage": "Five MBA students - Gita, Harish, Ishan, Jaya and Kabir - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Gita is Arts.\n2. Gita is not Operations.\n3. Gita is not Retail.\n4. Harish is 501.\n5. Ishan is Science.\n6. Jaya is Operations.\n7. Kabir is Systems.\n8. Kabir is not Commerce.\n9. Gita is 401.\n10. Harish is HR.\n11. Harish is Engineering.",
@@ -772,13 +771,13 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "In how many of the cities can Harish be from?",
     "answerText": "3",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Harish be from Delhi, Kolkata and Mumbai in the 12 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Harish is from Delhi, Harish is from Kolkata and Harish is from Mumbai in the 12 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
       "COUNT"
     ],
-    "passage": "Five friends - Gita, Harish, Ishan, Jaya and Kabir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Gita is Pune.\n2. Harish is Bengali.\n3. Ishan is not Delhi.\n4. Jaya is not Hindi.\n5. Kabir is Chennai.\n6. Ishan is not Tamil.\n7. Gita is Marathi.",
+    "passage": "Five friends - Gita, Harish, Ishan, Jaya and Kabir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Gita is from Pune.\n2. Harish speaks Bengali.\n3. Ishan is not from Delhi.\n4. Jaya does not speak Hindi.\n5. Kabir is from Chennai.\n6. Ishan does not speak Tamil.\n7. Gita speaks Marathi.",
     "block": 3
   },
   "lrs2-q10": {
@@ -787,9 +786,33 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which city can Harish not be from?",
+    "answerText": "Chennai",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Harish is from Delhi, Harish is from Kolkata and Harish is from Mumbai in the valid arrangements; no arrangement puts Chennai.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "Delhi",
+      "Kolkata",
+      "Chennai",
+      "Mumbai"
+    ],
+    "answer": 2,
+    "passage": "Five friends - Gita, Harish, Ishan, Jaya and Kabir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Gita is from Pune.\n2. Harish speaks Bengali.\n3. Ishan is not from Delhi.\n4. Jaya does not speak Hindi.\n5. Kabir is from Chennai.\n6. Ishan does not speak Tamil.\n7. Gita speaks Marathi.",
+    "block": 3
+  },
+  "lrs2-q11": {
+    "id": "lrs2-q11",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the friends that satisfies every condition?",
     "answerText": "Gita Pune and Harish Delhi",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Gita Pune and Harish Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Gita is from Pune and Harish is from Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -802,32 +825,7 @@
       "Gita Pune and Harish Delhi"
     ],
     "answer": 3,
-    "passage": "Five friends - Gita, Harish, Ishan, Jaya and Kabir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Gita is Pune.\n2. Harish is Bengali.\n3. Ishan is not Delhi.\n4. Jaya is not Hindi.\n5. Kabir is Chennai.\n6. Ishan is not Tamil.\n7. Gita is Marathi.",
-    "block": 3
-  },
-  "lrs2-q11": {
-    "id": "lrs2-q11",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Harish is Delhi, how many arrangements would then satisfy every condition?",
-    "answerText": "6",
-    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 12 arrangements, 6 have Harish is Delhi; the answer is that 6.\nExam Trap: answering 12, the count before the new fact was applied.",
-    "shortcut": "Filter the list you already have.",
-    "trap": "Using the unconditional count.",
-    "tags": [
-      "COUNT",
-      "PERTURB"
-    ],
-    "options": [
-      "6",
-      "7",
-      "5",
-      "8"
-    ],
-    "answer": 0,
-    "passage": "Five friends - Gita, Harish, Ishan, Jaya and Kabir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Gita is Pune.\n2. Harish is Bengali.\n3. Ishan is not Delhi.\n4. Jaya is not Hindi.\n5. Kabir is Chennai.\n6. Ishan is not Tamil.\n7. Gita is Marathi.",
+    "passage": "Five friends - Gita, Harish, Ishan, Jaya and Kabir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Gita is from Pune.\n2. Harish speaks Bengali.\n3. Ishan is not from Delhi.\n4. Jaya does not speak Hindi.\n5. Kabir is from Chennai.\n6. Ishan does not speak Tamil.\n7. Gita speaks Marathi.",
     "block": 3
   },
   "lrs2-q12": {
@@ -836,22 +834,23 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 friends is the city and language completely determined?",
-    "answerText": "1",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Gita is Pune, Marathi is fully fixed; Harish, Ishan, Jaya and Kabir still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
+    "prompt": "If it is further known that Harish is from Delhi, how many arrangements would then satisfy every condition?",
+    "answerText": "6",
+    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 12 arrangements, 6 have Harish is from Delhi; the answer is that 6.\nExam Trap: answering 12, the count before the new fact was applied.",
+    "shortcut": "Filter the list you already have.",
+    "trap": "Using the unconditional count.",
     "tags": [
-      "DEDUCE"
+      "COUNT",
+      "PERTURB"
     ],
     "options": [
-      "1",
-      "4",
       "6",
-      "2"
+      "8",
+      "7",
+      "5"
     ],
     "answer": 0,
-    "passage": "Five friends - Gita, Harish, Ishan, Jaya and Kabir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Gita is Pune.\n2. Harish is Bengali.\n3. Ishan is not Delhi.\n4. Jaya is not Hindi.\n5. Kabir is Chennai.\n6. Ishan is not Tamil.\n7. Gita is Marathi.",
+    "passage": "Five friends - Gita, Harish, Ishan, Jaya and Kabir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Gita is from Pune.\n2. Harish speaks Bengali.\n3. Ishan is not from Delhi.\n4. Jaya does not speak Hindi.\n5. Kabir is from Chennai.\n6. Ishan does not speak Tamil.\n7. Gita speaks Marathi.",
     "block": 3
   },
   "lrs2-q13": {
@@ -862,7 +861,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Gita in seat 4 and Harish in seat 2",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Gita in seat 4 and Harish in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Gita is in seat 4 and Harish is in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -881,7 +880,7 @@
   "lrs2-q14": {
     "id": "lrs2-q14",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Ishan is in seat 5, how many arrangements would then satisfy every condition?",
@@ -893,6 +892,13 @@
       "COUNT",
       "PERTURB"
     ],
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
     "passage": "Six people - Gita, Harish, Ishan, Jaya, Kabir and Lata - sit around a circular table with six seats numbered 1 to 6 clockwise. Each occupies exactly one seat.\n\n1. Gita and Harish are not sitting next to each other.\n2. Ishan and Kabir are sitting next to each other.\n3. Gita is sitting immediately to the left of Ishan.\n4. Jaya is not in seat 1.\n5. Lata and Gita are not sitting next to each other.\n6. Harish is in seat 2.",
     "block": 4
   },
@@ -902,7 +908,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the seats that Gita can be in?",
+    "prompt": "Which seats can Gita be?",
     "answerText": "in seat 4",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Gita in seat 4 across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -923,7 +929,7 @@
   "lrs2-q16": {
     "id": "lrs2-q16",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "For how many of the 6 people is the seat completely determined?",
@@ -934,13 +940,6 @@
     "tags": [
       "DEDUCE"
     ],
-    "options": [
-      "4",
-      "5",
-      "3",
-      "6"
-    ],
-    "answer": 0,
     "passage": "Six people - Gita, Harish, Ishan, Jaya, Kabir and Lata - sit around a circular table with six seats numbered 1 to 6 clockwise. Each occupies exactly one seat.\n\n1. Gita and Harish are not sitting next to each other.\n2. Ishan and Kabir are sitting next to each other.\n3. Gita is sitting immediately to the left of Ishan.\n4. Jaya is not in seat 1.\n5. Lata and Gita are not sitting next to each other.\n6. Harish is in seat 2.",
     "block": 4
   },
@@ -952,7 +951,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "In how many of the companies can M3 be delivered to?",
     "answerText": "3",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: M3 be delivered to Aster, Bolt and Cedar in the 3 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: M3 is delivered to Aster, M3 is delivered to Bolt and M3 is delivered to Cedar in the 3 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
@@ -967,19 +966,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which company can M3 not have been delivered to?",
+    "prompt": "Which company was M3 not delivered to?",
     "answerText": "Dune",
-    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: M3 takes Aster, Bolt and Cedar across the 3 arrangements; Dune never occurs.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: M3 is delivered to Aster, M3 is delivered to Bolt and M3 is delivered to Cedar in the valid arrangements; no arrangement puts Dune.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
     "shortcut": "Cross out only what no arrangement produces.",
     "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
       "BOUND"
     ],
     "options": [
+      "Aster",
       "Bolt",
-      "Cedar",
       "Dune",
-      "Aster"
+      "Cedar"
     ],
     "answer": 2,
     "passage": "Four companies Bolt, Cedar, Dune and Aster each ordered one machine. A faulty courier delivered the four machines M1 to M4 so that each company received exactly one machine and no company received the machine it had ordered. M1, M2, M3 and M4 were ordered by Bolt, Cedar, Dune and Aster in that order.\n\n1. M1 is Dune.\n2. M2 is not Cedar.\n3. M4 is not Aster.",
@@ -993,7 +992,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the machines that satisfies every condition?",
     "answerText": "M1 Dune and M2 Aster",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: M1 Dune and M2 Aster both hold in at least one of the 3 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: M1 is delivered to Dune and M2 is delivered to Aster both hold in at least one of the 3 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -1026,9 +1025,9 @@
     ],
     "options": [
       "2",
-      "6",
-      "1",
-      "5"
+      "4",
+      "3",
+      "1"
     ],
     "answer": 0,
     "passage": "Four companies Bolt, Cedar, Dune and Aster each ordered one machine. A faulty courier delivered the four machines M1 to M4 so that each company received exactly one machine and no company received the machine it had ordered. M1, M2, M3 and M4 were ordered by Bolt, Cedar, Dune and Aster in that order.\n\n1. M1 is Dune.\n2. M2 is not Cedar.\n3. M4 is not Aster.",
@@ -1037,24 +1036,17 @@
   "lrs2-q21": {
     "id": "lrs2-q21",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "In how many of the floors can Ishan be on?",
     "answerText": "4",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Ishan be on on the first floor, on the second floor, on the third floor and on the fifth floor in the 10 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Ishan is on the first floor, Ishan is on the second floor, Ishan is on the third floor and Ishan is on the fifth floor in the 10 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
       "COUNT"
     ],
-    "options": [
-      "3",
-      "4",
-      "6",
-      "7"
-    ],
-    "answer": 1,
     "passage": "6 colleagues - Gita, Harish, Ishan, Jaya, Kabir and Lata - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Harish is on the sixth floor.\n2. Gita is not on the first floor.\n3. Jaya and Kabir are on consecutive floors.\n4. Gita is on a lower floor than Kabir.\n5. Ishan and Jaya are not on consecutive floors.\n6. Lata is not on the sixth floor.",
     "block": 6
   },
@@ -1064,9 +1056,33 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which of the following floors can Ishan not be on?",
+    "answerText": "on the fourth floor",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Ishan is on the first floor, Ishan is on the second floor, Ishan is on the third floor and Ishan is on the fifth floor in the valid arrangements; no arrangement puts on the fourth floor.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "on the first floor",
+      "on the second floor",
+      "on the fourth floor",
+      "on the third floor"
+    ],
+    "answer": 2,
+    "passage": "6 colleagues - Gita, Harish, Ishan, Jaya, Kabir and Lata - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Harish is on the sixth floor.\n2. Gita is not on the first floor.\n3. Jaya and Kabir are on consecutive floors.\n4. Gita is on a lower floor than Kabir.\n5. Ishan and Jaya are not on consecutive floors.\n6. Lata is not on the sixth floor.",
+    "block": 6
+  },
+  "lrs2-q23": {
+    "id": "lrs2-q23",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the colleagues that satisfies every condition?",
     "answerText": "Gita on the second floor and Harish on the sixth floor",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Gita on the second floor and Harish on the sixth floor both hold in at least one of the 10 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Gita is on the second floor and Harish is on the sixth floor both hold in at least one of the 10 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -1082,10 +1098,10 @@
     "passage": "6 colleagues - Gita, Harish, Ishan, Jaya, Kabir and Lata - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Harish is on the sixth floor.\n2. Gita is not on the first floor.\n3. Jaya and Kabir are on consecutive floors.\n4. Gita is on a lower floor than Kabir.\n5. Ishan and Jaya are not on consecutive floors.\n6. Lata is not on the sixth floor.",
     "block": 6
   },
-  "lrs2-q23": {
-    "id": "lrs2-q23",
+  "lrs2-q24": {
+    "id": "lrs2-q24",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Gita is on the second floor, how many arrangements would then satisfy every condition?",
@@ -1097,27 +1113,10 @@
       "COUNT",
       "PERTURB"
     ],
-    "passage": "6 colleagues - Gita, Harish, Ishan, Jaya, Kabir and Lata - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Harish is on the sixth floor.\n2. Gita is not on the first floor.\n3. Jaya and Kabir are on consecutive floors.\n4. Gita is on a lower floor than Kabir.\n5. Ishan and Jaya are not on consecutive floors.\n6. Lata is not on the sixth floor.",
-    "block": 6
-  },
-  "lrs2-q24": {
-    "id": "lrs2-q24",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 6 colleagues is the floor completely determined?",
-    "answerText": "1",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 10 arrangements, Harish is on the sixth floor is fully fixed; Gita, Ishan, Jaya, Kabir and Lata still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
-    "tags": [
-      "DEDUCE"
-    ],
     "options": [
-      "1",
+      "6",
+      "8",
       "7",
-      "2",
       "5"
     ],
     "answer": 0,
@@ -1130,19 +1129,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If today is Wednesday, what day will it be 45 days from today?",
-    "answerText": "Saturday",
-    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: 45 = 6 weeks + 3 days, and Wednesday + 3 days is Saturday.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
+    "prompt": "Seven teams play each other exactly once. How many matches are played in all?",
+    "answerText": "21",
+    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: Each of the 7 takes part in 6 pairs, so 7 x 6 counts every one of the matches twice, once from each side; the count is half of that, 21.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
     "shortcut": "Write the relation down and cancel what does not bear on the question.",
     "trap": "Guessing the pattern from the story instead of reading the quantifier.",
     "tags": [
       "COUNT"
     ],
     "options": [
-      "Thursday",
-      "Friday",
-      "Sunday",
-      "Saturday"
+      "42",
+      "49",
+      "13",
+      "21"
     ],
     "answer": 3,
     "block": 7
@@ -1194,19 +1193,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the seats that Manav can be in?",
-    "answerText": "in seat 4",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Manav in seat 4 across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
+    "prompt": "If it is further known that Omkar is in seat 5, is the complete arrangement determined?",
+    "answerText": "Yes - the arrangement is then completely determined",
+    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 1 of the 2 arrangements standing, so the answer is \"Yes - the arrangement is then completely determined\".\nExam Trap: reading \"few remain\" as \"one remains\".",
+    "shortcut": "Count what survives the new fact.",
+    "trap": "Treating a narrow field as a unique solution.",
     "tags": [
-      "DEDUCE"
+      "PERTURB"
     ],
     "options": [
-      "in seat 4",
-      "in seat 1",
-      "in seat 2",
-      "in seat 3"
+      "Yes - the arrangement is then completely determined",
+      "No - exactly 2 arrangements remain",
+      "No - exactly 3 arrangements remain",
+      "Cannot be determined from the clues given"
     ],
     "answer": 0,
     "passage": "Six people - Manav, Nisha, Omkar, Priya, Qadir and Rhea - sit around a circular table with six seats numbered 1 to 6 clockwise. Each occupies exactly one seat.\n\n1. Manav and Nisha are not sitting next to each other.\n2. Omkar and Qadir are sitting next to each other.\n3. Manav is sitting immediately to the left of Omkar.\n4. Priya is not in seat 1.\n5. Rhea and Manav are not sitting next to each other.\n6. Nisha is in seat 2.",
@@ -1218,19 +1217,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Omkar is in seat 5, is the complete arrangement determined?",
-    "answerText": "Yes - the arrangement is then completely determined",
-    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 1 of the 2 arrangements standing, so the answer is \"Yes - the arrangement is then completely determined\".\nExam Trap: reading \"few remain\" as \"one remains\".",
-    "shortcut": "Count what survives the new fact.",
-    "trap": "Treating a narrow field as a unique solution.",
+    "prompt": "How many different arrangements of the people satisfy every condition given?",
+    "answerText": "2",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: Manav is in seat 4; Nisha is in seat 2; Omkar is in seat 5; Priya is in seat 3; Qadir is in seat 6; Rhea is in seat 1 | Manav is in seat 4; Nisha is in seat 2; Omkar is in seat 6; Priya is in seat 3; Qadir is in seat 5; Rhea is in seat 1\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
     "tags": [
-      "PERTURB"
+      "COUNT"
     ],
     "options": [
-      "No - exactly 2 arrangements remain",
-      "Yes - the arrangement is then completely determined",
-      "No - exactly 3 arrangements remain",
-      "Cannot be determined from the clues given"
+      "3",
+      "2",
+      "1",
+      "4"
     ],
     "answer": 1,
     "passage": "Six people - Manav, Nisha, Omkar, Priya, Qadir and Rhea - sit around a circular table with six seats numbered 1 to 6 clockwise. Each occupies exactly one seat.\n\n1. Manav and Nisha are not sitting next to each other.\n2. Omkar and Qadir are sitting next to each other.\n3. Manav is sitting immediately to the left of Omkar.\n4. Priya is not in seat 1.\n5. Rhea and Manav are not sitting next to each other.\n6. Nisha is in seat 2.",
@@ -1292,12 +1291,12 @@
       "PERTURB"
     ],
     "options": [
-      "No - exactly 2 arrangements remain",
       "Yes - the arrangement is then completely determined",
+      "No - exactly 2 arrangements remain",
       "No - exactly 3 arrangements remain",
       "Cannot be determined from the clues given"
     ],
-    "answer": 1,
+    "answer": 0,
     "passage": "Four companies Cedar, Dune, Aster and Bolt each ordered one machine. A faulty courier delivered the four machines M1 to M4 so that each company received exactly one machine and no company received the machine it had ordered. M1, M2, M3 and M4 were ordered by Cedar, Dune, Aster and Bolt in that order.\n\n1. M3 is Cedar.\n2. M4 is Dune.\n3. M1 is not Cedar.",
     "block": 2
   },
@@ -1307,19 +1306,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the machines that satisfies every condition?",
-    "answerText": "M1 Bolt and M3 Cedar",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: M1 Bolt and M3 Cedar both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "How many different arrangements of the machines satisfy every condition given?",
+    "answerText": "2",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: M1 is Aster; M2 is Bolt; M3 is Cedar; M4 is Dune | M1 is Bolt; M2 is Aster; M3 is Cedar; M4 is Dune\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
     "tags": [
-      "BOUND"
+      "COUNT"
     ],
     "options": [
-      "M1 Cedar and M3 Dune",
-      "M1 Bolt and M3 Cedar",
-      "M1 Dune and M3 Aster",
-      "M1 Aster and M3 Bolt"
+      "3",
+      "2",
+      "5",
+      "1"
     ],
     "answer": 1,
     "passage": "Four companies Cedar, Dune, Aster and Bolt each ordered one machine. A faulty courier delivered the four machines M1 to M4 so that each company received exactly one machine and no company received the machine it had ordered. M1, M2, M3 and M4 were ordered by Cedar, Dune, Aster and Bolt in that order.\n\n1. M3 is Cedar.\n2. M4 is Dune.\n3. M1 is not Cedar.",
@@ -1372,19 +1371,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the floors that Priya can be on?",
-    "answerText": "on the first floor",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Priya on the first floor across all 3 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
+    "prompt": "If it is further known that Manav is on the fifth floor, is the complete arrangement determined?",
+    "answerText": "Yes - the arrangement is then completely determined",
+    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 1 of the 3 arrangements standing, so the answer is \"Yes - the arrangement is then completely determined\".\nExam Trap: reading \"few remain\" as \"one remains\".",
+    "shortcut": "Count what survives the new fact.",
+    "trap": "Treating a narrow field as a unique solution.",
     "tags": [
-      "DEDUCE"
+      "PERTURB"
     ],
     "options": [
-      "on the first floor",
-      "on the second floor",
-      "on the third floor",
-      "on the fourth floor"
+      "Yes - the arrangement is then completely determined",
+      "No - exactly 2 arrangements remain",
+      "No - exactly 3 arrangements remain",
+      "Cannot be determined from the clues given"
     ],
     "answer": 0,
     "passage": "6 colleagues - Manav, Nisha, Omkar, Priya, Qadir and Rhea - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Omkar is on the second floor.\n2. Qadir is not on the sixth floor.\n3. Manav and Nisha are on consecutive floors.\n4. Priya is on a lower floor than Omkar.\n5. Manav and Qadir are not on consecutive floors.\n6. Rhea is not on the sixth floor.",
@@ -1396,19 +1395,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Manav is on the fifth floor, is the complete arrangement determined?",
-    "answerText": "Yes - the arrangement is then completely determined",
-    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 1 of the 3 arrangements standing, so the answer is \"Yes - the arrangement is then completely determined\".\nExam Trap: reading \"few remain\" as \"one remains\".",
-    "shortcut": "Count what survives the new fact.",
-    "trap": "Treating a narrow field as a unique solution.",
+    "prompt": "How many different arrangements of the colleagues satisfy every condition given?",
+    "answerText": "3",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: Manav is on the fifth floor; Nisha is on the sixth floor; Omkar is on the second floor; Priya is on the first floor; Qadir is on the third floor; Rhea is on the fourth floor | Manav is on the sixth floor; Nisha is on the fifth floor; Omkar is on the second floor; Priya is on the first floor; Qadir is on the third floor; Rhea is on the fourth floor | Manav is on the sixth floor; Nisha is on the fifth floor; Omkar is on the second floor; Priya is on the first floor; Qadir is on the fourth floor; Rhea is on the third floor\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
     "tags": [
-      "PERTURB"
+      "COUNT"
     ],
     "options": [
-      "No - exactly 2 arrangements remain",
-      "Yes - the arrangement is then completely determined",
-      "No - exactly 3 arrangements remain",
-      "Cannot be determined from the clues given"
+      "4",
+      "3",
+      "2",
+      "5"
     ],
     "answer": 1,
     "passage": "6 colleagues - Manav, Nisha, Omkar, Priya, Qadir and Rhea - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Omkar is on the second floor.\n2. Qadir is not on the sixth floor.\n3. Manav and Nisha are on consecutive floors.\n4. Priya is on a lower floor than Omkar.\n5. Manav and Qadir are not on consecutive floors.\n6. Rhea is not on the sixth floor.",
@@ -1461,19 +1460,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the days that Nisha can be seen on?",
-    "answerText": "on Tuesday",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Nisha on Tuesday across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
+    "prompt": "If it is further known that Priya is on Friday, is the complete arrangement determined?",
+    "answerText": "Yes - the arrangement is then completely determined",
+    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 1 of the 2 arrangements standing, so the answer is \"Yes - the arrangement is then completely determined\".\nExam Trap: reading \"few remain\" as \"one remains\".",
+    "shortcut": "Count what survives the new fact.",
+    "trap": "Treating a narrow field as a unique solution.",
     "tags": [
-      "DEDUCE"
+      "PERTURB"
     ],
     "options": [
-      "on Tuesday",
-      "on Monday",
-      "on Wednesday",
-      "on Thursday"
+      "Yes - the arrangement is then completely determined",
+      "No - exactly 2 arrangements remain",
+      "No - exactly 3 arrangements remain",
+      "Cannot be determined from the clues given"
     ],
     "answer": 0,
     "passage": "A clinic sees exactly one of six patients - Manav, Nisha, Omkar, Priya, Qadir and Rhea - on each of six working days, Monday to Saturday. Each patient is seen on exactly one day.\n\n1. Manav is on Wednesday.\n2. Nisha is not on Monday.\n3. Omkar is on an earlier day than Priya.\n4. Qadir and Manav are not on consecutive days.\n5. Manav is on an earlier day than Rhea.\n6. Omkar is on Thursday.",
@@ -1485,19 +1484,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Priya is on Friday, is the complete arrangement determined?",
-    "answerText": "Yes - the arrangement is then completely determined",
-    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 1 of the 2 arrangements standing, so the answer is \"Yes - the arrangement is then completely determined\".\nExam Trap: reading \"few remain\" as \"one remains\".",
-    "shortcut": "Count what survives the new fact.",
-    "trap": "Treating a narrow field as a unique solution.",
+    "prompt": "How many different arrangements of the patients satisfy every condition given?",
+    "answerText": "2",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: Manav is on Wednesday; Nisha is on Tuesday; Omkar is on Thursday; Priya is on Friday; Qadir is on Monday; Rhea is on Saturday | Manav is on Wednesday; Nisha is on Tuesday; Omkar is on Thursday; Priya is on Saturday; Qadir is on Monday; Rhea is on Friday\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
     "tags": [
-      "PERTURB"
+      "COUNT"
     ],
     "options": [
-      "No - exactly 2 arrangements remain",
-      "Yes - the arrangement is then completely determined",
-      "No - exactly 3 arrangements remain",
-      "Cannot be determined from the clues given"
+      "4",
+      "2",
+      "6",
+      "3"
     ],
     "answer": 1,
     "passage": "A clinic sees exactly one of six patients - Manav, Nisha, Omkar, Priya, Qadir and Rhea - on each of six working days, Monday to Saturday. Each patient is seen on exactly one day.\n\n1. Manav is on Wednesday.\n2. Nisha is not on Monday.\n3. Omkar is on an earlier day than Priya.\n4. Qadir and Manav are not on consecutive days.\n5. Manav is on an earlier day than Rhea.\n6. Omkar is on Thursday.",
@@ -1509,7 +1508,7 @@
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 6 employees is the floor and department completely determined?",
+    "prompt": "For how many of the 6 employees are the floor and department completely determined?",
     "answerText": "2",
     "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Manav is on the third floor, Design; Nisha is on the second floor, Accounts are fully fixed; Omkar, Priya, Qadir and Rhea still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
     "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
@@ -1526,19 +1525,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the floors that Qadir can work on?",
-    "answerText": "on the fourth floor",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Qadir on the fourth floor across all 12 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
+    "prompt": "If it is further known that Omkar is on the fifth floor, is the complete arrangement determined?",
+    "answerText": "No - 6 arrangements remain",
+    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 6 of the 12 arrangements standing, so the answer is \"No - 6 arrangements remain\".\nExam Trap: reading \"few remain\" as \"one remains\".",
+    "shortcut": "Count what survives the new fact.",
+    "trap": "Treating a narrow field as a unique solution.",
     "tags": [
-      "DEDUCE"
+      "PERTURB"
     ],
     "options": [
-      "on the fourth floor",
-      "on the first floor",
-      "on the second floor",
-      "on the third floor"
+      "No - 6 arrangements remain",
+      "Yes - the arrangement is then completely determined",
+      "7 arrangements remain",
+      "5 arrangements remain"
     ],
     "answer": 0,
     "passage": "Six employees - Manav, Nisha, Omkar, Priya, Qadir and Rhea - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Manav is Design.\n2. Nisha is on the second floor.\n3. Omkar and Priya are on consecutive floors.\n4. Qadir is not on the sixth floor.\n5. Nisha is on a lower floor than Qadir.\n6. Rhea and Manav are not on consecutive floors.\n7. Manav is on the third floor.\n8. Nisha is Accounts.\n9. Omkar is Editorial.",
@@ -1550,19 +1549,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Omkar is on the fifth floor, is the complete arrangement determined?",
-    "answerText": "No - 6 arrangements remain",
-    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 6 of the 12 arrangements standing, so the answer is \"No - 6 arrangements remain\".\nExam Trap: reading \"few remain\" as \"one remains\".",
-    "shortcut": "Count what survives the new fact.",
-    "trap": "Treating a narrow field as a unique solution.",
+    "prompt": "How many different arrangements of the employees satisfy every condition given?",
+    "answerText": "12",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: Manav is on the third floor, Design; Nisha is on the second floor, Accounts; Omkar is on the fifth floor, Editorial; Priya is on the sixth floor, Finance; Qadir is on the fourth floor, HR; Rhea is on the first floor, Legal | Manav is on the third floor, Design; Nisha is on the second floor, Accounts; Omkar is on the fifth floor, Editorial; Priya is on the sixth floor, Finance; Qadir is on the fourth floor, Legal; Rhea is on the first floor, HR | Manav is on the third floor, Design; Nisha is on the second floor, Accounts; Omkar is on the fifth floor, Editorial; Priya is on the sixth floor, HR; Qadir is on the fourth floor, Finance; Rhea is on the first floor, Legal | ... and 9 more\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
     "tags": [
-      "PERTURB"
+      "COUNT"
     ],
     "options": [
-      "Yes - the arrangement is then completely determined",
-      "No - 6 arrangements remain",
-      "7 arrangements remain",
-      "5 arrangements remain"
+      "13",
+      "12",
+      "11",
+      "14"
     ],
     "answer": 1,
     "passage": "Six employees - Manav, Nisha, Omkar, Priya, Qadir and Rhea - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Manav is Design.\n2. Nisha is on the second floor.\n3. Omkar and Priya are on consecutive floors.\n4. Qadir is not on the sixth floor.\n5. Nisha is on a lower floor than Qadir.\n6. Rhea and Manav are not on consecutive floors.\n7. Manav is on the third floor.\n8. Nisha is Accounts.\n9. Omkar is Editorial.",
@@ -1574,19 +1573,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following must be true?",
-    "answerText": "Qadir is on the fourth floor",
-    "explanation": "Key Concept: \"must be true\" means true in every valid arrangement.\nStep-by-Step Solution: Qadir is on the fourth floor holds in all 12 arrangements and is not one of the stated clues; each other option fails in at least one arrangement.\nExam Trap: a statement that is merely possible looks as attractive as a necessary one. Possible is not necessary.",
-    "shortcut": "One arrangement where a claim fails eliminates it.",
-    "trap": "Accepting a claim true in most arrangements but not all.",
+    "prompt": "Which floors can Qadir work?",
+    "answerText": "on the fourth floor",
+    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Qadir on the fourth floor across all 12 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
+    "shortcut": "Test each option against the arrangements you have.",
+    "trap": "Quoting a stated clue instead of deducing a new fact.",
     "tags": [
       "DEDUCE"
     ],
     "options": [
-      "Omkar is on the fifth floor",
-      "Qadir is on the fourth floor",
-      "Priya is on the fifth floor",
-      "Qadir is Finance"
+      "on the first floor",
+      "on the fourth floor",
+      "on the second floor",
+      "on the third floor"
     ],
     "answer": 1,
     "passage": "Six employees - Manav, Nisha, Omkar, Priya, Qadir and Rhea - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Manav is Design.\n2. Nisha is on the second floor.\n3. Omkar and Priya are on consecutive floors.\n4. Qadir is not on the sixth floor.\n5. Nisha is on a lower floor than Qadir.\n6. Rhea and Manav are not on consecutive floors.\n7. Manav is on the third floor.\n8. Nisha is Accounts.\n9. Omkar is Editorial.",
@@ -1595,18 +1594,25 @@
   "lrs3-q21": {
     "id": "lrs3-q21",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 friends is the city and language completely determined?",
+    "prompt": "For how many of the 5 friends are the city and language completely determined?",
     "answerText": "1",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Manav is Pune, Marathi is fully fixed; Nisha, Omkar, Priya and Qadir still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
+    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Manav is from Pune and speaks Marathi is fully fixed; Nisha, Omkar, Priya and Qadir still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
     "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
     "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
     "tags": [
       "DEDUCE"
     ],
-    "passage": "Five friends - Manav, Nisha, Omkar, Priya and Qadir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Manav is Pune.\n2. Nisha is Bengali.\n3. Omkar is not Delhi.\n4. Priya is not Hindi.\n5. Qadir is Chennai.\n6. Omkar is not Tamil.\n7. Manav is Marathi.",
+    "options": [
+      "4",
+      "6",
+      "2",
+      "1"
+    ],
+    "answer": 3,
+    "passage": "Five friends - Manav, Nisha, Omkar, Priya and Qadir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Manav is from Pune.\n2. Nisha speaks Bengali.\n3. Omkar is not from Delhi.\n4. Priya does not speak Hindi.\n5. Qadir is from Chennai.\n6. Omkar does not speak Tamil.\n7. Manav speaks Marathi.",
     "block": 6
   },
   "lrs3-q22": {
@@ -1615,7 +1621,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Nisha is Delhi, is the complete arrangement determined?",
+    "prompt": "If it is further known that Nisha is from Delhi, is the complete arrangement determined?",
     "answerText": "No - 6 arrangements remain",
     "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 6 of the 12 arrangements standing, so the answer is \"No - 6 arrangements remain\".\nExam Trap: reading \"few remain\" as \"one remains\".",
     "shortcut": "Count what survives the new fact.",
@@ -1624,37 +1630,30 @@
       "PERTURB"
     ],
     "options": [
-      "Yes - the arrangement is then completely determined",
       "No - 6 arrangements remain",
+      "Yes - the arrangement is then completely determined",
       "7 arrangements remain",
       "5 arrangements remain"
     ],
-    "answer": 1,
-    "passage": "Five friends - Manav, Nisha, Omkar, Priya and Qadir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Manav is Pune.\n2. Nisha is Bengali.\n3. Omkar is not Delhi.\n4. Priya is not Hindi.\n5. Qadir is Chennai.\n6. Omkar is not Tamil.\n7. Manav is Marathi.",
+    "answer": 0,
+    "passage": "Five friends - Manav, Nisha, Omkar, Priya and Qadir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Manav is from Pune.\n2. Nisha speaks Bengali.\n3. Omkar is not from Delhi.\n4. Priya does not speak Hindi.\n5. Qadir is from Chennai.\n6. Omkar does not speak Tamil.\n7. Manav speaks Marathi.",
     "block": 6
   },
   "lrs3-q23": {
     "id": "lrs3-q23",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the friends that satisfies every condition?",
-    "answerText": "Manav Pune and Nisha Delhi",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Manav Pune and Nisha Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "How many different arrangements of the friends satisfy every condition given?",
+    "answerText": "12",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: Manav is from Pune and speaks Marathi; Nisha is from Delhi and speaks Bengali; Omkar is from Mumbai and speaks Hindi; Priya is from Kolkata and speaks Tamil; Qadir is from Chennai and speaks Urdu | Manav is from Pune and speaks Marathi; Nisha is from Delhi and speaks Bengali; Omkar is from Mumbai and speaks Hindi; Priya is from Kolkata and speaks Urdu; Qadir is from Chennai and speaks Tamil | Manav is from Pune and speaks Marathi; Nisha is from Delhi and speaks Bengali; Omkar is from Mumbai and speaks Urdu; Priya is from Kolkata and speaks Tamil; Qadir is from Chennai and speaks Hindi | ... and 9 more\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
     "tags": [
-      "BOUND"
+      "COUNT"
     ],
-    "options": [
-      "Manav Pune and Nisha Delhi",
-      "Manav Delhi and Nisha Mumbai",
-      "Manav Mumbai and Nisha Kolkata",
-      "Manav Kolkata and Nisha Chennai"
-    ],
-    "answer": 0,
-    "passage": "Five friends - Manav, Nisha, Omkar, Priya and Qadir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Manav is Pune.\n2. Nisha is Bengali.\n3. Omkar is not Delhi.\n4. Priya is not Hindi.\n5. Qadir is Chennai.\n6. Omkar is not Tamil.\n7. Manav is Marathi.",
+    "passage": "Five friends - Manav, Nisha, Omkar, Priya and Qadir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Manav is from Pune.\n2. Nisha speaks Bengali.\n3. Omkar is not from Delhi.\n4. Priya does not speak Hindi.\n5. Qadir is from Chennai.\n6. Omkar does not speak Tamil.\n7. Manav speaks Marathi.",
     "block": 6
   },
   "lrs3-q24": {
@@ -1663,23 +1662,22 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Nisha is Delhi, how many arrangements would then satisfy every condition?",
-    "answerText": "6",
-    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 12 arrangements, 6 have Nisha is Delhi; the answer is that 6.\nExam Trap: answering 12, the count before the new fact was applied.",
-    "shortcut": "Filter the list you already have.",
-    "trap": "Using the unconditional count.",
+    "prompt": "Which city can Nisha not be from?",
+    "answerText": "Chennai",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Nisha is from Delhi, Nisha is from Kolkata and Nisha is from Mumbai in the valid arrangements; no arrangement puts Chennai.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
-      "COUNT",
-      "PERTURB"
+      "BOUND"
     ],
     "options": [
-      "7",
-      "6",
-      "5",
-      "8"
+      "Delhi",
+      "Chennai",
+      "Kolkata",
+      "Mumbai"
     ],
     "answer": 1,
-    "passage": "Five friends - Manav, Nisha, Omkar, Priya and Qadir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Manav is Pune.\n2. Nisha is Bengali.\n3. Omkar is not Delhi.\n4. Priya is not Hindi.\n5. Qadir is Chennai.\n6. Omkar is not Tamil.\n7. Manav is Marathi.",
+    "passage": "Five friends - Manav, Nisha, Omkar, Priya and Qadir - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Manav is from Pune.\n2. Nisha speaks Bengali.\n3. Omkar is not from Delhi.\n4. Priya does not speak Hindi.\n5. Qadir is from Chennai.\n6. Omkar does not speak Tamil.\n7. Manav speaks Marathi.",
     "block": 6
   },
   "lrs3-q25": {
@@ -1688,19 +1686,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "P is the mother of Q. Q is the sister of R. R is the son of S. How is P related to S?",
-    "answerText": "Wife",
-    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: R and Q share parents P and S, so P, their mother, is S's wife.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
+    "prompt": "A man walks 2 km east, then 2 km north, then 2 km west. How far is he from his starting point?",
+    "answerText": "2 km",
+    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: The east and west legs cancel, leaving the 2 km north leg, so he is 2 km from the start.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
     "shortcut": "Write the relation down and cancel what does not bear on the question.",
     "trap": "Guessing the pattern from the story instead of reading the quantifier.",
     "tags": [
       "COUNT"
     ],
     "options": [
-      "Sister",
-      "Daughter",
-      "Wife",
-      "Mother"
+      "6 km",
+      "4 km",
+      "2 km",
+      "0 km"
     ],
     "answer": 2,
     "block": 7
@@ -1735,6 +1733,30 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which of the following departments can Vidya not belong to?",
+    "answerText": "Accounts",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Vidya is Finance, Vidya is HR and Vidya is Legal in the valid arrangements; no arrangement puts Accounts.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "Accounts",
+      "Finance",
+      "HR",
+      "Legal"
+    ],
+    "answer": 0,
+    "passage": "Six employees - Sahil, Tara, Uday, Vidya, Wasim and Yash - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Sahil is Design.\n2. Tara is on the second floor.\n3. Uday and Vidya are on consecutive floors.\n4. Wasim is not on the sixth floor.\n5. Tara is on a lower floor than Wasim.\n6. Yash and Sahil are not on consecutive floors.\n7. Sahil is on the third floor.\n8. Tara is Accounts.\n9. Uday is Editorial.",
+    "block": 1
+  },
+  "lrs4-q03": {
+    "id": "lrs4-q03",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Uday is on the fifth floor, then which of the following must be true?",
     "answerText": "Vidya is on the sixth floor",
     "explanation": "Key Concept: apply the new fact first, then ask what the smaller set forces.\nStep-by-Step Solution: the fact Uday is on the fifth floor cuts the 12 arrangements down to 6. In all 6 of those, Vidya is on the sixth floor. Each other option still varies inside the smaller set.\nExam Trap: judging the options against the original arrangements instead of the ones the new fact leaves standing.",
@@ -1754,43 +1776,19 @@
     "passage": "Six employees - Sahil, Tara, Uday, Vidya, Wasim and Yash - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Sahil is Design.\n2. Tara is on the second floor.\n3. Uday and Vidya are on consecutive floors.\n4. Wasim is not on the sixth floor.\n5. Tara is on a lower floor than Wasim.\n6. Yash and Sahil are not on consecutive floors.\n7. Sahil is on the third floor.\n8. Tara is Accounts.\n9. Uday is Editorial.",
     "block": 1
   },
-  "lrs4-q03": {
-    "id": "lrs4-q03",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the floors that Wasim can work on?",
-    "answerText": "on the fourth floor",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Wasim on the fourth floor across all 12 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
-    "tags": [
-      "DEDUCE"
-    ],
-    "options": [
-      "on the first floor",
-      "on the second floor",
-      "on the fourth floor",
-      "on the third floor"
-    ],
-    "answer": 2,
-    "passage": "Six employees - Sahil, Tara, Uday, Vidya, Wasim and Yash - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Sahil is Design.\n2. Tara is on the second floor.\n3. Uday and Vidya are on consecutive floors.\n4. Wasim is not on the sixth floor.\n5. Tara is on a lower floor than Wasim.\n6. Yash and Sahil are not on consecutive floors.\n7. Sahil is on the third floor.\n8. Tara is Accounts.\n9. Uday is Editorial.",
-    "block": 1
-  },
   "lrs4-q04": {
     "id": "lrs4-q04",
     "section": "QADI",
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 6 employees is the floor and department completely determined?",
-    "answerText": "2",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Sahil is on the third floor, Design; Tara is on the second floor, Accounts are fully fixed; Uday, Vidya, Wasim and Yash still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
+    "prompt": "In how many of the departments can Vidya be?",
+    "answerText": "3",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Vidya is Finance, Vidya is HR and Vidya is Legal in the 12 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "shortcut": "Collect the distinct values, then count them.",
+    "trap": "Counting arrangements instead of distinct values.",
     "tags": [
-      "DEDUCE"
+      "COUNT"
     ],
     "passage": "Six employees - Sahil, Tara, Uday, Vidya, Wasim and Yash - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Sahil is Design.\n2. Tara is on the second floor.\n3. Uday and Vidya are on consecutive floors.\n4. Wasim is not on the sixth floor.\n5. Tara is on a lower floor than Wasim.\n6. Yash and Sahil are not on consecutive floors.\n7. Sahil is on the third floor.\n8. Tara is Accounts.\n9. Uday is Editorial.",
     "block": 1
@@ -1798,7 +1796,7 @@
   "lrs4-q05": {
     "id": "lrs4-q05",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "For how many of the 5 people is the seat completely determined?",
@@ -1809,13 +1807,6 @@
     "tags": [
       "DEDUCE"
     ],
-    "options": [
-      "2",
-      "5",
-      "3",
-      "1"
-    ],
-    "answer": 3,
     "passage": "Five people - Sahil, Tara, Uday, Vidya and Wasim - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Sahil is in seat 3.\n2. Wasim is sitting somewhere to the left of Sahil.\n3. Vidya is not in seat 5.\n4. Tara and Wasim are not sitting next to each other.\n5. Tara and Uday are sitting next to each other.",
     "block": 2
   },
@@ -1827,7 +1818,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Sahil in seat 3 and Tara in seat 4",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sahil in seat 3 and Tara in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sahil is in seat 3 and Tara is in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -1846,7 +1837,7 @@
   "lrs4-q07": {
     "id": "lrs4-q07",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Tara is in seat 4, how many arrangements would then satisfy every condition?",
@@ -1858,6 +1849,13 @@
       "COUNT",
       "PERTURB"
     ],
+    "options": [
+      "3",
+      "2",
+      "5",
+      "1"
+    ],
+    "answer": 1,
     "passage": "Five people - Sahil, Tara, Uday, Vidya and Wasim - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Sahil is in seat 3.\n2. Wasim is sitting somewhere to the left of Sahil.\n3. Vidya is not in seat 5.\n4. Tara and Wasim are not sitting next to each other.\n5. Tara and Uday are sitting next to each other.",
     "block": 2
   },
@@ -1891,21 +1889,21 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the specialisations that Sahil can have?",
-    "answerText": "Marketing",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Sahil Marketing across all 6 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
+    "prompt": "Which of the following rooms can Uday not live in?",
+    "answerText": "401",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Uday lives in 601, Uday lives in 701 and Uday lives in 801 in the valid arrangements; no arrangement puts 401.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
-      "DEDUCE"
+      "BOUND"
     ],
     "options": [
-      "Operations",
-      "HR",
-      "Marketing",
-      "Retail"
+      "401",
+      "601",
+      "701",
+      "801"
     ],
-    "answer": 2,
+    "answer": 0,
     "passage": "Five MBA students - Sahil, Tara, Uday, Vidya and Wasim - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Sahil is Arts.\n2. Sahil is not Operations.\n3. Sahil is not Retail.\n4. Tara is 501.\n5. Uday is Science.\n6. Vidya is Operations.\n7. Wasim is Systems.\n8. Wasim is not Commerce.\n9. Sahil is 401.\n10. Tara is HR.\n11. Tara is Engineering.",
     "block": 3
   },
@@ -1915,13 +1913,13 @@
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 students is the specialisation, background and room completely determined?",
-    "answerText": "2",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 6 arrangements, Sahil is Marketing, Arts, 401; Tara is HR, Engineering, 501 are fully fixed; Uday, Vidya and Wasim still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
+    "prompt": "In how many of the rooms can Uday live in?",
+    "answerText": "3",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Uday lives in 601, Uday lives in 701 and Uday lives in 801 in the 6 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "shortcut": "Collect the distinct values, then count them.",
+    "trap": "Counting arrangements instead of distinct values.",
     "tags": [
-      "DEDUCE"
+      "COUNT"
     ],
     "passage": "Five MBA students - Sahil, Tara, Uday, Vidya and Wasim - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Sahil is Arts.\n2. Sahil is not Operations.\n3. Sahil is not Retail.\n4. Tara is 501.\n5. Uday is Science.\n6. Vidya is Operations.\n7. Wasim is Systems.\n8. Wasim is not Commerce.\n9. Sahil is 401.\n10. Tara is HR.\n11. Tara is Engineering.",
     "block": 3
@@ -1932,19 +1930,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following must be true?",
-    "answerText": "Sahil is Marketing",
-    "explanation": "Key Concept: \"must be true\" means true in every valid arrangement.\nStep-by-Step Solution: Sahil is Marketing holds in all 6 arrangements and is not one of the stated clues; each other option fails in at least one arrangement.\nExam Trap: a statement that is merely possible looks as attractive as a necessary one. Possible is not necessary.",
-    "shortcut": "One arrangement where a claim fails eliminates it.",
-    "trap": "Accepting a claim true in most arrangements but not all.",
+    "prompt": "Which specialisations can Sahil have?",
+    "answerText": "Marketing",
+    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Sahil Marketing across all 6 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
+    "shortcut": "Test each option against the arrangements you have.",
+    "trap": "Quoting a stated clue instead of deducing a new fact.",
     "tags": [
       "DEDUCE"
     ],
     "options": [
-      "Uday is 601",
-      "Sahil is Marketing",
-      "Vidya is 601",
-      "Wasim is 601"
+      "Operations",
+      "Marketing",
+      "HR",
+      "Retail"
     ],
     "answer": 1,
     "passage": "Five MBA students - Sahil, Tara, Uday, Vidya and Wasim - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Sahil is Arts.\n2. Sahil is not Operations.\n3. Sahil is not Retail.\n4. Tara is 501.\n5. Uday is Science.\n6. Vidya is Operations.\n7. Wasim is Systems.\n8. Wasim is not Commerce.\n9. Sahil is 401.\n10. Tara is HR.\n11. Tara is Engineering.",
@@ -1956,19 +1954,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the students that satisfies every condition?",
-    "answerText": "Sahil Marketing and Tara HR",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sahil Marketing and Tara HR both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "For how many of the 5 students are the specialisation, background and room completely determined?",
+    "answerText": "2",
+    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 6 arrangements, Sahil is Marketing, Arts, 401; Tara is HR, Engineering, 501 are fully fixed; Uday, Vidya and Wasim still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
+    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
+    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
     "tags": [
-      "BOUND"
+      "DEDUCE"
     ],
     "options": [
-      "Sahil Operations and Tara Marketing",
-      "Sahil HR and Tara Operations",
-      "Sahil Marketing and Tara HR",
-      "Sahil Systems and Tara Retail"
+      "1",
+      "4",
+      "2",
+      "5"
     ],
     "answer": 2,
     "passage": "Five MBA students - Sahil, Tara, Uday, Vidya and Wasim - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Sahil is Arts.\n2. Sahil is not Operations.\n3. Sahil is not Retail.\n4. Tara is 501.\n5. Uday is Science.\n6. Vidya is Operations.\n7. Wasim is Systems.\n8. Wasim is not Commerce.\n9. Sahil is 401.\n10. Tara is HR.\n11. Tara is Engineering.",
@@ -1980,21 +1978,21 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the floors that Sahil can be on?",
-    "answerText": "on the sixth floor",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Sahil on the sixth floor across all 7 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
+    "prompt": "Which of the following floors can Tara not be on?",
+    "answerText": "on the fifth floor",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Tara is on the first floor, Tara is on the second floor, Tara is on the third floor and Tara is on the fourth floor in the valid arrangements; no arrangement puts on the fifth floor.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
-      "DEDUCE"
+      "BOUND"
     ],
     "options": [
+      "on the fifth floor",
       "on the first floor",
       "on the second floor",
-      "on the sixth floor",
       "on the third floor"
     ],
-    "answer": 2,
+    "answer": 0,
     "passage": "6 colleagues - Sahil, Tara, Uday, Vidya, Wasim and Yash - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Vidya is on the fifth floor.\n2. Uday is not on the first floor.\n3. Tara and Wasim are on consecutive floors.\n4. Uday is on a lower floor than Vidya.\n5. Vidya and Wasim are not on consecutive floors.\n6. Yash is not on the sixth floor.",
     "block": 4
   },
@@ -2004,13 +2002,13 @@
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 6 colleagues is the floor completely determined?",
-    "answerText": "2",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 7 arrangements, Sahil is on the sixth floor; Vidya is on the fifth floor are fully fixed; Tara, Uday, Wasim and Yash still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
+    "prompt": "In how many of the floors can Tara be on?",
+    "answerText": "4",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Tara is on the first floor, Tara is on the second floor, Tara is on the third floor and Tara is on the fourth floor in the 7 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "shortcut": "Collect the distinct values, then count them.",
+    "trap": "Counting arrangements instead of distinct values.",
     "tags": [
-      "DEDUCE"
+      "COUNT"
     ],
     "passage": "6 colleagues - Sahil, Tara, Uday, Vidya, Wasim and Yash - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Vidya is on the fifth floor.\n2. Uday is not on the first floor.\n3. Tara and Wasim are on consecutive floors.\n4. Uday is on a lower floor than Vidya.\n5. Vidya and Wasim are not on consecutive floors.\n6. Yash is not on the sixth floor.",
     "block": 4
@@ -2021,19 +2019,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following must be true?",
-    "answerText": "Sahil is on the sixth floor",
-    "explanation": "Key Concept: \"must be true\" means true in every valid arrangement.\nStep-by-Step Solution: Sahil is on the sixth floor holds in all 7 arrangements and is not one of the stated clues; each other option fails in at least one arrangement.\nExam Trap: a statement that is merely possible looks as attractive as a necessary one. Possible is not necessary.",
-    "shortcut": "One arrangement where a claim fails eliminates it.",
-    "trap": "Accepting a claim true in most arrangements but not all.",
+    "prompt": "Which floors can Sahil be on?",
+    "answerText": "on the sixth floor",
+    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Sahil on the sixth floor across all 7 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
+    "shortcut": "Test each option against the arrangements you have.",
+    "trap": "Quoting a stated clue instead of deducing a new fact.",
     "tags": [
       "DEDUCE"
     ],
     "options": [
-      "Tara is on the first floor",
-      "Sahil is on the sixth floor",
-      "Uday is on the second floor",
-      "Wasim is on the first floor"
+      "on the first floor",
+      "on the sixth floor",
+      "on the second floor",
+      "on the third floor"
     ],
     "answer": 1,
     "passage": "6 colleagues - Sahil, Tara, Uday, Vidya, Wasim and Yash - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Vidya is on the fifth floor.\n2. Uday is not on the first floor.\n3. Tara and Wasim are on consecutive floors.\n4. Uday is on a lower floor than Vidya.\n5. Vidya and Wasim are not on consecutive floors.\n6. Yash is not on the sixth floor.",
@@ -2045,19 +2043,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the colleagues that satisfies every condition?",
-    "answerText": "Sahil on the sixth floor and Tara on the first floor",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sahil on the sixth floor and Tara on the first floor both hold in at least one of the 7 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "For how many of the 6 colleagues is the floor completely determined?",
+    "answerText": "2",
+    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 7 arrangements, Sahil is on the sixth floor; Vidya is on the fifth floor are fully fixed; Tara, Uday, Wasim and Yash still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
+    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
+    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
     "tags": [
-      "BOUND"
+      "DEDUCE"
     ],
     "options": [
-      "Sahil on the first floor and Tara on the second floor",
-      "Sahil on the second floor and Tara on the third floor",
-      "Sahil on the sixth floor and Tara on the first floor",
-      "Sahil on the third floor and Tara on the fourth floor"
+      "3",
+      "5",
+      "2",
+      "1"
     ],
     "answer": 2,
     "passage": "6 colleagues - Sahil, Tara, Uday, Vidya, Wasim and Yash - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Vidya is on the fifth floor.\n2. Uday is not on the first floor.\n3. Tara and Wasim are on consecutive floors.\n4. Uday is on a lower floor than Vidya.\n5. Vidya and Wasim are not on consecutive floors.\n6. Yash is not on the sixth floor.",
@@ -2093,7 +2091,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the days that Tara can be seen on?",
+    "prompt": "Which days can Tara be seen on?",
     "answerText": "on Tuesday",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Tara on Tuesday across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -2102,12 +2100,12 @@
       "DEDUCE"
     ],
     "options": [
+      "on Tuesday",
       "on Monday",
       "on Wednesday",
-      "on Tuesday",
       "on Thursday"
     ],
-    "answer": 2,
+    "answer": 0,
     "passage": "A clinic sees exactly one of six patients - Sahil, Tara, Uday, Vidya, Wasim and Yash - on each of six working days, Monday to Saturday. Each patient is seen on exactly one day.\n\n1. Sahil is on Wednesday.\n2. Tara is not on Monday.\n3. Uday is on an earlier day than Vidya.\n4. Wasim and Sahil are not on consecutive days.\n5. Sahil is on an earlier day than Yash.\n6. Uday is on Thursday.",
     "block": 5
   },
@@ -2136,7 +2134,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the patients that satisfies every condition?",
     "answerText": "Sahil on Wednesday and Tara on Tuesday",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sahil on Wednesday and Tara on Tuesday both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sahil is seen on Wednesday and Tara is seen on Tuesday both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -2182,7 +2180,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the seats that Sahil can be in?",
+    "prompt": "Which seats can Sahil be?",
     "answerText": "in seat 4",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Sahil in seat 4 across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -2191,12 +2189,12 @@
       "DEDUCE"
     ],
     "options": [
+      "in seat 4",
       "in seat 1",
       "in seat 2",
-      "in seat 4",
       "in seat 3"
     ],
-    "answer": 2,
+    "answer": 0,
     "passage": "Six people - Sahil, Tara, Uday, Vidya, Wasim and Yash - sit around a circular table with six seats numbered 1 to 6 clockwise. Each occupies exactly one seat.\n\n1. Sahil and Tara are not sitting next to each other.\n2. Uday and Wasim are sitting next to each other.\n3. Sahil is sitting immediately to the left of Uday.\n4. Vidya is not in seat 1.\n5. Yash and Sahil are not sitting next to each other.\n6. Tara is in seat 2.",
     "block": 6
   },
@@ -2225,7 +2223,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Sahil in seat 4 and Tara in seat 2",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sahil in seat 4 and Tara in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sahil is in seat 4 and Tara is in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -2244,17 +2242,24 @@
   "lrs4-q25": {
     "id": "lrs4-q25",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Eight people exchange greetings; each pair greets once. How many greetings take place?",
-    "answerText": "28",
-    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: Each of the 8 participants pairs with 7 others, so the count is 28; a handshake is counted once and a card twice.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
+    "prompt": "A number is chosen from 1 to 10. Is it even? Statement I: it is a multiple of 3. Statement II: it is greater than 4.",
+    "answerText": "Neither statement is sufficient",
+    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: The multiples of 3 in range are 3, 6 and 9, and those above 4 are 6 and 9: one even and one odd, so no statement and no combination of them settles the parity.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
     "shortcut": "Write the relation down and cancel what does not bear on the question.",
     "trap": "Guessing the pattern from the story instead of reading the quantifier.",
     "tags": [
       "COUNT"
     ],
+    "options": [
+      "Statement I alone is sufficient",
+      "Neither statement is sufficient",
+      "Statement II alone is sufficient",
+      "Both statements together are sufficient"
+    ],
+    "answer": 1,
     "block": 7
   },
   "lrs5-q01": {
@@ -2263,7 +2268,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the days that Anil can be seen on?",
+    "prompt": "Which days can Anil be seen on?",
     "answerText": "on Tuesday",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Anil on Tuesday across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -2306,7 +2311,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the patients that satisfies every condition?",
     "answerText": "Zara on Wednesday and Anil on Tuesday",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Zara on Wednesday and Anil on Tuesday both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Zara is seen on Wednesday and Anil is seen on Tuesday both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -2338,9 +2343,9 @@
       "PERTURB"
     ],
     "options": [
-      "2",
-      "3",
       "4",
+      "3",
+      "2",
       "1"
     ],
     "answer": 3,
@@ -2353,7 +2358,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the seats that Zara can be in?",
+    "prompt": "Which seats can Zara be?",
     "answerText": "in seat 4",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Zara in seat 4 across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -2396,7 +2401,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Zara in seat 4 and Anil in seat 2",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Zara in seat 4 and Anil in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Zara is in seat 4 and Anil is in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -2428,9 +2433,9 @@
       "PERTURB"
     ],
     "options": [
-      "2",
-      "5",
+      "4",
       "3",
+      "2",
       "1"
     ],
     "answer": 3,
@@ -2460,9 +2465,9 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which company can M1 not have been delivered to?",
+    "prompt": "Which company was M1 not delivered to?",
     "answerText": "Dune",
-    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: M1 takes Aster, Bolt and Cedar across the 8 arrangements; Dune never occurs.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: M1 is delivered to Aster, M1 is delivered to Bolt and M1 is delivered to Cedar in the valid arrangements; no arrangement puts Dune.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
     "shortcut": "Cross out only what no arrangement produces.",
     "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
@@ -2486,7 +2491,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the machines that satisfies every condition?",
     "answerText": "M1 Aster and M3 Dune",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: M1 Aster and M3 Dune both hold in at least one of the 8 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: M1 is delivered to Aster and M3 is delivered to Dune both hold in at least one of the 8 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -2518,9 +2523,9 @@
       "PERTURB"
     ],
     "options": [
-      "5",
       "7",
       "3",
+      "6",
       "4"
     ],
     "answer": 3,
@@ -2533,15 +2538,15 @@
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 friends is the city and language completely determined?",
+    "prompt": "For how many of the 5 friends are the city and language completely determined?",
     "answerText": "1",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Zara is Pune, Marathi is fully fixed; Anil, Bina, Charu and Dev still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
+    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Zara is from Pune and speaks Marathi is fully fixed; Anil, Bina, Charu and Dev still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
     "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
     "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
     "tags": [
       "DEDUCE"
     ],
-    "passage": "Five friends - Zara, Anil, Bina, Charu and Dev - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Zara is Pune.\n2. Anil is Bengali.\n3. Bina is not Delhi.\n4. Charu is not Hindi.\n5. Dev is Chennai.\n6. Bina is not Tamil.\n7. Zara is Marathi.",
+    "passage": "Five friends - Zara, Anil, Bina, Charu and Dev - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Zara is from Pune.\n2. Anil speaks Bengali.\n3. Bina is not from Delhi.\n4. Charu does not speak Hindi.\n5. Dev is from Chennai.\n6. Bina does not speak Tamil.\n7. Zara speaks Marathi.",
     "block": 4
   },
   "lrs5-q14": {
@@ -2550,9 +2555,9 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Anil is Kolkata, then which of the following must be true?",
-    "answerText": "Bina is Mumbai",
-    "explanation": "Key Concept: apply the new fact first, then ask what the smaller set forces.\nStep-by-Step Solution: the fact Anil is Kolkata cuts the 12 arrangements down to 3. In all 3 of those, Bina is Mumbai. Each other option still varies inside the smaller set.\nExam Trap: judging the options against the original arrangements instead of the ones the new fact leaves standing.",
+    "prompt": "If it is further known that Anil is from Kolkata, then which of the following must be true?",
+    "answerText": "Bina is from Mumbai",
+    "explanation": "Key Concept: apply the new fact first, then ask what the smaller set forces.\nStep-by-Step Solution: the fact Anil is from Kolkata cuts the 12 arrangements down to 3. In all 3 of those, Bina is from Mumbai. Each other option still varies inside the smaller set.\nExam Trap: judging the options against the original arrangements instead of the ones the new fact leaves standing.",
     "shortcut": "Redraw the possibilities after the new fact.",
     "trap": "Testing options against the unrestricted set.",
     "tags": [
@@ -2560,13 +2565,13 @@
       "PERTURB"
     ],
     "options": [
-      "Bina is Hindi",
-      "Charu is Tamil",
-      "Dev is Hindi",
-      "Bina is Mumbai"
+      "Bina speaks Hindi",
+      "Charu speaks Tamil",
+      "Dev speaks Hindi",
+      "Bina is from Mumbai"
     ],
     "answer": 3,
-    "passage": "Five friends - Zara, Anil, Bina, Charu and Dev - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Zara is Pune.\n2. Anil is Bengali.\n3. Bina is not Delhi.\n4. Charu is not Hindi.\n5. Dev is Chennai.\n6. Bina is not Tamil.\n7. Zara is Marathi.",
+    "passage": "Five friends - Zara, Anil, Bina, Charu and Dev - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Zara is from Pune.\n2. Anil speaks Bengali.\n3. Bina is not from Delhi.\n4. Charu does not speak Hindi.\n5. Dev is from Chennai.\n6. Bina does not speak Tamil.\n7. Zara speaks Marathi.",
     "block": 4
   },
   "lrs5-q15": {
@@ -2575,22 +2580,22 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the friends that satisfies every condition?",
-    "answerText": "Zara Pune and Anil Delhi",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Zara Pune and Anil Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "Which city can Anil not be from?",
+    "answerText": "Chennai",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Anil is from Delhi, Anil is from Kolkata and Anil is from Mumbai in the valid arrangements; no arrangement puts Chennai.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
       "BOUND"
     ],
     "options": [
-      "Zara Delhi and Anil Mumbai",
-      "Zara Mumbai and Anil Kolkata",
-      "Zara Pune and Anil Delhi",
-      "Zara Kolkata and Anil Chennai"
+      "Delhi",
+      "Kolkata",
+      "Chennai",
+      "Mumbai"
     ],
     "answer": 2,
-    "passage": "Five friends - Zara, Anil, Bina, Charu and Dev - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Zara is Pune.\n2. Anil is Bengali.\n3. Bina is not Delhi.\n4. Charu is not Hindi.\n5. Dev is Chennai.\n6. Bina is not Tamil.\n7. Zara is Marathi.",
+    "passage": "Five friends - Zara, Anil, Bina, Charu and Dev - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Zara is from Pune.\n2. Anil speaks Bengali.\n3. Bina is not from Delhi.\n4. Charu does not speak Hindi.\n5. Dev is from Chennai.\n6. Bina does not speak Tamil.\n7. Zara speaks Marathi.",
     "block": 4
   },
   "lrs5-q16": {
@@ -2599,23 +2604,22 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Anil is Delhi, how many arrangements would then satisfy every condition?",
-    "answerText": "6",
-    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 12 arrangements, 6 have Anil is Delhi; the answer is that 6.\nExam Trap: answering 12, the count before the new fact was applied.",
-    "shortcut": "Filter the list you already have.",
-    "trap": "Using the unconditional count.",
+    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the friends that satisfies every condition?",
+    "answerText": "Zara Pune and Anil Delhi",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Zara is from Pune and Anil is from Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "shortcut": "Look for one arrangement containing both halves.",
+    "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
-      "COUNT",
-      "PERTURB"
+      "BOUND"
     ],
     "options": [
-      "7",
-      "5",
-      "8",
-      "6"
+      "Zara Delhi and Anil Mumbai",
+      "Zara Mumbai and Anil Kolkata",
+      "Zara Kolkata and Anil Chennai",
+      "Zara Pune and Anil Delhi"
     ],
     "answer": 3,
-    "passage": "Five friends - Zara, Anil, Bina, Charu and Dev - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Zara is Pune.\n2. Anil is Bengali.\n3. Bina is not Delhi.\n4. Charu is not Hindi.\n5. Dev is Chennai.\n6. Bina is not Tamil.\n7. Zara is Marathi.",
+    "passage": "Five friends - Zara, Anil, Bina, Charu and Dev - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Zara is from Pune.\n2. Anil speaks Bengali.\n3. Bina is not from Delhi.\n4. Charu does not speak Hindi.\n5. Dev is from Chennai.\n6. Bina does not speak Tamil.\n7. Zara speaks Marathi.",
     "block": 4
   },
   "lrs5-q17": {
@@ -2666,19 +2670,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the colleagues that satisfies every condition?",
-    "answerText": "Zara on the third floor and Anil on the second floor",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Zara on the third floor and Anil on the second floor both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "Which of the following floors can Anil not be on?",
+    "answerText": "on the first floor",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Anil is on the second floor, Anil is on the fourth floor and Anil is on the sixth floor in the valid arrangements; no arrangement puts on the first floor.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
       "BOUND"
     ],
     "options": [
-      "Zara on the second floor and Anil on the first floor",
-      "Zara on the first floor and Anil on the third floor",
-      "Zara on the third floor and Anil on the second floor",
-      "Zara on the fifth floor and Anil on the fourth floor"
+      "on the second floor",
+      "on the fourth floor",
+      "on the first floor",
+      "on the sixth floor"
     ],
     "answer": 2,
     "passage": "6 colleagues - Zara, Anil, Bina, Charu, Dev and Ekta - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Zara is on the third floor.\n2. Anil is not on the first floor.\n3. Bina and Charu are on consecutive floors.\n4. Dev is on a lower floor than Zara.\n5. Anil and Bina are not on consecutive floors.\n6. Ekta is not on the sixth floor.",
@@ -2690,20 +2694,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Anil is on the second floor, how many arrangements would then satisfy every condition?",
-    "answerText": "2",
-    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 6 arrangements, 2 have Anil is on the second floor; the answer is that 2.\nExam Trap: answering 6, the count before the new fact was applied.",
-    "shortcut": "Filter the list you already have.",
-    "trap": "Using the unconditional count.",
+    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the colleagues that satisfies every condition?",
+    "answerText": "Zara on the third floor and Anil on the second floor",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Zara is on the third floor and Anil is on the second floor both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "shortcut": "Look for one arrangement containing both halves.",
+    "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
-      "COUNT",
-      "PERTURB"
+      "BOUND"
     ],
     "options": [
-      "1",
-      "3",
-      "6",
-      "2"
+      "Zara on the second floor and Anil on the first floor",
+      "Zara on the first floor and Anil on the third floor",
+      "Zara on the fifth floor and Anil on the fourth floor",
+      "Zara on the third floor and Anil on the second floor"
     ],
     "answer": 3,
     "passage": "6 colleagues - Zara, Anil, Bina, Charu, Dev and Ekta - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Zara is on the third floor.\n2. Anil is not on the first floor.\n3. Bina and Charu are on consecutive floors.\n4. Dev is on a lower floor than Zara.\n5. Anil and Bina are not on consecutive floors.\n6. Ekta is not on the sixth floor.",
@@ -2715,7 +2718,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the specialisations that Zara can have?",
+    "prompt": "Which specialisations can Zara have?",
     "answerText": "Marketing",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Zara Marketing across all 6 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -2739,7 +2742,7 @@
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 students is the specialisation, background and room completely determined?",
+    "prompt": "For how many of the 5 students are the specialisation, background and room completely determined?",
     "answerText": "2",
     "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 6 arrangements, Zara is Marketing, Arts, 401; Anil is HR, Engineering, 501 are fully fixed; Bina, Charu and Dev still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
     "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
@@ -2780,19 +2783,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the students that satisfies every condition?",
-    "answerText": "Zara Marketing and Anil HR",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Zara Marketing and Anil HR both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "Which of the following rooms can Bina not live in?",
+    "answerText": "401",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Bina lives in 601, Bina lives in 701 and Bina lives in 801 in the valid arrangements; no arrangement puts 401.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
       "BOUND"
     ],
     "options": [
-      "Zara Operations and Anil Marketing",
-      "Zara HR and Anil Operations",
-      "Zara Systems and Anil Retail",
-      "Zara Marketing and Anil HR"
+      "601",
+      "701",
+      "801",
+      "401"
     ],
     "answer": 3,
     "passage": "Five MBA students - Zara, Anil, Bina, Charu and Dev - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Zara is Arts.\n2. Zara is not Operations.\n3. Zara is not Retail.\n4. Anil is 501.\n5. Bina is Science.\n6. Charu is Operations.\n7. Dev is Systems.\n8. Dev is not Commerce.\n9. Zara is 401.\n10. Anil is HR.\n11. Anil is Engineering.",
@@ -2829,13 +2832,13 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "In how many of the cities can Gauri be from?",
     "answerText": "3",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Gauri be from Delhi, Kolkata and Mumbai in the 12 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Gauri is from Delhi, Gauri is from Kolkata and Gauri is from Mumbai in the 12 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
       "COUNT"
     ],
-    "passage": "Five friends - Firoz, Gauri, Hemant, Ira and Jatin - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Firoz is Pune.\n2. Gauri is Bengali.\n3. Hemant is not Delhi.\n4. Ira is not Hindi.\n5. Jatin is Chennai.\n6. Hemant is not Tamil.\n7. Firoz is Marathi.",
+    "passage": "Five friends - Firoz, Gauri, Hemant, Ira and Jatin - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Firoz is from Pune.\n2. Gauri speaks Bengali.\n3. Hemant is not from Delhi.\n4. Ira does not speak Hindi.\n5. Jatin is from Chennai.\n6. Hemant does not speak Tamil.\n7. Firoz speaks Marathi.",
     "block": 1
   },
   "lrs6-q02": {
@@ -2844,9 +2847,33 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which city can Gauri not be from?",
+    "answerText": "Chennai",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Gauri is from Delhi, Gauri is from Kolkata and Gauri is from Mumbai in the valid arrangements; no arrangement puts Chennai.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "Delhi",
+      "Kolkata",
+      "Chennai",
+      "Mumbai"
+    ],
+    "answer": 2,
+    "passage": "Five friends - Firoz, Gauri, Hemant, Ira and Jatin - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Firoz is from Pune.\n2. Gauri speaks Bengali.\n3. Hemant is not from Delhi.\n4. Ira does not speak Hindi.\n5. Jatin is from Chennai.\n6. Hemant does not speak Tamil.\n7. Firoz speaks Marathi.",
+    "block": 1
+  },
+  "lrs6-q03": {
+    "id": "lrs6-q03",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the friends that satisfies every condition?",
     "answerText": "Firoz Pune and Gauri Delhi",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Firoz Pune and Gauri Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Firoz is from Pune and Gauri is from Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -2859,32 +2886,7 @@
       "Firoz Pune and Gauri Delhi"
     ],
     "answer": 3,
-    "passage": "Five friends - Firoz, Gauri, Hemant, Ira and Jatin - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Firoz is Pune.\n2. Gauri is Bengali.\n3. Hemant is not Delhi.\n4. Ira is not Hindi.\n5. Jatin is Chennai.\n6. Hemant is not Tamil.\n7. Firoz is Marathi.",
-    "block": 1
-  },
-  "lrs6-q03": {
-    "id": "lrs6-q03",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Gauri is Delhi, how many arrangements would then satisfy every condition?",
-    "answerText": "6",
-    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 12 arrangements, 6 have Gauri is Delhi; the answer is that 6.\nExam Trap: answering 12, the count before the new fact was applied.",
-    "shortcut": "Filter the list you already have.",
-    "trap": "Using the unconditional count.",
-    "tags": [
-      "COUNT",
-      "PERTURB"
-    ],
-    "options": [
-      "6",
-      "7",
-      "5",
-      "8"
-    ],
-    "answer": 0,
-    "passage": "Five friends - Firoz, Gauri, Hemant, Ira and Jatin - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Firoz is Pune.\n2. Gauri is Bengali.\n3. Hemant is not Delhi.\n4. Ira is not Hindi.\n5. Jatin is Chennai.\n6. Hemant is not Tamil.\n7. Firoz is Marathi.",
+    "passage": "Five friends - Firoz, Gauri, Hemant, Ira and Jatin - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Firoz is from Pune.\n2. Gauri speaks Bengali.\n3. Hemant is not from Delhi.\n4. Ira does not speak Hindi.\n5. Jatin is from Chennai.\n6. Hemant does not speak Tamil.\n7. Firoz speaks Marathi.",
     "block": 1
   },
   "lrs6-q04": {
@@ -2893,45 +2895,39 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 friends is the city and language completely determined?",
-    "answerText": "1",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Firoz is Pune, Marathi is fully fixed; Gauri, Hemant, Ira and Jatin still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
+    "prompt": "If it is further known that Gauri is from Delhi, how many arrangements would then satisfy every condition?",
+    "answerText": "6",
+    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 12 arrangements, 6 have Gauri is from Delhi; the answer is that 6.\nExam Trap: answering 12, the count before the new fact was applied.",
+    "shortcut": "Filter the list you already have.",
+    "trap": "Using the unconditional count.",
     "tags": [
-      "DEDUCE"
+      "COUNT",
+      "PERTURB"
     ],
     "options": [
-      "1",
-      "2",
-      "3",
-      "4"
+      "6",
+      "8",
+      "7",
+      "5"
     ],
     "answer": 0,
-    "passage": "Five friends - Firoz, Gauri, Hemant, Ira and Jatin - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Firoz is Pune.\n2. Gauri is Bengali.\n3. Hemant is not Delhi.\n4. Ira is not Hindi.\n5. Jatin is Chennai.\n6. Hemant is not Tamil.\n7. Firoz is Marathi.",
+    "passage": "Five friends - Firoz, Gauri, Hemant, Ira and Jatin - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Firoz is from Pune.\n2. Gauri speaks Bengali.\n3. Hemant is not from Delhi.\n4. Ira does not speak Hindi.\n5. Jatin is from Chennai.\n6. Hemant does not speak Tamil.\n7. Firoz speaks Marathi.",
     "block": 1
   },
   "lrs6-q05": {
     "id": "lrs6-q05",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "In how many of the floors can Hemant be on?",
     "answerText": "4",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Hemant be on on the first floor, on the second floor, on the third floor and on the fifth floor in the 10 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Hemant is on the first floor, Hemant is on the second floor, Hemant is on the third floor and Hemant is on the fifth floor in the 10 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
       "COUNT"
     ],
-    "options": [
-      "5",
-      "4",
-      "3",
-      "6"
-    ],
-    "answer": 1,
     "passage": "6 colleagues - Firoz, Gauri, Hemant, Ira, Jatin and Kavya - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Gauri is on the sixth floor.\n2. Firoz is not on the first floor.\n3. Ira and Jatin are on consecutive floors.\n4. Firoz is on a lower floor than Jatin.\n5. Hemant and Ira are not on consecutive floors.\n6. Kavya is not on the sixth floor.",
     "block": 2
   },
@@ -2941,9 +2937,33 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which of the following floors can Hemant not be on?",
+    "answerText": "on the fourth floor",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Hemant is on the first floor, Hemant is on the second floor, Hemant is on the third floor and Hemant is on the fifth floor in the valid arrangements; no arrangement puts on the fourth floor.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "on the first floor",
+      "on the second floor",
+      "on the fourth floor",
+      "on the third floor"
+    ],
+    "answer": 2,
+    "passage": "6 colleagues - Firoz, Gauri, Hemant, Ira, Jatin and Kavya - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Gauri is on the sixth floor.\n2. Firoz is not on the first floor.\n3. Ira and Jatin are on consecutive floors.\n4. Firoz is on a lower floor than Jatin.\n5. Hemant and Ira are not on consecutive floors.\n6. Kavya is not on the sixth floor.",
+    "block": 2
+  },
+  "lrs6-q07": {
+    "id": "lrs6-q07",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the colleagues that satisfies every condition?",
     "answerText": "Firoz on the second floor and Gauri on the sixth floor",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Firoz on the second floor and Gauri on the sixth floor both hold in at least one of the 10 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Firoz is on the second floor and Gauri is on the sixth floor both hold in at least one of the 10 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -2959,10 +2979,10 @@
     "passage": "6 colleagues - Firoz, Gauri, Hemant, Ira, Jatin and Kavya - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Gauri is on the sixth floor.\n2. Firoz is not on the first floor.\n3. Ira and Jatin are on consecutive floors.\n4. Firoz is on a lower floor than Jatin.\n5. Hemant and Ira are not on consecutive floors.\n6. Kavya is not on the sixth floor.",
     "block": 2
   },
-  "lrs6-q07": {
-    "id": "lrs6-q07",
+  "lrs6-q08": {
+    "id": "lrs6-q08",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Firoz is on the second floor, how many arrangements would then satisfy every condition?",
@@ -2974,28 +2994,11 @@
       "COUNT",
       "PERTURB"
     ],
-    "passage": "6 colleagues - Firoz, Gauri, Hemant, Ira, Jatin and Kavya - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Gauri is on the sixth floor.\n2. Firoz is not on the first floor.\n3. Ira and Jatin are on consecutive floors.\n4. Firoz is on a lower floor than Jatin.\n5. Hemant and Ira are not on consecutive floors.\n6. Kavya is not on the sixth floor.",
-    "block": 2
-  },
-  "lrs6-q08": {
-    "id": "lrs6-q08",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 6 colleagues is the floor completely determined?",
-    "answerText": "1",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 10 arrangements, Gauri is on the sixth floor is fully fixed; Firoz, Hemant, Ira, Jatin and Kavya still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
-    "tags": [
-      "DEDUCE"
-    ],
     "options": [
-      "1",
-      "2",
-      "5",
-      "3"
+      "6",
+      "8",
+      "7",
+      "5"
     ],
     "answer": 0,
     "passage": "6 colleagues - Firoz, Gauri, Hemant, Ira, Jatin and Kavya - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Gauri is on the sixth floor.\n2. Firoz is not on the first floor.\n3. Ira and Jatin are on consecutive floors.\n4. Firoz is on a lower floor than Jatin.\n5. Hemant and Ira are not on consecutive floors.\n6. Kavya is not on the sixth floor.",
@@ -3009,7 +3012,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Firoz in seat 3 and Gauri in seat 4",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Firoz in seat 3 and Gauri in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Firoz is in seat 3 and Gauri is in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -3028,7 +3031,7 @@
   "lrs6-q10": {
     "id": "lrs6-q10",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Gauri is in seat 4, how many arrangements would then satisfy every condition?",
@@ -3040,13 +3043,20 @@
       "COUNT",
       "PERTURB"
     ],
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 0,
     "passage": "Five people - Firoz, Gauri, Hemant, Ira and Jatin - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Firoz is in seat 3.\n2. Jatin is sitting somewhere to the left of Firoz.\n3. Ira is not in seat 5.\n4. Gauri and Jatin are not sitting next to each other.\n5. Gauri and Hemant are sitting next to each other.",
     "block": 3
   },
   "lrs6-q11": {
     "id": "lrs6-q11",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "For how many of the 5 people is the seat completely determined?",
@@ -3057,13 +3067,6 @@
     "tags": [
       "DEDUCE"
     ],
-    "options": [
-      "4",
-      "6",
-      "2",
-      "1"
-    ],
-    "answer": 3,
     "passage": "Five people - Firoz, Gauri, Hemant, Ira and Jatin - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Firoz is in seat 3.\n2. Jatin is sitting somewhere to the left of Firoz.\n3. Ira is not in seat 5.\n4. Gauri and Jatin are not sitting next to each other.\n5. Gauri and Hemant are sitting next to each other.",
     "block": 3
   },
@@ -3094,24 +3097,17 @@
   "lrs6-q13": {
     "id": "lrs6-q13",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "In how many of the rooms can Hemant live in?",
     "answerText": "3",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Hemant live in 601, 701 and 801 in the 6 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Hemant lives in 601, Hemant lives in 701 and Hemant lives in 801 in the 6 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
       "COUNT"
     ],
-    "options": [
-      "2",
-      "3",
-      "5",
-      "6"
-    ],
-    "answer": 1,
     "passage": "Five MBA students - Firoz, Gauri, Hemant, Ira and Jatin - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Firoz is Arts.\n2. Firoz is not Operations.\n3. Firoz is not Retail.\n4. Gauri is 501.\n5. Hemant is Science.\n6. Ira is Operations.\n7. Jatin is Systems.\n8. Jatin is not Commerce.\n9. Firoz is 401.\n10. Gauri is HR.\n11. Gauri is Engineering.",
     "block": 4
   },
@@ -3121,9 +3117,33 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which of the following rooms can Hemant not live in?",
+    "answerText": "401",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Hemant lives in 601, Hemant lives in 701 and Hemant lives in 801 in the valid arrangements; no arrangement puts 401.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "601",
+      "701",
+      "401",
+      "801"
+    ],
+    "answer": 2,
+    "passage": "Five MBA students - Firoz, Gauri, Hemant, Ira and Jatin - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Firoz is Arts.\n2. Firoz is not Operations.\n3. Firoz is not Retail.\n4. Gauri is 501.\n5. Hemant is Science.\n6. Ira is Operations.\n7. Jatin is Systems.\n8. Jatin is not Commerce.\n9. Firoz is 401.\n10. Gauri is HR.\n11. Gauri is Engineering.",
+    "block": 4
+  },
+  "lrs6-q15": {
+    "id": "lrs6-q15",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the students that satisfies every condition?",
     "answerText": "Firoz Marketing and Gauri HR",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Firoz Marketing and Gauri HR both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Firoz is Marketing and Gauri is HR both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -3139,10 +3159,10 @@
     "passage": "Five MBA students - Firoz, Gauri, Hemant, Ira and Jatin - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Firoz is Arts.\n2. Firoz is not Operations.\n3. Firoz is not Retail.\n4. Gauri is 501.\n5. Hemant is Science.\n6. Ira is Operations.\n7. Jatin is Systems.\n8. Jatin is not Commerce.\n9. Firoz is 401.\n10. Gauri is HR.\n11. Gauri is Engineering.",
     "block": 4
   },
-  "lrs6-q15": {
-    "id": "lrs6-q15",
+  "lrs6-q16": {
+    "id": "lrs6-q16",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Hemant is 601, how many arrangements would then satisfy every condition?",
@@ -3154,28 +3174,11 @@
       "COUNT",
       "PERTURB"
     ],
-    "passage": "Five MBA students - Firoz, Gauri, Hemant, Ira and Jatin - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Firoz is Arts.\n2. Firoz is not Operations.\n3. Firoz is not Retail.\n4. Gauri is 501.\n5. Hemant is Science.\n6. Ira is Operations.\n7. Jatin is Systems.\n8. Jatin is not Commerce.\n9. Firoz is 401.\n10. Gauri is HR.\n11. Gauri is Engineering.",
-    "block": 4
-  },
-  "lrs6-q16": {
-    "id": "lrs6-q16",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the specialisations that Firoz can have?",
-    "answerText": "Marketing",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Firoz Marketing across all 6 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
-    "tags": [
-      "DEDUCE"
-    ],
     "options": [
-      "Marketing",
-      "Operations",
-      "HR",
-      "Retail"
+      "2",
+      "4",
+      "3",
+      "1"
     ],
     "answer": 0,
     "passage": "Five MBA students - Firoz, Gauri, Hemant, Ira and Jatin - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Firoz is Arts.\n2. Firoz is not Operations.\n3. Firoz is not Retail.\n4. Gauri is 501.\n5. Hemant is Science.\n6. Ira is Operations.\n7. Jatin is Systems.\n8. Jatin is not Commerce.\n9. Firoz is 401.\n10. Gauri is HR.\n11. Gauri is Engineering.",
@@ -3189,7 +3192,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Firoz in seat 4 and Gauri in seat 2",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Firoz in seat 4 and Gauri in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Firoz is in seat 4 and Gauri is in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -3208,7 +3211,7 @@
   "lrs6-q18": {
     "id": "lrs6-q18",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Hemant is in seat 5, how many arrangements would then satisfy every condition?",
@@ -3220,6 +3223,13 @@
       "COUNT",
       "PERTURB"
     ],
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
     "passage": "Six people - Firoz, Gauri, Hemant, Ira, Jatin and Kavya - sit around a circular table with six seats numbered 1 to 6 clockwise. Each occupies exactly one seat.\n\n1. Firoz and Gauri are not sitting next to each other.\n2. Hemant and Jatin are sitting next to each other.\n3. Firoz is sitting immediately to the left of Hemant.\n4. Ira is not in seat 1.\n5. Kavya and Firoz are not sitting next to each other.\n6. Gauri is in seat 2.",
     "block": 5
   },
@@ -3229,7 +3239,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the seats that Firoz can be in?",
+    "prompt": "Which seats can Firoz be?",
     "answerText": "in seat 4",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Firoz in seat 4 across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -3250,7 +3260,7 @@
   "lrs6-q20": {
     "id": "lrs6-q20",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "For how many of the 6 people is the seat completely determined?",
@@ -3261,13 +3271,6 @@
     "tags": [
       "DEDUCE"
     ],
-    "options": [
-      "4",
-      "3",
-      "6",
-      "7"
-    ],
-    "answer": 0,
     "passage": "Six people - Firoz, Gauri, Hemant, Ira, Jatin and Kavya - sit around a circular table with six seats numbered 1 to 6 clockwise. Each occupies exactly one seat.\n\n1. Firoz and Gauri are not sitting next to each other.\n2. Hemant and Jatin are sitting next to each other.\n3. Firoz is sitting immediately to the left of Hemant.\n4. Ira is not in seat 1.\n5. Kavya and Firoz are not sitting next to each other.\n6. Gauri is in seat 2.",
     "block": 5
   },
@@ -3279,7 +3282,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "In how many of the companies can M4 be delivered to?",
     "answerText": "3",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: M4 be delivered to Aster, Bolt and Dune in the 3 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: M4 is delivered to Aster, M4 is delivered to Bolt and M4 is delivered to Dune in the 3 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
@@ -3294,19 +3297,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which company can M4 not have been delivered to?",
+    "prompt": "Which company was M4 not delivered to?",
     "answerText": "Cedar",
-    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: M4 takes Aster, Bolt and Dune across the 3 arrangements; Cedar never occurs.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: M4 is delivered to Aster, M4 is delivered to Bolt and M4 is delivered to Dune in the valid arrangements; no arrangement puts Cedar.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
     "shortcut": "Cross out only what no arrangement produces.",
     "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
       "BOUND"
     ],
     "options": [
+      "Aster",
       "Bolt",
-      "Dune",
       "Cedar",
-      "Aster"
+      "Dune"
     ],
     "answer": 2,
     "passage": "Four companies Bolt, Cedar, Dune and Aster each ordered one machine. A faulty courier delivered the four machines M1 to M4 so that each company received exactly one machine and no company received the machine it had ordered. M1, M2, M3 and M4 were ordered by Bolt, Cedar, Dune and Aster in that order.\n\n1. M2 is Cedar.\n2. M1 is not Bolt.\n3. M3 is not Dune.",
@@ -3320,7 +3323,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the machines that satisfies every condition?",
     "answerText": "M1 Dune and M3 Aster",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: M1 Dune and M3 Aster both hold in at least one of the 3 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: M1 is delivered to Dune and M3 is delivered to Aster both hold in at least one of the 3 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -3367,19 +3370,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Dhiraj, Ekta and Farid sit in a row of three seats, numbered 1 to 3 from left to right. Ekta is not in seat 1 and not in seat 3. Who is in seat 2?",
-    "answerText": "Ekta",
-    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: Ekta is excluded from both end seats, so Ekta must occupy seat 2.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
+    "prompt": "If today is Wednesday, what day will it be 45 days from today?",
+    "answerText": "Saturday",
+    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: 45 = 6 weeks + 3 days, and Wednesday + 3 days is Saturday.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
     "shortcut": "Write the relation down and cancel what does not bear on the question.",
     "trap": "Guessing the pattern from the story instead of reading the quantifier.",
     "tags": [
       "COUNT"
     ],
     "options": [
-      "Dhiraj",
-      "Farid",
-      "Cannot be determined",
-      "Ekta"
+      "Thursday",
+      "Friday",
+      "Sunday",
+      "Saturday"
     ],
     "answer": 3,
     "block": 7
@@ -3440,12 +3443,12 @@
       "PERTURB"
     ],
     "options": [
-      "Yes - the arrangement is then completely determined",
       "No - 2 arrangements remain",
+      "Yes - the arrangement is then completely determined",
       "3 arrangements remain",
       "1 arrangement remains"
     ],
-    "answer": 1,
+    "answer": 0,
     "passage": "Four companies Cedar, Dune, Aster and Bolt each ordered one machine. A faulty courier delivered the four machines M1 to M4 so that each company received exactly one machine and no company received the machine it had ordered. M1, M2, M3 and M4 were ordered by Cedar, Dune, Aster and Bolt in that order.\n\n1. M1 is Aster.\n2. M2 is not Dune.\n3. M4 is not Bolt.",
     "block": 1
   },
@@ -3455,19 +3458,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which company can M3 not have been delivered to?",
-    "answerText": "Aster",
-    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: M3 takes Bolt, Cedar and Dune across the 3 arrangements; Aster never occurs.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
-    "shortcut": "Cross out only what no arrangement produces.",
-    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "prompt": "How many different arrangements of the machines satisfy every condition given?",
+    "answerText": "3",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: M1 is Aster; M2 is Cedar; M3 is Bolt; M4 is Dune | M1 is Aster; M2 is Bolt; M3 is Cedar; M4 is Dune | M1 is Aster; M2 is Bolt; M3 is Dune; M4 is Cedar\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
     "tags": [
-      "BOUND"
+      "COUNT"
     ],
     "options": [
-      "Cedar",
-      "Aster",
-      "Dune",
-      "Bolt"
+      "4",
+      "3",
+      "2",
+      "5"
     ],
     "answer": 1,
     "passage": "Four companies Cedar, Dune, Aster and Bolt each ordered one machine. A faulty courier delivered the four machines M1 to M4 so that each company received exactly one machine and no company received the machine it had ordered. M1, M2, M3 and M4 were ordered by Cedar, Dune, Aster and Bolt in that order.\n\n1. M1 is Aster.\n2. M2 is not Dune.\n3. M4 is not Bolt.",
@@ -3476,10 +3479,10 @@
   "lrs7-q05": {
     "id": "lrs7-q05",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 6 employees is the floor and department completely determined?",
+    "prompt": "For how many of the 6 employees are the floor and department completely determined?",
     "answerText": "2",
     "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Lakshmi is on the third floor, Design; Mihir is on the second floor, Accounts are fully fixed; Neel, Ojas, Pallavi and Rohan still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
     "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
@@ -3487,35 +3490,18 @@
     "tags": [
       "DEDUCE"
     ],
+    "options": [
+      "1",
+      "4",
+      "5",
+      "2"
+    ],
+    "answer": 3,
     "passage": "Six employees - Lakshmi, Mihir, Neel, Ojas, Pallavi and Rohan - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Lakshmi is Design.\n2. Mihir is on the second floor.\n3. Neel and Ojas are on consecutive floors.\n4. Pallavi is not on the sixth floor.\n5. Mihir is on a lower floor than Pallavi.\n6. Rohan and Lakshmi are not on consecutive floors.\n7. Lakshmi is on the third floor.\n8. Mihir is Accounts.\n9. Neel is Editorial.",
     "block": 2
   },
   "lrs7-q06": {
     "id": "lrs7-q06",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the floors that Pallavi can work on?",
-    "answerText": "on the fourth floor",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Pallavi on the fourth floor across all 12 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
-    "tags": [
-      "DEDUCE"
-    ],
-    "options": [
-      "on the fourth floor",
-      "on the first floor",
-      "on the second floor",
-      "on the third floor"
-    ],
-    "answer": 0,
-    "passage": "Six employees - Lakshmi, Mihir, Neel, Ojas, Pallavi and Rohan - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Lakshmi is Design.\n2. Mihir is on the second floor.\n3. Neel and Ojas are on consecutive floors.\n4. Pallavi is not on the sixth floor.\n5. Mihir is on a lower floor than Pallavi.\n6. Rohan and Lakshmi are not on consecutive floors.\n7. Lakshmi is on the third floor.\n8. Mihir is Accounts.\n9. Neel is Editorial.",
-    "block": 2
-  },
-  "lrs7-q07": {
-    "id": "lrs7-q07",
     "section": "QADI",
     "qtype": "mcq",
     "topic": "Logical Reasoning",
@@ -3529,12 +3515,29 @@
       "PERTURB"
     ],
     "options": [
-      "Yes - the arrangement is then completely determined",
       "No - 6 arrangements remain",
+      "Yes - the arrangement is then completely determined",
       "7 arrangements remain",
       "5 arrangements remain"
     ],
-    "answer": 1,
+    "answer": 0,
+    "passage": "Six employees - Lakshmi, Mihir, Neel, Ojas, Pallavi and Rohan - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Lakshmi is Design.\n2. Mihir is on the second floor.\n3. Neel and Ojas are on consecutive floors.\n4. Pallavi is not on the sixth floor.\n5. Mihir is on a lower floor than Pallavi.\n6. Rohan and Lakshmi are not on consecutive floors.\n7. Lakshmi is on the third floor.\n8. Mihir is Accounts.\n9. Neel is Editorial.",
+    "block": 2
+  },
+  "lrs7-q07": {
+    "id": "lrs7-q07",
+    "section": "QADI",
+    "qtype": "sa",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "How many different arrangements of the employees satisfy every condition given?",
+    "answerText": "12",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: Lakshmi is on the third floor, Design; Mihir is on the second floor, Accounts; Neel is on the fifth floor, Editorial; Ojas is on the sixth floor, Finance; Pallavi is on the fourth floor, HR; Rohan is on the first floor, Legal | Lakshmi is on the third floor, Design; Mihir is on the second floor, Accounts; Neel is on the fifth floor, Editorial; Ojas is on the sixth floor, Finance; Pallavi is on the fourth floor, Legal; Rohan is on the first floor, HR | Lakshmi is on the third floor, Design; Mihir is on the second floor, Accounts; Neel is on the fifth floor, Editorial; Ojas is on the sixth floor, HR; Pallavi is on the fourth floor, Finance; Rohan is on the first floor, Legal | ... and 9 more\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
+    "tags": [
+      "COUNT"
+    ],
     "passage": "Six employees - Lakshmi, Mihir, Neel, Ojas, Pallavi and Rohan - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Lakshmi is Design.\n2. Mihir is on the second floor.\n3. Neel and Ojas are on consecutive floors.\n4. Pallavi is not on the sixth floor.\n5. Mihir is on a lower floor than Pallavi.\n6. Rohan and Lakshmi are not on consecutive floors.\n7. Lakshmi is on the third floor.\n8. Mihir is Accounts.\n9. Neel is Editorial.",
     "block": 2
   },
@@ -3544,19 +3547,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following must be true?",
-    "answerText": "Pallavi is on the fourth floor",
-    "explanation": "Key Concept: \"must be true\" means true in every valid arrangement.\nStep-by-Step Solution: Pallavi is on the fourth floor holds in all 12 arrangements and is not one of the stated clues; each other option fails in at least one arrangement.\nExam Trap: a statement that is merely possible looks as attractive as a necessary one. Possible is not necessary.",
-    "shortcut": "One arrangement where a claim fails eliminates it.",
-    "trap": "Accepting a claim true in most arrangements but not all.",
+    "prompt": "Which floors can Pallavi work?",
+    "answerText": "on the fourth floor",
+    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Pallavi on the fourth floor across all 12 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
+    "shortcut": "Test each option against the arrangements you have.",
+    "trap": "Quoting a stated clue instead of deducing a new fact.",
     "tags": [
       "DEDUCE"
     ],
     "options": [
-      "Neel is on the fifth floor",
-      "Pallavi is on the fourth floor",
-      "Ojas is on the fifth floor",
-      "Pallavi is Finance"
+      "on the first floor",
+      "on the fourth floor",
+      "on the second floor",
+      "on the third floor"
     ],
     "answer": 1,
     "passage": "Six employees - Lakshmi, Mihir, Neel, Ojas, Pallavi and Rohan - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Lakshmi is Design.\n2. Mihir is on the second floor.\n3. Neel and Ojas are on consecutive floors.\n4. Pallavi is not on the sixth floor.\n5. Mihir is on a lower floor than Pallavi.\n6. Rohan and Lakshmi are not on consecutive floors.\n7. Lakshmi is on the third floor.\n8. Mihir is Accounts.\n9. Neel is Editorial.",
@@ -3609,19 +3612,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the days that Mihir can be seen on?",
-    "answerText": "on Tuesday",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Mihir on Tuesday across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
+    "prompt": "If it is further known that Ojas is on Friday, is the complete arrangement determined?",
+    "answerText": "Yes - the arrangement is then completely determined",
+    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 1 of the 2 arrangements standing, so the answer is \"Yes - the arrangement is then completely determined\".\nExam Trap: reading \"few remain\" as \"one remains\".",
+    "shortcut": "Count what survives the new fact.",
+    "trap": "Treating a narrow field as a unique solution.",
     "tags": [
-      "DEDUCE"
+      "PERTURB"
     ],
     "options": [
-      "on Tuesday",
-      "on Monday",
-      "on Wednesday",
-      "on Thursday"
+      "Yes - the arrangement is then completely determined",
+      "No - exactly 2 arrangements remain",
+      "No - exactly 3 arrangements remain",
+      "Cannot be determined from the clues given"
     ],
     "answer": 0,
     "passage": "A clinic sees exactly one of six patients - Lakshmi, Mihir, Neel, Ojas, Pallavi and Rohan - on each of six working days, Monday to Saturday. Each patient is seen on exactly one day.\n\n1. Lakshmi is on Wednesday.\n2. Mihir is not on Monday.\n3. Neel is on an earlier day than Ojas.\n4. Pallavi and Lakshmi are not on consecutive days.\n5. Lakshmi is on an earlier day than Rohan.\n6. Neel is on Thursday.",
@@ -3633,19 +3636,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Ojas is on Friday, is the complete arrangement determined?",
-    "answerText": "Yes - the arrangement is then completely determined",
-    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 1 of the 2 arrangements standing, so the answer is \"Yes - the arrangement is then completely determined\".\nExam Trap: reading \"few remain\" as \"one remains\".",
-    "shortcut": "Count what survives the new fact.",
-    "trap": "Treating a narrow field as a unique solution.",
+    "prompt": "How many different arrangements of the patients satisfy every condition given?",
+    "answerText": "2",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: Lakshmi is on Wednesday; Mihir is on Tuesday; Neel is on Thursday; Ojas is on Friday; Pallavi is on Monday; Rohan is on Saturday | Lakshmi is on Wednesday; Mihir is on Tuesday; Neel is on Thursday; Ojas is on Saturday; Pallavi is on Monday; Rohan is on Friday\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
     "tags": [
-      "PERTURB"
+      "COUNT"
     ],
     "options": [
-      "No - exactly 2 arrangements remain",
-      "Yes - the arrangement is then completely determined",
-      "No - exactly 3 arrangements remain",
-      "Cannot be determined from the clues given"
+      "3",
+      "2",
+      "5",
+      "1"
     ],
     "answer": 1,
     "passage": "A clinic sees exactly one of six patients - Lakshmi, Mihir, Neel, Ojas, Pallavi and Rohan - on each of six working days, Monday to Saturday. Each patient is seen on exactly one day.\n\n1. Lakshmi is on Wednesday.\n2. Mihir is not on Monday.\n3. Neel is on an earlier day than Ojas.\n4. Pallavi and Lakshmi are not on consecutive days.\n5. Lakshmi is on an earlier day than Rohan.\n6. Neel is on Thursday.",
@@ -3698,19 +3701,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the seats that Lakshmi can be in?",
-    "answerText": "in seat 4",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Lakshmi in seat 4 across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
+    "prompt": "If it is further known that Neel is in seat 5, is the complete arrangement determined?",
+    "answerText": "Yes - the arrangement is then completely determined",
+    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 1 of the 2 arrangements standing, so the answer is \"Yes - the arrangement is then completely determined\".\nExam Trap: reading \"few remain\" as \"one remains\".",
+    "shortcut": "Count what survives the new fact.",
+    "trap": "Treating a narrow field as a unique solution.",
     "tags": [
-      "DEDUCE"
+      "PERTURB"
     ],
     "options": [
-      "in seat 4",
-      "in seat 1",
-      "in seat 2",
-      "in seat 3"
+      "Yes - the arrangement is then completely determined",
+      "No - exactly 2 arrangements remain",
+      "No - exactly 3 arrangements remain",
+      "Cannot be determined from the clues given"
     ],
     "answer": 0,
     "passage": "Six people - Lakshmi, Mihir, Neel, Ojas, Pallavi and Rohan - sit around a circular table with six seats numbered 1 to 6 clockwise. Each occupies exactly one seat.\n\n1. Lakshmi and Mihir are not sitting next to each other.\n2. Neel and Pallavi are sitting next to each other.\n3. Lakshmi is sitting immediately to the left of Neel.\n4. Ojas is not in seat 1.\n5. Rohan and Lakshmi are not sitting next to each other.\n6. Mihir is in seat 2.",
@@ -3722,19 +3725,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Neel is in seat 5, is the complete arrangement determined?",
-    "answerText": "Yes - the arrangement is then completely determined",
-    "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 1 of the 2 arrangements standing, so the answer is \"Yes - the arrangement is then completely determined\".\nExam Trap: reading \"few remain\" as \"one remains\".",
-    "shortcut": "Count what survives the new fact.",
-    "trap": "Treating a narrow field as a unique solution.",
+    "prompt": "How many different arrangements of the people satisfy every condition given?",
+    "answerText": "2",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: Lakshmi is in seat 4; Mihir is in seat 2; Neel is in seat 5; Ojas is in seat 3; Pallavi is in seat 6; Rohan is in seat 1 | Lakshmi is in seat 4; Mihir is in seat 2; Neel is in seat 6; Ojas is in seat 3; Pallavi is in seat 5; Rohan is in seat 1\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
     "tags": [
-      "PERTURB"
+      "COUNT"
     ],
     "options": [
-      "No - exactly 2 arrangements remain",
-      "Yes - the arrangement is then completely determined",
-      "No - exactly 3 arrangements remain",
-      "Cannot be determined from the clues given"
+      "1",
+      "2",
+      "3",
+      "6"
     ],
     "answer": 1,
     "passage": "Six people - Lakshmi, Mihir, Neel, Ojas, Pallavi and Rohan - sit around a circular table with six seats numbered 1 to 6 clockwise. Each occupies exactly one seat.\n\n1. Lakshmi and Mihir are not sitting next to each other.\n2. Neel and Pallavi are sitting next to each other.\n3. Lakshmi is sitting immediately to the left of Neel.\n4. Ojas is not in seat 1.\n5. Rohan and Lakshmi are not sitting next to each other.\n6. Mihir is in seat 2.",
@@ -3796,12 +3799,12 @@
       "PERTURB"
     ],
     "options": [
-      "Yes - the arrangement is then completely determined",
       "No - 2 arrangements remain",
+      "Yes - the arrangement is then completely determined",
       "3 arrangements remain",
       "1 arrangement remains"
     ],
-    "answer": 1,
+    "answer": 0,
     "passage": "Five people - Lakshmi, Mihir, Neel, Ojas and Pallavi - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Lakshmi is in seat 3.\n2. Pallavi is sitting somewhere to the left of Lakshmi.\n3. Ojas is not in seat 5.\n4. Mihir and Pallavi are not sitting next to each other.\n5. Mihir and Neel are sitting next to each other.",
     "block": 5
   },
@@ -3811,19 +3814,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
-    "answerText": "Lakshmi in seat 3 and Mihir in seat 4",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Lakshmi in seat 3 and Mihir in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "How many different arrangements of the people satisfy every condition given?",
+    "answerText": "4",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: Lakshmi is in seat 3; Mihir is in seat 4; Neel is in seat 5; Ojas is in seat 1; Pallavi is in seat 2 | Lakshmi is in seat 3; Mihir is in seat 4; Neel is in seat 5; Ojas is in seat 2; Pallavi is in seat 1 | Lakshmi is in seat 3; Mihir is in seat 5; Neel is in seat 4; Ojas is in seat 1; Pallavi is in seat 2 | ... and 1 more\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
     "tags": [
-      "BOUND"
+      "COUNT"
     ],
     "options": [
-      "Lakshmi in seat 2 and Mihir in seat 1",
-      "Lakshmi in seat 3 and Mihir in seat 4",
-      "Lakshmi in seat 1 and Mihir in seat 2",
-      "Lakshmi in seat 4 and Mihir in seat 3"
+      "5",
+      "4",
+      "7",
+      "3"
     ],
     "answer": 1,
     "passage": "Five people - Lakshmi, Mihir, Neel, Ojas and Pallavi - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Lakshmi is in seat 3.\n2. Pallavi is sitting somewhere to the left of Lakshmi.\n3. Ojas is not in seat 5.\n4. Mihir and Pallavi are not sitting next to each other.\n5. Mihir and Neel are sitting next to each other.",
@@ -3832,18 +3835,25 @@
   "lrs7-q21": {
     "id": "lrs7-q21",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 friends is the city and language completely determined?",
+    "prompt": "For how many of the 5 friends are the city and language completely determined?",
     "answerText": "1",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Lakshmi is Pune, Marathi is fully fixed; Mihir, Neel, Ojas and Pallavi still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
+    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Lakshmi is from Pune and speaks Marathi is fully fixed; Mihir, Neel, Ojas and Pallavi still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
     "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
     "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
     "tags": [
       "DEDUCE"
     ],
-    "passage": "Five friends - Lakshmi, Mihir, Neel, Ojas and Pallavi - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Lakshmi is Pune.\n2. Mihir is Bengali.\n3. Neel is not Delhi.\n4. Ojas is not Hindi.\n5. Pallavi is Chennai.\n6. Neel is not Tamil.\n7. Lakshmi is Marathi.",
+    "options": [
+      "7",
+      "2",
+      "5",
+      "1"
+    ],
+    "answer": 3,
+    "passage": "Five friends - Lakshmi, Mihir, Neel, Ojas and Pallavi - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Lakshmi is from Pune.\n2. Mihir speaks Bengali.\n3. Neel is not from Delhi.\n4. Ojas does not speak Hindi.\n5. Pallavi is from Chennai.\n6. Neel does not speak Tamil.\n7. Lakshmi speaks Marathi.",
     "block": 6
   },
   "lrs7-q22": {
@@ -3852,7 +3862,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Mihir is Delhi, is the complete arrangement determined?",
+    "prompt": "If it is further known that Mihir is from Delhi, is the complete arrangement determined?",
     "answerText": "No - 6 arrangements remain",
     "explanation": "Key Concept: an arrangement is determined when exactly one survives, not when the number of survivors is small.\nStep-by-Step Solution: the fact leaves 6 of the 12 arrangements standing, so the answer is \"No - 6 arrangements remain\".\nExam Trap: reading \"few remain\" as \"one remains\".",
     "shortcut": "Count what survives the new fact.",
@@ -3861,37 +3871,30 @@
       "PERTURB"
     ],
     "options": [
-      "Yes - the arrangement is then completely determined",
       "No - 6 arrangements remain",
+      "Yes - the arrangement is then completely determined",
       "7 arrangements remain",
       "5 arrangements remain"
     ],
-    "answer": 1,
-    "passage": "Five friends - Lakshmi, Mihir, Neel, Ojas and Pallavi - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Lakshmi is Pune.\n2. Mihir is Bengali.\n3. Neel is not Delhi.\n4. Ojas is not Hindi.\n5. Pallavi is Chennai.\n6. Neel is not Tamil.\n7. Lakshmi is Marathi.",
+    "answer": 0,
+    "passage": "Five friends - Lakshmi, Mihir, Neel, Ojas and Pallavi - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Lakshmi is from Pune.\n2. Mihir speaks Bengali.\n3. Neel is not from Delhi.\n4. Ojas does not speak Hindi.\n5. Pallavi is from Chennai.\n6. Neel does not speak Tamil.\n7. Lakshmi speaks Marathi.",
     "block": 6
   },
   "lrs7-q23": {
     "id": "lrs7-q23",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the friends that satisfies every condition?",
-    "answerText": "Lakshmi Pune and Mihir Delhi",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Lakshmi Pune and Mihir Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "How many different arrangements of the friends satisfy every condition given?",
+    "answerText": "12",
+    "explanation": "Key Concept: count complete arrangements, not the number of ways of reading the clues.\nStep-by-Step Solution: Lakshmi is from Pune and speaks Marathi; Mihir is from Delhi and speaks Bengali; Neel is from Mumbai and speaks Hindi; Ojas is from Kolkata and speaks Tamil; Pallavi is from Chennai and speaks Urdu | Lakshmi is from Pune and speaks Marathi; Mihir is from Delhi and speaks Bengali; Neel is from Mumbai and speaks Hindi; Ojas is from Kolkata and speaks Urdu; Pallavi is from Chennai and speaks Tamil | Lakshmi is from Pune and speaks Marathi; Mihir is from Delhi and speaks Bengali; Neel is from Mumbai and speaks Urdu; Ojas is from Kolkata and speaks Tamil; Pallavi is from Chennai and speaks Hindi | ... and 9 more\nExam Trap: stopping once the clues feel used up. Only a fully placed arrangement counts.",
+    "shortcut": "List them systematically, then count the list.",
+    "trap": "Counting partial arrangements as though they were complete.",
     "tags": [
-      "BOUND"
+      "COUNT"
     ],
-    "options": [
-      "Lakshmi Pune and Mihir Delhi",
-      "Lakshmi Delhi and Mihir Mumbai",
-      "Lakshmi Mumbai and Mihir Kolkata",
-      "Lakshmi Kolkata and Mihir Chennai"
-    ],
-    "answer": 0,
-    "passage": "Five friends - Lakshmi, Mihir, Neel, Ojas and Pallavi - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Lakshmi is Pune.\n2. Mihir is Bengali.\n3. Neel is not Delhi.\n4. Ojas is not Hindi.\n5. Pallavi is Chennai.\n6. Neel is not Tamil.\n7. Lakshmi is Marathi.",
+    "passage": "Five friends - Lakshmi, Mihir, Neel, Ojas and Pallavi - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Lakshmi is from Pune.\n2. Mihir speaks Bengali.\n3. Neel is not from Delhi.\n4. Ojas does not speak Hindi.\n5. Pallavi is from Chennai.\n6. Neel does not speak Tamil.\n7. Lakshmi speaks Marathi.",
     "block": 6
   },
   "lrs7-q24": {
@@ -3900,23 +3903,22 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Mihir is Delhi, how many arrangements would then satisfy every condition?",
-    "answerText": "6",
-    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 12 arrangements, 6 have Mihir is Delhi; the answer is that 6.\nExam Trap: answering 12, the count before the new fact was applied.",
-    "shortcut": "Filter the list you already have.",
-    "trap": "Using the unconditional count.",
+    "prompt": "Which city can Mihir not be from?",
+    "answerText": "Chennai",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Mihir is from Delhi, Mihir is from Kolkata and Mihir is from Mumbai in the valid arrangements; no arrangement puts Chennai.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
-      "COUNT",
-      "PERTURB"
+      "BOUND"
     ],
     "options": [
-      "7",
-      "6",
-      "5",
-      "8"
+      "Delhi",
+      "Chennai",
+      "Kolkata",
+      "Mumbai"
     ],
     "answer": 1,
-    "passage": "Five friends - Lakshmi, Mihir, Neel, Ojas and Pallavi - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Lakshmi is Pune.\n2. Mihir is Bengali.\n3. Neel is not Delhi.\n4. Ojas is not Hindi.\n5. Pallavi is Chennai.\n6. Neel is not Tamil.\n7. Lakshmi is Marathi.",
+    "passage": "Five friends - Lakshmi, Mihir, Neel, Ojas and Pallavi - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Lakshmi is from Pune.\n2. Mihir speaks Bengali.\n3. Neel is not from Delhi.\n4. Ojas does not speak Hindi.\n5. Pallavi is from Chennai.\n6. Neel does not speak Tamil.\n7. Lakshmi speaks Marathi.",
     "block": 6
   },
   "lrs7-q25": {
@@ -3925,19 +3927,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Five runners Kiran, Lata, Mohan, Nita and Om finished a race in some order, with no ties. Lata finished first; Lata finished ahead of Nita; Nita finished ahead of Kiran; Kiran finished ahead of Mohan; and Om did not finish last. Who finished fifth?",
-    "answerText": "Mohan",
-    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: Of the orders consistent with the clues, only Mohan can be fifth.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
+    "prompt": "A cube of side 3 cm is painted on all faces and then cut into 1 cm cubes. How many small cubes have exactly two painted faces?",
+    "answerText": "12",
+    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: Exactly two painted faces sit on the edges but not the corners: 12 edges with 1 non-corner cubes each, so 12.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
     "shortcut": "Write the relation down and cancel what does not bear on the question.",
     "trap": "Guessing the pattern from the story instead of reading the quantifier.",
     "tags": [
       "COUNT"
     ],
     "options": [
-      "Kiran",
-      "Lata",
-      "Mohan",
-      "Nita"
+      "8",
+      "6",
+      "12",
+      "24"
     ],
     "answer": 2,
     "block": 7
@@ -3948,21 +3950,21 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the specialisations that Sana can have?",
-    "answerText": "Marketing",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Sana Marketing across all 6 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
+    "prompt": "Which of the following rooms can Uma not live in?",
+    "answerText": "401",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Uma lives in 601, Uma lives in 701 and Uma lives in 801 in the valid arrangements; no arrangement puts 401.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
-      "DEDUCE"
+      "BOUND"
     ],
     "options": [
-      "Operations",
-      "HR",
-      "Marketing",
-      "Retail"
+      "401",
+      "601",
+      "701",
+      "801"
     ],
-    "answer": 2,
+    "answer": 0,
     "passage": "Five MBA students - Sana, Tarun, Uma, Varun and Yamini - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Sana is Arts.\n2. Sana is not Operations.\n3. Sana is not Retail.\n4. Tarun is 501.\n5. Uma is Science.\n6. Varun is Operations.\n7. Yamini is Systems.\n8. Yamini is not Commerce.\n9. Sana is 401.\n10. Tarun is HR.\n11. Tarun is Engineering.",
     "block": 1
   },
@@ -3972,13 +3974,13 @@
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 students is the specialisation, background and room completely determined?",
-    "answerText": "2",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 6 arrangements, Sana is Marketing, Arts, 401; Tarun is HR, Engineering, 501 are fully fixed; Uma, Varun and Yamini still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
+    "prompt": "In how many of the rooms can Uma live in?",
+    "answerText": "3",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Uma lives in 601, Uma lives in 701 and Uma lives in 801 in the 6 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "shortcut": "Collect the distinct values, then count them.",
+    "trap": "Counting arrangements instead of distinct values.",
     "tags": [
-      "DEDUCE"
+      "COUNT"
     ],
     "passage": "Five MBA students - Sana, Tarun, Uma, Varun and Yamini - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Sana is Arts.\n2. Sana is not Operations.\n3. Sana is not Retail.\n4. Tarun is 501.\n5. Uma is Science.\n6. Varun is Operations.\n7. Yamini is Systems.\n8. Yamini is not Commerce.\n9. Sana is 401.\n10. Tarun is HR.\n11. Tarun is Engineering.",
     "block": 1
@@ -3989,19 +3991,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following must be true?",
-    "answerText": "Sana is Marketing",
-    "explanation": "Key Concept: \"must be true\" means true in every valid arrangement.\nStep-by-Step Solution: Sana is Marketing holds in all 6 arrangements and is not one of the stated clues; each other option fails in at least one arrangement.\nExam Trap: a statement that is merely possible looks as attractive as a necessary one. Possible is not necessary.",
-    "shortcut": "One arrangement where a claim fails eliminates it.",
-    "trap": "Accepting a claim true in most arrangements but not all.",
+    "prompt": "Which specialisations can Sana have?",
+    "answerText": "Marketing",
+    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Sana Marketing across all 6 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
+    "shortcut": "Test each option against the arrangements you have.",
+    "trap": "Quoting a stated clue instead of deducing a new fact.",
     "tags": [
       "DEDUCE"
     ],
     "options": [
-      "Uma is 601",
-      "Sana is Marketing",
-      "Varun is 601",
-      "Yamini is 601"
+      "Operations",
+      "Marketing",
+      "HR",
+      "Retail"
     ],
     "answer": 1,
     "passage": "Five MBA students - Sana, Tarun, Uma, Varun and Yamini - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Sana is Arts.\n2. Sana is not Operations.\n3. Sana is not Retail.\n4. Tarun is 501.\n5. Uma is Science.\n6. Varun is Operations.\n7. Yamini is Systems.\n8. Yamini is not Commerce.\n9. Sana is 401.\n10. Tarun is HR.\n11. Tarun is Engineering.",
@@ -4013,19 +4015,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the students that satisfies every condition?",
-    "answerText": "Sana Marketing and Tarun HR",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sana Marketing and Tarun HR both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "For how many of the 5 students are the specialisation, background and room completely determined?",
+    "answerText": "2",
+    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 6 arrangements, Sana is Marketing, Arts, 401; Tarun is HR, Engineering, 501 are fully fixed; Uma, Varun and Yamini still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
+    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
+    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
     "tags": [
-      "BOUND"
+      "DEDUCE"
     ],
     "options": [
-      "Sana Operations and Tarun Marketing",
-      "Sana HR and Tarun Operations",
-      "Sana Marketing and Tarun HR",
-      "Sana Systems and Tarun Retail"
+      "3",
+      "1",
+      "2",
+      "4"
     ],
     "answer": 2,
     "passage": "Five MBA students - Sana, Tarun, Uma, Varun and Yamini - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Sana is Arts.\n2. Sana is not Operations.\n3. Sana is not Retail.\n4. Tarun is 501.\n5. Uma is Science.\n6. Varun is Operations.\n7. Yamini is Systems.\n8. Yamini is not Commerce.\n9. Sana is 401.\n10. Tarun is HR.\n11. Tarun is Engineering.",
@@ -4037,9 +4039,33 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Tarun is Kolkata, then which of the following must be true?",
-    "answerText": "Uma is Mumbai",
-    "explanation": "Key Concept: apply the new fact first, then ask what the smaller set forces.\nStep-by-Step Solution: the fact Tarun is Kolkata cuts the 12 arrangements down to 3. In all 3 of those, Uma is Mumbai. Each other option still varies inside the smaller set.\nExam Trap: judging the options against the original arrangements instead of the ones the new fact leaves standing.",
+    "prompt": "Which city can Tarun not be from?",
+    "answerText": "Chennai",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Tarun is from Delhi, Tarun is from Kolkata and Tarun is from Mumbai in the valid arrangements; no arrangement puts Chennai.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "Chennai",
+      "Delhi",
+      "Kolkata",
+      "Mumbai"
+    ],
+    "answer": 0,
+    "passage": "Five friends - Sana, Tarun, Uma, Varun and Yamini - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Sana is from Pune.\n2. Tarun speaks Bengali.\n3. Uma is not from Delhi.\n4. Varun does not speak Hindi.\n5. Yamini is from Chennai.\n6. Uma does not speak Tamil.\n7. Sana speaks Marathi.",
+    "block": 2
+  },
+  "lrs8-q06": {
+    "id": "lrs8-q06",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "If it is further known that Tarun is from Kolkata, then which of the following must be true?",
+    "answerText": "Uma is from Mumbai",
+    "explanation": "Key Concept: apply the new fact first, then ask what the smaller set forces.\nStep-by-Step Solution: the fact Tarun is from Kolkata cuts the 12 arrangements down to 3. In all 3 of those, Uma is from Mumbai. Each other option still varies inside the smaller set.\nExam Trap: judging the options against the original arrangements instead of the ones the new fact leaves standing.",
     "shortcut": "Redraw the possibilities after the new fact.",
     "trap": "Testing options against the unrestricted set.",
     "tags": [
@@ -4047,54 +4073,30 @@
       "PERTURB"
     ],
     "options": [
-      "Uma is Hindi",
-      "Uma is Mumbai",
-      "Varun is Tamil",
-      "Yamini is Hindi"
+      "Uma speaks Hindi",
+      "Uma is from Mumbai",
+      "Varun speaks Tamil",
+      "Yamini speaks Hindi"
     ],
     "answer": 1,
-    "passage": "Five friends - Sana, Tarun, Uma, Varun and Yamini - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Sana is Pune.\n2. Tarun is Bengali.\n3. Uma is not Delhi.\n4. Varun is not Hindi.\n5. Yamini is Chennai.\n6. Uma is not Tamil.\n7. Sana is Marathi.",
-    "block": 2
-  },
-  "lrs8-q06": {
-    "id": "lrs8-q06",
-    "section": "QADI",
-    "qtype": "sa",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 friends is the city and language completely determined?",
-    "answerText": "1",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Sana is Pune, Marathi is fully fixed; Tarun, Uma, Varun and Yamini still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
-    "tags": [
-      "DEDUCE"
-    ],
-    "passage": "Five friends - Sana, Tarun, Uma, Varun and Yamini - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Sana is Pune.\n2. Tarun is Bengali.\n3. Uma is not Delhi.\n4. Varun is not Hindi.\n5. Yamini is Chennai.\n6. Uma is not Tamil.\n7. Sana is Marathi.",
+    "passage": "Five friends - Sana, Tarun, Uma, Varun and Yamini - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Sana is from Pune.\n2. Tarun speaks Bengali.\n3. Uma is not from Delhi.\n4. Varun does not speak Hindi.\n5. Yamini is from Chennai.\n6. Uma does not speak Tamil.\n7. Sana speaks Marathi.",
     "block": 2
   },
   "lrs8-q07": {
     "id": "lrs8-q07",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the friends that satisfies every condition?",
-    "answerText": "Sana Pune and Tarun Delhi",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sana Pune and Tarun Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "In how many of the cities can Tarun be from?",
+    "answerText": "3",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Tarun is from Delhi, Tarun is from Kolkata and Tarun is from Mumbai in the 12 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "shortcut": "Collect the distinct values, then count them.",
+    "trap": "Counting arrangements instead of distinct values.",
     "tags": [
-      "BOUND"
+      "COUNT"
     ],
-    "options": [
-      "Sana Delhi and Tarun Mumbai",
-      "Sana Pune and Tarun Delhi",
-      "Sana Mumbai and Tarun Kolkata",
-      "Sana Kolkata and Tarun Chennai"
-    ],
-    "answer": 1,
-    "passage": "Five friends - Sana, Tarun, Uma, Varun and Yamini - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Sana is Pune.\n2. Tarun is Bengali.\n3. Uma is not Delhi.\n4. Varun is not Hindi.\n5. Yamini is Chennai.\n6. Uma is not Tamil.\n7. Sana is Marathi.",
+    "passage": "Five friends - Sana, Tarun, Uma, Varun and Yamini - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Sana is from Pune.\n2. Tarun speaks Bengali.\n3. Uma is not from Delhi.\n4. Varun does not speak Hindi.\n5. Yamini is from Chennai.\n6. Uma does not speak Tamil.\n7. Sana speaks Marathi.",
     "block": 2
   },
   "lrs8-q08": {
@@ -4103,23 +4105,22 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Tarun is Delhi, how many arrangements would then satisfy every condition?",
-    "answerText": "6",
-    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 12 arrangements, 6 have Tarun is Delhi; the answer is that 6.\nExam Trap: answering 12, the count before the new fact was applied.",
-    "shortcut": "Filter the list you already have.",
-    "trap": "Using the unconditional count.",
+    "prompt": "For how many of the 5 friends are the city and language completely determined?",
+    "answerText": "1",
+    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Sana is from Pune and speaks Marathi is fully fixed; Tarun, Uma, Varun and Yamini still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
+    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
+    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
     "tags": [
-      "COUNT",
-      "PERTURB"
+      "DEDUCE"
     ],
     "options": [
-      "7",
+      "2",
       "5",
-      "6",
-      "8"
+      "1",
+      "3"
     ],
     "answer": 2,
-    "passage": "Five friends - Sana, Tarun, Uma, Varun and Yamini - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Sana is Pune.\n2. Tarun is Bengali.\n3. Uma is not Delhi.\n4. Varun is not Hindi.\n5. Yamini is Chennai.\n6. Uma is not Tamil.\n7. Sana is Marathi.",
+    "passage": "Five friends - Sana, Tarun, Uma, Varun and Yamini - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Sana is from Pune.\n2. Tarun speaks Bengali.\n3. Uma is not from Delhi.\n4. Varun does not speak Hindi.\n5. Yamini is from Chennai.\n6. Uma does not speak Tamil.\n7. Sana speaks Marathi.",
     "block": 2
   },
   "lrs8-q09": {
@@ -4128,7 +4129,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the floors that Varun can be on?",
+    "prompt": "Which floors can Varun be on?",
     "answerText": "on the first floor",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Varun on the first floor across all 3 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -4139,10 +4140,10 @@
     "options": [
       "on the second floor",
       "on the third floor",
-      "on the first floor",
-      "on the fourth floor"
+      "on the fourth floor",
+      "on the first floor"
     ],
-    "answer": 2,
+    "answer": 3,
     "passage": "6 colleagues - Sana, Tarun, Uma, Varun, Yamini and Zubin - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Uma is on the second floor.\n2. Yamini is not on the sixth floor.\n3. Sana and Tarun are on consecutive floors.\n4. Varun is on a lower floor than Uma.\n5. Sana and Yamini are not on consecutive floors.\n6. Zubin is not on the sixth floor.",
     "block": 3
   },
@@ -4195,7 +4196,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the colleagues that satisfies every condition?",
     "answerText": "Sana on the fifth floor and Tarun on the sixth floor",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sana on the fifth floor and Tarun on the sixth floor both hold in at least one of the 3 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sana is on the fifth floor and Tarun is on the sixth floor both hold in at least one of the 3 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -4214,7 +4215,7 @@
   "lrs8-q13": {
     "id": "lrs8-q13",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "For how many of the 5 people is the seat completely determined?",
@@ -4225,13 +4226,6 @@
     "tags": [
       "DEDUCE"
     ],
-    "options": [
-      "4",
-      "6",
-      "2",
-      "1"
-    ],
-    "answer": 3,
     "passage": "Five people - Sana, Tarun, Uma, Varun and Yamini - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Sana is in seat 3.\n2. Yamini is sitting somewhere to the left of Sana.\n3. Varun is not in seat 5.\n4. Tarun and Yamini are not sitting next to each other.\n5. Tarun and Uma are sitting next to each other.",
     "block": 4
   },
@@ -4243,7 +4237,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Sana in seat 3 and Tarun in seat 4",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sana in seat 3 and Tarun in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sana is in seat 3 and Tarun is in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -4262,7 +4256,7 @@
   "lrs8-q15": {
     "id": "lrs8-q15",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Tarun is in seat 4, how many arrangements would then satisfy every condition?",
@@ -4274,6 +4268,13 @@
       "COUNT",
       "PERTURB"
     ],
+    "options": [
+      "3",
+      "2",
+      "5",
+      "1"
+    ],
+    "answer": 1,
     "passage": "Five people - Sana, Tarun, Uma, Varun and Yamini - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Sana is in seat 3.\n2. Yamini is sitting somewhere to the left of Sana.\n3. Varun is not in seat 5.\n4. Tarun and Yamini are not sitting next to each other.\n5. Tarun and Uma are sitting next to each other.",
     "block": 4
   },
@@ -4331,6 +4332,30 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which of the following departments can Varun not belong to?",
+    "answerText": "Accounts",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Varun is Finance, Varun is HR and Varun is Legal in the valid arrangements; no arrangement puts Accounts.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "Accounts",
+      "Finance",
+      "HR",
+      "Legal"
+    ],
+    "answer": 0,
+    "passage": "Six employees - Sana, Tarun, Uma, Varun, Yamini and Zubin - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Sana is Design.\n2. Tarun is on the second floor.\n3. Uma and Varun are on consecutive floors.\n4. Yamini is not on the sixth floor.\n5. Tarun is on a lower floor than Yamini.\n6. Zubin and Sana are not on consecutive floors.\n7. Sana is on the third floor.\n8. Tarun is Accounts.\n9. Uma is Editorial.",
+    "block": 5
+  },
+  "lrs8-q19": {
+    "id": "lrs8-q19",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Uma is on the fifth floor, then which of the following must be true?",
     "answerText": "Varun is on the sixth floor",
     "explanation": "Key Concept: apply the new fact first, then ask what the smaller set forces.\nStep-by-Step Solution: the fact Uma is on the fifth floor cuts the 12 arrangements down to 6. In all 6 of those, Varun is on the sixth floor. Each other option still varies inside the smaller set.\nExam Trap: judging the options against the original arrangements instead of the ones the new fact leaves standing.",
@@ -4350,43 +4375,19 @@
     "passage": "Six employees - Sana, Tarun, Uma, Varun, Yamini and Zubin - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Sana is Design.\n2. Tarun is on the second floor.\n3. Uma and Varun are on consecutive floors.\n4. Yamini is not on the sixth floor.\n5. Tarun is on a lower floor than Yamini.\n6. Zubin and Sana are not on consecutive floors.\n7. Sana is on the third floor.\n8. Tarun is Accounts.\n9. Uma is Editorial.",
     "block": 5
   },
-  "lrs8-q19": {
-    "id": "lrs8-q19",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the floors that Yamini can work on?",
-    "answerText": "on the fourth floor",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Yamini on the fourth floor across all 12 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
-    "tags": [
-      "DEDUCE"
-    ],
-    "options": [
-      "on the first floor",
-      "on the second floor",
-      "on the fourth floor",
-      "on the third floor"
-    ],
-    "answer": 2,
-    "passage": "Six employees - Sana, Tarun, Uma, Varun, Yamini and Zubin - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Sana is Design.\n2. Tarun is on the second floor.\n3. Uma and Varun are on consecutive floors.\n4. Yamini is not on the sixth floor.\n5. Tarun is on a lower floor than Yamini.\n6. Zubin and Sana are not on consecutive floors.\n7. Sana is on the third floor.\n8. Tarun is Accounts.\n9. Uma is Editorial.",
-    "block": 5
-  },
   "lrs8-q20": {
     "id": "lrs8-q20",
     "section": "QADI",
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 6 employees is the floor and department completely determined?",
-    "answerText": "2",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Sana is on the third floor, Design; Tarun is on the second floor, Accounts are fully fixed; Uma, Varun, Yamini and Zubin still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
+    "prompt": "In how many of the departments can Varun be?",
+    "answerText": "3",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Varun is Finance, Varun is HR and Varun is Legal in the 12 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "shortcut": "Collect the distinct values, then count them.",
+    "trap": "Counting arrangements instead of distinct values.",
     "tags": [
-      "DEDUCE"
+      "COUNT"
     ],
     "passage": "Six employees - Sana, Tarun, Uma, Varun, Yamini and Zubin - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Sana is Design.\n2. Tarun is on the second floor.\n3. Uma and Varun are on consecutive floors.\n4. Yamini is not on the sixth floor.\n5. Tarun is on a lower floor than Yamini.\n6. Zubin and Sana are not on consecutive floors.\n7. Sana is on the third floor.\n8. Tarun is Accounts.\n9. Uma is Editorial.",
     "block": 5
@@ -4421,7 +4422,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the days that Tarun can be seen on?",
+    "prompt": "Which days can Tarun be seen on?",
     "answerText": "on Tuesday",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Tarun on Tuesday across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -4430,12 +4431,12 @@
       "DEDUCE"
     ],
     "options": [
+      "on Tuesday",
       "on Monday",
       "on Wednesday",
-      "on Tuesday",
       "on Thursday"
     ],
-    "answer": 2,
+    "answer": 0,
     "passage": "A clinic sees exactly one of six patients - Sana, Tarun, Uma, Varun, Yamini and Zubin - on each of six working days, Monday to Saturday. Each patient is seen on exactly one day.\n\n1. Sana is on Wednesday.\n2. Tarun is not on Monday.\n3. Uma is on an earlier day than Varun.\n4. Yamini and Sana are not on consecutive days.\n5. Sana is on an earlier day than Zubin.\n6. Uma is on Thursday.",
     "block": 6
   },
@@ -4464,7 +4465,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the patients that satisfies every condition?",
     "answerText": "Sana on Wednesday and Tarun on Tuesday",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sana on Wednesday and Tarun on Tuesday both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Sana is seen on Wednesday and Tarun is seen on Tuesday both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -4486,19 +4487,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "A watch gains 10 seconds every hour. How much does it gain in a day?",
-    "answerText": "4 minutes",
-    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: 10 seconds an hour x 24 hours = 240 seconds = 4 minutes.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
+    "prompt": "Jaya, Kamal and Lata sit in a row of three seats, numbered 1 to 3 from left to right. Kamal is not in seat 1 and not in seat 3. Who is in seat 2?",
+    "answerText": "Kamal",
+    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: Kamal is excluded from both end seats, so Kamal must occupy seat 2.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
     "shortcut": "Write the relation down and cancel what does not bear on the question.",
     "trap": "Guessing the pattern from the story instead of reading the quantifier.",
     "tags": [
       "COUNT"
     ],
     "options": [
-      "2.4 minutes",
-      "4 minutes",
-      "10 minutes",
-      "24 minutes"
+      "Jaya",
+      "Kamal",
+      "Lata",
+      "Cannot be determined"
     ],
     "answer": 1,
     "block": 7
@@ -4528,7 +4529,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Aditi in seat 3 and Bipin in seat 4",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aditi in seat 3 and Bipin in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aditi is in seat 3 and Bipin is in seat 4 both hold in at least one of the 4 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -4561,9 +4562,9 @@
     ],
     "options": [
       "1",
-      "4",
+      "3",
       "2",
-      "5"
+      "6"
     ],
     "answer": 2,
     "passage": "Five people - Aditi, Bipin, Chandan, Dinesh and Elina - are seated in a row of five numbered seats, left to right from 1 to 5. Each occupies exactly one seat.\n\n1. Aditi is in seat 3.\n2. Elina is sitting somewhere to the left of Aditi.\n3. Dinesh is not in seat 5.\n4. Bipin and Elina are not sitting next to each other.\n5. Bipin and Chandan are sitting next to each other.",
@@ -4599,7 +4600,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the seats that Aditi can be in?",
+    "prompt": "Which seats can Aditi be?",
     "answerText": "in seat 4",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Aditi in seat 4 across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -4642,7 +4643,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Aditi in seat 4 and Bipin in seat 2",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aditi in seat 4 and Bipin in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aditi is in seat 4 and Bipin is in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -4674,9 +4675,9 @@
       "PERTURB"
     ],
     "options": [
-      "2",
-      "5",
+      "4",
       "3",
+      "2",
       "1"
     ],
     "answer": 3,
@@ -4689,7 +4690,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the specialisations that Aditi can have?",
+    "prompt": "Which specialisations can Aditi have?",
     "answerText": "Marketing",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Aditi Marketing across all 6 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -4713,7 +4714,7 @@
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 students is the specialisation, background and room completely determined?",
+    "prompt": "For how many of the 5 students are the specialisation, background and room completely determined?",
     "answerText": "2",
     "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 6 arrangements, Aditi is Marketing, Arts, 401; Bipin is HR, Engineering, 501 are fully fixed; Chandan, Dinesh and Elina still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
     "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
@@ -4754,19 +4755,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the students that satisfies every condition?",
-    "answerText": "Aditi Marketing and Bipin HR",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aditi Marketing and Bipin HR both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "Which of the following rooms can Chandan not live in?",
+    "answerText": "401",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Chandan lives in 601, Chandan lives in 701 and Chandan lives in 801 in the valid arrangements; no arrangement puts 401.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
       "BOUND"
     ],
     "options": [
-      "Aditi Operations and Bipin Marketing",
-      "Aditi HR and Bipin Operations",
-      "Aditi Systems and Bipin Retail",
-      "Aditi Marketing and Bipin HR"
+      "601",
+      "701",
+      "801",
+      "401"
     ],
     "answer": 3,
     "passage": "Five MBA students - Aditi, Bipin, Chandan, Dinesh and Elina - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Aditi is Arts.\n2. Aditi is not Operations.\n3. Aditi is not Retail.\n4. Bipin is 501.\n5. Chandan is Science.\n6. Dinesh is Operations.\n7. Elina is Systems.\n8. Elina is not Commerce.\n9. Aditi is 401.\n10. Bipin is HR.\n11. Bipin is Engineering.",
@@ -4775,7 +4776,7 @@
   "lrs9-q13": {
     "id": "lrs9-q13",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "For how many of the 4 machines is the company completely determined?",
@@ -4786,13 +4787,6 @@
     "tags": [
       "DEDUCE"
     ],
-    "options": [
-      "4",
-      "2",
-      "6",
-      "3"
-    ],
-    "answer": 1,
     "passage": "Four companies Dune, Aster, Bolt and Cedar each ordered one machine. A faulty courier delivered the four machines M1 to M4 so that each company received exactly one machine and no company received the machine it had ordered. M1, M2, M3 and M4 were ordered by Dune, Aster, Bolt and Cedar in that order.\n\n1. M3 is Dune.\n2. M4 is Aster.\n3. M1 is not Dune.",
     "block": 4
   },
@@ -4804,7 +4798,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the machines that satisfies every condition?",
     "answerText": "M1 Cedar and M3 Dune",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: M1 Cedar and M3 Dune both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: M1 is delivered to Cedar and M3 is delivered to Dune both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -4823,7 +4817,7 @@
   "lrs9-q15": {
     "id": "lrs9-q15",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that M1 is Bolt, how many arrangements would then satisfy every condition?",
@@ -4835,6 +4829,13 @@
       "COUNT",
       "PERTURB"
     ],
+    "options": [
+      "2",
+      "5",
+      "1",
+      "3"
+    ],
+    "answer": 2,
     "passage": "Four companies Dune, Aster, Bolt and Cedar each ordered one machine. A faulty courier delivered the four machines M1 to M4 so that each company received exactly one machine and no company received the machine it had ordered. M1, M2, M3 and M4 were ordered by Dune, Aster, Bolt and Cedar in that order.\n\n1. M3 is Dune.\n2. M4 is Aster.\n3. M1 is not Dune.",
     "block": 4
   },
@@ -4868,15 +4869,15 @@
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 friends is the city and language completely determined?",
+    "prompt": "For how many of the 5 friends are the city and language completely determined?",
     "answerText": "1",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Aditi is Pune, Marathi is fully fixed; Bipin, Chandan, Dinesh and Elina still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
+    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Aditi is from Pune and speaks Marathi is fully fixed; Bipin, Chandan, Dinesh and Elina still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
     "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
     "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
     "tags": [
       "DEDUCE"
     ],
-    "passage": "Five friends - Aditi, Bipin, Chandan, Dinesh and Elina - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Aditi is Pune.\n2. Bipin is Bengali.\n3. Chandan is not Delhi.\n4. Dinesh is not Hindi.\n5. Elina is Chennai.\n6. Chandan is not Tamil.\n7. Aditi is Marathi.",
+    "passage": "Five friends - Aditi, Bipin, Chandan, Dinesh and Elina - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Aditi is from Pune.\n2. Bipin speaks Bengali.\n3. Chandan is not from Delhi.\n4. Dinesh does not speak Hindi.\n5. Elina is from Chennai.\n6. Chandan does not speak Tamil.\n7. Aditi speaks Marathi.",
     "block": 5
   },
   "lrs9-q18": {
@@ -4885,9 +4886,9 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Bipin is Kolkata, then which of the following must be true?",
-    "answerText": "Chandan is Mumbai",
-    "explanation": "Key Concept: apply the new fact first, then ask what the smaller set forces.\nStep-by-Step Solution: the fact Bipin is Kolkata cuts the 12 arrangements down to 3. In all 3 of those, Chandan is Mumbai. Each other option still varies inside the smaller set.\nExam Trap: judging the options against the original arrangements instead of the ones the new fact leaves standing.",
+    "prompt": "If it is further known that Bipin is from Kolkata, then which of the following must be true?",
+    "answerText": "Chandan is from Mumbai",
+    "explanation": "Key Concept: apply the new fact first, then ask what the smaller set forces.\nStep-by-Step Solution: the fact Bipin is from Kolkata cuts the 12 arrangements down to 3. In all 3 of those, Chandan is from Mumbai. Each other option still varies inside the smaller set.\nExam Trap: judging the options against the original arrangements instead of the ones the new fact leaves standing.",
     "shortcut": "Redraw the possibilities after the new fact.",
     "trap": "Testing options against the unrestricted set.",
     "tags": [
@@ -4895,13 +4896,13 @@
       "PERTURB"
     ],
     "options": [
-      "Chandan is Hindi",
-      "Dinesh is Tamil",
-      "Elina is Hindi",
-      "Chandan is Mumbai"
+      "Chandan speaks Hindi",
+      "Dinesh speaks Tamil",
+      "Elina speaks Hindi",
+      "Chandan is from Mumbai"
     ],
     "answer": 3,
-    "passage": "Five friends - Aditi, Bipin, Chandan, Dinesh and Elina - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Aditi is Pune.\n2. Bipin is Bengali.\n3. Chandan is not Delhi.\n4. Dinesh is not Hindi.\n5. Elina is Chennai.\n6. Chandan is not Tamil.\n7. Aditi is Marathi.",
+    "passage": "Five friends - Aditi, Bipin, Chandan, Dinesh and Elina - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Aditi is from Pune.\n2. Bipin speaks Bengali.\n3. Chandan is not from Delhi.\n4. Dinesh does not speak Hindi.\n5. Elina is from Chennai.\n6. Chandan does not speak Tamil.\n7. Aditi speaks Marathi.",
     "block": 5
   },
   "lrs9-q19": {
@@ -4910,22 +4911,22 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the friends that satisfies every condition?",
-    "answerText": "Aditi Pune and Bipin Delhi",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aditi Pune and Bipin Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "Which city can Bipin not be from?",
+    "answerText": "Chennai",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Bipin is from Delhi, Bipin is from Kolkata and Bipin is from Mumbai in the valid arrangements; no arrangement puts Chennai.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
       "BOUND"
     ],
     "options": [
-      "Aditi Delhi and Bipin Mumbai",
-      "Aditi Mumbai and Bipin Kolkata",
-      "Aditi Pune and Bipin Delhi",
-      "Aditi Kolkata and Bipin Chennai"
+      "Delhi",
+      "Kolkata",
+      "Chennai",
+      "Mumbai"
     ],
     "answer": 2,
-    "passage": "Five friends - Aditi, Bipin, Chandan, Dinesh and Elina - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Aditi is Pune.\n2. Bipin is Bengali.\n3. Chandan is not Delhi.\n4. Dinesh is not Hindi.\n5. Elina is Chennai.\n6. Chandan is not Tamil.\n7. Aditi is Marathi.",
+    "passage": "Five friends - Aditi, Bipin, Chandan, Dinesh and Elina - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Aditi is from Pune.\n2. Bipin speaks Bengali.\n3. Chandan is not from Delhi.\n4. Dinesh does not speak Hindi.\n5. Elina is from Chennai.\n6. Chandan does not speak Tamil.\n7. Aditi speaks Marathi.",
     "block": 5
   },
   "lrs9-q20": {
@@ -4934,23 +4935,22 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Bipin is Delhi, how many arrangements would then satisfy every condition?",
-    "answerText": "6",
-    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 12 arrangements, 6 have Bipin is Delhi; the answer is that 6.\nExam Trap: answering 12, the count before the new fact was applied.",
-    "shortcut": "Filter the list you already have.",
-    "trap": "Using the unconditional count.",
+    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the friends that satisfies every condition?",
+    "answerText": "Aditi Pune and Bipin Delhi",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aditi is from Pune and Bipin is from Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "shortcut": "Look for one arrangement containing both halves.",
+    "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
-      "COUNT",
-      "PERTURB"
+      "BOUND"
     ],
     "options": [
-      "7",
-      "5",
-      "8",
-      "6"
+      "Aditi Delhi and Bipin Mumbai",
+      "Aditi Mumbai and Bipin Kolkata",
+      "Aditi Kolkata and Bipin Chennai",
+      "Aditi Pune and Bipin Delhi"
     ],
     "answer": 3,
-    "passage": "Five friends - Aditi, Bipin, Chandan, Dinesh and Elina - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Aditi is Pune.\n2. Bipin is Bengali.\n3. Chandan is not Delhi.\n4. Dinesh is not Hindi.\n5. Elina is Chennai.\n6. Chandan is not Tamil.\n7. Aditi is Marathi.",
+    "passage": "Five friends - Aditi, Bipin, Chandan, Dinesh and Elina - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Aditi is from Pune.\n2. Bipin speaks Bengali.\n3. Chandan is not from Delhi.\n4. Dinesh does not speak Hindi.\n5. Elina is from Chennai.\n6. Chandan does not speak Tamil.\n7. Aditi speaks Marathi.",
     "block": 5
   },
   "lrs9-q21": {
@@ -4959,7 +4959,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the floors that Aditi can be on?",
+    "prompt": "Which floors can Aditi be on?",
     "answerText": "on the sixth floor",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Aditi on the sixth floor across all 7 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -5024,19 +5024,19 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following pairs of placements can appear together in an arrangement of the colleagues that satisfies every condition?",
-    "answerText": "Aditi on the sixth floor and Bipin on the first floor",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Aditi on the sixth floor and Bipin on the first floor both hold in at least one of the 7 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
-    "shortcut": "Look for one arrangement containing both halves.",
-    "trap": "Proving each half possible and assuming the pair is.",
+    "prompt": "Which of the following floors can Bipin not be on?",
+    "answerText": "on the fifth floor",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Bipin is on the first floor, Bipin is on the second floor, Bipin is on the third floor and Bipin is on the fourth floor in the valid arrangements; no arrangement puts on the fifth floor.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
     "tags": [
       "BOUND"
     ],
     "options": [
-      "Aditi on the first floor and Bipin on the second floor",
-      "Aditi on the second floor and Bipin on the third floor",
-      "Aditi on the third floor and Bipin on the fourth floor",
-      "Aditi on the sixth floor and Bipin on the first floor"
+      "on the first floor",
+      "on the second floor",
+      "on the third floor",
+      "on the fifth floor"
     ],
     "answer": 3,
     "passage": "6 colleagues - Aditi, Bipin, Chandan, Dinesh, Elina and Farida - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Dinesh is on the fifth floor.\n2. Chandan is not on the first floor.\n3. Bipin and Elina are on consecutive floors.\n4. Chandan is on a lower floor than Dinesh.\n5. Dinesh and Elina are not on consecutive floors.\n6. Farida is not on the sixth floor.",
@@ -5071,9 +5071,9 @@
     "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "In how many of the departments can Jyoti be in?",
+    "prompt": "In how many of the departments can Jyoti be?",
     "answerText": "3",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Jyoti be in Finance, HR and Legal in the 12 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Jyoti is Finance, Jyoti is HR and Jyoti is Legal in the 12 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
@@ -5088,9 +5088,33 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which of the following departments can Jyoti not belong to?",
+    "answerText": "Accounts",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Jyoti is Finance, Jyoti is HR and Jyoti is Legal in the valid arrangements; no arrangement puts Accounts.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "Finance",
+      "HR",
+      "Accounts",
+      "Legal"
+    ],
+    "answer": 2,
+    "passage": "Six employees - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Girish is Design.\n2. Hema is on the second floor.\n3. Irfan and Jyoti are on consecutive floors.\n4. Kamal is not on the sixth floor.\n5. Hema is on a lower floor than Kamal.\n6. Lalit and Girish are not on consecutive floors.\n7. Girish is on the third floor.\n8. Hema is Accounts.\n9. Irfan is Editorial.",
+    "block": 1
+  },
+  "lrs10-q03": {
+    "id": "lrs10-q03",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the employees that satisfies every condition?",
     "answerText": "Girish on the third floor and Hema on the second floor",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish on the third floor and Hema on the second floor both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish works on the third floor and Hema works on the second floor both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -5106,8 +5130,8 @@
     "passage": "Six employees - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Girish is Design.\n2. Hema is on the second floor.\n3. Irfan and Jyoti are on consecutive floors.\n4. Kamal is not on the sixth floor.\n5. Hema is on a lower floor than Kamal.\n6. Lalit and Girish are not on consecutive floors.\n7. Girish is on the third floor.\n8. Hema is Accounts.\n9. Irfan is Editorial.",
     "block": 1
   },
-  "lrs10-q03": {
-    "id": "lrs10-q03",
+  "lrs10-q04": {
+    "id": "lrs10-q04",
     "section": "QADI",
     "qtype": "mcq",
     "topic": "Logical Reasoning",
@@ -5123,33 +5147,9 @@
     ],
     "options": [
       "6",
+      "8",
       "7",
-      "5",
-      "8"
-    ],
-    "answer": 0,
-    "passage": "Six employees - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Girish is Design.\n2. Hema is on the second floor.\n3. Irfan and Jyoti are on consecutive floors.\n4. Kamal is not on the sixth floor.\n5. Hema is on a lower floor than Kamal.\n6. Lalit and Girish are not on consecutive floors.\n7. Girish is on the third floor.\n8. Hema is Accounts.\n9. Irfan is Editorial.",
-    "block": 1
-  },
-  "lrs10-q04": {
-    "id": "lrs10-q04",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the floors that Kamal can work on?",
-    "answerText": "on the fourth floor",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Kamal on the fourth floor across all 12 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
-    "tags": [
-      "DEDUCE"
-    ],
-    "options": [
-      "on the fourth floor",
-      "on the first floor",
-      "on the second floor",
-      "on the third floor"
+      "5"
     ],
     "answer": 0,
     "passage": "Six employees - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - work on six different floors, numbered 1 to 6, and each belongs to a different department among Accounts, Design, Editorial, Finance, HR and Legal. Each floor houses exactly one of them.\n\n1. Girish is Design.\n2. Hema is on the second floor.\n3. Irfan and Jyoti are on consecutive floors.\n4. Kamal is not on the sixth floor.\n5. Hema is on a lower floor than Kamal.\n6. Lalit and Girish are not on consecutive floors.\n7. Girish is on the third floor.\n8. Hema is Accounts.\n9. Irfan is Editorial.",
@@ -5163,7 +5163,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the patients that satisfies every condition?",
     "answerText": "Girish on Wednesday and Hema on Tuesday",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish on Wednesday and Hema on Tuesday both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish is seen on Wednesday and Hema is seen on Tuesday both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -5182,7 +5182,7 @@
   "lrs10-q06": {
     "id": "lrs10-q06",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Jyoti is on Friday, how many arrangements would then satisfy every condition?",
@@ -5194,6 +5194,13 @@
       "COUNT",
       "PERTURB"
     ],
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
     "passage": "A clinic sees exactly one of six patients - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - on each of six working days, Monday to Saturday. Each patient is seen on exactly one day.\n\n1. Girish is on Wednesday.\n2. Hema is not on Monday.\n3. Irfan is on an earlier day than Jyoti.\n4. Kamal and Girish are not on consecutive days.\n5. Girish is on an earlier day than Lalit.\n6. Irfan is on Thursday.",
     "block": 2
   },
@@ -5203,7 +5210,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the days that Hema can be seen on?",
+    "prompt": "Which days can Hema be seen on?",
     "answerText": "on Tuesday",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Hema on Tuesday across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -5224,7 +5231,7 @@
   "lrs10-q08": {
     "id": "lrs10-q08",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "For how many of the 6 patients is the day completely determined?",
@@ -5235,13 +5242,6 @@
     "tags": [
       "DEDUCE"
     ],
-    "options": [
-      "4",
-      "5",
-      "3",
-      "6"
-    ],
-    "answer": 0,
     "passage": "A clinic sees exactly one of six patients - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - on each of six working days, Monday to Saturday. Each patient is seen on exactly one day.\n\n1. Girish is on Wednesday.\n2. Hema is not on Monday.\n3. Irfan is on an earlier day than Jyoti.\n4. Kamal and Girish are not on consecutive days.\n5. Girish is on an earlier day than Lalit.\n6. Irfan is on Thursday.",
     "block": 2
   },
@@ -5253,13 +5253,13 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "In how many of the cities can Hema be from?",
     "answerText": "3",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Hema be from Delhi, Kolkata and Mumbai in the 12 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Hema is from Delhi, Hema is from Kolkata and Hema is from Mumbai in the 12 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
       "COUNT"
     ],
-    "passage": "Five friends - Girish, Hema, Irfan, Jyoti and Kamal - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Girish is Pune.\n2. Hema is Bengali.\n3. Irfan is not Delhi.\n4. Jyoti is not Hindi.\n5. Kamal is Chennai.\n6. Irfan is not Tamil.\n7. Girish is Marathi.",
+    "passage": "Five friends - Girish, Hema, Irfan, Jyoti and Kamal - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Girish is from Pune.\n2. Hema speaks Bengali.\n3. Irfan is not from Delhi.\n4. Jyoti does not speak Hindi.\n5. Kamal is from Chennai.\n6. Irfan does not speak Tamil.\n7. Girish speaks Marathi.",
     "block": 3
   },
   "lrs10-q10": {
@@ -5268,9 +5268,33 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which city can Hema not be from?",
+    "answerText": "Chennai",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Hema is from Delhi, Hema is from Kolkata and Hema is from Mumbai in the valid arrangements; no arrangement puts Chennai.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "Delhi",
+      "Kolkata",
+      "Chennai",
+      "Mumbai"
+    ],
+    "answer": 2,
+    "passage": "Five friends - Girish, Hema, Irfan, Jyoti and Kamal - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Girish is from Pune.\n2. Hema speaks Bengali.\n3. Irfan is not from Delhi.\n4. Jyoti does not speak Hindi.\n5. Kamal is from Chennai.\n6. Irfan does not speak Tamil.\n7. Girish speaks Marathi.",
+    "block": 3
+  },
+  "lrs10-q11": {
+    "id": "lrs10-q11",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the friends that satisfies every condition?",
     "answerText": "Girish Pune and Hema Delhi",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish Pune and Hema Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish is from Pune and Hema is from Delhi both hold in at least one of the 12 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -5283,32 +5307,7 @@
       "Girish Pune and Hema Delhi"
     ],
     "answer": 3,
-    "passage": "Five friends - Girish, Hema, Irfan, Jyoti and Kamal - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Girish is Pune.\n2. Hema is Bengali.\n3. Irfan is not Delhi.\n4. Jyoti is not Hindi.\n5. Kamal is Chennai.\n6. Irfan is not Tamil.\n7. Girish is Marathi.",
-    "block": 3
-  },
-  "lrs10-q11": {
-    "id": "lrs10-q11",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "If it is further known that Hema is Delhi, how many arrangements would then satisfy every condition?",
-    "answerText": "6",
-    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 12 arrangements, 6 have Hema is Delhi; the answer is that 6.\nExam Trap: answering 12, the count before the new fact was applied.",
-    "shortcut": "Filter the list you already have.",
-    "trap": "Using the unconditional count.",
-    "tags": [
-      "COUNT",
-      "PERTURB"
-    ],
-    "options": [
-      "6",
-      "5",
-      "8",
-      "9"
-    ],
-    "answer": 0,
-    "passage": "Five friends - Girish, Hema, Irfan, Jyoti and Kamal - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Girish is Pune.\n2. Hema is Bengali.\n3. Irfan is not Delhi.\n4. Jyoti is not Hindi.\n5. Kamal is Chennai.\n6. Irfan is not Tamil.\n7. Girish is Marathi.",
+    "passage": "Five friends - Girish, Hema, Irfan, Jyoti and Kamal - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Girish is from Pune.\n2. Hema speaks Bengali.\n3. Irfan is not from Delhi.\n4. Jyoti does not speak Hindi.\n5. Kamal is from Chennai.\n6. Irfan does not speak Tamil.\n7. Girish speaks Marathi.",
     "block": 3
   },
   "lrs10-q12": {
@@ -5317,45 +5316,39 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 5 friends is the city and language completely determined?",
-    "answerText": "1",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 12 arrangements, Girish is Pune, Marathi is fully fixed; Hema, Irfan, Jyoti and Kamal still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
+    "prompt": "If it is further known that Hema is from Delhi, how many arrangements would then satisfy every condition?",
+    "answerText": "6",
+    "explanation": "Key Concept: an extra fact filters the set you already have; it does not start a new puzzle.\nStep-by-Step Solution: of the 12 arrangements, 6 have Hema is from Delhi; the answer is that 6.\nExam Trap: answering 12, the count before the new fact was applied.",
+    "shortcut": "Filter the list you already have.",
+    "trap": "Using the unconditional count.",
     "tags": [
-      "DEDUCE"
+      "COUNT",
+      "PERTURB"
     ],
     "options": [
-      "1",
-      "2",
-      "5",
-      "3"
+      "6",
+      "8",
+      "7",
+      "5"
     ],
     "answer": 0,
-    "passage": "Five friends - Girish, Hema, Irfan, Jyoti and Kamal - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Girish is Pune.\n2. Hema is Bengali.\n3. Irfan is not Delhi.\n4. Jyoti is not Hindi.\n5. Kamal is Chennai.\n6. Irfan is not Tamil.\n7. Girish is Marathi.",
+    "passage": "Five friends - Girish, Hema, Irfan, Jyoti and Kamal - each come from a different city among Delhi, Mumbai, Kolkata, Chennai and Pune, and each speaks a different language among Hindi, Marathi, Bengali, Tamil and Urdu.\n\n1. Girish is from Pune.\n2. Hema speaks Bengali.\n3. Irfan is not from Delhi.\n4. Jyoti does not speak Hindi.\n5. Kamal is from Chennai.\n6. Irfan does not speak Tamil.\n7. Girish speaks Marathi.",
     "block": 3
   },
   "lrs10-q13": {
     "id": "lrs10-q13",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "In how many of the floors can Hema be on?",
     "answerText": "3",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Hema be on on the second floor, on the fourth floor and on the sixth floor in the 6 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Hema is on the second floor, Hema is on the fourth floor and Hema is on the sixth floor in the 6 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
       "COUNT"
     ],
-    "options": [
-      "4",
-      "3",
-      "6",
-      "2"
-    ],
-    "answer": 1,
     "passage": "6 colleagues - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Girish is on the third floor.\n2. Hema is not on the first floor.\n3. Irfan and Jyoti are on consecutive floors.\n4. Kamal is on a lower floor than Girish.\n5. Hema and Irfan are not on consecutive floors.\n6. Lalit is not on the sixth floor.",
     "block": 4
   },
@@ -5365,9 +5358,33 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which of the following floors can Hema not be on?",
+    "answerText": "on the first floor",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Hema is on the second floor, Hema is on the fourth floor and Hema is on the sixth floor in the valid arrangements; no arrangement puts on the first floor.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "on the second floor",
+      "on the fourth floor",
+      "on the first floor",
+      "on the sixth floor"
+    ],
+    "answer": 2,
+    "passage": "6 colleagues - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Girish is on the third floor.\n2. Hema is not on the first floor.\n3. Irfan and Jyoti are on consecutive floors.\n4. Kamal is on a lower floor than Girish.\n5. Hema and Irfan are not on consecutive floors.\n6. Lalit is not on the sixth floor.",
+    "block": 4
+  },
+  "lrs10-q15": {
+    "id": "lrs10-q15",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the colleagues that satisfies every condition?",
     "answerText": "Girish on the third floor and Hema on the second floor",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish on the third floor and Hema on the second floor both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish is on the third floor and Hema is on the second floor both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -5383,10 +5400,10 @@
     "passage": "6 colleagues - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Girish is on the third floor.\n2. Hema is not on the first floor.\n3. Irfan and Jyoti are on consecutive floors.\n4. Kamal is on a lower floor than Girish.\n5. Hema and Irfan are not on consecutive floors.\n6. Lalit is not on the sixth floor.",
     "block": 4
   },
-  "lrs10-q15": {
-    "id": "lrs10-q15",
+  "lrs10-q16": {
+    "id": "lrs10-q16",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Hema is on the second floor, how many arrangements would then satisfy every condition?",
@@ -5398,28 +5415,11 @@
       "COUNT",
       "PERTURB"
     ],
-    "passage": "6 colleagues - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Girish is on the third floor.\n2. Hema is not on the first floor.\n3. Irfan and Jyoti are on consecutive floors.\n4. Kamal is on a lower floor than Girish.\n5. Hema and Irfan are not on consecutive floors.\n6. Lalit is not on the sixth floor.",
-    "block": 4
-  },
-  "lrs10-q16": {
-    "id": "lrs10-q16",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "For how many of the 6 colleagues is the floor completely determined?",
-    "answerText": "1",
-    "explanation": "Key Concept: a value is determined only when every valid arrangement agrees on it.\nStep-by-Step Solution: across the 6 arrangements, Girish is on the third floor is fully fixed; Hema, Irfan, Jyoti, Kamal and Lalit still move.\nExam Trap: counting an entity fixed in the first arrangement you built. If a second arrangement moves them, they are not determined.",
-    "shortcut": "Compare two arrangements; anyone who moves is not fixed.",
-    "trap": "Mistaking \"fixed in my arrangement\" for \"fixed in all\".",
-    "tags": [
-      "DEDUCE"
-    ],
     "options": [
-      "1",
+      "2",
       "4",
-      "6",
-      "2"
+      "3",
+      "1"
     ],
     "answer": 0,
     "passage": "6 colleagues - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - live on 6 different floors of a building, numbered 1 to 6 from the ground up. Exactly one of them lives on each of these floors.\n\n1. Girish is on the third floor.\n2. Hema is not on the first floor.\n3. Irfan and Jyoti are on consecutive floors.\n4. Kamal is on a lower floor than Girish.\n5. Hema and Irfan are not on consecutive floors.\n6. Lalit is not on the sixth floor.",
@@ -5433,7 +5433,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "In how many of the rooms can Irfan live in?",
     "answerText": "3",
-    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Irfan live in 601, 701 and 801 in the 6 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
+    "explanation": "Key Concept: the number of places a person can take is the number of distinct values they hold across the valid arrangements.\nStep-by-Step Solution: Irfan lives in 601, Irfan lives in 701 and Irfan lives in 801 in the 6 arrangements - no more, no fewer.\nExam Trap: counting the values that appear in the passage rather than the values the arrangements allow.",
     "shortcut": "Collect the distinct values, then count them.",
     "trap": "Counting arrangements instead of distinct values.",
     "tags": [
@@ -5448,9 +5448,33 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
+    "prompt": "Which of the following rooms can Irfan not live in?",
+    "answerText": "401",
+    "explanation": "Key Concept: a value is impossible only when no valid arrangement produces it.\nStep-by-Step Solution: Irfan lives in 601, Irfan lives in 701 and Irfan lives in 801 in the valid arrangements; no arrangement puts 401.\nExam Trap: calling a value impossible because it is absent from the first arrangement you built.",
+    "shortcut": "Cross out only what no arrangement produces.",
+    "trap": "Treating \"not in my arrangement\" as \"impossible\".",
+    "tags": [
+      "BOUND"
+    ],
+    "options": [
+      "601",
+      "701",
+      "401",
+      "801"
+    ],
+    "answer": 2,
+    "passage": "Five MBA students - Girish, Hema, Irfan, Jyoti and Kamal - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Girish is Arts.\n2. Girish is not Operations.\n3. Girish is not Retail.\n4. Hema is 501.\n5. Irfan is Science.\n6. Jyoti is Operations.\n7. Kamal is Systems.\n8. Kamal is not Commerce.\n9. Girish is 401.\n10. Hema is HR.\n11. Hema is Engineering.",
+    "block": 5
+  },
+  "lrs10-q19": {
+    "id": "lrs10-q19",
+    "section": "QADI",
+    "qtype": "mcq",
+    "topic": "Logical Reasoning",
+    "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the students that satisfies every condition?",
     "answerText": "Girish Marketing and Hema HR",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish Marketing and Hema HR both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish is Marketing and Hema is HR both hold in at least one of the 6 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -5466,8 +5490,8 @@
     "passage": "Five MBA students - Girish, Hema, Irfan, Jyoti and Kamal - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Girish is Arts.\n2. Girish is not Operations.\n3. Girish is not Retail.\n4. Hema is 501.\n5. Irfan is Science.\n6. Jyoti is Operations.\n7. Kamal is Systems.\n8. Kamal is not Commerce.\n9. Girish is 401.\n10. Hema is HR.\n11. Hema is Engineering.",
     "block": 5
   },
-  "lrs10-q19": {
-    "id": "lrs10-q19",
+  "lrs10-q20": {
+    "id": "lrs10-q20",
     "section": "QADI",
     "qtype": "mcq",
     "topic": "Logical Reasoning",
@@ -5483,33 +5507,9 @@
     ],
     "options": [
       "2",
-      "1",
+      "4",
       "3",
-      "6"
-    ],
-    "answer": 0,
-    "passage": "Five MBA students - Girish, Hema, Irfan, Jyoti and Kamal - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Girish is Arts.\n2. Girish is not Operations.\n3. Girish is not Retail.\n4. Hema is 501.\n5. Irfan is Science.\n6. Jyoti is Operations.\n7. Kamal is Systems.\n8. Kamal is not Commerce.\n9. Girish is 401.\n10. Hema is HR.\n11. Hema is Engineering.",
-    "block": 5
-  },
-  "lrs10-q20": {
-    "id": "lrs10-q20",
-    "section": "QADI",
-    "qtype": "mcq",
-    "topic": "Logical Reasoning",
-    "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the specialisations that Girish can have?",
-    "answerText": "Marketing",
-    "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Girish Marketing across all 6 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
-    "shortcut": "Test each option against the arrangements you have.",
-    "trap": "Quoting a stated clue instead of deducing a new fact.",
-    "tags": [
-      "DEDUCE"
-    ],
-    "options": [
-      "Marketing",
-      "Operations",
-      "HR",
-      "Retail"
+      "1"
     ],
     "answer": 0,
     "passage": "Five MBA students - Girish, Hema, Irfan, Jyoti and Kamal - each choose a different specialisation from Marketing, Operations, HR, Retail and Systems; each comes from a different background among Engineering, Science, Medicine, Commerce and Arts; and each lives in a different one of rooms 401, 501, 601, 701 and 801.\n\n1. Girish is Arts.\n2. Girish is not Operations.\n3. Girish is not Retail.\n4. Hema is 501.\n5. Irfan is Science.\n6. Jyoti is Operations.\n7. Kamal is Systems.\n8. Kamal is not Commerce.\n9. Girish is 401.\n10. Hema is HR.\n11. Hema is Engineering.",
@@ -5523,7 +5523,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "Which of the following pairs of placements can appear together in an arrangement of the people that satisfies every condition?",
     "answerText": "Girish in seat 4 and Hema in seat 2",
-    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish in seat 4 and Hema in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
+    "explanation": "Key Concept: a pair is possible only if some complete arrangement contains both halves at once.\nStep-by-Step Solution: Girish is in seat 4 and Hema is in seat 2 both hold in at least one of the 2 valid arrangements; none of the other three pairs occurs in any of them.\nExam Trap: checking the two halves separately. Each half may be possible on its own while the combination never occurs.",
     "shortcut": "Look for one arrangement containing both halves.",
     "trap": "Proving each half possible and assuming the pair is.",
     "tags": [
@@ -5542,7 +5542,7 @@
   "lrs10-q22": {
     "id": "lrs10-q22",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "If it is further known that Irfan is in seat 5, how many arrangements would then satisfy every condition?",
@@ -5554,6 +5554,13 @@
       "COUNT",
       "PERTURB"
     ],
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 0,
     "passage": "Six people - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - sit around a circular table with six seats numbered 1 to 6 clockwise. Each occupies exactly one seat.\n\n1. Girish and Hema are not sitting next to each other.\n2. Irfan and Kamal are sitting next to each other.\n3. Girish is sitting immediately to the left of Irfan.\n4. Jyoti is not in seat 1.\n5. Lalit and Girish are not sitting next to each other.\n6. Hema is in seat 2.",
     "block": 6
   },
@@ -5563,7 +5570,7 @@
     "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Which of the following is a complete list of the seats that Girish can be in?",
+    "prompt": "Which seats can Girish be?",
     "answerText": "in seat 4",
     "explanation": "Key Concept: one value is possible only if some valid arrangement produces it.\nStep-by-Step Solution: Girish in seat 4 across all 2 arrangements, while the other three options never occur. That it is a single value, and not one of the stated conditions, is what makes it worth asking.\nExam Trap: answering with a value read off the passage. The clues fix many values; the question asks for one the clues imply but do not state.",
     "shortcut": "Test each option against the arrangements you have.",
@@ -5584,7 +5591,7 @@
   "lrs10-q24": {
     "id": "lrs10-q24",
     "section": "QADI",
-    "qtype": "mcq",
+    "qtype": "sa",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "For how many of the 6 people is the seat completely determined?",
@@ -5595,30 +5602,30 @@
     "tags": [
       "DEDUCE"
     ],
-    "options": [
-      "4",
-      "3",
-      "6",
-      "7"
-    ],
-    "answer": 0,
     "passage": "Six people - Girish, Hema, Irfan, Jyoti, Kamal and Lalit - sit around a circular table with six seats numbered 1 to 6 clockwise. Each occupies exactly one seat.\n\n1. Girish and Hema are not sitting next to each other.\n2. Irfan and Kamal are sitting next to each other.\n3. Girish is sitting immediately to the left of Irfan.\n4. Jyoti is not in seat 1.\n5. Lalit and Girish are not sitting next to each other.\n6. Hema is in seat 2.",
     "block": 6
   },
   "lrs10-q25": {
     "id": "lrs10-q25",
     "section": "QADI",
-    "qtype": "sa",
+    "qtype": "mcq",
     "topic": "Logical Reasoning",
     "difficulty": "IPMAT Indore - exam standard",
-    "prompt": "Seven teams play each other exactly once. How many matches are played in all?",
-    "answerText": "21",
-    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: Each of the 7 participants pairs with 6 others, so the count is 21; a handshake is counted once and a card twice.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
+    "prompt": "In a certain code, CAT is written as DBU. How is DOG written in that code?",
+    "answerText": "EPH",
+    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: Each letter moves one place forward in the alphabet, so D becomes E, O becomes P and G becomes H.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
     "shortcut": "Write the relation down and cancel what does not bear on the question.",
     "trap": "Guessing the pattern from the story instead of reading the quantifier.",
     "tags": [
       "COUNT"
     ],
+    "options": [
+      "EPG",
+      "DPH",
+      "FQI",
+      "EPH"
+    ],
+    "answer": 3,
     "block": 7
   }
 };

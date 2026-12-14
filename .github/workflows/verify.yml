@@ -822,6 +822,30 @@ jobs:
       - name: LRDI topic sets probe
         run: node tools/lrdi_topics/lrdi_probe.js
 
+      # -- the 25-question LR sectional shelf -----------------------------
+      # This shelf is 250 questions across ten papers and had no CI step at
+      # all: the verifiers existed and passed locally, but nothing ran them, so
+      # a wording regression could reach `src/lr-sets.js` and ship. Every key
+      # here is re-derived from the printed passage rather than re-read from the
+      # emitter, and every question the emitter produces must be checked -- an
+      # earlier verifier silently covered 240 of the 250.
+      - name: LR sectional set key verification
+        run: python3 tools/lr_sets/verify.py
+
+      # verify.py proves the keys are right; it cannot see a sentence that is
+      # wrong. Every wording fault found by hand in this audit -- "Bhavna takes
+      # on the second floor", "Gita is Chennai", "is on on", "speaks not Hindi",
+      # a typed question promising options -- is invisible to a key check, so it
+      # gets its own gate.
+      - name: LR sectional prose probe
+        run: python3 tools/lr_sets/prose_probe.py
+
+      - name: LR sectional shelf is reproducible and current
+        run: python3 tools/lr_sets/check_reproducible.py
+
+      - name: LR sectional sets probe
+        run: node tools/lr_sets/lr_probe.js
+
       - name: Sectional and practice probe
         run: node tools/sectional_probe.js
 
