@@ -1,13 +1,18 @@
 """One standalone reasoning question per set, to take each paper to 25.
 
-Four blocks of four is 16. The exam's LRDI sets run a few standalone items
-between the caselets, so each paper closes with nine of these: a short premise,
-then a single deduction. They are generated from a table of patterns rather than
-written one by one, and every answer is computed.
+Six blocks of four is 24, so each paper closes with one of these: a short
+premise, then a single deduction. They are generated from a table of patterns
+rather than written one by one, and every answer is computed.
 
-The patterns are the ones the IMS LRDI library uses as openers: rank ordering
-from comparisons, a family relationship, a small syllogism, a seating deduction
-with two people fixed, a calendar/clock inference, and a counting question.
+The patterns cover the topics the real papers actually examine: rank ordering
+from comparisons, a seating deduction with two people fixed, a small syllogism,
+a counting question, a blood relation, a calendar/clock inference, a direction
+walk, a letter-substitution code, a painted cube, and data sufficiency. The last
+four were added because the first six could not fill ten papers: with one item
+per paper the pattern has to advance by a step coprime with the pool size, and a
+pool of six repeated two of its families across ten papers no matter the step.
+Direction, Coding, Cubes and Data Sufficiency are each worth several questions
+in the real papers and had no representative at all.
 """
 
 from itertools import permutations
@@ -133,20 +138,32 @@ def _counting(seed):
             'greetings take place?'),
     ]
     n, prompt = variants[seed % len(variants)]
-    key = n * (n - 1) // 2 if 'card' not in prompt else n * (n - 1)
+    cards = 'card' in prompt
+    key = n * (n - 1) if cards else n * (n - 1) // 2
     # Distractors must be distinct from the key and from each other.
     pool = ([n * (n - 1), n * (n - 1) + n, n + (n - 1), n * n, n * (n - 1) // 2 + n]
-            if 'card' not in prompt else
+            if not cards else
             [n * (n - 1) // 2, n * n, n * (n - 1) + n, n * (n - 2), n * n - 1])
     wrong = []
     for v in pool:
         if v != key and v > 0 and v not in wrong:
             wrong.append(v)
     assert len(wrong) >= 3, (n, key, wrong)
-    return (prompt, str(key), [str(x) for x in wrong],
-            'Each of the %d participants pairs with %d others, so the count is '
-            '%d; a handshake is counted once and a card twice.'
-            % (n, n - 1, key))
+    # The explanation has to describe the item that was actually asked. It used to
+    # be one sentence for all four variants, so the tournaments and greetings
+    # questions were explained with "a handshake is counted once and a card
+    # twice" -- a sentence that belongs to neither.
+    if cards:
+        why = ('Each of the %d friends writes to %d others, so there are '
+               '%d x %d = %d letters; nothing here is shared, so this is the '
+               'ordered count and not half of it.' % (n, n - 1, n, n - 1, key))
+    else:
+        what = ('handshakes' if 'hand' in prompt else
+                'matches' if 'team' in prompt else 'greetings')
+        why = ('Each of the %d takes part in %d pairs, so %d x %d counts every '
+               'one of the %s twice, once from each side; the count is half of '
+               'that, %d.' % (n, n - 1, n, n - 1, what, key))
+    return (prompt, str(key), [str(x) for x in wrong], why)
 
 
 def _relation(seed):
@@ -197,8 +214,111 @@ def _clockish(seed):
     return (prompt, key, bad, note)
 
 
+def _direction(seed):
+    """A walk from a starting point; how far the walker ends up.
+
+    The four real-paper staples were missing from this shelf: Direction is 7 of
+    the 13 papers' topics and had no standalone item at all. Every distance here
+    is a whole number of blocks, so the answer is exact and re-derivable.
+    """
+    variants = [
+        ('A man walks 3 km north, then 4 km east. How far is he from his '
+         'starting point?', '5 km', ['7 km', '1 km', '6 km'],
+         'The two legs are the legs of a right triangle, so the distance is the '
+         'root of 3 squared plus 4 squared, which is 5 km.'),
+        ('A woman walks 5 km south, then 12 km west. How far is she from her '
+         'starting point?', '13 km', ['17 km', '7 km', '12 km'],
+         'The legs are 5 and 12, so the straight-line distance is the root of '
+         '25 plus 144, which is 13 km.'),
+        ('A man walks 2 km east, then 2 km north, then 2 km west. How far is he '
+         'from his starting point?', '2 km', ['6 km', '4 km', '0 km'],
+         'The east and west legs cancel, leaving the 2 km north leg, so he is '
+         '2 km from the start.'),
+    ]
+    prompt, key, bad, note = variants[seed % len(variants)]
+    return (prompt, key, bad, note)
+
+
+def _coding(seed):
+    """A letter-substitution code, decoded by the rule rather than by memory."""
+    variants = [
+        ('In a certain code, CAT is written as DBU. How is DOG written in that '
+         'code?', 'EPH', ['EPG', 'DPH', 'FQI'],
+         'Each letter moves one place forward in the alphabet, so D becomes E, '
+         'O becomes P and G becomes H.'),
+        ('In a certain code, PEN is written as QFO. How is INK written in that '
+         'code?', 'JOL', ['JOK', 'HOL', 'JPL'],
+         'Each letter moves one place forward, so I becomes J, N becomes O and '
+         'K becomes L.'),
+        ('In a certain code, TEA is written as VGC. How is CUP written in that '
+         'code?', 'EWR', ['EWS', 'CWR', 'DVR'],
+         'Each letter moves two places forward, so C becomes E, U becomes W and '
+         'P becomes R.'),
+    ]
+    prompt, key, bad, note = variants[seed % len(variants)]
+    return (prompt, key, bad, note)
+
+
+def _cube(seed):
+    """The painted-cube count, computed from the size rather than recalled."""
+    n = [3, 4, 5][seed % 3]
+    kind = seed % 2
+    if kind == 0:
+        prompt = ('A cube of side %d cm is painted on all faces and then cut '
+                  'into %d cm cubes. How many small cubes have exactly two '
+                  'painted faces?' % (n, 1))
+        key = 12 * (n - 2)
+        bad = [8, 6 * (n - 2) ** 2, 12 * (n - 1)]
+        note = ('Exactly two painted faces sit on the edges but not the corners: '
+                '12 edges with %d non-corner cubes each, so %d.'
+                % (n - 2, key))
+    else:
+        prompt = ('A cube of side %d cm is painted on all faces and then cut '
+                  'into %d cm cubes. How many small cubes have exactly one '
+                  'painted face?' % (n, 1))
+        key = 6 * (n - 2) ** 2
+        bad = [12 * (n - 2), (n - 2) ** 3, 6 * n * n]
+        note = ('Exactly one painted face sits in the interior of each face: 6 '
+                'faces with a %d by %d square of them, so %d.'
+                % (n - 2, n - 2, key))
+    bad = [str(v) for v in bad]
+    return (prompt, str(key), bad, note)
+
+
+def _sufficiency(seed):
+    """Enough information, or not: the answer is decided by enumeration.
+
+    A Data Sufficiency item is judged by whether the statements together pin one
+    value, which is the same test the blocks use, so it is derived rather than
+    asserted here too.
+    """
+    # Each of these was checked by enumerating the candidates rather than by
+    # reading the wording. The first draft of the second item claimed the two
+    # statements left the number open, when multiples of 3 above 6 in 1..10 are
+    # the single number 9 -- the statements DO settle it, and the printed key was
+    # wrong. 4 is the bound that leaves 6 and 9, one of each parity.
+    variants = [
+        ('What is the value of x? Statement I: x + y = 10. Statement II: '
+         'y = 4.', 'Both statements together are sufficient',
+         ['Statement I alone is sufficient', 'Statement II alone is sufficient',
+          'Neither statement is sufficient'],
+         'I alone leaves x free while y moves; II alone says nothing about x; '
+         'together they give x = 6, so both are needed.'),
+        ('A number is chosen from 1 to 10. Is it even? Statement I: it is a '
+         'multiple of 3. Statement II: it is greater than 4.',
+         'Neither statement is sufficient',
+         ['Statement I alone is sufficient', 'Statement II alone is sufficient',
+          'Both statements together are sufficient'],
+         'The multiples of 3 in range are 3, 6 and 9, and those above 4 are 6 '
+         'and 9: one even and one odd, so no statement and no combination of '
+         'them settles the parity.'),
+    ]
+    prompt, key, bad, note = variants[seed % len(variants)]
+    return (prompt, key, bad, note)
+
+
 PATTERNS = [_rank_order, _seating_deduction, _syllogism, _counting,
-            _relation, _clockish]
+            _relation, _clockish, _direction, _coding, _cube, _sufficiency]
 
 
 def standalone(i, slot):
@@ -207,9 +327,15 @@ def standalone(i, slot):
     Deterministic in (set, slot) so a rebuild produces the same paper.
     """
     from lr_puzzles import _mcq
-    # Spread patterns widely: with one standalone per set, (i + slot) would put
-    # set i and set i+6 on the same pattern and print the same question twice.
-    fn = PATTERNS[(i * 5 + slot) % len(PATTERNS)]
+    # One standalone per set, so the slot index is always 0 and the pattern is
+    # decided by the step alone. A step that shares a factor with the number of
+    # patterns collapses the cycle: with 6 patterns, step 5 reached only 3 of
+    # them; adding patterns while keeping step 5 made it reach only 2 of 10.
+    # The step must be coprime with len(PATTERNS), which 3 is for both 6 and 10.
+    n = len(PATTERNS)
+    step = 3
+    assert __import__('math').gcd(step, n) == 1, (step, n)
+    fn = PATTERNS[(i * step + slot) % n]
     prompt, key, bad, note = fn(i + slot * 3)
     pos = (i * 3 + slot) % 4
     # dedupe distractors and make sure the key is not repeated among them

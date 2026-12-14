@@ -5,7 +5,7 @@
  * placed before the merge runs against an empty shelf and passes for the wrong
  * reason.
  */
-const { JSDOM } = require('/tmp/np/node_modules/jsdom');
+const { JSDOM } = require('jsdom');
 const fs = require('fs');
 const path = require('path');
 

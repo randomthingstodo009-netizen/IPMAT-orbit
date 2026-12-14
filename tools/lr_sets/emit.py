@@ -20,6 +20,7 @@ questions per set out of twenty-five.
 """
 
 import json
+import os
 from pathlib import Path
 
 from lr_puzzles import reroll_mcq
@@ -27,20 +28,34 @@ from lr_specs import set_specs
 from lr_standalone import standalone
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'src' / 'lr-sets.js'
+# The output path is overridable so the reproducibility check can write to a
+# scratch file instead of rewriting the tracked shelf as a side effect.
+OUT = Path(os.environ.get('ORBIT_LR_OUT', ROOT / 'src' / 'lr-sets.js'))
 
 GROUP = 'Logical Reasoning \u2014 25-Question Sectional Sets'
 BLURB = ('Ten LR-only sectionals: six blocks of puzzles per paper, 25 questions in 38 minutes, '
          '+4 / \u22121 with short answers free. No charts, no tables \u2014 pure logic.')
 
 def _is_typed_able(q):
-    """True only for questions whose answer is a bare number.
+    """True only for counting questions whose answer is a bare number.
 
     A short-answer item opens a number pad, so its key has to be something a
     candidate can type. The counting questions ("how many arrangements", "for
     how many is the seat determined") qualify; a "which floor can X not be on"
     item does not, however tempting it is to spread the typed items around.
+
+    Two conditions, not one, because a numeric key on its own is not enough:
+    the room questions are keyed "401", which is a room's name rather than a
+    count, yet `int()` accepts it happily. Two such items shipped as typed
+    questions whose stem read "Which of the following rooms can Uday not live
+    in?" with the options stripped -- a question asking a candidate to choose
+    from a list that was no longer there.
     """
+    if 'which of the following' in q['prompt'].lower():
+        return False
+    if not q['prompt'].lower().startswith(
+            ('how many', 'in how many', 'for how many')):
+        return False
     try:
         int(str(q['answerText']).strip())
         return True
@@ -286,7 +301,11 @@ def main():
     OUT.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     mcq = sum(1 for k, v in all_bank.items() if v['qtype'] == 'mcq')
     sa = sum(1 for k, v in all_bank.items() if v['qtype'] == 'sa')
-    print('wrote %s' % OUT.relative_to(ROOT))
+    try:
+        shown = OUT.relative_to(ROOT)
+    except ValueError:          # the reproducibility check writes to scratch
+        shown = OUT
+    print('wrote %s' % shown)
     print('  papers  : %d' % len(papers))
     print('  questions: %d  (mcq %d, sa %d)' % (len(all_bank), mcq, sa))
 

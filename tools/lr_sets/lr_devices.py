@@ -58,15 +58,22 @@ def _count_options(n, pos):
     return _spread_options(n, pos)
 
 
+# Every name here must be a real device. Slot 2 used to read
+# 'd_placement_count', which no device defines -- `getattr` returned None and the
+# slot was silently skipped, so a quarter of the questions in that shape were
+# thrown away and topped up from the leftovers. `d_placements`, the device that
+# was meant, existed and was never scheduled at all.
 SHAPES = [
-    # what is fixed / what is certain / what a fact then forces
+    # what is fixed / what is certain / what a fact then forces / what a fact leaves
     ['d_position', 'd_determined', 'd_must', 'd_conditional_must'],
-    # what can be / what cannot be / which pair can co-occur / what a fact leaves
-    ['d_placement_count', 'd_cannot', 'd_pair', 'd_conditional'],
-    # a valid arrangement / the determined count / which values are open
-    ['d_valid_arrangement', 'd_determined', 'd_position', 'd_conditional_unique'],
-    # adjacency musts / impossibility / what a fact forces / which values are open
-    ['d_pairing', 'd_cannot', 'd_conditional_must', 'd_position'],
+    # how many places a thing can take / what it cannot be / which pair can
+    # co-occur / what a fact leaves
+    ['d_placements', 'd_cannot', 'd_pair', 'd_conditional'],
+    # a valid arrangement / the determined count / which values are open / a count
+    ['d_valid_arrangement', 'd_determined', 'd_conditional_unique',
+     'd_count_arrangements'],
+    # adjacency musts / impossibility / what a fact forces / how many places
+    ['d_pairing', 'd_cannot', 'd_conditional_must', 'd_placements'],
 ]
 
 
@@ -111,10 +118,16 @@ class Devices:
                 others = [self.spec.fmt(e, a, x) for x in allv if x != v][:3]
                 if len(others) < 3:
                     continue
+                # The stem used to read "Which of the following is a complete
+                # list of the days that Bhavna can be seen on?" -- and then the
+                # key was a single day, with all four options single days and no
+                # option a list at all. 33 items read that way. A candidate who
+                # takes "complete list" literally looks for a combined option and
+                # finds none; the stem has to match the options it is offering.
                 return _mcq(
-                    'Which of the following is a complete list of the %s that '
-                    '%s can %s?' % (_attr_plural(self.spec, a), e,
-                                    self.spec.option_verb.get(a, 'have')),
+                    'Which %s can %s %s?' % (
+                        _attr_plural(self.spec, a), e,
+                        self.spec.option_verb.get(a, 'have')),
                     key, others, pos,
                     'Key Concept: one value is possible only if some valid '
                     'arrangement produces it.\n'
@@ -179,9 +192,20 @@ class Devices:
                 held = {s[a][e] for s in self.sols}
                 allv = list(self.spec.attrs[a])
                 missing = [v for v in allv if v not in held]
-                if len(held) >= 2 and len(missing) == 1 and len(allv) >= 4:
+                # Requiring *exactly* one impossible value was the reason this
+                # device fired in only 5 of 60 blocks: a passage usually leaves
+                # either everything open or nothing. The question is just as
+                # sound -- and just as diagnostic -- when two values are
+                # impossible, so long as a key exists and three genuinely
+                # possible values can serve as distractors.
+                if len(held) >= 3 and missing:
                     key = missing[0]
-                    others = [v for v in allv if v != key][:3]
+                    # Distractors have to be values that DO occur. Taking "the
+                    # first three values other than the key" was fine only while
+                    # exactly one value was impossible; now that several can be,
+                    # that rule offers a second impossible value and the item has
+                    # two correct answers.
+                    others = sorted(held, key=str)[:3]
                     if len(others) < 3:
                         continue
                     return _mcq(
@@ -190,13 +214,13 @@ class Devices:
                         [self.spec.fmt(e, a, v) for v in others], pos,
                         'Key Concept: a value is impossible only when no valid '
                         'arrangement produces it.\n'
-                        'Step-by-Step Solution: %s takes %s across the %d '
-                        'arrangements; %s never occurs.\n'
+                        'Step-by-Step Solution: %s in the valid '
+                        'arrangements; no arrangement puts %s.\n'
                         'Exam Trap: calling a value impossible because it is '
                         'absent from the first arrangement you built.'
-                        % (e, _join_plain([str(self.spec.fmt(e, a, v))
-                                           for v in sorted(held, key=str)]),
-                           len(self.sols), self.spec.fmt(e, a, key)),
+                        % (_join_plain([self.spec.fact(e, a, v)
+                                        for v in sorted(held, key=str)]),
+                           self.spec.fmt(e, a, key)),
                         'Cross out only what no arrangement produces.',
                         'Treating "not in my arrangement" as "impossible".',
                         ['BOUND'])
@@ -245,8 +269,7 @@ class Devices:
             (det if len(fixed) == len(attrs) else loose).append(e)
         known = '; '.join(self._fixed_sentence(e) for e in det) or 'nobody'
         return _mcq(
-            'For how many of the %d %s is the %s completely determined?'
-            % (len(self.spec.entities), self.spec.noun, self._det_phrase(attrs)),
+            self._det_stem(attrs),
             str(len(det)),
             [str(v) for v in _spread_options(len(det), pos + 3,
                                                           cap=len(self.spec.entities))], pos,
@@ -308,14 +331,14 @@ class Devices:
                          for (w1, w2) in bads], pos,
                         'Key Concept: a pair is possible only if some complete '
                         'arrangement contains both halves at once.\n'
-                        'Step-by-Step Solution: %s %s and %s %s both hold in at '
+                        'Step-by-Step Solution: %s and %s both hold in at '
                         'least one of the %d valid arrangements; none of the '
                         'other three pairs occurs in any of them.\n'
                         'Exam Trap: checking the two halves separately. Each '
                         'half may be possible on its own while the combination '
                         'never occurs.'
-                        % (e1, self.spec.fmt(e1, a, v1), e2,
-                           self.spec.fmt(e2, a, v2), len(self.sols)),
+                        % (self.spec.fact(e1, a, v1), self.spec.fact(e2, a, v2),
+                           len(self.sols)),
                         'Look for one arrangement containing both halves.',
                         'Proving each half possible and assuming the pair is.',
                         ['BOUND'])
@@ -561,12 +584,11 @@ class Devices:
                     'Key Concept: the number of places a person can take is the '
                     'number of distinct values they hold across the valid '
                     'arrangements.\n'
-                    'Step-by-Step Solution: %s %s %s in the %d arrangements - '
+                    'Step-by-Step Solution: %s in the %d arrangements - '
                     'no more, no fewer.\n'
                     'Exam Trap: counting the values that appear in the passage '
                     'rather than the values the arrangements allow.'
-                    % (e, _be(self.spec, a),
-                       _join_plain([str(self.spec.fmt(e, a, v)) for v in held]),
+                    % (_join_plain([self.spec.fact(e, a, v) for v in held]),
                        len(self.sols)),
                     'Collect the distinct values, then count them.',
                     'Counting arrangements instead of distinct values.',

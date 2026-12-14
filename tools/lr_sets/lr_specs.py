@@ -125,7 +125,10 @@ def _floors(names, seed):
         ask={'floor': 'Which of the following floors can %s not be on?'},
         nouns={'floor': 'floor'},
         plurals={'floor': 'floors'},
-        be={'floor': 'be on'},
+        be={'floor': 'be'},
+        # d_placements renders this as "...can Hema be on?". A bare "be" left the
+        # question as "In how many of the floors can Hema be?", so the verb has to
+        # carry the preposition even though the formatter's value also does.
         option_verb={'floor': 'be on'},
     )
 
@@ -153,8 +156,8 @@ def _row(names, seed):
         noun='people',
         nouns={'seat': 'seat'},
         plurals={'seat': 'seats'},
-        be={'seat': 'be in'},
-        option_verb={'seat': 'be in'},
+        be={'seat': 'be'},
+        option_verb={'seat': 'be'},
         ask={'seat': 'Which of the following seats can %s not be in?'},
     )
 
@@ -182,8 +185,8 @@ def _circle(names, seed):
         noun='people',
         nouns={'seat': 'seat'},
         plurals={'seat': 'seats'},
-        be={'seat': 'be in'},
-        option_verb={'seat': 'be in'},
+        be={'seat': 'be'},
+        option_verb={'seat': 'be'},
         ask={'seat': 'Which of the following seats can %s not be in?'},
     )
 
@@ -212,7 +215,7 @@ def _schedule(names, seed):
         noun='patients',
         nouns={'day': 'day'},
         plurals={'day': 'days'},
-        be={'day': 'be seen on'},
+        be={'day': 'be seen'},
         option_verb={'day': 'be seen on'},
         ask={'day': 'Which of the following days can %s not be seen on?'},
     )
@@ -321,7 +324,9 @@ def _delivery(names, seed):
         plurals={'to': 'companies'},
         be={'to': 'be delivered to'},
         option_verb={'to': 'be delivered to'},
-        ask={'to': 'Which company can %s not have been delivered to?'},
+        # "Which company can M4 not have been delivered to?" splits the phrasal
+        # verb across its auxiliary; the natural form puts the negation last.
+        ask={'to': 'Which company was %s not delivered to?'},
     )
 
 
@@ -353,8 +358,8 @@ def _floors3(names, seed):
         noun='employees',
         nouns={'floor': 'floor', 'dept': 'department'},
         plurals={'floor': 'floors', 'dept': 'departments'},
-        be={'floor': 'work on', 'dept': 'be in'},
-        option_verb={'floor': 'work on', 'dept': 'be in'},
+        be={'floor': 'work', 'dept': 'be'},
+        option_verb={'floor': 'work', 'dept': 'be'},
         ask={'floor': 'Which of the following floors can %s not work on?',
              'dept': 'Which of the following departments can %s not belong to?'},
     )
@@ -386,7 +391,7 @@ def _two_attr(names, seed):
         noun='friends',
         nouns={'city': 'city', 'lang': 'language'},
         plurals={'city': 'cities', 'lang': 'languages'},
-        be={'city': 'be from', 'lang': 'speak'},
+        be={'city': 'is from', 'lang': 'speaks'},
         option_verb={'city': 'be from', 'lang': 'speak'},
         ask={'city': 'Which city can %s not be from?',
              'lang': 'Which language can %s not speak?'},
