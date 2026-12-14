@@ -67,14 +67,14 @@ computed from the eight Indore papers in this bank.
 on one grid — a mean, a median, and a count — and this paper does the same:
 five retail outlets, the mean, the median, and *how many were strictly above the
 mean*. The third question is the one worth the mark: one of the five outlets
-sits exactly on the mean, and "strictly" is the difference between 1 and 2. That
+sits exactly on the mean, and "strictly" is the difference between 2 and 3. That
 is the boundary construction the analysis names as the commonest way the paper
 separates candidates, used once here rather than as the paper's whole theme.
 
 **The caselet is a rate table.** `indore-exam-14`'s five-question caselet is
-four water-treatment plants with capacity, output, power and staff. Three of the
-five questions turn on the same distinction — a pooled rate is not the average of
-four rates — and the distractor 77.5% is what a candidate gets by averaging the
+four water-treatment plants with capacity, output, power and staff. One of the
+five questions turns on the distinction between a pooled rate and the average of
+four rates, and the distractor 77.5% is what a candidate gets by averaging the
 four utilisation percentages instead of dividing the pooled totals. It is on the
 sheet because it is the mistake the item exists to catch, not because it is
 plausible arithmetic.
@@ -174,3 +174,20 @@ The bank moved from 35 full-length papers and 8,262 questions to **36 and
 image.py` draws the card from it, and `tools/check_site_claims.py` fails CI if a
 published page disagrees. The README's audit block is the one figure written by
 hand and it was updated in this change.
+
+## 8. Post-publication content review
+
+A further item-by-item review corrected explanations and traps that the original
+key checks could not validate. In particular, the 13–14–15 triangle is acute
+and its scaled area is 336; the replacement-age trap no longer names the correct
+answer as a mistake; and the tea-and-coffee count has four non-negative options.
+Other corrections cover the printed-row values, the strict-inequality shortcut,
+several worked distractor calculations, and the caselet capacity comparison.
+The special-pleading item now explicitly describes a double standard, and the
+economics completion explicitly supplies evidence for its measurement claim.
+The verbal cueing mean is 1.04, with one item over 1.35. Its remaining long
+option is a natural idiom, rather than a reason to pad the other idioms.
+
+`tools/verify_mock12.py` now includes targeted regression checks for these
+specific faults, in addition to its key and structure checks. Such checks do not
+replace editorial review of the wording and explanations.

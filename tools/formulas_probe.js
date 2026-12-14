@@ -205,78 +205,29 @@ async function run() {
     const dlg = d.getElementById('formula-dialog');
     const body = d.getElementById('formula-body');
     check('the Learn QA row opens the key for a signed-in student', dlg.open === true);
-    check('every area is offered', d.querySelectorAll('.fx-area').length === 5, d.querySelectorAll('.fx-area').length);
-    check('every topic is rendered, not just the picker',
-      d.querySelectorAll('.fx-card').length >= allTopics.length, d.querySelectorAll('.fx-card').length);
-    check('the subtitle states the size of the bank',
-      /\d+ formulas/.test(d.getElementById('formula-subtitle').textContent),
-      d.getElementById('formula-subtitle').textContent);
-
-    /* The landing screen. It is the first thing a student meets, so the things
-       that make it worth reading are asserted rather than trusted: the real
-       totals, an area card that says what is inside it, and a tally that
-       matches the data. A card that advertises a count the sheet does not hold
-       is the same fault as a wrong formula. */
     const SHEET = w.ORBIT_FORMULAS.data;
-    const hero = body.querySelector('.fx-hero');
-    check('the landing opens on a hero, not only a grid', !!hero);
-    const heroNums = hero ? [...hero.querySelectorAll('.fx-hero-num')].map(n => n.textContent.trim()) : [];
-    check('the hero states the size of the bank up front',
-      heroNums.length === 3 && heroNums[0] === String(formulaCount), heroNums);
-    check('the hero counts the topics and areas too',
-      heroNums[1] === String(allTopics.length) && heroNums[2] === String(SHEET.areas.length), heroNums);
-    check('the hero says how to read a line',
-      !!hero && /worked example/i.test(hero.textContent));
-
-    const cards = [...d.querySelectorAll('.fx-agrid .fx-area')];
-    check('each area card states its own formula count',
-      cards.every((card, i) => {
-        const n = card.querySelector('.fx-area-count');
-        const want = SHEET.areas[i].topics.reduce((n2, t2) => n2 + t2.formulas.length, 0);
-        return !!n && n.textContent.trim() === String(want);
-      }),
-      cards.map(c => (c.querySelector('.fx-area-count') || {}).textContent));
-    // Counts that add up are the point of a count; a card plus a stray topic
-    // would silently pass a per-card check and still mislead.
-    check('the area counts add up to the whole bank',
-      cards.reduce((n, c) => n + Number((c.querySelector('.fx-area-count') || {}).textContent || 0), 0) === formulaCount);
-    check('each area card names what is inside it',
-      cards.every((card, i) => {
-        const tags = [...card.querySelectorAll('.fx-area-tag:not(.fx-area-more)')].map(t => t.textContent.trim());
-        return tags.length >= 1 && tags.every(n => SHEET.areas[i].topics.some(t2 => t2.name === n));
-      }),
-      cards.map(c => [...c.querySelectorAll('.fx-area-tag')].map(t => t.textContent)));
-    check('a card does not hide how many topics it is missing',
-      cards.every((card, i) => {
-        const more = card.querySelector('.fx-area-more');
-        const shown = card.querySelectorAll('.fx-area-tag:not(.fx-area-more)').length;
-        const left = SHEET.areas[i].topics.length - shown;
-        return left <= 0 ? !more : !!more && more.textContent.trim() === '+' + left;
-      }),
-      cards.map(c => (c.querySelector('.fx-area-more') || {}).textContent));
-    check('each card offers a way in, named after its area',
-      cards.every((card, i) => {
-        const go = card.querySelector('.fx-area-go');
-        return !!go && go.textContent.indexOf(SHEET.areas[i].name) !== -1;
-      }));
-
-    // The cards must lead somewhere, not just look inviting.
-    check('pressing an area card opens that area', (() => {
-      const before = w.location.hash;
-      cards[2].dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-      return w.location.hash.indexOf('Geometry') !== -1 && before !== w.location.hash;
-    })(), w.location.hash);
-    w.ORBIT_FORMULAS.state.area = null;
-    w.ORBIT_FORMULAS.state.topic = null;
-    const home = d.querySelector('.fx-home');
-    if (home) home.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-
-    // A topic from the strip: the sheet must filter to that one card.
-    const chip = [...d.querySelectorAll('.fx-areatab')].find(b => b.textContent === 'Arithmetic');
-    chip.click();
-    await sleep(80);
-    const topicChip = [...d.querySelectorAll('.fx-topicchip')].find(b => /^Percentages/.test(b.textContent));
-    check('a topic chip exists for Percentages', !!topicChip);
+    const cards = [...d.querySelectorAll('.fx-area-tile')];
+    check('landing offers five areas in Practice order',
+      cards.length === 5 && cards.every((card, i) => card.querySelector('.fx-tile-name').textContent === SHEET.areas[i].name));
+    check('landing does not render hundreds of formula rows', d.querySelectorAll('.fx-formula').length === 0);
+    check('the subtitle states the size of the bank',
+      /\d+ formulas/.test(d.getElementById('formula-subtitle').textContent));
+    check('area cards show accurate topic and formula counts', cards.every((card, i) => {
+      const area = SHEET.areas[i];
+      const count = area.topics.reduce((n, t) => n + t.formulas.length, 0);
+      return card.querySelector('.fx-tile-count').textContent === area.topics.length + ' topics'
+        && card.querySelector('.fx-tile-meta').textContent === count + ' formulas';
+    }));
+    cards[2].click();
+    check('area card opens the selected area', /Geometry/.test(w.location.hash));
+    check('area view shows the right topic cards only',
+      d.querySelectorAll('.fx-topic-tile').length === SHEET.areas[2].topics.length &&
+      d.querySelectorAll('.fx-formula').length === 0);
+    d.querySelector('.fx-home').click();
+    check('all areas returns to the picker', d.querySelectorAll('.fx-area-tile').length === 5);
+    [...d.querySelectorAll('.fx-area-tile')].find(c => /Arithmetic/.test(c.textContent)).click();
+    const topicChip = [...d.querySelectorAll('.fx-topic-tile')].find(b => /^Percentages/.test(b.textContent));
+    check('a topic card exists for Percentages', !!topicChip);
     topicChip.click();
     await sleep(80);
     check('choosing a topic shows that topic only', d.querySelectorAll('.fx-card').length === 1, d.querySelectorAll('.fx-card').length);
@@ -319,13 +270,19 @@ async function run() {
     if (tutorStub && originalOpen) tutorStub.open = originalOpen;
 
     // Search across every topic.
-    const search = d.getElementById('fx-search');
+    let search = d.getElementById('fx-search');
     check('the sheet has a search box', !!search);
+    search.focus();
+    search.value = 'all';
+    search.dispatchEvent(new w.Event('input', { bubbles: true }));
+    search = d.getElementById('fx-search');
+    check('typing keeps search focused after results render', d.activeElement === search);
     search.value = 'alligation';
     search.dispatchEvent(new w.Event('input', { bubbles: true }));
     await sleep(100);
     check('search finds formulas by name', d.querySelectorAll('.fx-card').length >= 1, d.querySelectorAll('.fx-card').length);
     check('search says where the hits came from', /mention/.test((d.querySelector('.fx-search-summary') || {}).textContent || ''));
+    search = d.getElementById('fx-search');
     search.value = '';
     search.dispatchEvent(new w.Event('input', { bubbles: true }));
     await sleep(80);
@@ -393,20 +350,22 @@ async function run() {
     const cells = d.querySelectorAll('#formula-body .fx-mem-cell');
     check('a memorisation list is laid out as cells', cells.length >= 8, cells.length);
 
-    /* And the area view shows one topic open, not all 161 formulas at once. */
+    /* An area is a navigable topic grid, not a pre-expanded wall of formulas. */
     w.ORBIT_FORMULAS.open({ area: 'Arithmetic' });
-    await sleep(250);
-    const cardsAll = [...d.querySelectorAll('#formula-body .fx-card')];
-    const folded = cardsAll.filter(c => c.classList.contains('is-folded'));
-    const openOnes = cardsAll.filter(c => !c.classList.contains('is-folded'));
-    check('the area view folds its topics instead of stacking them',
-      cardsAll.length >= 5 && openOnes.length === 1 && folded.length === cardsAll.length - 1,
-      { topics: cardsAll.length, open: openOnes.length, folded: folded.length });
-    /* Only one topic's rows are reachable at a time. */
-    const visibleRows = openOnes.reduce((n, c) => n + c.querySelectorAll('.fx-formula').length, 0);
-    const allRows = cardsAll.reduce((n, c) => n + c.querySelectorAll('.fx-formula').length, 0);
-    check('opening the area no longer renders every formula at once',
-      visibleRows < allRows, { visibleRows, allRows });
+    await sleep(100);
+    check('the area view offers the correct topic cards',
+      d.querySelectorAll('#formula-body .fx-topic-tile').length === SHEET.areas[0].topics.length);
+    check('the area view does not pre-render formula rows',
+      d.querySelectorAll('#formula-body .fx-formula').length === 0);
+    [...d.querySelectorAll('.fx-topic-tile')].find(b => /^Percentages/.test(b.textContent)).click();
+    check('a topic can return to its area from the top',
+      [...d.querySelectorAll('.fx-breadcrumb button')].some(b => /Arithmetic topics/.test(b.textContent)));
+    w.ORBIT_FORMULAS.close();
+    w.ORBIT_FORMULAS.open();
+    check('reopening Learn starts at the area picker', d.querySelectorAll('.fx-area-tile').length === 5);
+    check('the last topic is offered as an optional shortcut', /Percentages/.test((d.querySelector('.fx-resume') || {}).textContent || ''));
+    d.querySelector('.fx-resume').click();
+    check('the shortcut restores the last topic', /Percentages/.test((d.querySelector('.fx-card-title') || {}).textContent || ''));
     check('the fraction bar is a real fraction, not a slash',
       !!d.querySelector('#formula-body .katex .frac-line') || /\\frac|frac/.test(d.getElementById('formula-body').innerHTML));
     // KaTeX's own output contains no backslash-commands, so any that survive in

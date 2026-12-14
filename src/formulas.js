@@ -2,11 +2,11 @@
  *
  * A student opening this wants one thing: the formulas for the topic they are
  * about to practise, in the order the site already uses. So the whole view is
- * three columns — area, topic, formulas — and every state is a URL hash, which
+ * three steps — area, topic, formulas — and every state is a URL hash, which
  * means a link to "Percentages" can be pasted into a chat and still work.
  *
- * One way in: QA inside the Learn card, which opens the key on the last topic
- * read (remembered on this device). Learn is where a student goes to make a
+ * One way in: QA inside the Learn card, which opens the area picker and offers
+ * the last-read topic as a shortcut. Learn is where a student goes to make a
  * concept click, and a formula key is a study reference, so it belongs there
  * rather than in the Practice shelf, which is for sitting questions.
  *
@@ -214,121 +214,57 @@
     return wrap;
   }
 
-  /* --------------------------------------------------------------- pickers
-     The landing screen is the one place a student meets the whole shelf at
-     once, so it opens with the size of the thing rather than a list: 799
-     formulas is the promise, and a dead grid of five identical cards is not a
-     reason to start reading. The hero states what the sheet is for, the three
-     numbers say how much of it there is, and each area card shows a couple of
-     the names inside it — because "Percentages, Profit & Loss, SI & CI" tells
-     a student whether this is the right area far faster than a blurb does. */
+  /* Browse the same way as the Practice shelf: first an area, then a topic.
+     The formulas and tutor controls are only rendered after a topic is chosen. */
   function renderAreas(box) {
-    const t = totals();
-    const hero = el('div', 'fx-hero');
+    const intro = el('div', 'fx-picker-heading');
+    intro.append(el('h3', '', 'Choose an area'));
+    intro.append(el('p', '', 'Pick an area, then a topic to see its formulas and examples.'));
+    box.append(intro);
 
-    const heroTop = el('div', 'fx-hero-top');
-    const badge = el('span', 'fx-hero-badge');
-    badge.append(icon('formula'));
-    badge.append(el('span', '', 'Revision-ready'));
-    heroTop.append(badge);
-    heroTop.append(el('span', 'fx-hero-sync', 'Same order as Practice'));
-    hero.append(heroTop);
-
-    hero.append(el('h3', 'fx-hero-title',
-      'Every formula you will be asked for, and none you will not.'));
-
-    const stats = el('div', 'fx-hero-stats');
-    [[t.formulas, 'formulas'], [t.topics, 'topics'], [t.areas, 'areas']]
-      .forEach(([n, label]) => {
-        const cell = el('div', 'fx-hero-stat');
-        cell.append(el('span', 'fx-hero-num', String(n)));
-        cell.append(el('span', 'fx-hero-label', label));
-        stats.append(cell);
+    const last = recall();
+    const lastArea = last && areaOf(last.area);
+    const lastTopic = lastArea && topicOf(lastArea, last.topic);
+    if (lastTopic) {
+      const resume = el('button', 'fx-resume', 'Continue: ' + lastArea.name + ' / ' + lastTopic.name + ' →');
+      resume.type = 'button';
+      resume.addEventListener('click', () => {
+        state.area = lastArea.key; state.topic = lastTopic.key; render(); scrollTop();
       });
-    hero.append(stats);
-
-    hero.append(el('p', 'fx-hero-note',
-      'Each line carries the formula, the wording that gives it away in a '
-      + 'question, and one worked example with real numbers.'));
-    box.append(hero);
-
-    const all = el('div', 'fx-allhead');
-    all.append(el('span', 'fx-allhead-title', 'Pick an area'));
-    all.append(el('span', 'fx-allhead-sub', 'or search from the box above'));
-    box.append(all);
+      box.append(resume);
+    }
 
     const grid = el('div', 'fx-agrid');
-    DATA.areas.forEach((area, i) => {
-      const formulas = area.topics.reduce((n, t2) => n + t2.formulas.length, 0);
-      const card = el('button', 'fx-area fx-area-' + (i % 5));
+    DATA.areas.forEach(area => {
+      const count = area.topics.reduce((n, t) => n + t.formulas.length, 0);
+      const card = el('button', 'fx-area-tile');
       card.type = 'button';
-      card.style.setProperty('--fx-i', String(i));
-
-      const top = el('div', 'fx-area-top');
-      top.append(el('span', 'fx-area-index', String(i + 1).padStart(2, '0')));
-      // The tally is one unit, so the number never drifts away from its label.
-      const tally = el('span', 'fx-area-tally');
-      tally.append(el('span', 'fx-area-count', formulas + ''));
-      tally.append(el('span', 'fx-area-unit', 'formulas'));
-      top.append(tally);
-      card.append(top);
-
-      card.append(el('span', 'fx-area-name', area.name));
-      card.append(el('span', 'fx-area-blurb', area.blurb));
-
-      // A taste of the contents, which is what a student actually scans for.
-      const tags = el('span', 'fx-area-tags');
-      area.topics.slice(0, 3).forEach(topic => {
-        tags.append(el('span', 'fx-area-tag', topic.name));
-      });
-      if (area.topics.length > 3) {
-        tags.append(el('span', 'fx-area-tag fx-area-more',
-          '+' + (area.topics.length - 3)));
-      }
-      card.append(tags);
-
-      const go = el('span', 'fx-area-go', 'Open ' + area.name);
-      go.append(icon('arrow'));
-      card.append(go);
+      card.append(el('span', 'fx-tile-name', area.name));
+      card.append(el('strong', 'fx-tile-count', area.topics.length + ' topics'));
+      card.append(el('span', 'fx-tile-meta', count + ' formulas'));
+      card.append(el('span', 'fx-tile-go', 'View topics →'));
       card.addEventListener('click', () => { state.area = area.key; state.topic = null; render(); scrollTop(); });
       grid.append(card);
     });
     box.append(grid);
   }
 
-  /* The topic strip. Present in every view so changing topic is always one
-     press, and the area tabs above it change area without a back-track. */
-  function renderNav(box) {
-    const nav = el('div', 'fx-nav');
-
-    const areaRow = el('div', 'fx-areatabs');
-    areaRow.append(el('span', 'fx-tab-label', 'Area'));
-    DATA.areas.forEach(area => {
-      const b = el('button', 'fx-areatab' + (state.area === area.key ? ' active' : ''), area.name);
-      b.type = 'button';
-      b.addEventListener('click', () => { state.area = area.key; state.topic = null; render(); });
-      areaRow.append(b);
+  function renderTopics(box, area) {
+    const heading = el('div', 'fx-picker-heading');
+    heading.append(el('h3', '', area.name));
+    heading.append(el('p', '', 'Choose a topic to see its formulas, examples and explanations.'));
+    box.append(heading);
+    const grid = el('div', 'fx-topic-grid');
+    area.topics.forEach(topic => {
+      const card = el('button', 'fx-topic-tile');
+      card.type = 'button';
+      card.append(el('span', 'fx-tile-name', topic.name));
+      card.append(el('span', 'fx-tile-meta', topic.formulas.length + ' formulas'));
+      card.append(el('span', 'fx-tile-go', 'View formulas →'));
+      card.addEventListener('click', () => { state.topic = topic.key; render(); scrollTop(); });
+      grid.append(card);
     });
-    nav.append(areaRow);
-
-    const area = areaOf(state.area);
-    if (area) {
-      const topicRow = el('div', 'fx-topictabs');
-      topicRow.append(el('span', 'fx-tab-label', 'Topic'));
-      const all = el('button', 'fx-topicchip' + (state.topic ? '' : ' active'), 'All');
-      all.type = 'button';
-      all.addEventListener('click', () => { state.topic = null; render(); });
-      topicRow.append(all);
-      area.topics.forEach(topic => {
-        const b = el('button', 'fx-topicchip' + (state.topic === topic.key ? ' active' : ''),
-          topic.name + ' (' + topic.formulas.length + ')');
-        b.type = 'button';
-        b.addEventListener('click', () => { state.topic = topic.key; render(); });
-        topicRow.append(b);
-      });
-      nav.append(topicRow);
-    }
-    box.append(nav);
+    box.append(grid);
   }
 
   /* ------------------------------------------------------------- the sheet
@@ -378,7 +314,7 @@
     return { label: m[1].replace(/:$/, ''), cells };
   }
 
-  function formulaRow(item, index) {
+  function formulaRow(item, index, areaKey, topicKey) {
     const row = el('li', 'fx-formula');
 
     const num = el('span', 'fx-formula-num', String(index + 1).padStart(2, '0'));
@@ -423,7 +359,7 @@
     ask.title = 'Ask the tutor about this formula';
     ask.setAttribute('aria-label', 'Ask the tutor to explain this formula');
     ask.append(icon('spark'));
-    ask.addEventListener('click', () => askAboutFormula(item, state.area, state.topic));
+    ask.addEventListener('click', () => askAboutFormula(item, areaKey, topicKey));
     row.append(ask);
 
     return row;
@@ -483,7 +419,7 @@
     card.append(practise);
 
     const list = el('ol', 'fx-formulas');
-    topic.formulas.forEach((f, i) => list.append(formulaRow(f, i)));
+    topic.formulas.forEach((f, i) => list.append(formulaRow(f, i, area.key, topic.key)));
     card.append(list);
 
     if (opts && opts.compact) {
@@ -527,12 +463,11 @@
     const q = state.query.trim().toLowerCase();
     const hits = [];
     DATA.areas.forEach(area => area.topics.forEach(topic => {
-      if (matches(topic, q)) hits.push({ area, topic });
+      if (matches(topic, q) || area.name.toLowerCase().includes(q)) hits.push({ area, topic });
     }));
     const summary = el('p', 'fx-search-summary',
       hits.length
-        ? hits.reduce((n, h) => n + h.topic.formulas.length, 0) + ' formulas in ' + hits.length
-          + (hits.length === 1 ? ' topic' : ' topics') + ' mention “' + state.query.trim() + '”'
+        ? hits.length + (hits.length === 1 ? ' topic mentions “' : ' topics mention “') + state.query.trim() + '”'
         : 'Nothing matches “' + state.query.trim() + '”. Try a shorter word, or the topic name.');
     box.append(summary);
 
@@ -540,10 +475,12 @@
       const q2 = state.query.trim().toLowerCase();
       // Only the rows that matched, so a hit is not buried in an unrelated list.
       const shown = topic.formulas.filter(f => [f.f, f.w, f.ex].join(' ').toLowerCase().indexOf(q2) !== -1);
+      // A topic or area name can match even when no individual row mentions it.
+      const source = shown.length ? shown : topic.formulas;
       const card = el('section', 'fx-card');
       const head = el('div', 'fx-card-head');
       const left = el('div', '');
-      left.append(el('p', 'fx-card-eyebrow', area.name + ' / ' + shown.length + ' of ' + topic.formulas.length));
+      left.append(el('p', 'fx-card-eyebrow', area.name + ' / ' + source.length + ' of ' + topic.formulas.length + ' formulas'));
       left.append(el('h3', 'fx-card-title', topic.name));
       head.append(left);
 
@@ -563,8 +500,7 @@
       card.append(head);
 
       const list = el('ol', 'fx-formulas');
-      const source = shown.length ? shown : topic.formulas;
-      source.forEach((f, i) => list.append(formulaRow(f, i)));
+      source.forEach((f, i) => list.append(formulaRow(f, i, area.key, topic.key)));
       card.append(list);
       box.append(card);
     });
@@ -584,6 +520,7 @@
     // Every move inside the sheet is a place, so the URL is updated on each
     // render rather than only when the panel opens.
     setHash();
+    if (state.area) remember();
 
     const t = totals();
     $('#formula-subtitle').textContent = t.formulas + ' formulas · ' + t.topics
@@ -596,19 +533,35 @@
     search.placeholder = 'Find a formula — alligation, Heron, derangement…';
     search.setAttribute('aria-label', 'Search every formula');
     search.value = state.query;
-    search.addEventListener('input', () => { state.query = search.value; render(); });
+    search.addEventListener('input', () => {
+      const position = search.selectionStart;
+      state.query = search.value;
+      render();
+      const replacement = $('#fx-search');
+      if (replacement) {
+        replacement.focus({ preventScroll: true });
+        if (position !== null) replacement.setSelectionRange(position, position);
+      }
+    });
     tool.append(search);
 
     const area = areaOf(state.area);
-    if (area) {
-      const home = el('button', 'fx-home', 'All areas');
-      home.type = 'button';
-      home.addEventListener('click', () => { state.area = null; state.topic = null; render(); });
-      tool.append(home);
-    }
     container.append(tool);
-
-    renderNav(container);
+    if (area && !state.query.trim()) {
+      const crumbs = el('nav', 'fx-breadcrumb');
+      crumbs.setAttribute('aria-label', 'Formula navigation');
+      const home = el('button', 'fx-home', '← All areas');
+      home.type = 'button';
+      home.addEventListener('click', () => { state.area = null; state.topic = null; render(); scrollTop(); });
+      crumbs.append(home);
+      if (state.topic) {
+        const topics = el('button', 'fx-home', '← ' + area.name + ' topics');
+        topics.type = 'button';
+        topics.addEventListener('click', () => { state.topic = null; render(); scrollTop(); });
+        crumbs.append(topics);
+      }
+      container.append(crumbs);
+    }
 
     if (state.query.trim()) {
       renderSearchResults(container);
@@ -617,11 +570,6 @@
 
     if (!area) {
       renderAreas(container);
-      // With no area chosen, every topic is listed anyway — the sheet is meant
-      // to be read straight through before a paper, not only searched.
-      DATA.areas.forEach(a => a.topics.forEach(topic => {
-        container.append(topicCard(a, topic, { compact: false }));
-      }));
       return;
     }
 
@@ -646,25 +594,7 @@
       }
     }
 
-    /* One topic at a time, not the whole area at once.
-       "All" used to stack every card: Geometry opened as 191 formulas in one
-       uninterrupted scroll, which is the crowd this sheet is supposed to
-       avoid. Each topic is now a section with its list folded away; the first
-       is open so the page is never blank, and opening one leaves the others
-       as titles a student can jump to. The chip row above still opens a single
-       topic directly for anyone who knows which one they want. */
-    area.topics.forEach((topic, i) => {
-      container.append(topicSection(area, topic, i === 0));
-    });
-  }
-
-  /* A topic card that can be folded shut. Its heading is a button, so the
-     whole title is the control and the caret says which way it will go. */
-  function topicSection(area, topic, openByDefault) {
-    const wrap = el('div', 'fx-section');
-    const card = topicCard(area, topic, { compact: false, folded: !openByDefault });
-    wrap.append(card);
-    return wrap;
+    renderTopics(container, area);
   }
 
   function scrollTop() {
@@ -746,13 +676,15 @@
     const d = dialog();
     if (!d) return;
 
-    // A specific topic wins; otherwise the last one read; otherwise the top.
+    // Generic Learn opens the area picker. Explicit links still open directly;
+    // the landing offers the last topic as an optional Continue shortcut.
     if (options.area && areaOf(options.area)) {
       state.area = options.area;
-      state.topic = topicOf(areaOf(options.area), options.topic) ? options.topic : null;
-    } else if (!state.area) {
-      const last = recall();
-      if (last) { state.area = last.area; state.topic = last.topic; }
+      const topic = topicOf(areaOf(options.area), options.topic);
+      state.topic = topic ? topic.key : null;
+    } else {
+      state.area = null;
+      state.topic = null;
     }
 
     state.query = '';

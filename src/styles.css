@@ -6706,3 +6706,68 @@ html.low-power .daily-disc,
 html.low-power .ask-orbits {
   animation: none !important;
 }
+
+/* Question timing is distinct from the overall exam countdown. */
+.mx-question-timer { color: #4338ca; font-weight: 700; white-space: nowrap; }
+.mx-rev-time { margin: 0; padding: 0.55rem 0.8rem; border-radius: 0.5rem;
+  background: #eef2ff; color: #3730a3; font-size: 0.85rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; }
+@media (max-width: 62.5rem) {
+  .mock-dialog.exam-mode .mx-status-strip .mx-spent-timer { display: none; }
+}
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-timer { display: none; }
+
+.mx-an-time-note { margin: 0.45rem 0 0; font-size: 0.8rem; color: #475569; }
+
+/* Learn: browse areas and topics with the same compact cards as Practice. */
+.fx-picker-heading { margin: 0.4rem 0 0.9rem; }
+.fx-picker-heading h3 { color: #1e3a2f; font-size: 1rem; line-height: 1.35; margin: 0; }
+.fx-picker-heading p { color: #64748b; font-size: 0.78rem; line-height: 1.5; margin: 0.25rem 0 0; }
+.fx-agrid, .fx-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+.fx-area-tile, .fx-topic-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1rem;
+  text-align: left;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.fx-area-tile:hover, .fx-topic-tile:hover,
+.fx-area-tile:focus-visible, .fx-topic-tile:focus-visible {
+  border-color: #1e3a2f;
+  box-shadow: 0 0.5rem 1.5rem rgba(30, 58, 47, 0.12);
+  outline: 2px solid transparent;
+  transform: translateY(-1px);
+}
+.fx-tile-name { color: #0f172a; font-size: 1rem; line-height: 1.3; font-weight: 800; overflow-wrap: anywhere; }
+.fx-tile-count { color: #1e3a2f; font-size: 0.85rem; }
+.fx-tile-meta { color: #64748b; font-size: 0.75rem; }
+.fx-tile-go { color: #2563eb; font-size: 0.75rem; font-weight: 700; margin-top: auto; padding-top: 0.3rem; }
+.fx-breadcrumb { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0 0 1rem; }
+.fx-resume { display: block; max-width: 100%; margin: 0 0 1rem; padding: 0.55rem 0.75rem;
+  border: 1px solid #d3dfc5; border-radius: 0.5rem; background: #eef4e7; color: #285940;
+  font: inherit; font-size: 0.75rem; font-weight: 700; text-align: left; cursor: pointer; }
+/* In a column flex layout, the desktop 18rem flex-basis becomes a height and
+   leaves a huge empty gap before the topic actions. */
+@media (max-width: 42.5rem) {
+  .formula-dialog { width: calc(100% - 1rem); }
+  .formula-dialog .fx-card-toggle { flex: 0 0 auto; width: 100%; }
+  .fx-agrid, .fx-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .fx-area-tile, .fx-topic-tile { padding: 0.8rem; }
+  .fx-tile-name { font-size: 0.9rem; }
+}
+@media (max-width: 20rem) {
+  .fx-agrid, .fx-topic-grid { grid-template-columns: minmax(0, 1fr); }
+}
