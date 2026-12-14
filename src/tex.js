@@ -54,6 +54,12 @@
        is a common one, and an unconverted ⌈ would fall out of the maths face. */
     '⌈': '\\lceil ', '⌉': '\\rceil ', '⌊': '\\lfloor ', '⌋': '\\rfloor ',
     '∴': ' \\therefore ', '∵': ' \\because ',
+    /* A prime is a mark on the preceding symbol, not a character: P(E′) has to
+       be P(E)' or KaTeX leaves the raw U+2032 pinned to whatever font it finds,
+       and A′ as A'. The em dash is prose punctuation that now lands inside
+       \text{}, where an undeclared symbol is dropped from the line. */
+    '′': "^{\\prime}", '″': "^{\\prime\\prime}",
+    '—': '\\text{---}', '–': '--',
   };
 
   /* Split a string on a top-level separator, ignoring anything inside brackets.
@@ -225,8 +231,14 @@
      slash is converted, so "rate R/2, periods 2T" is left alone rather than
      swallowed into a fraction with half a sentence in the denominator. Brackets
      count as one token, which is what makes ab/(a + b) work. */
-  const LEFT_TOKEN = /(\([^()]*\)|[A-Za-z0-9.]+(?:\^\{[^}]*\}|_\{[^}]*\}|\^[0-9]|_[A-Za-z0-9])*)$/;
-  const RIGHT_TOKEN = /^(\([^()]*\)|[A-Za-z0-9.]+(?:\^\{[^}]*\}|_\{[^}]*\}|\^[0-9]|_[A-Za-z0-9])*)/;
+  /* An operand of a slash. `\text{...}` counts as one: the prose pass runs
+     before this one, so "((New − Old)/Old)" arrives with its words already
+     wrapped, and a token rule that did not accept a text group would stop
+     drawing the fraction — which is exactly what happened when the prose pass
+     was widened. */
+  const OPERAND = String.raw`(?:\\text{[^{}]+}|\([^()]*\)|[A-Za-z0-9.]+(?:\^\{[^}]*\}|_\{[^}]*\}|\^[0-9]|_[A-Za-z0-9])*)`;
+  const LEFT_TOKEN = new RegExp('(' + OPERAND + ')$');
+  const RIGHT_TOKEN = new RegExp('^(' + OPERAND + ')');
 
   function fractions(text) {
     let out = text;
@@ -282,16 +294,42 @@
   ];
 
   /* Everything the bank can carry that is really a sentence rather than an
-     expression. Those are set as \text so they stay readable. */
+     expression. Those are set as \text so they stay readable.
+
+     TeX discards a literal space in maths mode, so ANY run of two or more plain
+     words left outside \text{} is printed glued together. This used to protect
+     runs of three words or more, which let the short ones through: "Increase by
+     r% ⇒ multiply by …" was rendered "Increasebyr%⇒multiplyby", and 273 of the
+     799 formula lines in the bank lost their spacing that way. Two words are
+     enough to be damaged, so two is the threshold.
+
+     The word "times" inside \times is the reason this cannot be a plain regex
+     over the finished TeX: it would wrap the command itself. Commands and
+     already-set \text groups are lifted out before the prose pass and put back
+     afterwards, so only real prose is touched. */
   function sentences(text) {
-    // Any run of three or more plain words between operators is prose.
-    return text.replace(/([A-Za-z][A-Za-z'’]+(?:\s+[A-Za-z][A-Za-z'’]+){2,})/g, (m) => {
-      const words = m.split(/\s+/);
-      const maths = words.filter(w => KEEP.indexOf(w) === -1 && w.length > 2);
-      // Three or more ordinary words in a row: it is prose, set it upright.
-      const allKeep = words.every(w => KEEP.indexOf(w) !== -1 || w.length <= 2);
-      return (maths.length >= 3 || (allKeep && words.length >= 2)) ? '\\text{' + m + '}' : m;
-    });
+    const saved = [];
+    const stash = (m) => {
+      saved.push(m);
+      return '\u0001' + (saved.length - 1) + '\u0001';
+    };
+    // Existing \text{} groups first, so their contents are not re-wrapped.
+    let work = text.replace(/\\text\{[^{}]*\}/g, stash);
+    // Then every other command, by name.
+    work = work.replace(/\\[A-Za-z]+/g, stash);
+    /* Words are prose even on their own, because a single word left in maths
+       mode loses the space in front of it: "Price × Consumption" printed as
+       "Price×Consumption", and "(New − Old)/Old" as "(New−Old)/Old". A single
+       letter is a variable and belongs in maths italics (r, n, x, a), so the
+       rule protects runs of two or more letters — which is also what keeps
+       "y" and "d" in a coordinate formula set as variables. */
+    work = work.replace(/([A-Za-z][A-Za-z'’]+(?:\s+[A-Za-z][A-Za-z'’]+)*)/g,
+      (m) => '\\text{' + m + '}');
+    /* A digit may sit inside a word ("log_a", "x2") but must not be swallowed
+       by the run above; \text{} of a digit is read as the digit in prose type,
+       which is what a student expects in "Population after n years". */
+    // Put the commands and text groups back.
+    return work.replace(/\u0001(\d+)\u0001/g, (m, i) => saved[Number(i)]);
   }
 
   /* Is this line an expression or a sentence? A line carrying more than three

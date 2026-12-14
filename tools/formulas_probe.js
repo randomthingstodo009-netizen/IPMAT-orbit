@@ -313,6 +313,41 @@ async function run() {
     await sleep(200);
     const texCount = d.querySelectorAll('#formula-body .katex').length;
     check('formulas are typeset by KaTeX, not shown as ASCII', texCount >= 10, texCount);
+    /* A third of the bank packs two or more statements into one line. Setting
+       them as one paragraph of maths is what made the sheet read as a wall, so
+       each statement gets its own line. Percentages entry 7 is the case that
+       shows it: "Increase by r% ... Decrease by r% ..." was one run-on line. */
+    w.ORBIT_FORMULAS.open({ area: 'Arithmetic', topic: 'Percentages' });
+    await sleep(200);
+    const rowsP = [...d.querySelectorAll('#formula-body .fx-formula')];
+    const multi = rowsP.filter(r => r.querySelectorAll('.fx-formula-f').length > 1);
+    check('a two-statement entry gets two lines', multi.length >= 1, multi.length);
+    /* Target the entry by its text rather than by position: the first split row
+       in the list is the fraction-conversion one, and asserting on position
+       would make this check about row order. */
+    const incdec = rowsP.find(r => /Increase/.test(r.textContent));
+    const split = incdec ? [...incdec.querySelectorAll('.fx-formula-f')].map(p => p.textContent.trim()) : [];
+    check('the split does not drop the second statement',
+      split.length === 2 && /Increase/.test(split[0]) && /Decrease/.test(split[1]), split);
+
+    /* A memorisation list is a grid of cells, not a comma-spliced sentence. */
+    const cells = d.querySelectorAll('#formula-body .fx-mem-cell');
+    check('a memorisation list is laid out as cells', cells.length >= 8, cells.length);
+
+    /* And the area view shows one topic open, not all 161 formulas at once. */
+    w.ORBIT_FORMULAS.open({ area: 'Arithmetic' });
+    await sleep(250);
+    const cardsAll = [...d.querySelectorAll('#formula-body .fx-card')];
+    const folded = cardsAll.filter(c => c.classList.contains('is-folded'));
+    const openOnes = cardsAll.filter(c => !c.classList.contains('is-folded'));
+    check('the area view folds its topics instead of stacking them',
+      cardsAll.length >= 5 && openOnes.length === 1 && folded.length === cardsAll.length - 1,
+      { topics: cardsAll.length, open: openOnes.length, folded: folded.length });
+    /* Only one topic's rows are reachable at a time. */
+    const visibleRows = openOnes.reduce((n, c) => n + c.querySelectorAll('.fx-formula').length, 0);
+    const allRows = cardsAll.reduce((n, c) => n + c.querySelectorAll('.fx-formula').length, 0);
+    check('opening the area no longer renders every formula at once',
+      visibleRows < allRows, { visibleRows, allRows });
     check('the fraction bar is a real fraction, not a slash',
       !!d.querySelector('#formula-body .katex .frac-line') || /\\frac|frac/.test(d.getElementById('formula-body').innerHTML));
     // KaTeX's own output contains no backslash-commands, so any that survive in

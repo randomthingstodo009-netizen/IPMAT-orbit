@@ -41,7 +41,12 @@ setTimeout(() => {
   };
 
   // The rules, each named after the notation it exists to convert.
-  check('a fraction gets a real bar', /\\frac\{New - Old\}\{Old\}/.test(tex('% change = ((New − Old)/Old) × 100') || ''), tex('% change = ((New − Old)/Old) × 100'));
+  /* The operands are \text{}-wrapped, because the prose pass now runs first so
+     that "New" and "Old" keep the space TeX would otherwise eat. This asserted
+     the bare form until that change, which is the one thing to check when a
+     probe fails after a converter edit: is the output wrong, or is the
+     expectation still describing the old, broken output? */
+  check('a fraction gets a real bar', /\\frac\{\\text\{New\} - \\text\{Old\}\}\{\\text\{Old\}\}/.test(tex('% change = ((New − Old)/Old) × 100') || ''), tex('% change = ((New − Old)/Old) × 100'));
   check('a bracket inside a bracket keeps its fraction', /\\frac\{25\}\{125\}/.test(tex('A is 25% more than B ⇒ B is 100×25/125 = 20% less than A') || ''));
   check('a root becomes a radical', /\\sqrt\{3\}/.test(tex('Altitude = a√3/2 = 5√3') || ''), tex('Altitude = a√3/2 = 5√3'));
   check('n choose r becomes a binomial', /\\binom\{n\}\{r\}/.test(tex('C(n, r) = n!/[r!(n − r)!]') || ''));
@@ -90,6 +95,33 @@ setTimeout(() => {
   check('the bank typesets as maths, not as text', maths >= lines * 0.7, { maths, lines });
   check('no line fails to typeset', failed.length === 0, failed.slice(0, 3));
   check('no ASCII maths is left on screen', ascii.length === 0, ascii.slice(0, 3));
+
+  /* A space is the one thing TeX silently throws away. In maths mode a literal
+     space is not a space, so any run of two words left outside \text{} prints
+     glued together: "Increase by r% ⇒ multiply by …" became "Increasebyr%⇒
+     multiplyby", and 273 of the bank's 799 formulas did exactly that. The
+     reader sees a broken formula and no existing check could see it, because
+     the TeX parses perfectly.
+
+     Text inside \text{} is fine; two words adjacent outside it are not. */
+  const glued = [];
+  const losesSpaces = (tex) => /[A-Za-z]{2,}\s+[A-Za-z]{2,}/
+    .test(tex.replace(/\\text\{[^{}]*\}/g, 'X'));
+  bank.areas.forEach(a => a.topics.forEach(t => t.formulas.forEach(f => {
+    const blocks = TEX.toBlocks(f.f) || [];
+    blocks.filter(b => b.math).forEach(b => {
+      if (losesSpaces(b.tex)) glued.push({ topic: t.name, tex: b.tex.slice(0, 90) });
+    });
+  })));
+  check('no formula prints its words run together', glued.length === 0, glued.slice(0, 3));
+
+  /* And the two-word case specifically, since that is the one the old rule let
+     through: it protected runs of three words or more. */
+  const shortRun = tex('Increase by r% ⇒ multiply by (1 + r/100)') || '';
+  check('a two-word run keeps its space', /\\text\{Increase by\}/.test(shortRun), shortRun);
+  const singleWord = tex('Expenditure = Price × Consumption') || '';
+  check('a single word keeps the space beside it',
+    /\\text\{Consumption\}/.test(singleWord), singleWord);
 
   dom.window.close();
   const failures = results.filter(r => !r.ok).length;
