@@ -29,6 +29,63 @@ window.initOrbitMocks = function (deps) {
   let calc = null;
   let calcOpen = false;
   let reviewFilter = 'all';
+  // The anchor is deliberately not persisted: time away from the test is not
+  // time spent on a question, even though the exam deadline keeps running.
+  let questionClock = null;
+  let lastTimingSave = 0;
+
+  function flushQuestionTime() {
+    if (!session || !questionClock) return;
+    const now = Date.now();
+    const end = Math.min(now, questionClock.deadline);
+    const delta = Math.max(0, end - questionClock.since);
+    session.questionTimeMs[questionClock.id] =
+      (session.questionTimeMs[questionClock.id] || 0) + delta;
+    questionClock.since = now;
+  }
+  function pauseQuestionTime() {
+    flushQuestionTime();
+    questionClock = null;
+  }
+  function startQuestionTime(paper) {
+    if (!session || session.finished || document.hidden || !tickHandle) return;
+    const item = currentItem();
+    if (!item) return;
+    if (questionClock && questionClock.id === item.id &&
+        questionClock.section === session.currentSection) return;
+    pauseQuestionTime();
+    if (!session.questionTimeMs) session.questionTimeMs = {};
+    const pat = patternFor(paper);
+    const deadline = pat.locked ? session.deadlines[session.currentSection] : session.overallDeadline;
+    questionClock = { id: item.id, section: session.currentSection,
+      since: Date.now(), deadline: Number.isFinite(deadline) ? deadline : Infinity };
+  }
+  function questionTimeText(ms) {
+    const seconds = Math.max(0, Math.floor(ms / 1000));
+    const hours = Math.floor(seconds / 3600), minutes = Math.floor(seconds % 3600 / 60);
+    const parts = [];
+    if (hours) parts.push(hours + ' hr');
+    if (minutes) parts.push(minutes + ' min');
+    parts.push((seconds % 60) + ' sec');
+    return parts.join(' ');
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!session || session.finished || !tickHandle) return;
+    if (document.hidden) { pauseQuestionTime(); saveSession(); }
+    else startQuestionTime(currentPaper());
+  });
+  window.addEventListener('pagehide', () => {
+    if (!session || session.finished || !tickHandle) return;
+    saveDraft(); pauseQuestionTime(); saveSession();
+  });
+  window.addEventListener('pageshow', () => {
+    if (session && !session.finished && tickHandle) startQuestionTime(currentPaper());
+  });
+  dialog.addEventListener('close', () => {
+    if (!session || session.finished || !tickHandle) return;
+    saveDraft(); stopTick(); saveSession();
+  });
 
   function h(tag, cls, text) { return element(tag, cls, text); }
 
@@ -385,7 +442,7 @@ window.initOrbitMocks = function (deps) {
     } catch { return null; }
   }
   function saveSession() {
-    if (session) storage.set(SESSION_KEY, JSON.stringify(session));
+    if (session) { flushQuestionTime(); storage.set(SESSION_KEY, JSON.stringify(session)); }
   }
   function clearSession() {
     session = null;
@@ -479,7 +536,9 @@ window.initOrbitMocks = function (deps) {
     subtitleEl.hidden = !subtitle;
   }
   function stopTick() {
+    pauseQuestionTime();
     if (tickHandle) { clearInterval(tickHandle); tickHandle = null; }
+    if (session && !session.finished) saveSession();
   }
   
   function toggleFullscreen(btnEl) {
@@ -1649,7 +1708,8 @@ window.initOrbitMocks = function (deps) {
       paperId: paper.id, paper, dataVersion: DATA.version, startedAt: now, finished: false,
       overallDeadline: now + paper.durationMin * 60 * 1000,
       deadlines, currentSection: 0, currentIndex: 0,
-      answers: {}, typed: {}, marked: {}, visited: {}, elapsed: 0
+      answers: {}, typed: {}, marked: {}, visited: {}, elapsed: 0,
+      questionTimeMs: {}, questionTimingComplete: true
     };
     saveSession();
     enterRunner(paper);
@@ -1662,9 +1722,9 @@ window.initOrbitMocks = function (deps) {
     const now = Date.now();
     if (pat.locked) {
       let idx = session.deadlines.findIndex(d => now < d);
-      if (idx === -1) { finishPaper(paper, true); return; }
+      if (idx === -1) { finishPaper(paper, true, true); return; }
       if (idx !== session.currentSection) { session.currentSection = idx; session.currentIndex = 0; }
-    } else if (now >= session.overallDeadline) { finishPaper(paper, true); return; }
+    } else if (now >= session.overallDeadline) { finishPaper(paper, true, true); return; }
     saveSession();
     enterRunner(paper);
   }
@@ -1994,7 +2054,7 @@ window.initOrbitMocks = function (deps) {
     const box = h('div', 'mx-overlay-box');
     box.style.maxWidth = '28rem';
     box.append(h('h3', '', 'Exit examination?'));
-    box.append(h('p', '', 'Your current answers and remaining time are saved automatically. You can resume this attempt anytime from the catalogue.'));
+    box.append(h('p', '', 'Your answers and question times are saved. The exam countdown continues while you are away; resume from the catalogue before it expires.'));
     const acts = h('div', 'mx-row');
     acts.append(btn('Cancel', 'ghost-button', () => overlay.remove()));
     acts.append(btn('Exit to catalogue', 'solid-button', () => {
@@ -2039,6 +2099,7 @@ window.initOrbitMocks = function (deps) {
     const pat = patternFor(paper);
     const items = currentItems();
     const item = currentItem();
+    startQuestionTime(paper);
     session.visited[item.id] = true;
     draft = { choice: session.answers[item.id] ?? null, typed: session.typed[item.id] ?? '' };
     saveSession();
@@ -2195,6 +2256,9 @@ window.initOrbitMocks = function (deps) {
     const spentEl = h('span', 'mx-spent-timer');
     spentEl.id = 'mx-spent-timer';
     strip.append(spentEl);
+    const questionSpent = h('span', 'mx-question-timer');
+    questionSpent.id = 'mx-question-timer';
+    strip.append(questionSpent);
     /* On a phone this strip is the only place the clock is shown, because the
        laptop header that carries it is replaced by the menu stack above. The
        same tick updates both, so the two can never disagree. */
@@ -2562,7 +2626,9 @@ window.initOrbitMocks = function (deps) {
         saveDraft(); finishPaper(paper, true); return;
       }
       updateTimers(paper);
+      if (now - lastTimingSave >= 1000) { saveSession(); lastTimingSave = now; }
     }, 250);
+    startQuestionTime(paper);
   }
   function updateTimers(paper) {
     if (!session) return;
@@ -2570,6 +2636,14 @@ window.initOrbitMocks = function (deps) {
     const now = Date.now();
     const secEl = $('#mx-sec-timer'), totalEl = $('#mx-total-timer'), spentEl = $('#mx-spent-timer');
     const phoneEl = $('.mx-ph-timeleft');
+    const questionEl = $('#mx-question-timer');
+    if (questionEl) {
+      const item = currentItem();
+      const recorded = item && session.questionTimeMs ? session.questionTimeMs[item.id] || 0 : 0;
+      const current = questionClock && item && questionClock.id === item.id
+        ? Math.max(0, Math.min(now, questionClock.deadline) - questionClock.since) : 0;
+      questionEl.textContent = 'This question: ' + questionTimeText(recorded + current);
+    }
     const totalLeft = Math.max(0, (session.overallDeadline - now) / 1000);
     if (totalEl) totalEl.textContent = 'Total ' + fmtTime(totalLeft);
     if (secEl) {
@@ -2720,12 +2794,17 @@ window.initOrbitMocks = function (deps) {
       accuracy: correct + wrong ? Math.round(correct / (correct + wrong) * 100) : 0,
       sectionStats, finishedAt: Date.now(), startedAt: session?.startedAt || Date.now(),
       answers: { ...session.answers }, typed: { ...session.typed }, marked: { ...session.marked },
+      questionTimeMs: { ...(session.questionTimeMs || {}) },
+      questionTimingComplete: session.questionTimingComplete === true,
       autoSubmitted: false
     };
   }
-  function finishPaper(paper, auto) {
+  function finishPaper(paper, auto, fromSavedSession) {
     if (!session || session.finished) return;
-    saveDraft();
+    // A resumed, already-expired session has no live draft; keep its saved
+    // response rather than overwriting it with the previous screen's draft.
+    if (!fromSavedSession) saveDraft();
+    pauseQuestionTime();
     session.finished = true;
     const result = computeResult(paper);
     result.autoSubmitted = !!auto;
@@ -2785,6 +2864,9 @@ window.initOrbitMocks = function (deps) {
     const metaRow = h('div', 'mx-an-meta');
     metaRow.innerHTML = `<span>📅 ${dateStr}</span> <span>🕒 ${timeStr}</span> <span class="mx-m-ok">✓ ${result.correct}</span> <span class="mx-m-bad">✕ ${result.wrong}</span> <span class="mx-m-skip">⊘ ${result.unattempted}</span> <span class="mx-m-score">A+ ${fmtScore(result.score)} Marks</span>`;
     headerLeft.append(metaRow);
+    headerLeft.append(h('p', 'mx-an-time-note', result.questionTimingComplete
+      ? 'View Questions shows time on each question, including revisits but excluding time away from the test.'
+      : 'Question timing may be unavailable for earlier attempts.'));
 
     const viewBtn = btn('View Questions →', 'solid-button mx-an-view-btn', () => {
       renderInteractiveReview(result, paper, 0, 0);
@@ -3060,6 +3142,15 @@ window.initOrbitMocks = function (deps) {
         : `<span class="mx-mark-pos">+${pat.correct}</span> <span class="mx-mark-neg">−${neg}</span>`;
       qBar.append(qTag, marksGroup);
       revScroll.append(qBar);
+      const recordedTimes = result.questionTimeMs;
+      const hasTime = recordedTimes && Object.prototype.hasOwnProperty.call(recordedTimes, item.id);
+      const timing = hasTime ? questionTimeText(recordedTimes[item.id])
+        : result.questionTimingComplete ? '0 sec' : 'Not recorded';
+      const timeLabel = h('p', 'mx-rev-time', 'Time on this question: ' + timing);
+      if (hasTime && !result.questionTimingComplete) timeLabel.append(
+        document.createTextNode(' (recorded after timing was added)'));
+      timeLabel.title = 'Total time this question was open during the test, including revisits; time away is excluded.';
+      revScroll.append(timeLabel);
 
       // Prompt card
       if (item.q.passage) {

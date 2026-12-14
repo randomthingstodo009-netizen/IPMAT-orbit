@@ -1067,6 +1067,9 @@ jobs:
       - name: AI tutor on every mock and practice solution
         run: node tools/mock_tutor_probe.js
 
+      - name: Per-question time survives navigation and appears in review
+        run: node tools/question_timing_probe.js
+
       - name: No secrets in a browser-bound build
         run: |
           set -e

@@ -6706,3 +6706,15 @@ html.low-power .daily-disc,
 html.low-power .ask-orbits {
   animation: none !important;
 }
+
+/* Question timing is distinct from the overall exam countdown. */
+.mx-question-timer { color: #4338ca; font-weight: 700; white-space: nowrap; }
+.mx-rev-time { margin: 0; padding: 0.55rem 0.8rem; border-radius: 0.5rem;
+  background: #eef2ff; color: #3730a3; font-size: 0.85rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; }
+@media (max-width: 62.5rem) {
+  .mock-dialog.exam-mode .mx-status-strip .mx-spent-timer { display: none; }
+}
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-timer { display: none; }
+
+.mx-an-time-note { margin: 0.45rem 0 0; font-size: 0.8rem; color: #475569; }
