@@ -274,6 +274,16 @@ jobs:
       - name: Exam Mock 11's keys re-derive, and its verbal keys match their working
         run: python3 tools/verify_mock11.py
 
+      # Exam Mock 12 is the first mock graded AT the real paper rather than
+      # above it, and its caselet ended up with two true options while every
+      # shape gate was green. That is the class of defect no shape gate can see:
+      # one option was factually correct about the printed table and was not the
+      # key. This re-derives all 45 quant keys from the shipped text, reads the
+      # caselet out of the figure spec the bank holds, and asserts that exactly
+      # one of the fifth question's four claims is true of the table.
+      - name: Exam Mock 12's keys re-derive from its printed questions
+        run: python3 tools/verify_mock12.py
+
       - name: Exam Mock 07's keys re-derive from its printed questions
         run: python3 tools/verify_mock07.py
 

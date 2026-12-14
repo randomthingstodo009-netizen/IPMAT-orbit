@@ -73,6 +73,7 @@ AUTHORED = (
     "indore-exam-05", "indore-exam-06", "indore-exam-07", "indore-exam-08",
     "indore-exam-09", "indore-exam-10", "indore-exam-11", "indore-exam-12",
     "indore-exam-13",
+    "indore-exam-14",
     "jipmat-01", "jipmat-02",
     "kozhikode-01",
     "rohtak-04", "rohtak-05", "rohtak-06",

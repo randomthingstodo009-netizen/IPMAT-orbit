@@ -69,7 +69,7 @@ PREFIX = "window.ORBIT_MOCK_DATA = "
 # of the papers excuses.
 MOCKS = ("indore-exam-05", "indore-exam-06", "indore-exam-07",
          "indore-exam-08", "indore-exam-09", "indore-exam-10",
-         "indore-exam-12", "indore-exam-13")
+         "indore-exam-12", "indore-exam-13", "indore-exam-14")
 UNBANDED = {"indore-exam-11": "Mock 09, above paper standard by design "
                               "(docs/indore-mock-09.md \u00a72)"}
 

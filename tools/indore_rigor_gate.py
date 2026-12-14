@@ -71,7 +71,7 @@ PREFIX = "window.ORBIT_MOCK_DATA = "
 
 MOCKS = ("indore-exam-05", "indore-exam-06", "indore-exam-07",
          "indore-exam-08", "indore-exam-09", "indore-exam-10", "indore-exam-11",
-         "indore-exam-12", "indore-exam-13")
+         "indore-exam-12", "indore-exam-13", "indore-exam-14")
 # The papers a candidate sitting a mock now is rehearsing for. 2025 and 2026 are
 # the two most recent and the two hardest; averaging them avoids pinning the
 # target to one paper whose difficulty was a one-off.

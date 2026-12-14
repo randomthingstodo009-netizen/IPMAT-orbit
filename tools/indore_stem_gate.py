@@ -24,7 +24,7 @@ DATA = Path(__file__).resolve().parents[1] / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
 MOCKS = ("indore-exam-05", "indore-exam-06", "indore-exam-07",
          "indore-exam-08", "indore-exam-09", "indore-exam-10",
-         "indore-exam-11", "indore-exam-12", "indore-exam-13")
+         "indore-exam-11", "indore-exam-12", "indore-exam-13", "indore-exam-14")
 
 # Fixed instruction lines that are meant to repeat: five error-correction items
 # share one instruction, and five jumbles share another. These are stem text,

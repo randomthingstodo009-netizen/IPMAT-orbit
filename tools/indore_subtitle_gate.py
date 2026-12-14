@@ -46,7 +46,7 @@ import indore_rigor_gate as RG          # noqa: E402
 
 MOCKS = ("indore-exam-05", "indore-exam-06", "indore-exam-07",
          "indore-exam-08", "indore-exam-09", "indore-exam-10",
-         "indore-exam-11", "indore-exam-12", "indore-exam-13")
+         "indore-exam-11", "indore-exam-12", "indore-exam-13", "indore-exam-14")
 
 # A two-part MCQ prints every option as a pair: "60 and 36", "-7 and 13",
 # "1/4 and 1/9". The separator is "and" or "&"; a bare comma would also match
