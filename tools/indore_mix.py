@@ -798,18 +798,23 @@ PAPER_META = {
         "A five-plant table where each question is asked of the GOOD units "
         "rather than the output, then twenty-five standalone items. A "
         "different table shape from paper 09's, and no item repeated from it."),
+    11: ("Sectional QA 11 — Admissions Caselet & Mix",
+         "Twenty-five standalone questions followed by a five-question "
+         "caselet on bursaries and receipts."),
+    12: ("Sectional QA 12 — Water Caselet & Mix",
+         "Twenty-five standalone questions followed by a five-question "
+         "caselet on pump output and losses."),
 }
 # Papers 1-6 are assembled here from the three sources described above. Papers
-# 7 to 10 are authored whole, in `tools/indore_mocks/sectional_07_08.py` and
-# `tools/indore_mocks/sectional_09_10.py`, because each carries a
+# 7 to 12 are authored whole in the sectional builders, because each carries a
 # data-interpretation caselet whose table is drawn by
 # `tools/di_tables/extract.py`; there is nothing to select, so they are taken
 # from their own builder rather than mixed from the bank.
-CASELET_PAPERS = (7, 8, 9, 10)
+CASELET_PAPERS = (7, 8, 9, 10, 11, 12)
 SECTIONAL_GROUP = {
     "group": "Sectional Mocks",
-    "blurb": "Ten full-length sectionals: 30 MCQs, 40 minutes each, "
-             "IIM Indore level, +4 / −1. Papers 07 to 10 carry the "
+    "blurb": "Twelve full-length sectionals: 30 MCQs, 40 minutes each, "
+             "IIM Indore level, +4 / −1. Papers 07 to 12 carry the "
              "five-question data-interpretation caselet the real paper's MCQ "
              "block closes with.",
     "subtopicGroup": "Full QA Sectionals",
@@ -898,12 +903,14 @@ def papers(chosen=None, data=None):
 
 
 def caseless_papers():
-    """Papers 7 and 8, in the same published shape as the mixed six."""
+    """The authored caselet papers, in the same published shape as the mixed six."""
     from indore_mocks.sectional_07_08 import build_paper_7, build_paper_8
     from indore_mocks.sectional_09_10 import build_paper_9, build_paper_10
+    from indore_mocks.sectional_11_12 import build_paper_11, build_paper_12
     out = {}
     for n, build in ((7, build_paper_7), (8, build_paper_8),
-                     (9, build_paper_9), (10, build_paper_10)):
+                     (9, build_paper_9), (10, build_paper_10),
+                     (11, build_paper_11), (12, build_paper_12)):
         items = []
         for stock in build():
             i = len(items) + 1

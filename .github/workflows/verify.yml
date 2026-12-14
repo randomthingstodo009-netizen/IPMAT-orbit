@@ -165,6 +165,9 @@ jobs:
       # reported by a script nobody ran. The file is now the archive of the 180
       # original items rather than the builder, so the check still runs against
       # the archive.
+      - name: Sectionals 11–12 keys and drawn caselets re-derive
+        run: python3 tools/verify_sectional_11_12.py
+
       - name: The sectional QA archive still validates and repeats nothing
         run: python3 tools/sectional_qa_indore.py --check
 
@@ -894,6 +897,11 @@ jobs:
       # through, so this one drives both routes.
       - name: Sectional QA papers are reachable from the Sectional tab
         run: node tools/sectional_qa_probe.js
+
+      - name: Sectionals 11–12 sitting, scoring and review
+        run: |
+          node tools/sectional_11_12_probe.js 11
+          node tools/sectional_11_12_probe.js 12
 
       - name: Short-answer exam interface (keypad, no candidate name, +4/0)
         run: node tools/sa_exam_probe.js

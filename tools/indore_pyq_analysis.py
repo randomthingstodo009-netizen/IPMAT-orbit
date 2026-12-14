@@ -331,13 +331,13 @@ w("(2022) to 31-36% (2024-2026). A mock calibrated to the 2019-2021 papers would
 w("about a third as hard at the top end as the paper candidates now sit.\n")
 w("Pooled 2022-2026: **median rigor %.1f, hard share %.0f%% of %d questions**."%
   (realrig, realhard/realn*100, realn))
-w("\n## 5. Where our six QA sectionals stand against that\n")
+w("\n## 5. Where our QA sectionals stand against that\n")
 w("| Measure | Real 2022-2026 | Our sectionals | Verdict |")
 w("|---|---|---|---|")
 for k in order:
     w(f"| {k} share | {pool[k]/tot:.0%} | {secfam[k]/sectot:.0%} | {'short' if secfam[k]/sectot < pool[k]/tot - 0.05 else ('over' if secfam[k]/sectot > pool[k]/tot + 0.05 else 'close')} |")
 w(f"| Median rigor | {realrig:.1f} | {secrig:.1f} | {'below' if secrig < realrig else 'at or above'} |")
-w(f"| Hard share | {realhard/realn:.0%} | {sechard/sectot:.0%} | {'below' if sechard/sectot < realhard/realn else 'at or above'} |")
+w(f"| Hard share | {realhard/realn:.1%} | {sechard/sectot:.1%} | {'below' if sechard/sectot < realhard/realn else 'at or above'} |")
 w("")
 # The prose is COMPUTED from the same numbers as the table above, because it was
 # hardcoded and went stale the moment the sectionals were rebuilt: after the
@@ -369,8 +369,8 @@ if _gaps:
     w("")
 else:
     w("No gap is open: every subject share is inside \u00b1%.0f%% of the real mix and the" % (SHARE_TOLERANCE*100))
-    w("difficulty is at or above the real papers'. That is what these six papers were")
-    w("re-authored to do, and `--check` fails if any figure above moves out of band --")
+    w("difficulty remains within the stated tolerances of the real papers. The hard-share")
+    w("verdict above uses unrounded figures; `--check` fails if a figure moves out of band --")
     w("so the table, this paragraph and the gate are one statement, not three.\n")
 w("The papers are built to these figures rather than edited towards them. "
   "`tools/indore_mix.py`")

@@ -1,7 +1,7 @@
 {
   "group": {
     "group": "Sectional Mocks",
-    "blurb": "Ten full-length sectionals: 30 MCQs, 40 minutes each, IIM Indore level, +4 / −1. Papers 07 to 10 carry the five-question data-interpretation caselet the real paper's MCQ block closes with.",
+    "blurb": "Twelve full-length sectionals: 30 MCQs, 40 minutes each, IIM Indore level, +4 / −1. Papers 07 to 12 carry the five-question data-interpretation caselet the real paper's MCQ block closes with.",
     "subtopicGroup": "Full QA Sectionals"
   },
   "papers": {
@@ -7014,6 +7014,1404 @@
           ],
           "shortcut": "The three exclusive groups leave the rest of the population as the overlap.",
           "trap": "Forgetting to take the neither group off the 500 first gives 100 as the overlap."
+        }
+      ]
+    },
+    "11": {
+      "set": {
+        "id": "sec-qa-mock-11",
+        "kind": "sectional",
+        "title": "Sectional QA 11 — Admissions Caselet & Mix",
+        "subject": "QA",
+        "category": "QA",
+        "subcategory": "Mixed",
+        "subtopicGroup": "Full QA Sectionals",
+        "durationMin": 40,
+        "questionCount": 30,
+        "correct": 4,
+        "negative": 1,
+        "negativeSA": 0,
+        "locked": false,
+        "note": "Twenty-five standalone questions followed by a five-question caselet on bursaries and receipts.",
+        "difficulty": "Sectional · IIM Indore level · MCQ only",
+        "sections": [
+          {
+            "key": "main",
+            "short": "QA",
+            "label": "Sectional QA 11 — Admissions Caselet & Mix",
+            "qtype": "mcq",
+            "count": 30,
+            "durationMin": 40,
+            "questionIds": [
+              "sec-qa-m11-q01",
+              "sec-qa-m11-q02",
+              "sec-qa-m11-q03",
+              "sec-qa-m11-q04",
+              "sec-qa-m11-q05",
+              "sec-qa-m11-q06",
+              "sec-qa-m11-q07",
+              "sec-qa-m11-q08",
+              "sec-qa-m11-q09",
+              "sec-qa-m11-q10",
+              "sec-qa-m11-q11",
+              "sec-qa-m11-q12",
+              "sec-qa-m11-q13",
+              "sec-qa-m11-q14",
+              "sec-qa-m11-q15",
+              "sec-qa-m11-q16",
+              "sec-qa-m11-q17",
+              "sec-qa-m11-q18",
+              "sec-qa-m11-q19",
+              "sec-qa-m11-q20",
+              "sec-qa-m11-q21",
+              "sec-qa-m11-q22",
+              "sec-qa-m11-q23",
+              "sec-qa-m11-q24",
+              "sec-qa-m11-q25",
+              "sec-qa-m11-q26",
+              "sec-qa-m11-q27",
+              "sec-qa-m11-q28",
+              "sec-qa-m11-q29",
+              "sec-qa-m11-q30"
+            ]
+          }
+        ],
+        "stream": "QA"
+      },
+      "items": [
+        {
+          "id": "sec-qa-m11-q01",
+          "topic": "Algebra — Absolute Value",
+          "qtype": "mcq",
+          "prompt": "The real numbers x satisfy |x − 2| + |x + 1| = 7. What is the sum of the squares of all such values of x?",
+          "options": [
+            "13",
+            "17",
+            "7",
+            "25"
+          ],
+          "answer": 3,
+          "explanation": "On x ≤ −1 the left side is 1 − 2x, giving x = −3. On x ≥ 2 it is 2x − 1, giving x = 4. Between −1 and 2 it is 3, so there are no further solutions. The required sum is 9 + 16 = 25.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Absolute Value"
+          ],
+          "shortcut": "The expression is constant between its two breakpoints; solve only the two outer intervals.",
+          "trap": "The sum of the roots is 1, but the question asks for the sum of their squares."
+        },
+        {
+          "id": "sec-qa-m11-q02",
+          "topic": "Algebra — Logarithms",
+          "qtype": "mcq",
+          "prompt": "If log base 2 of (x − 1) minus log base 2 of (5 − x) equals 1, what is x + 1/x?",
+          "options": [
+            "122/33",
+            "4",
+            "130/33",
+            "11/3"
+          ],
+          "answer": 2,
+          "explanation": "The domain is 1 < x < 5. Combining the logs gives (x − 1)/(5 − x) = 2. Thus x = 11/3, which is in the domain, and x + 1/x = 11/3 + 3/11 = 130/33.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Logarithms"
+          ],
+          "shortcut": "Turn the difference of logarithms into a quotient before solving.",
+          "trap": "The value 11/3 is x itself, not the expression requested."
+        },
+        {
+          "id": "sec-qa-m11-q03",
+          "topic": "Algebra — Quadratic Equations",
+          "qtype": "mcq",
+          "prompt": "The two roots of x² − kx + 12 = 0 are positive real numbers that differ by 1. What is k²?",
+          "options": [
+            "1",
+            "49",
+            "25",
+            "48"
+          ],
+          "answer": 1,
+          "explanation": "Let the roots be a and b. Their product is 12 and (a − b)² = 1, hence (a + b)² = 1 + 4ab = 49. Since their sum is k, k² = 49.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Quadratic Equations"
+          ],
+          "shortcut": "Use (a + b)² = (a − b)² + 4ab; finding the individual roots is unnecessary.",
+          "trap": "The value 48 is four times the product, but omits the squared difference of 1."
+        },
+        {
+          "id": "sec-qa-m11-q04",
+          "topic": "Algebra — Progressions",
+          "qtype": "mcq",
+          "prompt": "In an arithmetic progression the sum of the first three terms is 18 and the fifth term is 15. What is the sum of the first twelve terms?",
+          "options": [
+            "234",
+            "216",
+            "252",
+            "198"
+          ],
+          "answer": 0,
+          "explanation": "If the first term is a and common difference d, then a + d = 6 and a + 4d = 15. Thus d = 3 and a = 3. The first twelve terms sum to 12(2a + 11d)/2 = 234.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Progressions"
+          ],
+          "shortcut": "The mean of the first three terms is the second term.",
+          "trap": "Using the fifth term as the first term shifts every term and changes the total."
+        },
+        {
+          "id": "sec-qa-m11-q05",
+          "topic": "Algebra — Geometric Progressions",
+          "qtype": "mcq",
+          "prompt": "A positive geometric progression has common ratio greater than 1. Its first three terms sum to 21, and its next three terms sum to 168. What is the sum of its first five terms?",
+          "options": [
+            "63",
+            "189",
+            "105",
+            "93"
+          ],
+          "answer": 3,
+          "explanation": "The second three-term block is r³ times the first, so r³ = 168/21 = 8 and r = 2. The first term is 21/(1 + 2 + 4) = 3. The first five terms sum to 3(1 + 2 + 4 + 8 + 16) = 93.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Geometric Progressions"
+          ],
+          "shortcut": "Compare corresponding three-term blocks before solving for the first term.",
+          "trap": "The block-sum ratio is r³, not r."
+        },
+        {
+          "id": "sec-qa-m11-q06",
+          "topic": "Algebra — Polynomial Roots",
+          "qtype": "mcq",
+          "prompt": "The numbers α and β are roots of t² − 6t + 4 = 0. Without approximating either root, find α³ + β³.",
+          "options": [
+            "168",
+            "120",
+            "144",
+            "216"
+          ],
+          "answer": 2,
+          "explanation": "The sum and product are α + β = 6 and αβ = 4. Therefore α³ + β³ = (α + β)³ − 3αβ(α + β) = 216 − 72 = 144.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Polynomial Roots"
+          ],
+          "shortcut": "Use the symmetric identity for the sum of cubes.",
+          "trap": "Cubing α + β gives 216, which includes the mixed terms."
+        },
+        {
+          "id": "sec-qa-m11-q07",
+          "topic": "Algebra — Inequalities",
+          "qtype": "mcq",
+          "prompt": "How many integers x from −8 through 3, inclusive, satisfy (x − 1)/(x + 2) ≥ 1/2?",
+          "options": [
+            "4",
+            "6",
+            "5",
+            "7"
+          ],
+          "answer": 1,
+          "explanation": "The inequality is (x − 4)/(2(x + 2)) ≥ 0, with x ≠ −2. Its solution is x < −2 or x ≥ 4. In the stated range these are −8, −7, −6, −5, −4 and −3: six integers.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Inequalities"
+          ],
+          "shortcut": "Use a sign chart at the zero 4 and the excluded point −2.",
+          "trap": "Multiplying by x + 2 without checking its sign reverses the inequality for x < −2."
+        },
+        {
+          "id": "sec-qa-m11-q08",
+          "topic": "Algebra — Functions",
+          "qtype": "mcq",
+          "prompt": "For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?",
+          "options": [
+            "2",
+            "0",
+            "3",
+            "4"
+          ],
+          "answer": 0,
+          "explanation": "The range of f is [3, ∞), since f(x) = (x − 2)² + 3. Setting y = f(x), the equation f(y) = 7 gives y = 0 or 4. Only y = 4 lies in the range; f(x) = 4 gives x = 1 or 3.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Functions"
+          ],
+          "shortcut": "Find the range of the inner function before solving the outer equation.",
+          "trap": "The outer solution y = 0 cannot equal f(x), so it creates no real x."
+        },
+        {
+          "id": "sec-qa-m11-q09",
+          "topic": "Number System — Factors",
+          "qtype": "mcq",
+          "prompt": "Let N = 2⁴ × 3³ × 5². How many positive divisors of N are both perfect squares and divisible by 30?",
+          "options": [
+            "4",
+            "6",
+            "12",
+            "2"
+          ],
+          "answer": 3,
+          "explanation": "A square divisor has even exponents. Divisibility by 30 requires each of 2, 3 and 5 to have positive exponent. The allowed exponents are 2 or 4 for 2, only 2 for 3, and only 2 for 5. There are 2 × 1 × 1 = 2 divisors.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Number System — Factors"
+          ],
+          "shortcut": "Choose allowed exponents independently after imposing both conditions.",
+          "trap": "Allowing exponent 0 would produce square divisors that are not multiples of 30."
+        },
+        {
+          "id": "sec-qa-m11-q10",
+          "topic": "Number System — Divisibility",
+          "qtype": "mcq",
+          "prompt": "How many three-digit positive integers end in 5 and are divisible by 9?",
+          "options": [
+            "9",
+            "11",
+            "12",
+            "10"
+          ],
+          "answer": 3,
+          "explanation": "A number ending in 5 and divisible by 9 is congruent to 45 modulo 90. The three-digit terms are 135, 225, ..., 945; their count is (945 − 135)/90 + 1 = 10.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Number System — Divisibility"
+          ],
+          "shortcut": "The combined conditions repeat every lcm(10, 9) = 90.",
+          "trap": "The first positive solution 45 is not a three-digit number."
+        },
+        {
+          "id": "sec-qa-m11-q11",
+          "topic": "Number System — Remainders",
+          "qtype": "mcq",
+          "prompt": "What is the least positive integer n for which 3ⁿ leaves remainder 16 on division by 17?",
+          "options": [
+            "12",
+            "16",
+            "8",
+            "4"
+          ],
+          "answer": 2,
+          "explanation": "Modulo 17, 3² ≡ 9, 3⁴ ≡ 13 and 3⁸ ≡ 16 ≡ −1. Hence 3¹⁶ ≡ 1. Since the order divides 16 but does not divide 8, it is 16; therefore exponent 8 is the unique exponent from 1 to 16 giving −1 and is the least positive one.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Number System — Remainders"
+          ],
+          "shortcut": "Repeated squaring reveals −1, then the order rules out a smaller exponent.",
+          "trap": "Exponent 16 gives remainder 1, not 16."
+        },
+        {
+          "id": "sec-qa-m11-q12",
+          "topic": "Arithmetic — Profit and Discount",
+          "qtype": "mcq",
+          "prompt": "An article is marked 40% above cost. After a 10% discount and a further discount of p% on the reduced price, it sells at an 8% profit. What is p?",
+          "options": [
+            "20%",
+            "100/7%",
+            "12%",
+            "15%"
+          ],
+          "answer": 1,
+          "explanation": "Taking cost as 100, the selling price is 140 × 0.9 × (1 − p/100) = 108. Hence 1 − p/100 = 108/126 = 6/7, so p = 100/7%.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Profit and Discount"
+          ],
+          "shortcut": "Convert each successive change into a multiplier on cost.",
+          "trap": "Successive discounts apply to different bases; subtracting percentages directly is invalid."
+        },
+        {
+          "id": "sec-qa-m11-q13",
+          "topic": "Arithmetic — Mixtures",
+          "qtype": "mcq",
+          "prompt": "A vessel contains milk and water in the ratio 5:3. Sixteen litres of the well-mixed contents are removed and replaced with water. The new ratio is 1:1. What was the vessel’s original volume?",
+          "options": [
+            "80 litres",
+            "64 litres",
+            "96 litres",
+            "128 litres"
+          ],
+          "answer": 0,
+          "explanation": "If the volume is V litres, the milk left is (5/8)(V − 16). This equals half of V after replacement. Thus 5V − 80 = 4V and V = 80 litres.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Mixtures"
+          ],
+          "shortcut": "Track milk only; the final total volume is unchanged.",
+          "trap": "The 16 litres removed are a mixture, not 16 litres of milk."
+        },
+        {
+          "id": "sec-qa-m11-q14",
+          "topic": "Arithmetic — Work and Rates",
+          "qtype": "mcq",
+          "prompt": "A alone finishes a job in 20 days, A and B together in 12 days, and B and C together in 10 days. At constant individual rates, how many days would A and C together take?",
+          "options": [
+            "15",
+            "12",
+            "10",
+            "60/7"
+          ],
+          "answer": 3,
+          "explanation": "A works at 1/20 per day, so B works at 1/12 − 1/20 = 1/30. Then C works at 1/10 − 1/30 = 1/15. The combined rate of A and C is 1/20 + 1/15 = 7/60 per day, giving 60/7 days.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Work and Rates"
+          ],
+          "shortcut": "Recover B from the first pair, then C from the second pair.",
+          "trap": "Fifteen days is C’s time alone, not the time for A and C together."
+        },
+        {
+          "id": "sec-qa-m11-q15",
+          "topic": "Geometry — Triangles",
+          "qtype": "mcq",
+          "prompt": "A triangle has side lengths 10 cm, 17 cm and 21 cm. What is the ratio of its circumradius to its inradius?",
+          "options": [
+            "17/7",
+            "21/10",
+            "85/28",
+            "85/14"
+          ],
+          "answer": 2,
+          "explanation": "The semiperimeter is 24 and Heron’s formula gives area √(24 × 14 × 7 × 3) = 84. Thus r = 84/24 = 7/2 and R = 10 × 17 × 21/(4 × 84) = 85/8. Therefore R/r = 85/28.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Triangles"
+          ],
+          "shortcut": "The area supplies both r = area/s and R = abc/(4 area).",
+          "trap": "The inradius uses the semiperimeter, not the full perimeter."
+        },
+        {
+          "id": "sec-qa-m11-q16",
+          "topic": "Geometry — Coordinate Geometry",
+          "qtype": "mcq",
+          "prompt": "A point P lies on y = 2x + 1 and is equidistant from (2, 0) and (0, 4). What is the sum of its coordinates?",
+          "options": [
+            "3",
+            "2",
+            "1/3",
+            "5/3"
+          ],
+          "answer": 1,
+          "explanation": "Equality of squared distances gives (x − 2)² + y² = x² + (y − 4)², or 2y − x = 3. Combining with y = 2x + 1 yields x = 1/3 and y = 5/3, whose sum is 2.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Coordinate Geometry"
+          ],
+          "shortcut": "Equating squared distances cancels the x² and y² terms.",
+          "trap": "The midpoint of the two given points need not lie on y = 2x + 1."
+        },
+        {
+          "id": "sec-qa-m11-q17",
+          "topic": "Geometry — Circles",
+          "qtype": "mcq",
+          "prompt": "Two concentric circles have radii 5 cm and 13 cm. A chord of the larger circle touches the smaller circle. What is the chord length divided by the difference of the radii?",
+          "options": [
+            "3",
+            "3/2",
+            "2",
+            "4"
+          ],
+          "answer": 0,
+          "explanation": "The perpendicular from the common centre to the chord has length 5. Half the chord is √(13² − 5²) = 12 cm, so the chord is 24 cm. The radii differ by 8 cm, making the quotient 3.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Circles"
+          ],
+          "shortcut": "The radius to the point of tangency bisects the chord at right angles.",
+          "trap": "The 12 cm found using Pythagoras is only half the chord."
+        },
+        {
+          "id": "sec-qa-m11-q18",
+          "topic": "Geometry — Similarity",
+          "qtype": "mcq",
+          "prompt": "The parallel sides of a trapezium are 6 cm and 14 cm. Its diagonals intersect at O. What is the ratio of the area of the triangle with the shorter parallel side as base and vertex O to the area of the corresponding triangle on the longer base?",
+          "options": [
+            "3/7",
+            "6/7",
+            "9/25",
+            "9/49"
+          ],
+          "answer": 3,
+          "explanation": "The two triangles on the parallel sides are similar: the angle at O is vertically opposite and the other angles match by parallel lines. Their corresponding side ratio is 6:14 = 3:7, so their area ratio is 9:49.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Similarity"
+          ],
+          "shortcut": "Similar triangles scale in area as the square of their corresponding side ratio.",
+          "trap": "The ratio 3:7 is a length ratio, not an area ratio."
+        },
+        {
+          "id": "sec-qa-m11-q19",
+          "topic": "Geometry — Mensuration",
+          "qtype": "mcq",
+          "prompt": "The three edges of a cuboid are in the ratio 3:4:12 and its space diagonal is 26 cm. What is its total surface area in square centimetres?",
+          "options": [
+            "676",
+            "960",
+            "768",
+            "384"
+          ],
+          "answer": 2,
+          "explanation": "Write the edges as 3k, 4k and 12k. The space diagonal is 13k, so k = 2. The edges are 6, 8 and 24 and the surface area is 2(6 × 8 + 8 × 24 + 24 × 6) = 768.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Mensuration"
+          ],
+          "shortcut": "The ratio 3:4:12 has space-diagonal ratio 13.",
+          "trap": "The sum of the areas of only three faces is 384; the opposite faces must also be counted."
+        },
+        {
+          "id": "sec-qa-m11-q20",
+          "topic": "Modern Maths — Counting",
+          "qtype": "mcq",
+          "prompt": "How many five-digit numbers greater than 30,000 can be formed using distinct digits from 0, 1, 2, 3, 4 and 5 if the number must be divisible by 5?",
+          "options": [
+            "144",
+            "192",
+            "120",
+            "96"
+          ],
+          "answer": 2,
+          "explanation": "The last digit is 0 or 5. If it is 0, the first digit is 3, 4 or 5 and the middle three can be arranged in 4 × 3 × 2 ways: 72. If it is 5, the first digit is 3 or 4 and the middle positions give 2 × 4 × 3 × 2 = 48. The total is 120.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Modern Maths — Counting"
+          ],
+          "shortcut": "Split on the final digit first; the permitted first digits differ between cases.",
+          "trap": "When 5 is the final digit it cannot also be the first digit."
+        },
+        {
+          "id": "sec-qa-m11-q21",
+          "topic": "Modern Maths — Probability",
+          "qtype": "mcq",
+          "prompt": "Two fair dice are rolled. Given that at least one die shows 6, what is the probability that their sum is divisible by 3?",
+          "options": [
+            "1/6",
+            "3/11",
+            "1/3",
+            "2/11"
+          ],
+          "answer": 1,
+          "explanation": "There are 11 ordered outcomes with at least one 6. Of these, (6,3), (3,6) and (6,6) have sums divisible by 3. The conditional probability is 3/11.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Modern Maths — Probability"
+          ],
+          "shortcut": "List the restricted sample space, counting (6,6) once.",
+          "trap": "The conditioning changes the sample space from 36 outcomes to 11."
+        },
+        {
+          "id": "sec-qa-m11-q22",
+          "topic": "Modern Maths — Sets",
+          "qtype": "mcq",
+          "prompt": "In a group, 70 study A, 65 study B and 45 study C. The numbers studying both A and B, both A and C, and both B and C are 30, 25 and 20 respectively; 10 study all three. How many study exactly one of the subjects?",
+          "options": [
+            "60",
+            "50",
+            "70",
+            "80"
+          ],
+          "answer": 0,
+          "explanation": "Exactly A is 70 − 30 − 25 + 10 = 25. Exactly B is 65 − 30 − 20 + 10 = 25, and exactly C is 45 − 25 − 20 + 10 = 10. Thus exactly one is studied by 25 + 25 + 10 = 60.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Modern Maths — Sets"
+          ],
+          "shortcut": "For each subject subtract both pairwise overlaps and restore the triple overlap once.",
+          "trap": "Pairwise counts include those studying all three, so omitting the restoration subtracts them twice."
+        },
+        {
+          "id": "sec-qa-m11-q23",
+          "topic": "Modern Maths — Combinations",
+          "qtype": "mcq",
+          "prompt": "A committee of four is chosen from five girls and four boys. It must contain two girls and two boys, and one particular girl must be included. How many committees are possible?",
+          "options": [
+            "60",
+            "40",
+            "12",
+            "24"
+          ],
+          "answer": 3,
+          "explanation": "The particular girl is fixed. Choose the other girl in 4 ways and the two boys in C(4,2) = 6 ways, giving 4 × 6 = 24 committees.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Modern Maths — Combinations"
+          ],
+          "shortcut": "Fix the required member first, then choose the remaining places.",
+          "trap": "C(5,2) × C(4,2) = 60 also counts committees excluding the required girl."
+        },
+        {
+          "id": "sec-qa-m11-q24",
+          "topic": "Algebra — Binomial Theorem",
+          "qtype": "mcq",
+          "prompt": "What is the coefficient of x³ in the expansion of (1 + 2x)⁵(1 − x)²?",
+          "options": [
+            "−10",
+            "80",
+            "10",
+            "20"
+          ],
+          "answer": 2,
+          "explanation": "The x³, x² and x coefficients of (1 + 2x)⁵ are 80, 40 and 10. Multiplying by 1 − 2x + x², the x³ coefficient is 80 − 2(40) + 10 = 10.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Binomial Theorem"
+          ],
+          "shortcut": "Only three coefficient pairs can contribute to x³.",
+          "trap": "The 80 term ignores contributions from −2x and x² in the second factor."
+        },
+        {
+          "id": "sec-qa-m11-q25",
+          "topic": "Modern Maths — Conditional Probability",
+          "qtype": "mcq",
+          "prompt": "A bag has 3 red, 4 blue and 5 green balls. Two balls are drawn together. Given that they have different colours, what is the probability that one is red?",
+          "options": [
+            "27/66",
+            "27/47",
+            "3/11",
+            "7/12"
+          ],
+          "answer": 1,
+          "explanation": "There are 3 × 4 = 12 red-blue, 3 × 5 = 15 red-green and 4 × 5 = 20 blue-green pairs. Among the 47 differently coloured pairs, 27 include red. The required probability is 27/47.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Modern Maths — Conditional Probability"
+          ],
+          "shortcut": "Count unordered pairs by colour combination within the conditional sample space.",
+          "trap": "Dividing by all C(12,2) = 66 pairs ignores the given condition."
+        },
+        {
+          "id": "sec-qa-m11-q26",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "What is the total amount actually paid at campus B?",
+          "options": [
+            "Rs 14,40,000",
+            "Rs 10,80,000",
+            "Rs 18,00,000",
+            "Rs 9,00,000"
+          ],
+          "answer": 0,
+          "explanation": "Of the 300 students, 120 pay Rs 3,000 and 180 pay Rs 6,000. Receipts are Rs 3,60,000 + Rs 10,80,000 = Rs 14,40,000. Option B counts only full-fee students; C ignores the bursary; D applies the half fee to everyone.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Separate full-fee and half-fee students before adding receipts.",
+          "trap": "Counting only full-fee students omits the bursary payments.",
+          "passage": "For one term, each of five campuses admits the number of students shown. The indicated percentage receives a bursary and pays exactly half the listed term fee; every other admitted student pays the full fee. All admitted students pay their applicable fee in full. No other charges apply.\n\nCampus | Students | Bursary (%) | Listed fee (Rs)\nA | 400 | 20 | 5,000\nB | 300 | 40 | 6,000\nC | 500 | 30 | 4,000\nD | 200 | 50 | 8,000\nE | 600 | 25 | 4,000"
+        },
+        {
+          "id": "sec-qa-m11-q27",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "What is the average amount paid per admitted student across all five campuses?",
+          "options": [
+            "Rs 4,000",
+            "Rs 4,500",
+            "Rs 4,240",
+            "Rs 4,120"
+          ],
+          "answer": 3,
+          "explanation": "Campus receipts in lakh rupees are 18, 14.4, 17, 12 and 21. Their total is Rs 82,40,000, paid by 2,000 students, so the average is Rs 4,120. One must weight by student counts rather than average the five campus averages.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Add receipts and students across campuses before dividing.",
+          "trap": "The five campus averages cannot be averaged without weighting by enrolment.",
+          "passage": "For one term, each of five campuses admits the number of students shown. The indicated percentage receives a bursary and pays exactly half the listed term fee; every other admitted student pays the full fee. All admitted students pay their applicable fee in full. No other charges apply.\n\nCampus | Students | Bursary (%) | Listed fee (Rs)\nA | 400 | 20 | 5,000\nB | 300 | 40 | 6,000\nC | 500 | 30 | 4,000\nD | 200 | 50 | 8,000\nE | 600 | 25 | 4,000"
+        },
+        {
+          "id": "sec-qa-m11-q28",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "The amount actually collected at E is what fraction of that collected at C?",
+          "options": [
+            "17/21",
+            "3/2",
+            "21/17",
+            "6/5"
+          ],
+          "answer": 2,
+          "explanation": "E collects 600 × 4,000 × (1 − 0.25/2) = Rs 21,00,000. C collects 500 × 4,000 × (1 − 0.30/2) = Rs 17,00,000. The required ratio is 21/17, not its reciprocal.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Calculate the actual receipts at each campus before forming the ratio.",
+          "trap": "Reversing the requested order gives the reciprocal.",
+          "passage": "For one term, each of five campuses admits the number of students shown. The indicated percentage receives a bursary and pays exactly half the listed term fee; every other admitted student pays the full fee. All admitted students pay their applicable fee in full. No other charges apply.\n\nCampus | Students | Bursary (%) | Listed fee (Rs)\nA | 400 | 20 | 5,000\nB | 300 | 40 | 6,000\nC | 500 | 30 | 4,000\nD | 200 | 50 | 8,000\nE | 600 | 25 | 4,000"
+        },
+        {
+          "id": "sec-qa-m11-q29",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "If the listed fee at D alone is raised, with student numbers and bursary percentage unchanged, what fee would make D's receipts equal to A's present receipts?",
+          "options": [
+            "Rs 13,500",
+            "Rs 12,000",
+            "Rs 10,000",
+            "Rs 11,000"
+          ],
+          "answer": 1,
+          "explanation": "A currently collects Rs 18,00,000. At D the paying equivalent is 100 full-fee students plus 100 half-fee students, or 150 full fees. The required fee is 18,00,000/150 = Rs 12,000. Dividing by all 200 students overlooks the bursaries.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Convert D’s enrolment into equivalent full-fee students.",
+          "trap": "Bursary students pay half, not the entire listed fee.",
+          "passage": "For one term, each of five campuses admits the number of students shown. The indicated percentage receives a bursary and pays exactly half the listed term fee; every other admitted student pays the full fee. All admitted students pay their applicable fee in full. No other charges apply.\n\nCampus | Students | Bursary (%) | Listed fee (Rs)\nA | 400 | 20 | 5,000\nB | 300 | 40 | 6,000\nC | 500 | 30 | 4,000\nD | 200 | 50 | 8,000\nE | 600 | 25 | 4,000"
+        },
+        {
+          "id": "sec-qa-m11-q30",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "At campus C, suppose the listed fee and number of students remain unchanged. What bursary percentage would reduce its receipts by Rs 1,00,000 from the present amount?",
+          "options": [
+            "50%",
+            "40%",
+            "35%",
+            "45%"
+          ],
+          "answer": 1,
+          "explanation": "Each additional bursary student reduces receipts by half of Rs 4,000, or Rs 2,000. A reduction of Rs 1,00,000 therefore needs 50 additional bursary students, or 10% of 500 students. The percentage rises from 30% to 40%, rather than becoming 10%.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Each extra bursary reduces a payment by half the listed fee.",
+          "trap": "The extra percentage is an increase on the existing bursary percentage.",
+          "passage": "For one term, each of five campuses admits the number of students shown. The indicated percentage receives a bursary and pays exactly half the listed term fee; every other admitted student pays the full fee. All admitted students pay their applicable fee in full. No other charges apply.\n\nCampus | Students | Bursary (%) | Listed fee (Rs)\nA | 400 | 20 | 5,000\nB | 300 | 40 | 6,000\nC | 500 | 30 | 4,000\nD | 200 | 50 | 8,000\nE | 600 | 25 | 4,000"
+        }
+      ]
+    },
+    "12": {
+      "set": {
+        "id": "sec-qa-mock-12",
+        "kind": "sectional",
+        "title": "Sectional QA 12 — Water Caselet & Mix",
+        "subject": "QA",
+        "category": "QA",
+        "subcategory": "Mixed",
+        "subtopicGroup": "Full QA Sectionals",
+        "durationMin": 40,
+        "questionCount": 30,
+        "correct": 4,
+        "negative": 1,
+        "negativeSA": 0,
+        "locked": false,
+        "note": "Twenty-five standalone questions followed by a five-question caselet on pump output and losses.",
+        "difficulty": "Sectional · IIM Indore level · MCQ only",
+        "sections": [
+          {
+            "key": "main",
+            "short": "QA",
+            "label": "Sectional QA 12 — Water Caselet & Mix",
+            "qtype": "mcq",
+            "count": 30,
+            "durationMin": 40,
+            "questionIds": [
+              "sec-qa-m12-q01",
+              "sec-qa-m12-q02",
+              "sec-qa-m12-q03",
+              "sec-qa-m12-q04",
+              "sec-qa-m12-q05",
+              "sec-qa-m12-q06",
+              "sec-qa-m12-q07",
+              "sec-qa-m12-q08",
+              "sec-qa-m12-q09",
+              "sec-qa-m12-q10",
+              "sec-qa-m12-q11",
+              "sec-qa-m12-q12",
+              "sec-qa-m12-q13",
+              "sec-qa-m12-q14",
+              "sec-qa-m12-q15",
+              "sec-qa-m12-q16",
+              "sec-qa-m12-q17",
+              "sec-qa-m12-q18",
+              "sec-qa-m12-q19",
+              "sec-qa-m12-q20",
+              "sec-qa-m12-q21",
+              "sec-qa-m12-q22",
+              "sec-qa-m12-q23",
+              "sec-qa-m12-q24",
+              "sec-qa-m12-q25",
+              "sec-qa-m12-q26",
+              "sec-qa-m12-q27",
+              "sec-qa-m12-q28",
+              "sec-qa-m12-q29",
+              "sec-qa-m12-q30"
+            ]
+          }
+        ],
+        "stream": "QA"
+      },
+      "items": [
+        {
+          "id": "sec-qa-m12-q01",
+          "topic": "Algebra — Absolute Value",
+          "qtype": "mcq",
+          "prompt": "The real numbers x satisfy |x − 1| = 2|x + 2|. What is the product of all such values of x?",
+          "options": [
+            "6",
+            "−6",
+            "5",
+            "−5"
+          ],
+          "answer": 2,
+          "explanation": "Either x − 1 = 2(x + 2), giving x = −5, or x − 1 = −2(x + 2), giving x = −1. Both satisfy the original equation, and their product is 5.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Absolute Value"
+          ],
+          "shortcut": "An equality of absolute values gives two linear equations.",
+          "trap": "The two solutions are both negative; their product is positive."
+        },
+        {
+          "id": "sec-qa-m12-q02",
+          "topic": "Algebra — Logarithms",
+          "qtype": "mcq",
+          "prompt": "For positive x other than 1, log base x of 16 equals log base 4 of x. What is the sum of all possible values of x?",
+          "options": [
+            "5",
+            "17/4",
+            "4",
+            "15/4"
+          ],
+          "answer": 1,
+          "explanation": "Change of base gives ln(16)/ln(x) = ln(x)/ln(4), hence ln(x)² = ln(4)². Thus x = 4 or x = 1/4; both are valid logarithm bases. Their sum is 17/4.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Logarithms"
+          ],
+          "shortcut": "After changing bases, retain both signs when taking the square root.",
+          "trap": "A logarithm base may lie between 0 and 1; only 1 itself is excluded."
+        },
+        {
+          "id": "sec-qa-m12-q03",
+          "topic": "Algebra — Quadratic Roots",
+          "qtype": "mcq",
+          "prompt": "If α and β are the roots of t² − 8t + 15 = 0, what is α²/β + β²/α?",
+          "options": [
+            "152/15",
+            "64/15",
+            "16/3",
+            "128/15"
+          ],
+          "answer": 0,
+          "explanation": "The roots have sum 8 and product 15. The expression equals (α³ + β³)/(αβ) = ((α + β)³ − 3αβ(α + β))/15 = (512 − 360)/15 = 152/15.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Quadratic Roots"
+          ],
+          "shortcut": "Combine the fractions, then use symmetric sums.",
+          "trap": "Combining the fractions gives a sum of cubes, not a sum of squares."
+        },
+        {
+          "id": "sec-qa-m12-q04",
+          "topic": "Algebra — Progressions",
+          "qtype": "mcq",
+          "prompt": "An arithmetic progression has first term 3. The sum of its first 10 terms is 4 times the sum of its first 5 terms. What are its 8th term and the sum of its first 8 terms, respectively?",
+          "options": [
+            "45 and 180",
+            "48 and 192",
+            "42 and 180",
+            "45 and 192"
+          ],
+          "answer": 3,
+          "explanation": "Let the common difference be d. Then 5(6 + 9d) = 4 × (5/2)(6 + 4d), so d = 6. The eighth term is 3 + 7 × 6 = 45 and the first 8 terms sum to 8(3 + 45)/2 = 192.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Progressions"
+          ],
+          "shortcut": "Use the sum formula on both sides before solving for the common difference.",
+          "trap": "The eighth term has seven common differences after the first term."
+        },
+        {
+          "id": "sec-qa-m12-q05",
+          "topic": "Algebra — Geometric Progressions",
+          "qtype": "mcq",
+          "prompt": "Three consecutive terms of a geometric progression are positive and increasing. Their sum is 14 and their middle term is 4. What is the fifth term of the progression if these are its first three terms?",
+          "options": [
+            "64",
+            "24",
+            "32",
+            "16"
+          ],
+          "answer": 2,
+          "explanation": "Let the first and third terms be a and c. Then a + c = 10 and ac = 4² = 16, so a and c are 2 and 8. Increasing order makes the first three terms 2, 4, 8, with common ratio 2; the fifth is 32.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Geometric Progressions"
+          ],
+          "shortcut": "For three terms in geometric progression, the middle term squared equals the product of its neighbours.",
+          "trap": "The fourth term is 16; the question asks for the fifth."
+        },
+        {
+          "id": "sec-qa-m12-q06",
+          "topic": "Algebra — Modulus",
+          "qtype": "mcq",
+          "prompt": "For non-negative real x, how many solutions are there to |x| + |x − 4| = x + 2?",
+          "options": [
+            "5",
+            "2",
+            "0",
+            "1"
+          ],
+          "answer": 1,
+          "explanation": "On 0 ≤ x ≤ 4 the left side is 4, so x = 2. For x > 4 the left side is 2x − 4, giving x = 6. Both lie in their respective intervals, so there are two solutions.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Modulus"
+          ],
+          "shortcut": "Solve separately on either side of the breakpoint 4, then check the interval.",
+          "trap": "The expression is constant only between 0 and 4; a second solution may lie beyond 4."
+        },
+        {
+          "id": "sec-qa-m12-q07",
+          "topic": "Algebra — Symmetric Expressions",
+          "qtype": "mcq",
+          "prompt": "Real numbers x, y and z satisfy x + y + z = 9, xy + yz + zx = 23 and xyz = 15. What is x³ + y³ + z³?",
+          "options": [
+            "153",
+            "198",
+            "108",
+            "729"
+          ],
+          "answer": 0,
+          "explanation": "The identity x³ + y³ + z³ = (x + y + z)³ − 3(x + y + z)(xy + yz + zx) + 3xyz gives 729 − 621 + 45 = 153.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Symmetric Expressions"
+          ],
+          "shortcut": "Use elementary symmetric sums; finding x, y and z is not necessary.",
+          "trap": "Omitting the 3xyz term gives 108 instead of the required sum."
+        },
+        {
+          "id": "sec-qa-m12-q08",
+          "topic": "Algebra — Rational Equations",
+          "qtype": "mcq",
+          "prompt": "For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?",
+          "options": [
+            "3",
+            "−7",
+            "6",
+            "7"
+          ],
+          "answer": 3,
+          "explanation": "With x ≠ 1, 3, clearing denominators gives 2x − 4 = (x − 1)(x − 3), or x² − 6x + 7 = 0. Neither excluded value is a root. Its two real roots have product 7.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Rational Equations"
+          ],
+          "shortcut": "Once the domain is stated, use the constant term of the resulting monic quadratic.",
+          "trap": "The sum of the roots is 6, but the question asks for their product."
+        },
+        {
+          "id": "sec-qa-m12-q09",
+          "topic": "Number System — Divisibility",
+          "qtype": "mcq",
+          "prompt": "How many three-digit positive integers are divisible by both 12 and 7 but are not divisible by 18?",
+          "options": [
+            "3",
+            "8",
+            "7",
+            "10"
+          ],
+          "answer": 2,
+          "explanation": "Multiples of both 12 and 7 are multiples of 84; there are floor(999/84) − floor(99/84) = 10 in the range. Those also divisible by 18 are multiples of lcm(84,18) = 252, of which there are 3. The required count is 10 − 3 = 7.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Number System — Divisibility"
+          ],
+          "shortcut": "Combine the mandatory divisibility conditions first, then subtract their overlap with the forbidden one.",
+          "trap": "Subtracting all three-digit multiples of 18 removes numbers that were never multiples of 84."
+        },
+        {
+          "id": "sec-qa-m12-q10",
+          "topic": "Number System — Congruences",
+          "qtype": "mcq",
+          "prompt": "How many three-digit positive integers are divisible by 7, leave remainder 2 when divided by 9, and leave remainder 1 when divided by 5?",
+          "options": [
+            "3",
+            "5",
+            "2",
+            "0"
+          ],
+          "answer": 2,
+          "explanation": "The last two conditions combine as n ≡ 11 (mod 45). Among these values, 56 is divisible by 7, so n ≡ 56 (mod 315). The three-digit solutions are 371 and 686, giving two.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Number System — Congruences"
+          ],
+          "shortcut": "Combine the remainders first, then impose the third condition on the resulting progression.",
+          "trap": "The smallest positive solution, 56, is not three-digit."
+        },
+        {
+          "id": "sec-qa-m12-q11",
+          "topic": "Number System — Factorials",
+          "qtype": "mcq",
+          "prompt": "Let a be the number of trailing zero digits when 80! is written in base 12, and b the number when it is written in base 10. What are a − b and the ratio a:b, in that order?",
+          "options": [
+            "36 and 17:19",
+            "17 and 36:19",
+            "19 and 36:19",
+            "17 and 19:36"
+          ],
+          "answer": 1,
+          "explanation": "In 80!, the exponents of 2, 3 and 5 are respectively 78, 36 and 19. A factor 12 needs two 2s and one 3, so a = min(39,36) = 36. A factor 10 needs a 2 and a 5, so b = min(78,19) = 19. The difference is 17 and the ratio is 36:19.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Number System — Factorials"
+          ],
+          "shortcut": "Find prime exponents once, then apply the prime requirements of each base.",
+          "trap": "The number 36 is the count for base 12, not the difference between the two counts."
+        },
+        {
+          "id": "sec-qa-m12-q12",
+          "topic": "Arithmetic — Speed",
+          "qtype": "mcq",
+          "prompt": "A car travels 60 km at a constant speed and the next 120 km at a speed 20 km/h higher. The entire journey takes 3½ hours. What was its speed on the first 60 km?",
+          "options": [
+            "40 km/h",
+            "45 km/h",
+            "50 km/h",
+            "60 km/h"
+          ],
+          "answer": 0,
+          "explanation": "If the first speed is v km/h, 60/v + 120/(v + 20) = 7/2. Clearing denominators gives 7v² − 220v − 2400 = (v − 40)(7v + 60) = 0. Only the positive solution v = 40 is admissible.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Speed"
+          ],
+          "shortcut": "Write each segment’s time as distance divided by its own speed.",
+          "trap": "The total distance divided by total time is the average speed, not the first-segment speed."
+        },
+        {
+          "id": "sec-qa-m12-q13",
+          "topic": "Arithmetic — Interest",
+          "qtype": "mcq",
+          "prompt": "The difference between compound interest compounded annually and simple interest on the same principal for two years is Rs 144. If the principal is Rs 10,000 and the annual rate is positive, what is the amount under compound interest after two years?",
+          "options": [
+            "Rs 12,400",
+            "Rs 11,440",
+            "Rs 12,144",
+            "Rs 12,544"
+          ],
+          "answer": 3,
+          "explanation": "For two years, the interest difference is P(r/100)². Thus 10,000(r/100)² = 144 and the positive rate is 12%. The compound amount is 10,000 × 1.12² = Rs 12,544.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Interest"
+          ],
+          "shortcut": "The two-year difference is the interest on the first year’s interest.",
+          "trap": "The simple-interest amount Rs 12,400 leaves out the second year’s interest on interest."
+        },
+        {
+          "id": "sec-qa-m12-q14",
+          "topic": "Arithmetic — Averages",
+          "qtype": "mcq",
+          "prompt": "The average age of 15 workers is 32 years. Five workers with average age 26 leave and are replaced by five others; the average of the 15 workers becomes 34. What is the average age of the new five workers?",
+          "options": [
+            "34 years",
+            "36 years",
+            "32 years",
+            "30 years"
+          ],
+          "answer": 2,
+          "explanation": "The total age increases by 15 × 2 = 30 years. The five replacements therefore have a total 30 years above the departing five, whose total was 5 × 26 = 130. Their total is 160, giving an average of 32 years.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Averages"
+          ],
+          "shortcut": "The group total changes by group size times the change in average.",
+          "trap": "The increase of 2 applies to all 15 workers, not merely the five replacements."
+        },
+        {
+          "id": "sec-qa-m12-q15",
+          "topic": "Geometry — Right Triangles",
+          "qtype": "mcq",
+          "prompt": "A right triangle has perimeter 60 cm and hypotenuse 26 cm. What is its inradius?",
+          "options": [
+            "6 cm",
+            "4 cm",
+            "3 cm",
+            "5 cm"
+          ],
+          "answer": 1,
+          "explanation": "The legs sum to 60 − 26 = 34. For a right triangle, r = (a + b − c)/2, so r = (34 − 26)/2 = 4 cm. Equivalently, the legs have product 240 and the area is 120; dividing by semiperimeter 30 again gives 4.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Right Triangles"
+          ],
+          "shortcut": "For a right triangle use r = (sum of legs − hypotenuse)/2.",
+          "trap": "The perimeter must first be reduced by the hypotenuse to get the sum of the legs."
+        },
+        {
+          "id": "sec-qa-m12-q16",
+          "topic": "Geometry — Circle Chords",
+          "qtype": "mcq",
+          "prompt": "A point P is 26 cm from the centre of a circle of radius 10 cm. Tangents from P touch the circle at A and B. What is the length of chord AB?",
+          "options": [
+            "240/13 cm",
+            "120/13 cm",
+            "160/13 cm",
+            "20 cm"
+          ],
+          "answer": 0,
+          "explanation": "The tangent length is √(26² − 10²) = 24. The line from the centre to P bisects the chord of contact. Similar right triangles give half the chord as radius × tangent / centre-to-point distance = 10 × 24/26 = 120/13, so AB = 240/13 cm.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Circle Chords"
+          ],
+          "shortcut": "Use similarity in the right triangle formed by the centre, a tangent point and P.",
+          "trap": "The length 120/13 cm is only half the chord."
+        },
+        {
+          "id": "sec-qa-m12-q17",
+          "topic": "Geometry — Coordinate Geometry",
+          "qtype": "mcq",
+          "prompt": "A triangle has vertices (1, 2), (7, 2) and (3, 8). Its centroid is G. What is the area of the triangle formed by G and the first two vertices?",
+          "options": [
+            "9 square units",
+            "12 square units",
+            "18 square units",
+            "6 square units"
+          ],
+          "answer": 3,
+          "explanation": "The base from (1,2) to (7,2) has length 6. The centroid has y-coordinate (2 + 2 + 8)/3 = 4, so its perpendicular distance from the base y = 2 is 2. The required area is 6 × 2/2 = 6.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Coordinate Geometry"
+          ],
+          "shortcut": "A centroid is one third of the altitude from a chosen base.",
+          "trap": "The full triangle has area 18; the centroid triangle on a fixed side has one third, not one half, of that area."
+        },
+        {
+          "id": "sec-qa-m12-q18",
+          "topic": "Geometry — Cyclic Quadrilaterals",
+          "qtype": "mcq",
+          "prompt": "Opposite angles of a cyclic quadrilateral measure (2x + 10)° and (3x + 20)°. What is the positive difference between those two angles?",
+          "options": [
+            "30°",
+            "60°",
+            "40°",
+            "20°"
+          ],
+          "answer": 2,
+          "explanation": "Opposite angles of a cyclic quadrilateral sum to 180°, so 5x + 30 = 180 and x = 30. The angles are 70° and 110°, whose difference is 40°.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Cyclic Quadrilaterals"
+          ],
+          "shortcut": "Write the supplementary-angle condition before substituting.",
+          "trap": "Opposite angles are supplementary, not generally equal."
+        },
+        {
+          "id": "sec-qa-m12-q19",
+          "topic": "Geometry — Solids",
+          "qtype": "mcq",
+          "prompt": "A solid sphere is melted into identical smaller spheres, each with half the original radius. Assuming no material is lost, by what percentage does the total surface area increase?",
+          "options": [
+            "400%",
+            "100%",
+            "50%",
+            "200%"
+          ],
+          "answer": 1,
+          "explanation": "Volume scales as the cube of radius, so the number of smaller spheres is 2³ = 8. Each has one quarter of the original surface area. Their combined area is 8/4 = 2 times the original, an increase of 100%.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Solids"
+          ],
+          "shortcut": "Use the cube for the number of spheres and the square for each surface area.",
+          "trap": "The final area is 200% of the original; the increase is 100%, not 200%."
+        },
+        {
+          "id": "sec-qa-m12-q20",
+          "topic": "Modern Maths — Arrangements",
+          "qtype": "mcq",
+          "prompt": "Six distinct students including A, B and C stand in a row. C must stand at one end, and A and B must not stand next to each other. How many arrangements are possible?",
+          "options": [
+            "240",
+            "144",
+            "120",
+            "96"
+          ],
+          "answer": 1,
+          "explanation": "Choose one of two ends for C. Of the 5! orders of the remaining students, 2 × 4! have A and B adjacent, treating them as a block. The count is 2(120 − 48) = 144.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Modern Maths — Arrangements"
+          ],
+          "shortcut": "Fix C at an end, then subtract the adjacent-block arrangements.",
+          "trap": "The adjacent block can be ordered AB or BA, so its internal order contributes a factor of 2."
+        },
+        {
+          "id": "sec-qa-m12-q21",
+          "topic": "Modern Maths — Conditional Probability",
+          "qtype": "mcq",
+          "prompt": "Three fair six-sided dice are rolled. Given that their sum is even and at least one die shows 6, what is the probability that exactly two dice show the same number, and what is the probability that exactly two dice show 6?",
+          "options": [
+            "21/46 and 3/23",
+            "21/46 and 1/2",
+            "15/46 and 3/23",
+            "3/23 and 21/46"
+          ],
+          "answer": 0,
+          "explanation": "If exactly one die is 6, its position has 3 choices and the other two dice, from 1 to 5, have matching parity in 13 ordered ways. Exactly two sixes with an even third die contribute 3 × 2 = 6 outcomes, and three sixes contribute 1: the conditional sample has 39 + 6 + 1 = 46 outcomes. For exactly two equal, the one-six cases require the other two dice to match, giving 3 × 5 = 15; the two-six cases give 6 more. The probabilities are 21/46 and 6/46 = 3/23, respectively.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Modern Maths — Conditional Probability"
+          ],
+          "shortcut": "Partition first by the number of sixes; the conditional sample is not all even-sum outcomes.",
+          "trap": "Three sixes satisfy the condition but do not have exactly two equal dice."
+        },
+        {
+          "id": "sec-qa-m12-q22",
+          "topic": "Modern Maths — Sets",
+          "qtype": "mcq",
+          "prompt": "In a group of 80 people, 40 belong to A and 35 belong to B. Half of the people in A also belong to B. How many belong to exactly one set, and how many belong to neither?",
+          "options": [
+            "55 and 25",
+            "35 and 20",
+            "25 and 35",
+            "35 and 25"
+          ],
+          "answer": 3,
+          "explanation": "The overlap contains 40/2 = 20 people. Exactly one is (40 − 20) + (35 − 20) = 35. The union has 40 + 35 − 20 = 55 people, so 80 − 55 = 25 belong to neither.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Modern Maths — Sets"
+          ],
+          "shortcut": "Find the overlap, then distinguish the exclusive regions from the union.",
+          "trap": "The union has 55 people, but it includes the 20 belonging to both."
+        },
+        {
+          "id": "sec-qa-m12-q23",
+          "topic": "Modern Maths — Counting",
+          "qtype": "mcq",
+          "prompt": "How many ordered triples of non-negative integers (x, y, z) satisfy x + y + z = 10, x ≥ 2 and y ≤ 3?",
+          "options": [
+            "15",
+            "36",
+            "30",
+            "45"
+          ],
+          "answer": 2,
+          "explanation": "Put u = x − 2, so u + y + z = 8 with non-negative variables. There are C(10,2) = 45 unrestricted triples. Those with y ≥ 4 become u + (y − 4) + z = 4, giving C(6,2) = 15. Subtracting yields 30.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Modern Maths — Counting"
+          ],
+          "shortcut": "Shift the lower bound, then subtract the cases that violate the upper bound.",
+          "trap": "C(10,2) counts all non-negative y and does not enforce y ≤ 3."
+        },
+        {
+          "id": "sec-qa-m12-q24",
+          "topic": "Modern Maths — Statistics",
+          "qtype": "mcq",
+          "prompt": "Five observations have mean 8 and population variance 6. A sixth observation, 14, is added. What is the population variance of the six observations?",
+          "options": [
+            "8",
+            "10",
+            "11",
+            "12"
+          ],
+          "answer": 1,
+          "explanation": "The original sum is 40 and the sum of squares is 5(6 + 8²) = 350. After adding 14, the mean is 54/6 = 9 and the sum of squares is 350 + 196 = 546. The new population variance is 546/6 − 9² = 10.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Modern Maths — Statistics"
+          ],
+          "shortcut": "Recover the sum and sum of squares before updating the data.",
+          "trap": "The variance is relative to the new mean 9, not the old mean 8."
+        },
+        {
+          "id": "sec-qa-m12-q25",
+          "topic": "Modern Maths — Arrangements",
+          "qtype": "mcq",
+          "prompt": "Seven distinct letters comprise three vowels and four consonants, including B and C. How many arrangements have no adjacent vowels and also do not have B next to C?",
+          "options": [
+            "1152",
+            "1440",
+            "864",
+            "720"
+          ],
+          "answer": 0,
+          "explanation": "Without the B–C restriction, arrange consonants and fill three of five gaps with the vowels: 4! × C(5,3) × 3! = 1440. For B and C adjacent, treat them as a block while ordering consonants: 2 × 3! orders. The internal gap between B and C must stay empty, leaving four gaps from which to choose three, and 3! vowel orders. Subtract 2 × 3! × C(4,3) × 3! = 288, leaving 1152.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Modern Maths — Arrangements"
+          ],
+          "shortcut": "Subtract the B–C-adjacent cases from arrangements with separated vowels.",
+          "trap": "If B and C are to remain adjacent, no vowel may be inserted in their internal gap."
+        },
+        {
+          "id": "sec-qa-m12-q26",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "How much water is delivered in total by all five pumps that day?",
+          "options": [
+            "2,45,400 litres",
+            "3,08,400 litres",
+            "2,59,200 litres",
+            "2,53,200 litres"
+          ],
+          "answer": 3,
+          "explanation": "Gross output equals flow × 60 × hours. After losses, P, Q, R, S and T deliver respectively 48,000, 43,200, 64,800, 48,600 and 48,600 litres. Their sum is 2,53,200 litres. The 3,08,400-litre option is gross output before loss.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Compute gross flow for each pump, then retain the post-loss percentage.",
+          "trap": "Gross output includes water lost before delivery.",
+          "passage": "Five independent pumps each run at the stated constant gross flow rate for the stated number of hours in a day. The indicated percentage of the water pumped is lost before delivery; the rest is delivered. Loss percentages apply to the gross quantity. There are no other losses.\n\nPump | Gross flow (litres/minute) | Running time (hours) | Loss (%)\nP | 100 | 10 | 20\nQ | 80 | 12 | 25\nR | 150 | 8 | 10\nS | 120 | 9 | 25\nT | 90 | 10 | 10"
+        },
+        {
+          "id": "sec-qa-m12-q27",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "What fraction of the total delivered water comes from R?",
+          "options": [
+            "27/100",
+            "25/108",
+            "54/211",
+            "18/71"
+          ],
+          "answer": 2,
+          "explanation": "R delivers 150 × 60 × 8 × 90% = 64,800 litres out of 2,53,200 litres. Cancelling common factors gives 54/211. Using R's gross output in the numerator would ignore its loss.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Divide R’s delivered amount by the total delivered by all pumps.",
+          "trap": "Both numerator and denominator must be measured after losses.",
+          "passage": "Five independent pumps each run at the stated constant gross flow rate for the stated number of hours in a day. The indicated percentage of the water pumped is lost before delivery; the rest is delivered. Loss percentages apply to the gross quantity. There are no other losses.\n\nPump | Gross flow (litres/minute) | Running time (hours) | Loss (%)\nP | 100 | 10 | 20\nQ | 80 | 12 | 25\nR | 150 | 8 | 10\nS | 120 | 9 | 25\nT | 90 | 10 | 10"
+        },
+        {
+          "id": "sec-qa-m12-q28",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "If Q's loss falls from 25% to 20%, with its flow and running time unchanged, how much additional water does Q deliver?",
+          "options": [
+            "11,520 litres",
+            "2,880 litres",
+            "2,160 litres",
+            "3,600 litres"
+          ],
+          "answer": 1,
+          "explanation": "Q pumps 80 × 60 × 12 = 57,600 litres gross. A five-percentage-point reduction in loss saves 5% of this gross quantity, or 2,880 litres. The change is not 5% of the previously delivered amount.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Apply the five-percentage-point loss change to Q’s gross output.",
+          "trap": "The percentage-point change applies to gross output, not the old delivered amount.",
+          "passage": "Five independent pumps each run at the stated constant gross flow rate for the stated number of hours in a day. The indicated percentage of the water pumped is lost before delivery; the rest is delivered. Loss percentages apply to the gross quantity. There are no other losses.\n\nPump | Gross flow (litres/minute) | Running time (hours) | Loss (%)\nP | 100 | 10 | 20\nQ | 80 | 12 | 25\nR | 150 | 8 | 10\nS | 120 | 9 | 25\nT | 90 | 10 | 10"
+        },
+        {
+          "id": "sec-qa-m12-q29",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "Keeping S's running time and loss percentage fixed, what gross flow rate would enable it to deliver as much water as R currently delivers?",
+          "options": [
+            "160 litres/minute",
+            "135 litres/minute",
+            "144 litres/minute",
+            "180 litres/minute"
+          ],
+          "answer": 0,
+          "explanation": "R currently delivers 64,800 litres. If S's flow is x litres/minute, it delivers x × 9 × 60 × 0.75 litres. Setting this to 64,800 gives x = 160. The loss must still be applied to S's gross output.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Work backwards from R’s delivered total, retaining S’s own loss rate.",
+          "trap": "The new rate is gross flow, so S’s loss must still be applied.",
+          "passage": "Five independent pumps each run at the stated constant gross flow rate for the stated number of hours in a day. The indicated percentage of the water pumped is lost before delivery; the rest is delivered. Loss percentages apply to the gross quantity. There are no other losses.\n\nPump | Gross flow (litres/minute) | Running time (hours) | Loss (%)\nP | 100 | 10 | 20\nQ | 80 | 12 | 25\nR | 150 | 8 | 10\nS | 120 | 9 | 25\nT | 90 | 10 | 10"
+        },
+        {
+          "id": "sec-qa-m12-q30",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "Two pumps deliver the same amount of water. How much more water does the one with the greater gross output pump before loss?",
+          "options": [
+            "10,800 litres",
+            "5,400 litres",
+            "9,000 litres",
+            "16,200 litres"
+          ],
+          "answer": 0,
+          "explanation": "S and T each deliver 48,600 litres. Their gross outputs are 120 × 60 × 9 = 64,800 and 90 × 60 × 10 = 54,000 litres, respectively. S pumps 10,800 litres more before loss; equal delivered amounts do not imply equal gross outputs.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Compute delivered volumes first to identify the equal pair.",
+          "trap": "Equal delivered amounts can come from different gross amounts and losses.",
+          "passage": "Five independent pumps each run at the stated constant gross flow rate for the stated number of hours in a day. The indicated percentage of the water pumped is lost before delivery; the rest is delivered. Loss percentages apply to the gross quantity. There are no other losses.\n\nPump | Gross flow (litres/minute) | Running time (hours) | Loss (%)\nP | 100 | 10 | 20\nQ | 80 | 12 | 25\nR | 150 | 8 | 10\nS | 120 | 9 | 25\nT | 90 | 10 | 10"
         }
       ]
     }
