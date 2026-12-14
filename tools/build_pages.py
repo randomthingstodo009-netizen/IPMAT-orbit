@@ -94,10 +94,17 @@ def esc(value):
 
 
 def load_data():
-    """Read the app's own data so every number on a page is a real one."""
-    mock = (ROOT / 'src' / 'mock-data.js').read_text(encoding='utf-8')
+    """Read the app's own data so every number on a page is a real one.
+
+    Read through the runtime loader, not the JSON file: the VARC and LRDI
+    sectionals and most of the VARC bank are injected by their own scripts at
+    load time, so the file alone is missing 57 sectionals and 2,423 questions.
+    A page built from the file said "20 sectional papers" beside a Mock tab
+    that said 77.
+    """
+    import shelf_counts
     daily = (ROOT / 'src' / 'daily-varc-data.js').read_text(encoding='utf-8')
-    mocks = json.loads(mock.split('=', 1)[1].strip().rstrip(';'))
+    mocks = shelf_counts.load_runtime()
     vocab = json.loads(daily.split('=', 1)[1].strip().rstrip(';'))
     return mocks, vocab
 
@@ -317,35 +324,43 @@ def page_mock_tests(mocks, by_section, by_type):
 
 def page_sectional(mocks):
     sa = [t for t in mocks['topics'] if t['kind'] == 'sectional']
+    # This page counted only the QA papers, and only those filed under one group
+    # name, so it advertised 20 sectionals while the app's own Sectional tab
+    # listed 77. Counting with the app's rule (shelf_counts mirrors
+    # sectionalMcqSets) means the page and the tab cannot disagree.
+    import shelf_counts
     mcq = []
-    for stream in mocks['practice']:
-        for group in stream['groups']:
-            for item in group.get('items') or []:
-                if item.get('kind') == 'sectional' and group['group'] == 'Sectional Mocks':
-                    mcq.append(item)
+    for stream in shelf_counts.STREAMS:
+        mcq.extend(shelf_counts.sectional_mcq(mocks['practice'], stream))
+    varc_n = len([x for x in mcq if x['stream'] == 'VARC'])
+    lrdi_n = len([x for x in mcq if x['stream'] == 'LRDI'])
+    qa_n = len([x for x in mcq if x['stream'] == 'QA'])
     sa_rows = ''.join(
         f'<tr><td>{esc(t["title"].split("—", 1)[-1].strip())}</td>'
         f'<td class="num">{t["questionCount"]}</td><td class="num">{t["durationMin"]} min</td>'
         f'<td>{esc(t.get("emphasis") or "")}</td></tr>' for t in sa)
     mcq_rows = ''.join(
-        f'<tr><td>{esc(i["title"])}</td><td class="num">{i["questionCount"]}</td>'
-        f'<td class="num">{i["durationMin"]} min</td><td>{esc(i.get("note") or "")[:120]}</td></tr>'
+        f'<tr><td>{esc(i["title"])}</td><td class="num">{i["questions"]}</td>'
+        f'<td class="num">{i["minutes"]} min</td><td>{esc(i["stream"])}</td></tr>'
         for i in mcq)
     sample = render_question(mocks, sa[0]['sections'][0]['questionIds'][0],
                              'Sample short-answer item')
     body = f"""
 <h1>IPMAT sectional mocks &mdash; practise one section under the clock</h1>
-<p class="lede">A full paper tells you where you stand. A sectional tells you what to fix. Orbit has {len(sa) + len(mcq)} sectional papers for Quantitative Ability and the MCQ sections.</p>
-{facts((f'{len(sa)}', 'short-answer sectionals'), (f'{len(mcq)}', 'MCQ sectionals'),
-       ('40&ndash;45', 'minutes each'), ('1', 'section per paper'))}
+<p class="lede">A full paper tells you where you stand. A sectional tells you what to fix. Orbit has {len(sa) + len(mcq)} sectional papers, across all three sections of the paper.</p>
+{facts((f'{len(sa)}', 'numeric short-answer sectionals'), (f'{qa_n}', 'QA MCQ sectionals'),
+       (f'{varc_n}', 'VARC sectionals'), (f'{lrdi_n}', 'LRDI sectionals'))}
 <p>A sectional drops the endurance problem and keeps the time pressure. If your Indore QA score is stuck, the useful question is rarely "am I good at maths" but "which four topics eat my time" &mdash; and that only shows up when you sit 30 questions of one kind with nothing else on the screen.</p>
 <h2>Numeric short-answer sectionals</h2>
 <p>Fifteen items, forty-five minutes, answered on a number pad: no options to eliminate, no negative marking, no guessing your way to a mark. This is the format most students under-prepare for, because most practice material is MCQ-only.</p>
 <table><thead><tr><th>Sectional</th><th>Items</th><th>Time</th><th>Focus</th></tr></thead><tbody>{sa_rows}</tbody></table>
 {sample}
-<h2>MCQ sectionals</h2>
-<p>Thirty questions, forty minutes, marked +4 / &minus;1. Each paper is a full section of the paper rather than a topic drill, so the mix resembles what a real section throws at you.</p>
-<table><thead><tr><th>Sectional</th><th>Questions</th><th>Time</th><th>What it drills</th></tr></thead><tbody>{mcq_rows}</tbody></table>
+<h2>MCQ sectionals &mdash; Quantitative Ability</h2>
+<p>Thirty questions, forty minutes, marked +4 / &minus;1. Each paper is a full section rather than a topic drill, so the mix resembles what a real section throws at you.</p>
+<p>You cannot fix a total without knowing which section carried it, and a Quant score is the sum of how fast you read a paper and how well you spend the last ten minutes. These are the papers for that.</p>
+<h2>VARC and LRDI sectionals</h2>
+<p>{varc_n} Verbal Ability and Reading Comprehension sections, and {lrdi_n} for Logical Reasoning and Data Interpretation. A VARC section is forty-five questions in forty minutes and mixes MCQ with typed answers; the LRDI papers are twenty-five questions in forty, plus the shorter DI sets for a single chart at a time.</p>
+<table><thead><tr><th>Sectional</th><th>Questions</th><th>Time</th><th>Section</th></tr></thead><tbody>{mcq_rows}</tbody></table>
 <h2>When a sectional beats a full mock</h2>
 <ul>
 <li>You have 45 minutes, not two hours.</li>
@@ -356,8 +371,9 @@ def page_sectional(mocks):
 <p>Full papers live under <a href="../ipmat-mock-tests">mock tests</a>; topic drills live under <a href="../ipmat-practice-questions">practice questions</a>.</p>
 """
     return ('IPMAT Sectional Mocks — free timed section practice with solutions',
-            f'{len(sa) + len(mcq)} free IPMAT sectional papers: numeric short-answer sectionals and 30-question '
-            'MCQ sectionals, timed and marked, with worked solutions.',
+            f'{len(sa) + len(mcq)} free IPMAT sectional papers: {len(sa)} numeric short-answer sectionals, '
+            f'{qa_n} QA MCQ sectionals, {varc_n} VARC and {lrdi_n} LRDI, timed and marked, '
+            'with worked solutions.',
             body)
 
 

@@ -18,6 +18,20 @@
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const auth = window.ORBIT_AUTH;
   const config = window.ORBIT_CONFIG || {};
+
+  /* How many full papers the library holds, read from the library itself.
+     This copy said "all 14 mocks" for a long time after the Mock shelf had 35,
+     which is a promise a student can check in two clicks. A count that cannot
+     be derived is a count that will be wrong. */
+  function paperCount() {
+    const data = window.ORBIT_MOCK_DATA;
+    const papers = (data && data.papers) || [];
+    return papers.length;
+  }
+  function mockCopy() {
+    const n = paperCount();
+    return n ? 'all ' + n + ' mocks' : 'every mock';
+  }
   const legal = config.legal || {};
 
   if (!auth) return;
@@ -606,7 +620,7 @@
     if (!signedIn) {
       const locked = node('div', 'progress-locked');
       locked.append(node('strong', '', 'This is saved in this browser only. '));
-      locked.append(document.createTextNode('Clearing your browser data erases it. A free account keeps every attempt, syncs across devices, and unlocks all 14 mocks.'));
+      locked.append(document.createTextNode('Clearing your browser data erases it. A free account keeps every attempt, syncs across devices, and unlocks ' + mockCopy() + '.'));
       const cta = node('button', 'solid-button', 'Create a free account');
       cta.type = 'button';
       cta.addEventListener('click', () => { $('#progress-dialog').close(); showAuth(); });
@@ -724,7 +738,7 @@
     mock: {
       titleWith: 'Sign in to sit “%s”',
       title: 'Sign in to sit this mock',
-      body: 'This is a full-length paper and every score is kept against an account, so we know whose it is. Signing in also unlocks all 14 mocks and lets you compare attempts over time.'
+      body: 'This is a full-length paper and every score is kept against an account, so we know whose it is. Signing in also unlocks ' + mockCopy() + ' and lets you compare attempts over time.'
     },
     practice: {
       titleWith: 'Sign in to start “%s”',
