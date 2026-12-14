@@ -74,9 +74,18 @@ def canonical_tags():
             "r='3' fill='%23306450'/%3E%3Cellipse cx='11' cy='24' rx='3' ry='6' "
             "fill='none' stroke='%23dc987b' stroke-width='2'/%3E%3C/svg%3E")
     title = 'Orbit — Your IPMAT, in orbit'
-    description = ('Your IPMAT, in orbit. Plan your preparation, practise with a '
-                   '3,000+ question bank and 14 full-length mocks, and build a '
-                   'little progress every day.')
+    # The counts are read, never typed. This sentence used to say "14
+    # full-length mocks" long after the library held 35, which was the one
+    # claim a stranger saw before visiting. shelf_counts derives them from the
+    # library the page ships, sectionals included.
+    from shelf_counts import counts as shelf
+    shelf = shelf()
+    # No article before a number: "a 8,262-question bank" is wrong and will be
+    # wrong in the other direction the moment the bank crosses a round number.
+    description = (
+        'Your IPMAT, in orbit. Plan your preparation, practise on '
+        f"{shelf['questions']:,} questions, sit {shelf['full_length']} full-length "
+        f"mocks or {shelf['sectionals']} sectionals. Free, and stays free.")
     # Structured data lets Google show the site name rather than the raw URL.
     structured = json.dumps({
         '@context': 'https://schema.org',

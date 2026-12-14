@@ -847,7 +847,10 @@
     if (!count) continue;
     if (mode === 'learn') { $('#' + mode + '-note').textContent = count + ' learning points ready'; continue; }
     if (mode === 'practice') {
-      // Practice is a shelf of sets: 47 sectional papers plus 11 drills.
+      // Practice is a shelf of sets: the sectional papers plus the topic drills.
+      // Counted, not typed: the 47 and 11 this comment used to carry had both
+      // drifted, and a stale number in a comment is how a stale number in the
+      // copy gets written next time.
       const groups = (content.practiceGroups || {});
       const sets = Object.values(groups).reduce(
         (n, gs) => n + gs.reduce((m, g) => m + g.sets.length, 0), 0);

@@ -37,6 +37,14 @@
      Nothing is recorded for a guest, so nothing can be lost by signing in. */
   const GUEST_LIMITS = Object.freeze({ mocks: 0, practiceSets: 0, history: 0 });
 
+  /* How many full papers the library holds. Read from the data the page ships,
+     so a paper added tomorrow changes this sentence with no edit here. */
+  function allPapers() {
+    const data = window.ORBIT_MOCK_DATA;
+    const papers = (data && data.papers) || [];
+    return papers.length ? 'all ' + papers.length + ' papers' : 'every mock paper';
+  }
+
   const LOCAL_PREFIX = 'orbit.';        // existing app keys (examDate, strategy…)
   const GUEST_PREFIX = 'orbit.guest.';  // guest-only progress
   const USER_PREFIX = 'orbit.user.';    // last signed-in snapshot for offline
@@ -375,7 +383,11 @@
       if (used < GUEST_LIMITS.mocks) return { allowed: true, used, limit: GUEST_LIMITS.mocks, reason: '' };
       return {
         allowed: false, used, limit: GUEST_LIMITS.mocks,
-        reason: 'Sign in first to sit a mock paper. A free account keeps every score and unlocks all 14 papers.'
+        // The count is read from the library, not typed: this said "all 14
+        // papers" while the Mock shelf held 35, and a student who has just hit
+        // the limit is the least tolerant reader of a wrong number.
+        reason: 'Sign in first to sit a mock paper. A free account keeps every score and unlocks '
+          + allPapers() + '.'
       };
     }
     const used = new Set(attempts.filter(a => a.kind === 'practice').map(a => a.refId)).size;

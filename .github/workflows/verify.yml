@@ -319,6 +319,15 @@ jobs:
           fi
           echo "index.html matches src/"
 
+      # The shared link promised "14 full mocks" while the library held 35, and
+      # the sectional page promised 20 while the Mock tab listed 77. Both were
+      # true when written and neither failed when they stopped being true.
+      # Every count the site publishes is derived from the library by
+      # tools/shelf_counts.py, and this asserts the pages, the share tags and
+      # the card image all agree with it.
+      - name: Every published count agrees with the library
+        run: python3 tools/check_site_claims.py
+
       # Google Search Console fetches this file from the site root to prove we
       # own the site. It is published by Vercel (see the buildCommand in
       # vercel.json); if it is deleted or renamed, verification silently breaks

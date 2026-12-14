@@ -219,9 +219,18 @@ key and checks structure, formatting and answer-position balance:
 python3 tools/audit_bank.py --json /tmp/audit.json
 ```
 
-Current state: **2580 questions, 14 full-length papers, 47 sectional papers,
-11 practice drills, 360/360 algebra items solved, 0 key mismatches, 0 errors, no
-question repeated anywhere in the bank**.
+Current state (from `python3 tools/shelf_counts.py`, which reads the library
+the page ships rather than a typed number): **8,262 questions, 35 full-length
+papers (19 written to a published pattern, 16 real past papers), 77 sectional
+papers, 360/360 algebra items solved, 0 key mismatches, 0 errors, no question
+repeated anywhere in the bank**.
+
+Those counts are the ones the site publishes, so they are derived and gated
+rather than written down here by hand: `tools/build_og_image.py` draws the
+share card from them, `build.py` writes the social description from them, and
+`tools/check_site_claims.py` fails CI if any published page disagrees. The
+README previously said "14 full-length papers, 47 sectional papers", which had
+been wrong for a while in both directions.
 
 `IPMAT Indore — Mixed Mock 04` is a newly authored paper: 90 fresh items in the
 published Indore split (30 QA-MCQ, 15 QA-SA, 45 VARC), mixed difficulty with no
@@ -232,9 +241,10 @@ numeric key is *computed* by `tools/fresh_papers/qa_gen.py` rather than typed.
 Mock 05 and 06 are queued and need their own 90 items each.
 
 Practice and Mock are separate shelves. **Practice** holds the topic drills and
-the 47 sectional papers, grouped by area and reached through the area → topic
-chart. **Mock** holds the 14 full-length papers and a Sectional library that
-carries the six Indore short-answer papers. A practice set and a mock run on the
+the sectional papers, grouped by area and reached through the area → topic
+chart. **Mock** holds the 35 full-length papers and the Sectional library, which
+carries the ten Indore short-answer papers alongside the QA, VARC and LRDI
+sectionals — 77 sectionals in all. A practice set and a mock run on the
 same engine, so both get the palette, mark-for-review and the analysis screen.
 
 Two tools own the data shape:
