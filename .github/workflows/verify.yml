@@ -877,6 +877,9 @@ jobs:
       - name: QA formula sheet probe
         run: node tools/formulas_probe.js
 
+      - name: QA formula picker and topic layout fit phones
+        run: python3 tools/formula_layout_audit.py
+
       # The 12-question RC exam block, which is a different object from the 45
       # question sectional: two passages of six, 20 minutes, on its own shelf at
       # the top of Practice -> VARC. This drives the shelf, the card, the
