@@ -278,6 +278,49 @@
      One card per topic. Each formula is a row: the formula itself, then why you
      reach for it, then the worked example. The three are visually distinct so a
      student revising quickly can read only the left column. */
+  /* Split a formula line into the separate statements it carries.
+     A third of the bank packs two to five formulas into one string, separated
+     by a semicolon or by two spaces: "Expenditure = Price × Consumption; % change
+     in expenditure = a + b + ab/100". Set as one line that reads as a paragraph
+     of maths, which is exactly the wall this sheet was meant not to be.
+
+     The split is deliberately shallow. It only cuts where the bank already put a
+     separator, never inside brackets, and it refuses to cut when the halves are
+     not both substantial — so "1/2 = 50%, 1/3 = 33.33%, …" stays one list, and a
+     line that is a single statement comes back untouched. */
+  function splitStatements(text) {
+    const source = String(text || '');
+    if (!source) return [];
+    const out = [];
+    source.split(/;\s*/).forEach(part => {
+      // A semicolon list of equal clauses is one idea: keep it whole.
+      const halves = part.split(/\.\s{2,}|\s{2,}(?=[A-Za-z(])/);
+      halves.forEach(half => { if (half && half.trim()) out.push(half.trim()); });
+    });
+    // Nothing worth splitting, or a split that broke a bracket: keep the line.
+    if (out.length < 2) return [source.trim()];
+    const balanced = out.every(h => (h.match(/\(/g) || []).length
+      === (h.match(/\)/g) || []).length);
+    if (!balanced) return [source.trim()];
+    return out;
+  }
+
+  /* A memorisation list is not a sentence: eleven conversions separated by
+     commas set as running text is a paragraph nobody scans. When a line is
+     nothing but "label: a = b, c = d, …" and carries at least four equalities,
+     it is drawn as a grid of cells so the eye can find one conversion.
+     Returns null for anything else, so ordinary formulas are untouched. */
+  function memoriseGrid(text) {
+    const source = String(text || '');
+    const m = /^([A-Za-z ]{3,20}:)\s*(.+)$/.exec(source.trim());
+    if (!m) return null;
+    const body = m[2];
+    const cells = body.split(/[,;]\s*/).map(c => c.trim()).filter(Boolean);
+    if (cells.length < 4) return null;
+    if (!cells.every(c => /=/.test(c))) return null;
+    return { label: m[1].replace(/:$/, ''), cells };
+  }
+
   function formulaRow(item, index) {
     const row = el('li', 'fx-formula');
 
@@ -285,9 +328,26 @@
     row.append(num);
 
     const main = el('div', 'fx-formula-main');
-    const formula = el('p', 'fx-formula-f');
-    setMathInto(formula, item.f);
-    main.append(formula);
+    /* One line per statement. The first carries the entry's number; the rest are
+       set under it, so a two-formula entry reads as two formulas rather than as
+       a sentence that happens to contain a semicolon. */
+    const mem = memoriseGrid(item.f);
+    if (mem) {
+      main.append(el('p', 'fx-mem-label', mem.label));
+      const grid = el('div', 'fx-mem-grid');
+      mem.cells.forEach(cell => {
+        const box = el('span', 'fx-mem-cell');
+        setMathInto(box, cell);
+        grid.append(box);
+      });
+      main.append(grid);
+    }
+    const parts = mem ? [] : splitStatements(item.f);
+    parts.forEach((part, k) => {
+      const formula = el('p', 'fx-formula-f' + (k ? ' fx-formula-f-next' : ''));
+      setMathInto(formula, part);
+      main.append(formula);
+    });
     if (item.w) main.append(el('p', 'fx-formula-w', item.w));
     if (item.ex) {
       const ex = el('p', 'fx-formula-ex');
@@ -317,12 +377,21 @@
     card.id = 'fx-' + topic.key.replace(/[^a-zA-Z0-9]+/g, '-');
 
     const head = el('div', 'fx-card-head');
-    const left = el('div', '');
+    const left = el('div', 'fx-card-titlewrap');
     left.append(el('p', 'fx-card-eyebrow', area.name + ' / ' + topic.formulas.length + ' formulas'));
     const h = el('h3', 'fx-card-title', topic.name);
     left.append(h);
     if (topic.blurb) left.append(el('p', 'fx-card-blurb', topic.blurb));
-    head.append(left);
+    /* The title is the fold control. A button around the heading rather than a
+       caret in a corner, so the target is the whole line a student is already
+       looking at, and the state is announced to a screen reader. */
+    const toggle = el('button', 'fx-card-toggle');
+    toggle.type = 'button';
+    toggle.append(left);
+    const caret = el('span', 'fx-card-caret');
+    caret.append(icon('arrow'));
+    toggle.append(caret);
+    head.append(toggle);
 
     // The AI pair sits at the top of the card, where a student who has just
     // read the list will look, not at the bottom below six screens of formulas.
@@ -366,6 +435,22 @@
       up.addEventListener('click', () => { state.topic = null; render(); });
       card.append(up);
     }
+
+    /* Fold state. `opts.folded` is the initial state; pressing the title
+       flips it. The body (practise link, list, back link) is wrapped so one
+       class hides all of it, and aria-expanded keeps the control honest. */
+    if (opts && opts.folded) {
+      card.classList.add('is-folded');
+      toggle.setAttribute('aria-expanded', 'false');
+    } else {
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+    toggle.addEventListener('click', event => {
+      // A press on a button inside the header is that button's business.
+      if (event.target.closest && event.target.closest('.fx-card-actions')) return;
+      const folded = card.classList.toggle('is-folded');
+      toggle.setAttribute('aria-expanded', folded ? 'false' : 'true');
+    });
     return card;
   }
 
@@ -504,7 +589,25 @@
       }
     }
 
-    area.topics.forEach(topic => container.append(topicCard(area, topic, { compact: false })));
+    /* One topic at a time, not the whole area at once.
+       "All" used to stack every card: Geometry opened as 191 formulas in one
+       uninterrupted scroll, which is the crowd this sheet is supposed to
+       avoid. Each topic is now a section with its list folded away; the first
+       is open so the page is never blank, and opening one leaves the others
+       as titles a student can jump to. The chip row above still opens a single
+       topic directly for anyone who knows which one they want. */
+    area.topics.forEach((topic, i) => {
+      container.append(topicSection(area, topic, i === 0));
+    });
+  }
+
+  /* A topic card that can be folded shut. Its heading is a button, so the
+     whole title is the control and the caret says which way it will go. */
+  function topicSection(area, topic, openByDefault) {
+    const wrap = el('div', 'fx-section');
+    const card = topicCard(area, topic, { compact: false, folded: !openByDefault });
+    wrap.append(card);
+    return wrap;
   }
 
   function scrollTop() {

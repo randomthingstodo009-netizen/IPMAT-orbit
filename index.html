@@ -298,6 +298,45 @@ body.formulas-open { overflow: hidden; }
   gap: 1rem;
   flex-wrap: wrap;
 }
+/* The title row is the fold control: the whole strip a student is looking at,
+   not a caret in a corner. */
+.fx-card-toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex: 1 1 18rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+.fx-card-toggle:hover .fx-card-title { color: var(--green); }
+.fx-card-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.15rem;
+  border: 1px solid #dfe6d2;
+  border-radius: 0.375rem;
+  color: #7d9068;
+  background: #f7f9ee;
+  flex: none;
+  transition: transform 0.18s ease;
+}
+.fx-card-caret .icon { width: 0.75rem; height: 0.75rem; }
+/* Folded: the list and the practice link go away, the heading stays. */
+.fx-card.is-folded .fx-practise,
+.fx-card.is-folded .fx-formulas,
+.fx-card.is-folded .fx-backtop { display: none; }
+.fx-card.is-folded .fx-card-caret { transform: rotate(-90deg); }
+.fx-card.is-folded { padding-bottom: 0.9rem; }
 .fx-card-eyebrow {
   font-size: 0.5625rem;
   font-weight: 700;
@@ -352,13 +391,13 @@ body.formulas-open { overflow: hidden; }
 .fx-practise .icon { width: 0.6875rem; height: 0.6875rem; }
 
 /* ---- the formulas themselves --------------------------------------------- */
-.fx-formulas { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.fx-formulas { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
 .fx-formula {
   display: grid;
   grid-template-columns: 1.75rem 1fr auto;
-  gap: 0.6rem;
+  gap: 0.7rem;
   align-items: start;
-  padding: 0.7rem 0.75rem;
+  padding: 0.85rem 0.9rem;
   background: #f7f9ee;
   border: 1px solid #e8eed9;
   border-radius: 0.5rem;
@@ -374,9 +413,18 @@ body.formulas-open { overflow: hidden; }
 .fx-formula-f {
   font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.7;
   color: #27412f;
   overflow-wrap: anywhere;
+}
+/* A second (third, fourth) statement inside one entry. Separated by a hairline
+   rather than by a paragraph gap: the statements belong to the same idea, but
+   running them together on one line is what made the sheet a wall. */
+.fx-formula-f-next {
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+  border-top: 1px dashed #dfe6d2;
+  font-weight: 600;
 }
 
 /* ---- typeset formulas -----------------------------------------------------
@@ -398,23 +446,55 @@ body.formulas-open { overflow: hidden; }
 .tutor-math .katex { font-size: 1.05em; }
 .tutor-math.is-display { display: block; margin: 0.35rem 0; overflow-x: auto; }
 
-.fx-formula-w { font-size: 0.75rem; line-height: 1.6; color: #6f7a6b; margin-top: 0.2rem; }
+/* A memorisation list, as a grid of cells rather than a comma-spliced
+   sentence: eleven conversions in running text is a paragraph nobody scans. */
+.fx-mem-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+  color: #7d9068;
+  margin-bottom: 0.4rem;
+}
+.fx-mem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: 0.3rem;
+}
+.fx-mem-cell {
+  background: #fcfff5;
+  border: 1px solid #e8eed9;
+  border-radius: 0.375rem;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.75rem;
+  color: #27412f;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.fx-mem-cell .katex { font-size: 1em; }
+
+.fx-formula-w { font-size: 0.75rem; line-height: 1.65; color: #6f7a6b; margin-top: 0.3rem; max-width: 46rem; }
 .fx-formula-ex {
   font-size: 0.75rem;
-  line-height: 1.6;
-  color: #4f6b52;
-  margin-top: 0.35rem;
+  line-height: 1.65;
+  color: #45604a;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.55rem;
+  background: #fcfff5;
+  border-left: 2px solid #c3d3ad;
+  border-radius: 0 0.25rem 0.25rem 0;
   display: flex;
-  gap: 0.375rem;
+  gap: 0.4rem;
   flex-wrap: wrap;
+  align-items: baseline;
 }
 .fx-ex-label {
-  font-size: 0.5625rem;
+  font-size: 0.5rem;
   font-weight: 700;
-  letter-spacing: 0.05rem;
+  letter-spacing: 0.06rem;
   text-transform: uppercase;
-  color: #8a9b74;
-  padding-top: 0.15rem;
+  color: #86986c;
+  white-space: nowrap;
 }
 .fx-formula-ask {
   background: none;
@@ -231034,6 +231114,12 @@ window.ORBIT_QA_FORMULAS = {
        is a common one, and an unconverted ⌈ would fall out of the maths face. */
     '⌈': '\\lceil ', '⌉': '\\rceil ', '⌊': '\\lfloor ', '⌋': '\\rfloor ',
     '∴': ' \\therefore ', '∵': ' \\because ',
+    /* A prime is a mark on the preceding symbol, not a character: P(E′) has to
+       be P(E)' or KaTeX leaves the raw U+2032 pinned to whatever font it finds,
+       and A′ as A'. The em dash is prose punctuation that now lands inside
+       \text{}, where an undeclared symbol is dropped from the line. */
+    '′': "^{\\prime}", '″': "^{\\prime\\prime}",
+    '—': '\\text{---}', '–': '--',
   };
 
   /* Split a string on a top-level separator, ignoring anything inside brackets.
@@ -231205,8 +231291,14 @@ window.ORBIT_QA_FORMULAS = {
      slash is converted, so "rate R/2, periods 2T" is left alone rather than
      swallowed into a fraction with half a sentence in the denominator. Brackets
      count as one token, which is what makes ab/(a + b) work. */
-  const LEFT_TOKEN = /(\([^()]*\)|[A-Za-z0-9.]+(?:\^\{[^}]*\}|_\{[^}]*\}|\^[0-9]|_[A-Za-z0-9])*)$/;
-  const RIGHT_TOKEN = /^(\([^()]*\)|[A-Za-z0-9.]+(?:\^\{[^}]*\}|_\{[^}]*\}|\^[0-9]|_[A-Za-z0-9])*)/;
+  /* An operand of a slash. `\text{...}` counts as one: the prose pass runs
+     before this one, so "((New − Old)/Old)" arrives with its words already
+     wrapped, and a token rule that did not accept a text group would stop
+     drawing the fraction — which is exactly what happened when the prose pass
+     was widened. */
+  const OPERAND = String.raw`(?:\\text{[^{}]+}|\([^()]*\)|[A-Za-z0-9.]+(?:\^\{[^}]*\}|_\{[^}]*\}|\^[0-9]|_[A-Za-z0-9])*)`;
+  const LEFT_TOKEN = new RegExp('(' + OPERAND + ')$');
+  const RIGHT_TOKEN = new RegExp('^(' + OPERAND + ')');
 
   function fractions(text) {
     let out = text;
@@ -231262,16 +231354,42 @@ window.ORBIT_QA_FORMULAS = {
   ];
 
   /* Everything the bank can carry that is really a sentence rather than an
-     expression. Those are set as \text so they stay readable. */
+     expression. Those are set as \text so they stay readable.
+
+     TeX discards a literal space in maths mode, so ANY run of two or more plain
+     words left outside \text{} is printed glued together. This used to protect
+     runs of three words or more, which let the short ones through: "Increase by
+     r% ⇒ multiply by …" was rendered "Increasebyr%⇒multiplyby", and 273 of the
+     799 formula lines in the bank lost their spacing that way. Two words are
+     enough to be damaged, so two is the threshold.
+
+     The word "times" inside \times is the reason this cannot be a plain regex
+     over the finished TeX: it would wrap the command itself. Commands and
+     already-set \text groups are lifted out before the prose pass and put back
+     afterwards, so only real prose is touched. */
   function sentences(text) {
-    // Any run of three or more plain words between operators is prose.
-    return text.replace(/([A-Za-z][A-Za-z'’]+(?:\s+[A-Za-z][A-Za-z'’]+){2,})/g, (m) => {
-      const words = m.split(/\s+/);
-      const maths = words.filter(w => KEEP.indexOf(w) === -1 && w.length > 2);
-      // Three or more ordinary words in a row: it is prose, set it upright.
-      const allKeep = words.every(w => KEEP.indexOf(w) !== -1 || w.length <= 2);
-      return (maths.length >= 3 || (allKeep && words.length >= 2)) ? '\\text{' + m + '}' : m;
-    });
+    const saved = [];
+    const stash = (m) => {
+      saved.push(m);
+      return '\u0001' + (saved.length - 1) + '\u0001';
+    };
+    // Existing \text{} groups first, so their contents are not re-wrapped.
+    let work = text.replace(/\\text\{[^{}]*\}/g, stash);
+    // Then every other command, by name.
+    work = work.replace(/\\[A-Za-z]+/g, stash);
+    /* Words are prose even on their own, because a single word left in maths
+       mode loses the space in front of it: "Price × Consumption" printed as
+       "Price×Consumption", and "(New − Old)/Old" as "(New−Old)/Old". A single
+       letter is a variable and belongs in maths italics (r, n, x, a), so the
+       rule protects runs of two or more letters — which is also what keeps
+       "y" and "d" in a coordinate formula set as variables. */
+    work = work.replace(/([A-Za-z][A-Za-z'’]+(?:\s+[A-Za-z][A-Za-z'’]+)*)/g,
+      (m) => '\\text{' + m + '}');
+    /* A digit may sit inside a word ("log_a", "x2") but must not be swallowed
+       by the run above; \text{} of a digit is read as the digit in prose type,
+       which is what a student expects in "Population after n years". */
+    // Put the commands and text groups back.
+    return work.replace(/\u0001(\d+)\u0001/g, (m, i) => saved[Number(i)]);
   }
 
   /* Is this line an expression or a sentence? A line carrying more than three
@@ -231659,6 +231777,49 @@ window.ORBIT_QA_FORMULAS = {
      One card per topic. Each formula is a row: the formula itself, then why you
      reach for it, then the worked example. The three are visually distinct so a
      student revising quickly can read only the left column. */
+  /* Split a formula line into the separate statements it carries.
+     A third of the bank packs two to five formulas into one string, separated
+     by a semicolon or by two spaces: "Expenditure = Price × Consumption; % change
+     in expenditure = a + b + ab/100". Set as one line that reads as a paragraph
+     of maths, which is exactly the wall this sheet was meant not to be.
+
+     The split is deliberately shallow. It only cuts where the bank already put a
+     separator, never inside brackets, and it refuses to cut when the halves are
+     not both substantial — so "1/2 = 50%, 1/3 = 33.33%, …" stays one list, and a
+     line that is a single statement comes back untouched. */
+  function splitStatements(text) {
+    const source = String(text || '');
+    if (!source) return [];
+    const out = [];
+    source.split(/;\s*/).forEach(part => {
+      // A semicolon list of equal clauses is one idea: keep it whole.
+      const halves = part.split(/\.\s{2,}|\s{2,}(?=[A-Za-z(])/);
+      halves.forEach(half => { if (half && half.trim()) out.push(half.trim()); });
+    });
+    // Nothing worth splitting, or a split that broke a bracket: keep the line.
+    if (out.length < 2) return [source.trim()];
+    const balanced = out.every(h => (h.match(/\(/g) || []).length
+      === (h.match(/\)/g) || []).length);
+    if (!balanced) return [source.trim()];
+    return out;
+  }
+
+  /* A memorisation list is not a sentence: eleven conversions separated by
+     commas set as running text is a paragraph nobody scans. When a line is
+     nothing but "label: a = b, c = d, …" and carries at least four equalities,
+     it is drawn as a grid of cells so the eye can find one conversion.
+     Returns null for anything else, so ordinary formulas are untouched. */
+  function memoriseGrid(text) {
+    const source = String(text || '');
+    const m = /^([A-Za-z ]{3,20}:)\s*(.+)$/.exec(source.trim());
+    if (!m) return null;
+    const body = m[2];
+    const cells = body.split(/[,;]\s*/).map(c => c.trim()).filter(Boolean);
+    if (cells.length < 4) return null;
+    if (!cells.every(c => /=/.test(c))) return null;
+    return { label: m[1].replace(/:$/, ''), cells };
+  }
+
   function formulaRow(item, index) {
     const row = el('li', 'fx-formula');
 
@@ -231666,9 +231827,26 @@ window.ORBIT_QA_FORMULAS = {
     row.append(num);
 
     const main = el('div', 'fx-formula-main');
-    const formula = el('p', 'fx-formula-f');
-    setMathInto(formula, item.f);
-    main.append(formula);
+    /* One line per statement. The first carries the entry's number; the rest are
+       set under it, so a two-formula entry reads as two formulas rather than as
+       a sentence that happens to contain a semicolon. */
+    const mem = memoriseGrid(item.f);
+    if (mem) {
+      main.append(el('p', 'fx-mem-label', mem.label));
+      const grid = el('div', 'fx-mem-grid');
+      mem.cells.forEach(cell => {
+        const box = el('span', 'fx-mem-cell');
+        setMathInto(box, cell);
+        grid.append(box);
+      });
+      main.append(grid);
+    }
+    const parts = mem ? [] : splitStatements(item.f);
+    parts.forEach((part, k) => {
+      const formula = el('p', 'fx-formula-f' + (k ? ' fx-formula-f-next' : ''));
+      setMathInto(formula, part);
+      main.append(formula);
+    });
     if (item.w) main.append(el('p', 'fx-formula-w', item.w));
     if (item.ex) {
       const ex = el('p', 'fx-formula-ex');
@@ -231698,12 +231876,21 @@ window.ORBIT_QA_FORMULAS = {
     card.id = 'fx-' + topic.key.replace(/[^a-zA-Z0-9]+/g, '-');
 
     const head = el('div', 'fx-card-head');
-    const left = el('div', '');
+    const left = el('div', 'fx-card-titlewrap');
     left.append(el('p', 'fx-card-eyebrow', area.name + ' / ' + topic.formulas.length + ' formulas'));
     const h = el('h3', 'fx-card-title', topic.name);
     left.append(h);
     if (topic.blurb) left.append(el('p', 'fx-card-blurb', topic.blurb));
-    head.append(left);
+    /* The title is the fold control. A button around the heading rather than a
+       caret in a corner, so the target is the whole line a student is already
+       looking at, and the state is announced to a screen reader. */
+    const toggle = el('button', 'fx-card-toggle');
+    toggle.type = 'button';
+    toggle.append(left);
+    const caret = el('span', 'fx-card-caret');
+    caret.append(icon('arrow'));
+    toggle.append(caret);
+    head.append(toggle);
 
     // The AI pair sits at the top of the card, where a student who has just
     // read the list will look, not at the bottom below six screens of formulas.
@@ -231747,6 +231934,22 @@ window.ORBIT_QA_FORMULAS = {
       up.addEventListener('click', () => { state.topic = null; render(); });
       card.append(up);
     }
+
+    /* Fold state. `opts.folded` is the initial state; pressing the title
+       flips it. The body (practise link, list, back link) is wrapped so one
+       class hides all of it, and aria-expanded keeps the control honest. */
+    if (opts && opts.folded) {
+      card.classList.add('is-folded');
+      toggle.setAttribute('aria-expanded', 'false');
+    } else {
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+    toggle.addEventListener('click', event => {
+      // A press on a button inside the header is that button's business.
+      if (event.target.closest && event.target.closest('.fx-card-actions')) return;
+      const folded = card.classList.toggle('is-folded');
+      toggle.setAttribute('aria-expanded', folded ? 'false' : 'true');
+    });
     return card;
   }
 
@@ -231885,7 +232088,25 @@ window.ORBIT_QA_FORMULAS = {
       }
     }
 
-    area.topics.forEach(topic => container.append(topicCard(area, topic, { compact: false })));
+    /* One topic at a time, not the whole area at once.
+       "All" used to stack every card: Geometry opened as 191 formulas in one
+       uninterrupted scroll, which is the crowd this sheet is supposed to
+       avoid. Each topic is now a section with its list folded away; the first
+       is open so the page is never blank, and opening one leaves the others
+       as titles a student can jump to. The chip row above still opens a single
+       topic directly for anyone who knows which one they want. */
+    area.topics.forEach((topic, i) => {
+      container.append(topicSection(area, topic, i === 0));
+    });
+  }
+
+  /* A topic card that can be folded shut. Its heading is a button, so the
+     whole title is the control and the caret says which way it will go. */
+  function topicSection(area, topic, openByDefault) {
+    const wrap = el('div', 'fx-section');
+    const card = topicCard(area, topic, { compact: false, folded: !openByDefault });
+    wrap.append(card);
+    return wrap;
   }
 
   function scrollTop() {
