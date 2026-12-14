@@ -505,6 +505,58 @@ def check_structure(bank: dict, data: dict) -> None:
                 break
 
 
+
+def check_explanation_regressions(bank: dict) -> None:
+    """Guard the concrete content faults found in the post-publication review.
+
+    These assertions complement, not replace, an editorial review: they cover
+    specific arithmetic claims and known misleading hints in the shipped bank.
+    """
+    global checked
+    for qid, value in (("ind12-sa-01", "260"), ("ind12-sa-02", "260")):
+        figures = get(bank, qid)["figures"]
+        figure = figures[0] if isinstance(figures, list) else figures
+        assert str(figure["spec"]["rows"][2][1]) == value
+        assert value in get(bank, qid)["trap"], qid
+        checked += 1
+
+    sa7 = get(bank, "ind12-sa-07")
+    assert not re.search(r"answering\s+" + re.escape(sa7["answerText"]) + r"\b",
+                         sa7["trap"], re.I), sa7["trap"]
+    checked += 1
+
+    # An explicitly named wrong MCQ answer must actually be an unkeyed option.
+    for n in (1, 3, 4, 6, 7, 10, 11, 14, 23):
+        q = get(bank, f"ind12-mcq-{n:02d}")
+        match = re.search(r"Answering\s+(\d+)", q["trap"], re.I)
+        assert match, q["id"]
+        assert match.group(1) in [str(o) for i, o in enumerate(q["options"])
+                                  if i != q["answer"]], q["id"]
+        checked += 1
+
+    tri = get(bank, "ind12-mcq-12")
+    assert 15 ** 2 < 13 ** 2 + 14 ** 2
+    for fact in ("longest side is 15", "acute", "84 x 4 = 336"):
+        assert fact in tri["explanation"], (tri["id"], fact)
+    checked += 1
+
+    q = get(bank, "ind12-mcq-23")
+    assert all(0 <= int(o) <= 60 for o in q["options"]), q["options"]
+    checked += 1
+    assert Fraction(60, 150) == Fraction(2, 5)
+    assert "two fifths" in get(bank, "ind12-mcq-27")["trap"]
+    checked += 1
+
+    # A double standard, rather than mere repetition, is what special pleading
+    # requires. The completion's claim about measurement needs stated support.
+    idiom = get(bank, "ind12-varc-16")
+    assert "rival" in idiom["prompt"] and "same excuse" in idiom["prompt"]
+    assert "special pleading" in idiom["options"][idiom["answer"]]
+    completion = get(bank, "ind12-varc-20")
+    assert "surveys" in completion["prompt"] and "fairness" in completion["prompt"]
+    checked += 2
+
+
 def main() -> int:
     data = load()
     bank = data["bank"]
@@ -512,8 +564,8 @@ def main() -> int:
     check_standalone(bank)
     check_caselet(bank)
     check_structure(bank, data)
-    print(f"verify_mock12: {checked} keys and claims recomputed from the printed "
-          f"text across {PAPER}")
+    check_explanation_regressions(bank)
+    print(f"verify_mock12: {checked} key, structure and content checks across {PAPER}")
     if fails:
         print(f"\n{len(fails)} problem(s):")
         for f in fails:

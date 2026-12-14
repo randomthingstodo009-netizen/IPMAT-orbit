@@ -45710,7 +45710,7 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "Powers of 2 modulo 7 run 2, 4, 1 and then repeat, because 2^3 leaves remainder 1 and multiplying 1 by 2 restarts the cycle. For r the exponent 50 leaves 2 on division by 3, so r = 4. For s the exponent 100 leaves 1, so s = 2. Their sum is 6.",
       "shortcut": "Reduce each exponent modulo the cycle length 3, read the two residues, then add. Reducing modulo 7 instead gives the wrong positions.",
-      "trap": "Doubling the first remainder to get the second, which would give 8. The cycle is not a straight line: 8 is not 2, and only the exponent doubles here.",
+      "trap": "Answering 4 or 2 by reporting just one remainder. The question asks for their sum, not either remainder alone.",
       "tags": [
         "Number System — Remainders & Cyclicity"
       ],
@@ -45752,7 +45752,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Write the third term as a + 2d = 7 and the eight-term sum as 8a + 28d = 104, since the sum of eight terms is 8/2 times twice the first term plus seven steps. Halving the second equation gives 4a + 14d = 52. Eliminating a between that and four copies of a + 2d = 7 leaves 6d = 24, so d = 4 and a = -1. The thirtieth term is -1 + 29 x 4 = 115, and the sum of 30 terms is the count times the average of the end terms: 30 x (-1 + 115)/2 = 1710.",
       "shortcut": "Two conditions, two unknowns. The partial sum is the count times the average of the first and last terms, which is one linear equation.",
-      "trap": "Ignoring the sign of the first term, which is negative here, and answering 1740 by starting the progression at 7.",
+      "trap": "Answering 1740 by using 117 instead of 115 as the last term. Check the thirtieth term using 29 differences.",
       "tags": [
         "Algebra — Sequences & Series"
       ],
@@ -45773,7 +45773,7 @@ window.ORBIT_CONFIG = {
       "answer": 3,
       "explanation": "Dividing the sixth term by the third cancels the first term and leaves three multiplications by the common ratio: 96/12 = 8 = r^3, so r = 2, and the positivity tells us to take the positive cube root. Then ar^2 = 12 gives a x 4 = 12, so a = 3. The sum of 8 terms is a(r^8 - 1)/(r - 1) = 3 x (256 - 1)/(2 - 1) = 3 x 255 = 765.",
       "shortcut": "r is the cube root of 8, not 8 itself; three steps separate the terms, so the ratio compounds three times.",
-      "trap": "Reading r = 8 = 8 straight off the quotients, which triples the growth and answers 4590, a number the progression never reaches.",
+      "trap": "Answering 381 by summing only the first seven terms: 3(2^7 - 1) = 381. The question asks for eight terms.",
       "tags": [
         "Algebra — Sequences & Series"
       ],
@@ -45814,8 +45814,8 @@ window.ORBIT_CONFIG = {
       ],
       "answer": 1,
       "explanation": "The quadratic factorises as (x - 2)(x - 3), so it is negative between the roots and zero at each of them. The inequality admits the whole closed interval from 2 to 3, and both endpoints are integers, so the integers that work are 2, 3 -- 2 of them.",
-      "shortcut": "Between the roots with endpoints included is 3 - 2 + 1 integers. A strict inequality would drop both ends and leave 1.",
-      "trap": "Answering 1 by excluding both endpoints. \"Less than or equal\" keeps the endpoints, and the difference between the two wordings is the whole question.",
+      "shortcut": "Between the roots with endpoints included is 3 - 2 + 1 integers. A strict inequality would drop both ends and leave none.",
+      "trap": "Answering 0 by excluding both endpoints. \"Less than or equal\" keeps the endpoints, and the difference between the two wordings is the whole question.",
       "tags": [
         "Algebra — Inequalities"
       ],
@@ -45835,8 +45835,8 @@ window.ORBIT_CONFIG = {
       ],
       "answer": 2,
       "explanation": "Composition is applied from the inside out, so g goes first. g(-2) = (-2)^2 = 4, and then f(4) = 2 x 4 + 3 = 11. The order is not optional: g(f(-2)) would square f(-2) = -1 and give 1, so the two compositions of the same pair of functions differ, which is what makes the reading of the notation worth a mark.",
-      "shortcut": "Evaluate the inner function, then substitute the single number into the outer one. Never substitute the expression and expand.",
-      "trap": "Squaring f(-2) instead, which computes g(f(-2)) = 1. The function written on the outside is the one applied last.",
+      "shortcut": "Evaluate the inner function, then substitute the resulting number into the outer one; equivalently, compose the expressions before evaluating.",
+      "trap": "Answering 7 by treating g(-2) as 2 instead of squaring it to get 4. The inner function g must be evaluated before applying f.",
       "tags": [
         "Algebra — Functions"
       ],
@@ -45878,7 +45878,7 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "The determinant is multiplicative, det(AB) = det(A) det(B), so the product matrix never has to be formed. det(A) = 2 x 4 - 1 x 3 = 5 and det(B) = 1 x 1 - 0 x 2 = 1, so det(AB) = 5 x 1 = 5. Forming AB and taking its determinant gives the same 5, at four times the work and one more chance to slip.",
       "shortcut": "det(AB) = det(A)det(B). For a question about the determinant of a product, the product is never needed.",
-      "trap": "Answering 6 by adding the two determinants. Determinants multiply under matrix multiplication; they add under nothing.",
+      "trap": "Answering 6 by adding the two determinants. Determinants multiply under matrix multiplication; they do not generally add.",
       "tags": [
         "Algebra — Matrices & Determinants"
       ],
@@ -45899,7 +45899,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "The two sides leaving the origin lie along the perpendicular axes, so the angle at the origin is a right angle and the side opposite it is a diameter of the circle through all three vertices. That side joins (6, 0) to (0, 8) and its length is the square root of 6^2 + 8^2 = 100, which is 10. The radius is half of it, 5. The area of the triangle, 24, plays no part -- a right angle is what puts the longest side on the diameter.",
       "shortcut": "A right-angled triangle's circumcentre is the midpoint of its hypotenuse, so the radius is half the hypotenuse and no circle equation is needed.",
-      "trap": "Answering 10, the diameter. The question asks for the radius, and the segment through the right angle is the diameter, not the radius.",
+      "trap": "Answering 10, the diameter. The question asks for the radius; the side opposite the right angle is the diameter, not the radius.",
       "tags": [
         "Geometry — Coordinate Geometry"
       ],
@@ -45920,7 +45920,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Join the two centres and draw the two radii out to the points where the tangent touches. Both radii are perpendicular to the tangent, so they are parallel, and dropping a perpendicular from the smaller centre to the larger radius closes a right-angled triangle. Its hypotenuse is the distance between the centres, which external contact makes 9 + 4 = 13, and one leg is the difference of the radii, 9 - 4 = 5. The tangent is the other leg: the square root of 13^2 - 5^2 = 144, which is 12.",
       "shortcut": "For externally touching circles the common tangent is the square root of 4r1r2, here the square root of 144, so 12.",
-      "trap": "Answering 13, the distance between the centres. The centres are further apart than the tangent is long, because the radii meet the tangent at right angles rather than running along it.",
+      "trap": "Answering 6 by halving the tangent length. The question asks for the full segment between the two points of contact.",
       "tags": [
         "Geometry — Circles & Tangency"
       ],
@@ -45939,7 +45939,7 @@ window.ORBIT_CONFIG = {
         "336"
       ],
       "answer": 3,
-      "explanation": "The largest side is 13, and 13^2 = 169 while 14^2 + 15^2 = 421, so the angle opposite the longest side is obtuse and the half-base-times-height shortcut does not apply. Heron's formula does: the semi-perimeter is 21, and the area is the square root of 21 x 6 x 7 x 8 = 7056, which is 84.",
+      "explanation": "The longest side is 15; 15^2 = 225 is less than 13^2 + 14^2 = 365, so the triangle is acute, not right-angled. Heron's formula gives its area: the semi-perimeter is 21, and the area is the square root of 21 x 6 x 7 x 8 = 7056, which is 84. Doubling the perimeter doubles all lengths, so area is multiplied by four: 84 x 4 = 336.",
       "shortcut": "A 15-14-13 triangle splits along its 14 side into right triangles of base 5 and 9 with height 12, so its area is 14 x 12/2 = 84. Similar figures scale in area as the square of any length, and the perimeters are in the ratio 1 : 2, so the second area is 84 x 4 = 336.",
       "trap": "Scaling the area by 2 along with the sides. Area is two-dimensional, so a length scale of 2 multiplies it by 4; the answer 168 is the one that treats area as a length.",
       "tags": [
@@ -45983,7 +45983,7 @@ window.ORBIT_CONFIG = {
       "answer": 1,
       "explanation": "Over 2 years the two schemes treat the first year's interest differently: simple interest never earns anything on it, while compound interest puts it back to work. The whole of the difference is therefore 10% of the first year's interest, which is P x 10/100 x 10/100 = P/100. Setting P/100 = 40 gives P = 4000. Check: the first year's interest is 400, a tenth of that is 40, which is exactly the gap quoted.",
       "shortcut": "Two years at 10% makes the gap P/100, so the sum is exactly a hundred times the stated difference.",
-      "trap": "Answering 8000 by splitting the gap across the two years. The gap is created once, on the first year's interest, and is already the whole two-year difference.",
+      "trap": "Answering 8000 by doubling the stated gap for two years. The gap is created once, on the first year's interest, and is already the whole two-year difference.",
       "tags": [
         "Arithmetic — Simple & Compound Interest"
       ],
@@ -46130,7 +46130,7 @@ window.ORBIT_CONFIG = {
       "answer": 0,
       "explanation": "The sums two dice can show run from 2 to 12, and the primes among them are 2, 3, 5, 7, 11. Counting ordered outcomes for each: 2 comes up one way, 3 in two, 5 in four, 7 in six and 11 in two, so there are 15 favourable outcomes against 36 equally likely ones. That is 15/36 = 5/12.",
       "shortcut": "Add the ways for each prime sum -- 1 + 2 + 4 + 6 + 2 = 15 -- and put it over 36, not over the eleven possible sums.",
-      "trap": "Answering 1/3 by counting five prime sums out of eleven possible sums. Sums are not equally likely: 7 is six times as common as 2, so counting sums instead of outcomes weights them all the same.",
+      "trap": "Counting five prime sums out of eleven possible sums gives 5/11, not the probability. Sums are not equally likely: 7 is six times as common as 2, so count the equally likely ordered outcomes instead.",
       "tags": [
         "Modern Math — Probability"
       ],
@@ -46164,7 +46164,7 @@ window.ORBIT_CONFIG = {
       "difficulty": "Hard",
       "prompt": "In a class of 60 students, 35 say they like tea, 30 say they like coffee and 20 say they like both drinks. Every student answered, and each likes at least one drink or neither. How many like neither?",
       "options": [
-        "-5",
+        "30",
         "25",
         "15",
         "20"
@@ -46172,7 +46172,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "Inclusion and exclusion gives the number who like at least one drink: 35 + 30 - 20 = 45. The subtraction is not optional, because the 20 who like both were counted once in each of the first two figures and have to come out once. The remainder of the class likes neither: 60 - 45 = 15.",
       "shortcut": "Union first -- add the two groups, subtract the overlap -- then take that away from the class total.",
-      "trap": "Answering -5 by subtracting both groups without adding the overlap back. That removes the 20 students twice and claims more non-drinkers than the class contains.",
+      "trap": "Answering 30 by counting everyone who does not like coffee. That includes students who like tea only, so it is not the number who like neither drink.",
       "tags": [
         "Modern Math — Set Theory"
       ],
@@ -46303,7 +46303,7 @@ window.ORBIT_CONFIG = {
       "answer": 2,
       "explanation": "An overall rate is a pooled rate, not a mean of the four rates. The outputs total 318 MLD and the capacities total 420 MLD, so the board's utilisation is 318/420 = 0.7571..., that is 75.7 per cent to one decimal place. Averaging the four plant percentages instead gives 77.5 per cent, and it is wrong for a visible reason: it gives Kaveri's 60 MLD plant the same weight as Siri's 150 MLD one.",
       "shortcut": "Add the outputs, add the capacities, divide once. The mean of the percentages (77.5%) is the distractor.",
-      "trap": "Answering 77.5% by averaging 80, 70, 70 and 90. That weights Kaveri, at a fifth of Siri's size, as heavily as Siri, which is precisely what pooling avoids.",
+      "trap": "Answering 77.5% by averaging 80, 70, 70 and 90. That weights Kaveri, at two fifths of Siri's capacity, as heavily as Siri, which is what pooling avoids.",
       "tags": [
         "Data Interpretation — Tables"
       ],
@@ -46567,9 +46567,9 @@ window.ORBIT_CONFIG = {
       "difficulty": "Hard",
       "prompt": "Using the table above, what was the mean monthly sale across the five outlets, in thousands of rupees?",
       "answerText": "400",
-      "explanation": "The mean divides the total by the number of outlets, and the total is the column added down: 320 + 480 + 260 + 540 + 400 = 2000. Dividing by five gives 2000/5 = 400, so the mean monthly sale was 400 thousand rupees. Note that the mean is not the middle outlet's figure by construction: the total happens to divide evenly, which is a property of this grid and not a rule.",
+      "explanation": "The mean divides the total by the number of outlets, and the total is the column added down: 320 + 480 + 260 + 540 + 400 = 2000. Dividing by five gives 2000/5 = 400, so the mean monthly sale was 400 thousand rupees. The mean happens to equal the median here, but that need not be true in general.",
       "shortcut": "Add the column once, then divide by five. Five whole thousands of 400 rebuild the total 2000.",
-      "trap": "Dividing by four, or taking the middle value of the printed rows (480) as the average. The printed order is not sorted by size.",
+      "trap": "Dividing by four, or taking the middle value of the printed rows (260) as the average. The printed order is not sorted by size.",
       "tags": [
         "Modern Math — Statistics"
       ],
@@ -46620,7 +46620,7 @@ window.ORBIT_CONFIG = {
       "answerText": "400",
       "explanation": "The median is the middle value once the figures are put in order, so the printed order has to be sorted first: 260, 320, 400, 480, 540. With five values the third is the median, which is 400. The mean and the median agree here at 400, and that is a coincidence of this grid rather than something to rely on: one very large outlet would move the mean and leave the median where it is.",
       "shortcut": "Sort the five, then take the third. Five values means the middle one is the third, not the average of two.",
-      "trap": "Reading 480, the third row as printed, as the middle value. Sorting is the operation the median asks for and the rows are not sorted.",
+      "trap": "Reading 260, the third row as printed, as the median. Sorting is the operation the median asks for and the rows are not sorted.",
       "tags": [
         "Modern Math — Statistics"
       ],
@@ -46767,7 +46767,7 @@ window.ORBIT_CONFIG = {
       "answerText": "19",
       "explanation": "An average is a total divided by a count, so work with totals. Before the change the ages sum to 11 x 26 = 286. After it they sum to 11 x 25 = 275. The difference of -11 is the change in the total, which is the new player's age minus the departing player's: new - 30 = -11, so the newcomer is 19.",
       "shortcut": "The total falls by 11 while 30 leaves, so the replacement is 30 less that fall.",
-      "trap": "Reading an average fall of 1 year as the player's age, or answering 19. An average falls by less than the outlier leaves by, because it is shared across the team.",
+      "trap": "Subtracting the fall in the average only once, giving 29. The fall of 1 year applies to each of the 11 players, so the total falls by 11 years.",
       "tags": [
         "Arithmetic — Averages"
       ],
@@ -46812,7 +46812,7 @@ window.ORBIT_CONFIG = {
       "answerText": "16",
       "explanation": "The three logarithms share a subject but not a base, so bring them to one base. Each base here is a power of 2: 4 = 2^2 and 16 = 2^4, so the second logarithm is half the first and the third is a quarter of it. Writing L for log base 2 of x, the sum is L(1 + 1/2 + 1/4) = 7/4L, and 7/4L = 7 gives L = 7 x 4/7 = 4. So x = 2^4 = 16. Check: log base 4 of 16 is 2 and log base 16 of 16 is 1, and 4 + 2 + 1 = 7.",
       "shortcut": "Convert to the smallest base; the multipliers are 1, 1/2 and 1/4, so the sum is 7/4 of the first logarithm.",
-      "trap": "Adding the three as though the bases were equal, which gives 7L = 7 and x = 2, or taking the largest base to give the largest logarithm. A larger base gives a smaller logarithm, not a larger one.",
+      "trap": "Adding the coefficients as 1 + 2 + 4 instead of 1 + 1/2 + 1/4, which gives 7L = 7 and x = 2. Changing to a larger base divides L by the exponent relating that base to 2.",
       "tags": [
         "Algebra — Logarithms"
       ],
@@ -46827,7 +46827,7 @@ window.ORBIT_CONFIG = {
       "answerText": "880",
       "explanation": "Subtracting the two given terms removes the first term: the 12th term is the 5th term plus 7 common differences, so 50 - 22 = 28 = 7d and d = 4. Then the 5th term is a + 4d = a + 16 = 22, so a = 6. The sum of 20 terms is (20/2)(2a + 19d) = 10 x (12 + 76) = 10 x 88 = 880.",
       "shortcut": "Two terms give d in one subtraction: (50 - 22)/(12 - 5) = 4.",
-      "trap": "Treating the 5th term as the first term, which drops 16 from every term and 320 from the sum. The index in the stem is a position, not a count of terms before it.",
+      "trap": "Treating the 5th term as the first term, which adds 16 to every term and 320 to the sum. The index in the stem is a position, not a count of terms before it.",
       "tags": [
         "Algebra — Sequences & Series"
       ],
@@ -46857,7 +46857,7 @@ window.ORBIT_CONFIG = {
       "answerText": "1440",
       "explanation": "Tie the two particular people together and treat the pair as one block. There are then 7 objects to arrange round the circle, and a circle of n objects has (n - 1)! arrangements, so 6! = 720 for the blocks. The two people inside the block can sit in either order, which doubles it: 720 x 2 = 1440.",
       "shortcut": "Glue the pair, seat the blocks round the table, then unglue them: (6)! x 2.",
-      "trap": "Answering 720, which forgets that the two people can swap sides and so counts each arrangement once instead of twice. Also tempting is 7! with no division, which treats the circle as a row and counts every rotation separately.",
+      "trap": "Answering 720, which forgets that the two people can swap sides and so counts each block arrangement only once. Also tempting is 7!, treating the seven blocks as a row without removing rotations and also omitting the pair's two orders.",
       "tags": [
         "Modern Math — Permutations & Combinations"
       ],
@@ -47055,13 +47055,13 @@ window.ORBIT_CONFIG = {
       "prompt": "The library 'throws things away' is offered as evidence that",
       "passage": "A library is usually described as a store of books, and the description is used to explain what is happening to it. Screens are said to have made the store redundant; the building is said to be looking for a purpose. Behind both claims sits the same picture, of a warehouse that happens to be open to the public.\n\nThe picture is wrong in a way that matters for what libraries should do next. A warehouse is judged by what it holds, and a library is judged by what it is asked for. The difference shows up in the one operation every library performs and no warehouse can afford: it throws things away. A librarian discards, and does so on principle, because a shelf that fills up with what nobody wants is a shelf that cannot take what somebody will. Storage and selection are not opposites here. They are the same act seen from two sides, and a collection that has stopped being selected has stopped being a collection.\n\nThis is why the claim that a library preserves the past is so rarely useful. Preservation sounds like a policy of keeping everything, and no library has ever had that policy. What libraries have preserved is what somebody thought, at some point, would be wanted again -- and the record of those judgements, including the judgements that turned out to be wrong, is the most valuable thing a library holds. A book kept because it was popular in 1920 and never borrowed since tells you more about 1920 than a complete set of everything printed in it.\n\nNone of which makes the building unnecessary. It makes the argument for the building different from the one usually made. A library is not a place where the past is kept; it is a place where the question of what to keep is asked in public, by people who have to act on the answer.",
       "options": [
-        "librarians are careless with public property.",
+        "librarians neglect their duty to protect publicly owned books.",
         "a library's identity lies in selecting rather than in holding.",
-        "older books have less value than recent ones.",
-        "warehouses are better run than libraries."
+        "older books are valued less than books acquired recently.",
+        "warehouses run their collections better than libraries do."
       ],
       "answer": 1,
-      "explanation": "The discarding is described as something done 'on principle', and the sentences after it say storage and selection are the same act seen from two sides. The example's work is to show that the selection is constitutive. “Librarians are careless with public property” reads a principle as carelessness. The third transfers a judgement about age to a passage that makes no such claim, and whose third paragraph defends the value of books nobody has borrowed for decades. “Warehouses are better run than libraries” reverses the comparison the passage draws.",
+      "explanation": "The discarding is described as something done 'on principle', and the sentences after it say storage and selection are the same act seen from two sides. The example's work is to show that the selection is constitutive. “Librarians neglect their duty to protect publicly ...” reads a principle as carelessness. The third transfers a judgement about age to a passage that makes no such claim, and whose third paragraph defends the value of books nobody has borrowed for decades. “Warehouses run their collections better than ...” reverses the comparison the passage draws.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -47123,11 +47123,11 @@ window.ORBIT_CONFIG = {
       "options": [
         "the right conclusion reached through the wrong reason.",
         "an argument that has been made only by librarians.",
-        "stronger than the argument from selection.",
-        "sound but badly expressed."
+        "stronger than the alternative argument based on selection.",
+        "sound in its reasoning but badly expressed to the public."
       ],
       "answer": 0,
-      "explanation": "The paragraph says that none of the above makes the building unnecessary, which keeps the conclusion, and then that it makes the argument for the building different from the one usually made, which rejects the reason. “Sound but badly expressed” option weakens 'different' into presentation. The third restricts who makes the argument, which the passage does not discuss. “Stronger than the argument from selection” reverses the paragraph, which is replacing the argument rather than ranking the two.",
+      "explanation": "The paragraph says that none of the above makes the building unnecessary, which keeps the conclusion, and then that it makes the argument for the building different from the one usually made, which rejects the reason. “Sound in its reasoning but badly expressed to the ...” option weakens 'different' into presentation. The third restricts who makes the argument, which the passage does not discuss. “Stronger than the alternative argument based on ...” reverses the paragraph, which is replacing the argument rather than ranking the two.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -47225,7 +47225,7 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "Moderate",
-      "prompt": "The board's assurance that the shortfall was temporary was ______: the same shortfall had been described as temporary in each of the previous six quarters.",
+      "prompt": "The board's defence of its own shortfall was ______: it excused the result as temporary, although it rejected the very same excuse when a rival offered it.",
       "options": [
         "a tale of woe",
         "a case of special pleading",
@@ -47233,11 +47233,11 @@ window.ORBIT_CONFIG = {
         "a counsel of perfection"
       ],
       "answer": 1,
-      "explanation": "Special pleading is the offering of reasons for one case that would not be accepted for others, and an assurance repeated every quarter without the predicted recovery is exactly that. 'A shot in the arm' is a stimulus, which is the opposite of an empty assurance. 'A counsel of perfection' is advice that is right but impossible to follow. 'A tale of woe' is a story of misfortune told for sympathy, which the board's assurance is not.",
+      "explanation": "Special pleading is the offering of reasons for one case that would not be accepted for others. The board accepts an excuse for itself that it rejects when a rival offers it; that is the double standard in the sentence. 'A shot in the arm' is a stimulus or boost, not an argument. 'A counsel of perfection' is advice that is right but impossible to follow. 'A tale of woe' is a story of misfortune told for sympathy, which the board's assurance is not.",
       "tags": [
         "Idioms"
       ],
-      "shortcut": "The colon gives the evidence: six quarters of the same promise. What the phrase must name is an excuse that is offered again and again.",
+      "shortcut": "The colon contrasts the board's treatment of its own excuse with its treatment of the rival's identical excuse: look for a double standard.",
       "trap": "'A counsel of perfection' sounds like a criticism of the assurance and is the nearest distractor. It means advice too good to follow, and nothing here is being advised.",
       "section": "VARC"
     },
@@ -47309,12 +47309,12 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Moderate",
-      "prompt": "Economics has a long tradition of treating a preference as something a person has, rather than something a person is offered. The distinction looks pedantic until one notices what it does to the question of consent. A choice between two options that both parties know to be bad can be made freely and still be resented, because what was chosen from was not assembled by anyone the chooser could hold responsible. ______",
+      "prompt": "Economics has a long tradition of treating a preference as something a person has, rather than something a person is offered. The distinction looks pedantic until one notices what it does to the question of consent. A choice between two options that both parties know to be bad can be made freely and still be resented, because what was chosen from was not assembled by anyone the chooser could hold responsible. In many surveys, freedom to choose is measured while the fairness of the available set is left unexamined. ______",
       "options": [
-        "Consent therefore requires that the chooser be offered more than two alternatives.",
+        "Consent therefore requires that the chooser be offered more than two alternatives, whatever the quality of the alternatives or the conditions under which they were assembled.",
         "The freedom of a choice and the fairness of the set it is drawn from are separate questions, and only the first is usually measured.",
-        "Economists should abandon the study of preference and study the design of markets instead.",
-        "A resentful choice is not a free choice, and should not be counted as one in any survey."
+        "Economists should abandon the study of preference altogether and study only the design of markets, since the chooser's own response cannot tell us anything useful.",
+        "A resentful choice is not a free choice, and should not be counted as one in any survey, even if no one prevented the chooser from picking the preferred option."
       ],
       "answer": 1,
       "explanation": "The paragraph has built a distinction between the act of choosing and the menu chosen from, and the closing sentence should carry that distinction to a conclusion about measurement. “The freedom of a choice and the fairness of the set ...” option does. The first converts it into a rule about the number of options, which the paragraph does not support. The third prescribes abandoning a field. The fourth collapses the distinction the paragraph has just drawn, since it makes resentment evidence about freedom.",

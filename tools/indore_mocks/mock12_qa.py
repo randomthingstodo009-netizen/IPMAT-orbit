@@ -194,13 +194,12 @@ def short_answers():
         f"The mean divides the total by the number of outlets, and the total is "
         f"the column added down: 320 + 480 + 260 + 540 + 400 = {TOTAL_SALES}. "
         f"Dividing by five gives {TOTAL_SALES}/5 = {MEAN_SALES}, so the mean "
-        f"monthly sale was {MEAN_SALES} thousand rupees. Note that the mean is "
-        f"not the middle outlet's figure by construction: the total happens to "
-        f"divide evenly, which is a property of this grid and not a rule.",
+        f"monthly sale was {MEAN_SALES} thousand rupees. The mean happens to "
+        f"equal the median here, but that need not be true in general.",
         f"Add the column once, then divide by five. Five whole thousands of "
         f"{MEAN_SALES} rebuild the total {TOTAL_SALES}.",
         f"Dividing by four, or taking the middle value of the printed rows "
-        f"(480) as the average. The printed order is not sorted by size.",
+        f"(260) as the average. The printed order is not sorted by size.",
         passage=SET,
     ))
 
@@ -218,7 +217,7 @@ def short_answers():
         f"large outlet would move the mean and leave the median where it is.",
         f"Sort the five, then take the third. Five values means the middle one "
         f"is the third, not the average of two.",
-        f"Reading 480, the third row as printed, as the middle value. Sorting "
+        f"Reading 260, the third row as printed, as the median. Sorting "
         f"is the operation the median asks for and the rows are not sorted.",
         passage=SET,
     ))
@@ -353,10 +352,10 @@ def short_answers():
         f"{replacement_age}.",
         f"The total falls by {sum_before - sum_after} while {left_age} leaves, "
         f"so the replacement is {left_age} less that fall.",
-        f"Reading an average fall of {old_avg - new_avg} year as the player's "
-        f"age, or answering {left_age - (old_avg - new_avg) * players}. An "
-        f"average falls by less than the outlier leaves by, because it is "
-        f"shared across the team.",
+        f"Subtracting the fall in the average only once, giving "
+        f"{left_age - (old_avg - new_avg)}. The fall of "
+        f"{old_avg - new_avg} year applies to each of the {players} players, "
+        f"so the total falls by {players * (old_avg - new_avg)} years.",
     ))
 
     # --- algebra: 4 --------------------------------------------------------- #
@@ -435,9 +434,9 @@ def short_answers():
         f"{log_answer} is 1, and 4 + 2 + 1 = {log_sum}.",
         f"Convert to the smallest base; the multipliers are 1, 1/2 and 1/4, so "
         f"the sum is 7/4 of the first logarithm.",
-        f"Adding the three as though the bases were equal, which gives 7L = "
-        f"{log_sum} and x = 2, or taking the largest base to give the largest "
-        f"logarithm. A larger base gives a smaller logarithm, not a larger one.",
+        f"Adding the coefficients as 1 + 2 + 4 instead of 1 + 1/2 + 1/4, "
+        f"which gives 7L = {log_sum} and x = 2. Changing to a larger base "
+        f"divides L by the exponent relating that base to {base_small}.",
     ))
 
     first_term, common_diff, want_term = 6, 4, 20
@@ -465,9 +464,9 @@ def short_answers():
         f"= {ap_sum}.",
         f"Two terms give d in one subtraction: ({a_big} - {a_small})/"
         f"({nth_big} - {nth_small}) = {common_diff}.",
-        f"Treating the {nth_small}th term as the first term, which drops "
-        f"{(nth_small - 1) * common_diff} from every term and "
-        f"{(nth_small - 1) * common_diff * want_term} from the sum. The index "
+        f"Treating the {nth_small}th term as the first term, which adds "
+        f"{(nth_small - 1) * common_diff} to every term and "
+        f"{(nth_small - 1) * common_diff * want_term} to the sum. The index "
         f"in the stem is a position, not a count of terms before it.",
     ))
 
@@ -521,9 +520,9 @@ def short_answers():
         f"Glue the pair, seat the blocks round the table, then unglue them: "
         f"({people - 2})! x 2.",
         f"Answering {blocked}, which forgets that the two people can swap "
-        f"sides and so counts each arrangement once instead of twice. Also "
-        f"tempting is {people - 1}! with no division, which treats the circle "
-        f"as a row and counts every rotation separately.",
+        f"sides and so counts each block arrangement only once. Also "
+        f"tempting is {people - 1}!, treating the seven blocks as a row without "
+        f"removing rotations and also omitting the pair's two orders.",
     ))
 
     upper, divisor_a, divisor_b = 60, 3, 5
@@ -642,9 +641,8 @@ def standalone_mcq():
         f"Reduce each exponent modulo the cycle length {order}, read the two "
         f"residues, then add. Reducing modulo {modulus} instead gives the wrong "
         f"positions.",
-        f"Doubling the first remainder to get the second, which would give "
-        f"{2 * key}. The cycle is not a straight line: {2 * key} is not "
-        f"{key_double}, and only the exponent doubles here.",
+        f"Answering {key} or {key_double} by reporting just one remainder. "
+        f"The question asks for their sum, not either remainder alone.",
     ))
 
     left_base, left_exp, right_base, right_exp = 3, 47, 7, 23
@@ -705,8 +703,8 @@ def standalone_mcq():
         f"{ap_total}.",
         f"Two conditions, two unknowns. The partial sum is the count times the "
         f"average of the first and last terms, which is one linear equation.",
-        f"Ignoring the sign of the first term, which is negative here, and "
-        f"answering {ap_total + 30} by starting the progression at {third}."[:120],
+        f"Answering {ap_total + 30} by using {last + 2} instead of {last} "
+        f"as the last term. Check the thirtieth term using 29 differences.",
     ))
 
     first, ratio, third, sixth = 3, 2, 12, 96
@@ -729,10 +727,8 @@ def standalone_mcq():
         f"({ratio} - 1) = {first} x {ratio ** n_terms - 1} = {gp_total}.",
         f"r is the cube root of {sixth // third}, not {sixth // third} itself; "
         f"three steps separate the terms, so the ratio compounds three times.",
-        f"Reading r = {sixth // third} = {sixth // third} straight off the "
-        f"quotients, which triples the growth and answers "
-        f"{first * (8 ** n_terms - 1) // 7 if False else gp_total * 6}, a "
-        f"number the progression never reaches.",
+        f"Answering 381 by summing only the first seven terms: "
+        f"3(2^7 - 1) = 381. The question asks for eight terms.",
     ))
 
     value, mantissa = 100, 3010
@@ -772,8 +768,8 @@ def standalone_mcq():
         f"{', '.join(str(v) for v in range(lower_b, upper_b + 1))} -- "
         f"{quadratic_count} of them.",
         f"Between the roots with endpoints included is {upper_b} - {lower_b} + "
-        f"1 integers. A strict inequality would drop both ends and leave 1.",
-        f"Answering 1 by excluding both endpoints. \"Less than or equal\" keeps "
+        f"1 integers. A strict inequality would drop both ends and leave none.",
+        f"Answering 0 by excluding both endpoints. \"Less than or equal\" keeps "
         f"the endpoints, and the difference between the two wordings is the "
         f"whole question.",
     ))
@@ -789,10 +785,10 @@ def standalone_mcq():
         f"optional: g(f(-2)) would square f(-2) = -1 and give 1, so the two "
         f"compositions of the same pair of functions differ, which is what "
         f"makes the reading of the notation worth a mark.",
-        f"Evaluate the inner function, then substitute the single number into "
-        f"the outer one. Never substitute the expression and expand.",
-        f"Squaring f(-2) instead, which computes g(f(-2)) = 1. The function "
-        f"written on the outside is the one applied last.",
+        f"Evaluate the inner function, then substitute the resulting number into "
+        f"the outer one; equivalently, compose the expressions before evaluating.",
+        f"Answering 7 by treating g(-2) as 2 instead of squaring it to get 4. "
+        f"The inner function g must be evaluated before applying f.",
     ))
 
     first, diff, target = 5, 4, 1300
@@ -844,7 +840,7 @@ def standalone_mcq():
         f"det(AB) = det(A)det(B). For a question about the determinant of a "
         f"product, the product is never needed.",
         f"Answering {det_a + det_b} by adding the two determinants. Determinants "
-        f"multiply under matrix multiplication; they add under nothing.",
+        f"multiply under matrix multiplication; they do not generally add.",
     ))
 
     # --- geometry: 4 -------------------------------------------------------- #
@@ -873,7 +869,7 @@ def standalone_mcq():
         f"hypotenuse, so the radius is half the hypotenuse and no circle "
         f"equation is needed.",
         f"Answering {hypotenuse}, the diameter. The question asks for the "
-        f"radius, and the segment through the right angle is the diameter, not "
+        f"radius; the side opposite the right angle is the diameter, not "
         f"the radius.",
     ))
 
@@ -900,9 +896,8 @@ def standalone_mcq():
         f"{tangent_sq}, which is {tangent}.",
         f"For externally touching circles the common tangent is the square root "
         f"of 4r1r2, here the square root of {4 * r1 * r2}, so 12.",
-        f"Answering {distance}, the distance between the centres. The centres "
-        f"are further apart than the tangent is long, because the radii meet "
-        f"the tangent at right angles rather than running along it.",
+        f"Answering {tangent // 2} by halving the tangent length. The question "
+        f"asks for the full segment between the two points of contact.",
     ))
 
     side_a, side_b, side_c = 13, 14, 15
@@ -918,12 +913,14 @@ def standalone_mcq():
         f"A second triangle is similar to it and has twice its perimeter. What "
         f"is the area of the second triangle, in square centimetres?",
         [4 * heron_area, 2 * heron_area, heron_area, 8 * heron_area], 0,
-        f"The largest side is {side_a}, and {side_a}^2 = {side_a ** 2} while "
-        f"{side_b}^2 + {side_c}^2 = {side_b ** 2 + side_c ** 2}, so the angle "
-        f"opposite the longest side is obtuse and the half-base-times-height "
-        f"shortcut does not apply. Heron's formula does: the semi-perimeter is "
+        f"The longest side is {side_c}; {side_c}^2 = {side_c ** 2} is less "
+        f"than {side_a}^2 + {side_b}^2 = {side_a ** 2 + side_b ** 2}, so "
+        f"the triangle is acute, not right-angled. Heron's formula gives its "
+        f"area: the semi-perimeter is "
         f"{semi}, and the area is the square root of {semi} x {semi - side_c} x "
-        f"{semi - side_b} x {semi - side_a} = {heron}, which is {heron_area}.",
+        f"{semi - side_b} x {semi - side_a} = {heron}, which is {heron_area}. "
+        f"Doubling the perimeter doubles all lengths, so area is multiplied "
+        f"by four: {heron_area} x 4 = {4 * heron_area}.",
         f"A {side_c}-{side_b}-{side_a} triangle splits along its {side_b} side "
         f"into right triangles of base 5 and 9 with height 12, so its area is "
         f"{side_b} x 12/2 = {heron_area}. Similar figures scale in area as the "
@@ -977,7 +974,7 @@ def standalone_mcq():
         f"quoted.",
         f"Two years at {rate_pct}% makes the gap P/100, so the sum is exactly a "
         f"hundred times the stated difference.",
-        f"Answering {principal * 2} by splitting the gap across the two years. "
+        f"Answering {principal * 2} by doubling the stated gap for two years. "
         f"The gap is created once, on the first year's interest, and is already "
         f"the whole two-year difference.",
     ))
@@ -1159,9 +1156,9 @@ def standalone_mcq():
         f"36 equally likely ones. That is {favourable}/36 = 5/12.",
         f"Add the ways for each prime sum -- 1 + 2 + 4 + 6 + 2 = {favourable} -- "
         f"and put it over 36, not over the eleven possible sums.",
-        f"Answering 1/3 by counting five prime sums out of eleven possible "
-        f"sums. Sums are not equally likely: 7 is six times as common as 2, so "
-        f"counting sums instead of outcomes weights them all the same.",
+        f"Counting five prime sums out of eleven possible sums gives 5/11, "
+        f"not the probability. Sums are not equally likely: 7 is six times "
+        f"as common as 2, so count the equally likely ordered outcomes instead.",
     ))
 
     red, green = 4, 6
@@ -1201,7 +1198,7 @@ def standalone_mcq():
         f"they like coffee and {both} say they like both drinks. Every student "
         f"answered, and each likes at least one drink or neither. How many "
         f"like neither?",
-        [neither, both, total - tea - coffee, at_least_one - both], 0,
+        [neither, both, total - coffee, at_least_one - both], 0,
         f"Inclusion and exclusion gives the number who like at least one drink: "
         f"{tea} + {coffee} - {both} = {at_least_one}. The subtraction is not "
         f"optional, because the {both} who like both were counted once in each "
@@ -1209,9 +1206,9 @@ def standalone_mcq():
         f"the class likes neither: {total} - {at_least_one} = {neither}.",
         f"Union first -- add the two groups, subtract the overlap -- then take "
         f"that away from the class total.",
-        f"Answering {total - tea - coffee} by subtracting both groups without "
-        f"adding the overlap back. That removes the {both} students twice and "
-        f"claims more non-drinkers than the class contains.",
+        f"Answering {total - coffee} by counting everyone who does not like coffee. "
+        f"That includes students who like tea only, so it is not the "
+        f"number who like neither drink.",
     ))
 
     symbol = "k"
@@ -1382,7 +1379,7 @@ def caselet_mcq():
         f"Add the outputs, add the capacities, divide once. The mean of the "
         f"percentages ({float(mean_of_percentages):.1f}%) is the distractor.",
         "Answering 77.5% by averaging 80, 70, 70 and 90. That weights Kaveri, "
-        "at a fifth of Siri's size, as heavily as Siri, which is precisely what "
+        "at two fifths of Siri's capacity, as heavily as Siri, which is what "
         "pooling avoids.",
         passage=CASE,
     ))

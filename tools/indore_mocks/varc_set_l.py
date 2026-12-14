@@ -294,10 +294,10 @@ RC_L2 = [
     {"topic": "Reading Comprehension",
      "prompt": "The library 'throws things away' is offered as evidence that",
      "options": [
-         "librarians are careless with public property.",
+         "librarians neglect their duty to protect publicly owned books.",
          "a library's identity lies in selecting rather than in holding.",
-         "older books have less value than recent ones.",
-         "warehouses are better run than libraries."],
+         "older books are valued less than books acquired recently.",
+         "warehouses run their collections better than libraries do."],
      "answer": 1,
      "explanation": (
          "The discarding is described as something done 'on principle', and the sentences after it say "
@@ -358,10 +358,10 @@ RC_L2 = [
     {"topic": "Reading Comprehension",
      "prompt": "The final paragraph suggests that the author regards the usual argument for the library building as",
      "options": [
-         "sound but badly expressed.",
+         "sound in its reasoning but badly expressed to the public.",
          "the right conclusion reached through the wrong reason.",
          "an argument that has been made only by librarians.",
-         "stronger than the argument from selection."],
+         "stronger than the alternative argument based on selection."],
      "answer": 1,
      "explanation": (
          "The paragraph says that none of the above makes the building unnecessary, which keeps the "
@@ -623,19 +623,19 @@ PHRASAL_L = [
 
 IDIOMS_L = [
     {"topic": "Idioms",
-     "prompt": "The board's assurance that the shortfall was temporary was ______: the same shortfall "
-               "had been described as temporary in each of the previous six quarters.",
+     "prompt": "The board's defence of its own shortfall was ______: it excused the result as "
+               "temporary, although it rejected the very same excuse when a rival offered it.",
      "options": ["a shot in the arm", "a counsel of perfection", "a tale of woe", "a case of special "
                  "pleading"],
      "answer": 3,
      "explanation": (
          "Special pleading is the offering of reasons for one case that would not be accepted for "
-         "others, and an assurance repeated every quarter without the predicted recovery is exactly "
-         "that. 'A shot in the arm' is a stimulus, which is the opposite of an empty assurance. 'A "
-         "counsel of perfection' is advice that is right but impossible to follow. 'A tale of woe' is a "
+         "others. The board accepts an excuse for itself that it rejects when a rival offers it; "
+         "that is the double standard in the sentence. 'A shot in the arm' is a stimulus or boost, "
+         "not an argument. 'A counsel of perfection' is advice that is right but impossible to follow. 'A tale of woe' is a "
          "story of misfortune told for sympathy, which the board's assurance is not."),
-     "shortcut": "The colon gives the evidence: six quarters of the same promise. What the phrase must "
-                 "name is an excuse that is offered again and again.",
+     "shortcut": "The colon contrasts the board's treatment of its own excuse with its treatment "
+                 "of the rival's identical excuse: look for a double standard.",
      "trap": "'A counsel of perfection' sounds like a criticism of the assurance and is the nearest "
              "distractor. It means advice too good to follow, and nothing here is being advised."},
 
@@ -821,13 +821,18 @@ COMPLETION_L = [
                "rather than something a person is offered. The distinction looks pedantic until one "
                "notices what it does to the question of consent. A choice between two options that both "
                "parties know to be bad can be made freely and still be resented, because what was "
-               "chosen from was not assembled by anyone the chooser could hold responsible. ______",
+               "chosen from was not assembled by anyone the chooser could hold responsible. In many "
+               "surveys, freedom to choose is measured while the fairness of the available set is "
+               "left unexamined. ______",
      "options": [
-         "Consent therefore requires that the chooser be offered more than two alternatives.",
+         "Consent therefore requires that the chooser be offered more than two alternatives, whatever "
+         "the quality of the alternatives or the conditions under which they were assembled.",
          "The freedom of a choice and the fairness of the set it is drawn from are separate questions, "
          "and only the first is usually measured.",
-         "Economists should abandon the study of preference and study the design of markets instead.",
-         "A resentful choice is not a free choice, and should not be counted as one in any survey."],
+         "Economists should abandon the study of preference altogether and study only the design of "
+         "markets, since the chooser's own response cannot tell us anything useful.",
+         "A resentful choice is not a free choice, and should not be counted as one in any survey, "
+         "even if no one prevented the chooser from picking the preferred option."],
      "answer": 1,
      "explanation": (
          "The paragraph has built a distinction between the act of choosing and the menu chosen from, "
