@@ -212,6 +212,65 @@ async function run() {
       /\d+ formulas/.test(d.getElementById('formula-subtitle').textContent),
       d.getElementById('formula-subtitle').textContent);
 
+    /* The landing screen. It is the first thing a student meets, so the things
+       that make it worth reading are asserted rather than trusted: the real
+       totals, an area card that says what is inside it, and a tally that
+       matches the data. A card that advertises a count the sheet does not hold
+       is the same fault as a wrong formula. */
+    const SHEET = w.ORBIT_FORMULAS.data;
+    const hero = body.querySelector('.fx-hero');
+    check('the landing opens on a hero, not only a grid', !!hero);
+    const heroNums = hero ? [...hero.querySelectorAll('.fx-hero-num')].map(n => n.textContent.trim()) : [];
+    check('the hero states the size of the bank up front',
+      heroNums.length === 3 && heroNums[0] === String(formulaCount), heroNums);
+    check('the hero counts the topics and areas too',
+      heroNums[1] === String(allTopics.length) && heroNums[2] === String(SHEET.areas.length), heroNums);
+    check('the hero says how to read a line',
+      !!hero && /worked example/i.test(hero.textContent));
+
+    const cards = [...d.querySelectorAll('.fx-agrid .fx-area')];
+    check('each area card states its own formula count',
+      cards.every((card, i) => {
+        const n = card.querySelector('.fx-area-count');
+        const want = SHEET.areas[i].topics.reduce((n2, t2) => n2 + t2.formulas.length, 0);
+        return !!n && n.textContent.trim() === String(want);
+      }),
+      cards.map(c => (c.querySelector('.fx-area-count') || {}).textContent));
+    // Counts that add up are the point of a count; a card plus a stray topic
+    // would silently pass a per-card check and still mislead.
+    check('the area counts add up to the whole bank',
+      cards.reduce((n, c) => n + Number((c.querySelector('.fx-area-count') || {}).textContent || 0), 0) === formulaCount);
+    check('each area card names what is inside it',
+      cards.every((card, i) => {
+        const tags = [...card.querySelectorAll('.fx-area-tag:not(.fx-area-more)')].map(t => t.textContent.trim());
+        return tags.length >= 1 && tags.every(n => SHEET.areas[i].topics.some(t2 => t2.name === n));
+      }),
+      cards.map(c => [...c.querySelectorAll('.fx-area-tag')].map(t => t.textContent)));
+    check('a card does not hide how many topics it is missing',
+      cards.every((card, i) => {
+        const more = card.querySelector('.fx-area-more');
+        const shown = card.querySelectorAll('.fx-area-tag:not(.fx-area-more)').length;
+        const left = SHEET.areas[i].topics.length - shown;
+        return left <= 0 ? !more : !!more && more.textContent.trim() === '+' + left;
+      }),
+      cards.map(c => (c.querySelector('.fx-area-more') || {}).textContent));
+    check('each card offers a way in, named after its area',
+      cards.every((card, i) => {
+        const go = card.querySelector('.fx-area-go');
+        return !!go && go.textContent.indexOf(SHEET.areas[i].name) !== -1;
+      }));
+
+    // The cards must lead somewhere, not just look inviting.
+    check('pressing an area card opens that area', (() => {
+      const before = w.location.hash;
+      cards[2].dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+      return w.location.hash.indexOf('Geometry') !== -1 && before !== w.location.hash;
+    })(), w.location.hash);
+    w.ORBIT_FORMULAS.state.area = null;
+    w.ORBIT_FORMULAS.state.topic = null;
+    const home = d.querySelector('.fx-home');
+    if (home) home.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+
     // A topic from the strip: the sheet must filter to that one card.
     const chip = [...d.querySelectorAll('.fx-areatab')].find(b => b.textContent === 'Arithmetic');
     chip.click();

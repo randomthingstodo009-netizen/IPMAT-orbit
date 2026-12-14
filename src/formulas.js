@@ -215,28 +215,85 @@
   }
 
   /* --------------------------------------------------------------- pickers
-     Step one: the five areas, with the topic and formula counts on the card, so
-     a student can see the shape of the whole syllabus before choosing. */
+     The landing screen is the one place a student meets the whole shelf at
+     once, so it opens with the size of the thing rather than a list: 799
+     formulas is the promise, and a dead grid of five identical cards is not a
+     reason to start reading. The hero states what the sheet is for, the three
+     numbers say how much of it there is, and each area card shows a couple of
+     the names inside it — because "Percentages, Profit & Loss, SI & CI" tells
+     a student whether this is the right area far faster than a blurb does. */
   function renderAreas(box) {
+    const t = totals();
+    const hero = el('div', 'fx-hero');
+
+    const heroTop = el('div', 'fx-hero-top');
+    const badge = el('span', 'fx-hero-badge');
+    badge.append(icon('formula'));
+    badge.append(el('span', '', 'Revision-ready'));
+    heroTop.append(badge);
+    heroTop.append(el('span', 'fx-hero-sync', 'Same order as Practice'));
+    hero.append(heroTop);
+
+    hero.append(el('h3', 'fx-hero-title',
+      'Every formula you will be asked for, and none you will not.'));
+
+    const stats = el('div', 'fx-hero-stats');
+    [[t.formulas, 'formulas'], [t.topics, 'topics'], [t.areas, 'areas']]
+      .forEach(([n, label]) => {
+        const cell = el('div', 'fx-hero-stat');
+        cell.append(el('span', 'fx-hero-num', String(n)));
+        cell.append(el('span', 'fx-hero-label', label));
+        stats.append(cell);
+      });
+    hero.append(stats);
+
+    hero.append(el('p', 'fx-hero-note',
+      'Each line carries the formula, the wording that gives it away in a '
+      + 'question, and one worked example with real numbers.'));
+    box.append(hero);
+
+    const all = el('div', 'fx-allhead');
+    all.append(el('span', 'fx-allhead-title', 'Pick an area'));
+    all.append(el('span', 'fx-allhead-sub', 'or search from the box above'));
+    box.append(all);
+
     const grid = el('div', 'fx-agrid');
-    DATA.areas.forEach(area => {
-      const formulas = area.topics.reduce((n, t) => n + t.formulas.length, 0);
-      const card = el('button', 'fx-area');
+    DATA.areas.forEach((area, i) => {
+      const formulas = area.topics.reduce((n, t2) => n + t2.formulas.length, 0);
+      const card = el('button', 'fx-area fx-area-' + (i % 5));
       card.type = 'button';
+      card.style.setProperty('--fx-i', String(i));
+
+      const top = el('div', 'fx-area-top');
+      top.append(el('span', 'fx-area-index', String(i + 1).padStart(2, '0')));
+      // The tally is one unit, so the number never drifts away from its label.
+      const tally = el('span', 'fx-area-tally');
+      tally.append(el('span', 'fx-area-count', formulas + ''));
+      tally.append(el('span', 'fx-area-unit', 'formulas'));
+      top.append(tally);
+      card.append(top);
+
       card.append(el('span', 'fx-area-name', area.name));
-      card.append(el('span', 'fx-area-stats', area.topics.length + ' topics · ' + formulas + ' formulas'));
       card.append(el('span', 'fx-area-blurb', area.blurb));
-      const go = el('span', 'fx-area-go', 'Open');
+
+      // A taste of the contents, which is what a student actually scans for.
+      const tags = el('span', 'fx-area-tags');
+      area.topics.slice(0, 3).forEach(topic => {
+        tags.append(el('span', 'fx-area-tag', topic.name));
+      });
+      if (area.topics.length > 3) {
+        tags.append(el('span', 'fx-area-tag fx-area-more',
+          '+' + (area.topics.length - 3)));
+      }
+      card.append(tags);
+
+      const go = el('span', 'fx-area-go', 'Open ' + area.name);
       go.append(icon('arrow'));
       card.append(go);
-      card.addEventListener('click', () => { state.area = area.key; state.topic = null; render(); });
+      card.addEventListener('click', () => { state.area = area.key; state.topic = null; render(); scrollTop(); });
       grid.append(card);
     });
     box.append(grid);
-
-    const all = el('div', 'fx-allhead');
-    all.append(el('span', 'fx-allhead-title', 'Every topic, in syllabus order'));
-    box.append(all);
   }
 
   /* The topic strip. Present in every view so changing topic is always one
