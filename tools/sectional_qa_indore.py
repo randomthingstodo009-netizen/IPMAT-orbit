@@ -2836,6 +2836,7 @@ def paper_6():
 # is shaped and validated.
 from indore_mocks.sectional_07_08 import build_paper_7, build_paper_8  # noqa: E402
 from indore_mocks.sectional_09_10 import build_paper_9, build_paper_10  # noqa: E402
+from indore_mocks.sectional_11_12 import build_paper_11, build_paper_12  # noqa: E402
 
 PAPERS = {
     1: paper_1,
@@ -2848,6 +2849,8 @@ PAPERS = {
     8: build_paper_8,
     9: build_paper_9,
     10: build_paper_10,
+    11: build_paper_11,
+    12: build_paper_12,
 }
 
 
@@ -2899,6 +2902,10 @@ PAPER_META = {
     10: ("Sectional QA 10 — Plant Caselet & Mix",
         "A five-plant table where every reading is taken on the good units "
         "rather than the output, then twenty-five standalone items."),
+    11: ("Sectional QA 11 — Admissions Caselet & Mix",
+         "Twenty-five standalone questions followed by a five-question caselet on bursaries and receipts."),
+    12: ("Sectional QA 12 — Water Caselet & Mix",
+         "Twenty-five standalone questions followed by a five-question caselet on pump output and losses."),
 }
 
 DURATION_MIN = 40
@@ -2907,8 +2914,8 @@ PAPER_SIZE = 30
 # stays short: a student picks "Full QA sectionals" and sees the six papers.
 SECTIONAL_GROUP = {
     "group": "Sectional Mocks",
-    "blurb": "Ten full-length sectionals: 30 MCQs, 40 minutes each, "
-             "IIM Indore level, +4 / −1. Papers 07 to 10 carry the "
+    "blurb": "Twelve full-length sectionals: 30 MCQs, 40 minutes each, "
+             "IIM Indore level, +4 / −1. Papers 07 to 12 carry the "
              "five-question data-interpretation caselet the real paper's MCQ "
              "block closes with.",
     "subtopicGroup": "Full QA Sectionals",

@@ -1390,6 +1390,33 @@ def plants(qid, table, item):
     return None
 
 
+def admissions_11(qid, table, item):
+    rows = [[num(c) for c in row[1:]] for row in table['rows']]
+    receipts = [n * fee * (1 - pct / 200) for n, pct, fee in rows]
+    index = int(qid.rsplit('q', 1)[1])
+    return {
+        26: lambda: receipts[1],
+        27: lambda: sum(receipts) / sum(r[0] for r in rows),
+        28: lambda: receipts[4] / receipts[2],
+        29: lambda: receipts[0] / (rows[3][0] * (1 - rows[3][1] / 200)),
+        30: lambda: rows[2][1] + Fraction(100000) / (rows[2][2] / 2 * rows[2][0]) * 100,
+    }.get(index, lambda: None)()
+
+
+def pumps_12(qid, table, item):
+    rows = [[num(c) for c in row[1:]] for row in table['rows']]
+    gross = [flow * 60 * hours for flow, hours, pct in rows]
+    delivered = [g * (1 - row[2] / 100) for g, row in zip(gross, rows)]
+    index = int(qid.rsplit('q', 1)[1])
+    return {
+        26: lambda: sum(delivered),
+        27: lambda: delivered[2] / sum(delivered),
+        28: lambda: gross[1] * Fraction(5, 100),
+        29: lambda: delivered[2] / (rows[3][1] * 60 * (1 - rows[3][2] / 100)),
+        30: lambda: gross[3] - gross[4] if delivered[3] == delivered[4] else None,
+    }.get(index, lambda: None)()
+
+
 # --------------------------------------------------------------------------- #
 # matching a caselet to its device
 # --------------------------------------------------------------------------- #
@@ -1425,6 +1452,10 @@ def device_for(table, item):
         return solar
     # The two new sectionals' caselets. Matched on the columns they print, not
     # on their wording, so a reworded question still lands on its own device.
+    if "bursary" in heads and "listed fee" in heads:
+        return admissions_11
+    if "gross flow" in heads and "running time" in heads and "loss" in heads:
+        return pumps_12
     if "parcels" in heads and "revenue per parcel" in heads:
         return courier
     if "litres held" in heads and "litres issued" in heads:
