@@ -251,30 +251,228 @@ body.formulas-open { overflow: hidden; }
   gap: 0.75rem;
   margin-bottom: 1.25rem;
 }
+/* ---- the landing hero ----------------------------------------------------
+   The sheet opens on 799 formulas, so the first screen has to say how much
+   there is and why it is worth starting. A quiet card grid said neither. */
+.fx-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 1.375rem 1.5rem;
+  margin-bottom: 1.25rem;
+  background:
+    radial-gradient(120% 140% at 92% -20%, #e9f2c9 0%, #eef3dd 42%, #fbfcf4 100%);
+  border: 1px solid #dfe7cd;
+}
+/* A soft orbit behind the copy, in the site's own mark. */
+.fx-hero:after {
+  content: '';
+  position: absolute;
+  right: -3.5rem;
+  top: -4rem;
+  width: 13rem;
+  height: 13rem;
+  border-radius: 50%;
+  border: 1px solid #cfdcb0;
+  box-shadow: 0 0 0 1.6rem #ffffff3d, 0 0 0 3.2rem #ffffff26;
+  pointer-events: none;
+}
+.fx-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+.fx-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--green);
+  color: #f7faf0;
+  border-radius: 2rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.6rem;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+}
+.fx-hero-badge .icon { width: 0.8125rem; height: 0.8125rem; }
+.fx-hero-sync {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.02rem;
+  color: #6d7d5c;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.fx-hero-sync:before {
+  content: '';
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: #8fae63;
+}
+.fx-hero-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02rem;
+  color: #26402f;
+  margin-top: 0.75rem;
+  max-width: 30rem;
+}
+.fx-hero-stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+.fx-hero-stat { display: flex; align-items: baseline; gap: 0.35rem; }
+.fx-hero-num {
+  font-family: var(--heading);
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.04rem;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.fx-hero-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+  color: #7d8f68;
+}
+.fx-hero-note {
+  position: relative;
+  z-index: 1;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #6b7a5e;
+  margin-top: 0.85rem;
+  max-width: 34rem;
+}
+
+/* ---- area cards ---------------------------------------------------------- */
+.fx-agrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem;
+}
 .fx-area {
   text-align: left;
-  background: #f9fbf2;
+  background: #fcfff5;
   border: 1px solid var(--line);
   border-radius: 0.875rem;
-  padding: 1rem;
+  padding: 1rem 1.05rem 0.95rem;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
   transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  /* A colour-coded rail, so five cards are told apart at a glance. */
+  border-top: 0.1875rem solid var(--fx-accent, #c3d3ad);
+  animation: fx-deal 0.34s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  animation-delay: calc(var(--fx-i, 0) * 55ms);
 }
+@keyframes fx-deal {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fx-area-0 { --fx-accent: #d9b06a; }
+.fx-area-1 { --fx-accent: #9d8fc7; }
+.fx-area-2 { --fx-accent: #7fae7a; }
+.fx-area-3 { --fx-accent: #c98f74; }
+.fx-area-4 { --fx-accent: #7fa8c4; }
 .fx-area:hover {
-  border-color: #c3d3ad;
-  transform: translateY(-0.0625rem);
-  box-shadow: 0 0.5rem 1.25rem #30452b12;
+  border-color: var(--fx-accent, #c3d3ad);
+  transform: translateY(-0.1875rem);
+  box-shadow: 0 0.75rem 1.5rem #30452b1a;
 }
-.fx-area-name { font-family: var(--heading); font-weight: 700; font-size: 1rem; color: #2f4636; }
-.fx-area-stats { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #5f7449; }
+.fx-area-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.fx-area-index {
+  font-family: var(--heading);
+  font-size: 0.5625rem;
+  font-weight: 800;
+  letter-spacing: 0.08rem;
+  color: #b0b9a2;
+}
+.fx-area-tally { display: inline-flex; align-items: baseline; gap: 0.2rem; }
+.fx-area-count {
+  font-family: var(--heading);
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.03rem;
+  color: var(--fx-accent, var(--green));
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.fx-area-unit {
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06rem;
+  text-transform: lowercase;
+  color: #9aa38c;
+}
+.fx-area-name {
+  font-family: var(--heading);
+  font-weight: 800;
+  font-size: 1.0625rem;
+  color: #2f4636;
+  letter-spacing: -0.01rem;
+}
 .fx-area-blurb { font-size: 0.75rem; line-height: 1.55; color: #7d8578; }
-.fx-area-go { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.6875rem; font-weight: 700; color: var(--green); margin-top: 0.25rem; }
-.fx-area-go .icon { width: 0.75rem; height: 0.75rem; }
+.fx-area-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+.fx-area-tag {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  color: #5e7052;
+  background: #eef3e0;
+  border: 1px solid #e2e9d1;
+  border-radius: 2rem;
+  padding: 0.15rem 0.45rem;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fx-area-more { color: #8d9a7d; background: transparent; border-style: dashed; }
+.fx-area-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--green);
+  margin-top: 0.7rem;
+}
+.fx-area-go .icon { width: 0.75rem; height: 0.75rem; transition: transform 0.15s; }
+.fx-area:hover .fx-area-go .icon { transform: translateX(0.2rem); }
 
-.fx-allhead { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+.fx-allhead { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0 0.75rem; flex-wrap: wrap; }
+.fx-allhead-sub { font-size: 0.625rem; color: #9aa38c; font-weight: 500; }
 .fx-allhead-title {
   font-size: 0.625rem;
   font-weight: 700;
@@ -577,6 +775,18 @@ body.formulas-open { overflow: hidden; }
 @media (max-width: 42.5rem) {
   .formula-dialog { padding: 1.125rem; max-height: 92dvh; }
   .fx-agrid { grid-template-columns: 1fr; }
+  /* The hero was drawn at desktop metrics and took most of a phone screen
+     before a single area was visible. On a narrow panel it keeps the numbers
+     but tightens around them, and the decorative orbit is trimmed so it cannot
+     push the box wider than the panel. */
+  .fx-hero { padding: 1.125rem 1rem; border-radius: 0.875rem; margin-bottom: 1rem; }
+  .fx-hero:after { right: -5.5rem; top: -5rem; width: 10rem; height: 10rem; }
+  .fx-hero-title { font-size: 1.0625rem; line-height: 1.35; margin-top: 0.625rem; }
+  .fx-hero-stats { gap: 1.25rem; margin-top: 0.875rem; }
+  .fx-hero-num { font-size: 1.375rem; }
+  .fx-hero-note { font-size: 0.6875rem; line-height: 1.55; margin-top: 0.75rem; }
+  .fx-area { padding: 0.875rem 0.9375rem 0.8125rem; }
+  .fx-area-tags { margin-top: 0.4rem; }
   .fx-formula { grid-template-columns: 1fr auto; padding: 0.6rem; }
   .fx-formula-num { display: none; }
   .fx-formula-f { font-size: 0.78125rem; }
@@ -231714,28 +231924,85 @@ window.ORBIT_QA_FORMULAS = {
   }
 
   /* --------------------------------------------------------------- pickers
-     Step one: the five areas, with the topic and formula counts on the card, so
-     a student can see the shape of the whole syllabus before choosing. */
+     The landing screen is the one place a student meets the whole shelf at
+     once, so it opens with the size of the thing rather than a list: 799
+     formulas is the promise, and a dead grid of five identical cards is not a
+     reason to start reading. The hero states what the sheet is for, the three
+     numbers say how much of it there is, and each area card shows a couple of
+     the names inside it — because "Percentages, Profit & Loss, SI & CI" tells
+     a student whether this is the right area far faster than a blurb does. */
   function renderAreas(box) {
+    const t = totals();
+    const hero = el('div', 'fx-hero');
+
+    const heroTop = el('div', 'fx-hero-top');
+    const badge = el('span', 'fx-hero-badge');
+    badge.append(icon('formula'));
+    badge.append(el('span', '', 'Revision-ready'));
+    heroTop.append(badge);
+    heroTop.append(el('span', 'fx-hero-sync', 'Same order as Practice'));
+    hero.append(heroTop);
+
+    hero.append(el('h3', 'fx-hero-title',
+      'Every formula you will be asked for, and none you will not.'));
+
+    const stats = el('div', 'fx-hero-stats');
+    [[t.formulas, 'formulas'], [t.topics, 'topics'], [t.areas, 'areas']]
+      .forEach(([n, label]) => {
+        const cell = el('div', 'fx-hero-stat');
+        cell.append(el('span', 'fx-hero-num', String(n)));
+        cell.append(el('span', 'fx-hero-label', label));
+        stats.append(cell);
+      });
+    hero.append(stats);
+
+    hero.append(el('p', 'fx-hero-note',
+      'Each line carries the formula, the wording that gives it away in a '
+      + 'question, and one worked example with real numbers.'));
+    box.append(hero);
+
+    const all = el('div', 'fx-allhead');
+    all.append(el('span', 'fx-allhead-title', 'Pick an area'));
+    all.append(el('span', 'fx-allhead-sub', 'or search from the box above'));
+    box.append(all);
+
     const grid = el('div', 'fx-agrid');
-    DATA.areas.forEach(area => {
-      const formulas = area.topics.reduce((n, t) => n + t.formulas.length, 0);
-      const card = el('button', 'fx-area');
+    DATA.areas.forEach((area, i) => {
+      const formulas = area.topics.reduce((n, t2) => n + t2.formulas.length, 0);
+      const card = el('button', 'fx-area fx-area-' + (i % 5));
       card.type = 'button';
+      card.style.setProperty('--fx-i', String(i));
+
+      const top = el('div', 'fx-area-top');
+      top.append(el('span', 'fx-area-index', String(i + 1).padStart(2, '0')));
+      // The tally is one unit, so the number never drifts away from its label.
+      const tally = el('span', 'fx-area-tally');
+      tally.append(el('span', 'fx-area-count', formulas + ''));
+      tally.append(el('span', 'fx-area-unit', 'formulas'));
+      top.append(tally);
+      card.append(top);
+
       card.append(el('span', 'fx-area-name', area.name));
-      card.append(el('span', 'fx-area-stats', area.topics.length + ' topics · ' + formulas + ' formulas'));
       card.append(el('span', 'fx-area-blurb', area.blurb));
-      const go = el('span', 'fx-area-go', 'Open');
+
+      // A taste of the contents, which is what a student actually scans for.
+      const tags = el('span', 'fx-area-tags');
+      area.topics.slice(0, 3).forEach(topic => {
+        tags.append(el('span', 'fx-area-tag', topic.name));
+      });
+      if (area.topics.length > 3) {
+        tags.append(el('span', 'fx-area-tag fx-area-more',
+          '+' + (area.topics.length - 3)));
+      }
+      card.append(tags);
+
+      const go = el('span', 'fx-area-go', 'Open ' + area.name);
       go.append(icon('arrow'));
       card.append(go);
-      card.addEventListener('click', () => { state.area = area.key; state.topic = null; render(); });
+      card.addEventListener('click', () => { state.area = area.key; state.topic = null; render(); scrollTop(); });
       grid.append(card);
     });
     box.append(grid);
-
-    const all = el('div', 'fx-allhead');
-    all.append(el('span', 'fx-allhead-title', 'Every topic, in syllabus order'));
-    box.append(all);
   }
 
   /* The topic strip. Present in every view so changing topic is always one
