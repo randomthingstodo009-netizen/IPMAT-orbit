@@ -220,8 +220,8 @@ python3 tools/audit_bank.py --json /tmp/audit.json
 ```
 
 Current state (from `python3 tools/shelf_counts.py`, which reads the library
-the page ships rather than a typed number): **8,262 questions, 35 full-length
-papers (19 written to a published pattern, 16 real past papers), 77 sectional
+the page ships rather than a typed number): **8,352 questions, 36 full-length
+papers (20 written to a published pattern, 16 real past papers), 77 sectional
 papers, 360/360 algebra items solved, 0 key mismatches, 0 errors, no question
 repeated anywhere in the bank**.
 

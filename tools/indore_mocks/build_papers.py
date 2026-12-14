@@ -160,6 +160,24 @@ PAPERS[11] = {
     ),
 }
 
+PAPERS[12] = {
+    "id": "indore-exam-14",
+    "title": "IPMAT Indore Pattern \u2014 Exam Mock 12",
+    "subtitle": (
+        "The tenth paper, and the first graded AT the real exam rather than "
+        "above it. Mocks 09 to 11 were each built a notch up; this one is "
+        "calibrated to the measured 2026 paper -- median rigorous-item score "
+        "8.0 with a hard share of 30%, which is what the last two papers "
+        "actually run -- so it can be sat as a rehearsal of the paper a "
+        "candidate will meet rather than a harder one. The 2026 frame is "
+        "unchanged: 15 short answers, 30 MCQs closing with a five-question "
+        "caselet, and 45 verbal items in two passages of six. The "
+        "short-answer section opens with the three-question statistics set the "
+        "real paper opens with, and the caselet is a rate table, because "
+        "pooling four rates is not the same as averaging them."
+    ),
+}
+
 # Papers 01 and 02 are retired. Every one of the five mocks has to print its own
 # questions — a candidate who sits two of them must not meet the same item
 # twice — and there are only three complete verbal sets (A, B, C) written. The
@@ -635,6 +653,14 @@ def build_items(paper: int, avoid=None):
         import mock09_qa
         qa = mock09_qa.short_answers() + mock09_qa.multiple_choice()
         qa = mock09_qa._relabel(qa)
+    elif paper == 12:
+        # Authored for the same reason as 7 to 11 -- the dealt stock cannot fill
+        # a tenth paper without reprinting the first nine. The difficulty label
+        # is derived from `rigor()` inside the module, and the module was built
+        # to the real 2026 paper's measured level rather than above it, which is
+        # the difference between this paper and Mocks 09 to 11.
+        import mock12_qa
+        qa = mock12_qa.all_items()
     elif paper == 11:
         # Authored for the same reason as 7 to 10 -- the dealt stock cannot fill
         # a ninth paper without reprinting the first eight. The difficulty label
