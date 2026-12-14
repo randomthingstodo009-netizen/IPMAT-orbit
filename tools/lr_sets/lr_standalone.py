@@ -269,9 +269,12 @@ def _cube(seed):
                   'painted faces?' % (n, 1))
         key = 12 * (n - 2)
         bad = [8, 6 * (n - 2) ** 2, 12 * (n - 1)]
+        # "1 non-corner cubes" was the giveaway: the count per edge is 1 for a
+        # 3 cm cube, so the noun has to agree with it.
+        per_edge = n - 2
         note = ('Exactly two painted faces sit on the edges but not the corners: '
-                '12 edges with %d non-corner cubes each, so %d.'
-                % (n - 2, key))
+                '12 edges with %d non-corner %s each, so %d.'
+                % (per_edge, 'cube' if per_edge == 1 else 'cubes', key))
     else:
         prompt = ('A cube of side %d cm is painted on all faces and then cut '
                   'into %d cm cubes. How many small cubes have exactly one '
