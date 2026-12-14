@@ -3929,7 +3929,7 @@
     "difficulty": "IPMAT Indore - exam standard",
     "prompt": "A cube of side 3 cm is painted on all faces and then cut into 1 cm cubes. How many small cubes have exactly two painted faces?",
     "answerText": "12",
-    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: Exactly two painted faces sit on the edges but not the corners: 12 edges with 1 non-corner cubes each, so 12.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
+    "explanation": "Key Concept: reduce the premise to the one relation that pins the answer.\nStep-by-Step Solution: Exactly two painted faces sit on the edges but not the corners: 12 edges with 1 non-corner cube each, so 12.\nExam Trap: answering from the situation the premise evokes rather than from what it states.",
     "shortcut": "Write the relation down and cancel what does not bear on the question.",
     "trap": "Guessing the pattern from the story instead of reading the quantifier.",
     "tags": [
