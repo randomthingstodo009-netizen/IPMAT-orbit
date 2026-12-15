@@ -210,6 +210,8 @@
 
   // ------------------------------------------------------------ dashboard
   function renderDash(root, opts) {
+    // The VARC module writes the same record; reload before switching tracks.
+    state = load();
     opts = opts || {};
     // A specific day can be asked for, so the open/finished rows below can
     // bring the student back to a day that is not the current one.
@@ -303,7 +305,7 @@
       var doneRow = el('div', 'dv-actions');
       done.forEach(function (b) {
         var rec2 = trackRecord(b);
-        doneRow.append(button('Day ' + b + ' · ' + rec2.correct + '/' + rec2.answered,
+        doneRow.append(button('Day ' + b + (rec2 ? ' · ' + rec2.correct + '/' + rec2.answered : ' · VARC completed'),
           'secondary-button', function () {
             if (opts.onPickDay) opts.onPickDay(b);
           }));

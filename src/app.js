@@ -229,6 +229,59 @@
     box.append(close);
     return box;
   }
+  // Existing lessons are rendered immediately; published B2 lessons are loaded
+  // separately and opening one fetches only that lesson's immutable JSON.
+  function addB2Lessons(body, subject) {
+    const b2 = window.ORBIT_B2_LEARNING;
+    if (!b2 || !b2.enabled) return;
+    const shelf = element('section', 'content-list');
+    const status = element('p', '', 'Checking for more lessons…');
+    shelf.append(status);
+    body.append(shelf);
+    b2.lessons(subject).then(entries => {
+      if (!shelf.isConnected) return;
+      shelf.replaceChildren();
+      if (!entries.length) { shelf.remove(); return; }
+      const placeholder = body.querySelector('.empty-state');
+      if (placeholder) placeholder.remove();
+      shelf.append(element('h3', '', 'More lessons'));
+      entries.forEach(entry => {
+        const item = element('article', 'content-item');
+        const open = element('button', 'secondary-button', 'Open lesson');
+        const lessonBody = element('p', '');
+        item.append(element('h3', '', entry.title), open, lessonBody);
+        open.addEventListener('click', async () => {
+          open.disabled = true;
+          lessonBody.textContent = 'Loading lesson…';
+          try {
+            const lesson = await b2.lesson(entry);
+            lessonBody.textContent = lesson.body;
+            open.remove();
+          } catch (_) {
+            lessonBody.textContent = 'This lesson is temporarily unavailable. Please try again.';
+            open.disabled = false;
+          }
+        });
+        shelf.append(item);
+      });
+    }).catch(() => { if (shelf.isConnected) status.textContent = 'More lessons are temporarily unavailable. Please try again later.'; });
+  }
+
+  // Repaint only the exact dashboard we started from, never an active lesson.
+  function addB2Daily(shell, dash) {
+    const b2 = window.ORBIT_B2_LEARNING;
+    if (!b2 || !b2.enabled) return;
+    const first = shell.firstChild;
+    const oldLength = window.ORBIT_DAILY_QA.days.length;
+    b2.prepareDaily().then(() => {
+      if (shell.isConnected && $('#content-dialog').open && shell.firstChild === first && window.ORBIT_DAILY_QA.days.length !== oldLength) dash();
+    }).catch(() => {
+      if (shell.isConnected && $('#content-dialog').open && shell.firstChild === first) {
+        shell.append(element('p', '', 'Additional daily content is temporarily unavailable. Existing days still work; reopen to retry.'));
+      }
+    });
+  }
+
   function showContent(mode, subject) {
     selectSubject(subject);
     const body = $('#content-dialog-body');
@@ -277,6 +330,7 @@
     } else {
       renderQuestionRunner(body, entries, mode === 'daily' ? 'Daily practice' : 'Practice');
     }
+    if (mode === 'learn') addB2Lessons(body, subject);
     openDialog($('#content-dialog'));
   }
 
@@ -358,6 +412,7 @@
       });
     };
     dash();
+    addB2Daily(shell, dash);
   }
 
   // ---- Daily QA: four questions a day from the quantitative bank ---------
@@ -417,6 +472,7 @@
       });
     };
     dash();
+    addB2Daily(shell, dash);
   }
 
 

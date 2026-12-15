@@ -37,6 +37,9 @@ jobs:
           node tools/b2_mock_probe.cjs
           node tools/b2_mock_sitting_probe.cjs
           node tools/b2_practice_sitting_probe.cjs
+          node tools/b2_learning_probe.cjs
+          node tools/b2_learning_db_probe.cjs
+          node tools/b2_learning_ui_probe.cjs
 
       - name: Check private file access
         run: |
