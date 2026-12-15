@@ -327,7 +327,7 @@
     <p class="auth-terms">By continuing you agree to our
       <button type="button" class="inline-link" data-legal="terms">Terms of Use</button> and
       <button type="button" class="inline-link" data-legal="privacy">Privacy Policy</button>.
-      We store only your study progress and the details your sign-in provider shares.
+      We store your study progress and sign-in details. You can also choose to save private files.
     </p>
     <!-- Support tool. Shows what the page is actually talking to and the raw
          error code behind a friendly message, so a failure can be reported in
@@ -367,6 +367,17 @@
       <!-- The profile: what this account actually holds, at a glance. -->
       <div class="profile-stats" id="profile-stats"></div>
       <div class="profile-streak" id="profile-streak" hidden></div>
+      <details class="profile-files" id="profile-files">
+        <summary>My private files</summary>
+        <p>Save PDF, JPEG or PNG files, up to 3 MB each. Your account can hold up to 25 files and 30 MB total.</p>
+        <form id="files-form">
+          <label for="files-input">Choose a file</label>
+          <input id="files-input" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+          <button type="submit" class="secondary-button" id="files-upload">Upload</button>
+        </form>
+        <p id="files-status" role="status" aria-live="polite"></p>
+        <ul id="files-list" class="files-list"></ul>
+      </details>
       <div class="profile-whatsnew" id="profile-whatsnew" hidden>
         <p class="profile-whatsnew-title"><svg class="icon"><use href="#i-spark"/></svg> What’s new</p>
         <ul class="profile-whatsnew-list" id="profile-whatsnew-list"></ul>
@@ -495,6 +506,7 @@
   <script>/*__QRCODE__*/</script>
   <script>/*__APP__*/</script>
   <script>/*__ACCOUNTS__*/</script>
+  <script>/*__PRIVATE_FILES__*/</script>
   <script>/*__TUTOR__*/</script>
   <script>/*__THANKS__*/</script>
   <script>/*__EXPERIENCE__*/</script>

@@ -6771,3 +6771,14 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
 @media (max-width: 20rem) {
   .fx-agrid, .fx-topic-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Private files inside the signed-in account panel. */
+.profile-files { margin: 1rem 0; padding: 1rem; border: 1px solid #dce5da; border-radius: 14px; background: #f8faf5; }
+.profile-files summary { cursor: pointer; font-weight: 700; color: var(--deep-green, #315e4c); }
+.profile-files p, .profile-files label { font-size: .8rem; line-height: 1.5; }
+.profile-files form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.profile-files input { max-width: 100%; font-size: .8rem; }
+.files-list { padding: 0; margin: 0; list-style: none; }
+.files-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem 0; border-top: 1px solid #dce5da; }
+.files-list li span { overflow-wrap: anywhere; font-size: .8rem; }
+.files-list li div { display: flex; gap: .4rem; }
