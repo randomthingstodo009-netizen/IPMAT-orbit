@@ -21,9 +21,9 @@ The website's **New resources** section appears only when the catalog contains
 published entries. PDFs and images open separately. JSON resources may contain
 `body` and `questions` (each question can contain `question`, `options` and
 `explanation`); the page renders them as text. Separately, catalog entries of
-kind `mock` appear in the existing full-length mock library and use the same
-timer, scoring, sign-in gate, saved sessions and question review. B2 sectional
-and topic-practice sets are not supported by this format. If the catalog is
+kind `mock` can appear in the existing full-length, sectional, practice and
+previous-year shelves. They use the same timer, scoring, sign-in gate, saved
+sessions and question review. If the catalog is
 empty or offline, the extra section is hidden and existing content remains
 available. A B2 sitting or review needs the catalog and asset to be available;
 failed loads leave saved attempts intact.
@@ -48,7 +48,7 @@ Vault secrets. It validates file formats and bucket separation but also requires
 catalog registration. It supports files up to 20 MiB, while the deployed
 `site-publish` function has the lower 3 MiB limit.
 
-## Publishing an interactive full-length mock
+## Publishing interactive papers and practice sets
 
 A generic resource JSON does not automatically become an interactive mock. Use
 this explicit versioned format; examples are illustrative only and must be
@@ -78,15 +78,61 @@ reviewed for correctness before publication:
 - IDs must start `b2-`, contain only lowercase letters, digits and hyphens,
   and be globally unique for both papers and questions. A changed paper is a
   **new ID and new questions**, never a replacement of an existing ID.
-- `patternKey` must name an existing full-mock pattern in `src/mock-data.js`;
-  its marking and locked/shared timing rules apply. Locked-section durations
+- For `kind: "full"` or `"previous"`, `patternKey` must name an existing
+  full-mock pattern in `src/mock-data.js`; its marking and locked/shared timing
+  rules apply. Locked-section durations
   must add to the total. Each section has a positive integer duration and a
   type `mcq`, `sa`, or `mixed`; its count must match the unique listed IDs.
   Each MCQ has 2–8 options and a zero-based integer answer index; typed
   questions have a string `answerText`. All questions need an explanation.
   The format supports plain-text `topic`, `passage`, `shortcut` and `trap`.
-  Text must not contain angle brackets or HTML markup. Up to 250 questions,
-  eight sections and 3 MiB per mock are accepted by the loader.
+  Question text, including inequality symbols, is displayed as text, not HTML.
+  Metadata labels must not contain angle brackets. `void: true` marks a
+  question dropped from scoring. Up to 250 questions, eight sections and 3 MiB
+  per paper are accepted by the loader.
+- **Sectional and practice:** use the same outer `version`, `paper` and `bank`
+  shape, changing the paper to `kind: "sectional"` or `"practice"`, with
+  `subject` set to `"QA"`, `"VARC"` or `"LRDI"`, an `area` shelf name and an
+  optional `subtopic`. For example:
+
+  ```json
+  {"id":"b2-arithmetic-01","kind":"practice","subject":"QA",
+   "area":"Arithmetic","subtopic":"Percentages","exam":"Practice",
+   "title":"Percentages practice 01","durationMin":10,"questionCount":1,
+   "sections":[{"key":"main","short":"QA","label":"Arithmetic",
+      "qtype":"mcq","count":1,"durationMin":10,
+      "questionIds":["b2-arithmetic-01-q1"]}]}
+  ```
+
+  This object is the `paper` inside the JSON asset, not a complete asset by
+  itself: the `bank` must contain its referenced question, as in the full example.
+  Sectional sets appear under their subject/block in Mock → Sectional **and**
+  under the chosen Practice area; practice sets appear only under Practice.
+  `block: "di"` or `"lr"` can route an LRDI sectional to that specific block.
+  These sets use the existing practice runner: a shared timer, +4 correct,
+  −1 wrong, with wrong typed answers free only in an `sa` section. For mixed
+  sections typed answers carry the same penalty as MCQs. `pj` questions are
+  typed orders of letters or digits. Question authors must review the accuracy
+  of the answer and explanation before publishing.
+- **Previous year:** use `kind: "previous"` with a full mock pattern and an
+  `exam` name containing `"previous year"`. Topic-wise previous-year sets use
+  `kind: "previous-topic"`, `subject`, `previousSection` and `institute`
+  (`indore`, `rohtak` or `jipmat`). Valid sections: QA uses `arithmetic`,
+  `algebra`, `geometry`, `numbers` or `modern`; VARC uses `varc`; LRDI uses
+  `lrdi` or `data`. Supply `sourceByQuestion` mapping **every** question ID to
+  its real paper and year, e.g. `{"b2-py-q1":"IPMAT Indore 2024"}`. This
+  provenance is shown on the question. Only publish genuine, properly sourced
+  and permitted papers as previous-year content; practice must not be labelled
+  as an official paper. Topic-wise sets use the same practice marking rules.
+- **Question images:** first publish and catalog a PNG or JPEG asset as a
+  resource. Add `imageAsset` (its returned `site-assets/sha256-…` name) and
+  descriptive `imageAlt` to a question, with optional `imageCaption`. The
+  runner loads it through the same allowlisted proxy, including on review;
+  a missing image displays an error. Keep images published while the question
+  is in use. Arbitrary image URLs, SVG, native chart specifications and multiple
+  images on one question are not accepted by this format. Passage tables can
+  be written as plain text. PDFs remain separate resources, not automatically
+  converted into interactive questions.
 - Upload the JSON with `site-publish` (or the standalone uploader for files
   **no larger than 3 MiB**). Once reviewed, insert a catalog row with its
   returned `asset`, `title`, `description`, `kind = 'mock'`, and **exactly the
@@ -115,10 +161,13 @@ node tools/site_resources_probe.cjs
 python3 build.py
 node tools/b2_mock_probe.cjs
 node tools/b2_mock_sitting_probe.cjs
+node tools/b2_practice_sitting_probe.cjs
 ```
 
 The unit tests mock B2. Live publishing, catalog access and content download
-must also be tested against the intended deployment. Direct browser access to
+must also be tested against the intended deployment. Daily QA and Daily VARC
+courses and lesson content are separate engines and are not backed by this
+interactive-paper format. Direct browser access to
 B2 remains disabled; the catalogued-content proxy retrieves from the private
 site bucket. The existing student-file bucket must never be made public or
 reused for site assets. Backblaze and Supabase traffic may incur costs.
