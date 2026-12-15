@@ -37,7 +37,7 @@
       card.append(body); button.remove();
     } catch { button.disabled = false; button.textContent = 'Could not load. Try again'; }
   }
-  fetch(base + '/rest/v1/orbit_site_catalog?select=asset,title,description,published_at&order=published_at.desc&limit=100', {
+  fetch(base + '/rest/v1/orbit_site_catalog?kind=eq.resource&select=asset,title,description,published_at&order=published_at.desc&limit=100', {
     headers: { apikey: config.supabaseKey, Authorization: 'Bearer ' + config.supabaseKey }, credentials: 'omit'
   }).then(r => { if (!r.ok) throw Error('catalog'); return r.json(); }).then(rows => {
     if (!Array.isArray(rows)) return;

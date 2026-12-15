@@ -1,0 +1,31 @@
+const {JSDOM,VirtualConsole} = require('jsdom');
+const {webcrypto,createHash}=require('crypto'), {TextDecoder}=require('util');
+const assert=require('assert'),fs=require('fs');
+const paper={id:'b2-sitting-test',kind:'full',patternKey:'rohtak',exam:'Rohtak pattern',title:'B2 sitting test',durationMin:10,questionCount:2,sections:[{key:'qa',short:'QA',label:'Quantitative',qtype:'mixed',count:2,durationMin:10,questionIds:['b2-sitting-q1','b2-sitting-q2']}]};
+const bank={'b2-sitting-q1':{id:'b2-sitting-q1',qtype:'mcq',prompt:'What is 2 + 2?',options:['3','4'],answer:1,explanation:'Four.'},'b2-sitting-q2':{id:'b2-sitting-q2',qtype:'sa',prompt:'What is 1 + 1?',answerText:'2',explanation:'Two.'}};
+const bytes=Buffer.from(JSON.stringify({version:1,paper,bank}));const hash=createHash('sha256').update(bytes).digest('hex');const asset=`site-assets/sha256-${hash}.json`;
+let html=fs.readFileSync('index.html','utf8');
+const signed=`<script>var supabase={createClient:function(){var s={access_token:'t',refresh_token:'r',user:{id:'u1',email:'test@example.test',user_metadata:{user_name:'test'},app_metadata:{provider:'email',providers:['email']}}};return {auth:new Proxy({},{get:function(t,k){if(k==='getSession')return async()=>({data:{session:s}});if(k==='onAuthStateChange')return ()=>({data:{subscription:{unsubscribe:function(){}}}});if(k==='getUser')return async()=>({data:{user:s.user},error:null});return async()=>({data:{},error:null});}}),from:function(){return {select:function(){return this},eq:function(){return this},order:function(){return this},limit:function(){return this},maybeSingle:async()=>({data:null,error:null}),upsert:async()=>({error:null}),then:function(r){return Promise.resolve({data:[],error:null}).then(r)}}}}}};</script>`;
+const start=html.indexOf('<script>var supabase='),end=html.indexOf('</script>',start)+9;assert(start>=0);html=html.slice(0,start)+signed+html.slice(end);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));let errors=[];
+function boot(saved={}){
+ const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));vc.on('error',e=>errors.push(String(e)));
+ return new JSDOM(html,{url:'https://orbit.test/',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){
+   for(const [k,v] of Object.entries(saved))w.localStorage.setItem(k,v);
+   Object.defineProperty(w,'crypto',{value:webcrypto});w.TextDecoder=TextDecoder;
+   w.fetch=async url=>{url=String(url);if(url.includes('orbit_site_catalog'))return {ok:true,json:async()=>url.includes('kind=eq.mock')?[{asset,metadata:paper}]:[]};if(url.includes('site-content'))return {ok:true,arrayBuffer:async()=>bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)};throw Error('unexpected fetch');};
+   w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','')};w.HTMLDialogElement.prototype.show=w.HTMLDialogElement.prototype.showModal;w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');this.dispatchEvent(new w.Event('close'));};w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});w.Element.prototype.scrollIntoView=function(){};
+ }});
+}
+const button=(d,re)=>[...d.querySelectorAll('button')].find(x=>re.test(x.textContent));
+const click=(d,re)=>{const b=button(d,re);assert(b,`missing button ${re}`);b.click()};
+async function library(dom){const w=dom.window,d=w.document;await wait(100);d.querySelector('#mock-option').click();await wait(100);const card=[...d.querySelectorAll('.mx-card')].find(c=>c.textContent.includes('B2 sitting test'));assert(card,'B2 card missing');return card;}
+(async()=>{
+ let dom=boot(),w=dom.window,d=w.document;let card=await library(dom);click(card,/Start paper/);await wait(30);assert.match(d.querySelector('#mock-dialog-eyebrow').textContent,/INSTRUCTIONS/);d.querySelector('#mx-agree').checked=true;d.querySelector('#mx-agree').dispatchEvent(new w.Event('change',{bubbles:true}));click(d,/Begin test/);await wait(30);assert.match(d.querySelector('.mx-prompt').textContent,/2 \+ 2/);assert(d.querySelector('#mx-total-timer'));d.querySelectorAll('.mx-option input')[1].click();click(d,/Save & next/);await wait(30);assert.match(d.querySelector('.mx-prompt').textContent,/1 \+ 1/);
+ const saved=Object.fromEntries(Object.keys(w.localStorage).map(k=>[k,w.localStorage.getItem(k)]));dom.window.close();
+ dom=boot(saved);w=dom.window;d=w.document;card=await library(dom);click(card,/Resume attempt/);await wait(30);assert.match(d.querySelector('.mx-prompt').textContent,/1 \+ 1/);const inp=d.querySelector('.mx-sa-input');inp.value='2';inp.dispatchEvent(new w.Event('input',{bubbles:true}));click(d,/Submit test/);click(d,/Confirm submission/);await wait(50);assert.match(d.querySelector('#mock-dialog-eyebrow').textContent,/ANALYSIS/);const attempts=JSON.parse(w.localStorage.getItem('orbit.mock.attempts'));assert.equal(attempts[0].score,8);assert.equal(attempts[0].correct,2);click(d,/View Questions & Solutions/);click(d,/View Solution/);assert.match(d.querySelector('#mock-dialog-body').textContent,/Four\./);
+ const history=Object.fromEntries(Object.keys(w.localStorage).map(k=>[k,w.localStorage.getItem(k)]));dom.window.close();dom=boot(history);d=dom.window.document;card=await library(dom);click(card,/Review last result/);await wait(50);assert.match(d.querySelector('#mock-dialog-eyebrow').textContent,/ANALYSIS/);click(d,/View Questions & Solutions/);click(d,/View Solution/);assert.match(d.querySelector('#mock-dialog-body').textContent,/Four\./);dom.window.close();
+ const expired={...saved}, ss=JSON.parse(expired['orbit.mock.session']);ss.overallDeadline=Date.now()-1000;expired['orbit.mock.session']=JSON.stringify(ss);
+ dom=boot(expired);d=dom.window.document;card=await library(dom);click(card,/Resume attempt/);await wait(50);assert.match(d.querySelector('#mock-dialog-eyebrow').textContent,/ANALYSIS/);const automatic=JSON.parse(dom.window.localStorage.getItem('orbit.mock.attempts'))[0];assert.equal(automatic.autoSubmitted,true);assert.equal(automatic.score,4);assert.equal(automatic.unattempted,1);dom.window.close();
+ assert.deepEqual(errors,[]);console.log('B2 mock real UI: catalogue, timer, answers, reload, resume, scoring, expiry and historical review passed');
+})().catch(e=>{console.error(e);console.error(errors);process.exit(1)});

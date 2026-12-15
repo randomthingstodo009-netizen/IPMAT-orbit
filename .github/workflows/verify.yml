@@ -33,6 +33,9 @@ jobs:
           node tools/site_content_probe.cjs
           node tools/site_publish_probe.cjs
           node tools/site_resources_probe.cjs
+          python3 build.py
+          node tools/b2_mock_probe.cjs
+          node tools/b2_mock_sitting_probe.cjs
 
       - name: Check private file access
         run: |
