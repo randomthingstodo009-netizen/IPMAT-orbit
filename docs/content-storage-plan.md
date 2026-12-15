@@ -20,10 +20,13 @@ is not a complete abuse-prevention or cost-control solution.
 The website's **New resources** section appears only when the catalog contains
 published entries. PDFs and images open separately. JSON resources may contain
 `body` and `questions` (each question can contain `question`, `options` and
-`explanation`); the page renders them as text. This is a resource viewer, **not**
-the existing timed mock/practice engine. Adding B2 mocks to that engine would
-require additional integration and testing. If the catalog is empty or offline,
-the extra section is hidden and existing content remains available.
+`explanation`); the page renders them as text. Separately, catalog entries of
+kind `mock` appear in the existing full-length mock library and use the same
+timer, scoring, sign-in gate, saved sessions and question review. B2 sectional
+and topic-practice sets are not supported by this format. If the catalog is
+empty or offline, the extra section is hidden and existing content remains
+available. A B2 sitting or review needs the catalog and asset to be available;
+failed loads leave saved attempts intact.
 
 ## Publishing workflow
 
@@ -45,6 +48,63 @@ Vault secrets. It validates file formats and bucket separation but also requires
 catalog registration. It supports files up to 20 MiB, while the deployed
 `site-publish` function has the lower 3 MiB limit.
 
+## Publishing an interactive full-length mock
+
+A generic resource JSON does not automatically become an interactive mock. Use
+this explicit versioned format; examples are illustrative only and must be
+reviewed for correctness before publication:
+
+```json
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-example-01", "kind": "full", "patternKey": "rohtak",
+    "exam": "Rohtak pattern", "title": "Example mock", "subtitle": "Practice paper",
+    "durationMin": 60, "questionCount": 2,
+    "sections": [{"key": "qa", "short": "QA", "label": "Quantitative Ability",
+      "qtype": "mixed", "durationMin": 60, "count": 2,
+      "questionIds": ["b2-example-01-q1", "b2-example-01-q2"]}]
+  },
+  "bank": {
+    "b2-example-01-q1": {"id": "b2-example-01-q1", "qtype": "mcq",
+      "prompt": "What is 2 + 2?", "options": ["3", "4"], "answer": 1,
+      "explanation": "Two plus two is four."},
+    "b2-example-01-q2": {"id": "b2-example-01-q2", "qtype": "sa",
+      "prompt": "What is 1 + 1?", "answerText": "2", "explanation": "One plus one is two."}
+  }
+}
+```
+
+- IDs must start `b2-`, contain only lowercase letters, digits and hyphens,
+  and be globally unique for both papers and questions. A changed paper is a
+  **new ID and new questions**, never a replacement of an existing ID.
+- `patternKey` must name an existing full-mock pattern in `src/mock-data.js`;
+  its marking and locked/shared timing rules apply. Locked-section durations
+  must add to the total. Each section has a positive integer duration and a
+  type `mcq`, `sa`, or `mixed`; its count must match the unique listed IDs.
+  Each MCQ has 2–8 options and a zero-based integer answer index; typed
+  questions have a string `answerText`. All questions need an explanation.
+  The format supports plain-text `topic`, `passage`, `shortcut` and `trap`.
+  Text must not contain angle brackets or HTML markup. Up to 250 questions,
+  eight sections and 3 MiB per mock are accepted by the loader.
+- Upload the JSON with `site-publish` (or the standalone uploader for files
+  **no larger than 3 MiB**). Once reviewed, insert a catalog row with its
+  returned `asset`, `title`, `description`, `kind = 'mock'`, and **exactly the
+  JSON `paper` object** as `metadata`. Catalog metadata must not contain the
+  answer bank. Only a trusted operator can publish. An upload without a row
+  does not appear. Ordinary resource rows retain the default `resource` kind.
+- Reload and test the paper: check instructions, each type, timing, marking,
+  submit, review, and resume after reload. The browser verifies the asset hash
+  and matches the paper metadata before adding any questions to the bank.
+  Malformed or conflicting content is rejected. The browser pages through up to
+  10,000 mock rows ordered by publication time.
+- Keep published mock rows and assets available unchanged for as long as
+  students may resume or review them. Unlisting makes them unavailable for
+  reload and historical review; reusing an ID for changed content is unsafe.
+  Results are locally stored like existing detailed mock results; the account
+  layer also records summary progress. Answers are public to anyone able to
+  download a published asset, so do not publish confidential exam material.
+
 ## Checks and limitations
 
 ```
@@ -53,6 +113,8 @@ node tools/site_publish_probe.cjs
 node tools/site_content_probe.cjs
 node tools/site_resources_probe.cjs
 python3 build.py
+node tools/b2_mock_probe.cjs
+node tools/b2_mock_sitting_probe.cjs
 ```
 
 The unit tests mock B2. Live publishing, catalog access and content download

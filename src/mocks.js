@@ -12,6 +12,7 @@ window.initOrbitMocks = function (deps) {
   const ATTEMPTS_KEY = 'mock.attempts';
   const DATA_VERSION_KEY = 'mock.dataVersion';
   const ALL_PAPERS = (DATA.papers || []).concat(DATA.topics || []);
+  const b2Mocks = window.initOrbitB2Mocks ? window.initOrbitB2Mocks(DATA, ALL_PAPERS) : null;
   // Mock content v2 replaces the earlier easy bank. Old sessions/scores are not
   // comparable and may reference removed question IDs, so retire them once.
   if (storage.get(DATA_VERSION_KEY, '') !== String(DATA.version)) {
@@ -392,10 +393,11 @@ window.initOrbitMocks = function (deps) {
      charged -1, and the card was the only place left saying so. */
   function typedMarkingText(paper, pat, hasMCQ) {
     const secs = (paper && paper.sections) || [];
-    const typed = secs.some(s => (s.questionIds || []).some(qid => {
-      const q = DATA.bank[qid];
-      return q && (q.qtype === 'sa' || q.qtype === 'pj');
-    }));
+    const typed = (paper._orbitB2Asset && b2Mocks && !b2Mocks.isLoaded(paper) && secs.some(s => s.qtype === 'sa')) ||
+      secs.some(s => (s.questionIds || []).some(qid => {
+        const q = DATA.bank[qid];
+        return q && (q.qtype === 'sa' || q.qtype === 'pj');
+      }));
     if (!typed) return '';
     if (secs.some(s => typedIsFree(paper, s.key))) {
       return 'SA: +' + fmtScore(pat.correct) + ' / 0';
@@ -1626,7 +1628,11 @@ window.initOrbitMocks = function (deps) {
   }
 
   // ---------- Instructions ----------
-  function renderInstructions(paper) {
+  async function renderInstructions(paper) {
+    if (b2Mocks && !b2Mocks.isLoaded(paper)) {
+      try { await b2Mocks.ensure(paper); }
+      catch { toast('This mock is temporarily unavailable. Please try again.'); return; }
+    }
     stopTick();
     dialog.classList.remove('exam-mode');
     const pat = patternFor(paper);
@@ -1714,9 +1720,19 @@ window.initOrbitMocks = function (deps) {
     saveSession();
     enterRunner(paper);
   }
-  function resumeSession(saved) {
-    const paper = paperById(saved.paperId);
-    if (!paper) { clearSession(); renderCatalogue('all'); return; }
+  async function resumeSession(saved) {
+    const paper = ALL_PAPERS.find(p => p.id === saved.paperId) || paperById(saved.paperId);
+    if (!paper) {
+      if (String(saved.paperId).startsWith('b2-')) { toast('This saved mock is temporarily unavailable. Your attempt is preserved.'); return; }
+      clearSession(); renderCatalogue('all'); return;
+    }
+    if (paper._orbitB2Asset && saved.paper && saved.paper._orbitB2Asset !== paper._orbitB2Asset) {
+      toast('This saved mock has changed. Your attempt is preserved but cannot be resumed.'); return;
+    }
+    if (b2Mocks && !b2Mocks.isLoaded(paper)) {
+      try { await b2Mocks.ensure(paper); }
+      catch { toast('This saved mock is temporarily unavailable. Your attempt is preserved.'); return; }
+    }
     session = saved;
     const pat = patternFor(paper);
     const now = Date.now();
@@ -2790,7 +2806,7 @@ window.initOrbitMocks = function (deps) {
     });
     const maxScore = sectionStats.reduce((n, s) => n + s.max, 0);
     return {
-      paperId: paper.id, title: paper.title, score, maxScore, correct, wrong, unattempted, voided,
+      paperId: paper.id, b2Asset: paper._orbitB2Asset || undefined, title: paper.title, score, maxScore, correct, wrong, unattempted, voided,
       accuracy: correct + wrong ? Math.round(correct / (correct + wrong) * 100) : 0,
       sectionStats, finishedAt: Date.now(), startedAt: session?.startedAt || Date.now(),
       answers: { ...session.answers }, typed: { ...session.typed }, marked: { ...session.marked },
@@ -2831,7 +2847,14 @@ window.initOrbitMocks = function (deps) {
     renderResult(result, paper);
     if (auto) toast('Time expired. Your paper was submitted automatically.');
   }
-  function renderResult(result, paper) {
+  async function renderResult(result, paper) {
+    if (result.b2Asset && result.b2Asset !== paper._orbitB2Asset) {
+      toast('This result belongs to a different version of the mock and cannot be reviewed here.'); return;
+    }
+    if (b2Mocks && !b2Mocks.isLoaded(paper)) {
+      try { await b2Mocks.ensure(paper); }
+      catch { toast('This mock review is temporarily unavailable. Please try again.'); return; }
+    }
     dialog.scrollTop = 0;
     const db = $('#mock-dialog-body'); if (db) db.scrollTop = 0;
     stopTick();
@@ -3216,7 +3239,7 @@ window.initOrbitMocks = function (deps) {
       } else {
         // SA
         const banner = h('div', 'mx-rev-banner ' + (isOk ? 'correct' : answered ? 'wrong' : 'skipped'));
-        const userTyped = answered ? (result.typed[item.id] || '—') : '—';
+        const userTyped = String(answered ? (result.typed[item.id] || '—') : '—').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         if (isOk) {
           banner.innerHTML = `<span>✓</span> <strong>Your answer:</strong> ${userTyped} &nbsp;&nbsp; <strong>Correct:</strong> ${item.q.answerText} &nbsp;&nbsp; <span class="score-pill">+${pat.correct}</span>`;
         } else if (answered) {
@@ -3347,13 +3370,25 @@ window.initOrbitMocks = function (deps) {
   return {
     // The Mock card and the section tabs both land here. Passing nothing
     // opens the three-row menu: Full Length / Sectional / Previous Year.
-    openCatalogue: (format) => { reviewFilter = 'all'; renderCatalogue(format || null); },
+    openCatalogue: async (format) => {
+      reviewFilter = 'all';
+      // Never hold the existing library hostage to a slow or unavailable B2
+      // catalog. Refresh only if the student is still on this exact screen.
+      renderCatalogue(format || null);
+      if (b2Mocks && b2Mocks.enabled) {
+        const screen = body.firstChild;
+        try {
+          await b2Mocks.prepare();
+          if ((dialog.open || dialog.hasAttribute('open')) && body.firstChild === screen) renderCatalogue(format || null);
+        } catch { /* Existing mocks remain available; retry on the next open. */ }
+      }
+    },
     // Exposed so tools/typed_marking_probe.js can ask the shipped rule what a
     // typed answer is worth on each kind of paper, rather than inferring it
     // from a screenshot of a marking bar.
     typedMarking: typedIsFree,
     openSectionalCatalogue: (stream) => { reviewFilter = 'all'; renderCatalogue('section', stream); },
     openPractice: (stream) => { reviewFilter = 'all'; renderPracticeCatalogue(stream || 'QA', null); },
-    resumeIfAny: () => { const s = loadSession(); if (s && !s.finished) resumeSession(s); }
+    resumeIfAny: async () => { const s = loadSession(); if (s && !s.finished) { if (b2Mocks && String(s.paperId).startsWith('b2-')) { try { await b2Mocks.prepare(); } catch {} } resumeSession(s); } }
   };
 };
