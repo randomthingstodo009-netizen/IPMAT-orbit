@@ -297,6 +297,7 @@ def build():
         '/*__DAILY_QA__*/': 'src/daily-qa.js',
         '/*__APP__*/': 'src/app.js',
         '/*__ACCOUNTS__*/': 'src/accounts.js',
+        '/*__PRIVATE_FILES__*/': 'src/private-files.js',
         '/*__TUTOR__*/': 'src/tutor.js',
         # KaTeX renders the maths. The formula key needs real fraction bars and
         # radicals, not ASCII approximations. Vendored and inlined, so the page

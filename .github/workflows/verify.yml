@@ -25,7 +25,14 @@ jobs:
       # `npm install --no-save <x>` in npm 7+ prunes every package that is not
       # named in it, which silently deletes jsdom half way down the job.
       - name: Install the dev-only tools
-        run: npm install --no-save jsdom jsqr esbuild
+        run: npm install --no-save jsdom jsqr esbuild @electric-sql/pglite
+
+      - name: Check private file access
+        run: |
+          node tools/private_files_probe.cjs
+          node tools/private_files_ui_probe.cjs
+          node tools/private_files_db_probe.cjs
+          node tools/private_files_maintenance_probe.cjs
 
       - name: Audit the question bank
         run: |
