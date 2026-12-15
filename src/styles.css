@@ -6782,3 +6782,15 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
 .files-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem 0; border-top: 1px solid #dce5da; }
 .files-list li span { overflow-wrap: anywhere; font-size: .8rem; }
 .files-list li div { display: flex; gap: .4rem; }
+
+/* Extra resources stay hidden when the catalog is empty or unavailable. */
+.site-resources { margin-top: 4.5rem; }
+.site-resources[hidden] { display: none; }
+.site-resources-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: 1rem; margin-top: 1.5rem; }
+.site-resource-card { background: var(--paper); border: 1px solid #e5e8dd; border-radius: .8rem; padding: 1.4rem; min-width: 0; }
+.site-resource-card h3 { font-size: 1.2rem; line-height: 1.35; overflow-wrap: anywhere; }
+.site-resource-description, .site-resource-content { margin-top: .65rem; color: #68786a; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; }
+.site-resource-link { display: inline-block; background: transparent; padding: .3rem 0; margin-top: 1rem; color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: .2rem; }
+.site-resource-question { margin-top: 1rem; }
+.site-resource-options { padding-left: 1.5rem; }
+.site-resource-content summary { cursor: pointer; color: var(--green); margin-top: .5rem; }
