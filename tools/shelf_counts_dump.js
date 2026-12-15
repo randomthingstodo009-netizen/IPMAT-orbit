@@ -21,6 +21,7 @@ const INJECTORS = [
   'varc-sectionals',
   'varc-sectionals-latest',
   'varc-sectionals-indore',
+  'varc-sectionals-11-12',
   'varc-rc-sets',
   'varc-rc-advanced',
   'varc-fill-blanks',

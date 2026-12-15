@@ -10,7 +10,7 @@
  * This probe is the missing half. It drives the built index.html, finds the two
  * new papers where a candidate finds them, starts paper 07, answers it, and
  * checks the marking the real section uses: 40 MCQs at +4/-1 and 5 typed
- * para-jumbles at +4/0, in one locked 40-minute section.
+ * para-jumbles also at +4/-1, in one 40-minute section.
  *
  *   node tools/varc_latest_probe.js
  */
@@ -100,6 +100,13 @@ async function main() {
   const $ = (s) => w.document.querySelector(s);
   const DATA = w.ORBIT_MOCK_DATA || {};
   const report = w.ORBIT_VARC_LATEST || {};
+  // Sectional 09 j2 formerly keyed the conclusion before the observation and
+  // contradicted its own solution. Protect the corrected printed order.
+  const j2 = (DATA.bank || {})['vnc3-j2'];
+  check('VARC 09 shade jumble keys observation, conclusion, contrast, result',
+    !!j2 && j2.answerText === '2134' &&
+    /^1\. Shade is therefore/.test(j2.prompt) && /\n2\. A street with no trees/.test(j2.prompt) &&
+    /2 precedes 1/.test(j2.explanation));
 
   /* ---- 1. the module loaded and registered two papers ---------------- */
   check('the 2025-26 pattern module loaded', !!w.ORBIT_VARC_LATEST);

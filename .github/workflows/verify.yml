@@ -553,6 +553,14 @@ jobs:
       - name: A 2025-26 VARC paper opens and marks like the real section
         run: node tools/varc_latest_probe.js
 
+      - name: VARC 11–12 are reproducible, unique and playable
+        run: |
+          python3 tools/varc_drafts/verify_all_drafts.py
+          python3 tools/varc_drafts/build_sectionals.py --check
+          python3 tools/varc_drafts/repetition_review.py
+          node tools/varc_11_12_probe.js 11
+          node tools/varc_11_12_probe.js 12
+
       # The twelve sectionals written before the 2025-26 pattern. They are not
       # retuned to it -- they are deliberately the older, harder vocabulary
       # shape -- but the copy on them has to match what the engine does. It did
