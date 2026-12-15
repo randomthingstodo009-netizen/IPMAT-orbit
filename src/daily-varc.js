@@ -305,6 +305,8 @@
 
   // ---------------------------------------------------------------- dashboard
   function renderDash(root, opts) {
+    // QA and VARC share storage but have separate in-memory modules.
+    state = load();
     opts = opts || {};
     // A specific day can be asked for: the FINISHED DAYS and OPEN DAYS rows
     // are how a student returns to a day that is not the current one.
@@ -500,12 +502,8 @@
         lastSeen: todayKey()
       };
       // the old flat shape is kept in step so nothing else has to change
-      rec.answered = (rec.tracks.vocabulary ? rec.tracks.vocabulary.answered : 0)
-        + (rec.tracks.idioms ? rec.tracks.idioms.answered : 0)
-        + (rec.tracks.rc ? rec.tracks.rc.answered : 0);
-      rec.correct = (rec.tracks.vocabulary ? rec.tracks.vocabulary.correct : 0)
-        + (rec.tracks.idioms ? rec.tracks.idioms.correct : 0)
-        + (rec.tracks.rc ? rec.tracks.rc.correct : 0);
+      rec.answered = Object.keys(rec.tracks).reduce(function (n, k) { return n + ((rec.tracks[k] && rec.tracks[k].answered) || 0); }, 0);
+      rec.correct = Object.keys(rec.tracks).reduce(function (n, k) { return n + ((rec.tracks[k] && rec.tracks[k].correct) || 0); }, 0);
       rec.taught = true;
       // The real calendar date is stored, not derived. The day number no longer
       // tracks the clock, so "day 3" could have been finished in week 4 and

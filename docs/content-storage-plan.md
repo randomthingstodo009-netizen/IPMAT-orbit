@@ -151,6 +151,75 @@ reviewed for correctness before publication:
   layer also records summary progress. Answers are public to anyone able to
   download a published asset, so do not publish confidential exam material.
 
+## Publishing Learn lessons and Daily Practice
+
+Deploy migration `0012_site_learning.sql` before publishing either type. Both
+use the **same private site bucket and public allowlisted proxy** as mocks;
+never use the student-upload bucket. Published material and answers are public.
+Uploading an asset alone does not publish it. Existing bundled material and
+student progress remain in place, and no new content is created automatically.
+
+### Learn
+
+Upload a UTF-8 JSON asset (at most 3 MiB), for example:
+
+```json
+{"version":1,"lesson":{"id":"b2-example-lesson","subject":"QA",
+  "title":"Example concept","body":"Reviewed lesson text goes here."}}
+```
+
+Set `kind = 'lesson'` in its catalog row and set metadata to
+`{"id":"b2-example-lesson","subject":"QA","title":"Example concept"}`;
+these three fields must exactly match the asset. Subjects are `QA`, `VARC` or
+`LRDI`; IDs begin with `b2-`, and the title is at most 160 characters. Body is
+plain text (up to 100,000 characters), not HTML. Lessons appear alongside the
+bundled entries; QA has a separate **QA lessons** button so the existing QA
+Formula Key remains available. The lesson is fetched when opened. Check its
+text and accuracy, publication, availability and display in each subject.
+
+### Daily QA and VARC
+
+Daily QA and VARC share saved numbered progress, so publish a **single paired
+asset for each new day** with both subjects. The existing 60 days are never
+replaced. Publish day 61 first, then 62, in order. Catalog metadata is exactly
+`{"day":61}` (using the corresponding integer) and kind is `daily`. A database
+registry permanently reserves each number for its content-addressed asset,
+even if its catalog row is removed; it prevents a later revision from silently
+reusing another student's progress. Restore a removed day with the original
+asset, not a replacement. Unlisting a day prevents it and later days loading
+on a fresh visit. Keep all days published and available for historical review.
+
+The asset has this structure (shown schematically, not complete publishable
+content):
+
+```json
+{"version":1,"day":61,
+ "qa":{"day":61,"topics":["Topic A","Topic B","Topic C"],"note":"...",
+       "questions":[{"id":"b2-day61-q1","family":"...","topic":"...",
+         "prompt":"...","options":["...","..."],"answer":0,
+         "explanation":"..."}]},
+ "varc":{"day":61,
+   "vocabulary":{"count":20,"cards":[],"paper":[]},
+   "idioms":{"count":15,"cards":[],"paper":[]},
+   "rc":{"title":"...","topic":"...","words":400,
+         "passage":["..."],"questions":[]}}}
+```
+
+Supply exactly four QA questions, each with a unique ID and a zero-based answer
+index. Vocabulary requires 20 cards and 27 questions; idioms require 15 cards
+and 15 questions. A card has `term` and `meaning`; optional plain-text `pos`,
+`spoken`, `say`, `usage` and string-array `synonyms` are supported. Each VARC
+question has `type`, `q`, `options`, zero-based `answer`, `why`, and optional
+`about`. RC requires one or more passage paragraphs and five questions.
+Validate every answer, explanation and card before upload. Text is rendered as
+text, not HTML. Day number, questions and both subject tracks must validate as
+one unit; an invalid or missing day blocks loading subsequent days rather than
+reassigning progress. The browser verifies SHA-256 and loads at most 100 new
+consecutive days per opening; reopen to load another batch. On a network error,
+existing days remain usable and reopening retries. The existing sign-in gate,
+account sync and completion logic apply. Test the new day in both subjects,
+including a completed user's progression, review, sign-in and offline fallback.
+
 ## Checks and limitations
 
 ```
@@ -162,12 +231,15 @@ python3 build.py
 node tools/b2_mock_probe.cjs
 node tools/b2_mock_sitting_probe.cjs
 node tools/b2_practice_sitting_probe.cjs
+node tools/b2_learning_probe.cjs
+node tools/b2_learning_db_probe.cjs
+node tools/b2_learning_ui_probe.cjs
 ```
 
 The unit tests mock B2. Live publishing, catalog access and content download
 must also be tested against the intended deployment. Daily QA and Daily VARC
-courses and lesson content are separate engines and are not backed by this
-interactive-paper format. Direct browser access to
+courses and Learn use their own formats above, not the interactive-paper format.
+Direct browser access to
 B2 remains disabled; the catalogued-content proxy retrieves from the private
 site bucket. The existing student-file bucket must never be made public or
 reused for site assets. Backblaze and Supabase traffic may incur costs.
