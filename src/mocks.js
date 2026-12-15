@@ -89,6 +89,7 @@ window.initOrbitMocks = function (deps) {
   });
 
   function h(tag, cls, text) { return element(tag, cls, text); }
+  function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
   /* The AI tutor, on the explanation itself.
 
@@ -279,6 +280,7 @@ window.initOrbitMocks = function (deps) {
   // A practice set, converted into the shape the exam engine already runs.
   // Nothing about the questions changes: same ids, same bank entries.
   function practiceAsPaper(set) {
+    if (set && set._orbitB2Paper) return set._orbitB2Paper;
     const ids = [];
     (set.sections || []).forEach(sec => (sec.questionIds || []).forEach(qid => {
       if (DATA.bank[qid]) ids.push(qid);
@@ -619,7 +621,7 @@ window.initOrbitMocks = function (deps) {
         // they are sectionals in every sense except length. They declare
         // `shortSectional: true` so they are listed here on that promise and
         // not by clearing the length floor for every 12-question drill too.
-        if ((set.questionCount || 0) < 25 && !set.shortSectional && !declaredBlock) return;
+        if ((set.questionCount || 0) < 25 && !set.shortSectional && !declaredBlock && !set._orbitB2Paper) return;
         // A paper is filed under every block it actually contains, not under one
         // exact label. A mixed paper carries MCQs and typed answers, so it
         // belongs in both; without this it matched no block filter and was
@@ -1012,7 +1014,7 @@ window.initOrbitMocks = function (deps) {
         : curCat === 'previous' ? 'IPMAT previous year papers'
         : 'Full-length mock library',
       curCat === 'section' ? 'One section, one stream, one block — exactly like sitting a real exam section. Pick the section, then the block, then a paper.'
-        : curCat === 'previous' ? 'The actual papers, each sitting as a full-length mock with its own sections, timings and marking: 8 IIM Indore papers from 2019 to 2026, 2 IIM Rohtak papers from 2019 and 2020, and 6 JIPMAT papers from 2021 to 2026 — every year any of the three exams has published. Nothing on this shelf is a pattern mock.'
+        : curCat === 'previous' ? 'Actual previous-year papers, each with its own sections, timings and marking. Pattern mocks are kept separate.'
         : 'Pattern mocks written to each exam’s published blueprint, plus the real IPMAT Indore papers under Previous Year. Fixed blueprints, multi-step questions, no random easy-template sampling.');
     body.replaceChildren();
 
@@ -1210,7 +1212,7 @@ window.initOrbitMocks = function (deps) {
           const badge = hasSA && hasMCQ ? 'SA+MCQ' : hasSA ? 'SA' : 'MCQ';
           ptop.append(h('span', 'mx-badge mx-badge-drill',
             badge + ' · ' + set.questionCount + ' questions'));
-          const bestMcq = bestFor('practice:' + set.id);
+          const bestMcq = bestFor(set._orbitB2Paper ? set._orbitB2Paper.id : 'practice:' + set.id);
           if (bestMcq) ptop.append(h('span', 'mx-best', 'Best ' + fmtScore(bestMcq.score) + '/' + fmtScore(bestMcq.maxScore)));
           pc.append(ptop);
           pc.append(h('h3', '', set.title));
@@ -1237,7 +1239,7 @@ window.initOrbitMocks = function (deps) {
             if (!paper) { toast('This paper has no questions attached.'); return; }
             renderInstructions(paper);
           }));
-          const last = getAttempts().find(a => a.paperId === 'practice:' + set.id);
+          const last = getAttempts().find(a => a.paperId === (set._orbitB2Paper ? set._orbitB2Paper.id : 'practice:' + set.id));
           if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, practiceAsPaper(set))));
           pc.append(actions);
           grid.append(pc);
@@ -1288,10 +1290,12 @@ window.initOrbitMocks = function (deps) {
           (g.papers.length === 1 ? ' paper' : ' papers') + ' (' + yearSpan(g.papers) + ')');
         const note = h('p', 'mx-prev-coverage');
         note.append(h('strong', '', 'What is here: '));
-        note.append(document.createTextNode(named.join(', ') + '. IIM Rohtak has ' +
-          'not released a paper since 2020, so later Rohtak material on this ' +
-          'site is pattern practice written to the published blueprint, ' +
-          'labelled as such — not a past paper.'));
+        const hasNewRohtak = items.some(p => p.patternKey === 'rohtak' && p._orbitB2Asset);
+        note.append(document.createTextNode(named.join(', ') + (hasNewRohtak
+          ? '. Previous-year papers are listed separately from pattern practice.'
+          : '. IIM Rohtak has not released a paper since 2020, so later Rohtak material on this ' +
+            'site is pattern practice written to the published blueprint, ' +
+            'labelled as such — not a past paper.')));
         body.append(note);
       }
       else if (curCat === 'indore') items = mockPapers.filter(p => p.patternKey === 'indore');
@@ -1532,7 +1536,7 @@ window.initOrbitMocks = function (deps) {
     };
 
     const openResult = (set) => {
-      const result = getAttempts().find(a => a.paperId === 'practice:' + set.id);
+      const result = getAttempts().find(a => a.paperId === (set._orbitB2Paper ? set._orbitB2Paper.id : 'practice:' + set.id));
       const paper = practiceAsPaper(set);
       if (result && paper) renderResult(result, paper);
     };
@@ -1597,7 +1601,7 @@ window.initOrbitMocks = function (deps) {
         list.forEach(set => {
           const card = setCard(set, startSet);
           const cardRow = h('div', 'mx-row');
-          if (getAttempts().some(a => a.paperId === 'practice:' + set.id)) {
+          if (getAttempts().some(a => a.paperId === (set._orbitB2Paper ? set._orbitB2Paper.id : 'practice:' + set.id))) {
             cardRow.append(btn('Review last result', 'secondary-button', () => openResult(set)));
           }
           if (cardRow.childNodes.length) card.append(cardRow);
@@ -1839,7 +1843,7 @@ window.initOrbitMocks = function (deps) {
   // Which figure kinds the paper prints as a data exhibit -- a chart or a table
   // that a student reads before the questions -- rather than as part of the
   // question itself, like a number ring.
-  const EXHIBIT_KINDS = { 'pie-chart': true, 'bar-chart': true,
+  const EXHIBIT_KINDS = { 'b2-image': true, 'pie-chart': true, 'bar-chart': true,
                           'data-table': true, 'venn-sets': true };
   function hasExhibit(figures) {
     if (!figures) return false;
@@ -1852,7 +1856,21 @@ window.initOrbitMocks = function (deps) {
     const list = Array.isArray(figures) ? figures : [figures];
     const drawn = [];
     for (const f of list) {
-      if (!f || !window.ORBIT_FIGURES) continue;
+      if (!f) continue;
+      if (f.kind === 'b2-image') {
+        const cfg = window.ORBIT_CONFIG || {};
+        if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.supabaseUrl || '') ||
+            !/^site-assets\/sha256-[a-f0-9]{64}\.(png|jpg|jpeg)$/.test(f.asset || '') || typeof f.alt !== 'string') continue;
+        const figure = h('figure', 'orbit-figure');
+        const img = h('img', 'orbit-b2-figure-image');
+        img.alt = f.alt; img.referrerPolicy = 'no-referrer';
+        img.src = cfg.supabaseUrl + '/functions/v1/site-content?asset=' + encodeURIComponent(f.asset);
+        img.addEventListener('error', () => { img.replaceWith(h('p', 'orbit-figure-error', 'Image unavailable. Please try again later.')); });
+        figure.append(img);
+        if (f.caption) figure.append(h('figcaption', 'orbit-figure-caption', f.caption));
+        drawn.push(figure); continue;
+      }
+      if (!window.ORBIT_FIGURES) continue;
       const node = window.ORBIT_FIGURES.render(f.kind, f.spec, f.caption);
       if (node) drawn.push(node);
     }
@@ -2384,21 +2402,27 @@ window.initOrbitMocks = function (deps) {
       const pjLen = pj ? rawKey.length : 0;
       const pjWord = (n) => ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n] || String(n);
       const pjSample = pj ? (pjLen === 5 ? '31425' : '3142') : '';
-      const sequence = /[A-Za-z]/.test(rawKey);
-      const legacy = !sequence && !/^\d+$/.test(rawKey);
+      // B2 short-answer keys can include signs and algebraic notation. The
+      // legacy numeric pad strips those characters, making such keys impossible
+      // to answer; use an unrestricted text field for structured B2 keys.
+      const complex = !!paper._orbitB2Asset && !pj && !/^[A-Za-z]+$/.test(rawKey) &&
+        !/^\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?$/.test(rawKey);
+      const sequence = !complex && /[A-Za-z]/.test(rawKey);
+      const legacy = !complex && !sequence && !/^\d+$/.test(rawKey);
       const wrap = h('div', 'mx-sa-wrap');
       const lab = h('label', 'mx-sa-label',
         pj ? `Answer (type the ${pjWord(pjLen)}-digit order, e.g. ${pjSample})`
-          : sequence ? 'Answer (type the six letters in order, e.g. CABEFD)' : 'Answer (enter a number)');
+          : complex ? 'Answer (type your answer)' : sequence ? 'Answer (type the six letters in order, e.g. CABEFD)' : 'Answer (enter a number)');
       const input = h('input', 'mx-sa-input');
       input.type = 'text';
-      input.inputMode = sequence || legacy ? 'text' : 'numeric';
+      input.inputMode = sequence || legacy || complex ? 'text' : 'numeric';
       input.autocomplete = 'off';
       input.id = 'mx-sa-input';
       input.value = draft.typed;
       input.placeholder = pj ? `e.g. ${pjSample}`
         : sequence ? 'e.g. CABEFD' : legacy ? 'Number, e.g. 36' : 'Type your answer';
       if (pj) input.maxLength = pjLen;
+      else if (complex) input.maxLength = 160;
       input.setAttribute('aria-describedby', 'mx-sa-hint');
       lab.htmlFor = 'mx-sa-input';
 
@@ -2436,7 +2460,7 @@ window.initOrbitMocks = function (deps) {
         // what the pad produces; for a sequence it is letters, and a stray
         // digit never reaches the answer store.
         const allowed = sequence ? /[^A-Za-z]/g : legacy ? /[^0-9./]/g : /[^0-9]/g;
-        let clean = sequence
+        let clean = complex ? input.value : sequence
           ? input.value.replace(allowed, '').toUpperCase()
           : input.value.replace(allowed, '');
         if (pj) clean = clean.slice(0, pjLen);
@@ -2445,7 +2469,7 @@ window.initOrbitMocks = function (deps) {
       });
       wrap.append(lab, input);
       // A number pad is offered only where digits are the answer.
-      if (!sequence) wrap.append(pad);
+      if (!sequence && !complex) wrap.append(pad);
       // A jumble is typed, but it is not a quant short answer: the papers give
       // the verbal section one marking rule (+4 / -1) and the jumbles sit in it,
       // so telling a candidate "no negative marking" here was wrong on every
@@ -2453,6 +2477,8 @@ window.initOrbitMocks = function (deps) {
       const hint = h('p', 'mx-sa-note',
         pj
           ? `No options are given. Type the ${pjWord(pjLen)}-digit sequence in which the sentences should be read. A wrong order costs the same as a wrong option in this section.`
+          : complex
+          ? 'Type your answer, including any signs or mathematical symbols.'
           : sequence
           ? 'Type the order of the sentences as letters, for example CDAB. The order must match exactly.'
           : legacy
@@ -3239,13 +3265,14 @@ window.initOrbitMocks = function (deps) {
       } else {
         // SA
         const banner = h('div', 'mx-rev-banner ' + (isOk ? 'correct' : answered ? 'wrong' : 'skipped'));
-        const userTyped = String(answered ? (result.typed[item.id] || '—') : '—').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const userTyped = escapeHtml(answered ? (result.typed[item.id] || '—') : '—');
+        const correctTyped = escapeHtml(item.q.answerText);
         if (isOk) {
-          banner.innerHTML = `<span>✓</span> <strong>Your answer:</strong> ${userTyped} &nbsp;&nbsp; <strong>Correct:</strong> ${item.q.answerText} &nbsp;&nbsp; <span class="score-pill">+${pat.correct}</span>`;
+          banner.innerHTML = `<span>✓</span> <strong>Your answer:</strong> ${userTyped} &nbsp;&nbsp; <strong>Correct:</strong> ${correctTyped} &nbsp;&nbsp; <span class="score-pill">+${pat.correct}</span>`;
         } else if (answered) {
-          banner.innerHTML = `<span>✕</span> <strong>Your answer:</strong> ${userTyped} &nbsp;&nbsp; <strong>Correct:</strong> ${item.q.answerText} &nbsp;&nbsp; <span class="score-pill">0</span>`;
+          banner.innerHTML = `<span>✕</span> <strong>Your answer:</strong> ${userTyped} &nbsp;&nbsp; <strong>Correct:</strong> ${correctTyped} &nbsp;&nbsp; <span class="score-pill">0</span>`;
         } else {
-          banner.innerHTML = `<span>⊘</span> <strong>Skipped</strong> &nbsp;&nbsp; <strong>Correct:</strong> ${item.q.answerText} &nbsp;&nbsp; <span class="score-pill">0</span>`;
+          banner.innerHTML = `<span>⊘</span> <strong>Skipped</strong> &nbsp;&nbsp; <strong>Correct:</strong> ${correctTyped} &nbsp;&nbsp; <span class="score-pill">0</span>`;
         }
         revScroll.append(banner);
       }
@@ -3387,8 +3414,20 @@ window.initOrbitMocks = function (deps) {
     // typed answer is worth on each kind of paper, rather than inferring it
     // from a screenshot of a marking bar.
     typedMarking: typedIsFree,
-    openSectionalCatalogue: (stream) => { reviewFilter = 'all'; renderCatalogue('section', stream); },
-    openPractice: (stream) => { reviewFilter = 'all'; renderPracticeCatalogue(stream || 'QA', null); },
+    openSectionalCatalogue: async (stream) => {
+      reviewFilter = 'all'; renderCatalogue('section', stream);
+      if (b2Mocks && b2Mocks.enabled) {
+        const screen = body.firstChild;
+        try { await b2Mocks.prepare(); if ((dialog.open || dialog.hasAttribute('open')) && body.firstChild === screen) renderCatalogue('section', stream); } catch {}
+      }
+    },
+    openPractice: async (stream) => {
+      reviewFilter = 'all'; renderPracticeCatalogue(stream || 'QA', null);
+      if (b2Mocks && b2Mocks.enabled) {
+        const screen = body.firstChild;
+        try { await b2Mocks.prepare(); if ((dialog.open || dialog.hasAttribute('open')) && body.firstChild === screen) renderPracticeCatalogue(stream || 'QA', null); } catch {}
+      }
+    },
     resumeIfAny: async () => { const s = loadSession(); if (s && !s.finished) { if (b2Mocks && String(s.paperId).startsWith('b2-')) { try { await b2Mocks.prepare(); } catch {} } resumeSession(s); } }
   };
 };

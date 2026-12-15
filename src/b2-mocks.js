@@ -9,6 +9,8 @@ window.initOrbitB2Mocks = function (data, allPapers) {
   const assetPattern = /^site-assets\/sha256-([a-f0-9]{64})\.json$/;
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const text = (v, max = 1000, required = false) => typeof v === 'string' && v.length <= max && (!required || !!v.trim()) && !/[<>\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(v);
+  const plain = (v, max = 1000, required = false) => typeof v === 'string' && v.length <= max && (!required || !!v.trim()) && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(v);
+  const imagePattern = /^site-assets\/sha256-[a-f0-9]{64}\.(?:png|jpg|jpeg)$/;
   const num = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
   const safeId = v => typeof v === 'string' && idPattern.test(v);
   const known = new Map();
@@ -25,11 +27,16 @@ window.initOrbitB2Mocks = function (data, allPapers) {
     } finally { clearTimeout(timer); }
   }
   function descriptor(p) {
-    if (!p || typeof p !== 'object' || Array.isArray(p) || !safeId(p.id) || !['full'].includes(p.kind) ||
-        !text(p.title,160,true) || !text(p.exam,120,true) || /previous year/i.test(p.exam) || !text(p.subtitle || '',1000) || !text(p.note || '',2000) ||
+    if (!p || typeof p !== 'object' || Array.isArray(p) || !safeId(p.id) || !['full','sectional','practice','previous','previous-topic'].includes(p.kind) ||
+        !text(p.title,160,true) || !text(p.exam,120,true) ||
+        (/previous year/i.test(p.exam) !== ['previous','previous-topic'].includes(p.kind)) || !text(p.subtitle || '',1000) || !text(p.note || '',2000) ||
         !num(p.durationMin,1,360) || !Array.isArray(p.sections) || !p.sections.length || p.sections.length > 8) throw Error('invalid paper');
-    if (p.kind === 'full' && (!own(data.patterns, p.patternKey) || !data.patterns[p.patternKey])) throw Error('unknown pattern');
-    if (p.kind === 'sectional' && !['QA','VARC','LRDI'].includes(p.subject)) throw Error('invalid subject');
+    if (['full','previous'].includes(p.kind) && (!own(data.patterns, p.patternKey) || !data.patterns[p.patternKey])) throw Error('unknown pattern');
+    if (['sectional','practice','previous-topic'].includes(p.kind) && !['QA','VARC','LRDI'].includes(p.subject)) throw Error('invalid subject');
+    if (['sectional','practice'].includes(p.kind) && (!text(p.area,100,true) || !text(p.subtopic || '',120) ||
+        (p.block && !(p.kind === 'sectional' && p.subject === 'LRDI' && ['di','lr'].includes(p.block))))) throw Error('invalid shelf');
+    if (p.kind === 'previous-topic' && (!['indore','rohtak','jipmat'].includes(p.institute) ||
+        !({QA:['arithmetic','algebra','geometry','numbers','modern'], VARC:['varc'], LRDI:['lrdi','data']}[p.subject] || []).includes(p.previousSection))) throw Error('invalid previous shelf');
     const seen = new Set(), secNames = new Set(); let total = 0, totalMinutes = 0;
     const sections = p.sections.map(s => {
       if (!s || !/^[a-z0-9-]{1,40}$/.test(s.key || '') || secNames.has(s.key) || !text(s.short,80,true) || !text(s.label,160,true) ||
@@ -42,22 +49,36 @@ window.initOrbitB2Mocks = function (data, allPapers) {
       return {key:s.key,short:s.short,label:s.label,qtype:s.qtype,count:questionIds.length,durationMin:s.durationMin,questionIds};
     });
     if (total !== p.questionCount || total > 250) throw Error('invalid total');
-    if (p.kind === 'full' && data.patterns[p.patternKey].locked && totalMinutes !== p.durationMin) throw Error('invalid timing');
-    return {id:p.id,kind:p.kind,patternKey:p.patternKey || '',subject:p.kind === 'sectional' ? p.subject : '',exam:p.exam,
+    if (['full','previous'].includes(p.kind) && data.patterns[p.patternKey].locked && totalMinutes !== p.durationMin) throw Error('invalid timing');
+    const result = {id:p.id,kind:p.kind,patternKey:p.patternKey || '',subject:['full','previous'].includes(p.kind) ? '' : p.subject,exam:p.exam,
       title:p.title,subtitle:p.subtitle || '',note:p.note || '',durationMin:p.durationMin,questionCount:total,sections};
+    // Preserve the original normalized full-mock descriptor for existing assets.
+    if (['sectional','practice'].includes(p.kind)) Object.assign(result, {area:p.area, subtopic:p.subtopic || '', block:p.block || ''});
+    if (p.kind === 'previous-topic') {
+      if (!p.sourceByQuestion || typeof p.sourceByQuestion !== 'object' || Array.isArray(p.sourceByQuestion) ||
+          Object.keys(p.sourceByQuestion).length !== seen.size || [...seen].some(id => !own(p.sourceByQuestion,id) || !text(p.sourceByQuestion[id],160,true))) throw Error('missing question provenance');
+      const sources = Object.create(null);
+      for (const section of sections) for (const id of section.questionIds) sources[id] = p.sourceByQuestion[id];
+      Object.assign(result, {previousSection:p.previousSection, institute:p.institute, sourceByQuestion:sources});
+    }
+    return result;
   }
   function validateQuestion(q, id, section) {
     if (!q || typeof q !== 'object' || Array.isArray(q) || q.id !== id || !['mcq','sa','pj'].includes(q.qtype) ||
-        !text(q.prompt,10000,true) || !text(q.explanation,20000,true) || !text(q.topic || '',160) ||
-        !text(q.passage || '',20000) || !text(q.shortcut || '',5000) || !text(q.trap || '',5000)) throw Error('invalid question');
+        !plain(q.prompt,10000,true) || !plain(q.explanation,20000,true) || !plain(q.topic || '',160) ||
+        !plain(q.passage || '',20000) || !plain(q.shortcut || '',5000) || !plain(q.trap || '',5000)) throw Error('invalid question');
+    if (q.figures != null || q.image != null || q.images != null || (q.void != null && typeof q.void !== 'boolean')) throw Error('unsupported question');
+    if (q.imageAsset != null && (!imagePattern.test(q.imageAsset) || !plain(q.imageAlt,500,true) || !plain(q.imageCaption || '',500))) throw Error('invalid image');
     if (section.qtype === 'sa' && q.qtype !== 'sa') throw Error('question type');
     if (section.qtype === 'mcq' && q.qtype !== 'mcq') throw Error('question type');
     const out = {id,qtype:q.qtype,prompt:q.prompt,explanation:q.explanation,topic:q.topic || '',passage:q.passage || '',shortcut:q.shortcut || '',trap:q.trap || ''};
+    if (q.void) out.void = true;
+    if (q.imageAsset) out.figures = {kind:'b2-image',asset:q.imageAsset,alt:q.imageAlt,caption:q.imageCaption || ''};
     if (q.qtype === 'mcq') {
-      if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 8 || !q.options.every(x => text(x,3000,true)) || !num(q.answer,0,q.options.length - 1)) throw Error('invalid options');
+      if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 8 || !q.options.every(x => plain(x,3000,true)) || !num(q.answer,0,q.options.length - 1)) throw Error('invalid options');
       out.options=q.options.slice(); out.answer=q.answer;
     } else {
-      if (!text(q.answerText,160,true)) throw Error('invalid answer');
+      if (!plain(q.answerText,160,true) || (q.qtype === 'pj' && !/^(?:[A-Za-z]+|[0-9]+)$/.test(q.answerText))) throw Error('invalid answer');
       out.answerText=q.answerText;
     }
     return out;
@@ -79,8 +100,35 @@ window.initOrbitB2Mocks = function (data, allPapers) {
           if (allPapers.some(p => p.id === paper.id) || ids.some(id => own(data.bank,id) || [...known.values()].some(e => e.ids.has(id)))) continue;
           paper._orbitB2Asset = row.asset;
           const entry = {paper, ids:new Set(ids), loaded:false};
+          if (['sectional','practice','previous-topic'].includes(paper.kind)) {
+            // Reuse the exam runner's practice route without requiring the
+            // not-yet-loaded question bank just to draw the shelf.
+            paper.practiceId = paper.id;
+            const set = {id:paper.id, title:paper.title, subtitle:paper.subtitle, note:paper.note,
+              stream:paper.subject, kind:paper.kind, questionCount:paper.questionCount, durationMin:paper.durationMin,
+              sections:paper.sections, subtopicGroup:paper.subtopic || '', blocks:paper.block ? [paper.block] : [],
+              correct:4, negative:paper.sections.every(s => s.qtype === 'sa') ? 0 : 1, _orbitB2Paper:paper};
+            if (paper.kind === 'previous-topic') {
+              const topicMocks = data.topicMocks;
+              if (!topicMocks || !topicMocks.shelves || !Array.isArray(topicMocks.sections) ||
+                  !topicMocks.sections.some(s => s.id === paper.previousSection)) throw Error('unknown previous section');
+              const shelf = topicMocks.shelves[paper.previousSection];
+              if (!shelf) throw Error('unknown previous section');
+              if (!shelf[paper.institute]) shelf[paper.institute] = [];
+              if (!Array.isArray(shelf[paper.institute])) throw Error('unknown previous institute');
+              shelf[paper.institute].push(set);
+            } else {
+              if (!Array.isArray(data.practice)) data.practice = [];
+              let stream = data.practice.find(x => x.stream === paper.subject);
+              if (!stream) { stream = {stream:paper.subject,groups:[]}; data.practice.push(stream); }
+              if (!Array.isArray(stream.groups)) stream.groups = [];
+              let group = stream.groups.find(x => x.group === paper.area);
+              if (!group) { group = {group:paper.area, blurb:'', items:[]}; stream.groups.push(group); }
+              if (!Array.isArray(group.items)) group.items = [];
+              group.items.push(set);
+            }
+          } else data.papers.push(paper);
           known.set(paper.id,entry); allPapers.push(paper);
-          (paper.kind === 'full' ? data.papers : data.topics).push(paper);
         } catch { /* Reject bad catalog rows; keep every existing paper. */ }
       }
       if (rows.length < 100) break;

@@ -19,8 +19,12 @@ function boot(rows, opts={}) {
 (async()=>{
  const row=fixture();let x=boot([row]);await x.api.prepare();assert.equal(x.d.papers.length,2);assert.equal(x.all.length,2);assert.equal(x.d.bank['b2-test-q1'],undefined);await x.api.ensure(x.all[1]);assert.equal(x.d.bank['b2-test-q1'].answer,1);assert.equal(x.d.bank['b2-test-q2'].answerText,'2');x.dom.window.close();
  x=boot([row],{tamper:true});await x.api.prepare();await assert.rejects(x.api.ensure(x.all[1]));assert.equal(x.d.bank['b2-test-q1'],undefined);x.dom.window.close();
- const bad=fixture(paper,{...bank,'b2-test-q2':{...bank['b2-test-q2'],answerText:'<img src=x onerror=alert(1)>'}});x=boot([bad]);await x.api.prepare();await assert.rejects(x.api.ensure(x.all[1]));assert.equal(x.d.bank['b2-test-q1'],undefined);x.dom.window.close();
+ const bad=fixture(paper,{...bank,'b2-test-q2':{...bank['b2-test-q2'],imageAsset:'https://evil.invalid/x.png',imageAlt:'bad'}});x=boot([bad]);await x.api.prepare();await assert.rejects(x.api.ensure(x.all[1]));assert.equal(x.d.bank['b2-test-q1'],undefined);x.dom.window.close();
  x=boot([fixture({...paper,title:'<img src=x>'}),row,row]);await x.api.prepare();assert.equal(x.d.papers.length,2);x.dom.window.close();
+ const sectional={...paper,id:'b2-sec',kind:'sectional',patternKey:'',subject:'QA',area:'Arithmetic',sections:[{...paper.sections[0],questionIds:['b2-sec-q1','b2-sec-q2']}]};
+ const sb={'b2-sec-q1':{...bank['b2-test-q1'],id:'b2-sec-q1',void:true},'b2-sec-q2':{...bank['b2-test-q2'],id:'b2-sec-q2'}};
+ x=boot([fixture(sectional,sb)]);await x.api.prepare();assert.equal(x.d.practice[0].groups[0].items[0]._orbitB2Paper.id,'b2-sec');await x.api.ensure(x.all[1]);assert.equal(x.d.bank['b2-sec-q1'].void,true);x.dom.window.close();
+ x=boot([fixture({...sectional,id:'b2-bad-sec',block:'di'},sb)]);await x.api.prepare();assert.equal(x.all.length,1);x.dom.window.close();
  x=boot([row],{offline:true});await assert.rejects(x.api.prepare());assert.equal(x.d.papers.length,1);x.dom.window.close();
  console.log('B2 mock validation, lazy loading, collisions, integrity, atomicity and offline checks passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
