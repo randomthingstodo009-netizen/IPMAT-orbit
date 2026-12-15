@@ -31,16 +31,20 @@ import indore_pyq_analysis as A  # noqa: E402
 import rohtak_standard as RS     # noqa: E402
 
 SRCS = (ROOT / 'src' / 'varc-sectionals-latest.js',
-        ROOT / 'src' / 'varc-sectionals-indore.js')
+        ROOT / 'src' / 'varc-sectionals-indore.js',
+        ROOT / 'src' / 'varc-sectionals-11-12.js')
 TARGET_YEARS = {'2025', '2026'}
 PAPERS = ('sec-varc-latest-01', 'sec-varc-latest-02',
-          'sec-varc-indore-09', 'sec-varc-indore-10')
+          'sec-varc-indore-09', 'sec-varc-indore-10',
+          'sec-varc-indore-11', 'sec-varc-indore-12')
 # Paper 07 reproduces the 2026 composition, paper 08 the 2025 one.
 PAPER_YEAR = {'sec-varc-latest-01': '2026', 'sec-varc-latest-02': '2025',
-              'sec-varc-indore-09': '2025', 'sec-varc-indore-10': '2026'}
+              'sec-varc-indore-09': '2025', 'sec-varc-indore-10': '2026',
+              'sec-varc-indore-11': '2025', 'sec-varc-indore-12': '2026'}
 
-# The envelope measured off the 2026 paper: 40 MCQ at +4/-1, 5 typed at +4/0,
-# 40 minutes, 45 slots. These are structural facts, not preferences.
+# The 2026-style envelope has 40 MCQs and 5 typed verbal items, 40 minutes
+# and 45 slots. Both types score +4/-1 in the VARC section; the +4/0
+# exemption applies to the separate quantitative short-answer section.
 SLOTS = 45
 MCQ_SLOTS = 40
 TYPED_SLOTS = 5
@@ -267,9 +271,12 @@ def main():
             got = mapped.get(family, 0)
             exp = want.get(family, 0)
             delta = got - exp
-            flag = '' if abs(delta) <= 1.0 else '  <-- OFF'
+            # The two newer papers intentionally reproduce their chosen year's
+            # distribution exactly; do not let a one-item tolerance blur it.
+            tolerance = 0 if pid in ('sec-varc-indore-11', 'sec-varc-indore-12') else 1
+            flag = '' if abs(delta) <= tolerance else '  <-- OFF'
             print(f'   {family:26s} {got:2d}   target {exp:2d}   delta {delta:+.2f}{flag}')
-            if abs(delta) > 1.0:
+            if abs(delta) > tolerance:
                 fail(f'{pid}: {family} {got} against the {PAPER_YEAR[pid]} '
                      f'target of {exp} (delta {delta:+.2f})')
 
@@ -293,6 +300,15 @@ def main():
         rc = [i for i in ids if items[i]['topic'] == 'Reading Comprehension']
         if len(rc) != 12:
             fail(f'{pid}: {len(rc)} RC items, expected 12')
+        if pid in ('sec-varc-indore-11', 'sec-varc-indore-12'):
+            rc_blocks = collections.Counter(items[i].get('passage') for i in rc)
+            dialog_blocks = collections.Counter(items[i].get('passage') for i in dialogue)
+            if None in rc_blocks or sorted(rc_blocks.values()) != [6, 6]:
+                fail(f'{pid}: RC must use two distinct passages of six items each')
+            if None in dialog_blocks or sorted(dialog_blocks.values()) != [6]:
+                fail(f'{pid}: dialogue must use one shared passage of six items')
+            if papers[pid].get('qtype') != 'mixed':
+                fail(f'{pid}: typed verbal questions require a mixed section')
 
         # --- the structural invariants the shared probe enforces on its own
         # shelf. Repeated here because the probe walks only the Exam Standard
@@ -373,12 +389,13 @@ def main():
             if key and key == ''.join(str(n) for n in range(1, len(key) + 1)):
                 fail(f'{pid}: {i} has the identity key {key}')
 
-    # The two papers must not be the same paper: their item ids are disjoint and
-    # their prose differs.
-    if len(papers) == 2:
-        a, b = (set(v['ids']) for v in papers.values())
-        if a & b:
-            fail(f'the two papers share {len(a & b)} ids')
+    # All latest-pattern papers must have disjoint item IDs, not only the
+    # original pair. The lexical duplicate probe separately compares content.
+    from itertools import combinations
+    for (a_id, a), (b_id, b) in combinations(papers.items(), 2):
+        overlap = set(a['ids']) & set(b['ids'])
+        if overlap:
+            fail(f'{a_id} and {b_id} share {len(overlap)} ids')
 
     if problems:
         print(f'\nFAIL: {len(problems)} problem(s)')

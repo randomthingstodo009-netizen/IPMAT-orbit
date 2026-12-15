@@ -73,7 +73,7 @@ const ctx = { window: { ORBIT_MOCK_DATA: {
   papers: [], topics: [], bank: {}, patterns: {}, sources: [], practice: []
 } } };
 vm.createContext(ctx);
-for (const f of ['src/mock-data.js', 'src/varc-sectionals.js', 'src/varc-sectionals-latest.js']) {
+for (const f of ['src/mock-data.js', 'src/varc-sectionals.js', 'src/varc-sectionals-latest.js', 'src/varc-sectionals-11-12.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 const DATA = ctx.window.ORBIT_MOCK_DATA;

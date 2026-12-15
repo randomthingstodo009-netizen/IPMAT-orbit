@@ -688,15 +688,11 @@
     {
       id: 'vnc3-j2',
       topic: 'Para-jumbles',
-      prompt: "1. A street with no trees is measurably hotter than one with them, and the difference is largest at the hours when people are outdoors.\n2. Shade is therefore not a decoration added to a street but a piece of infrastructure that a street either has or lacks.\n3. City planting budgets, however, are usually held by parks departments and justified in terms of amenity rather than temperature.\n4. The result is that the tree is funded as something pleasant and audited as something optional, which is a fair description of how it is then maintained.",
+      prompt: "1. Shade is therefore not a decoration added to a street but a piece of infrastructure that a street either has or lacks.\n2. A street with no trees is measurably hotter than one with them, and the difference is largest at the hours when people are outdoors.\n3. City planting budgets, however, are usually held by parks departments and justified in terms of amenity rather than temperature.\n4. The result is that the tree is funded as something pleasant and audited as something optional, which is a fair description of how it is then maintained.",
       options: [],
-      answerText: "2143",
-      traps: [
-        "1243",
-        "2413",
-        "2134"
-      ],
-      explanation: "Key Concept: The passage moves from a measurement to a reframing, then to a funding fact, then to the consequence of that fact.\nStep-by-Step Solution: Sentence 2 uses \"therefore\" and depends on a measurement before it, so 1 precedes 2. \"Shade is therefore not a decoration\" is the reframing that sets up the contrast with budget practice, so 3 follows naturally with \"however\". Sentence 4's \"The result is\" then closes by naming what that funding arrangement produces.\nExam Trap: The word \"therefore\" in sentence 2 makes it look like a conclusion for the end of the passage, but it concludes the measurement rather than the argument, and the passage needs sentence 3's \"however\" to turn."
+      answerText: "2134",
+      traps: ["1234", "2314", "2143"],
+      explanation: "Key Concept: The passage moves from a measurement to a reframing, then to a funding fact and its consequence.\nStep-by-Step Solution: Sentence 2 presents the temperature comparison. Sentence 1 uses \"therefore\" to draw the conclusion that shade is infrastructure, so 2 precedes 1. Sentence 3's \"however\" contrasts that view with the way planting budgets are justified. Sentence 4's \"The result is\" follows the funding fact and closes the sequence. The order is 2134.\nExam Trap: Sentence 1 looks like a conclusion, but it concludes the measurement in 2 rather than the entire argument; sentence 3 then introduces the contrast in funding practice."
     },
     {
       id: 'vnc3-j3',
