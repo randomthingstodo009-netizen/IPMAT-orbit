@@ -27,6 +27,13 @@ jobs:
       - name: Install the dev-only tools
         run: npm install --no-save jsdom jsqr esbuild @electric-sql/pglite
 
+      - name: Check public B2 publishing primitive
+        run: |
+          python3 -m unittest discover -s tools -p test_b2_site_publish.py -v
+          node tools/site_content_probe.cjs
+          node tools/site_publish_probe.cjs
+          node tools/site_resources_probe.cjs
+
       - name: Check private file access
         run: |
           node tools/private_files_probe.cjs

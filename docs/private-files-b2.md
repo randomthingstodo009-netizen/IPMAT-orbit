@@ -1,5 +1,8 @@
 # Private account files (Backblaze B2)
 
+This private student-file integration is separate from the future website-content
+plan in [content-storage-plan.md](content-storage-plan.md).
+
 Merging the code alone does not deploy the backend. The account panel calls
 Supabase Edge Function `private-files`; without its server-side configuration it
 reports that private files are not configured. No B2 credentials or file URLs
