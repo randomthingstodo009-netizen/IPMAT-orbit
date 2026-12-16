@@ -84,7 +84,14 @@ preview is not one of these 25-question sets.
   Distance set, with 20 MCQs and 5 SA, ID `b2-arith-tsd-exam-02`, B2 asset
   `site-assets/sha256-ec8f28653aabb8e377ab9340f7c5137f2e91a75c3290e24e04561c62b32ffe87.json`.
   Exact-arithmetic checker, mocked UI, proxy SHA and anonymous discovery passed.
-- **Remaining:** 3 sets have not been published. The user subsequently
+- **Published:** `time-work-set-02.py` produces the second Time & Work set,
+  with 20 MCQs and 5 SA, ID `b2-arith-work-exam-02`, B2 asset
+  `site-assets/sha256-29be17040f53e9f779db36f7b3d9e25f523b9078bfdb9336e2cf0a593ddb3fdf.json`.
+  Exact-arithmetic checker, mocked UI, proxy SHA and anonymous discovery passed.
+- **Remaining:** 2 sets have not been published. AMA 02 is a preliminary draft,
+  numerically checked but not UI-tested or published; it needs difficulty and
+  similarity review and strengthening before release. Ratio 02
+  has not yet been authored. The user subsequently
   requested **20 MCQs and 5 short-answer questions per future 25-question set**.
   Keep the already-published first set unchanged (15 MCQs and 10 SA). Do not
   treat the existing bundled sets or the prior 10-question preview as fulfilling
