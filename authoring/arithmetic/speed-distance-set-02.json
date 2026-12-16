@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-arith-tsd-exam-02",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Arithmetic",
+    "subtopic": "Time, Speed & Distance",
+    "exam": "IIM Indore level practice",
+    "title": "Time, Speed & Distance | Indore Practice 02",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 42 minutes",
+    "note": "Original practice inspired by IIM Indore arithmetic styles, not official questions. One shared 42-minute timer. MCQ: +4, -1; short answer: +4, no negative marking.",
+    "durationMin": 42,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Time, Speed & Distance: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 27,
+        "questionIds": [
+          "b2-arith-tsd-exam02-q01",
+          "b2-arith-tsd-exam02-q02",
+          "b2-arith-tsd-exam02-q03",
+          "b2-arith-tsd-exam02-q04",
+          "b2-arith-tsd-exam02-q05",
+          "b2-arith-tsd-exam02-q06",
+          "b2-arith-tsd-exam02-q07",
+          "b2-arith-tsd-exam02-q08",
+          "b2-arith-tsd-exam02-q09",
+          "b2-arith-tsd-exam02-q10",
+          "b2-arith-tsd-exam02-q11",
+          "b2-arith-tsd-exam02-q12",
+          "b2-arith-tsd-exam02-q13",
+          "b2-arith-tsd-exam02-q14",
+          "b2-arith-tsd-exam02-q15",
+          "b2-arith-tsd-exam02-q16",
+          "b2-arith-tsd-exam02-q17",
+          "b2-arith-tsd-exam02-q18",
+          "b2-arith-tsd-exam02-q19",
+          "b2-arith-tsd-exam02-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Time, Speed & Distance: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-arith-tsd-exam02-q21",
+          "b2-arith-tsd-exam02-q22",
+          "b2-arith-tsd-exam02-q23",
+          "b2-arith-tsd-exam02-q24",
+          "b2-arith-tsd-exam02-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-arith-tsd-exam02-q01": {
+      "id": "b2-arith-tsd-exam02-q01",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Two cyclists start simultaneously from towns 90 km apart and ride towards one another at 30 km/h and 15 km/h. On meeting, the faster cyclist immediately turns and rides back to the original town at the same speed. The slower cyclist continues to that town. How much earlier does the faster cyclist arrive there?",
+      "options": [
+        "2 hours",
+        "3 hours",
+        "4 hours",
+        "1 hour"
+      ],
+      "answer": 0,
+      "explanation": "They meet after 90/(30 + 15) = 2 hours, 60 km from the faster cyclist's start. After turning, the faster takes 60/30 = 2 hours to return; the slower takes 60/15 = 4 hours to reach the same place. The difference is 2 hours."
+    },
+    "b2-arith-tsd-exam02-q02": {
+      "id": "b2-arith-tsd-exam02-q02",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Train A is 120 m long and crosses a 200 m platform in 16 seconds. Train B travels in the same direction at 10 m/s. A completely overtakes B in 30 seconds. What is B's length?",
+      "options": [
+        "150 m",
+        "180 m",
+        "200 m",
+        "120 m"
+      ],
+      "answer": 1,
+      "explanation": "A's speed is (120 + 200)/16 = 20 m/s. The relative speed is 20 − 10 = 10 m/s, so the two lengths total 10 × 30 = 300 m. B's length is 300 − 120 = 180 m."
+    },
+    "b2-arith-tsd-exam02-q03": {
+      "id": "b2-arith-tsd-exam02-q03",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A river is 720 m wide and flows at 3 km/h. A boat is steered perpendicular to the banks at 15 km/h relative to the water. Assuming constant speeds, how far downstream does the current carry it during the crossing?",
+      "options": [
+        "180 m",
+        "120 m",
+        "144 m",
+        "150 m"
+      ],
+      "answer": 2,
+      "explanation": "The perpendicular speed is 15 km/h = 250 m/min, so crossing takes 720/250 = 2.88 minutes. The current flows at 3 km/h = 50 m/min, carrying the boat 50 × 2.88 = 144 m downstream."
+    },
+    "b2-arith-tsd-exam02-q04": {
+      "id": "b2-arith-tsd-exam02-q04",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "On an upward escalator, one person walks 30 steps in 20 seconds and another walks 45 steps in 15 seconds. Each starts at the bottom as the escalator moves at the same constant speed and finishes at the top. If a person stands still, how many seconds does the ride take?",
+      "options": [
+        "45",
+        "20",
+        "25",
+        "30"
+      ],
+      "answer": 3,
+      "explanation": "Let N be the total number of steps on the visible escalator and e its speed in steps per second. Then N = 30 + 20e = 45 + 15e. Hence e = 3 and N = 90; standing still takes 90/3 = 30 seconds."
+    },
+    "b2-arith-tsd-exam02-q05": {
+      "id": "b2-arith-tsd-exam02-q05",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Two cyclists start 120 km apart and ride towards each other at 40 km/h and 20 km/h. At the same instant a dog starts from the first cyclist and runs continuously at 60 km/h, turning instantly whenever it reaches a cyclist. How far has the dog run when the cyclists first meet?",
+      "options": [
+        "120 km",
+        "180 km",
+        "90 km",
+        "100 km"
+      ],
+      "answer": 0,
+      "explanation": "The cyclists meet after 120/(40 + 20) = 2 hours. The dog runs continuously for those two hours, irrespective of the number of turns, so it covers 60 × 2 = 120 km."
+    },
+    "b2-arith-tsd-exam02-q06": {
+      "id": "b2-arith-tsd-exam02-q06",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "In a relay one runner covers the first two thirds of the total elapsed running time at 5 m/s, and a second runner covers the remaining time at 8 m/s. Together they cover 360 m, with no changeover delay. How far did the first runner cover?",
+      "options": [
+        "180 m",
+        "200 m",
+        "216 m",
+        "240 m"
+      ],
+      "answer": 1,
+      "explanation": "If total time is t seconds, the distance is 5(2t/3) + 8(t/3) = 6t. Thus t = 60 seconds. The first runner covers 5 × 40 = 200 m."
+    },
+    "b2-arith-tsd-exam02-q07": {
+      "id": "b2-arith-tsd-exam02-q07",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A train crosses a 120 m platform in 20 seconds and a 240 m platform in 28 seconds at the same constant speed. How long will the train take to pass a runner moving in the opposite direction at 3 m/s?",
+      "options": [
+        "15 seconds",
+        "8 seconds",
+        "10 seconds",
+        "12 seconds"
+      ],
+      "answer": 2,
+      "explanation": "The extra 120 m takes 8 seconds, so train speed is 15 m/s. Its length is 20 × 15 − 120 = 180 m. Relative speed against the runner is 15 + 3 = 18 m/s, so passing takes 180/18 = 10 seconds."
+    },
+    "b2-arith-tsd-exam02-q08": {
+      "id": "b2-arith-tsd-exam02-q08",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A boat goes 30 km downstream at 15 km/h, then begins its return upstream at 10 km/h. After it has travelled 10 km upstream, the engine fails for one hour and the current carries it 2 km downstream. It then resumes at 10 km/h upstream. Where is it exactly six hours after starting?",
+      "options": [
+        "2 km upstream",
+        "4 km downstream",
+        "At the starting point",
+        "2 km downstream"
+      ],
+      "answer": 3,
+      "explanation": "The outward leg takes 2 hours and the first 10 km upstream takes 1 hour, putting the boat 20 km downstream after 3 hours. The one-hour drift puts it 22 km downstream after 4 hours. In the next two hours it travels 20 km upstream, leaving it 2 km downstream."
+    },
+    "b2-arith-tsd-exam02-q09": {
+      "id": "b2-arith-tsd-exam02-q09",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Train A is 100 m long and travels at 72 km/h behind train B, which is 150 m long and travels at 54 km/h in the same direction. Initially A's front is 250 m behind B's rear. How long until A has completely overtaken B?",
+      "options": [
+        "100 seconds",
+        "120 seconds",
+        "80 seconds",
+        "90 seconds"
+      ],
+      "answer": 0,
+      "explanation": "The speeds are 20 and 15 m/s, so the relative speed is 5 m/s. A's front must cover the initial 250 m gap plus B's 150 m and A's 100 m, a total of 500 m relative to B. This takes 500/5 = 100 seconds."
+    },
+    "b2-arith-tsd-exam02-q10": {
+      "id": "b2-arith-tsd-exam02-q10",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Two runners start at diametrically opposite points of a 400 m circular track and run in the same direction. A runs at 5 m/s and B at 3 m/s, with B initially 200 m ahead along A's direction. How far has A run at their first meeting?",
+      "options": [
+        "450 m",
+        "500 m",
+        "600 m",
+        "400 m"
+      ],
+      "answer": 1,
+      "explanation": "A closes the 200 m gap at 5 − 3 = 2 m/s, so the first catch occurs after 100 seconds. A has then run 5 × 100 = 500 m."
+    },
+    "b2-arith-tsd-exam02-q11": {
+      "id": "b2-arith-tsd-exam02-q11",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Buses leave a terminal every 20 minutes and travel on a straight road at 40 km/h. A cyclist travels towards the terminal at 20 km/h and meets successive buses on that road. Assuming a long-established regular service and constant speeds, how many minutes pass between successive meetings?",
+      "options": [
+        "10",
+        "12",
+        "13 1/3",
+        "15"
+      ],
+      "answer": 2,
+      "explanation": "At any instant consecutive buses are separated by 40 × (20/60) = 40/3 km. The cyclist approaches them at a closing speed of 40 + 20 = 60 km/h. The meeting interval is (40/3)/60 hours = 2/9 hour = 13 1/3 minutes."
+    },
+    "b2-arith-tsd-exam02-q12": {
+      "id": "b2-arith-tsd-exam02-q12",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A driver plans to travel an entire route at 60 km/h. After travelling the first 90 km at that speed, the driver stops for 15 minutes, then completes the remaining distance at 80 km/h. If the original planned arrival time is met exactly, what is the total route length?",
+      "options": [
+        "180 km",
+        "120 km",
+        "135 km",
+        "150 km"
+      ],
+      "answer": 3,
+      "explanation": "Let the remaining distance after the first 90 km be d. The faster driving saves d(1/60 − 1/80) = d/240 hours, exactly offsetting the 1/4-hour stop. Hence d = 60 km and the total is 150 km."
+    },
+    "b2-arith-tsd-exam02-q13": {
+      "id": "b2-arith-tsd-exam02-q13",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A 240 m train moves at a constant 20 m/s into a 360 m platform. How many seconds after its front reaches the near end of the platform does its rear reach the platform's midpoint?",
+      "options": [
+        "21",
+        "30",
+        "18",
+        "20"
+      ],
+      "answer": 0,
+      "explanation": "The train's front must travel the 180 m from the near end to the platform midpoint plus the 240 m train length for its rear to reach that midpoint. At 20 m/s, the time is (180 + 240)/20 = 21 seconds."
+    },
+    "b2-arith-tsd-exam02-q14": {
+      "id": "b2-arith-tsd-exam02-q14",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Two cars start simultaneously from towns 120 km apart and drive towards one another at constant speeds. They meet after one hour. From the meeting point, the first needs half an hour to reach the second town, while the second needs two hours to reach the first town. What is the first car's speed?",
+      "options": [
+        "70 km/h",
+        "80 km/h",
+        "90 km/h",
+        "60 km/h"
+      ],
+      "answer": 1,
+      "explanation": "Let the speeds be u and v. They travel u and v kilometres before meeting. The first then has v kilometres left, so v/u = 1/2; the second has u kilometres left, so u/v = 2. With u + v = 120, u = 80 km/h."
+    },
+    "b2-arith-tsd-exam02-q15": {
+      "id": "b2-arith-tsd-exam02-q15",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A and B start at one corner of a 300 m by 400 m rectangle and go to the opposite corner. A follows two adjacent sides at 5 km/h, while B takes the straight diagonal at 4 km/h. How many seconds later does A arrive?",
+      "options": [
+        "36",
+        "48",
+        "54",
+        "60"
+      ],
+      "answer": 2,
+      "explanation": "A travels 700 m at 5000/3600 m/s, taking 504 seconds. The diagonal is 500 m, so B takes 500/(4000/3600) = 450 seconds. A arrives 54 seconds later."
+    },
+    "b2-arith-tsd-exam02-q16": {
+      "id": "b2-arith-tsd-exam02-q16",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A traveller covers 60 km at a constant speed v and another 60 km at v + 30 km/h. The total moving time is 4 hours 12 minutes. What is v?",
+      "options": [
+        "25 km/h",
+        "30 km/h",
+        "15 km/h",
+        "20 km/h"
+      ],
+      "answer": 3,
+      "explanation": "The time equation is 60/v + 60/(v + 30) = 21/5. The option v = 20 gives 3 + 1.2 = 4.2 hours. The left side strictly decreases for positive v, so this positive solution is unique."
+    },
+    "b2-arith-tsd-exam02-q17": {
+      "id": "b2-arith-tsd-exam02-q17",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Taxi A charges ₹100 plus ₹12 per kilometre, and also charges ₹2 per minute for a 30-minute wait. Taxi B charges ₹40 plus ₹15 per kilometre and has no wait. Both taxis cover the same distance at 60 km/h, and their total fares are equal. How many minutes are spent driving by either taxi?",
+      "options": [
+        "40",
+        "45",
+        "60",
+        "30"
+      ],
+      "answer": 0,
+      "explanation": "For distance d km, equal fares give 100 + 12d + 2 × 30 = 40 + 15d, so d = 40 km. At 60 km/h the driving time is 40/60 hour = 40 minutes."
+    },
+    "b2-arith-tsd-exam02-q18": {
+      "id": "b2-arith-tsd-exam02-q18",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A driver plans to cover 120 km by 11:00 after leaving at 8:00. For the first hour the driver travels at 30 km/h, then stops for 15 minutes. What constant speed is needed for the remaining distance to arrive exactly on time?",
+      "options": [
+        "50 km/h",
+        "360/7 km/h",
+        "55 km/h",
+        "60 km/h"
+      ],
+      "answer": 1,
+      "explanation": "The driver covers 30 km in the first hour and has 90 km left. After the stop, the remaining time until 11:00 is 1 hour 45 minutes = 7/4 hours. The required speed is 90/(7/4) = 360/7 km/h."
+    },
+    "b2-arith-tsd-exam02-q19": {
+      "id": "b2-arith-tsd-exam02-q19",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "At exactly 2:00, the hour and minute hands of a clock are 60 degrees apart. The minute hand moves at 6 degrees per minute and the hour hand at 0.5 degree per minute. How many minutes after 2:00 do they next coincide?",
+      "options": [
+        "12",
+        "10",
+        "120/11",
+        "11"
+      ],
+      "answer": 2,
+      "explanation": "The minute hand gains on the hour hand at 6 − 0.5 = 5.5 degrees per minute. It must close the 60-degree gap, requiring 60/5.5 = 120/11 minutes."
+    },
+    "b2-arith-tsd-exam02-q20": {
+      "id": "b2-arith-tsd-exam02-q20",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A and B run in the same direction on a 400 m circular track at 6 m/s and 4 m/s. B starts 120 m ahead. When A first catches B, A stops for 30 seconds while B keeps running; A then resumes at 6 m/s. How many seconds after the original start does A catch B for the second time?",
+      "options": [
+        "180",
+        "120",
+        "130",
+        "150"
+      ],
+      "answer": 3,
+      "explanation": "The first 120 m gap closes at 2 m/s, taking 60 seconds. During A's stop B gets 4 × 30 = 120 m ahead. After A resumes, that gap again closes in 60 seconds. Total elapsed time is 60 + 30 + 60 = 150 seconds."
+    },
+    "b2-arith-tsd-exam02-q21": {
+      "id": "b2-arith-tsd-exam02-q21",
+      "qtype": "sa",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A truck covers the first hour of a journey at 40 km/h, the second at 60 km/h, then stops for 30 minutes. It completes the remaining distance at 50 km/h. If the full route is 300 km, how many minutes elapse from departure to arrival?",
+      "answerText": "390",
+      "explanation": "The first two hours cover 40 + 60 = 100 km. The remaining 200 km takes 4 hours at 50 km/h. Including the half-hour stop, total time is 2 + 4 + 0.5 = 6.5 hours = 390 minutes."
+    },
+    "b2-arith-tsd-exam02-q22": {
+      "id": "b2-arith-tsd-exam02-q22",
+      "qtype": "sa",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A motorist travels 40 km due east in one hour, then 30 km due north in one hour. What is the magnitude of the average velocity for the whole trip in km/h? Use displacement divided by elapsed time.",
+      "answerText": "25",
+      "explanation": "The east and north displacements are perpendicular, so their resultant has magnitude √(40² + 30²) = 50 km. Elapsed time is 2 hours, giving an average-velocity magnitude of 50/2 = 25 km/h."
+    },
+    "b2-arith-tsd-exam02-q23": {
+      "id": "b2-arith-tsd-exam02-q23",
+      "qtype": "sa",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A delivery truck travels at 50 km/h for three hours. Its fuel consumption is 0.2 litre per kilometre and fuel costs ₹100 per litre. If it earns ₹5,000 for the trip and has no other costs, what is its profit in rupees?",
+      "answerText": "2000",
+      "explanation": "The truck covers 50 × 3 = 150 km. It uses 150 × 0.2 = 30 litres, costing ₹3,000. Profit is 5000 − 3000 = ₹2,000."
+    },
+    "b2-arith-tsd-exam02-q24": {
+      "id": "b2-arith-tsd-exam02-q24",
+      "qtype": "sa",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A worker leaves home at 08:00 and travels 36 km to work at 48 km/h. After working for 7 hours 15 minutes, the worker returns 36 km at 36 km/h without stops. In 24-hour time, what is the hour shown on arrival home?",
+      "answerText": "17",
+      "explanation": "The outward journey takes 36/48 hour = 45 minutes, reaching work at 08:45. Work ends at 16:00, and the one-hour return ends at 17:00. The hour is 17."
+    },
+    "b2-arith-tsd-exam02-q25": {
+      "id": "b2-arith-tsd-exam02-q25",
+      "qtype": "sa",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A wheel of radius 0.35 m rolls without slipping for 2.2 km. Using π = 22/7, how many complete revolutions does it make?",
+      "answerText": "1000",
+      "explanation": "The circumference is 2 × (22/7) × 0.35 = 2.2 m. The distance is 2,200 m, so the number of revolutions is 2200/2.2 = 1,000."
+    }
+  }
+}

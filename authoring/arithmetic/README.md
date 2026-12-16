@@ -73,7 +73,14 @@ preview is not one of these 25-question sets.
   The exact-arithmetic checker and mocked UI sitting passed; proxy SHA,
   metadata, counts and anonymous catalog discovery match. A real signed-in
   production sitting has not been tested.
-- **Remaining:** 5 sets have not been authored or published. The user subsequently
+- **Published:** `ratio-partnership-set-01.py` produces the first Ratio,
+  Proportion & Partnership set, with 20 MCQs and 5 SA, ID
+  `b2-arith-ratio-exam-01`, B2 asset
+  `site-assets/sha256-d2b03361e78a600c945f116903d55ffb5d21048ca98ac5d849a3ea091ac4919a.json`.
+  The exact-arithmetic checker and mocked UI sitting passed; proxy SHA,
+  metadata, counts and anonymous catalog discovery match. A real signed-in
+  production sitting has not been tested.
+- **Remaining:** 4 sets have not been authored or published. The user subsequently
   requested **20 MCQs and 5 short-answer questions per future 25-question set**.
   Keep the already-published first set unchanged (15 MCQs and 10 SA). Do not
   treat the existing bundled sets or the prior 10-question preview as fulfilling
