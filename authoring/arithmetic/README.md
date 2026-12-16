@@ -80,7 +80,11 @@ preview is not one of these 25-question sets.
   The exact-arithmetic checker and mocked UI sitting passed; proxy SHA,
   metadata, counts and anonymous catalog discovery match. A real signed-in
   production sitting has not been tested.
-- **Remaining:** 4 sets have not been authored or published. The user subsequently
+- **Published:** `speed-distance-set-02.py` produces the second Time, Speed &
+  Distance set, with 20 MCQs and 5 SA, ID `b2-arith-tsd-exam-02`, B2 asset
+  `site-assets/sha256-ec8f28653aabb8e377ab9340f7c5137f2e91a75c3290e24e04561c62b32ffe87.json`.
+  Exact-arithmetic checker, mocked UI, proxy SHA and anonymous discovery passed.
+- **Remaining:** 3 sets have not been published. The user subsequently
   requested **20 MCQs and 5 short-answer questions per future 25-question set**.
   Keep the already-published first set unchanged (15 MCQs and 10 SA). Do not
   treat the existing bundled sets or the prior 10-question preview as fulfilling

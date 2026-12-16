@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-arith-work-exam-02",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Arithmetic",
+    "subtopic": "Time & Work",
+    "exam": "IIM Indore level practice",
+    "title": "Time & Work | Indore Practice 02",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 42 minutes",
+    "note": "Original practice inspired by IIM Indore arithmetic styles, not official questions. One shared 42-minute timer. MCQ: +4, -1; short answer: +4, no negative marking.",
+    "durationMin": 42,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Time & Work: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 27,
+        "questionIds": [
+          "b2-arith-work-exam02-q01",
+          "b2-arith-work-exam02-q02",
+          "b2-arith-work-exam02-q03",
+          "b2-arith-work-exam02-q04",
+          "b2-arith-work-exam02-q05",
+          "b2-arith-work-exam02-q06",
+          "b2-arith-work-exam02-q07",
+          "b2-arith-work-exam02-q08",
+          "b2-arith-work-exam02-q09",
+          "b2-arith-work-exam02-q10",
+          "b2-arith-work-exam02-q11",
+          "b2-arith-work-exam02-q12",
+          "b2-arith-work-exam02-q13",
+          "b2-arith-work-exam02-q14",
+          "b2-arith-work-exam02-q15",
+          "b2-arith-work-exam02-q16",
+          "b2-arith-work-exam02-q17",
+          "b2-arith-work-exam02-q18",
+          "b2-arith-work-exam02-q19",
+          "b2-arith-work-exam02-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Time & Work: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-arith-work-exam02-q21",
+          "b2-arith-work-exam02-q22",
+          "b2-arith-work-exam02-q23",
+          "b2-arith-work-exam02-q24",
+          "b2-arith-work-exam02-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-arith-work-exam02-q01": {
+      "id": "b2-arith-work-exam02-q01",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "Machines P, Q and R make 10, 15 and 20 units per hour respectively. P starts at time zero, Q joins after two hours, and R joins after four hours. All continue until an order of 430 units is complete. How many hours after P starts is the order complete?",
+      "options": [
+        "12",
+        "13",
+        "10",
+        "11"
+      ],
+      "answer": 0,
+      "explanation": "If t ≥ 4 is the completion time, output is 10t + 15(t − 2) + 20(t − 4) = 45t − 110. Setting this to 430 gives t = 12, which satisfies t ≥ 4."
+    },
+    "b2-arith-work-exam02-q02": {
+      "id": "b2-arith-work-exam02-q02",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "Four identical machines make 240 units in three hours. Six of these machines begin a 600-unit order; after two hours one breaks down and the other five continue. How many hours from the start does the order take?",
+      "options": [
+        "5.2",
+        "5.6",
+        "6",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Each machine makes 240/(4 × 3) = 20 units per hour. The first two hours produce 6 × 20 × 2 = 240 units. Five machines produce the remaining 360 at 100 units per hour, taking 3.6 more hours. Total time is 5.6 hours."
+    },
+    "b2-arith-work-exam02-q03": {
+      "id": "b2-arith-work-exam02-q03",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A job requires 600 worker-hours. Ten equally productive workers work 8 hours per day for the first three days. The rest is completed by six such workers working 10 hours per day. How many days after the start is the job completed?",
+      "options": [
+        "11",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "The first phase supplies 10 × 8 × 3 = 240 worker-hours. The remaining 360 require 360/(6 × 10) = 6 days. The full job takes 3 + 6 = 9 days."
+    },
+    "b2-arith-work-exam02-q04": {
+      "id": "b2-arith-work-exam02-q04",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A, B and C have daily work rates in the ratio 3:2:1. They work for 4, 5 and 8 days respectively. A ₹30,000 payment is shared in proportion to their work. What is C's share?",
+      "options": [
+        "₹10,000",
+        "₹12,000",
+        "₹6,000",
+        "₹8,000"
+      ],
+      "answer": 3,
+      "explanation": "The contributions are proportional to 3 × 4 : 2 × 5 : 1 × 8 = 12:10:8 = 6:5:4. C receives 4/15 of ₹30,000, or ₹8,000."
+    },
+    "b2-arith-work-exam02-q05": {
+      "id": "b2-arith-work-exam02-q05",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A and B together can complete a job in 10 days, and A's daily rate is twice B's. A works every day, but B works only on odd-numbered days starting with day one. At constant rates, on which day is the job completed?",
+      "options": [
+        "12",
+        "13",
+        "10",
+        "11"
+      ],
+      "answer": 0,
+      "explanation": "The rates are A = 1/15 and B = 1/30 per day. Each two-day block has one joint day and one A-only day, completing 1/10 + 1/15 = 1/6. Six blocks complete the work at the end of day 12."
+    },
+    "b2-arith-work-exam02-q06": {
+      "id": "b2-arith-work-exam02-q06",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A pipe fills an empty tank in 6 hours and a drain empties a full tank in 12 hours. First the pipe runs alone for two hours; then both run for two hours; then only the drain runs for one hour. Finally only the pipe runs until the tank is full. How much time elapses in total?",
+      "options": [
+        "8 hours",
+        "8.5 hours",
+        "9 hours",
+        "7.5 hours"
+      ],
+      "answer": 1,
+      "explanation": "The level after the first three stages is 2/6 + 2(1/6 − 1/12) − 1/12 = 5/12. The pipe alone fills the remaining 7/12 in (7/12)/(1/6) = 3.5 hours. Total time is 2 + 2 + 1 + 3.5 = 8.5 hours."
+    },
+    "b2-arith-work-exam02-q07": {
+      "id": "b2-arith-work-exam02-q07",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "Twelve workers each make 3 items per hour. They work 5 hours per day for four days. For the next two days they and some additional equally productive workers will work 6 hours per day. What is the minimum number of additional workers needed to produce at least 1,500 items in total?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 2,
+      "explanation": "The first phase produces 12 × 3 × 5 × 4 = 720 items. If n workers are added, the next phase produces 36(12 + n). We need 720 + 36(12 + n) ≥ 1500, so n ≥ 9 2/3. The smallest integer is 10."
+    },
+    "b2-arith-work-exam02-q08": {
+      "id": "b2-arith-work-exam02-q08",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A's hourly work rate is twice B's, and B's is twice C's. A works two hours, B works three hours and C works four hours; together these stages finish half a job. How many hours would all three need, working together, to finish the other half?",
+      "options": [
+        "3",
+        "7/2",
+        "2",
+        "18/7"
+      ],
+      "answer": 3,
+      "explanation": "Let C's rate be k; then B's is 2k and A's 4k. Their staged work is 2(4k) + 3(2k) + 4k = 18k = half the job. The remaining half is 18k, and their joint rate is 7k, so they need 18/7 hours."
+    },
+    "b2-arith-work-exam02-q09": {
+      "id": "b2-arith-work-exam02-q09",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A and B can complete a task alone in 10 and 15 days. They work together for four days, but 20% of the work they completed is then rejected and must be redone. How many additional days will A alone need to finish the entire task?",
+      "options": [
+        "14/3",
+        "5",
+        "16/3",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "The pair initially completes 4(1/10 + 1/15) = 2/3. After 20% is rejected, the accepted portion is (4/5)(2/3) = 8/15. The remaining 7/15 takes A (7/15)/(1/10) = 14/3 days."
+    },
+    "b2-arith-work-exam02-q10": {
+      "id": "b2-arith-work-exam02-q10",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A machine produces 50 items per hour, of which 20% fail inspection. It works alone for two hours; a second identical machine then joins. If both continue at the same rates, how many hours after the first machine starts will 600 acceptable items have been produced?",
+      "options": [
+        "8",
+        "8.5",
+        "9",
+        "9.5"
+      ],
+      "answer": 1,
+      "explanation": "Each machine yields 0.8 × 50 = 40 acceptable items per hour. The first two hours yield 80. The two machines together yield 80 per hour, so the remaining 520 take 6.5 hours. Total time is 8.5 hours."
+    },
+    "b2-arith-work-exam02-q11": {
+      "id": "b2-arith-work-exam02-q11",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "Pipe A alone fills a tank in 6 hours and pipe B alone in 9 hours. Starting with A, they are opened for one hour each in alternation; the other pipe is closed during each hour. The tank starts empty. What fraction of the full tank has B supplied when the tank first becomes full?",
+      "options": [
+        "1/2",
+        "1/4",
+        "1/3",
+        "5/12"
+      ],
+      "answer": 2,
+      "explanation": "A two-hour cycle supplies 1/6 + 1/9 = 5/18. Three cycles supply 5/6 after six hours. A fills the remaining 1/6 in the next hour. B was open for three hours and supplied 3/9 = 1/3 of the tank."
+    },
+    "b2-arith-work-exam02-q12": {
+      "id": "b2-arith-work-exam02-q12",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A and B have hourly work rates in the ratio 3:2. A works four hours and B works an unknown number of hours. A ₹21,000 payment is split by work completed, and A receives ₹9,000. How many hours did B work?",
+      "options": [
+        "9",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "A's share ₹9,000 and B's ₹12,000 give a work ratio 3:4. If B worked h hours, 3 × 4 : 2h = 3:4. Thus 48 = 6h and h = 8."
+    },
+    "b2-arith-work-exam02-q13": {
+      "id": "b2-arith-work-exam02-q13",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A worker needs 20 working days to complete a task and works every Monday through Friday, taking every Saturday and Sunday off. The worker starts on a Monday and makes the same progress each working day. Counting that Monday as day one, on which calendar day number is the task completed?",
+      "options": [
+        "26",
+        "28",
+        "24",
+        "25"
+      ],
+      "answer": 0,
+      "explanation": "Twenty working days comprise four complete Monday–Friday weeks. The four Fridays occur on calendar days 5, 12, 19 and 26, so completion is on day 26."
+    },
+    "b2-arith-work-exam02-q14": {
+      "id": "b2-arith-work-exam02-q14",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "Ten workers work six days at eight hours per day to complete a job. Fifteen workers, each 25% more productive per hour, are to complete an identical job in four days. How many hours per day must they work?",
+      "options": [
+        "6",
+        "6.4",
+        "7",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "Measured in original worker-hours, the job requires 10 × 6 × 8 = 480. The new team supplies 15 × 4 × h × 1.25 equivalent worker-hours. Hence h = 480/75 = 6.4 hours per day."
+    },
+    "b2-arith-work-exam02-q15": {
+      "id": "b2-arith-work-exam02-q15",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "Four machines of type A each produce 6 items per hour; three machines of type B each produce 4 items per hour. All seven run for two hours, after which only the B machines continue. How long after the start will 180 items have been made?",
+      "options": [
+        "9 hours",
+        "10 hours",
+        "11 hours",
+        "12 hours"
+      ],
+      "answer": 2,
+      "explanation": "The initial rate is 4 × 6 + 3 × 4 = 36 items per hour, producing 72 items in two hours. The three B machines make 12 per hour, so the remaining 108 take 9 hours. Total time is 11 hours."
+    },
+    "b2-arith-work-exam02-q16": {
+      "id": "b2-arith-work-exam02-q16",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "Pipe P alone fills a tank in 3 hours and Q alone in 6 hours. With both pipes and a drain open, an empty tank fills in 4 hours. Starting empty, P and the drain are open for two hours; then both are closed and Q alone is opened. How many hours after the start is the tank full?",
+      "options": [
+        "8",
+        "9",
+        "6",
+        "7"
+      ],
+      "answer": 3,
+      "explanation": "The drain's rate is 1/3 + 1/6 − 1/4 = 1/4 tank per hour. P and the drain net 1/3 − 1/4 = 1/12, filling 1/6 in two hours. Q fills the remaining 5/6 in 5 hours, for 7 hours total."
+    },
+    "b2-arith-work-exam02-q17": {
+      "id": "b2-arith-work-exam02-q17",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A alone takes x days to complete a job, and B alone takes x + 6 days. Together they take 4 days. What is B's individual time?",
+      "options": [
+        "12 days",
+        "14 days",
+        "8 days",
+        "10 days"
+      ],
+      "answer": 0,
+      "explanation": "For positive x, 1/x + 1/(x + 6) = 1/4. This simplifies to x² − 2x − 24 = 0, or (x − 6)(x + 4) = 0. The positive solution is x = 6, so B takes 12 days."
+    },
+    "b2-arith-work-exam02-q18": {
+      "id": "b2-arith-work-exam02-q18",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "Five equally productive workers make 300 units in six hours. They continue for two more hours, then two workers leave permanently. How many hours from the original start are needed to make 600 units?",
+      "options": [
+        "14",
+        "44/3",
+        "15",
+        "16"
+      ],
+      "answer": 1,
+      "explanation": "Each worker makes 300/(5 × 6) = 10 units per hour. The extra two hours make 100 units, so 200 remain. Three workers make 30 per hour and need 20/3 hours. Total time is 6 + 2 + 20/3 = 44/3 hours."
+    },
+    "b2-arith-work-exam02-q19": {
+      "id": "b2-arith-work-exam02-q19",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A and B together complete 1/12 of a job per day. A's daily rate exceeds B's by 1/60 of the job. A works alone for five days and B then works alone for fifteen days. How many further days will they need together?",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Solving A + B = 1/12 and A − B = 1/60 gives A = 1/20 and B = 1/30. The first two stages complete 5/20 + 15/30 = 3/4. Together the remaining 1/4 takes (1/4)/(1/12) = 3 days."
+    },
+    "b2-arith-work-exam02-q20": {
+      "id": "b2-arith-work-exam02-q20",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "prompt": "A alone can complete a job in 10 days and B in 15 days. A works for two days, then B for one day; this three-day pattern is repeated until the work is complete. On which day is the job completed?",
+      "options": [
+        "12",
+        "13",
+        "10",
+        "11"
+      ],
+      "answer": 3,
+      "explanation": "Each complete three-day cycle does 2/10 + 1/15 = 4/15 of the job. Three cycles complete 4/5 in nine days. A works on days 10 and 11, adding 1/10 each, so the job finishes at the end of day 11."
+    },
+    "b2-arith-work-exam02-q21": {
+      "id": "b2-arith-work-exam02-q21",
+      "qtype": "sa",
+      "topic": "Time & Work",
+      "prompt": "A 700-litre tank initially contains 100 litres. A pipe adds 25 litres per minute while a drain removes 5 litres per minute for the first 10 minutes. The drain is then closed and a second pipe adding 15 litres per minute is opened alongside the first. How many minutes after the start is the tank full?",
+      "answerText": "20",
+      "explanation": "The level after 10 minutes is 100 + 10(25 − 5) = 300 litres. The remaining 400 litres arrive at 25 + 15 = 40 litres per minute, taking 10 more minutes. Total time is 20 minutes."
+    },
+    "b2-arith-work-exam02-q22": {
+      "id": "b2-arith-work-exam02-q22",
+      "qtype": "sa",
+      "topic": "Time & Work",
+      "prompt": "Two identical pipes each fill a 1,200-litre tank in 20 minutes. Together they fill an empty rectangular tank of length 2 m, width 1.5 m and height 1.2 m to 80% of its capacity. How many minutes does this take? Use 1 cubic metre = 1,000 litres.",
+      "answerText": "24",
+      "explanation": "The tank holds 2 × 1.5 × 1.2 = 3.6 cubic metres = 3,600 litres. The required volume is 0.8 × 3600 = 2,880 litres. Each pipe supplies 1200/20 = 60 litres per minute, so together they need 2880/120 = 24 minutes."
+    },
+    "b2-arith-work-exam02-q23": {
+      "id": "b2-arith-work-exam02-q23",
+      "qtype": "sa",
+      "topic": "Time & Work",
+      "prompt": "On day one a worker completes one fifth of a task. On day two the worker completes one quarter of what remains, and on day three one third of what then remains. What percentage of the original task is still unfinished? Enter only the number.",
+      "answerText": "40",
+      "explanation": "The unfinished fractions after the three days multiply: (4/5) × (3/4) × (2/3) = 2/5. Thus 40% of the original task remains."
+    },
+    "b2-arith-work-exam02-q24": {
+      "id": "b2-arith-work-exam02-q24",
+      "qtype": "sa",
+      "topic": "Time & Work",
+      "prompt": "A contractor has a ₹12,000 wage budget. Five workers are each paid ₹200 per day and work for six days. Then two leave; the remaining three continue at the same daily wage until the budget is exhausted. How many days from the start does the budget last?",
+      "answerText": "16",
+      "explanation": "The first phase costs 5 × 200 × 6 = ₹6,000. The remaining ₹6,000 pays three workers ₹600 per day for 10 days. The budget lasts 6 + 10 = 16 days."
+    },
+    "b2-arith-work-exam02-q25": {
+      "id": "b2-arith-work-exam02-q25",
+      "qtype": "sa",
+      "topic": "Time & Work",
+      "prompt": "A rectangular room is 12 m long, 8 m wide and 3 m high. Ten percent of the four walls' area is not painted. Two painters each paint 18 square metres per hour for two hours; then one leaves and the other finishes alone. How many hours from the start does the painting take?",
+      "answerText": "4",
+      "explanation": "The four walls have area 2(12 + 8) × 3 = 120 square metres. The painted area is 90% of this, or 108. The first two hours cover 2 × 18 × 2 = 72; the remaining 36 take one painter 2 hours. Total time is 4 hours."
+    }
+  }
+}
