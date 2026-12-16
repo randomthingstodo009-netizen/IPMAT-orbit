@@ -65,57 +65,57 @@
       "id": "b2-arith-ama-exam02-q01",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "The mean of eight distinct positive integers is 15. The largest is removed, and the mean of the remaining seven is 13. What is the largest integer?",
+      "prompt": "Nine distinct positive integers have average 24. Their greatest is 32. After the greatest and the least are removed, the remaining seven average 25. What is the least integer?",
       "options": [
-        "29",
-        "30",
-        "27",
-        "28"
+        "9",
+        "10",
+        "7",
+        "8"
       ],
       "answer": 0,
-      "explanation": "The total is 8 × 15 = 120; the seven remaining total 7 × 13 = 91. The removed integer is 29."
+      "explanation": "The nine sum to 216 and the middle seven sum to 175. The two removed numbers total 41, so the least is 41 − 32 = 9. For instance 9, 20, 22, 24, 25, 27, 28, 29, 32 satisfies the conditions."
     },
     "b2-arith-ama-exam02-q02": {
       "id": "b2-arith-ama-exam02-q02",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A class has 30 students, of whom 40% are girls. Their average score is 70. If the girls' average is 75, what is the boys' average?",
+      "prompt": "In a group of 50 candidates, 40% are women. The men's mean score is 10 marks less than the women's. After five men leave, the remaining men's mean rises by 2 marks. If the original group mean was 72, what was the mean score of the five men who left?",
       "options": [
-        "65",
-        "200/3",
-        "205/3",
-        "70"
+        "56",
+        "58",
+        "60",
+        "54"
       ],
       "answer": 1,
-      "explanation": "There are 12 girls and 18 boys. The class total is 2100, and the girls contribute 900. The boys' average is 1200/18 = 200/3."
+      "explanation": "Let the women's mean be w; men's is w − 10. The weighted mean gives 0.4w + 0.6(w − 10) = 72, so w = 78 and the 30 men averaged 68. The remaining 25 average 70; the five removed average (30 × 68 − 25 × 70)/5 = 58."
     },
     "b2-arith-ama-exam02-q03": {
       "id": "b2-arith-ama-exam02-q03",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A trader mixes 20 kg of rice costing ₹48 per kg with 30 kg costing ₹60 per kg. At what price per kg must the mixture be sold to earn 25% profit on cost?",
+      "prompt": "A merchant blends 20 kg of grain costing ₹48 per kg with 30 kg costing ₹60 per kg. Before selling, 10% of the blended mass is lost. At what price per kg of the remainder must it be sold to make a 20% profit on the original cost?",
       "options": [
-        "₹65",
-        "₹67.5",
-        "₹69",
-        "₹72"
+        "₹70.40",
+        "₹72",
+        "₹73.60",
+        "₹76.80"
       ],
       "answer": 2,
-      "explanation": "Total cost is 20 × 48 + 30 × 60 = ₹2760 for 50 kg, or ₹55.20 per kg. A 25% profit requires ₹55.20 × 1.25 = ₹69 per kg."
+      "explanation": "Original cost is 20 × 48 + 30 × 60 = ₹2760. After loss 45 kg remain; a 20% profit requires revenue ₹3312, so the selling price is 3312/45 = ₹73.60 per kg."
     },
     "b2-arith-ama-exam02-q04": {
       "id": "b2-arith-ama-exam02-q04",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A vessel contains 60 litres of a milk-water mixture in the ratio 2:1. Fifteen litres are removed after thorough mixing. How many litres of water must then be added so that milk becomes 40% of the resulting mixture?",
+      "prompt": "A container initially has 60 litres of a well-mixed milk-water blend in the ratio 2:1. Fifteen litres are removed and replaced with water. After mixing again, a further 20 litres are removed. How many litres of milk remain?",
       "options": [
-        "35",
-        "20",
-        "25",
-        "30"
+        "24",
+        "15",
+        "18",
+        "20"
       ],
       "answer": 3,
-      "explanation": "Removing one quarter leaves 30 litres of milk in 45 litres of mixture. For 30 litres to be 40% of the final volume, the volume must be 75 litres. Add 30 litres of water."
+      "explanation": "After the first removal 30 litres of milk remain; replacing the removed volume restores the total to 60 litres. The second removal takes one third of that milk, leaving 20 litres."
     },
     "b2-arith-ama-exam02-q05": {
       "id": "b2-arith-ama-exam02-q05",
@@ -135,155 +135,155 @@
       "id": "b2-arith-ama-exam02-q06",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A solution is 30% acid. After 20 litres of pure acid are added, it becomes 40% acid. What was the initial volume of solution?",
+      "prompt": "Two acid solutions are mixed in the ratio 2:3 by volume. The first is 20% acid. After 10 litres of pure acid are added to 50 litres of the blend, the resulting concentration is 50%. What was the acid percentage in the second solution?",
       "options": [
-        "100 litres",
-        "120 litres",
-        "140 litres",
-        "160 litres"
+        "50%",
+        "160/3%",
+        "55%",
+        "45%"
       ],
       "answer": 1,
-      "explanation": "If the initial volume is x litres, 0.30x + 20 = 0.40(x + 20). Thus 12 = 0.10x and x = 120 litres."
+      "explanation": "The final 60 litres contain 30 litres of acid, so the original blend contained 20 litres. Of the original blend, 20 litres of the first solution contain 4 litres of acid. The remaining 16 litres of acid are in 30 litres of the second solution, giving 160/3%."
     },
     "b2-arith-ama-exam02-q07": {
       "id": "b2-arith-ama-exam02-q07",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A batsman's average over 20 innings is 42. His next three scores have average 56. What is his average over all 23 innings?",
+      "prompt": "A batter's average score over 20 innings is 42. In the next three innings the scores are in arithmetic progression with common difference 8, and the new total over all 23 innings is 1020. What is the highest of those three scores?",
       "options": [
-        "45",
-        "43",
-        "1008/23",
-        "44"
+        "60",
+        "64",
+        "68",
+        "72"
       ],
       "answer": 2,
-      "explanation": "The combined total is 20 × 42 + 3 × 56 = 1008, over 23 innings. The average is 1008/23."
+      "explanation": "The next three scores total 1020 − 20 × 42 = 180. The middle score is 60, and the highest is 68."
     },
     "b2-arith-ama-exam02-q08": {
       "id": "b2-arith-ama-exam02-q08",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A tank contains 80 litres of 25% saline solution. Twenty litres are removed after thorough mixing and replaced by 20 litres of water. What is the resulting salt concentration?",
+      "prompt": "An 80-litre tank holds a 25% saline solution. Twenty litres are removed, replaced with water, and the contents mixed. Then 16 litres are removed and replaced with pure salt solution. What percentage of the final 80 litres is salt? Assume additive volumes.",
       "options": [
-        "20%",
-        "21.25%",
-        "15%",
-        "18.75%"
+        "40%",
+        "31%",
+        "32%",
+        "35%"
       ],
       "answer": 3,
-      "explanation": "Initially there are 20 litres of salt. Removing a quarter of the solution removes a quarter of the salt, leaving 15 litres. The volume returns to 80 litres, giving 15/80 = 18.75%."
+      "explanation": "Initially there are 20 litres of salt. The first replacement leaves 15 litres. The second removal leaves 15 × 64/80 = 12 litres; adding 16 litres of pure salt gives 28 litres in 80, or 35%."
     },
     "b2-arith-ama-exam02-q09": {
       "id": "b2-arith-ama-exam02-q09",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "Two groups have average ages 24 and 36 years. After they are combined, the average is 29 years. What is the ratio of the numbers in the first and second groups?",
+      "prompt": "Two classes have mean scores 24 and 36. Their combined mean is 29. After six students scoring 36 each join the second class, the combined mean becomes 30. How many students were originally in the first class?",
       "options": [
-        "7:5",
-        "3:2",
-        "2:3",
-        "5:7"
+        "21",
+        "24",
+        "28",
+        "18"
       ],
       "answer": 0,
-      "explanation": "If their sizes are a and b, 24a + 36b = 29(a + b), so 5a = 7b and a:b = 7:5."
+      "explanation": "The original class sizes are in ratio (36 − 29):(29 − 24) = 7:5. If their total was n, then (29n + 6 × 36)/(n + 6) = 30, giving n = 36. The first class had 7/12 × 36 = 21 students."
     },
     "b2-arith-ama-exam02-q10": {
       "id": "b2-arith-ama-exam02-q10",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "The average of six numbers is 18. One number was mistakenly recorded as 12 instead of 30. What is the corrected average?",
+      "prompt": "The mean of 12 recorded values is 25. Two values were recorded incorrectly: 48 was entered as 84, while another value was entered as 15 instead of its true value. After both errors are corrected, the mean is 23. What was the other true value?",
       "options": [
-        "20",
-        "21",
-        "22",
-        "23"
+        "24",
+        "27",
+        "30",
+        "21"
       ],
       "answer": 1,
-      "explanation": "The recorded total is 6 × 18 = 108. Correcting it adds 30 − 12 = 18, so the correct total is 126 and the average is 21."
+      "explanation": "The recorded sum is 300 and the true sum is 276. Correcting the first error subtracts 36, so the other correction must add 12. The second true value is 15 + 12 = 27."
     },
     "b2-arith-ama-exam02-q11": {
       "id": "b2-arith-ama-exam02-q11",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A shop mixes tea costing ₹200 per kg with tea costing ₹320 per kg to make a blend costing ₹245 per kg. What is the ratio of the quantities of cheaper to dearer tea?",
+      "prompt": "A dealer blends tea costing ₹200/kg and ₹320/kg, then sells the blend at ₹294/kg for a 20% profit on cost. If 8 kg of the dearer tea was used, how many kilograms of the cheaper tea were used?",
       "options": [
-        "2:3",
-        "3:5",
-        "5:3",
-        "3:2"
+        "10",
+        "12",
+        "40/3",
+        "15"
       ],
       "answer": 2,
-      "explanation": "If quantities are a and b, 200a + 320b = 245(a + b). Thus 45a = 75b, giving a:b = 5:3."
+      "explanation": "The blend's cost is 294/1.2 = ₹245/kg. Equating costs gives 200x + 320 × 8 = 245(x + 8), so 45x = 600 and x = 40/3 kg."
     },
     "b2-arith-ama-exam02-q12": {
       "id": "b2-arith-ama-exam02-q12",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "The average of 12 numbers is 20. The first four average 15 and the next five average 22. What is the average of the remaining three?",
+      "prompt": "Twelve numbers have mean 20. The first five average 16, the last eight average 23, and the fifth number is counted in both groups. If the sixth number is 18, what is the average of the other eleven numbers?",
       "options": [
-        "24",
-        "25",
-        "22",
-        "70/3"
+        "21",
+        "224/11",
+        "20",
+        "222/11"
       ],
       "answer": 3,
-      "explanation": "The full total is 240. The first nine total 4 × 15 + 5 × 22 = 170. The remaining three sum to 70, so their average is 70/3."
+      "explanation": "The total of all twelve is 240. Removing the sixth leaves 222, so the other eleven average 222/11. The overlap is consistent: the fifth is 5 × 16 + 8 × 23 − 240 = 24."
     },
     "b2-arith-ama-exam02-q13": {
       "id": "b2-arith-ama-exam02-q13",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A jar contains red and blue balls in the ratio 3:5. Twelve red balls are added, after which red and blue balls are equally numerous. How many balls were initially in the jar?",
+      "prompt": "A jar contains red and blue balls. The proportion of red is initially 3/8. Twelve red balls are added, then 8 blue balls are removed; the two colours are equally numerous. How many balls were initially in the jar?",
       "options": [
-        "48",
+        "80",
+        "96",
         "64",
-        "32",
-        "40"
+        "72"
       ],
       "answer": 0,
-      "explanation": "Write the initial counts as 3k and 5k. Equality after adding 12 gives 3k + 12 = 5k, so k = 6 and the initial total is 8k = 48."
+      "explanation": "Initially the numbers are 3k and 5k. The final equality is 3k + 12 = 5k − 8, so k = 10 and the original total is 8k = 80."
     },
     "b2-arith-ama-exam02-q14": {
       "id": "b2-arith-ama-exam02-q14",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A family travels equal distances at 40 km/h and 60 km/h. What is its average speed for the entire journey?",
+      "prompt": "A car travels equal distances at 40 km/h and 60 km/h, with a 15-minute stop between them. Its overall average speed including the stop is 40 km/h. How many kilometres does it travel in total?",
       "options": [
-        "45 km/h",
-        "48 km/h",
-        "50 km/h",
-        "52 km/h"
+        "24",
+        "30",
+        "36",
+        "40"
       ],
       "answer": 1,
-      "explanation": "For each distance d, total time is d/40 + d/60 = d/24. Total distance is 2d, so average speed is 48 km/h."
+      "explanation": "If each leg is d km, moving time is d/40 + d/60 = d/24 hours. The condition 2d/(d/24 + 1/4) = 40 gives d = 15; total distance is 30 km."
     },
     "b2-arith-ama-exam02-q15": {
       "id": "b2-arith-ama-exam02-q15",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "The average monthly expenditure for the first four months is ₹18,000 and for the next eight months is ₹21,000. What is the average monthly expenditure for the year?",
+      "prompt": "For a year, average monthly expenditure in the first four months is ₹18,000 and in the last eight months ₹21,000. Income is ₹25,000 each month. If the savings in the first four months are then invested at 10% simple interest per annum for six months, what is the total savings plus this interest for the year?",
       "options": [
-        "₹20,500",
-        "₹19,500",
-        "₹20,000",
-        "₹20,250"
+        "₹60,000",
+        "₹61,000",
+        "₹61,400",
+        "₹62,800"
       ],
       "answer": 2,
-      "explanation": "The yearly total is 4 × 18000 + 8 × 21000 = ₹240000. Dividing by 12 gives ₹20,000 per month."
+      "explanation": "Income is ₹300,000 and expenditure is 4 × 18000 + 8 × 21000 = ₹240,000, leaving ₹60,000 savings. The first four months' savings are ₹28,000; six months' interest is 28000 × 0.10 × 1/2 = ₹1,400. Total is ₹61,400."
     },
     "b2-arith-ama-exam02-q16": {
       "id": "b2-arith-ama-exam02-q16",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A container holds 40 litres of a 60% alcohol solution. How many litres of this mixture must be removed and replaced with water to leave a 45% alcohol solution?",
+      "prompt": "A vessel contains 40 litres of a 60% alcohol solution. A quantity is removed and replaced with water; the operation is repeated with the same quantity after thorough mixing. If the resulting concentration is 33.75%, how many litres were removed each time?",
       "options": [
         "12",
-        "15",
+        "5",
         "8",
         "10"
       ],
       "answer": 3,
-      "explanation": "Initially 24 litres are alcohol; the final quantity must be 0.45 × 40 = 18 litres. Removing x litres removes 0.6x litres of alcohol, so 24 − 0.6x = 18 and x = 10."
+      "explanation": "If x litres are replaced each time, 0.60(1 − x/40)² = 0.3375. Hence (1 − x/40)² = 9/16. Since 0 ≤ x ≤ 40, 1 − x/40 = 3/4 and x = 10."
     },
     "b2-arith-ama-exam02-q17": {
       "id": "b2-arith-ama-exam02-q17",
@@ -303,43 +303,43 @@
       "id": "b2-arith-ama-exam02-q18",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A 40-litre vessel contains milk and water in the ratio 3:2. Ten litres of the well-mixed liquid are removed, and 10 litres of milk are added. What is the new ratio of milk to water?",
+      "prompt": "A 40-litre vessel contains milk and water in the ratio 3:2. Ten litres are removed, then 10 litres of milk added. After mixing, 8 litres of the new mixture are removed. How much water remains?",
       "options": [
-        "5:3",
-        "7:3",
-        "11:6",
-        "13:7"
+        "8 litres",
+        "9.6 litres",
+        "10 litres",
+        "12 litres"
       ],
       "answer": 1,
-      "explanation": "Initially milk is 24 litres and water 16. Removing one quarter leaves 18 litres milk and 12 water. Adding 10 litres milk gives 28:12 = 7:3."
+      "explanation": "The first removal leaves 18 litres of milk and 12 of water. Adding milk restores 40 litres. The second removal removes one fifth of each component, leaving 12 × 4/5 = 9.6 litres of water."
     },
     "b2-arith-ama-exam02-q19": {
       "id": "b2-arith-ama-exam02-q19",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A student has average marks 68 after five tests. What must the student score on the sixth test to raise the six-test average to 72?",
+      "prompt": "A student averages 68 over five equally weighted tests. The three scores other than the highest and lowest average 70, and the highest exceeds the lowest by 40. What is the difference between the sixth-test score needed to bring the six-test average to 72 and the highest of the original five scores?",
       "options": [
-        "88",
-        "90",
-        "92",
-        "94"
+        "3",
+        "5",
+        "7",
+        "9"
       ],
       "answer": 2,
-      "explanation": "The required six-test total is 6 × 72 = 432; the existing total is 5 × 68 = 340. The sixth score must be 92."
+      "explanation": "The original five total 340; the three middle scores total 210, so the highest and lowest sum to 130. With difference 40, the highest is 85. The sixth score must be 6 × 72 − 340 = 92, which exceeds 85 by 7."
     },
     "b2-arith-ama-exam02-q20": {
       "id": "b2-arith-ama-exam02-q20",
       "qtype": "mcq",
       "topic": "AMA",
-      "prompt": "A 100-litre solution contains 40% acid. It is mixed with x litres of a 70% acid solution to obtain a 50% acid solution. What is x?",
+      "prompt": "A laboratory has 100 litres of 40% acid. It adds x litres of 70% acid, then adds 10 litres of water, producing a 50% acid solution. Find x.",
       "options": [
-        "60",
         "80",
-        "40",
-        "50"
+        "50",
+        "60",
+        "75"
       ],
       "answer": 3,
-      "explanation": "Equating acid volumes gives 40 + 0.70x = 0.50(100 + x). Hence 0.20x = 10 and x = 50 litres."
+      "explanation": "The final acid balance is 40 + 0.7x = 0.5(110 + x). Thus 0.2x = 15 and x = 75 litres."
     },
     "b2-arith-ama-exam02-q21": {
       "id": "b2-arith-ama-exam02-q21",
@@ -353,9 +353,9 @@
       "id": "b2-arith-ama-exam02-q22",
       "qtype": "sa",
       "topic": "AMA",
-      "prompt": "A vessel has 50 litres of a solution containing 20% salt. How many litres of pure water must evaporate to make the remaining solution 25% salt?",
-      "answerText": "10",
-      "explanation": "The 10 litres of salt remain. At 25% concentration the final volume is 10/0.25 = 40 litres, so 10 litres of water evaporate."
+      "prompt": "A 50-litre solution contains 20% salt. Five litres of the well-mixed solution are removed, and then pure water is evaporated until the salt concentration is 25%. How many litres of water evaporate?",
+      "answerText": "9",
+      "explanation": "After removal 9 litres of salt remain in 45 litres of solution. At 25% concentration the final volume is 36 litres, so 45 − 36 = 9 litres of water evaporate."
     },
     "b2-arith-ama-exam02-q23": {
       "id": "b2-arith-ama-exam02-q23",
@@ -369,17 +369,17 @@
       "id": "b2-arith-ama-exam02-q24",
       "qtype": "sa",
       "topic": "AMA",
-      "prompt": "A mixture contains 30 litres of juice and 20 litres of water. How many litres of the well-mixed mixture must be removed and replaced by water to reduce the juice proportion to 48%?",
+      "prompt": "A 50-litre drink contains 30 litres of juice and 20 litres of water. Ten litres are removed and replaced by water. After thorough mixing, how many litres of this new mixture must be removed and replaced by pure juice to make the final juice concentration 58.4%?",
       "answerText": "10",
-      "explanation": "The final 50 litres must contain 24 litres of juice. The 6-litre decrease is 60% of the amount removed, so 10 litres of mixture were replaced."
+      "explanation": "After the first replacement, 24 litres of juice remain in 50 litres. If x litres of this 48% mixture are replaced by juice, the final juice is 24 − 0.48x + x. Setting this equal to 0.584 × 50 = 29.2 gives 0.52x = 5.2, so x = 10 litres."
     },
     "b2-arith-ama-exam02-q25": {
       "id": "b2-arith-ama-exam02-q25",
       "qtype": "sa",
       "topic": "AMA",
-      "prompt": "The average of 15 consecutive integers is 40. What is the sum of the squares of the smallest and largest integers?",
-      "answerText": "3298",
-      "explanation": "The middle integer is 40, so the endpoints are 33 and 47. Their squares sum to 1089 + 2209 = 3298."
+      "prompt": "Five distinct positive integers average 20. The smallest is 14, the largest is 26, and the middle integer is 20. The second smallest and second largest are in the ratio 2:3. What is their product?",
+      "answerText": "384",
+      "explanation": "The total is 100. After removing 14, 20 and 26, the remaining two sum to 40. Their ratio 2:3 makes them 16 and 24, whose product is 384."
     }
   }
 }
