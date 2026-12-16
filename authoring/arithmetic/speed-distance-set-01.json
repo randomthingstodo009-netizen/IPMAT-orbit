@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-arith-tsd-exam-01",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Arithmetic",
+    "subtopic": "Time, Speed & Distance",
+    "exam": "IIM Indore level practice",
+    "title": "Time, Speed & Distance | Indore Practice 01",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 42 minutes",
+    "note": "Original practice inspired by IIM Indore arithmetic styles, not official questions. One shared 42-minute timer. MCQ: +4, -1; short answer: +4, no negative marking.",
+    "durationMin": 42,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Time, Speed & Distance: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 27,
+        "questionIds": [
+          "b2-arith-tsd-exam01-q01",
+          "b2-arith-tsd-exam01-q02",
+          "b2-arith-tsd-exam01-q03",
+          "b2-arith-tsd-exam01-q04",
+          "b2-arith-tsd-exam01-q05",
+          "b2-arith-tsd-exam01-q06",
+          "b2-arith-tsd-exam01-q07",
+          "b2-arith-tsd-exam01-q08",
+          "b2-arith-tsd-exam01-q09",
+          "b2-arith-tsd-exam01-q10",
+          "b2-arith-tsd-exam01-q11",
+          "b2-arith-tsd-exam01-q12",
+          "b2-arith-tsd-exam01-q13",
+          "b2-arith-tsd-exam01-q14",
+          "b2-arith-tsd-exam01-q15",
+          "b2-arith-tsd-exam01-q16",
+          "b2-arith-tsd-exam01-q17",
+          "b2-arith-tsd-exam01-q18",
+          "b2-arith-tsd-exam01-q19",
+          "b2-arith-tsd-exam01-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Time, Speed & Distance: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-arith-tsd-exam01-q21",
+          "b2-arith-tsd-exam01-q22",
+          "b2-arith-tsd-exam01-q23",
+          "b2-arith-tsd-exam01-q24",
+          "b2-arith-tsd-exam01-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-arith-tsd-exam01-q01": {
+      "id": "b2-arith-tsd-exam01-q01",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A train travelling at 54 km/h passes a stationary observer in 12 seconds. It then increases its speed by 20% and crosses a platform completely in 30 seconds at the new constant speed. What is the platform's length?",
+      "options": [
+        "360 m",
+        "540 m",
+        "180 m",
+        "270 m"
+      ],
+      "answer": 0,
+      "explanation": "The original speed is 15 m/s, so the train is 15 × 12 = 180 m long. The new speed is 18 m/s. It covers 18 × 30 = 540 m while crossing the platform, including its own length. The platform is 540 − 180 = 360 m."
+    },
+    "b2-arith-tsd-exam01-q02": {
+      "id": "b2-arith-tsd-exam01-q02",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Two towns are 180 km apart. A leaves the first town at 40 km/h. One hour later B leaves the second town towards A at 30 km/h. How far from A's starting town do they meet?",
+      "options": [
+        "100 km",
+        "120 km",
+        "140 km",
+        "80 km"
+      ],
+      "answer": 1,
+      "explanation": "A has covered 40 km before B starts. The remaining separation is 140 km and the closing speed is 70 km/h, so they meet two hours after B starts. A travels for three hours, covering 120 km."
+    },
+    "b2-arith-tsd-exam01-q03": {
+      "id": "b2-arith-tsd-exam01-q03",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A boat travels 48 km downstream and returns the same distance upstream in 10 hours. The stream flows at 2 km/h and the boat's speed in still water is constant. What is the still-water speed?",
+      "options": [
+        "14 km/h",
+        "8 km/h",
+        "10 km/h",
+        "12 km/h"
+      ],
+      "answer": 2,
+      "explanation": "Let the still-water speed be v > 2. Then 48/(v + 2) + 48/(v − 2) = 10. Simplifying gives 5v² − 48v − 20 = 0, whose roots are 10 and −0.4. Only v = 10 is physically valid."
+    },
+    "b2-arith-tsd-exam01-q04": {
+      "id": "b2-arith-tsd-exam01-q04",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A train passes a stationary person in 15 seconds. It overtakes a runner moving in the same direction at 9 km/h in 18 seconds. What is the train's speed?",
+      "options": [
+        "60 km/h",
+        "72 km/h",
+        "45 km/h",
+        "54 km/h"
+      ],
+      "answer": 3,
+      "explanation": "Write train speed as v m/s; the runner moves at 2.5 m/s. The train length satisfies 15v = 18(v − 2.5), giving v = 15 m/s = 54 km/h."
+    },
+    "b2-arith-tsd-exam01-q05": {
+      "id": "b2-arith-tsd-exam01-q05",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A car travels from P to Q at 30 km/h and returns by the same route at 45 km/h. It also stops at Q for one hour. If the entire outing takes six hours, what is the one-way distance?",
+      "options": [
+        "90 km",
+        "100 km",
+        "120 km",
+        "75 km"
+      ],
+      "answer": 0,
+      "explanation": "The driving time is five hours. If the one-way distance is d km, d/30 + d/45 = 5, so d/18 = 5 and d = 90 km."
+    },
+    "b2-arith-tsd-exam01-q06": {
+      "id": "b2-arith-tsd-exam01-q06",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "At 9:00 a cyclist leaves a station at 12 km/h. At 9:30 a second cyclist leaves the same station in the same direction at 18 km/h. The second cyclist turns around immediately upon catching the first and returns at 18 km/h. At what time does the second cyclist reach the station?",
+      "options": [
+        "11:15",
+        "11:30",
+        "12:00",
+        "11:00"
+      ],
+      "answer": 1,
+      "explanation": "At 9:30 the first cyclist is 6 km ahead. The relative speed is 6 km/h, so the catch occurs at 10:30, 18 km from the station. The return takes one hour, so the second cyclist returns at 11:30."
+    },
+    "b2-arith-tsd-exam01-q07": {
+      "id": "b2-arith-tsd-exam01-q07",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Two runners start together at the same point on a circular track of length 400 m and run in opposite directions at 6 m/s and 4 m/s. Excluding the starting instant, how many times do they meet strictly before five minutes have elapsed?",
+      "options": [
+        "9",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "The relative speed is 10 m/s, so meetings occur every 400/10 = 40 seconds. Strictly before 300 seconds they meet at 40, 80, 120, 160, 200, 240 and 280 seconds: seven times."
+    },
+    "b2-arith-tsd-exam01-q08": {
+      "id": "b2-arith-tsd-exam01-q08",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Two trains moving in opposite directions pass a stationary observer in 8 seconds and 12 seconds, respectively. They take 10 seconds to cross each other completely. What is the ratio of their lengths, first to second?",
+      "options": [
+        "3:2",
+        "3:4",
+        "1:2",
+        "2:3"
+      ],
+      "answer": 3,
+      "explanation": "Let the lengths be x and y metres. Their speeds are x/8 and y/12 m/s. Opposite crossing gives x + y = 10(x/8 + y/12). Rearranging gives x/4 = y/6, so x:y = 2:3."
+    },
+    "b2-arith-tsd-exam01-q09": {
+      "id": "b2-arith-tsd-exam01-q09",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A vehicle uses speeds 8 km/h and 12 km/h. On route A it spends half the time at each speed; on route B it covers half the distance at each speed. What is the average speed on route A minus that on route B?",
+      "options": [
+        "0.4 km/h",
+        "0.8 km/h",
+        "1 km/h",
+        "0.2 km/h"
+      ],
+      "answer": 0,
+      "explanation": "For equal times the average is (8 + 12)/2 = 10 km/h. For equal distances it is 2 × 8 × 12/(8 + 12) = 9.6 km/h. The difference is 0.4 km/h."
+    },
+    "b2-arith-tsd-exam01-q10": {
+      "id": "b2-arith-tsd-exam01-q10",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A vehicle covers one third of a journey at 50 km/h and the remaining two thirds at 75 km/h. What is its average speed for the whole journey?",
+      "options": [
+        "60 km/h",
+        "450/7 km/h",
+        "65 km/h",
+        "200/3 km/h"
+      ],
+      "answer": 1,
+      "explanation": "For total distance D, total time is D[(1/3)/50 + (2/3)/75] = 7D/450 hours. Average speed is D/(7D/450) = 450/7 km/h."
+    },
+    "b2-arith-tsd-exam01-q11": {
+      "id": "b2-arith-tsd-exam01-q11",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "An aircraft flies 120 km with a 20 km/h tailwind and returns the same distance against it. Its airspeed is 100 km/h. It also waits on the ground for 30 minutes between flights. What is the average speed for the entire outing, including the wait?",
+      "options": [
+        "96 km/h",
+        "72 km/h",
+        "80 km/h",
+        "90 km/h"
+      ],
+      "answer": 2,
+      "explanation": "Ground speeds are 120 and 80 km/h. Flight times are 1 and 1.5 hours; with the half-hour wait the total is 3 hours. The distance is 240 km, so the outing average is 80 km/h."
+    },
+    "b2-arith-tsd-exam01-q12": {
+      "id": "b2-arith-tsd-exam01-q12",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A boat's downstream and upstream speeds are in the ratio 3:2 when the stream flows at 3 km/h. The boat's still-water speed is then increased by 20%, with the stream unchanged. By how many hours does the time needed to travel 90 km upstream decrease?",
+      "options": [
+        "2",
+        "2.5",
+        "1",
+        "1.5"
+      ],
+      "answer": 3,
+      "explanation": "If still-water speed is v, (v + 3)/(v − 3) = 3/2 gives v = 15 km/h. The original upstream speed is 12; after the increase it is 18 − 3 = 15. The decrease in time is 90/12 − 90/15 = 1.5 hours."
+    },
+    "b2-arith-tsd-exam01-q13": {
+      "id": "b2-arith-tsd-exam01-q13",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Two commuters leave together at 8:00 for the same destination. One travels at 40 km/h and arrives 15 minutes after the scheduled time; the other travels at 60 km/h and arrives 15 minutes before it. What is the scheduled arrival time?",
+      "options": [
+        "9:15",
+        "9:30",
+        "9:45",
+        "9:00"
+      ],
+      "answer": 0,
+      "explanation": "Their travel times differ by half an hour. If distance is d, d/40 − d/60 = 0.5, so d = 60 km. The faster commuter arrives at 9:00, which is 15 minutes early; the scheduled time is 9:15."
+    },
+    "b2-arith-tsd-exam01-q14": {
+      "id": "b2-arith-tsd-exam01-q14",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Two runners start together on a circular track and maintain constant speeds. In the same direction, the faster gains one lap on the slower every 80 seconds. In opposite directions, they meet every 16 seconds. If the faster runs at 6 m/s, what is the slower runner's speed?",
+      "options": [
+        "3 m/s",
+        "4 m/s",
+        "5 m/s",
+        "6 m/s"
+      ],
+      "answer": 1,
+      "explanation": "If track length is L and speeds are u > v, then u − v = L/80 and u + v = L/16 = 5L/80. Hence (u + v)/(u − v) = 5, giving u:v = 3:2. With u = 6, v = 4 m/s."
+    },
+    "b2-arith-tsd-exam01-q15": {
+      "id": "b2-arith-tsd-exam01-q15",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A thief is 300 m ahead of a police cyclist at a certain instant and moves at 54 km/h. The police cyclist starts 10 seconds later at 72 km/h in the same direction. How far does the police cyclist travel from the start before catching the thief?",
+      "options": [
+        "1,200 m",
+        "1,500 m",
+        "1,800 m",
+        "2,100 m"
+      ],
+      "answer": 2,
+      "explanation": "The thief moves at 15 m/s and the cyclist at 20 m/s. During the delay the gap grows to 300 + 15 × 10 = 450 m. At a relative speed of 5 m/s the chase lasts 90 seconds. The cyclist travels 20 × 90 = 1,800 m."
+    },
+    "b2-arith-tsd-exam01-q16": {
+      "id": "b2-arith-tsd-exam01-q16",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A courier rides at 24 km/h along a 36 km route and stops for 10 minutes after each 12 km, except at the destination. What is the average speed for the entire journey including the stops?",
+      "options": [
+        "20 km/h",
+        "18 km/h",
+        "19 km/h",
+        "216/11 km/h"
+      ],
+      "answer": 3,
+      "explanation": "Riding takes 36/24 = 3/2 hours. There are exactly two stops, totalling 1/3 hour. Total time is 11/6 hours, so average speed is 36 ÷ (11/6) = 216/11 km/h."
+    },
+    "b2-arith-tsd-exam01-q17": {
+      "id": "b2-arith-tsd-exam01-q17",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A bus and a taxi travel the same 90 km route at constant speeds in the ratio 3:4. The bus leaves 30 minutes before the taxi but arrives 15 minutes after it. What is the taxi's speed?",
+      "options": [
+        "40 km/h",
+        "48 km/h",
+        "30 km/h",
+        "36 km/h"
+      ],
+      "answer": 0,
+      "explanation": "The bus takes 45 minutes longer. If the speeds are 3v and 4v km/h, 90/(3v) − 90/(4v) = 3/4. Thus 7.5/v = 0.75, v = 10 and the taxi's speed is 40 km/h."
+    },
+    "b2-arith-tsd-exam01-q18": {
+      "id": "b2-arith-tsd-exam01-q18",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A route has three equal-length segments. They are travelled at 30, 45 and 60 km/h, respectively. A 10-minute stop is also taken. If the whole journey lasts 1 hour 15 minutes, what is the length of each segment?",
+      "options": [
+        "12 km",
+        "15 km",
+        "18 km",
+        "10 km"
+      ],
+      "answer": 1,
+      "explanation": "The driving time is 65 minutes = 13/12 hours. For segment length d, time is d(1/30 + 1/45 + 1/60) = 13d/180 hours. Thus 13d/180 = 13/12 and d = 15 km."
+    },
+    "b2-arith-tsd-exam01-q19": {
+      "id": "b2-arith-tsd-exam01-q19",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A raft drifts downstream from a point at 2 km/h. A boat starts from the same point at the same instant, travels upstream for one hour, then immediately turns and chases the raft. The boat's still-water speed is 12 km/h. How far downstream of the starting point does it catch the raft?",
+      "options": [
+        "8 km",
+        "2 km",
+        "4 km",
+        "6 km"
+      ],
+      "answer": 2,
+      "explanation": "After one hour the boat is 10 km upstream and the raft is 2 km downstream, a gap of 12 km. Once the boat turns, its downstream speed is 14 km/h and the raft's is 2 km/h. The catch takes one more hour. The raft has then drifted 2 × 2 = 4 km downstream."
+    },
+    "b2-arith-tsd-exam01-q20": {
+      "id": "b2-arith-tsd-exam01-q20",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A person walks along a 60 m moving walkway at a constant speed relative to the walkway. The journey takes 24 seconds in the direction of motion and 120 seconds against it. How long would the walkway carry the person 60 m if the person stood still?",
+      "options": [
+        "72 seconds",
+        "120 seconds",
+        "40 seconds",
+        "60 seconds"
+      ],
+      "answer": 3,
+      "explanation": "The ground speeds in the two directions are 60/24 = 2.5 m/s and 60/120 = 0.5 m/s. The walkway speed is half their difference, 1 m/s. Standing still, the person takes 60/1 = 60 seconds."
+    },
+    "b2-arith-tsd-exam01-q21": {
+      "id": "b2-arith-tsd-exam01-q21",
+      "qtype": "sa",
+      "topic": "Time, Speed & Distance",
+      "prompt": "In a 400 m race A finishes when B has run 360 m. In another 400 m race B finishes when C has run 360 m. Assuming each runner has the same constant speed in both races, by how many metres does A beat C over 400 m?",
+      "answerText": "76",
+      "explanation": "The speed ratios are B/A = 360/400 = 9/10 and C/B = 9/10. Thus C/A = 81/100. When A runs 400 m, C runs 324 m, so the lead is 76 m."
+    },
+    "b2-arith-tsd-exam01-q22": {
+      "id": "b2-arith-tsd-exam01-q22",
+      "qtype": "sa",
+      "topic": "Time, Speed & Distance",
+      "prompt": "Two runners start together at the start line of a 500 m circular track and run in the same direction at constant speeds of 5 m/s and 3 m/s. After how many seconds do they first return to the start line together? Meetings away from the start line do not count.",
+      "answerText": "500",
+      "explanation": "The faster runner returns to the start line every 500/5 = 100 seconds. The slower returns every 500/3 seconds. The least positive common time is 500 seconds: five laps for the faster runner and three for the slower."
+    },
+    "b2-arith-tsd-exam01-q23": {
+      "id": "b2-arith-tsd-exam01-q23",
+      "qtype": "sa",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A traveller covers 60% of a one-way distance at 30 km/h and the rest at 45 km/h. The return journey over the same distance is at 60 km/h. If the total moving time is 4 hours 6 minutes, what is the one-way distance in kilometres?",
+      "answerText": "90",
+      "explanation": "For distance D, outbound time is D[(3/5)/30 + (2/5)/45] = 13D/450 hours. Return time is D/60. Their sum is 41D/900 hours. Since 4 hours 6 minutes is 41/10 hours, D = 90 km."
+    },
+    "b2-arith-tsd-exam01-q24": {
+      "id": "b2-arith-tsd-exam01-q24",
+      "qtype": "sa",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A courier makes three identical round trips. Each trip is 9 km out at 9 km/h and 9 km back at 18 km/h, with a 20-minute wait at the far end before returning. There are no other stops. How many minutes do all three round trips take?",
+      "answerText": "330",
+      "explanation": "Each trip takes 9/9 + 9/18 + 1/3 = 11/6 hours. Three trips take 11/2 hours, or 330 minutes."
+    },
+    "b2-arith-tsd-exam01-q25": {
+      "id": "b2-arith-tsd-exam01-q25",
+      "qtype": "sa",
+      "topic": "Time, Speed & Distance",
+      "prompt": "A and B drive from the same origin to the same destination. A starts first at 60 km/h and stops for 15 minutes. B starts 45 minutes after A and drives at 80 km/h without stopping. They arrive together. What is the distance between the towns in kilometres?",
+      "answerText": "120",
+      "explanation": "If the distance is d km, A's elapsed time is d/60 + 1/4 hours. B's arrival relative to A's start is 3/4 + d/80. Equating gives d/240 = 1/2, so d = 120 km."
+    }
+  }
+}
