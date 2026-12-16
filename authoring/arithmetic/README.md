@@ -41,7 +41,14 @@ preview is not one of these 25-question sets.
   checked. `check_profit_loss_set_02.py` independently checks exact answers;
   `test_profit_loss_set_02.cjs` exercises a mocked UI sitting. A real signed-in
   production sitting has not been tested.
-- **Remaining:** 10 sets have not been authored or published. The user subsequently
+- **Published:** `interest-set-01.py` produces `interest-set-01.json`, with
+  20 MCQs and 5 SA. Catalog ID `b2-arith-interest-exam-01`, B2 asset
+  `site-assets/sha256-bb0fa7c94e38cdb70361f26f47924e14b2228e3c34edbf9ff120fe42c38d28c2.json`.
+  `check_interest_set_01.py` independently tests exact calculations and keys;
+  `test_interest_set_01.cjs` probes a mocked sitting. The public proxy SHA,
+  metadata, section counts and anonymous catalog discovery match. A real
+  signed-in production sitting has not been tested.
+- **Remaining:** 9 sets have not been authored or published. The user subsequently
   requested **20 MCQs and 5 short-answer questions per future 25-question set**.
   Keep the already-published first set unchanged (15 MCQs and 10 SA). Do not
   treat the existing bundled sets or the prior 10-question preview as fulfilling
