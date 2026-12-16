@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-arith-ratio-exam-02",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Arithmetic",
+    "subtopic": "Ratio, Proportion & Partnership",
+    "exam": "IIM Indore level practice",
+    "title": "Ratio, Proportion & Partnership | Indore Practice 02",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 42 minutes",
+    "note": "Original practice inspired by IIM Indore arithmetic styles, not official questions. One shared 42-minute timer. MCQ: +4, -1; short answer: +4, no negative marking.",
+    "durationMin": 42,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Ratio & partnership: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 27,
+        "questionIds": [
+          "b2-arith-rpp-exam02-q01",
+          "b2-arith-rpp-exam02-q02",
+          "b2-arith-rpp-exam02-q03",
+          "b2-arith-rpp-exam02-q04",
+          "b2-arith-rpp-exam02-q05",
+          "b2-arith-rpp-exam02-q06",
+          "b2-arith-rpp-exam02-q07",
+          "b2-arith-rpp-exam02-q08",
+          "b2-arith-rpp-exam02-q09",
+          "b2-arith-rpp-exam02-q10",
+          "b2-arith-rpp-exam02-q11",
+          "b2-arith-rpp-exam02-q12",
+          "b2-arith-rpp-exam02-q13",
+          "b2-arith-rpp-exam02-q14",
+          "b2-arith-rpp-exam02-q15",
+          "b2-arith-rpp-exam02-q16",
+          "b2-arith-rpp-exam02-q17",
+          "b2-arith-rpp-exam02-q18",
+          "b2-arith-rpp-exam02-q19",
+          "b2-arith-rpp-exam02-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Ratio & partnership: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-arith-rpp-exam02-q21",
+          "b2-arith-rpp-exam02-q22",
+          "b2-arith-rpp-exam02-q23",
+          "b2-arith-rpp-exam02-q24",
+          "b2-arith-rpp-exam02-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-arith-rpp-exam02-q01": {
+      "id": "b2-arith-rpp-exam02-q01",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A invests ₹40,000 for a year. B invests ₹60,000 for the first four months and ₹30,000 for the remaining eight. C invests ₹20,000 for the last six months. A first receives 10% of a ₹45,000 annual profit for management; the balance is divided by capital-months. What is A's total share?",
+      "options": [
+        "₹22,500",
+        "₹24,000",
+        "₹18,000",
+        "₹20,250"
+      ],
+      "answer": 0,
+      "explanation": "Capital-months are 480000:480000:120000 = 4:4:1. A first receives ₹4,500; A's share of the remaining ₹40,500 is 4/9 × 40500 = ₹18,000. Total ₹22,500."
+    },
+    "b2-arith-rpp-exam02-q02": {
+      "id": "b2-arith-rpp-exam02-q02",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "Three siblings initially hold money in the ratio 4:5:6. B gives ₹30 to A, then C gives ₹20 to B. A and B now have equal amounts. How much does C now have?",
+      "options": [
+        "₹200",
+        "₹220",
+        "₹240",
+        "₹180"
+      ],
+      "answer": 1,
+      "explanation": "With initial amounts 4k, 5k and 6k, equality gives 4k + 30 = 5k − 10, so k = 40. C has 6 × 40 − 20 = ₹220."
+    },
+    "b2-arith-rpp-exam02-q03": {
+      "id": "b2-arith-rpp-exam02-q03",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "The price of A is 25% above that of B. A buyer spends equal amounts on A and B, then A's price rises by 20% and B's falls by 20%. Without changing quantities, by what percentage does the total bill change?",
+      "options": [
+        "4% increase",
+        "5% decrease",
+        "0%",
+        "2% increase"
+      ],
+      "answer": 2,
+      "explanation": "The initial expenditure on each item is equal. The two expenditures change by +20% and −20%, so their equal-weighted net change is 0%. The relative prices determine quantities, but do not alter this conclusion."
+    },
+    "b2-arith-rpp-exam02-q04": {
+      "id": "b2-arith-rpp-exam02-q04",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A father and daughter currently have ages in the ratio 7:2. Six years ago their ages were in the ratio 5:1. What will the ratio of their ages be four years from now?",
+      "options": [
+        "7:3",
+        "4:1",
+        "5:2",
+        "3:1"
+      ],
+      "answer": 3,
+      "explanation": "Let the present ages be 7k and 2k. Six years ago, 7k − 6 = 5(2k − 6), so k = 8. Their present ages are 56 and 16, and in four years their ages will be 60 and 20, giving 3:1."
+    },
+    "b2-arith-rpp-exam02-q05": {
+      "id": "b2-arith-rpp-exam02-q05",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "Three printers P, Q and R have output rates in the ratio 2:3:5. P and Q work for four hours, then Q and R work for two hours. The total output is 720 pages. How many pages did R print?",
+      "options": [
+        "200",
+        "240",
+        "300",
+        "180"
+      ],
+      "answer": 0,
+      "explanation": "If one rate unit is k pages/hour, output is 4(2 + 3)k + 2(3 + 5)k = 36k = 720, so k = 20. R works two hours at 5k per hour and prints 200 pages."
+    },
+    "b2-arith-rpp-exam02-q06": {
+      "id": "b2-arith-rpp-exam02-q06",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A company divides a bonus among A, B and C in the ratio of their individual sales. A's sales are 20% higher than B's, and C's are 25% lower than A's. If C receives ₹9,000, what is the total bonus?",
+      "options": [
+        "₹30,000",
+        "₹31,000",
+        "₹27,000",
+        "₹28,000"
+      ],
+      "answer": 1,
+      "explanation": "Taking B's sales as 10 units gives A = 12 and C = 9. The bonus ratio is 12:10:9. Nine units equal ₹9,000; all 31 units total ₹31,000."
+    },
+    "b2-arith-rpp-exam02-q07": {
+      "id": "b2-arith-rpp-exam02-q07",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A sum is split among A, B and C in the ratio 2:3:5. A saves half, B saves one third, and C saves one fifth of their respective shares. Their combined spending is ₹3,500. How much was the original sum?",
+      "options": [
+        "₹4,000",
+        "₹4,500",
+        "₹5,000",
+        "₹6,000"
+      ],
+      "answer": 2,
+      "explanation": "If shares are 2k, 3k and 5k, savings are k each, so spending is 7k. Thus k = 500 and the initial sum 10k = ₹5,000."
+    },
+    "b2-arith-rpp-exam02-q08": {
+      "id": "b2-arith-rpp-exam02-q08",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A and B invest for 12 months. A begins with ₹60,000 but withdraws one third after four months. B invests a constant amount and receives 3/7 of their profit, divided by capital-months. What is B's constant investment?",
+      "options": [
+        "₹40,000",
+        "₹45,000",
+        "₹30,000",
+        "₹35,000"
+      ],
+      "answer": 3,
+      "explanation": "A contributes 60000 × 4 + 40000 × 8 = 560000 capital-months. Since B:A = 3:4, B contributes 420000 capital-months, corresponding to ₹35,000 for 12 months."
+    },
+    "b2-arith-rpp-exam02-q09": {
+      "id": "b2-arith-rpp-exam02-q09",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "An alloy contains copper and zinc in the ratio 7:3 by mass. Eight kg of the alloy are removed, then 6 kg of zinc added; the final copper-to-zinc ratio is 7:5. What was the original mass?",
+      "options": [
+        "38 kg",
+        "42 kg",
+        "30 kg",
+        "36 kg"
+      ],
+      "answer": 0,
+      "explanation": "After removing well-mixed alloy, write the remaining masses as 7k and 3k. The condition 5(7k) = 7(3k + 6) gives k = 3. The remaining alloy weighed 30 kg; originally it weighed 38 kg."
+    },
+    "b2-arith-rpp-exam02-q10": {
+      "id": "b2-arith-rpp-exam02-q10",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A map uses a scale of 1:50,000. A rectangular park measures 4 cm by 2.5 cm on the map. If a path covers 10% of the real park's area, how many hectares does the path cover? Use 1 hectare = 10,000 square metres.",
+      "options": [
+        "5",
+        "25",
+        "2",
+        "2.5"
+      ],
+      "answer": 1,
+      "explanation": "The dimensions are 2000 m and 1250 m. The real area is 2,500,000 m² = 250 hectares. Ten percent is 25 hectares."
+    },
+    "b2-arith-rpp-exam02-q11": {
+      "id": "b2-arith-rpp-exam02-q11",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A and B start a business with capitals in the ratio 3:4. After six months A doubles the capital while B reduces it by one quarter. At year-end their profit is shared by capital-months. What is A:B in profit?",
+      "options": [
+        "3:2",
+        "1:1",
+        "9:7",
+        "7:6"
+      ],
+      "answer": 2,
+      "explanation": "Take the initial capitals as 3k and 4k. A contributes 3k × 6 + 6k × 6 = 54k-months; B contributes 4k × 6 + 3k × 6 = 42k-months. The ratio is 9:7."
+    },
+    "b2-arith-rpp-exam02-q12": {
+      "id": "b2-arith-rpp-exam02-q12",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A number is divided into three positive parts inversely proportional to 2, 3 and 6. If the largest part exceeds the smallest by 80, what is the number?",
+      "options": [
+        "260",
+        "200",
+        "220",
+        "240"
+      ],
+      "answer": 3,
+      "explanation": "The parts are proportional to 1/2:1/3:1/6 = 3:2:1. Their difference is 2 units = 80, so the total is 6 units = 240."
+    },
+    "b2-arith-rpp-exam02-q13": {
+      "id": "b2-arith-rpp-exam02-q13",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A team plays 22 matches. Its numbers of wins and draws are in the ratio 3:2; the rest are losses. A win earns 3 points, a draw 1 point, and a loss none. If the team earns 44 points, what fraction of its matches are losses?",
+      "options": [
+        "1/11",
+        "1/9",
+        "2/11",
+        "3/11"
+      ],
+      "answer": 0,
+      "explanation": "Write wins and draws as 3k and 2k. The points total is 3(3k) + 2k = 11k = 44, so k = 4. The team wins 12 and draws 8, leaving 2 losses out of 22, or 1/11."
+    },
+    "b2-arith-rpp-exam02-q14": {
+      "id": "b2-arith-rpp-exam02-q14",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A can complete a task in 12 days and B in 18 days. They work together for three days and then A works alone to finish it. If ₹8,100 is paid in proportion to work done, what is B's share?",
+      "options": [
+        "₹900",
+        "₹1,350",
+        "₹1,800",
+        "₹2,700"
+      ],
+      "answer": 1,
+      "explanation": "B works three days at 1/18 of the task per day, doing 1/6 of the whole. The payment in proportion to work gives B 8100/6 = ₹1,350."
+    },
+    "b2-arith-rpp-exam02-q15": {
+      "id": "b2-arith-rpp-exam02-q15",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "Two trains travel equal distances. Their speeds are in the ratio 5:6. The faster train waits 20 minutes en route but still finishes 10 minutes earlier. How many minutes does the slower train take?",
+      "options": [
+        "150",
+        "165",
+        "180",
+        "210"
+      ],
+      "answer": 2,
+      "explanation": "Moving times are in ratio 6:5. The slower moving time exceeds the faster moving time by 20 + 10 = 30 minutes, so one ratio unit is 30 minutes. The slower train takes 6 × 30 = 180 minutes."
+    },
+    "b2-arith-rpp-exam02-q16": {
+      "id": "b2-arith-rpp-exam02-q16",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A box has ₹1, ₹2 and ₹5 coins in the ratio 5:4:3 by number. The value of the ₹5 coins exceeds the value of the ₹1 coins by ₹100. How many coins are in the box?",
+      "options": [
+        "144",
+        "100",
+        "110",
+        "120"
+      ],
+      "answer": 3,
+      "explanation": "Let the counts be 5k, 4k and 3k. The values differ by 15k − 5k = 10k = 100, so k = 10. The total number is 12k = 120."
+    },
+    "b2-arith-rpp-exam02-q17": {
+      "id": "b2-arith-rpp-exam02-q17",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "For positive x and y, x:y = 1:4. Their arithmetic mean exceeds their geometric mean by 3. What is x + y?",
+      "options": [
+        "30",
+        "40",
+        "15",
+        "20"
+      ],
+      "answer": 0,
+      "explanation": "Set x = k and y = 4k. Their arithmetic mean is 5k/2 and geometric mean is 2k. Thus k/2 = 3, so k = 6 and x + y = 30."
+    },
+    "b2-arith-rpp-exam02-q18": {
+      "id": "b2-arith-rpp-exam02-q18",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "The monthly salaries of A and B are in the ratio 5:4, and their monthly expenses are in the ratio 7:5. Each saves ₹6,000 a month. What is A's salary?",
+      "options": [
+        "₹36,000",
+        "₹20,000",
+        "₹24,000",
+        "₹30,000"
+      ],
+      "answer": 1,
+      "explanation": "Let salaries be 5k, 4k and expenses 7h, 5h. Subtracting the equal-saving equations gives k = 2h. Then 4k − 5h = 3h = 6000, so h = 2000 and A earns 5k = ₹20,000."
+    },
+    "b2-arith-rpp-exam02-q19": {
+      "id": "b2-arith-rpp-exam02-q19",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "Three numbers have ratio 2:3:4. If their product is 81,000, what is the greatest number?",
+      "options": [
+        "40",
+        "50",
+        "60",
+        "80"
+      ],
+      "answer": 2,
+      "explanation": "The numbers are 2k, 3k and 4k, so their product is 24k³ = 81000. Thus k³ = 3375 and k = 15. The greatest is 4k = 60."
+    },
+    "b2-arith-rpp-exam02-q20": {
+      "id": "b2-arith-rpp-exam02-q20",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A, B and C share ₹15,000. The ratio of A's share to B's is 4:5, while B's share to C's is 10:7. After A transfers ₹500 to C, what is the ratio of A's share to C's?",
+      "options": [
+        "7:8",
+        "8:9",
+        "41:49",
+        "43:47"
+      ],
+      "answer": 3,
+      "explanation": "The initial ratio is 8:10:7, totalling 25 units; each unit is ₹600. A begins with ₹4,800 and C ₹4,200. After the transfer they have ₹4,300 and ₹4,700, a ratio 43:47."
+    },
+    "b2-arith-rpp-exam02-q21": {
+      "id": "b2-arith-rpp-exam02-q21",
+      "qtype": "sa",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A invests ₹30,000 for a full year. B joins after some whole number of months, invests ₹40,000, and stays until the end of the year. If B receives 40% of the profit under capital-month sharing, how many months after A did B join?",
+      "answerText": "6",
+      "explanation": "A contributes 30,000 × 12 = 360,000 capital-months. B's 40% share means B:A = 2:3, so B contributes 240,000 capital-months. At ₹40,000, B invests for six months and joins six months after A."
+    },
+    "b2-arith-rpp-exam02-q22": {
+      "id": "b2-arith-rpp-exam02-q22",
+      "qtype": "sa",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "Three positive quantities are in the ratio 4:7:9. If 20 is added to each, the largest is twice the smallest. Find their original total.",
+      "answerText": "400",
+      "explanation": "Write the quantities as 4k, 7k and 9k. The condition 9k + 20 = 2(4k + 20) gives k = 20. Their total is 20k = 400."
+    },
+    "b2-arith-rpp-exam02-q23": {
+      "id": "b2-arith-rpp-exam02-q23",
+      "qtype": "sa",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A and B complete a contract. A works 12 days and B works 15 days, and their hourly efficiencies are in the ratio 5:4. A works 8 hours a day; B works 6 hours a day. A total of ₹28,000 is divided in proportion to work. Find A's share in rupees.",
+      "answerText": "16000",
+      "explanation": "Their work contributions are 12 × 8 × 5 : 15 × 6 × 4 = 480:360 = 4:3. Thus A receives 4/7 of ₹28,000, or ₹16,000."
+    },
+    "b2-arith-rpp-exam02-q24": {
+      "id": "b2-arith-rpp-exam02-q24",
+      "qtype": "sa",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A sum is divided between A and B. After A spends 25% and B spends 40% of their shares, their remaining amounts are equal. The original total was ₹18,000. What was B's original share in rupees?",
+      "answerText": "10000",
+      "explanation": "Let original shares be A and B. Equality gives 0.75A = 0.60B, so A:B = 4:5. B's share is 5/9 × 18000 = ₹10,000."
+    },
+    "b2-arith-rpp-exam02-q25": {
+      "id": "b2-arith-rpp-exam02-q25",
+      "qtype": "sa",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "Two positive integers are in the ratio 4:9. Their sum is greater than 100 and less than 150, and their greatest common divisor is a perfect square. Find the larger integer.",
+      "answerText": "81",
+      "explanation": "Write the integers as 4k and 9k. Their gcd is k, since 4 and 9 are coprime. The sum condition gives 100 < 13k < 150, so k is 8, 9, 10 or 11. Only 9 is a perfect square; the larger integer is 9 × 9 = 81."
+    }
+  }
+}
