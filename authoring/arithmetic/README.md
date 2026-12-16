@@ -1,4 +1,4 @@
-# Arithmetic practice authoring — work in progress
+# Arithmetic practice authoring
 
 Request: two **new** 25-question SA/MCQ sets per existing Arithmetic topic,
 IIM Indore level, following analysis of previous Indore papers. Seven topic
@@ -88,14 +88,24 @@ preview is not one of these 25-question sets.
   with 20 MCQs and 5 SA, ID `b2-arith-work-exam-02`, B2 asset
   `site-assets/sha256-29be17040f53e9f779db36f7b3d9e25f523b9078bfdb9336e2cf0a593ddb3fdf.json`.
   Exact-arithmetic checker, mocked UI, proxy SHA and anonymous discovery passed.
-- **Remaining:** 2 sets have not been published. AMA 02 is a preliminary draft,
-  numerically checked but not UI-tested or published; it needs difficulty and
-  similarity review and strengthening before release. Ratio 02
-  has not yet been authored. The user subsequently
-  requested **20 MCQs and 5 short-answer questions per future 25-question set**.
-  Keep the already-published first set unchanged (15 MCQs and 10 SA). Do not
-  treat the existing bundled sets or the prior 10-question preview as fulfilling
-  the remaining requested sets.
+- **Published:** `averages-mixtures-set-02.py` produces the second AMA set,
+  with 20 MCQs and 5 SA, ID `b2-arith-ama-exam-02`, B2 asset
+  `site-assets/sha256-d7f346d3341f0f9fcf199d017b3467765c58eaf811443b567b8942a0481b330d.json`.
+  Its exact-arithmetic checker and mocked UI sitting passed; proxy SHA,
+  metadata, counts and anonymous catalog discovery match.
+- **Published:** `ratio-partnership-set-02.py` produces the second Ratio,
+  Proportion & Partnership set, with 20 MCQs and 5 SA, ID
+  `b2-arith-ratio-exam-02`, B2 asset
+  `site-assets/sha256-bc5c4d1eac16709748252cf3039d886008592839246c5ee70de490f25485dac2.json`.
+  Its exact-arithmetic checker and mocked UI sitting passed; proxy SHA,
+  metadata, counts and anonymous catalog discovery match.
+- **Complete:** all 14 requested full sets (350 questions) are published and
+  anonymously discoverable, two per shelf. The prior 10-question preview is
+  separate. Percentages 01 remains unchanged at 15 MCQs and 10 SA; each of
+  the other 13 sets has 20 MCQs and 5 SA. All 14 numerical checker scripts
+  and all 13 dedicated mocked UI tests passed on the final content. Percentages
+  01 was separately exercised with the local mocked-B2 sitting probe. A real
+  signed-in production sitting has not been tested.
 - Never copy actual past-paper questions or claim this practice set is an
   official paper. Verify questions independently, avoid near-duplicates both
   within the set and against other new sets, then publish via `site-publish`
