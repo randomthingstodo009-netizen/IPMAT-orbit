@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-arith-ratio-exam-01",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Arithmetic",
+    "subtopic": "Ratio, Proportion & Partnership",
+    "exam": "IIM Indore level practice",
+    "title": "Ratio, Proportion & Partnership | Indore Practice 01",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 42 minutes",
+    "note": "Original practice inspired by IIM Indore arithmetic styles, not official questions. One shared 42-minute timer. MCQ: +4, -1; short answer: +4, no negative marking.",
+    "durationMin": 42,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Ratio & partnership: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 27,
+        "questionIds": [
+          "b2-arith-rpp-exam01-q01",
+          "b2-arith-rpp-exam01-q02",
+          "b2-arith-rpp-exam01-q03",
+          "b2-arith-rpp-exam01-q04",
+          "b2-arith-rpp-exam01-q05",
+          "b2-arith-rpp-exam01-q06",
+          "b2-arith-rpp-exam01-q07",
+          "b2-arith-rpp-exam01-q08",
+          "b2-arith-rpp-exam01-q09",
+          "b2-arith-rpp-exam01-q10",
+          "b2-arith-rpp-exam01-q11",
+          "b2-arith-rpp-exam01-q12",
+          "b2-arith-rpp-exam01-q13",
+          "b2-arith-rpp-exam01-q14",
+          "b2-arith-rpp-exam01-q15",
+          "b2-arith-rpp-exam01-q16",
+          "b2-arith-rpp-exam01-q17",
+          "b2-arith-rpp-exam01-q18",
+          "b2-arith-rpp-exam01-q19",
+          "b2-arith-rpp-exam01-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Ratio & partnership: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-arith-rpp-exam01-q21",
+          "b2-arith-rpp-exam01-q22",
+          "b2-arith-rpp-exam01-q23",
+          "b2-arith-rpp-exam01-q24",
+          "b2-arith-rpp-exam01-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-arith-rpp-exam01-q01": {
+      "id": "b2-arith-rpp-exam01-q01",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A:B = 3:4 and B:C = 6:5. Their combined amount is ₹1,240. If C gives ₹40 to B, what amount does C then have?",
+      "options": [
+        "₹360",
+        "₹400",
+        "₹440",
+        "₹320"
+      ],
+      "answer": 0,
+      "explanation": "Using a common value for B gives A:B:C = 9:12:10. One unit is 1240/31 = ₹40, so C initially has ₹400 and has ₹360 after giving ₹40 away."
+    },
+    "b2-arith-rpp-exam01-q02": {
+      "id": "b2-arith-rpp-exam01-q02",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A invests ₹30,000 in a business for 12 months. B joins later and invests ₹45,000 for the final 8 months. They divide the ₹24,000 net profit in proportion to capital multiplied by time. What is B's share?",
+      "options": [
+        "₹10,000",
+        "₹12,000",
+        "₹14,400",
+        "₹8,000"
+      ],
+      "answer": 1,
+      "explanation": "A's capital-months are 30000 × 12 = 360000. B's are 45000 × 8 = 360000. Their shares are equal, so B receives ₹12,000."
+    },
+    "b2-arith-rpp-exam01-q03": {
+      "id": "b2-arith-rpp-exam01-q03",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A and B initially have money in the ratio 5:3. A gives ₹20 to B, after which their amounts are equal. What was their combined initial amount?",
+      "options": [
+        "₹120",
+        "₹140",
+        "₹160",
+        "₹180"
+      ],
+      "answer": 2,
+      "explanation": "Let the initial amounts be 5k and 3k. After the transfer, 5k − 20 = 3k + 20, so k = 20. Their combined amount is 8k = ₹160."
+    },
+    "b2-arith-rpp-exam01-q04": {
+      "id": "b2-arith-rpp-exam01-q04",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A well-mixed recipe uses flour and sugar in the mass ratio 7:3. First 100 g of the mixture is removed, then 200 g of sugar are added. The final ratio of flour to sugar is 7:5. What was the original total mass?",
+      "options": [
+        "1,200 g",
+        "900 g",
+        "1,000 g",
+        "1,100 g"
+      ],
+      "answer": 3,
+      "explanation": "Removing a well-mixed 100 g leaves the ratio 7:3. Write the remaining masses as 7h and 3h. From 7h/(3h + 200) = 7/5, h = 100, so the remaining mixture weighed 1000 g. The original mass was 1000 + 100 = 1,100 g."
+    },
+    "b2-arith-rpp-exam01-q05": {
+      "id": "b2-arith-rpp-exam01-q05",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "Two funds initially contain a total of ₹260 in the ratio 5:8. The first gains 20% and the second loses 10%. What is their combined value after the changes?",
+      "options": [
+        "₹264",
+        "₹270",
+        "₹250",
+        "₹260"
+      ],
+      "answer": 0,
+      "explanation": "Let their initial values be 5k and 8k. Since 13k = 260, k = 20. Their new total is 1.20 × 5k + 0.90 × 8k = 13.2k = ₹264."
+    },
+    "b2-arith-rpp-exam01-q06": {
+      "id": "b2-arith-rpp-exam01-q06",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A 20-litre milk-and-water mixture has a milk-to-water ratio of 3:2. It is mixed with 40 litres of another mixture whose milk-to-water ratio is 1:3. What is the ratio of milk to water in the combined mixture?",
+      "options": [
+        "1:2",
+        "11:19",
+        "3:5",
+        "2:3"
+      ],
+      "answer": 1,
+      "explanation": "The first mixture contains 12 litres of milk and 8 of water. The second contains 10 litres of milk and 30 of water. The combined ratio is 22:38 = 11:19."
+    },
+    "b2-arith-rpp-exam01-q07": {
+      "id": "b2-arith-rpp-exam01-q07",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A invests ₹40,000 for 12 months, B invests ₹60,000 for 8 months, and C invests ₹50,000 for 6 months. The year's ₹21,000 profit is shared by capital-months. What is C's share?",
+      "options": [
+        "₹7,000",
+        "₹4,000",
+        "₹5,000",
+        "₹6,000"
+      ],
+      "answer": 2,
+      "explanation": "Capital-months are 480000:480000:300000 = 8:8:5. C receives 5/21 of ₹21,000, namely ₹5,000."
+    },
+    "b2-arith-rpp-exam01-q08": {
+      "id": "b2-arith-rpp-exam01-q08",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "For positive amounts A, B and C, A:B = 2:3 and B:C = 4:5. If A + B + C = ₹3,500, how much more is C than A?",
+      "options": [
+        "₹800",
+        "₹500",
+        "₹600",
+        "₹700"
+      ],
+      "answer": 3,
+      "explanation": "Matching B gives A:B:C = 8:12:15. The 35 units total ₹3,500, so one unit is ₹100. C exceeds A by 7 units, or ₹700."
+    },
+    "b2-arith-rpp-exam01-q09": {
+      "id": "b2-arith-rpp-exam01-q09",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A club initially has men and women in the ratio 5:4. Then 10 women join and 5 men leave; no one else changes membership. The resulting numbers of men and women are equal. How many members did the club initially have?",
+      "options": [
+        "135",
+        "150",
+        "90",
+        "120"
+      ],
+      "answer": 0,
+      "explanation": "Let the initial numbers be 5k and 4k. Equality after the changes gives 5k − 5 = 4k + 10, so k = 15. The initial total is 9k = 135."
+    },
+    "b2-arith-rpp-exam01-q10": {
+      "id": "b2-arith-rpp-exam01-q10",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A contractor pays ₹14,000 in proportion to output. Team A has four workers producing 18 units per worker per hour and works for five hours; team B has six workers producing 12 units per worker per hour and works for two hours. What is team A's share?",
+      "options": [
+        "₹8,000",
+        "₹10,000",
+        "₹12,000",
+        "₹4,000"
+      ],
+      "answer": 1,
+      "explanation": "The teams produce 4 × 18 × 5 = 360 and 6 × 12 × 2 = 144 units. Their output ratio is 5:2, so A receives 5/7 × 14000 = ₹10,000."
+    },
+    "b2-arith-rpp-exam01-q11": {
+      "id": "b2-arith-rpp-exam01-q11",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "The listed price per item of A is 20% higher than that of B. A customer buys quantities of A and B in the ratio 5:6. The A items get a 10% discount on listed price, while 20% tax is added to B's listed price. What is the ratio of the final amounts paid for A and B?",
+      "options": [
+        "5:6",
+        "1:1",
+        "3:4",
+        "4:5"
+      ],
+      "answer": 2,
+      "explanation": "If B's listed price is p, A's is 1.2p. Final expenses for quantities 5k and 6k are 5k × 1.2p × 0.9 = 5.4kp and 6k × p × 1.2 = 7.2kp. Their ratio is 3:4."
+    },
+    "b2-arith-rpp-exam01-q12": {
+      "id": "b2-arith-rpp-exam01-q12",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A and B invest ₹40,000 and ₹60,000 for the same year. A is first paid 20% of the ₹50,000 net business profit as a management share; the remainder is divided by capital. What is A's total share?",
+      "options": [
+        "₹30,000",
+        "₹20,000",
+        "₹24,000",
+        "₹26,000"
+      ],
+      "answer": 3,
+      "explanation": "A's management share is ₹10,000. The remaining ₹40,000 is divided 2:3, so A receives another ₹16,000. A's total is ₹26,000."
+    },
+    "b2-arith-rpp-exam01-q13": {
+      "id": "b2-arith-rpp-exam01-q13",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A box contains ₹2 and ₹5 coins in the ratio 3:2 by number, worth ₹160 in total. An equal number of each type is removed, leaving the counts in the ratio 5:3. What is the value of the removed coins?",
+      "options": [
+        "₹35",
+        "₹42",
+        "₹49",
+        "₹28"
+      ],
+      "answer": 0,
+      "explanation": "The original counts are 3k and 2k, with 16k = 160, so they are 30 and 20. If n of each is removed, 3(30 − n) = 5(20 − n), giving n = 5. The removed coins are worth 5(2 + 5) = ₹35."
+    },
+    "b2-arith-rpp-exam01-q14": {
+      "id": "b2-arith-rpp-exam01-q14",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A sum is divided between A and B in the ratio 7:5. A spends 20% of A's share and B spends 40% of B's share. What is the ratio of their remaining amounts?",
+      "options": [
+        "14:15",
+        "28:15",
+        "35:24",
+        "7:5"
+      ],
+      "answer": 1,
+      "explanation": "The initial shares can be written 7k and 5k. The remaining amounts are 0.8 × 7k = 5.6k and 0.6 × 5k = 3k. Their ratio is 56:30 = 28:15."
+    },
+    "b2-arith-rpp-exam01-q15": {
+      "id": "b2-arith-rpp-exam01-q15",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "Three exam scores are in the ratio 2:3:5. The average of the first two scores is 10 less than the third score. What is the average of all three scores?",
+      "options": [
+        "10",
+        "12",
+        "40/3",
+        "15"
+      ],
+      "answer": 2,
+      "explanation": "Let the scores be 2k, 3k and 5k. The condition 5k − (2k + 3k)/2 = 10 gives (5/2)k = 10 and k = 4. Their average is 10k/3 = 40/3."
+    },
+    "b2-arith-rpp-exam01-q16": {
+      "id": "b2-arith-rpp-exam01-q16",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A and B travel the same distance at speeds in the ratio 4:5. B stops for 15 minutes during the journey and still arrives 15 minutes before A. How many minutes elapse between B's departure and arrival?",
+      "options": [
+        "150",
+        "105",
+        "120",
+        "135"
+      ],
+      "answer": 3,
+      "explanation": "Their moving times are in the inverse ratio 5:4. Since B stops 15 minutes but arrives 15 minutes earlier, A's moving time exceeds B's by 30 minutes. One time-ratio unit is 30 minutes, so B moves for 120 minutes and takes 135 minutes including the stop."
+    },
+    "b2-arith-rpp-exam01-q17": {
+      "id": "b2-arith-rpp-exam01-q17",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A total of 60 litres is prepared by mixing solutions containing 20% and 50% acid. Ten litres of water are then added, giving a 30% acid solution. What was the ratio of the original volumes of 20% to 50% solution? Assume additive volumes.",
+      "options": [
+        "1:1",
+        "2:3",
+        "3:2",
+        "4:3"
+      ],
+      "answer": 0,
+      "explanation": "If x litres of the 20% solution were used, the other volume was 60 − x. The final acid equation is 0.20x + 0.50(60 − x) = 0.30 × 70. Thus x = 30, and the original volumes were equal."
+    },
+    "b2-arith-rpp-exam01-q18": {
+      "id": "b2-arith-rpp-exam01-q18",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "Books on shelves A and B are initially in the ratio 7:5. Twelve books are moved from A to B; then seven books are moved from B back to A. The final ratio A:B is 6:5. How many books were on A initially?",
+      "options": [
+        "70",
+        "77",
+        "84",
+        "66"
+      ],
+      "answer": 1,
+      "explanation": "The net transfer is five books from A to B. Starting from 7k and 5k, 5(7k − 5) = 6(5k + 5), giving 5k = 55 and k = 11. A initially had 7k = 77 books."
+    },
+    "b2-arith-rpp-exam01-q19": {
+      "id": "b2-arith-rpp-exam01-q19",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "For positive numbers x > y, x/y + y/x = 13/6. What is (x + y):(x − y)?",
+      "options": [
+        "3:1",
+        "4:1",
+        "5:1",
+        "7:1"
+      ],
+      "answer": 2,
+      "explanation": "Set t = x/y > 1. The equation t + 1/t = 13/6 becomes 6t² − 13t + 6 = 0, with roots 3/2 and 2/3. Thus t = 3/2 and (x + y):(x − y) = (3 + 2):(3 − 2) = 5:1."
+    },
+    "b2-arith-rpp-exam01-q20": {
+      "id": "b2-arith-rpp-exam01-q20",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "The length and width of a rectangle are in the ratio 5:3 and its area is 540 square centimetres. Its length is increased by 20% and its width by 25%. What is the new perimeter in centimetres?",
+      "options": [
+        "120",
+        "108",
+        "114",
+        "117"
+      ],
+      "answer": 3,
+      "explanation": "Let the original dimensions be 5k and 3k cm. Then 15k² = 540, so k = 6. The new dimensions are 30 × 1.20 = 36 cm and 18 × 1.25 = 22.5 cm. The new perimeter is 2(36 + 22.5) = 117 cm."
+    },
+    "b2-arith-rpp-exam01-q21": {
+      "id": "b2-arith-rpp-exam01-q21",
+      "qtype": "sa",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "For positive A, B and C, A:B = 4:5 and B:C = 6:7. If C − A = 220, find B.",
+      "answerText": "600",
+      "explanation": "Using B = 30 units gives A:B:C = 24:30:35. The difference C − A is 11 units, so one unit is 220/11 = 20. Hence B = 30 × 20 = 600."
+    },
+    "b2-arith-rpp-exam01-q22": {
+      "id": "b2-arith-rpp-exam01-q22",
+      "qtype": "sa",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A invests ₹24,000 for a full year. B invests ₹36,000 for the first eight months and ₹18,000 for the last four months. Their joint profit is ₹54,000, split by capital-months. Find B's share in rupees.",
+      "answerText": "30000",
+      "explanation": "A contributes 24000 × 12 = 288000 capital-months. B contributes 36000 × 8 + 18000 × 4 = 360000. The ratio is 4:5, so B receives 5/9 × 54000 = ₹30,000."
+    },
+    "b2-arith-rpp-exam01-q23": {
+      "id": "b2-arith-rpp-exam01-q23",
+      "qtype": "sa",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "A quantity is shared between X and Y in the ratio 7:3. X gives 40 units to Y, after which the ratio becomes 3:2. Find the initial total quantity.",
+      "answerText": "400",
+      "explanation": "Initially they have 7k and 3k. The condition (7k − 40)/(3k + 40) = 3/2 gives 14k − 80 = 9k + 120, so k = 40. The total is 10k = 400."
+    },
+    "b2-arith-rpp-exam01-q24": {
+      "id": "b2-arith-rpp-exam01-q24",
+      "qtype": "sa",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "Three positive amounts are in the ratio 2:3:5. The largest exceeds the smallest by ₹90. If 20% of their combined amount is donated, how many rupees remain?",
+      "answerText": "240",
+      "explanation": "Let the amounts be 2k, 3k and 5k. The difference 3k = 90 gives k = 30. Their total is 10k = ₹300; after donating 20%, 0.80 × 300 = ₹240 remains."
+    },
+    "b2-arith-rpp-exam01-q25": {
+      "id": "b2-arith-rpp-exam01-q25",
+      "qtype": "sa",
+      "topic": "Ratio, Proportion & Partnership",
+      "prompt": "Three positive integers are in the ratio 3:4:5. Their least common multiple is 720. What is their sum?",
+      "answerText": "144",
+      "explanation": "Write the integers as 3k, 4k and 5k. Their least common multiple is k × lcm(3,4,5) = 60k. Thus 60k = 720, giving k = 12; the sum is 12k = 144."
+    }
+  }
+}

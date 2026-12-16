@@ -67,7 +67,13 @@ preview is not one of these 25-question sets.
   The exact-arithmetic checker and mocked UI sitting passed; proxy SHA,
   metadata, counts and anonymous catalog discovery match. A real signed-in
   production sitting has not been tested.
-- **Remaining:** 6 sets have not been authored or published. The user subsequently
+- **Published:** `averages-mixtures-set-01.py` produces the first AMA set,
+  with 20 MCQs and 5 SA, ID `b2-arith-ama-exam-01`, B2 asset
+  `site-assets/sha256-e0ad9e58c892aeb2bc67d35dd6e84874313d666210505727e8bf392c054c70d5.json`.
+  The exact-arithmetic checker and mocked UI sitting passed; proxy SHA,
+  metadata, counts and anonymous catalog discovery match. A real signed-in
+  production sitting has not been tested.
+- **Remaining:** 5 sets have not been authored or published. The user subsequently
   requested **20 MCQs and 5 short-answer questions per future 25-question set**.
   Keep the already-published first set unchanged (15 MCQs and 10 SA). Do not
   treat the existing bundled sets or the prior 10-question preview as fulfilling
