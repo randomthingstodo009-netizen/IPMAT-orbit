@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-arith-percentages-exam-01",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Arithmetic",
+    "subtopic": "Percentages",
+    "exam": "IIM Indore level practice",
+    "title": "Percentages | Indore Practice 01",
+    "subtitle": "25 original questions · 15 MCQs + 10 short answer · 47 minutes",
+    "note": "Original questions inspired by IIM Indore arithmetic styles, not official questions. One shared 47-minute timer. MCQ: +4, -1; short answer: +4, no negative marking.",
+    "durationMin": 47,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Percentages: multiple choice",
+        "qtype": "mcq",
+        "count": 15,
+        "durationMin": 20,
+        "questionIds": [
+          "b2-arith-pct-exam01-q01",
+          "b2-arith-pct-exam01-q02",
+          "b2-arith-pct-exam01-q03",
+          "b2-arith-pct-exam01-q04",
+          "b2-arith-pct-exam01-q05",
+          "b2-arith-pct-exam01-q06",
+          "b2-arith-pct-exam01-q07",
+          "b2-arith-pct-exam01-q08",
+          "b2-arith-pct-exam01-q09",
+          "b2-arith-pct-exam01-q10",
+          "b2-arith-pct-exam01-q11",
+          "b2-arith-pct-exam01-q12",
+          "b2-arith-pct-exam01-q13",
+          "b2-arith-pct-exam01-q14",
+          "b2-arith-pct-exam01-q15"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Percentages: short answer",
+        "qtype": "sa",
+        "count": 10,
+        "durationMin": 27,
+        "questionIds": [
+          "b2-arith-pct-exam01-q16",
+          "b2-arith-pct-exam01-q17",
+          "b2-arith-pct-exam01-q18",
+          "b2-arith-pct-exam01-q19",
+          "b2-arith-pct-exam01-q20",
+          "b2-arith-pct-exam01-q21",
+          "b2-arith-pct-exam01-q22",
+          "b2-arith-pct-exam01-q23",
+          "b2-arith-pct-exam01-q24",
+          "b2-arith-pct-exam01-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-arith-pct-exam01-q01": {
+      "id": "b2-arith-pct-exam01-q01",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A person's income is ₹12,000, of which some is saved. Income rises by 25% and expenditure rises by 20%; savings rise by ₹1,800. What were the original savings?",
+      "options": [
+        "₹4,500",
+        "₹6,000",
+        "₹7,200",
+        "₹8,000"
+      ],
+      "answer": 1,
+      "explanation": "Let original savings be S. Original expenditure is 12000 − S. The new savings satisfy 15000 − 1.20(12000 − S) = S + 1800. Thus 0.20S = 1200 and S = ₹6,000."
+    },
+    "b2-arith-pct-exam01-q02": {
+      "id": "b2-arith-pct-exam01-q02",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A firm raises its selling price by 25%, and its sales volume falls by 20%. The cost per unit remains unchanged and there are no other costs. If its total profit rises by 20%, what was the original profit as a percentage of its original revenue?",
+      "options": [
+        "20%",
+        "25%",
+        "40%",
+        "50%"
+      ],
+      "answer": 3,
+      "explanation": "Revenue remains unchanged because 1.25 × 0.80 = 1. Let original revenue be R and total cost C. The increase in profit is 0.20C; this equals 20% of the original profit R − C. Hence C = R − C and R = 2C. The original profit margin is (R − C)/R = 50%."
+    },
+    "b2-arith-pct-exam01-q03": {
+      "id": "b2-arith-pct-exam01-q03",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A shopkeeper marks an article 60% above its cost. After a discount of d% and a further discount of 10%, the shopkeeper earns 8% profit. What is d?",
+      "options": [
+        "20%",
+        "25%",
+        "30%",
+        "35%"
+      ],
+      "answer": 1,
+      "explanation": "Taking cost as ₹100, the marked price is ₹160 and selling price is ₹108. Therefore 160 × (1 − d/100) × 0.90 = 108, giving 1 − d/100 = 0.75 and d = 25."
+    },
+    "b2-arith-pct-exam01-q04": {
+      "id": "b2-arith-pct-exam01-q04",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "In a two-candidate election, 10% of registered voters do not vote and 5% of the votes cast are invalid. The winner receives 55% of valid votes and wins by 855 votes. How many voters are registered?",
+      "options": [
+        "9000",
+        "9500",
+        "10000",
+        "11000"
+      ],
+      "answer": 2,
+      "explanation": "The winning margin is 55% − 45% = 10% of valid votes, so valid votes = 8550. They form 0.90 × 0.95 = 0.855 of the registered voters, giving 8550/0.855 = 10000."
+    },
+    "b2-arith-pct-exam01-q05": {
+      "id": "b2-arith-pct-exam01-q05",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A's original income is 25% more than B's. A's income then falls by 10% while B's rises by 20%. If their new combined income is ₹2,325, what was B's original income?",
+      "options": [
+        "₹800",
+        "₹900",
+        "₹1,000",
+        "₹1,200"
+      ],
+      "answer": 2,
+      "explanation": "Let B's original income be x. A's original income is 1.25x, so the new combined income is 0.90 × 1.25x + 1.20x = 2.325x. Thus x = 2325/2.325 = ₹1,000."
+    },
+    "b2-arith-pct-exam01-q06": {
+      "id": "b2-arith-pct-exam01-q06",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "Women make up 40% of the candidates in an examination. If 70% of the women and 50% of the men pass, what fraction of those who pass are women?",
+      "options": [
+        "7/15",
+        "14/29",
+        "7/12",
+        "2/5"
+      ],
+      "answer": 1,
+      "explanation": "Out of 100 candidates, 28 women and 30 men pass. Women form 28/(28 + 30) = 14/29 of the candidates who pass."
+    },
+    "b2-arith-pct-exam01-q07": {
+      "id": "b2-arith-pct-exam01-q07",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A's value increases by 30% and B's value decreases by 10%. Their combined value increases by 8%. What percentage of the original combined value was A?",
+      "options": [
+        "40%",
+        "45%",
+        "50%",
+        "60%"
+      ],
+      "answer": 1,
+      "explanation": "Let A be fraction x of the original total. The combined proportional change is 0.30x − 0.10(1 − x) = 0.08. Hence 0.40x = 0.18 and x = 0.45, or 45%."
+    },
+    "b2-arith-pct-exam01-q08": {
+      "id": "b2-arith-pct-exam01-q08",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "Two articles are sold for the same selling price. The first is sold at a profit of 25% and the second at a loss of 20%. What is the overall loss percentage?",
+      "options": [
+        "2%",
+        "100/41%",
+        "5%",
+        "200/41%"
+      ],
+      "answer": 1,
+      "explanation": "Let each selling price be S. The cost prices are S/1.25 = 0.8S and S/0.8 = 1.25S. Total cost is 2.05S and total revenue is 2S, so the loss percentage is (0.05/2.05) × 100 = 100/41%."
+    },
+    "b2-arith-pct-exam01-q09": {
+      "id": "b2-arith-pct-exam01-q09",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A candidate scoring 40% of the maximum marks falls short of passing by 12 marks. Another candidate scoring 55% exceeds the same passing mark by 18 marks. What is the passing mark?",
+      "options": [
+        "80",
+        "90",
+        "92",
+        "110"
+      ],
+      "answer": 2,
+      "explanation": "The score difference is 12 + 18 = 30 marks, which is 15% of the maximum. Maximum marks = 200 and the passing mark is 0.40 × 200 + 12 = 92."
+    },
+    "b2-arith-pct-exam01-q10": {
+      "id": "b2-arith-pct-exam01-q10",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "In a survey, 70% like tea and 65% like coffee. Of those who like coffee, 60% also like tea. What percentage like exactly one of the two beverages?",
+      "options": [
+        "43%",
+        "51%",
+        "57%",
+        "61%"
+      ],
+      "answer": 2,
+      "explanation": "The percentage liking both is 60% of 65%, or 39% of all respondents. Exactly one is (70 − 39) + (65 − 39) = 57%."
+    },
+    "b2-arith-pct-exam01-q11": {
+      "id": "b2-arith-pct-exam01-q11",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A solution contains 50 litres of a 30% acid mixture. How much water must be added to reduce the acid concentration to 20%?",
+      "options": [
+        "15 litres",
+        "20 litres",
+        "25 litres",
+        "30 litres"
+      ],
+      "answer": 2,
+      "explanation": "The solution contains 50 × 0.30 = 15 litres of acid. At 20% concentration the total volume must be 15/0.20 = 75 litres, so 25 litres of water are added."
+    },
+    "b2-arith-pct-exam01-q12": {
+      "id": "b2-arith-pct-exam01-q12",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "The price of a commodity falls by 20%. A buyer can then purchase 5 more units for ₹600 than before. What was the original price per unit?",
+      "options": [
+        "₹24",
+        "₹30",
+        "₹36",
+        "₹40"
+      ],
+      "answer": 1,
+      "explanation": "If the original quantity is n, the reduced price lets the buyer buy n/0.8 = 1.25n units. Thus 0.25n = 5 and n = 20. The original price is ₹600/20 = ₹30 per unit."
+    },
+    "b2-arith-pct-exam01-q13": {
+      "id": "b2-arith-pct-exam01-q13",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A group has men and women. If 75% of the women and 60% of the men pass, and 65% of the whole group pass, what fraction of the group are women?",
+      "options": [
+        "1/4",
+        "1/3",
+        "2/5",
+        "1/2"
+      ],
+      "answer": 1,
+      "explanation": "Let x be the fraction of women. Then 0.75x + 0.60(1 − x) = 0.65, giving 0.15x = 0.05 and x = 1/3."
+    },
+    "b2-arith-pct-exam01-q14": {
+      "id": "b2-arith-pct-exam01-q14",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A retailer marks an article 25% above cost and offers a discount on the marked price. A 10% tax is then added to the selling price, and the customer pays ₹990. If the retailer makes a 20% profit before tax, what discount was offered?",
+      "options": [
+        "4%",
+        "5%",
+        "8%",
+        "10%"
+      ],
+      "answer": 0,
+      "explanation": "The pre-tax selling price is 990/1.10 = ₹900. With 20% profit, cost is 900/1.20 = ₹750. The marked price is 1.25 × 750 = ₹937.50. The discount is (937.50 − 900)/937.50 = 4%."
+    },
+    "b2-arith-pct-exam01-q15": {
+      "id": "b2-arith-pct-exam01-q15",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A's salary is 20% less than B's. A spends 75% of A's salary, while B spends 80% of B's salary. What is the ratio of A's savings to B's savings?",
+      "options": [
+        "4:5",
+        "1:1",
+        "5:4",
+        "5:6"
+      ],
+      "answer": 1,
+      "explanation": "If B earns 100, A earns 80. A saves 25% of 80 = 20 and B saves 20% of 100 = 20. Their savings are equal, so the ratio is 1:1."
+    },
+    "b2-arith-pct-exam01-q16": {
+      "id": "b2-arith-pct-exam01-q16",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "Income rises by 25% and expenditure rises by 15%. Savings become twice their original amount. If original income was ₹1,70,000, find the original savings in rupees. Enter only the number.",
+      "answerText": "20000",
+      "explanation": "With original income I and savings S, 1.25I − 1.15(I − S) = 2S. Thus 0.10I = 0.85S, or S = (2/17)I = ₹20,000."
+    },
+    "b2-arith-pct-exam01-q17": {
+      "id": "b2-arith-pct-exam01-q17",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A quantity is increased by p% and then decreased by p%. The result is 9% below the initial quantity. Find the positive value of p. Enter only the number.",
+      "answerText": "30",
+      "explanation": "The combined factor is (1 + p/100)(1 − p/100) = 1 − (p/100)². Setting it equal to 0.91 yields (p/100)² = 0.09, so positive p = 30."
+    },
+    "b2-arith-pct-exam01-q18": {
+      "id": "b2-arith-pct-exam01-q18",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A is 25% more efficient than B. Working together at constant rates, they complete a task in 16 days. How many days would B take alone?",
+      "answerText": "36",
+      "explanation": "Let B's daily rate be r. A's rate is 1.25r, so their combined rate is 2.25r = 1/16. Hence r = 1/36, and B alone takes 36 days."
+    },
+    "b2-arith-pct-exam01-q19": {
+      "id": "b2-arith-pct-exam01-q19",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A well-mixed 80-litre solution is 25% acid. Some solution is removed and replaced by the same amount of pure acid. If the result is 40% acid, how many litres were replaced?",
+      "answerText": "16",
+      "explanation": "Initially there are 20 litres of acid; finally there are 32. Replacing x litres removes 0.25x litres of acid and adds x litres, a net increase of 0.75x. Thus 0.75x = 12 and x = 16."
+    },
+    "b2-arith-pct-exam01-q20": {
+      "id": "b2-arith-pct-exam01-q20",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A basket's nominal price rises by 32% while the general price index rises by 20%. By what percentage has the basket's price risen in real terms? Enter only the number.",
+      "answerText": "10",
+      "explanation": "The real-price multiplier is nominal multiplier divided by price-index multiplier: 1.32/1.20 = 1.10. The real price rises by 10%."
+    },
+    "b2-arith-pct-exam01-q21": {
+      "id": "b2-arith-pct-exam01-q21",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A principal earns compound interest at 20% in the first year and 10% in the second year. It would earn simple interest at 15% per annum for the same two years on the same principal. The compound-interest amount is ₹440 higher. Find the principal in rupees.",
+      "answerText": "22000",
+      "explanation": "The compound amount is P × 1.20 × 1.10 = 1.32P. The simple-interest amount is P × (1 + 2 × 0.15) = 1.30P. Thus 0.02P = 440, giving P = ₹22,000."
+    },
+    "b2-arith-pct-exam01-q22": {
+      "id": "b2-arith-pct-exam01-q22",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A's income is 80% of B's. A saves 40% of A's income and B saves 30% of B's income. If A saves ₹300 more than B, find A's income in rupees.",
+      "answerText": "12000",
+      "explanation": "Let B's income be B. A saves 0.40 × 0.80B = 0.32B, while B saves 0.30B. Thus 0.02B = 300, so B = ₹15,000 and A earns 0.80B = ₹12,000."
+    },
+    "b2-arith-pct-exam01-q23": {
+      "id": "b2-arith-pct-exam01-q23",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A trader buys a commodity for ₹120 per kilogram. He charges ₹144 for a purported kilogram but gives only 800 grams. Assuming no other cost, find his profit percentage. Enter only the number.",
+      "answerText": "50",
+      "explanation": "The cost of the 800 grams actually supplied is 0.8 × ₹120 = ₹96. The profit is ₹144 − ₹96 = ₹48, equal to 48/96 × 100 = 50% of the cost."
+    },
+    "b2-arith-pct-exam01-q24": {
+      "id": "b2-arith-pct-exam01-q24",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A factory rejects 4% of its output as defective. During packing, 5% of the remaining items are damaged. If 4,560 items remain undamaged, how many were originally produced?",
+      "answerText": "5000",
+      "explanation": "After both stages the undamaged proportion is 0.96 × 0.95 = 0.912. If N is the original output, 0.912N = 4560, giving N = 5000."
+    },
+    "b2-arith-pct-exam01-q25": {
+      "id": "b2-arith-pct-exam01-q25",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A is 20% less than B, and B is 25% less than C. If C exceeds A by ₹500, find C in rupees. Enter only the number.",
+      "answerText": "1250",
+      "explanation": "A = 0.80B = 0.80 × 0.75C = 0.60C. Thus C − A = 0.40C = 500 and C = ₹1,250."
+    }
+  }
+}

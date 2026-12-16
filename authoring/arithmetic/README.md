@@ -1,0 +1,79 @@
+# Arithmetic practice authoring — work in progress
+
+Request: two **new** 25-question SA/MCQ sets per existing Arithmetic topic,
+IIM Indore level, following analysis of previous Indore papers. Seven topic
+shelves currently exist: Percentages; Profit & Loss; SI & CI; Time, Speed &
+Distance; Time & Work; Averages, Mixtures & Alligations; Ratio, Proportion &
+Partnership. Two per shelf means 14 sets / 350 questions. Master Mocks and the
+whole-area drill are not separate topics. The earlier 10-question Percentages
+preview is not one of these 25-question sets.
+
+## Status
+
+- **Published:** `percentages-set-01.py` produces `percentages-set-01.json`.
+  It has 15 MCQs and 10 SA questions with a 47-minute shared timer. The B2
+  asset is `site-assets/sha256-61f63a567725508f1056e7291af837cee660b51498a6a7a0203fdee1d955840b.json`;
+  the catalog ID is `b2-arith-percentages-exam-01`. The public catalog and
+  B2 proxy were checked, including matching metadata, 25 questions and SHA-256.
+  `check_percentages_set_01.py` checks answer keys with rational calculations;
+  the actual draft was exercised through a local mocked-B2 UI probe including
+  MCQ/SA marking. A real signed-in production sitting has not been tested.
+- **Published:** `percentages-set-02.py` produces `percentages-set-02.json`,
+  20 MCQs and 5 SA, with a shared 42-minute practice timer. Its catalog ID is
+  `b2-arith-percentages-exam-02`; asset
+  `site-assets/sha256-449e3c7f79638a2e5f2803810349b6f442f4d78825944eb7da956e731c56f8e3.json`.
+  The B2 proxy and anonymous catalog were checked; SHA, metadata and question
+  count match. `check_percentages_set_02.py` tests exact calculations and keys;
+  `test_percentages_set_02.cjs` exercises mocked discovery and MCQ/SA scoring.
+  A real signed-in production sitting has not been tested.
+- **Published:** `profit-loss-set-01.py` produces `profit-loss-set-01.json`:
+  20 MCQs and 5 SA; catalog ID `b2-arith-profit-loss-exam-01`, asset
+  `site-assets/sha256-2bb33edc61914850abfdf2e135e308c2201b7b6c75526173037c9e949a2b61d0.json`.
+  The uploader timed out, but the asset was subsequently confirmed through the
+  B2 proxy with matching SHA, catalog metadata and 25 questions; anonymous
+  catalog discovery was checked. `check_profit_loss_set_01.py` independently
+  checks rational calculations and keys; `test_profit_loss_set_01.cjs` tests a
+  mocked UI sitting. A real signed-in production sitting was not tested.
+- **Published:** `profit-loss-set-02.py` produces `profit-loss-set-02.json`:
+  20 MCQs and 5 SA; catalog ID `b2-arith-profit-loss-exam-02`, asset
+  `site-assets/sha256-221d6e307dc914781e731b1cbaab723eb7273700eb71c0c901ac30d2ce0da730.json`.
+  Upload, SHA, metadata, question counts and anonymous catalog discovery were
+  checked. `check_profit_loss_set_02.py` independently checks exact answers;
+  `test_profit_loss_set_02.cjs` exercises a mocked UI sitting. A real signed-in
+  production sitting has not been tested.
+- **Remaining:** 10 sets have not been authored or published. The user subsequently
+  requested **20 MCQs and 5 short-answer questions per future 25-question set**.
+  Keep the already-published first set unchanged (15 MCQs and 10 SA). Do not
+  treat the existing bundled sets or the prior 10-question preview as fulfilling
+  the remaining requested sets.
+- Never copy actual past-paper questions or claim this practice set is an
+  official paper. Verify questions independently, avoid near-duplicates both
+  within the set and against other new sets, then publish via `site-publish`
+  and register a `kind='mock'` catalog row; follow `docs/content-storage-plan.md`.
+  Check actual proxy bytes, matching metadata and public catalog after publishing.
+
+## Sources consulted for style and coverage
+
+- 2023 Indore paper reproduction: https://fundamakers.com/wp-content/uploads/2021/07/IPM-Indore-2023-FundaMakers-.pdf
+  Includes percentage/election reasoning, profit after discount, rates of work,
+  and an interest question; it also shows that unrelated algebra and geometry
+  can be much harder. The questions in the draft are original, not PYQs.
+- 2024 percentage example: https://www.afterboards.in/past-year-questions/ipmat-indore/arithmetic/profit-loss
+  Reports an equal rise/fall SA item. Treat third-party transcriptions as such,
+  not as proof of official provenance.
+- Topic-weight summary: https://www.afterboards.in/syllabus/ipmat-indore
+  An independent site's retrospective classification, not an official syllabus
+  or a guarantee of future topic counts.
+
+The 47-minute timing is a practice choice, not an official sectional timing.
+Keep MCQ and SA in separate sections under a shared timer so SA wrong answers
+are not penalised. Review whether difficulty is sufficiently demanding; this
+published set includes easier entry questions; it is original practice inspired
+by past-paper styles, not a statistically calibrated exam-equivalent paper.
+
+The repository also contains year-specific paper transcriptions under
+`tools/pypapers/`. An inspection of Indore 2022–2025 found examples using
+mixture and ratio (2022), voting and work rates (2023), percentage sales and
+interest allocations (2024), and work-rate and multi-scheme interest (2025).
+Transcriptions can contain errors: compare to a reliable source, and design
+new situations rather than simply changing the numbers on existing questions.

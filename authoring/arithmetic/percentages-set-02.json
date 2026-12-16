@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-arith-percentages-exam-02",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Arithmetic",
+    "subtopic": "Percentages",
+    "exam": "IIM Indore level practice",
+    "title": "Percentages | Indore Practice 02",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 42 minutes",
+    "note": "Original practice inspired by IIM Indore arithmetic styles, not official questions. One shared 42-minute timer. MCQ: +4, -1; short answer: +4, no negative marking.",
+    "durationMin": 42,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Percentages: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 27,
+        "questionIds": [
+          "b2-arith-pct-exam02-q01",
+          "b2-arith-pct-exam02-q02",
+          "b2-arith-pct-exam02-q03",
+          "b2-arith-pct-exam02-q04",
+          "b2-arith-pct-exam02-q05",
+          "b2-arith-pct-exam02-q06",
+          "b2-arith-pct-exam02-q07",
+          "b2-arith-pct-exam02-q08",
+          "b2-arith-pct-exam02-q09",
+          "b2-arith-pct-exam02-q10",
+          "b2-arith-pct-exam02-q11",
+          "b2-arith-pct-exam02-q12",
+          "b2-arith-pct-exam02-q13",
+          "b2-arith-pct-exam02-q14",
+          "b2-arith-pct-exam02-q15",
+          "b2-arith-pct-exam02-q16",
+          "b2-arith-pct-exam02-q17",
+          "b2-arith-pct-exam02-q18",
+          "b2-arith-pct-exam02-q19",
+          "b2-arith-pct-exam02-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Percentages: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-arith-pct-exam02-q21",
+          "b2-arith-pct-exam02-q22",
+          "b2-arith-pct-exam02-q23",
+          "b2-arith-pct-exam02-q24",
+          "b2-arith-pct-exam02-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-arith-pct-exam02-q01": {
+      "id": "b2-arith-pct-exam02-q01",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A container holds a milk-and-water mixture that is 40% milk. Fifteen litres of the well-mixed liquid are removed and replaced with pure milk; the mixture is then 55% milk. What was the capacity of the initially full container?",
+      "options": [
+        "45 litres",
+        "50 litres",
+        "60 litres",
+        "75 litres"
+      ],
+      "answer": 2,
+      "explanation": "Let the capacity be V litres. The milk remaining after removal is 0.40(V − 15) litres. Adding 15 litres of milk gives 0.40(V − 15) + 15 = 0.55V, so 9 = 0.15V and V = 60."
+    },
+    "b2-arith-pct-exam02-q02": {
+      "id": "b2-arith-pct-exam02-q02",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A firm earns 60% of its initial revenue from product A and 40% from B. A's price rises by 20% while its quantity falls by 20%. B's price falls by 10% while its quantity rises by 10%. What happens to the firm's total revenue?",
+      "options": [
+        "It falls by 2.8%",
+        "It falls by 4%",
+        "It rises by 2.8%",
+        "It remains unchanged"
+      ],
+      "answer": 0,
+      "explanation": "A's revenue multiplier is 1.20 × 0.80 = 0.96; B's is 0.90 × 1.10 = 0.99. The combined multiplier is 0.60 × 0.96 + 0.40 × 0.99 = 0.972. Total revenue falls by 2.8%."
+    },
+    "b2-arith-pct-exam02-q03": {
+      "id": "b2-arith-pct-exam02-q03",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A seller marks an item 80% above cost, then offers a 10% discount followed by an integral percentage discount d. To earn at least 35% profit, what is the largest possible value of d?",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "answer": 1,
+      "explanation": "Taking cost as 100, the selling price is 180 × 0.90 × (1 − d/100). The requirement is 162(1 − d/100) ≥ 135, giving d ≤ 100/6 = 16.666…. The greatest integer permitted is 16."
+    },
+    "b2-arith-pct-exam02-q04": {
+      "id": "b2-arith-pct-exam02-q04",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A retailer buys identical items, but 20% are damaged and cannot be sold. Of the undamaged items, 75% are sold at a 10% discount on a price marked 50% above cost; the rest are sold at a 10% loss. Assuming all items were paid for and there are no other costs, what is the overall result?",
+      "options": [
+        "1% loss",
+        "1% profit",
+        "8% loss",
+        "10% profit"
+      ],
+      "answer": 0,
+      "explanation": "Let total purchase cost be C. The first group yields 0.80 × 0.75 × 1.50 × 0.90C = 0.81C; the second yields 0.80 × 0.25 × 0.90C = 0.18C. Total receipts are 0.99C, giving a 1% loss."
+    },
+    "b2-arith-pct-exam02-q05": {
+      "id": "b2-arith-pct-exam02-q05",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A trader charges the price of a full kilogram at 25% above cost per kilogram, but supplies only 900 grams. If there are no other costs, what is the profit percentage on the goods actually supplied?",
+      "options": [
+        "25%",
+        "30%",
+        "350/9%",
+        "40%"
+      ],
+      "answer": 2,
+      "explanation": "Let cost per kilogram be C. The trader receives 1.25C and supplies goods costing 0.90C. Profit on actual cost is (1.25 − 0.90)/0.90 × 100 = 350/9%."
+    },
+    "b2-arith-pct-exam02-q06": {
+      "id": "b2-arith-pct-exam02-q06",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "In a two-candidate poll, 25% initially support A and 75% support B. If 20% of B's supporters switch to A and no one else changes their preference, by what percentage does A's support increase relative to its initial level?",
+      "options": [
+        "15%",
+        "40%",
+        "60%",
+        "75%"
+      ],
+      "answer": 2,
+      "explanation": "Take 100 respondents: initially 25 support A and 75 support B. A gains 20% of 75 = 15, so A's support rises from 25 to 40. The increase relative to 25 is 15/25 × 100 = 60%."
+    },
+    "b2-arith-pct-exam02-q07": {
+      "id": "b2-arith-pct-exam02-q07",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "Twelve equally efficient workers can complete a job in 15 days. The number of workers is reduced by 25%, but the daily efficiency of each remaining worker rises by 20%. How long will the job now take?",
+      "options": [
+        "15 days",
+        "16 2/3 days",
+        "18 days",
+        "20 days"
+      ],
+      "answer": 1,
+      "explanation": "The new daily work rate relative to the old is 0.75 × 1.20 = 0.90. The time becomes 15/0.90 = 50/3 = 16 2/3 days."
+    },
+    "b2-arith-pct-exam02-q08": {
+      "id": "b2-arith-pct-exam02-q08",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A population grows by p% in the first year and by (p + 10)% in the second. After both changes, it is 32% greater than initially. If p is positive, what is p?",
+      "options": [
+        "5",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "Put x = p/100. The multiplier equation is (1 + x)(1.10 + x) = 1.32, or x² + 2.10x − 0.22 = 0. Its roots are 0.10 and −2.20; the positive root gives p = 10."
+    },
+    "b2-arith-pct-exam02-q09": {
+      "id": "b2-arith-pct-exam02-q09",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "Twenty students have an average score of 60. Another 30 students join them, bringing the combined average to 54. The first group's average is what percentage greater than the second group's average?",
+      "options": [
+        "10%",
+        "15%",
+        "20%",
+        "25%"
+      ],
+      "answer": 2,
+      "explanation": "The combined total is 50 × 54 = 2700 and the first group contributes 20 × 60 = 1200. The second group's average is 1500/30 = 50. The first average is (60 − 50)/50 × 100 = 20% greater."
+    },
+    "b2-arith-pct-exam02-q10": {
+      "id": "b2-arith-pct-exam02-q10",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A and B save the same amount. A spends 80% of A's income, while B spends 60% of B's income. If their combined income is ₹42,000, what is A's income?",
+      "options": [
+        "₹21,000",
+        "₹24,000",
+        "₹28,000",
+        "₹32,000"
+      ],
+      "answer": 2,
+      "explanation": "The saving rates are 20% and 40%, so 0.20A = 0.40B and A:B = 2:1. A's income is two-thirds of ₹42,000, or ₹28,000."
+    },
+    "b2-arith-pct-exam02-q11": {
+      "id": "b2-arith-pct-exam02-q11",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A worker's salary rises by 30%. The worker saves 20% of the new salary, whereas previously 25% was saved. By what percentage do the savings change?",
+      "options": [
+        "4% decrease",
+        "1% increase",
+        "4% increase",
+        "5% increase"
+      ],
+      "answer": 2,
+      "explanation": "Let the initial salary be 100. Initial saving is 25 and new saving is 20% of 130 = 26. The increase is 1/25 = 4%."
+    },
+    "b2-arith-pct-exam02-q12": {
+      "id": "b2-arith-pct-exam02-q12",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A's income is 25% higher than B's, and B's is 10% lower than C's. If A earns ₹500 more than C, what is their combined income?",
+      "options": [
+        "₹11,000",
+        "₹11,500",
+        "₹12,100",
+        "₹12,500"
+      ],
+      "answer": 2,
+      "explanation": "B = 0.90C and A = 1.25B = 1.125C. Thus 0.125C = 500 and C = ₹4,000. The combined income is (1.125 + 0.90 + 1) × 4000 = ₹12,100."
+    },
+    "b2-arith-pct-exam02-q13": {
+      "id": "b2-arith-pct-exam02-q13",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "In a survey, 60% passed a quantitative test, 65% passed a verbal test, and 45% passed both. What percentage passed exactly one of the two tests?",
+      "options": [
+        "20%",
+        "25%",
+        "35%",
+        "45%"
+      ],
+      "answer": 2,
+      "explanation": "The percentage passing only quantitative is 60 − 45 = 15, and only verbal is 65 − 45 = 20. Exactly one is 15 + 20 = 35%."
+    },
+    "b2-arith-pct-exam02-q14": {
+      "id": "b2-arith-pct-exam02-q14",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A tank contains 50 litres of a 30% acid solution. Twice in succession, x litres of the thoroughly mixed solution are removed and replaced with water. If the final concentration is 19.2%, what is x?",
+      "options": [
+        "5",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "After two replacements the acid fraction is multiplied by (1 − x/50)². Thus 0.30(1 − x/50)² = 0.192, so (1 − x/50)² = 0.64. Since 0 ≤ x ≤ 50, 1 − x/50 = 0.8 and x = 10."
+    },
+    "b2-arith-pct-exam02-q15": {
+      "id": "b2-arith-pct-exam02-q15",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A retailer offers a 20% discount on an article's marked price, and a 10% tax is then added to the discounted price. The customer pays ₹1,056. What was the marked price?",
+      "options": [
+        "₹1,100",
+        "₹1,200",
+        "₹1,250",
+        "₹1,320"
+      ],
+      "answer": 1,
+      "explanation": "If the marked price is M, the customer pays 0.80 × 1.10M = 0.88M. Therefore M = 1056/0.88 = ₹1,200."
+    },
+    "b2-arith-pct-exam02-q16": {
+      "id": "b2-arith-pct-exam02-q16",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "The price of a commodity rises by 25%. A buyer increases the total spending on it by 5%. What is the percentage change in the quantity purchased?",
+      "options": [
+        "16% decrease",
+        "20% decrease",
+        "16% increase",
+        "20% increase"
+      ],
+      "answer": 0,
+      "explanation": "Quantity is expenditure divided by unit price. Its multiplier is 1.05/1.25 = 0.84, so the quantity decreases by 16%."
+    },
+    "b2-arith-pct-exam02-q17": {
+      "id": "b2-arith-pct-exam02-q17",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A sum is divided between two funds in the ratio 3:2. The first fund grows by 20% and the second falls by 10%. What is the overall percentage change in the combined amount?",
+      "options": [
+        "4% increase",
+        "6% increase",
+        "8% increase",
+        "10% increase"
+      ],
+      "answer": 2,
+      "explanation": "Using initial values 3k and 2k, the new sum is 3k × 1.20 + 2k × 0.90 = 5.4k. Relative to 5k this is an 8% increase."
+    },
+    "b2-arith-pct-exam02-q18": {
+      "id": "b2-arith-pct-exam02-q18",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "Two candidates receive all valid votes in an election. If 80% of registered voters vote, 10% of those votes are invalid and the winner receives 60% of valid votes, what percentage of registered voters voted for the losing candidate?",
+      "options": [
+        "28.8%",
+        "32%",
+        "40%",
+        "43.2%"
+      ],
+      "answer": 0,
+      "explanation": "Valid votes are 0.80 × 0.90 = 72% of registered voters. The loser receives 40% of these, namely 0.40 × 72% = 28.8% of the registered voters."
+    },
+    "b2-arith-pct-exam02-q19": {
+      "id": "b2-arith-pct-exam02-q19",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A boat travels the same distance downstream in 5 hours and upstream in 6 hours. Its downstream speed is what percentage greater than its upstream speed?",
+      "options": [
+        "16 2/3%",
+        "20%",
+        "25%",
+        "33 1/3%"
+      ],
+      "answer": 1,
+      "explanation": "For a fixed distance D, the speeds are D/5 downstream and D/6 upstream. Their ratio is 6/5 = 1.20; the downstream speed is therefore 20% higher."
+    },
+    "b2-arith-pct-exam02-q20": {
+      "id": "b2-arith-pct-exam02-q20",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "prompt": "A sum is first increased by 20% and then decreased by 25%. What percentage increase from the final value is required to return exactly to the initial value?",
+      "options": [
+        "10%",
+        "100/9%",
+        "12%",
+        "25%"
+      ],
+      "answer": 1,
+      "explanation": "The final value is 1.20 × 0.75 = 0.90 of the initial value. The increase needed is (1 − 0.90)/0.90 × 100 = 100/9%. The base is the final value, not the original."
+    },
+    "b2-arith-pct-exam02-q21": {
+      "id": "b2-arith-pct-exam02-q21",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "An organisation has 220 employees. Thirty percent of its women and 40% of its men attend a meeting, for a total of 78 attendees. How many women work in the organisation?",
+      "answerText": "100",
+      "explanation": "Let the number of women be w. The number of men is 220 − w, and 0.30w + 0.40(220 − w) = 78. Thus 88 − 0.10w = 78 and w = 100."
+    },
+    "b2-arith-pct-exam02-q22": {
+      "id": "b2-arith-pct-exam02-q22",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A rectangle's length increases by 25% and its width decreases by 20%. Its area is unchanged, but its perimeter increases by 5%. The original width was what percentage of the original length? Enter only the number.",
+      "answerText": "80",
+      "explanation": "Let original length and width be L and W. The new area equals 1.25 × 0.80LW = LW. The perimeter condition gives 1.25L + 0.80W = 1.05(L + W), so 0.20L = 0.25W and W = 0.80L."
+    },
+    "b2-arith-pct-exam02-q23": {
+      "id": "b2-arith-pct-exam02-q23",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A vehicle travels a distance 20% longer than usual at a speed 25% higher than usual. By what percentage is the travel time reduced? Enter only the number.",
+      "answerText": "4",
+      "explanation": "Time equals distance divided by speed. The time multiplier is 1.20/1.25 = 0.96, so time is reduced by 4%."
+    },
+    "b2-arith-pct-exam02-q24": {
+      "id": "b2-arith-pct-exam02-q24",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "An 80-litre mixture of water and a non-volatile liquid contains 30% of the non-volatile liquid by volume. Water evaporates until that liquid makes up 40% of the mixture. Assuming additive volumes and no loss of the non-volatile liquid, how many litres of water evaporate?",
+      "answerText": "20",
+      "explanation": "The non-volatile liquid remains 0.30 × 80 = 24 litres. At 40% concentration the final mixture has volume 24/0.40 = 60 litres. Therefore 80 − 60 = 20 litres of water evaporated."
+    },
+    "b2-arith-pct-exam02-q25": {
+      "id": "b2-arith-pct-exam02-q25",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "prompt": "A principal is split between two accounts in the ratio 2:3. During one year the first gains 15% and the second gains 5%. If the combined gain is ₹4,500, what is the principal in rupees?",
+      "answerText": "50000",
+      "explanation": "Let the allocations be 2k and 3k. The gain is 0.15(2k) + 0.05(3k) = 0.45k = 4500, so k = 10000. The principal is 5k = ₹50,000."
+    }
+  }
+}
