@@ -11,3 +11,7 @@ Twenty MCQs and five short answers; original practice, not asserted to be offici
 - All selected stems, answers and distractors have been checked for uniqueness and existence as described; option positions are shuffled deterministically 5 per position. `test_quadratics_ui.cjs` exercises the exact bytes through a mocked catalog and complete 25-question, 100-point sitting. A real signed-in production sitting is not tested.
 
 Publication verification, if performed, is recorded below. The build does not alter existing content, sign-in or student-file systems.
+
+## Publication and verification
+
+Published and registered as `b2-alg-quadratics-exam-01`, B2 asset `site-assets/sha256-15b925d96a2a957a003a5dd179a38878384f3d7079499b617aeffa47f4114c92.json`. The trusted publisher returned HTTP 200 for 20,625 bytes. The registered public proxy returned HTTP 200, the same SHA-256 and 25 items (20 MCQ, 5 SA). Anonymous REST catalog discovery returned HTTP 200 and exactly one matching entry. The exact bytes passed the mocked full UI sitting; a real signed-in production sitting has not been performed.

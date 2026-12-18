@@ -39,3 +39,7 @@ This is a partial source review, not a comprehensive comparison to Drive, all ex
 ## Sequences 01 publication
 
 See `SEQUENCES01-REVIEW.md` for its mathematical and scoped novelty checks, difficulty heuristic caveat, publication, proxy SHA/counts and anonymous discovery. Three more candidates are rejected: `cont-seq-19` repeats local `ind19-sa-18` with a different index; `cont-seq-06` is too close to `sa-p8-q13`; and `cont-seq-20` duplicates the telescoping product technique in `cont-seq-10`. `further-seq-01` remains unapproved due to an overlap concern. The remaining ten sets are not finished.
+
+## Quadratics 01 publication
+
+`QUADRATICS01-REVIEW.md` records the calculation screens, targeted duplicate review, quality heuristic and verified publication. Three of twelve sets are now published; nine remain.
