@@ -133689,7 +133689,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular courtyard has side lengths 13 m, 14 m and 15 m. What is its exact area in square metres?",
+      "prompt": "A triangular courtyard has side lengths 13 m, 14 m and 15 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(13+14+15)/2=21; K²=21×8×7×6=7056, so K=84.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
       "qtype": "mcq",
       "options": [
@@ -133705,7 +133705,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:3. A side of the smaller panel is 8 cm. Find the corresponding side of the larger panel.",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:3. A side of the smaller panel is 8 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 3; the matching side is 8×3=24 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
       "qtype": "mcq",
       "options": [
@@ -133721,7 +133721,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the altitude.",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=9×4=36; hence h=6 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
       "qtype": "mcq",
       "options": [
@@ -133737,7 +133737,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=3:5 and BC=32 cm, find BD.",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=3:5 and BC=32 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 3:5; BD=32×3/(3+5)=12 cm.\nShortcut: Allocate the whole side in 3:5 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
       "qtype": "mcq",
       "options": [
@@ -133753,7 +133753,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangular plot has legs 5 cm and 12 cm and hypotenuse 13 cm. Find the radius of its inscribed circle.",
+      "prompt": "A right triangular plot has legs 5 cm and 12 cm and hypotenuse 13 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=5×12/2=30 and s=(5+12+13)/2=15; r=K/s=2 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
       "qtype": "mcq",
       "options": [
@@ -133769,7 +133769,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The median from a triangle’s vertex to the opposite side is 18 cm. Find the distance from the vertex to the centroid.",
+      "prompt": "The median from a triangle’s vertex to the opposite side is 18 cm. Find the distance from the vertex to the centroid. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The centroid lies two-thirds of the way from each vertex along its median.\nStep-by-Step Solution: The centroid divides each median 2:1 from the vertex; vertex-to-centroid distance=18×2/3=12 cm.\nShortcut: Use the 2-part segment, not the 1-part segment.\nExam Trap: The centroid-to-side distance is only one-third of the median.",
       "qtype": "mcq",
       "options": [
@@ -133785,7 +133785,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has side lengths 5, 12 and 13 cm. Find its inradius without first calculating its area.",
+      "prompt": "A right triangle has side lengths 5, 12 and 13 cm. Find its inradius without first calculating its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For a right triangle with legs a,b and hypotenuse c, the inradius is (a+b−c)/2.\nStep-by-Step Solution: For a right triangle, r=(a+b−c)/2=(5+12−13)/2=2 cm.\nShortcut: Check which two lengths are the legs before substituting.\nExam Trap: Subtracting the hypotenuse from only one leg is not the formula.",
       "qtype": "mcq",
       "options": [
@@ -133801,7 +133801,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular logo is enlarged with every side multiplied by 3. Its original area is 16 cm². What is the enlarged area?",
+      "prompt": "A triangular logo is enlarged with every side multiplied by 3. Its original area is 16 cm². What is the enlarged area? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Similar figures’ areas scale as the square of the corresponding-side factor.\nStep-by-Step Solution: Area scales by the square of the side factor: 16×3²=144 cm².\nShortcut: Square the linear scale factor before multiplying the area.\nExam Trap: Multiplying area by 3, rather than 3², is the perimeter trap.",
       "qtype": "mcq",
       "options": [
@@ -133817,7 +133817,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular sign has base 18 cm and perpendicular height 14 cm. Find its area.",
+      "prompt": "A triangular sign has base 18 cm and perpendicular height 14 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Triangle area is half the product of a chosen base and its perpendicular height.\nStep-by-Step Solution: K=½×base×height=½×18×14=126 cm².\nShortcut: The height must be perpendicular to the chosen base.\nExam Trap: Do not use the sloping side as the height.",
       "qtype": "mcq",
       "options": [
@@ -133833,7 +133833,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangular brace has perpendicular legs 9 cm and 12 cm. Find the length of its hypotenuse.",
+      "prompt": "A right triangular brace has perpendicular legs 9 cm and 12 cm. Find the length of its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Pythagoras relates the two perpendicular legs to the hypotenuse.\nStep-by-Step Solution: By Pythagoras, c²=9²+12²=225; c=15 cm.\nShortcut: Square each leg, add, then take the positive square root.\nExam Trap: Adding the side lengths without squaring is not Pythagoras.",
       "qtype": "mcq",
       "options": [
@@ -133849,7 +133849,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular courtyard has side lengths 10 m, 17 m and 21 m. What is its exact area in square metres?",
+      "prompt": "A triangular courtyard has side lengths 10 m, 17 m and 21 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(10+17+21)/2=24; K²=24×14×7×3=7056, so K=84.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
       "qtype": "mcq",
       "options": [
@@ -133865,7 +133865,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 12 cm. Find the corresponding side of the larger panel.",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 12 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 2; the matching side is 12×2=24 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
       "qtype": "mcq",
       "options": [
@@ -133881,7 +133881,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 16 cm and 9 cm. Find the altitude.",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 16 cm and 9 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=16×9=144; hence h=12 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
       "qtype": "mcq",
       "options": [
@@ -133897,7 +133897,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=4:7 and BC=33 cm, find BD.",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=4:7 and BC=33 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 4:7; BD=33×4/(4+7)=12 cm.\nShortcut: Allocate the whole side in 4:7 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
       "qtype": "mcq",
       "options": [
@@ -133913,7 +133913,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangular plot has legs 8 cm and 15 cm and hypotenuse 17 cm. Find the radius of its inscribed circle.",
+      "prompt": "A right triangular plot has legs 8 cm and 15 cm and hypotenuse 17 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=8×15/2=60 and s=(8+15+17)/2=20; r=K/s=3 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
       "qtype": "mcq",
       "options": [
@@ -133929,7 +133929,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The median from a triangle’s vertex to the opposite side is 21 cm. Find the distance from the vertex to the centroid.",
+      "prompt": "The median from a triangle’s vertex to the opposite side is 21 cm. Find the distance from the vertex to the centroid. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The centroid lies two-thirds of the way from each vertex along its median.\nStep-by-Step Solution: The centroid divides each median 2:1 from the vertex; vertex-to-centroid distance=21×2/3=14 cm.\nShortcut: Use the 2-part segment, not the 1-part segment.\nExam Trap: The centroid-to-side distance is only one-third of the median.",
       "qtype": "mcq",
       "options": [
@@ -133945,7 +133945,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has side lengths 8, 15 and 17 cm. Find its inradius without first calculating its area.",
+      "prompt": "A right triangle has side lengths 8, 15 and 17 cm. Find its inradius without first calculating its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For a right triangle with legs a,b and hypotenuse c, the inradius is (a+b−c)/2.\nStep-by-Step Solution: For a right triangle, r=(a+b−c)/2=(8+15−17)/2=3 cm.\nShortcut: Check which two lengths are the legs before substituting.\nExam Trap: Subtracting the hypotenuse from only one leg is not the formula.",
       "qtype": "mcq",
       "options": [
@@ -133961,7 +133961,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular logo is enlarged with every side multiplied by 2. Its original area is 36 cm². What is the enlarged area?",
+      "prompt": "A triangular logo is enlarged with every side multiplied by 2. Its original area is 36 cm². What is the enlarged area? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Similar figures’ areas scale as the square of the corresponding-side factor.\nStep-by-Step Solution: Area scales by the square of the side factor: 36×2²=144 cm².\nShortcut: Square the linear scale factor before multiplying the area.\nExam Trap: Multiplying area by 2, rather than 2², is the perimeter trap.",
       "qtype": "mcq",
       "options": [
@@ -133977,7 +133977,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular sign has base 24 cm and perpendicular height 15 cm. Find its area.",
+      "prompt": "A triangular sign has base 24 cm and perpendicular height 15 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Triangle area is half the product of a chosen base and its perpendicular height.\nStep-by-Step Solution: K=½×base×height=½×24×15=180 cm².\nShortcut: The height must be perpendicular to the chosen base.\nExam Trap: Do not use the sloping side as the height.",
       "qtype": "mcq",
       "options": [
@@ -133993,7 +133993,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangular brace has perpendicular legs 12 cm and 16 cm. Find the length of its hypotenuse.",
+      "prompt": "A right triangular brace has perpendicular legs 12 cm and 16 cm. Find the length of its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Pythagoras relates the two perpendicular legs to the hypotenuse.\nStep-by-Step Solution: By Pythagoras, c²=12²+16²=400; c=20 cm.\nShortcut: Square each leg, add, then take the positive square root.\nExam Trap: Adding the side lengths without squaring is not Pythagoras.",
       "qtype": "mcq",
       "options": [
@@ -134009,7 +134009,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular courtyard has side lengths 13 m, 20 m and 21 m. What is its exact area in square metres?",
+      "prompt": "A triangular courtyard has side lengths 13 m, 20 m and 21 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(13+20+21)/2=27; K²=27×14×7×6=15876, so K=126.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
       "qtype": "sa",
       "answerText": "126"
@@ -134019,7 +134019,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 18 cm. Find the corresponding side of the larger panel.",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 18 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 2; the matching side is 18×2=36 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
       "qtype": "sa",
       "answerText": "36"
@@ -134029,7 +134029,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 25 cm and 4 cm. Find the altitude.",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 25 cm and 4 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=25×4=100; hence h=10 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
       "qtype": "sa",
       "answerText": "10"
@@ -134039,7 +134039,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=2:5 and BC=35 cm, find BD.",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=2:5 and BC=35 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 2:5; BD=35×2/(2+5)=10 cm.\nShortcut: Allocate the whole side in 2:5 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
       "qtype": "sa",
       "answerText": "10"
@@ -134049,7 +134049,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangular plot has legs 7 cm and 24 cm and hypotenuse 25 cm. Find the radius of its inscribed circle.",
+      "prompt": "A right triangular plot has legs 7 cm and 24 cm and hypotenuse 25 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=7×24/2=84 and s=(7+24+25)/2=28; r=K/s=3 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
       "qtype": "sa",
       "answerText": "3"
@@ -134059,7 +134059,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular courtyard has side lengths 13 m, 20 m and 21 m. What is its exact area in square metres?",
+      "prompt": "A triangular courtyard has side lengths 13 m, 20 m and 21 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(13+20+21)/2=27; K²=27×14×7×6=15876, so K=126.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
       "qtype": "mcq",
       "options": [
@@ -134075,7 +134075,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:3. A side of the smaller panel is 14 cm. Find the corresponding side of the larger panel.",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:3. A side of the smaller panel is 14 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 3; the matching side is 14×3=42 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
       "qtype": "mcq",
       "options": [
@@ -134091,7 +134091,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 25 cm and 4 cm. Find the altitude.",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 25 cm and 4 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=25×4=100; hence h=10 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
       "qtype": "mcq",
       "options": [
@@ -134107,7 +134107,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=5:7 and BC=36 cm, find BD.",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=5:7 and BC=36 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 5:7; BD=36×5/(5+7)=15 cm.\nShortcut: Allocate the whole side in 5:7 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
       "qtype": "mcq",
       "options": [
@@ -134123,7 +134123,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangular plot has legs 7 cm and 24 cm and hypotenuse 25 cm. Find the radius of its inscribed circle.",
+      "prompt": "A right triangular plot has legs 7 cm and 24 cm and hypotenuse 25 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=7×24/2=84 and s=(7+24+25)/2=28; r=K/s=3 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
       "qtype": "mcq",
       "options": [
@@ -134139,7 +134139,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The median from a triangle’s vertex to the opposite side is 24 cm. Find the distance from the vertex to the centroid.",
+      "prompt": "The median from a triangle’s vertex to the opposite side is 24 cm. Find the distance from the vertex to the centroid. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The centroid lies two-thirds of the way from each vertex along its median.\nStep-by-Step Solution: The centroid divides each median 2:1 from the vertex; vertex-to-centroid distance=24×2/3=16 cm.\nShortcut: Use the 2-part segment, not the 1-part segment.\nExam Trap: The centroid-to-side distance is only one-third of the median.",
       "qtype": "mcq",
       "options": [
@@ -134155,7 +134155,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has side lengths 7, 24 and 25 cm. Find its inradius without first calculating its area.",
+      "prompt": "A right triangle has side lengths 7, 24 and 25 cm. Find its inradius without first calculating its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For a right triangle with legs a,b and hypotenuse c, the inradius is (a+b−c)/2.\nStep-by-Step Solution: For a right triangle, r=(a+b−c)/2=(7+24−25)/2=3 cm.\nShortcut: Check which two lengths are the legs before substituting.\nExam Trap: Subtracting the hypotenuse from only one leg is not the formula.",
       "qtype": "mcq",
       "options": [
@@ -134171,7 +134171,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular logo is enlarged with every side multiplied by 3. Its original area is 64 cm². What is the enlarged area?",
+      "prompt": "A triangular logo is enlarged with every side multiplied by 3. Its original area is 64 cm². What is the enlarged area? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Similar figures’ areas scale as the square of the corresponding-side factor.\nStep-by-Step Solution: Area scales by the square of the side factor: 64×3²=576 cm².\nShortcut: Square the linear scale factor before multiplying the area.\nExam Trap: Multiplying area by 3, rather than 3², is the perimeter trap.",
       "qtype": "mcq",
       "options": [
@@ -134187,7 +134187,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular sign has base 28 cm and perpendicular height 12 cm. Find its area.",
+      "prompt": "A triangular sign has base 28 cm and perpendicular height 12 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Triangle area is half the product of a chosen base and its perpendicular height.\nStep-by-Step Solution: K=½×base×height=½×28×12=168 cm².\nShortcut: The height must be perpendicular to the chosen base.\nExam Trap: Do not use the sloping side as the height.",
       "qtype": "mcq",
       "options": [
@@ -134203,7 +134203,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangular brace has perpendicular legs 15 cm and 20 cm. Find the length of its hypotenuse.",
+      "prompt": "A right triangular brace has perpendicular legs 15 cm and 20 cm. Find the length of its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Pythagoras relates the two perpendicular legs to the hypotenuse.\nStep-by-Step Solution: By Pythagoras, c²=15²+20²=625; c=25 cm.\nShortcut: Square each leg, add, then take the positive square root.\nExam Trap: Adding the side lengths without squaring is not Pythagoras.",
       "qtype": "mcq",
       "options": [
@@ -134219,7 +134219,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular courtyard has side lengths 15 m, 20 m and 25 m. What is its exact area in square metres?",
+      "prompt": "A triangular courtyard has side lengths 15 m, 20 m and 25 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(15+20+25)/2=30; K²=30×15×10×5=22500, so K=150.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
       "qtype": "mcq",
       "options": [
@@ -134235,7 +134235,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 18 cm. Find the corresponding side of the larger panel.",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 18 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 2; the matching side is 18×2=36 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
       "qtype": "mcq",
       "options": [
@@ -134251,7 +134251,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 36 cm and 9 cm. Find the altitude.",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 36 cm and 9 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=36×9=324; hence h=18 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
       "qtype": "mcq",
       "options": [
@@ -134267,7 +134267,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=2:5 and BC=35 cm, find BD.",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=2:5 and BC=35 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 2:5; BD=35×2/(2+5)=10 cm.\nShortcut: Allocate the whole side in 2:5 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
       "qtype": "mcq",
       "options": [
@@ -134283,7 +134283,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangular plot has legs 9 cm and 12 cm and hypotenuse 15 cm. Find the radius of its inscribed circle.",
+      "prompt": "A right triangular plot has legs 9 cm and 12 cm and hypotenuse 15 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=9×12/2=54 and s=(9+12+15)/2=18; r=K/s=3 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
       "qtype": "mcq",
       "options": [
@@ -134299,7 +134299,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The median from a triangle’s vertex to the opposite side is 27 cm. Find the distance from the vertex to the centroid.",
+      "prompt": "The median from a triangle’s vertex to the opposite side is 27 cm. Find the distance from the vertex to the centroid. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The centroid lies two-thirds of the way from each vertex along its median.\nStep-by-Step Solution: The centroid divides each median 2:1 from the vertex; vertex-to-centroid distance=27×2/3=18 cm.\nShortcut: Use the 2-part segment, not the 1-part segment.\nExam Trap: The centroid-to-side distance is only one-third of the median.",
       "qtype": "mcq",
       "options": [
@@ -134315,7 +134315,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has side lengths 9, 12 and 15 cm. Find its inradius without first calculating its area.",
+      "prompt": "A right triangle has side lengths 9, 12 and 15 cm. Find its inradius without first calculating its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For a right triangle with legs a,b and hypotenuse c, the inradius is (a+b−c)/2.\nStep-by-Step Solution: For a right triangle, r=(a+b−c)/2=(9+12−15)/2=3 cm.\nShortcut: Check which two lengths are the legs before substituting.\nExam Trap: Subtracting the hypotenuse from only one leg is not the formula.",
       "qtype": "mcq",
       "options": [
@@ -134331,7 +134331,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular logo is enlarged with every side multiplied by 2. Its original area is 100 cm². What is the enlarged area?",
+      "prompt": "A triangular logo is enlarged with every side multiplied by 2. Its original area is 100 cm². What is the enlarged area? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Similar figures’ areas scale as the square of the corresponding-side factor.\nStep-by-Step Solution: Area scales by the square of the side factor: 100×2²=400 cm².\nShortcut: Square the linear scale factor before multiplying the area.\nExam Trap: Multiplying area by 2, rather than 2², is the perimeter trap.",
       "qtype": "mcq",
       "options": [
@@ -134347,7 +134347,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular sign has base 32 cm and perpendicular height 9 cm. Find its area.",
+      "prompt": "A triangular sign has base 32 cm and perpendicular height 9 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Triangle area is half the product of a chosen base and its perpendicular height.\nStep-by-Step Solution: K=½×base×height=½×32×9=144 cm².\nShortcut: The height must be perpendicular to the chosen base.\nExam Trap: Do not use the sloping side as the height.",
       "qtype": "mcq",
       "options": [
@@ -134363,7 +134363,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangular brace has perpendicular legs 8 cm and 15 cm. Find the length of its hypotenuse.",
+      "prompt": "A right triangular brace has perpendicular legs 8 cm and 15 cm. Find the length of its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Pythagoras relates the two perpendicular legs to the hypotenuse.\nStep-by-Step Solution: By Pythagoras, c²=8²+15²=289; c=17 cm.\nShortcut: Square each leg, add, then take the positive square root.\nExam Trap: Adding the side lengths without squaring is not Pythagoras.",
       "qtype": "mcq",
       "options": [
@@ -134379,7 +134379,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular courtyard has side lengths 13 m, 14 m and 15 m. What is its exact area in square metres?",
+      "prompt": "A triangular courtyard has side lengths 13 m, 14 m and 15 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(13+14+15)/2=21; K²=21×8×7×6=7056, so K=84.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
       "qtype": "sa",
       "answerText": "84"
@@ -134389,7 +134389,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 12 cm. Find the corresponding side of the larger panel.",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 12 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 2; the matching side is 12×2=24 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
       "qtype": "sa",
       "answerText": "24"
@@ -134399,7 +134399,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the altitude.",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=9×4=36; hence h=6 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
       "qtype": "sa",
       "answerText": "6"
@@ -134409,7 +134409,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=4:7 and BC=33 cm, find BD.",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=4:7 and BC=33 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 4:7; BD=33×4/(4+7)=12 cm.\nShortcut: Allocate the whole side in 4:7 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
       "qtype": "sa",
       "answerText": "12"
@@ -134419,7 +134419,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangular plot has legs 5 cm and 12 cm and hypotenuse 13 cm. Find the radius of its inscribed circle.",
+      "prompt": "A right triangular plot has legs 5 cm and 12 cm and hypotenuse 13 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=5×12/2=30 and s=(5+12+13)/2=15; r=K/s=2 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
       "qtype": "sa",
       "answerText": "2"
@@ -134429,7 +134429,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From an external point P, a secant has external segment 4 cm and whole length 25 cm. Find the length of a tangent from P to the circle.",
+      "prompt": "From an external point P, a secant has external segment 4 cm and whole length 25 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=4×25=100; PT=10 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
       "qtype": "mcq",
       "options": [
@@ -134445,7 +134445,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two chords intersect inside a circle. One chord has segments 3 cm and 16 cm; the other has segments 6 cm and x cm. Find x.",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 3 cm and 16 cm; the other has segments 6 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 3×16=6×x, so x=48/6=8 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
       "qtype": "mcq",
       "options": [
@@ -134461,7 +134461,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An inscribed angle subtending an arc is 32°. Find the central angle subtending that same arc.",
+      "prompt": "An inscribed angle subtending an arc is 32°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×32°=64°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
       "qtype": "mcq",
       "options": [
@@ -134477,7 +134477,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cyclic quadrilateral has opposite angles 60° and 2x°. Find x.",
+      "prompt": "A cyclic quadrilateral has opposite angles 60° and 2x°. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 60°+2x=180°, so x=60°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
       "qtype": "mcq",
       "options": [
@@ -134493,7 +134493,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular track has radius 14 cm. Find the arc length for a central angle of 90°, using π=22/7.",
+      "prompt": "A circular track has radius 14 cm. Find the arc length for a central angle of 90°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(90/360)×2×22/7×14=11 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
       "qtype": "mcq",
       "options": [
@@ -134509,7 +134509,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector has radius 14 cm and central angle 90°. Find its area using π=22/7.",
+      "prompt": "A sector has radius 14 cm and central angle 90°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A sector’s area is the same fraction of a circle’s area as its central angle is of 360°.\nStep-by-Step Solution: Sector area=(90/360)×πr²=(90/360)×22/7×14²=154 cm².\nShortcut: Square the radius; the arc formula uses only one power of r.\nExam Trap: Using θ/180 doubles the sector.",
       "qtype": "mcq",
       "options": [
@@ -134525,7 +134525,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A chord lies 5 cm from the centre of a circle of radius 13 cm. Find the chord’s full length.",
+      "prompt": "A chord lies 5 cm from the centre of a circle of radius 13 cm. Find the chord’s full length. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The perpendicular from a circle’s centre to a chord bisects the chord.\nStep-by-Step Solution: The perpendicular from the centre bisects the chord. Half-chord=√(13²−5²)=12; chord=24 cm.\nShortcut: Use Pythagoras for the half-chord, then double it.\nExam Trap: Reporting the half-chord gives half the requested length.",
       "qtype": "mcq",
       "options": [
@@ -134541,7 +134541,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A point is 13 cm from the centre of a circle of radius 5 cm. Find the length of a tangent from the point to the circle.",
+      "prompt": "A point is 13 cm from the centre of a circle of radius 5 cm. Find the length of a tangent from the point to the circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A radius to the point of tangency is perpendicular to the tangent.\nStep-by-Step Solution: The radius meets the tangent at 90°, so tangent length=√(13²−5²)=12 cm.\nShortcut: The centre-to-point distance is the hypotenuse of the right triangle.\nExam Trap: Subtract the radius squared from the hypotenuse squared.",
       "qtype": "mcq",
       "options": [
@@ -134557,7 +134557,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A washer has outer radius 14 cm and inner radius 7 cm. Find the area of the material, using π=22/7.",
+      "prompt": "A washer has outer radius 14 cm and inner radius 7 cm. Find the area of the material, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of an annulus is the outer-circle area minus the inner-circle area.\nStep-by-Step Solution: Ring area=π(R²−r²)=22/7×(14²−7²)=462 cm².\nShortcut: Factor as π(R²−r²) to reduce arithmetic.\nExam Trap: Subtract radii before squaring is not valid.",
       "qtype": "mcq",
       "options": [
@@ -134573,7 +134573,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 5 cm and whole length 20 cm. What is the common power of the point?",
+      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 5 cm and whole length 20 cm. What is the common power of the point? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The power of an external point equals external part × whole secant for either secant.\nStep-by-Step Solution: For two secants from the same external point, power=external×whole=5×20=100 cm².\nShortcut: Use the whole secant length, not only the inside segment.\nExam Trap: The product has square-length units.",
       "qtype": "mcq",
       "options": [
@@ -134589,7 +134589,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From an external point P, a secant has external segment 9 cm and whole length 16 cm. Find the length of a tangent from P to the circle.",
+      "prompt": "From an external point P, a secant has external segment 9 cm and whole length 16 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=9×16=144; PT=12 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
       "qtype": "mcq",
       "options": [
@@ -134605,7 +134605,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two chords intersect inside a circle. One chord has segments 4 cm and 12 cm; the other has segments 6 cm and x cm. Find x.",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 4 cm and 12 cm; the other has segments 6 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 4×12=6×x, so x=48/6=8 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
       "qtype": "mcq",
       "options": [
@@ -134621,7 +134621,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An inscribed angle subtending an arc is 27°. Find the central angle subtending that same arc.",
+      "prompt": "An inscribed angle subtending an arc is 27°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×27°=54°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
       "qtype": "mcq",
       "options": [
@@ -134637,7 +134637,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cyclic quadrilateral has opposite angles 45° and 3x°. Find x.",
+      "prompt": "A cyclic quadrilateral has opposite angles 45° and 3x°. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 45°+3x=180°, so x=45°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
       "qtype": "mcq",
       "options": [
@@ -134653,7 +134653,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular track has radius 21 cm. Find the arc length for a central angle of 120°, using π=22/7.",
+      "prompt": "A circular track has radius 21 cm. Find the arc length for a central angle of 120°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(120/360)×2×22/7×21=22 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
       "qtype": "mcq",
       "options": [
@@ -134669,7 +134669,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector has radius 21 cm and central angle 120°. Find its area using π=22/7.",
+      "prompt": "A sector has radius 21 cm and central angle 120°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A sector’s area is the same fraction of a circle’s area as its central angle is of 360°.\nStep-by-Step Solution: Sector area=(120/360)×πr²=(120/360)×22/7×21²=462 cm².\nShortcut: Square the radius; the arc formula uses only one power of r.\nExam Trap: Using θ/180 doubles the sector.",
       "qtype": "mcq",
       "options": [
@@ -134685,7 +134685,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A chord lies 8 cm from the centre of a circle of radius 17 cm. Find the chord’s full length.",
+      "prompt": "A chord lies 8 cm from the centre of a circle of radius 17 cm. Find the chord’s full length. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The perpendicular from a circle’s centre to a chord bisects the chord.\nStep-by-Step Solution: The perpendicular from the centre bisects the chord. Half-chord=√(17²−8²)=15; chord=30 cm.\nShortcut: Use Pythagoras for the half-chord, then double it.\nExam Trap: Reporting the half-chord gives half the requested length.",
       "qtype": "mcq",
       "options": [
@@ -134701,7 +134701,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A point is 17 cm from the centre of a circle of radius 8 cm. Find the length of a tangent from the point to the circle.",
+      "prompt": "A point is 17 cm from the centre of a circle of radius 8 cm. Find the length of a tangent from the point to the circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A radius to the point of tangency is perpendicular to the tangent.\nStep-by-Step Solution: The radius meets the tangent at 90°, so tangent length=√(17²−8²)=15 cm.\nShortcut: The centre-to-point distance is the hypotenuse of the right triangle.\nExam Trap: Subtract the radius squared from the hypotenuse squared.",
       "qtype": "mcq",
       "options": [
@@ -134717,7 +134717,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A washer has outer radius 21 cm and inner radius 14 cm. Find the area of the material, using π=22/7.",
+      "prompt": "A washer has outer radius 21 cm and inner radius 14 cm. Find the area of the material, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of an annulus is the outer-circle area minus the inner-circle area.\nStep-by-Step Solution: Ring area=π(R²−r²)=22/7×(21²−14²)=770 cm².\nShortcut: Factor as π(R²−r²) to reduce arithmetic.\nExam Trap: Subtract radii before squaring is not valid.",
       "qtype": "mcq",
       "options": [
@@ -134733,7 +134733,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 7 cm and whole length 18 cm. What is the common power of the point?",
+      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 7 cm and whole length 18 cm. What is the common power of the point? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The power of an external point equals external part × whole secant for either secant.\nStep-by-Step Solution: For two secants from the same external point, power=external×whole=7×18=126 cm².\nShortcut: Use the whole secant length, not only the inside segment.\nExam Trap: The product has square-length units.",
       "qtype": "mcq",
       "options": [
@@ -134749,7 +134749,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From an external point P, a secant has external segment 5 cm and whole length 20 cm. Find the length of a tangent from P to the circle.",
+      "prompt": "From an external point P, a secant has external segment 5 cm and whole length 20 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=5×20=100; PT=10 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
       "qtype": "sa",
       "answerText": "10"
@@ -134759,7 +134759,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two chords intersect inside a circle. One chord has segments 6 cm and 14 cm; the other has segments 7 cm and x cm. Find x.",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 6 cm and 14 cm; the other has segments 7 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 6×14=7×x, so x=84/7=12 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
       "qtype": "sa",
       "answerText": "12"
@@ -134769,7 +134769,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An inscribed angle subtending an arc is 38°. Find the central angle subtending that same arc.",
+      "prompt": "An inscribed angle subtending an arc is 38°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×38°=76°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
       "qtype": "sa",
       "answerText": "76"
@@ -134779,7 +134779,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cyclic quadrilateral has opposite angles 120° and 5x°. Find x.",
+      "prompt": "A cyclic quadrilateral has opposite angles 120° and 5x°. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 120°+5x=180°, so x=12°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
       "qtype": "sa",
       "answerText": "12"
@@ -134789,7 +134789,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular track has radius 28 cm. Find the arc length for a central angle of 45°, using π=22/7.",
+      "prompt": "A circular track has radius 28 cm. Find the arc length for a central angle of 45°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(45/360)×2×22/7×28=11 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
       "qtype": "sa",
       "answerText": "11"
@@ -134799,7 +134799,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From an external point P, a secant has external segment 5 cm and whole length 20 cm. Find the length of a tangent from P to the circle.",
+      "prompt": "From an external point P, a secant has external segment 5 cm and whole length 20 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=5×20=100; PT=10 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
       "qtype": "mcq",
       "options": [
@@ -134815,7 +134815,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two chords intersect inside a circle. One chord has segments 5 cm and 18 cm; the other has segments 9 cm and x cm. Find x.",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 5 cm and 18 cm; the other has segments 9 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 5×18=9×x, so x=90/9=10 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
       "qtype": "mcq",
       "options": [
@@ -134831,7 +134831,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An inscribed angle subtending an arc is 38°. Find the central angle subtending that same arc.",
+      "prompt": "An inscribed angle subtending an arc is 38°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×38°=76°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
       "qtype": "mcq",
       "options": [
@@ -134847,7 +134847,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cyclic quadrilateral has opposite angles 100° and 4x°. Find x.",
+      "prompt": "A cyclic quadrilateral has opposite angles 100° and 4x°. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 100°+4x=180°, so x=20°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
       "qtype": "mcq",
       "options": [
@@ -134863,7 +134863,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular track has radius 28 cm. Find the arc length for a central angle of 45°, using π=22/7.",
+      "prompt": "A circular track has radius 28 cm. Find the arc length for a central angle of 45°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(45/360)×2×22/7×28=11 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
       "qtype": "mcq",
       "options": [
@@ -134879,7 +134879,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector has radius 7 cm and central angle 180°. Find its area using π=22/7.",
+      "prompt": "A sector has radius 7 cm and central angle 180°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A sector’s area is the same fraction of a circle’s area as its central angle is of 360°.\nStep-by-Step Solution: Sector area=(180/360)×πr²=(180/360)×22/7×7²=77 cm².\nShortcut: Square the radius; the arc formula uses only one power of r.\nExam Trap: Using θ/180 doubles the sector.",
       "qtype": "mcq",
       "options": [
@@ -134895,7 +134895,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A chord lies 7 cm from the centre of a circle of radius 25 cm. Find the chord’s full length.",
+      "prompt": "A chord lies 7 cm from the centre of a circle of radius 25 cm. Find the chord’s full length. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The perpendicular from a circle’s centre to a chord bisects the chord.\nStep-by-Step Solution: The perpendicular from the centre bisects the chord. Half-chord=√(25²−7²)=24; chord=48 cm.\nShortcut: Use Pythagoras for the half-chord, then double it.\nExam Trap: Reporting the half-chord gives half the requested length.",
       "qtype": "mcq",
       "options": [
@@ -134911,7 +134911,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A point is 25 cm from the centre of a circle of radius 7 cm. Find the length of a tangent from the point to the circle.",
+      "prompt": "A point is 25 cm from the centre of a circle of radius 7 cm. Find the length of a tangent from the point to the circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A radius to the point of tangency is perpendicular to the tangent.\nStep-by-Step Solution: The radius meets the tangent at 90°, so tangent length=√(25²−7²)=24 cm.\nShortcut: The centre-to-point distance is the hypotenuse of the right triangle.\nExam Trap: Subtract the radius squared from the hypotenuse squared.",
       "qtype": "mcq",
       "options": [
@@ -134927,7 +134927,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A washer has outer radius 28 cm and inner radius 21 cm. Find the area of the material, using π=22/7.",
+      "prompt": "A washer has outer radius 28 cm and inner radius 21 cm. Find the area of the material, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of an annulus is the outer-circle area minus the inner-circle area.\nStep-by-Step Solution: Ring area=π(R²−r²)=22/7×(28²−21²)=1078 cm².\nShortcut: Factor as π(R²−r²) to reduce arithmetic.\nExam Trap: Subtract radii before squaring is not valid.",
       "qtype": "mcq",
       "options": [
@@ -134943,7 +134943,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 9 cm and whole length 25 cm. What is the common power of the point?",
+      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 9 cm and whole length 25 cm. What is the common power of the point? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The power of an external point equals external part × whole secant for either secant.\nStep-by-Step Solution: For two secants from the same external point, power=external×whole=9×25=225 cm².\nShortcut: Use the whole secant length, not only the inside segment.\nExam Trap: The product has square-length units.",
       "qtype": "mcq",
       "options": [
@@ -134959,7 +134959,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From an external point P, a secant has external segment 8 cm and whole length 18 cm. Find the length of a tangent from P to the circle.",
+      "prompt": "From an external point P, a secant has external segment 8 cm and whole length 18 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=8×18=144; PT=12 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
       "qtype": "mcq",
       "options": [
@@ -134975,7 +134975,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two chords intersect inside a circle. One chord has segments 6 cm and 14 cm; the other has segments 7 cm and x cm. Find x.",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 6 cm and 14 cm; the other has segments 7 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 6×14=7×x, so x=84/7=12 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
       "qtype": "mcq",
       "options": [
@@ -134991,7 +134991,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An inscribed angle subtending an arc is 41°. Find the central angle subtending that same arc.",
+      "prompt": "An inscribed angle subtending an arc is 41°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×41°=82°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
       "qtype": "mcq",
       "options": [
@@ -135007,7 +135007,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cyclic quadrilateral has opposite angles 120° and 5x°. Find x.",
+      "prompt": "A cyclic quadrilateral has opposite angles 120° and 5x°. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 120°+5x=180°, so x=12°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
       "qtype": "mcq",
       "options": [
@@ -135023,7 +135023,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular track has radius 35 cm. Find the arc length for a central angle of 72°, using π=22/7.",
+      "prompt": "A circular track has radius 35 cm. Find the arc length for a central angle of 72°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(72/360)×2×22/7×35=22 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
       "qtype": "mcq",
       "options": [
@@ -135039,7 +135039,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector has radius 28 cm and central angle 45°. Find its area using π=22/7.",
+      "prompt": "A sector has radius 28 cm and central angle 45°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A sector’s area is the same fraction of a circle’s area as its central angle is of 360°.\nStep-by-Step Solution: Sector area=(45/360)×πr²=(45/360)×22/7×28²=308 cm².\nShortcut: Square the radius; the arc formula uses only one power of r.\nExam Trap: Using θ/180 doubles the sector.",
       "qtype": "mcq",
       "options": [
@@ -135055,7 +135055,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A chord lies 6 cm from the centre of a circle of radius 10 cm. Find the chord’s full length.",
+      "prompt": "A chord lies 6 cm from the centre of a circle of radius 10 cm. Find the chord’s full length. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The perpendicular from a circle’s centre to a chord bisects the chord.\nStep-by-Step Solution: The perpendicular from the centre bisects the chord. Half-chord=√(10²−6²)=8; chord=16 cm.\nShortcut: Use Pythagoras for the half-chord, then double it.\nExam Trap: Reporting the half-chord gives half the requested length.",
       "qtype": "mcq",
       "options": [
@@ -135071,7 +135071,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A point is 10 cm from the centre of a circle of radius 6 cm. Find the length of a tangent from the point to the circle.",
+      "prompt": "A point is 10 cm from the centre of a circle of radius 6 cm. Find the length of a tangent from the point to the circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A radius to the point of tangency is perpendicular to the tangent.\nStep-by-Step Solution: The radius meets the tangent at 90°, so tangent length=√(10²−6²)=8 cm.\nShortcut: The centre-to-point distance is the hypotenuse of the right triangle.\nExam Trap: Subtract the radius squared from the hypotenuse squared.",
       "qtype": "mcq",
       "options": [
@@ -135087,7 +135087,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A washer has outer radius 35 cm and inner radius 28 cm. Find the area of the material, using π=22/7.",
+      "prompt": "A washer has outer radius 35 cm and inner radius 28 cm. Find the area of the material, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of an annulus is the outer-circle area minus the inner-circle area.\nStep-by-Step Solution: Ring area=π(R²−r²)=22/7×(35²−28²)=1386 cm².\nShortcut: Factor as π(R²−r²) to reduce arithmetic.\nExam Trap: Subtract radii before squaring is not valid.",
       "qtype": "mcq",
       "options": [
@@ -135103,7 +135103,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 4 cm and whole length 36 cm. What is the common power of the point?",
+      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 4 cm and whole length 36 cm. What is the common power of the point? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The power of an external point equals external part × whole secant for either secant.\nStep-by-Step Solution: For two secants from the same external point, power=external×whole=4×36=144 cm².\nShortcut: Use the whole secant length, not only the inside segment.\nExam Trap: The product has square-length units.",
       "qtype": "mcq",
       "options": [
@@ -135119,7 +135119,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From an external point P, a secant has external segment 4 cm and whole length 25 cm. Find the length of a tangent from P to the circle.",
+      "prompt": "From an external point P, a secant has external segment 4 cm and whole length 25 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=4×25=100; PT=10 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
       "qtype": "sa",
       "answerText": "10"
@@ -135129,7 +135129,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two chords intersect inside a circle. One chord has segments 4 cm and 12 cm; the other has segments 6 cm and x cm. Find x.",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 4 cm and 12 cm; the other has segments 6 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 4×12=6×x, so x=48/6=8 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
       "qtype": "sa",
       "answerText": "8"
@@ -135139,7 +135139,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An inscribed angle subtending an arc is 32°. Find the central angle subtending that same arc.",
+      "prompt": "An inscribed angle subtending an arc is 32°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×32°=64°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
       "qtype": "sa",
       "answerText": "64"
@@ -135149,7 +135149,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cyclic quadrilateral has opposite angles 45° and 3x°. Find x.",
+      "prompt": "A cyclic quadrilateral has opposite angles 45° and 3x°. Find x. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 45°+3x=180°, so x=45°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
       "qtype": "sa",
       "answerText": "45"
@@ -135159,7 +135159,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular track has radius 14 cm. Find the arc length for a central angle of 90°, using π=22/7.",
+      "prompt": "A circular track has radius 14 cm. Find the arc length for a central angle of 90°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(90/360)×2×22/7×14=11 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
       "qtype": "sa",
       "answerText": "11"
@@ -135169,7 +135169,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the interior angles of a 9-sided convex polygon.",
+      "prompt": "Find the sum of the interior angles of a 9-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(9−2)×180°=1260°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
       "qtype": "mcq",
       "options": [
@@ -135185,7 +135185,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Each exterior angle of a regular polygon is 24°. How many sides does it have?",
+      "prompt": "Each exterior angle of a regular polygon is 24°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/24°=15.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
       "qtype": "mcq",
       "options": [
@@ -135201,7 +135201,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "How many diagonals does a convex 12-gon have?",
+      "prompt": "How many diagonals does a convex 12-gon have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=12×(12−3)/2=54.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
       "qtype": "mcq",
       "options": [
@@ -135217,7 +135217,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A trapezoidal field has parallel sides 18 m and 32 m, separated by a perpendicular distance of 10 m. Find its area.",
+      "prompt": "A trapezoidal field has parallel sides 18 m and 32 m, separated by a perpendicular distance of 10 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(18+32)×10=250 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
       "qtype": "mcq",
       "options": [
@@ -135233,7 +135233,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The diagonals of a rhombus are 16 cm and 30 cm. Find its area.",
+      "prompt": "The diagonals of a rhombus are 16 cm and 30 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×16×30=240 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
       "qtype": "mcq",
       "options": [
@@ -135249,7 +135249,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rectangular screen measures 9 cm by 12 cm. Find the length of its diagonal.",
+      "prompt": "A rectangular screen measures 9 cm by 12 cm. Find the length of its diagonal. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A rectangle’s diagonal and two side lengths form a right triangle.\nStep-by-Step Solution: The rectangle diagonal is √(9²+12²)=√225=15 cm.\nShortcut: Use Pythagoras on the perpendicular sides.\nExam Trap: The diagonal is not the sum of the side lengths.",
       "qtype": "mcq",
       "options": [
@@ -135265,7 +135265,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "One interior angle of a parallelogram is 68°. Find an adjacent interior angle.",
+      "prompt": "One interior angle of a parallelogram is 68°. Find an adjacent interior angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Adjacent angles in a parallelogram sum to 180°.\nStep-by-Step Solution: Adjacent angles of a parallelogram are supplementary, so the other angle=180°−68°=112°.\nShortcut: Opposite angles are equal; adjacent ones are supplementary.\nExam Trap: Do not report the opposite angle.",
       "qtype": "mcq",
       "options": [
@@ -135281,7 +135281,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cyclic quadrilateral has one angle of 71°. Find its opposite angle.",
+      "prompt": "A cyclic quadrilateral has one angle of 71°. Find its opposite angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°; the missing angle is 180°−71°=109°.\nShortcut: Use the fact that all four vertices lie on one circle.\nExam Trap: Adjacent angles are not the pair specified.",
       "qtype": "mcq",
       "options": [
@@ -135297,7 +135297,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A square has area 81 cm². Find its perimeter.",
+      "prompt": "A square has area 81 cm². Find its perimeter. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Recover the side from the square root of area, then multiply by four.\nStep-by-Step Solution: Side=√81=9 cm; perimeter=4×9=36 cm.\nShortcut: Take the square root before using the perimeter formula.\nExam Trap: Area is not the side length.",
       "qtype": "mcq",
       "options": [
@@ -135313,7 +135313,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find each interior angle of a regular 12-gon.",
+      "prompt": "Find each interior angle of a regular 12-gon. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A regular polygon divides its interior-angle sum equally among its vertices.\nStep-by-Step Solution: Each interior angle=(12−2)×180°/12=150°.\nShortcut: Compute the sum first, then divide by n.\nExam Trap: 360°/n is the exterior angle, not the interior angle.",
       "qtype": "mcq",
       "options": [
@@ -135329,7 +135329,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the interior angles of a 11-sided convex polygon.",
+      "prompt": "Find the sum of the interior angles of a 11-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(11−2)×180°=1620°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
       "qtype": "mcq",
       "options": [
@@ -135345,7 +135345,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Each exterior angle of a regular polygon is 20°. How many sides does it have?",
+      "prompt": "Each exterior angle of a regular polygon is 20°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/20°=18.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
       "qtype": "mcq",
       "options": [
@@ -135361,7 +135361,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "How many diagonals does a convex 14-gon have?",
+      "prompt": "How many diagonals does a convex 14-gon have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=14×(14−3)/2=77.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
       "qtype": "mcq",
       "options": [
@@ -135377,7 +135377,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A trapezoidal field has parallel sides 24 m and 40 m, separated by a perpendicular distance of 12 m. Find its area.",
+      "prompt": "A trapezoidal field has parallel sides 24 m and 40 m, separated by a perpendicular distance of 12 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(24+40)×12=384 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
       "qtype": "mcq",
       "options": [
@@ -135393,7 +135393,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The diagonals of a rhombus are 18 cm and 24 cm. Find its area.",
+      "prompt": "The diagonals of a rhombus are 18 cm and 24 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×18×24=216 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
       "qtype": "mcq",
       "options": [
@@ -135409,7 +135409,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rectangular screen measures 12 cm by 16 cm. Find the length of its diagonal.",
+      "prompt": "A rectangular screen measures 12 cm by 16 cm. Find the length of its diagonal. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A rectangle’s diagonal and two side lengths form a right triangle.\nStep-by-Step Solution: The rectangle diagonal is √(12²+16²)=√400=20 cm.\nShortcut: Use Pythagoras on the perpendicular sides.\nExam Trap: The diagonal is not the sum of the side lengths.",
       "qtype": "mcq",
       "options": [
@@ -135425,7 +135425,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "One interior angle of a parallelogram is 73°. Find an adjacent interior angle.",
+      "prompt": "One interior angle of a parallelogram is 73°. Find an adjacent interior angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Adjacent angles in a parallelogram sum to 180°.\nStep-by-Step Solution: Adjacent angles of a parallelogram are supplementary, so the other angle=180°−73°=107°.\nShortcut: Opposite angles are equal; adjacent ones are supplementary.\nExam Trap: Do not report the opposite angle.",
       "qtype": "mcq",
       "options": [
@@ -135441,7 +135441,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cyclic quadrilateral has one angle of 83°. Find its opposite angle.",
+      "prompt": "A cyclic quadrilateral has one angle of 83°. Find its opposite angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°; the missing angle is 180°−83°=97°.\nShortcut: Use the fact that all four vertices lie on one circle.\nExam Trap: Adjacent angles are not the pair specified.",
       "qtype": "mcq",
       "options": [
@@ -135457,7 +135457,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A square has area 121 cm². Find its perimeter.",
+      "prompt": "A square has area 121 cm². Find its perimeter. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Recover the side from the square root of area, then multiply by four.\nStep-by-Step Solution: Side=√121=11 cm; perimeter=4×11=44 cm.\nShortcut: Take the square root before using the perimeter formula.\nExam Trap: Area is not the side length.",
       "qtype": "mcq",
       "options": [
@@ -135473,7 +135473,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find each interior angle of a regular 15-gon.",
+      "prompt": "Find each interior angle of a regular 15-gon. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A regular polygon divides its interior-angle sum equally among its vertices.\nStep-by-Step Solution: Each interior angle=(15−2)×180°/15=156°.\nShortcut: Compute the sum first, then divide by n.\nExam Trap: 360°/n is the exterior angle, not the interior angle.",
       "qtype": "mcq",
       "options": [
@@ -135489,7 +135489,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the interior angles of a 13-sided convex polygon.",
+      "prompt": "Find the sum of the interior angles of a 13-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(13−2)×180°=1980°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
       "qtype": "sa",
       "answerText": "1980"
@@ -135499,7 +135499,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Each exterior angle of a regular polygon is 15°. How many sides does it have?",
+      "prompt": "Each exterior angle of a regular polygon is 15°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/15°=24.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
       "qtype": "sa",
       "answerText": "24"
@@ -135509,7 +135509,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "How many diagonals does a convex 16-gon have?",
+      "prompt": "How many diagonals does a convex 16-gon have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=16×(16−3)/2=104.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
       "qtype": "sa",
       "answerText": "104"
@@ -135519,7 +135519,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A trapezoidal field has parallel sides 28 m and 44 m, separated by a perpendicular distance of 8 m. Find its area.",
+      "prompt": "A trapezoidal field has parallel sides 28 m and 44 m, separated by a perpendicular distance of 8 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(28+44)×8=288 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
       "qtype": "sa",
       "answerText": "288"
@@ -135529,7 +135529,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The diagonals of a rhombus are 20 cm and 24 cm. Find its area.",
+      "prompt": "The diagonals of a rhombus are 20 cm and 24 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×20×24=240 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
       "qtype": "sa",
       "answerText": "240"
@@ -135539,7 +135539,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the interior angles of a 13-sided convex polygon.",
+      "prompt": "Find the sum of the interior angles of a 13-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(13−2)×180°=1980°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
       "qtype": "mcq",
       "options": [
@@ -135555,7 +135555,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Each exterior angle of a regular polygon is 18°. How many sides does it have?",
+      "prompt": "Each exterior angle of a regular polygon is 18°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/18°=20.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
       "qtype": "mcq",
       "options": [
@@ -135571,7 +135571,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "How many diagonals does a convex 16-gon have?",
+      "prompt": "How many diagonals does a convex 16-gon have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=16×(16−3)/2=104.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
       "qtype": "mcq",
       "options": [
@@ -135587,7 +135587,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A trapezoidal field has parallel sides 15 m and 33 m, separated by a perpendicular distance of 9 m. Find its area.",
+      "prompt": "A trapezoidal field has parallel sides 15 m and 33 m, separated by a perpendicular distance of 9 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(15+33)×9=216 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
       "qtype": "mcq",
       "options": [
@@ -135603,7 +135603,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The diagonals of a rhombus are 20 cm and 24 cm. Find its area.",
+      "prompt": "The diagonals of a rhombus are 20 cm and 24 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×20×24=240 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
       "qtype": "mcq",
       "options": [
@@ -135619,7 +135619,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rectangular screen measures 7 cm by 24 cm. Find the length of its diagonal.",
+      "prompt": "A rectangular screen measures 7 cm by 24 cm. Find the length of its diagonal. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A rectangle’s diagonal and two side lengths form a right triangle.\nStep-by-Step Solution: The rectangle diagonal is √(7²+24²)=√625=25 cm.\nShortcut: Use Pythagoras on the perpendicular sides.\nExam Trap: The diagonal is not the sum of the side lengths.",
       "qtype": "mcq",
       "options": [
@@ -135635,7 +135635,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "One interior angle of a parallelogram is 58°. Find an adjacent interior angle.",
+      "prompt": "One interior angle of a parallelogram is 58°. Find an adjacent interior angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Adjacent angles in a parallelogram sum to 180°.\nStep-by-Step Solution: Adjacent angles of a parallelogram are supplementary, so the other angle=180°−58°=122°.\nShortcut: Opposite angles are equal; adjacent ones are supplementary.\nExam Trap: Do not report the opposite angle.",
       "qtype": "mcq",
       "options": [
@@ -135651,7 +135651,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cyclic quadrilateral has one angle of 96°. Find its opposite angle.",
+      "prompt": "A cyclic quadrilateral has one angle of 96°. Find its opposite angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°; the missing angle is 180°−96°=84°.\nShortcut: Use the fact that all four vertices lie on one circle.\nExam Trap: Adjacent angles are not the pair specified.",
       "qtype": "mcq",
       "options": [
@@ -135667,7 +135667,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A square has area 169 cm². Find its perimeter.",
+      "prompt": "A square has area 169 cm². Find its perimeter. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Recover the side from the square root of area, then multiply by four.\nStep-by-Step Solution: Side=√169=13 cm; perimeter=4×13=52 cm.\nShortcut: Take the square root before using the perimeter formula.\nExam Trap: Area is not the side length.",
       "qtype": "mcq",
       "options": [
@@ -135683,7 +135683,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find each interior angle of a regular 18-gon.",
+      "prompt": "Find each interior angle of a regular 18-gon. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A regular polygon divides its interior-angle sum equally among its vertices.\nStep-by-Step Solution: Each interior angle=(18−2)×180°/18=160°.\nShortcut: Compute the sum first, then divide by n.\nExam Trap: 360°/n is the exterior angle, not the interior angle.",
       "qtype": "mcq",
       "options": [
@@ -135699,7 +135699,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the interior angles of a 15-sided convex polygon.",
+      "prompt": "Find the sum of the interior angles of a 15-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(15−2)×180°=2340°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
       "qtype": "mcq",
       "options": [
@@ -135715,7 +135715,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Each exterior angle of a regular polygon is 15°. How many sides does it have?",
+      "prompt": "Each exterior angle of a regular polygon is 15°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/15°=24.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
       "qtype": "mcq",
       "options": [
@@ -135731,7 +135731,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "How many diagonals does a convex 18-gon have?",
+      "prompt": "How many diagonals does a convex 18-gon have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=18×(18−3)/2=135.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
       "qtype": "mcq",
       "options": [
@@ -135747,7 +135747,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A trapezoidal field has parallel sides 28 m and 44 m, separated by a perpendicular distance of 8 m. Find its area.",
+      "prompt": "A trapezoidal field has parallel sides 28 m and 44 m, separated by a perpendicular distance of 8 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(28+44)×8=288 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
       "qtype": "mcq",
       "options": [
@@ -135763,7 +135763,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The diagonals of a rhombus are 14 cm and 48 cm. Find its area.",
+      "prompt": "The diagonals of a rhombus are 14 cm and 48 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×14×48=336 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
       "qtype": "mcq",
       "options": [
@@ -135779,7 +135779,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rectangular screen measures 15 cm by 20 cm. Find the length of its diagonal.",
+      "prompt": "A rectangular screen measures 15 cm by 20 cm. Find the length of its diagonal. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A rectangle’s diagonal and two side lengths form a right triangle.\nStep-by-Step Solution: The rectangle diagonal is √(15²+20²)=√625=25 cm.\nShortcut: Use Pythagoras on the perpendicular sides.\nExam Trap: The diagonal is not the sum of the side lengths.",
       "qtype": "mcq",
       "options": [
@@ -135795,7 +135795,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "One interior angle of a parallelogram is 41°. Find an adjacent interior angle.",
+      "prompt": "One interior angle of a parallelogram is 41°. Find an adjacent interior angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Adjacent angles in a parallelogram sum to 180°.\nStep-by-Step Solution: Adjacent angles of a parallelogram are supplementary, so the other angle=180°−41°=139°.\nShortcut: Opposite angles are equal; adjacent ones are supplementary.\nExam Trap: Do not report the opposite angle.",
       "qtype": "mcq",
       "options": [
@@ -135811,7 +135811,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cyclic quadrilateral has one angle of 108°. Find its opposite angle.",
+      "prompt": "A cyclic quadrilateral has one angle of 108°. Find its opposite angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°; the missing angle is 180°−108°=72°.\nShortcut: Use the fact that all four vertices lie on one circle.\nExam Trap: Adjacent angles are not the pair specified.",
       "qtype": "mcq",
       "options": [
@@ -135827,7 +135827,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A square has area 225 cm². Find its perimeter.",
+      "prompt": "A square has area 225 cm². Find its perimeter. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Recover the side from the square root of area, then multiply by four.\nStep-by-Step Solution: Side=√225=15 cm; perimeter=4×15=60 cm.\nShortcut: Take the square root before using the perimeter formula.\nExam Trap: Area is not the side length.",
       "qtype": "mcq",
       "options": [
@@ -135843,7 +135843,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find each interior angle of a regular 20-gon.",
+      "prompt": "Find each interior angle of a regular 20-gon. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A regular polygon divides its interior-angle sum equally among its vertices.\nStep-by-Step Solution: Each interior angle=(20−2)×180°/20=162°.\nShortcut: Compute the sum first, then divide by n.\nExam Trap: 360°/n is the exterior angle, not the interior angle.",
       "qtype": "mcq",
       "options": [
@@ -135859,7 +135859,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the interior angles of a 9-sided convex polygon.",
+      "prompt": "Find the sum of the interior angles of a 9-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(9−2)×180°=1260°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
       "qtype": "sa",
       "answerText": "1260"
@@ -135869,7 +135869,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Each exterior angle of a regular polygon is 20°. How many sides does it have?",
+      "prompt": "Each exterior angle of a regular polygon is 20°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/20°=18.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
       "qtype": "sa",
       "answerText": "18"
@@ -135879,7 +135879,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "How many diagonals does a convex 12-gon have?",
+      "prompt": "How many diagonals does a convex 12-gon have? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=12×(12−3)/2=54.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
       "qtype": "sa",
       "answerText": "54"
@@ -135889,7 +135889,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A trapezoidal field has parallel sides 24 m and 40 m, separated by a perpendicular distance of 12 m. Find its area.",
+      "prompt": "A trapezoidal field has parallel sides 24 m and 40 m, separated by a perpendicular distance of 12 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(24+40)×12=384 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
       "qtype": "sa",
       "answerText": "384"
@@ -135899,7 +135899,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The diagonals of a rhombus are 16 cm and 30 cm. Find its area.",
+      "prompt": "The diagonals of a rhombus are 16 cm and 30 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×16×30=240 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
       "qtype": "sa",
       "answerText": "240"
@@ -135909,7 +135909,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between P(2, −3) and Q(11, 9).",
+      "prompt": "Find the distance between P(2, −3) and Q(11, 9). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((9)²+(12)²)=√225=15.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
       "qtype": "mcq",
       "options": [
@@ -135925,7 +135925,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the coordinates of the midpoint of A(2,4) and B(10,12).",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(2,4) and B(10,12). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((2+10)/2,(4+12)/2); coordinate sum=14.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
       "qtype": "mcq",
       "options": [
@@ -135941,7 +135941,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Point P divides A(2,2) and B(12,8) internally in the ratio AP:PB=2:3. Find the x-coordinate of P.",
+      "prompt": "Point P divides A(2,2) and B(12,8) internally in the ratio AP:PB=2:3. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(3x_A+2x_B)/(2+3)=(3×2+2×12)/5=6.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
       "qtype": "mcq",
       "options": [
@@ -135957,7 +135957,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of the line through (1,2) and (4,8).",
+      "prompt": "Find the slope of the line through (1,2) and (4,8). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=6/3=2.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
       "qtype": "mcq",
       "options": [
@@ -135973,7 +135973,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The line y=3x+(-4) passes through a point with x-coordinate 6. Find that point’s y-coordinate.",
+      "prompt": "The line y=3x+(-4) passes through a point with x-coordinate 6. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=6: y=3×6+(-4)=14.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
       "qtype": "mcq",
       "options": [
@@ -135989,7 +135989,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the area of the triangle with vertices (0,0), (6,0) and (0,8).",
+      "prompt": "Find the area of the triangle with vertices (0,0), (6,0) and (0,8). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The coordinate axes make the two legs perpendicular, so the triangle is right-angled.\nStep-by-Step Solution: Area=½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|=½×6×8=24.\nShortcut: Use half the product of the perpendicular intercept lengths.\nExam Trap: The determinant gives twice the area.",
       "qtype": "mcq",
       "options": [
@@ -136005,7 +136005,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (3,6), (9,12) and (15,3).",
+      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (3,6), (9,12) and (15,3). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The centroid coordinates are the arithmetic means of the three x- and y-coordinates.\nStep-by-Step Solution: The centroid is ((3+9+15)/3,(6+12+3)/3); the sum of its coordinates is 16.\nShortcut: Average each coordinate column separately.\nExam Trap: Do not divide the sum of all six coordinates by three.",
       "qtype": "mcq",
       "options": [
@@ -136021,7 +136021,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A line parallel to y=2x+7 passes through (3,7). Find its y-intercept.",
+      "prompt": "A line parallel to y=2x+7 passes through (3,7). Find its y-intercept. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Parallel lines share a slope; one point then determines the intercept.\nStep-by-Step Solution: A parallel line has slope 2; its y-intercept is b=y−mx=7−2×3=1.\nShortcut: Substitute the point into y=mx+b and solve for b.\nExam Trap: The given line’s intercept 7 is not automatically the new line’s intercept.",
       "qtype": "mcq",
       "options": [
@@ -136037,7 +136037,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the perpendicular distance from P(3,4) to the line 3x+4y+(-10)=0.",
+      "prompt": "Find the perpendicular distance from P(3,4) to the line 3x+4y+(-10)=0. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Point-to-line distance is |ax₀+by₀+c|/√(a²+b²).\nStep-by-Step Solution: Distance=|3(3)+4(4)−10|/√(3²+4²)=15/5=3.\nShortcut: Evaluate the absolute numerator and simplify the denominator.\nExam Trap: The perpendicular distance is not the distance to the origin.",
       "qtype": "mcq",
       "options": [
@@ -136053,7 +136053,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has equation x²+y²−6x+8y−144=0. Find its radius.",
+      "prompt": "A circle has equation x²+y²−6x+8y−144=0. Find its radius. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Complete squares; the radius squared is (D/2)²+(E/2)²−F.\nStep-by-Step Solution: Complete squares: (x−(3))²+(y−(-4))²=13², so the radius is 13.\nShortcut: The coefficient of x and y must be halved before squaring.\nExam Trap: The centre coordinates are negative half-coefficients; the radius is positive.",
       "qtype": "mcq",
       "options": [
@@ -136069,7 +136069,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between P(2, −3) and Q(14, 13).",
+      "prompt": "Find the distance between P(2, −3) and Q(14, 13). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((12)²+(16)²)=√400=20.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
       "qtype": "mcq",
       "options": [
@@ -136085,7 +136085,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the coordinates of the midpoint of A(-3,5) and B(9,13).",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(-3,5) and B(9,13). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((-3+9)/2,(5+13)/2); coordinate sum=12.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
       "qtype": "mcq",
       "options": [
@@ -136101,7 +136101,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Point P divides A(-2,2) and B(8,8) internally in the ratio AP:PB=3:2. Find the x-coordinate of P.",
+      "prompt": "Point P divides A(-2,2) and B(8,8) internally in the ratio AP:PB=3:2. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(2x_A+3x_B)/(3+2)=(2×-2+3×8)/5=4.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
       "qtype": "mcq",
       "options": [
@@ -136117,7 +136117,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of the line through (1,2) and (6,17).",
+      "prompt": "Find the slope of the line through (1,2) and (6,17). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=15/5=3.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
       "qtype": "mcq",
       "options": [
@@ -136133,7 +136133,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The line y=2x+(5) passes through a point with x-coordinate 7. Find that point’s y-coordinate.",
+      "prompt": "The line y=2x+(5) passes through a point with x-coordinate 7. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=7: y=2×7+(5)=19.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
       "qtype": "mcq",
       "options": [
@@ -136149,7 +136149,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the area of the triangle with vertices (0,0), (9,0) and (0,12).",
+      "prompt": "Find the area of the triangle with vertices (0,0), (9,0) and (0,12). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The coordinate axes make the two legs perpendicular, so the triangle is right-angled.\nStep-by-Step Solution: Area=½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|=½×9×12=54.\nShortcut: Use half the product of the perpendicular intercept lengths.\nExam Trap: The determinant gives twice the area.",
       "qtype": "mcq",
       "options": [
@@ -136165,7 +136165,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (2,4), (8,10) and (14,7).",
+      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (2,4), (8,10) and (14,7). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The centroid coordinates are the arithmetic means of the three x- and y-coordinates.\nStep-by-Step Solution: The centroid is ((2+8+14)/3,(4+10+7)/3); the sum of its coordinates is 15.\nShortcut: Average each coordinate column separately.\nExam Trap: Do not divide the sum of all six coordinates by three.",
       "qtype": "mcq",
       "options": [
@@ -136181,7 +136181,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A line parallel to y=3x+7 passes through (4,14). Find its y-intercept.",
+      "prompt": "A line parallel to y=3x+7 passes through (4,14). Find its y-intercept. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Parallel lines share a slope; one point then determines the intercept.\nStep-by-Step Solution: A parallel line has slope 3; its y-intercept is b=y−mx=14−3×4=2.\nShortcut: Substitute the point into y=mx+b and solve for b.\nExam Trap: The given line’s intercept 7 is not automatically the new line’s intercept.",
       "qtype": "mcq",
       "options": [
@@ -136197,7 +136197,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the perpendicular distance from P(5,6) to the line 5x+12y+(-84)=0.",
+      "prompt": "Find the perpendicular distance from P(5,6) to the line 5x+12y+(-84)=0. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Point-to-line distance is |ax₀+by₀+c|/√(a²+b²).\nStep-by-Step Solution: Distance=|5(5)+12(6)−84|/√(5²+12²)=13/13=1.\nShortcut: Evaluate the absolute numerator and simplify the denominator.\nExam Trap: The perpendicular distance is not the distance to the origin.",
       "qtype": "mcq",
       "options": [
@@ -136213,7 +136213,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has equation x²+y²+4x−10y−71=0. Find its radius.",
+      "prompt": "A circle has equation x²+y²+4x−10y−71=0. Find its radius. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Complete squares; the radius squared is (D/2)²+(E/2)²−F.\nStep-by-Step Solution: Complete squares: (x−(-2))²+(y−(5))²=10², so the radius is 10.\nShortcut: The coefficient of x and y must be halved before squaring.\nExam Trap: The centre coordinates are negative half-coefficients; the radius is positive.",
       "qtype": "mcq",
       "options": [
@@ -136229,7 +136229,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between P(2, −3) and Q(17, 17).",
+      "prompt": "Find the distance between P(2, −3) and Q(17, 17). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((15)²+(20)²)=√625=25.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
       "qtype": "sa",
       "answerText": "25"
@@ -136239,7 +136239,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the coordinates of the midpoint of A(1,7) and B(15,11).",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(1,7) and B(15,11). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((1+15)/2,(7+11)/2); coordinate sum=17.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
       "qtype": "sa",
       "answerText": "17"
@@ -136249,7 +136249,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Point P divides A(4,2) and B(19,8) internally in the ratio AP:PB=1:2. Find the x-coordinate of P.",
+      "prompt": "Point P divides A(4,2) and B(19,8) internally in the ratio AP:PB=1:2. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(2x_A+1x_B)/(1+2)=(2×4+1×19)/3=9.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
       "qtype": "sa",
       "answerText": "9"
@@ -136259,7 +136259,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of the line through (1,2) and (5,22).",
+      "prompt": "Find the slope of the line through (1,2) and (5,22). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=20/4=5.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
       "qtype": "sa",
       "answerText": "5"
@@ -136269,7 +136269,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The line y=4x+(-3) passes through a point with x-coordinate 5. Find that point’s y-coordinate.",
+      "prompt": "The line y=4x+(-3) passes through a point with x-coordinate 5. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=5: y=4×5+(-3)=17.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
       "qtype": "sa",
       "answerText": "17"
@@ -136279,7 +136279,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between P(2, −3) and Q(17, 17).",
+      "prompt": "Find the distance between P(2, −3) and Q(17, 17). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((15)²+(20)²)=√625=25.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
       "qtype": "mcq",
       "options": [
@@ -136295,7 +136295,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the coordinates of the midpoint of A(4,-2) and B(12,10).",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(4,-2) and B(12,10). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((4+12)/2,(-2+10)/2); coordinate sum=12.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
       "qtype": "mcq",
       "options": [
@@ -136311,7 +136311,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Point P divides A(4,2) and B(19,8) internally in the ratio AP:PB=1:2. Find the x-coordinate of P.",
+      "prompt": "Point P divides A(4,2) and B(19,8) internally in the ratio AP:PB=1:2. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(2x_A+1x_B)/(1+2)=(2×4+1×19)/3=9.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
       "qtype": "mcq",
       "options": [
@@ -136327,7 +136327,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of the line through (1,2) and (8,30).",
+      "prompt": "Find the slope of the line through (1,2) and (8,30). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=28/7=4.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
       "qtype": "mcq",
       "options": [
@@ -136343,7 +136343,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The line y=4x+(-3) passes through a point with x-coordinate 5. Find that point’s y-coordinate.",
+      "prompt": "The line y=4x+(-3) passes through a point with x-coordinate 5. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=5: y=4×5+(-3)=17.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
       "qtype": "mcq",
       "options": [
@@ -136359,7 +136359,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the area of the triangle with vertices (0,0), (5,0) and (0,12).",
+      "prompt": "Find the area of the triangle with vertices (0,0), (5,0) and (0,12). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The coordinate axes make the two legs perpendicular, so the triangle is right-angled.\nStep-by-Step Solution: Area=½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|=½×5×12=30.\nShortcut: Use half the product of the perpendicular intercept lengths.\nExam Trap: The determinant gives twice the area.",
       "qtype": "mcq",
       "options": [
@@ -136375,7 +136375,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (1,5), (7,11) and (13,2).",
+      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (1,5), (7,11) and (13,2). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The centroid coordinates are the arithmetic means of the three x- and y-coordinates.\nStep-by-Step Solution: The centroid is ((1+7+13)/3,(5+11+2)/3); the sum of its coordinates is 13.\nShortcut: Average each coordinate column separately.\nExam Trap: Do not divide the sum of all six coordinates by three.",
       "qtype": "mcq",
       "options": [
@@ -136391,7 +136391,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A line parallel to y=4x+7 passes through (2,13). Find its y-intercept.",
+      "prompt": "A line parallel to y=4x+7 passes through (2,13). Find its y-intercept. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Parallel lines share a slope; one point then determines the intercept.\nStep-by-Step Solution: A parallel line has slope 4; its y-intercept is b=y−mx=13−4×2=5.\nShortcut: Substitute the point into y=mx+b and solve for b.\nExam Trap: The given line’s intercept 7 is not automatically the new line’s intercept.",
       "qtype": "mcq",
       "options": [
@@ -136407,7 +136407,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the perpendicular distance from P(4,5) to the line 8x+15y+(-90)=0.",
+      "prompt": "Find the perpendicular distance from P(4,5) to the line 8x+15y+(-90)=0. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Point-to-line distance is |ax₀+by₀+c|/√(a²+b²).\nStep-by-Step Solution: Distance=|8(4)+15(5)−90|/√(8²+15²)=17/17=1.\nShortcut: Evaluate the absolute numerator and simplify the denominator.\nExam Trap: The perpendicular distance is not the distance to the origin.",
       "qtype": "mcq",
       "options": [
@@ -136423,7 +136423,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has equation x²+y²−8x−2y−272=0. Find its radius.",
+      "prompt": "A circle has equation x²+y²−8x−2y−272=0. Find its radius. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Complete squares; the radius squared is (D/2)²+(E/2)²−F.\nStep-by-Step Solution: Complete squares: (x−(4))²+(y−(1))²=17², so the radius is 17.\nShortcut: The coefficient of x and y must be halved before squaring.\nExam Trap: The centre coordinates are negative half-coefficients; the radius is positive.",
       "qtype": "mcq",
       "options": [
@@ -136439,7 +136439,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between P(2, −3) and Q(10, 12).",
+      "prompt": "Find the distance between P(2, −3) and Q(10, 12). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((8)²+(15)²)=√289=17.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
       "qtype": "mcq",
       "options": [
@@ -136455,7 +136455,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the coordinates of the midpoint of A(1,7) and B(15,11).",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(1,7) and B(15,11). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((1+15)/2,(7+11)/2); coordinate sum=17.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
       "qtype": "mcq",
       "options": [
@@ -136471,7 +136471,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Point P divides A(-5,2) and B(10,8) internally in the ratio AP:PB=2:3. Find the x-coordinate of P.",
+      "prompt": "Point P divides A(-5,2) and B(10,8) internally in the ratio AP:PB=2:3. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(3x_A+2x_B)/(2+3)=(3×-5+2×10)/5=1.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
       "qtype": "mcq",
       "options": [
@@ -136487,7 +136487,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of the line through (1,2) and (5,22).",
+      "prompt": "Find the slope of the line through (1,2) and (5,22). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=20/4=5.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
       "qtype": "mcq",
       "options": [
@@ -136503,7 +136503,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The line y=5x+(2) passes through a point with x-coordinate 4. Find that point’s y-coordinate.",
+      "prompt": "The line y=5x+(2) passes through a point with x-coordinate 4. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=4: y=5×4+(2)=22.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
       "qtype": "mcq",
       "options": [
@@ -136519,7 +136519,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the area of the triangle with vertices (0,0), (8,0) and (0,15).",
+      "prompt": "Find the area of the triangle with vertices (0,0), (8,0) and (0,15). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The coordinate axes make the two legs perpendicular, so the triangle is right-angled.\nStep-by-Step Solution: Area=½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|=½×8×15=60.\nShortcut: Use half the product of the perpendicular intercept lengths.\nExam Trap: The determinant gives twice the area.",
       "qtype": "mcq",
       "options": [
@@ -136535,7 +136535,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (4,2), (10,8) and (16,5).",
+      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (4,2), (10,8) and (16,5). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The centroid coordinates are the arithmetic means of the three x- and y-coordinates.\nStep-by-Step Solution: The centroid is ((4+10+16)/3,(2+8+5)/3); the sum of its coordinates is 15.\nShortcut: Average each coordinate column separately.\nExam Trap: Do not divide the sum of all six coordinates by three.",
       "qtype": "mcq",
       "options": [
@@ -136551,7 +136551,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A line parallel to y=5x+7 passes through (6,33). Find its y-intercept.",
+      "prompt": "A line parallel to y=5x+7 passes through (6,33). Find its y-intercept. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Parallel lines share a slope; one point then determines the intercept.\nStep-by-Step Solution: A parallel line has slope 5; its y-intercept is b=y−mx=33−5×6=3.\nShortcut: Substitute the point into y=mx+b and solve for b.\nExam Trap: The given line’s intercept 7 is not automatically the new line’s intercept.",
       "qtype": "mcq",
       "options": [
@@ -136567,7 +136567,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the perpendicular distance from P(6,5) to the line 7x+24y+(-187)=0.",
+      "prompt": "Find the perpendicular distance from P(6,5) to the line 7x+24y+(-187)=0. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Point-to-line distance is |ax₀+by₀+c|/√(a²+b²).\nStep-by-Step Solution: Distance=|7(6)+24(5)−187|/√(7²+24²)=25/25=1.\nShortcut: Evaluate the absolute numerator and simplify the denominator.\nExam Trap: The perpendicular distance is not the distance to the origin.",
       "qtype": "mcq",
       "options": [
@@ -136583,7 +136583,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has equation x²+y²+10x+6y−135=0. Find its radius.",
+      "prompt": "A circle has equation x²+y²+10x+6y−135=0. Find its radius. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Complete squares; the radius squared is (D/2)²+(E/2)²−F.\nStep-by-Step Solution: Complete squares: (x−(-5))²+(y−(-3))²=13², so the radius is 13.\nShortcut: The coefficient of x and y must be halved before squaring.\nExam Trap: The centre coordinates are negative half-coefficients; the radius is positive.",
       "qtype": "mcq",
       "options": [
@@ -136599,7 +136599,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between P(2, −3) and Q(11, 9).",
+      "prompt": "Find the distance between P(2, −3) and Q(11, 9). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((9)²+(12)²)=√225=15.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
       "qtype": "sa",
       "answerText": "15"
@@ -136609,7 +136609,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the sum of the coordinates of the midpoint of A(-3,5) and B(9,13).",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(-3,5) and B(9,13). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((-3+9)/2,(5+13)/2); coordinate sum=12.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
       "qtype": "sa",
       "answerText": "12"
@@ -136619,7 +136619,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Point P divides A(2,2) and B(12,8) internally in the ratio AP:PB=2:3. Find the x-coordinate of P.",
+      "prompt": "Point P divides A(2,2) and B(12,8) internally in the ratio AP:PB=2:3. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(3x_A+2x_B)/(2+3)=(3×2+2×12)/5=6.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
       "qtype": "sa",
       "answerText": "6"
@@ -136629,7 +136629,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of the line through (1,2) and (6,17).",
+      "prompt": "Find the slope of the line through (1,2) and (6,17). Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=15/5=3.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
       "qtype": "sa",
       "answerText": "3"
@@ -136639,7 +136639,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The line y=3x+(-4) passes through a point with x-coordinate 6. Find that point’s y-coordinate.",
+      "prompt": "The line y=3x+(-4) passes through a point with x-coordinate 6. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=6: y=3×6+(-4)=14.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
       "qtype": "sa",
       "answerText": "14"
@@ -136649,7 +136649,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of a circular garden has radius 14 m and angle 90°. Find the length of its curved boundary, using π=22/7.",
+      "prompt": "A sector of a circular garden has radius 14 m and angle 90°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(90/360)×2×22/7×14=22 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
       "qtype": "mcq",
       "options": [
@@ -136665,7 +136665,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular lawn sector has radius 14 m and central angle 90°. Find its area using π=22/7.",
+      "prompt": "A circular lawn sector has radius 14 m and central angle 90°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(90/360)×22/7×14²=154 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
       "qtype": "mcq",
       "options": [
@@ -136681,7 +136681,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular path lies between radii 7 m and 14 m. Find the area of the path using π=22/7.",
+      "prompt": "A circular path lies between radii 7 m and 14 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(14²−7²)=462 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
       "qtype": "mcq",
       "options": [
@@ -136697,7 +136697,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A uniform path of width 2 m runs outside a rectangular garden measuring 50 m by 30 m. Find the path’s area.",
+      "prompt": "A uniform path of width 2 m runs outside a rectangular garden measuring 50 m by 30 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(50+2×2)×(30+2×2); path area=54×34−50×30=336 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
       "qtype": "mcq",
       "options": [
@@ -136713,7 +136713,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular plot has base 24 m and perpendicular height 15 m. How many square metres does it cover?",
+      "prompt": "A triangular plot has base 24 m and perpendicular height 15 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×24×15=180 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
       "qtype": "mcq",
       "options": [
@@ -136729,7 +136729,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A trapezoidal field has parallel sides 18 m and 32 m and perpendicular height 10 m. Find its area.",
+      "prompt": "A trapezoidal field has parallel sides 18 m and 32 m and perpendicular height 10 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A trapezoid’s area is the average of its parallel sides multiplied by height.\nStep-by-Step Solution: Area=½(18+32)×10=250 m².\nShortcut: Average the parallel sides before multiplying by the height.\nExam Trap: The other two sides are not the bases.",
       "qtype": "mcq",
       "options": [
@@ -136745,7 +136745,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A semicircular window has radius 14 cm. Find its full perimeter, including the straight diameter, using π=22/7.",
+      "prompt": "A semicircular window has radius 14 cm. Find its full perimeter, including the straight diameter, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The perimeter of a semicircle includes half the circumference and the diameter.\nStep-by-Step Solution: Perimeter=semicircle arc + diameter=πr+2r=22/7×14+28=72 cm.\nShortcut: Use πr for the curved half and add 2r.\nExam Trap: Using 2πr counts the full circle.",
       "qtype": "mcq",
       "options": [
@@ -136761,7 +136761,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A similar tiled design is enlarged so every length is multiplied by 3/2. The original area is 64 cm². Find the new area.",
+      "prompt": "A similar tiled design is enlarged so every length is multiplied by 3/2. The original area is 64 cm². Find the new area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Area changes by the square of the linear scale factor.\nStep-by-Step Solution: The side scale factor is 3/2; area scales by its square, so new area=64×(3/2)²=144.\nShortcut: Square the scale factor before applying it to area.\nExam Trap: Using the length factor once underestimates the area.",
       "qtype": "mcq",
       "options": [
@@ -136777,7 +136777,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A display uses a square board of side 14 cm and a separate circular panel of radius 7 cm, with no overlap. Find the total area using π=22/7.",
+      "prompt": "A display uses a square board of side 14 cm and a separate circular panel of radius 7 cm, with no overlap. Find the total area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For non-overlapping joined shapes, add their areas.\nStep-by-Step Solution: Composite area=square + circle=14²+22/7×7²=350 cm².\nShortcut: The shared boundary has zero area and does not change the sum.\nExam Trap: Do not subtract the circle when the panels do not overlap.",
       "qtype": "mcq",
       "options": [
@@ -136793,7 +136793,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rhombus-shaped tile has diagonals 16 cm and 30 cm. Find its area.",
+      "prompt": "A rhombus-shaped tile has diagonals 16 cm and 30 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of a rhombus is half the product of its diagonals.\nStep-by-Step Solution: Rhombus area=½×16×30=240 cm².\nShortcut: Use both diagonals, not the side length.\nExam Trap: The product without halving is twice the area.",
       "qtype": "mcq",
       "options": [
@@ -136809,7 +136809,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of a circular garden has radius 21 m and angle 120°. Find the length of its curved boundary, using π=22/7.",
+      "prompt": "A sector of a circular garden has radius 21 m and angle 120°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(120/360)×2×22/7×21=44 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
       "qtype": "mcq",
       "options": [
@@ -136825,7 +136825,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular lawn sector has radius 21 m and central angle 120°. Find its area using π=22/7.",
+      "prompt": "A circular lawn sector has radius 21 m and central angle 120°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(120/360)×22/7×21²=462 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
       "qtype": "mcq",
       "options": [
@@ -136841,7 +136841,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular path lies between radii 14 m and 21 m. Find the area of the path using π=22/7.",
+      "prompt": "A circular path lies between radii 14 m and 21 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(21²−14²)=770 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
       "qtype": "mcq",
       "options": [
@@ -136857,7 +136857,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 60 m by 40 m. Find the path’s area.",
+      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 60 m by 40 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(60+2×3)×(40+2×3); path area=66×46−60×40=636 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
       "qtype": "mcq",
       "options": [
@@ -136873,7 +136873,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular plot has base 30 m and perpendicular height 16 m. How many square metres does it cover?",
+      "prompt": "A triangular plot has base 30 m and perpendicular height 16 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×30×16=240 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
       "qtype": "mcq",
       "options": [
@@ -136889,7 +136889,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A trapezoidal field has parallel sides 24 m and 40 m and perpendicular height 12 m. Find its area.",
+      "prompt": "A trapezoidal field has parallel sides 24 m and 40 m and perpendicular height 12 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A trapezoid’s area is the average of its parallel sides multiplied by height.\nStep-by-Step Solution: Area=½(24+40)×12=384 m².\nShortcut: Average the parallel sides before multiplying by the height.\nExam Trap: The other two sides are not the bases.",
       "qtype": "mcq",
       "options": [
@@ -136905,7 +136905,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A semicircular window has radius 21 cm. Find its full perimeter, including the straight diameter, using π=22/7.",
+      "prompt": "A semicircular window has radius 21 cm. Find its full perimeter, including the straight diameter, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The perimeter of a semicircle includes half the circumference and the diameter.\nStep-by-Step Solution: Perimeter=semicircle arc + diameter=πr+2r=22/7×21+42=108 cm.\nShortcut: Use πr for the curved half and add 2r.\nExam Trap: Using 2πr counts the full circle.",
       "qtype": "mcq",
       "options": [
@@ -136921,7 +136921,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A similar tiled design is enlarged so every length is multiplied by 4/3. The original area is 81 cm². Find the new area.",
+      "prompt": "A similar tiled design is enlarged so every length is multiplied by 4/3. The original area is 81 cm². Find the new area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Area changes by the square of the linear scale factor.\nStep-by-Step Solution: The side scale factor is 4/3; area scales by its square, so new area=81×(4/3)²=144.\nShortcut: Square the scale factor before applying it to area.\nExam Trap: Using the length factor once underestimates the area.",
       "qtype": "mcq",
       "options": [
@@ -136937,7 +136937,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A display uses a square board of side 21 cm and a separate circular panel of radius 7 cm, with no overlap. Find the total area using π=22/7.",
+      "prompt": "A display uses a square board of side 21 cm and a separate circular panel of radius 7 cm, with no overlap. Find the total area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For non-overlapping joined shapes, add their areas.\nStep-by-Step Solution: Composite area=square + circle=21²+22/7×7²=595 cm².\nShortcut: The shared boundary has zero area and does not change the sum.\nExam Trap: Do not subtract the circle when the panels do not overlap.",
       "qtype": "mcq",
       "options": [
@@ -136953,7 +136953,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rhombus-shaped tile has diagonals 18 cm and 24 cm. Find its area.",
+      "prompt": "A rhombus-shaped tile has diagonals 18 cm and 24 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of a rhombus is half the product of its diagonals.\nStep-by-Step Solution: Rhombus area=½×18×24=216 cm².\nShortcut: Use both diagonals, not the side length.\nExam Trap: The product without halving is twice the area.",
       "qtype": "mcq",
       "options": [
@@ -136969,7 +136969,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of a circular garden has radius 28 m and angle 45°. Find the length of its curved boundary, using π=22/7.",
+      "prompt": "A sector of a circular garden has radius 28 m and angle 45°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(45/360)×2×22/7×28=22 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
       "qtype": "sa",
       "answerText": "22"
@@ -136979,7 +136979,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular lawn sector has radius 28 m and central angle 45°. Find its area using π=22/7.",
+      "prompt": "A circular lawn sector has radius 28 m and central angle 45°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(45/360)×22/7×28²=308 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
       "qtype": "sa",
       "answerText": "308"
@@ -136989,7 +136989,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular path lies between radii 21 m and 28 m. Find the area of the path using π=22/7.",
+      "prompt": "A circular path lies between radii 21 m and 28 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(28²−21²)=1078 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
       "qtype": "sa",
       "answerText": "1078"
@@ -136999,7 +136999,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 90 m by 60 m. Find the path’s area.",
+      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 90 m by 60 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(90+2×3)×(60+2×3); path area=96×66−90×60=936 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
       "qtype": "sa",
       "answerText": "936"
@@ -137009,7 +137009,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular plot has base 36 m and perpendicular height 14 m. How many square metres does it cover?",
+      "prompt": "A triangular plot has base 36 m and perpendicular height 14 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×36×14=252 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
       "qtype": "sa",
       "answerText": "252"
@@ -137019,7 +137019,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of a circular garden has radius 28 m and angle 45°. Find the length of its curved boundary, using π=22/7.",
+      "prompt": "A sector of a circular garden has radius 28 m and angle 45°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(45/360)×2×22/7×28=22 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
       "qtype": "mcq",
       "options": [
@@ -137035,7 +137035,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular lawn sector has radius 7 m and central angle 180°. Find its area using π=22/7.",
+      "prompt": "A circular lawn sector has radius 7 m and central angle 180°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(180/360)×22/7×7²=77 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
       "qtype": "mcq",
       "options": [
@@ -137051,7 +137051,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular path lies between radii 21 m and 28 m. Find the area of the path using π=22/7.",
+      "prompt": "A circular path lies between radii 21 m and 28 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(28²−21²)=1078 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
       "qtype": "mcq",
       "options": [
@@ -137067,7 +137067,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A uniform path of width 2 m runs outside a rectangular garden measuring 80 m by 50 m. Find the path’s area.",
+      "prompt": "A uniform path of width 2 m runs outside a rectangular garden measuring 80 m by 50 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(80+2×2)×(50+2×2); path area=84×54−80×50=536 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
       "qtype": "mcq",
       "options": [
@@ -137083,7 +137083,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular plot has base 36 m and perpendicular height 14 m. How many square metres does it cover?",
+      "prompt": "A triangular plot has base 36 m and perpendicular height 14 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×36×14=252 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
       "qtype": "mcq",
       "options": [
@@ -137099,7 +137099,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A trapezoidal field has parallel sides 15 m and 33 m and perpendicular height 9 m. Find its area.",
+      "prompt": "A trapezoidal field has parallel sides 15 m and 33 m and perpendicular height 9 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A trapezoid’s area is the average of its parallel sides multiplied by height.\nStep-by-Step Solution: Area=½(15+33)×9=216 m².\nShortcut: Average the parallel sides before multiplying by the height.\nExam Trap: The other two sides are not the bases.",
       "qtype": "mcq",
       "options": [
@@ -137115,7 +137115,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A semicircular window has radius 28 cm. Find its full perimeter, including the straight diameter, using π=22/7.",
+      "prompt": "A semicircular window has radius 28 cm. Find its full perimeter, including the straight diameter, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The perimeter of a semicircle includes half the circumference and the diameter.\nStep-by-Step Solution: Perimeter=semicircle arc + diameter=πr+2r=22/7×28+56=144 cm.\nShortcut: Use πr for the curved half and add 2r.\nExam Trap: Using 2πr counts the full circle.",
       "qtype": "mcq",
       "options": [
@@ -137131,7 +137131,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A similar tiled design is enlarged so every length is multiplied by 5/2. The original area is 100 cm². Find the new area.",
+      "prompt": "A similar tiled design is enlarged so every length is multiplied by 5/2. The original area is 100 cm². Find the new area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Area changes by the square of the linear scale factor.\nStep-by-Step Solution: The side scale factor is 5/2; area scales by its square, so new area=100×(5/2)²=625.\nShortcut: Square the scale factor before applying it to area.\nExam Trap: Using the length factor once underestimates the area.",
       "qtype": "mcq",
       "options": [
@@ -137147,7 +137147,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A display uses a square board of side 28 cm and a separate circular panel of radius 14 cm, with no overlap. Find the total area using π=22/7.",
+      "prompt": "A display uses a square board of side 28 cm and a separate circular panel of radius 14 cm, with no overlap. Find the total area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For non-overlapping joined shapes, add their areas.\nStep-by-Step Solution: Composite area=square + circle=28²+22/7×14²=1400 cm².\nShortcut: The shared boundary has zero area and does not change the sum.\nExam Trap: Do not subtract the circle when the panels do not overlap.",
       "qtype": "mcq",
       "options": [
@@ -137163,7 +137163,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rhombus-shaped tile has diagonals 20 cm and 24 cm. Find its area.",
+      "prompt": "A rhombus-shaped tile has diagonals 20 cm and 24 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of a rhombus is half the product of its diagonals.\nStep-by-Step Solution: Rhombus area=½×20×24=240 cm².\nShortcut: Use both diagonals, not the side length.\nExam Trap: The product without halving is twice the area.",
       "qtype": "mcq",
       "options": [
@@ -137179,7 +137179,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of a circular garden has radius 35 m and angle 72°. Find the length of its curved boundary, using π=22/7.",
+      "prompt": "A sector of a circular garden has radius 35 m and angle 72°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(72/360)×2×22/7×35=44 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
       "qtype": "mcq",
       "options": [
@@ -137195,7 +137195,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular lawn sector has radius 28 m and central angle 45°. Find its area using π=22/7.",
+      "prompt": "A circular lawn sector has radius 28 m and central angle 45°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(45/360)×22/7×28²=308 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
       "qtype": "mcq",
       "options": [
@@ -137211,7 +137211,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular path lies between radii 28 m and 35 m. Find the area of the path using π=22/7.",
+      "prompt": "A circular path lies between radii 28 m and 35 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(35²−28²)=1386 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
       "qtype": "mcq",
       "options": [
@@ -137227,7 +137227,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 90 m by 60 m. Find the path’s area.",
+      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 90 m by 60 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(90+2×3)×(60+2×3); path area=96×66−90×60=936 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
       "qtype": "mcq",
       "options": [
@@ -137243,7 +137243,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular plot has base 42 m and perpendicular height 12 m. How many square metres does it cover?",
+      "prompt": "A triangular plot has base 42 m and perpendicular height 12 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×42×12=252 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
       "qtype": "mcq",
       "options": [
@@ -137259,7 +137259,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A trapezoidal field has parallel sides 28 m and 44 m and perpendicular height 8 m. Find its area.",
+      "prompt": "A trapezoidal field has parallel sides 28 m and 44 m and perpendicular height 8 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A trapezoid’s area is the average of its parallel sides multiplied by height.\nStep-by-Step Solution: Area=½(28+44)×8=288 m².\nShortcut: Average the parallel sides before multiplying by the height.\nExam Trap: The other two sides are not the bases.",
       "qtype": "mcq",
       "options": [
@@ -137275,7 +137275,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A semicircular window has radius 35 cm. Find its full perimeter, including the straight diameter, using π=22/7.",
+      "prompt": "A semicircular window has radius 35 cm. Find its full perimeter, including the straight diameter, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The perimeter of a semicircle includes half the circumference and the diameter.\nStep-by-Step Solution: Perimeter=semicircle arc + diameter=πr+2r=22/7×35+70=180 cm.\nShortcut: Use πr for the curved half and add 2r.\nExam Trap: Using 2πr counts the full circle.",
       "qtype": "mcq",
       "options": [
@@ -137291,7 +137291,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A similar tiled design is enlarged so every length is multiplied by 5/4. The original area is 144 cm². Find the new area.",
+      "prompt": "A similar tiled design is enlarged so every length is multiplied by 5/4. The original area is 144 cm². Find the new area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Area changes by the square of the linear scale factor.\nStep-by-Step Solution: The side scale factor is 5/4; area scales by its square, so new area=144×(5/4)²=225.\nShortcut: Square the scale factor before applying it to area.\nExam Trap: Using the length factor once underestimates the area.",
       "qtype": "mcq",
       "options": [
@@ -137307,7 +137307,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A display uses a square board of side 35 cm and a separate circular panel of radius 7 cm, with no overlap. Find the total area using π=22/7.",
+      "prompt": "A display uses a square board of side 35 cm and a separate circular panel of radius 7 cm, with no overlap. Find the total area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For non-overlapping joined shapes, add their areas.\nStep-by-Step Solution: Composite area=square + circle=35²+22/7×7²=1379 cm².\nShortcut: The shared boundary has zero area and does not change the sum.\nExam Trap: Do not subtract the circle when the panels do not overlap.",
       "qtype": "mcq",
       "options": [
@@ -137323,7 +137323,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rhombus-shaped tile has diagonals 14 cm and 48 cm. Find its area.",
+      "prompt": "A rhombus-shaped tile has diagonals 14 cm and 48 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of a rhombus is half the product of its diagonals.\nStep-by-Step Solution: Rhombus area=½×14×48=336 cm².\nShortcut: Use both diagonals, not the side length.\nExam Trap: The product without halving is twice the area.",
       "qtype": "mcq",
       "options": [
@@ -137339,7 +137339,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of a circular garden has radius 14 m and angle 90°. Find the length of its curved boundary, using π=22/7.",
+      "prompt": "A sector of a circular garden has radius 14 m and angle 90°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(90/360)×2×22/7×14=22 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
       "qtype": "sa",
       "answerText": "22"
@@ -137349,7 +137349,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular lawn sector has radius 21 m and central angle 120°. Find its area using π=22/7.",
+      "prompt": "A circular lawn sector has radius 21 m and central angle 120°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(120/360)×22/7×21²=462 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
       "qtype": "sa",
       "answerText": "462"
@@ -137359,7 +137359,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular path lies between radii 7 m and 14 m. Find the area of the path using π=22/7.",
+      "prompt": "A circular path lies between radii 7 m and 14 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(14²−7²)=462 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
       "qtype": "sa",
       "answerText": "462"
@@ -137369,7 +137369,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 60 m by 40 m. Find the path’s area.",
+      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 60 m by 40 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(60+2×3)×(40+2×3); path area=66×46−60×40=636 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
       "qtype": "sa",
       "answerText": "636"
@@ -137379,7 +137379,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangular plot has base 24 m and perpendicular height 15 m. How many square metres does it cover?",
+      "prompt": "A triangular plot has base 24 m and perpendicular height 15 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×24×15=180 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
       "qtype": "sa",
       "answerText": "180"
@@ -137389,7 +137389,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cubical storage box has edge 8 cm. Find its volume.",
+      "prompt": "A cubical storage box has edge 8 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=8³=512 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
       "qtype": "mcq",
       "options": [
@@ -137405,7 +137405,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cuboid measures 6 cm by 8 cm by 24 cm. Find its space diagonal.",
+      "prompt": "A cuboid measures 6 cm by 8 cm by 24 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(6²+8²+24²)=√676=26 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
       "qtype": "mcq",
       "options": [
@@ -137421,7 +137421,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylindrical tank has radius 7 cm and height 9 cm. Find its volume using π=22/7.",
+      "prompt": "A cylindrical tank has radius 7 cm and height 9 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×7²×9=1386 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
       "qtype": "mcq",
       "options": [
@@ -137437,7 +137437,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cone-shaped funnel has radius 7 cm and perpendicular height 12 cm. Find its volume using π=22/7.",
+      "prompt": "A cone-shaped funnel has radius 7 cm and perpendicular height 12 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×7²×12=616 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
       "qtype": "mcq",
       "options": [
@@ -137453,7 +137453,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the volume of a sphere of radius 3 cm, taking π=3.",
+      "prompt": "Find the volume of a sphere of radius 3 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×3³=108 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
       "qtype": "mcq",
       "options": [
@@ -137469,7 +137469,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylindrical drum has radius 7 cm and height 10 cm. Find only its curved surface area using π=22/7.",
+      "prompt": "A cylindrical drum has radius 7 cm and height 10 cm. Find only its curved surface area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The curved surface area of a cylinder is 2πrh.\nStep-by-Step Solution: Curved surface area=2πrh=2×22/7×7×10=440 cm².\nShortcut: The word “only” excludes both circular ends.\nExam Trap: Total surface area adds two bases.",
       "qtype": "mcq",
       "options": [
@@ -137485,7 +137485,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cube has edge 7 cm. Find its total surface area.",
+      "prompt": "A cube has edge 7 cm. Find its total surface area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cube has six congruent square faces.\nStep-by-Step Solution: Cube total surface area=6a²=6×7²=294 cm².\nShortcut: Area of one face is a²; multiply by six.\nExam Trap: Do not cube the edge for surface area.",
       "qtype": "mcq",
       "options": [
@@ -137501,7 +137501,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right circular cone has radius 5 cm and vertical height 12 cm. Find its slant height.",
+      "prompt": "A right circular cone has radius 5 cm and vertical height 12 cm. Find its slant height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The radius, vertical height and slant height form a right triangle.\nStep-by-Step Solution: Slant height²=r²+h²=5²+12²=169; l=13 cm.\nShortcut: Use the perpendicular radius and height as the legs.\nExam Trap: The slant height is not the vertical height.",
       "qtype": "mcq",
       "options": [
@@ -137517,7 +137517,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A hemispherical bowl has radius 3 cm. Find the volume of the bowl’s interior, taking π=3.",
+      "prompt": "A hemispherical bowl has radius 3 cm. Find the volume of the bowl’s interior, taking π=3. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A hemisphere has half the volume of a sphere with the same radius.\nStep-by-Step Solution: Hemisphere volume=½×(4/3)πr³=2r³=2×3³=54 cm³, with π=3.\nShortcut: The solid is half a sphere, not a quarter.\nExam Trap: Do not include a flat circular base in volume.",
       "qtype": "mcq",
       "options": [
@@ -137533,7 +137533,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar solids have corresponding lengths in the ratio 1:2. By what factor is the larger volume greater?",
+      "prompt": "Two similar solids have corresponding lengths in the ratio 1:2. By what factor is the larger volume greater? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Volumes of similar solids are in the cube of their linear scale factor.\nStep-by-Step Solution: For similar solids, volume ratio is k³; scale=2, so the larger volume is 2³=8 times the smaller.\nShortcut: Cube the length ratio for volume.\nExam Trap: Squaring the ratio gives an area factor, not a volume factor.",
       "qtype": "mcq",
       "options": [
@@ -137549,7 +137549,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cubical storage box has edge 9 cm. Find its volume.",
+      "prompt": "A cubical storage box has edge 9 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=9³=729 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
       "qtype": "mcq",
       "options": [
@@ -137565,7 +137565,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cuboid measures 9 cm by 12 cm by 20 cm. Find its space diagonal.",
+      "prompt": "A cuboid measures 9 cm by 12 cm by 20 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(9²+12²+20²)=√625=25 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
       "qtype": "mcq",
       "options": [
@@ -137581,7 +137581,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylindrical tank has radius 14 cm and height 6 cm. Find its volume using π=22/7.",
+      "prompt": "A cylindrical tank has radius 14 cm and height 6 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×14²×6=3696 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
       "qtype": "mcq",
       "options": [
@@ -137597,7 +137597,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cone-shaped funnel has radius 14 cm and perpendicular height 9 cm. Find its volume using π=22/7.",
+      "prompt": "A cone-shaped funnel has radius 14 cm and perpendicular height 9 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×14²×9=1848 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
       "qtype": "mcq",
       "options": [
@@ -137613,7 +137613,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the volume of a sphere of radius 6 cm, taking π=3.",
+      "prompt": "Find the volume of a sphere of radius 6 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×6³=864 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
       "qtype": "mcq",
       "options": [
@@ -137629,7 +137629,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylindrical drum has radius 14 cm and height 8 cm. Find only its curved surface area using π=22/7.",
+      "prompt": "A cylindrical drum has radius 14 cm and height 8 cm. Find only its curved surface area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The curved surface area of a cylinder is 2πrh.\nStep-by-Step Solution: Curved surface area=2πrh=2×22/7×14×8=704 cm².\nShortcut: The word “only” excludes both circular ends.\nExam Trap: Total surface area adds two bases.",
       "qtype": "mcq",
       "options": [
@@ -137645,7 +137645,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cube has edge 9 cm. Find its total surface area.",
+      "prompt": "A cube has edge 9 cm. Find its total surface area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cube has six congruent square faces.\nStep-by-Step Solution: Cube total surface area=6a²=6×9²=486 cm².\nShortcut: Area of one face is a²; multiply by six.\nExam Trap: Do not cube the edge for surface area.",
       "qtype": "mcq",
       "options": [
@@ -137661,7 +137661,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right circular cone has radius 8 cm and vertical height 15 cm. Find its slant height.",
+      "prompt": "A right circular cone has radius 8 cm and vertical height 15 cm. Find its slant height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The radius, vertical height and slant height form a right triangle.\nStep-by-Step Solution: Slant height²=r²+h²=8²+15²=289; l=17 cm.\nShortcut: Use the perpendicular radius and height as the legs.\nExam Trap: The slant height is not the vertical height.",
       "qtype": "mcq",
       "options": [
@@ -137677,7 +137677,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A hemispherical bowl has radius 6 cm. Find the volume of the bowl’s interior, taking π=3.",
+      "prompt": "A hemispherical bowl has radius 6 cm. Find the volume of the bowl’s interior, taking π=3. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A hemisphere has half the volume of a sphere with the same radius.\nStep-by-Step Solution: Hemisphere volume=½×(4/3)πr³=2r³=2×6³=432 cm³, with π=3.\nShortcut: The solid is half a sphere, not a quarter.\nExam Trap: Do not include a flat circular base in volume.",
       "qtype": "mcq",
       "options": [
@@ -137693,7 +137693,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar solids have corresponding lengths in the ratio 1:3. By what factor is the larger volume greater?",
+      "prompt": "Two similar solids have corresponding lengths in the ratio 1:3. By what factor is the larger volume greater? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Volumes of similar solids are in the cube of their linear scale factor.\nStep-by-Step Solution: For similar solids, volume ratio is k³; scale=3, so the larger volume is 3³=27 times the smaller.\nShortcut: Cube the length ratio for volume.\nExam Trap: Squaring the ratio gives an area factor, not a volume factor.",
       "qtype": "mcq",
       "options": [
@@ -137709,7 +137709,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cubical storage box has edge 10 cm. Find its volume.",
+      "prompt": "A cubical storage box has edge 10 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=10³=1000 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
       "qtype": "sa",
       "answerText": "1000"
@@ -137719,7 +137719,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cuboid measures 3 cm by 4 cm by 12 cm. Find its space diagonal.",
+      "prompt": "A cuboid measures 3 cm by 4 cm by 12 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(3²+4²+12²)=√169=13 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
       "qtype": "sa",
       "answerText": "13"
@@ -137729,7 +137729,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylindrical tank has radius 21 cm and height 4 cm. Find its volume using π=22/7.",
+      "prompt": "A cylindrical tank has radius 21 cm and height 4 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×21²×4=5544 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
       "qtype": "sa",
       "answerText": "5544"
@@ -137739,7 +137739,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cone-shaped funnel has radius 7 cm and perpendicular height 18 cm. Find its volume using π=22/7.",
+      "prompt": "A cone-shaped funnel has radius 7 cm and perpendicular height 18 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×7²×18=924 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
       "qtype": "sa",
       "answerText": "924"
@@ -137749,7 +137749,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the volume of a sphere of radius 9 cm, taking π=3.",
+      "prompt": "Find the volume of a sphere of radius 9 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×9³=2916 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
       "qtype": "sa",
       "answerText": "2916"
@@ -137759,7 +137759,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cubical storage box has edge 10 cm. Find its volume.",
+      "prompt": "A cubical storage box has edge 10 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=10³=1000 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
       "qtype": "mcq",
       "options": [
@@ -137775,7 +137775,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cuboid measures 12 cm by 16 cm by 21 cm. Find its space diagonal.",
+      "prompt": "A cuboid measures 12 cm by 16 cm by 21 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(12²+16²+21²)=√841=29 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
       "qtype": "mcq",
       "options": [
@@ -137791,7 +137791,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylindrical tank has radius 21 cm and height 4 cm. Find its volume using π=22/7.",
+      "prompt": "A cylindrical tank has radius 21 cm and height 4 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×21²×4=5544 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
       "qtype": "mcq",
       "options": [
@@ -137807,7 +137807,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cone-shaped funnel has radius 21 cm and perpendicular height 6 cm. Find its volume using π=22/7.",
+      "prompt": "A cone-shaped funnel has radius 21 cm and perpendicular height 6 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×21²×6=2772 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
       "qtype": "mcq",
       "options": [
@@ -137823,7 +137823,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the volume of a sphere of radius 9 cm, taking π=3.",
+      "prompt": "Find the volume of a sphere of radius 9 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×9³=2916 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
       "qtype": "mcq",
       "options": [
@@ -137839,7 +137839,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylindrical drum has radius 21 cm and height 6 cm. Find only its curved surface area using π=22/7.",
+      "prompt": "A cylindrical drum has radius 21 cm and height 6 cm. Find only its curved surface area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The curved surface area of a cylinder is 2πrh.\nStep-by-Step Solution: Curved surface area=2πrh=2×22/7×21×6=792 cm².\nShortcut: The word “only” excludes both circular ends.\nExam Trap: Total surface area adds two bases.",
       "qtype": "mcq",
       "options": [
@@ -137855,7 +137855,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cube has edge 11 cm. Find its total surface area.",
+      "prompt": "A cube has edge 11 cm. Find its total surface area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cube has six congruent square faces.\nStep-by-Step Solution: Cube total surface area=6a²=6×11²=726 cm².\nShortcut: Area of one face is a²; multiply by six.\nExam Trap: Do not cube the edge for surface area.",
       "qtype": "mcq",
       "options": [
@@ -137871,7 +137871,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right circular cone has radius 7 cm and vertical height 24 cm. Find its slant height.",
+      "prompt": "A right circular cone has radius 7 cm and vertical height 24 cm. Find its slant height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The radius, vertical height and slant height form a right triangle.\nStep-by-Step Solution: Slant height²=r²+h²=7²+24²=625; l=25 cm.\nShortcut: Use the perpendicular radius and height as the legs.\nExam Trap: The slant height is not the vertical height.",
       "qtype": "mcq",
       "options": [
@@ -137887,7 +137887,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A hemispherical bowl has radius 9 cm. Find the volume of the bowl’s interior, taking π=3.",
+      "prompt": "A hemispherical bowl has radius 9 cm. Find the volume of the bowl’s interior, taking π=3. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A hemisphere has half the volume of a sphere with the same radius.\nStep-by-Step Solution: Hemisphere volume=½×(4/3)πr³=2r³=2×9³=1458 cm³, with π=3.\nShortcut: The solid is half a sphere, not a quarter.\nExam Trap: Do not include a flat circular base in volume.",
       "qtype": "mcq",
       "options": [
@@ -137903,7 +137903,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar solids have corresponding lengths in the ratio 1:4. By what factor is the larger volume greater?",
+      "prompt": "Two similar solids have corresponding lengths in the ratio 1:4. By what factor is the larger volume greater? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Volumes of similar solids are in the cube of their linear scale factor.\nStep-by-Step Solution: For similar solids, volume ratio is k³; scale=4, so the larger volume is 4³=64 times the smaller.\nShortcut: Cube the length ratio for volume.\nExam Trap: Squaring the ratio gives an area factor, not a volume factor.",
       "qtype": "mcq",
       "options": [
@@ -137919,7 +137919,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cubical storage box has edge 12 cm. Find its volume.",
+      "prompt": "A cubical storage box has edge 12 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=12³=1728 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
       "qtype": "mcq",
       "options": [
@@ -137935,7 +137935,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cuboid measures 3 cm by 4 cm by 12 cm. Find its space diagonal.",
+      "prompt": "A cuboid measures 3 cm by 4 cm by 12 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(3²+4²+12²)=√169=13 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
       "qtype": "mcq",
       "options": [
@@ -137951,7 +137951,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylindrical tank has radius 7 cm and height 15 cm. Find its volume using π=22/7.",
+      "prompt": "A cylindrical tank has radius 7 cm and height 15 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×7²×15=2310 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
       "qtype": "mcq",
       "options": [
@@ -137967,7 +137967,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cone-shaped funnel has radius 7 cm and perpendicular height 18 cm. Find its volume using π=22/7.",
+      "prompt": "A cone-shaped funnel has radius 7 cm and perpendicular height 18 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×7²×18=924 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
       "qtype": "mcq",
       "options": [
@@ -137983,7 +137983,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the volume of a sphere of radius 12 cm, taking π=3.",
+      "prompt": "Find the volume of a sphere of radius 12 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×12³=6912 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
       "qtype": "mcq",
       "options": [
@@ -137999,7 +137999,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylindrical drum has radius 28 cm and height 5 cm. Find only its curved surface area using π=22/7.",
+      "prompt": "A cylindrical drum has radius 28 cm and height 5 cm. Find only its curved surface area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The curved surface area of a cylinder is 2πrh.\nStep-by-Step Solution: Curved surface area=2πrh=2×22/7×28×5=880 cm².\nShortcut: The word “only” excludes both circular ends.\nExam Trap: Total surface area adds two bases.",
       "qtype": "mcq",
       "options": [
@@ -138015,7 +138015,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cube has edge 13 cm. Find its total surface area.",
+      "prompt": "A cube has edge 13 cm. Find its total surface area. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cube has six congruent square faces.\nStep-by-Step Solution: Cube total surface area=6a²=6×13²=1014 cm².\nShortcut: Area of one face is a²; multiply by six.\nExam Trap: Do not cube the edge for surface area.",
       "qtype": "mcq",
       "options": [
@@ -138031,7 +138031,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right circular cone has radius 9 cm and vertical height 12 cm. Find its slant height.",
+      "prompt": "A right circular cone has radius 9 cm and vertical height 12 cm. Find its slant height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The radius, vertical height and slant height form a right triangle.\nStep-by-Step Solution: Slant height²=r²+h²=9²+12²=225; l=15 cm.\nShortcut: Use the perpendicular radius and height as the legs.\nExam Trap: The slant height is not the vertical height.",
       "qtype": "mcq",
       "options": [
@@ -138047,7 +138047,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A hemispherical bowl has radius 12 cm. Find the volume of the bowl’s interior, taking π=3.",
+      "prompt": "A hemispherical bowl has radius 12 cm. Find the volume of the bowl’s interior, taking π=3. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A hemisphere has half the volume of a sphere with the same radius.\nStep-by-Step Solution: Hemisphere volume=½×(4/3)πr³=2r³=2×12³=3456 cm³, with π=3.\nShortcut: The solid is half a sphere, not a quarter.\nExam Trap: Do not include a flat circular base in volume.",
       "qtype": "mcq",
       "options": [
@@ -138063,7 +138063,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar solids have corresponding lengths in the ratio 1:5. By what factor is the larger volume greater?",
+      "prompt": "Two similar solids have corresponding lengths in the ratio 1:5. By what factor is the larger volume greater? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Volumes of similar solids are in the cube of their linear scale factor.\nStep-by-Step Solution: For similar solids, volume ratio is k³; scale=5, so the larger volume is 5³=125 times the smaller.\nShortcut: Cube the length ratio for volume.\nExam Trap: Squaring the ratio gives an area factor, not a volume factor.",
       "qtype": "mcq",
       "options": [
@@ -138079,7 +138079,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cubical storage box has edge 8 cm. Find its volume.",
+      "prompt": "A cubical storage box has edge 8 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=8³=512 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
       "qtype": "sa",
       "answerText": "512"
@@ -138089,7 +138089,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cuboid measures 9 cm by 12 cm by 20 cm. Find its space diagonal.",
+      "prompt": "A cuboid measures 9 cm by 12 cm by 20 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(9²+12²+20²)=√625=25 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
       "qtype": "sa",
       "answerText": "25"
@@ -138099,7 +138099,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylindrical tank has radius 7 cm and height 9 cm. Find its volume using π=22/7.",
+      "prompt": "A cylindrical tank has radius 7 cm and height 9 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×7²×9=1386 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
       "qtype": "sa",
       "answerText": "1386"
@@ -138109,7 +138109,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cone-shaped funnel has radius 14 cm and perpendicular height 9 cm. Find its volume using π=22/7.",
+      "prompt": "A cone-shaped funnel has radius 14 cm and perpendicular height 9 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×14²×9=1848 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
       "qtype": "sa",
       "answerText": "1848"
@@ -138119,7 +138119,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the volume of a sphere of radius 3 cm, taking π=3.",
+      "prompt": "Find the volume of a sphere of radius 3 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×3³=108 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
       "qtype": "sa",
       "answerText": "108"
@@ -138129,7 +138129,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has perpendicular legs 3 and 4. Find its hypotenuse.",
+      "prompt": "A right triangle has perpendicular legs 3 and 4. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(3²+4²)=√25=5.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
       "qtype": "mcq",
       "options": [
@@ -138145,7 +138145,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 20 m from a tower’s base, the angle of elevation has tangent 3/4. Find the tower’s height.",
+      "prompt": "From a point 20 m from a tower’s base, the angle of elevation has tangent 3/4. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=3/4; height=20×3/4=15 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
       "qtype": "mcq",
       "options": [
@@ -138161,7 +138161,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 12-m mast casts a 9-m shadow. For the same sun angle, what height would cast a 18-m shadow?",
+      "prompt": "A 12-m mast casts a 9-m shadow. For the same sun angle, what height would cast a 18-m shadow? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 12/9; doubling the shadow at the same sun angle doubles height: 2×12=16 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
       "qtype": "mcq",
       "options": [
@@ -138177,7 +138177,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the hypotenuse is 5 and the side opposite θ is 3. Find the side adjacent to θ.",
+      "prompt": "In a right triangle, the hypotenuse is 5 and the side opposite θ is 3. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(5²−3²)=√16=4.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
       "qtype": "mcq",
       "options": [
@@ -138193,7 +138193,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An acute angle in a right triangle is 28°. Find the other acute angle.",
+      "prompt": "An acute angle in a right triangle is 28°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 28° is 62°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
       "qtype": "mcq",
       "options": [
@@ -138209,7 +138209,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "For an acute angle θ, sinθ=3/5. If the opposite side is 12 cm, find the hypotenuse.",
+      "prompt": "For an acute angle θ, sinθ=3/5. If the opposite side is 12 cm, find the hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sine is the ratio of the opposite side to the hypotenuse.\nStep-by-Step Solution: sinθ=3/5=opposite/hypotenuse; hypotenuse=12×5/3=20 cm.\nShortcut: Rearrange sinθ=opposite/hypotenuse for the hypotenuse.\nExam Trap: Multiplying the opposite side by the sine value moves in the wrong direction.",
       "qtype": "mcq",
       "options": [
@@ -138225,7 +138225,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 13-m ladder rests against a vertical wall with its foot 5 m from the wall. Find the height reached by the top.",
+      "prompt": "A 13-m ladder rests against a vertical wall with its foot 5 m from the wall. Find the height reached by the top. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The wall and ground are perpendicular, making the ladder the hypotenuse.\nStep-by-Step Solution: The ladder is the hypotenuse; height=√(13²−5²)=√144=12 m.\nShortcut: Use ladder² = height² + distance².\nExam Trap: Subtracting lengths before squaring is invalid.",
       "qtype": "mcq",
       "options": [
@@ -138241,7 +138241,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A survey point is 12 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height.",
+      "prompt": "A survey point is 12 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: tan 45°=1, so opposite and adjacent legs are equal.\nStep-by-Step Solution: tanθ=opposite/adjacent=12/12=1, so θ=45° and the height equals the horizontal distance 12 m.\nShortcut: Use the standard value tan45°=1.\nExam Trap: The line of sight is the hypotenuse, not the tower height.",
       "qtype": "mcq",
       "options": [
@@ -138257,7 +138257,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 20 m. Find the tower’s height.",
+      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 20 m. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: At 45° the horizontal distance equals height; when tangent is 1/2, distance is twice height.\nStep-by-Step Solution: At the nearer point, tanθ=1; at the farther point it is 1/2. Let height=h. Distances are h and 2h, whose difference is h=20 m.\nShortcut: Write each observation’s horizontal distance in terms of the same height.\nExam Trap: Do not treat the two tangent ratios as heights.",
       "qtype": "mcq",
       "options": [
@@ -138273,7 +138273,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle the legs relative to θ are 3 and 4. Find the hypotenuse used to normalize sinθ and cosθ.",
+      "prompt": "In a right triangle the legs relative to θ are 3 and 4. Find the hypotenuse used to normalize sinθ and cosθ. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The identity sin²θ+cos²θ=1 follows by dividing Pythagoras by the hypotenuse squared.\nStep-by-Step Solution: By Pythagoras the hypotenuse is √(3²+4²)=5; hence sin²θ+cos²θ=(3²+4²)/5²=1.\nShortcut: Find the hypotenuse before forming the ratios.\nExam Trap: Adding the legs does not give the hypotenuse.",
       "qtype": "mcq",
       "options": [
@@ -138289,7 +138289,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has perpendicular legs 5 and 12. Find its hypotenuse.",
+      "prompt": "A right triangle has perpendicular legs 5 and 12. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(5²+12²)=√169=13.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
       "qtype": "mcq",
       "options": [
@@ -138305,7 +138305,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 24 m from a tower’s base, the angle of elevation has tangent 5/12. Find the tower’s height.",
+      "prompt": "From a point 24 m from a tower’s base, the angle of elevation has tangent 5/12. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=5/12; height=24×5/12=10 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
       "qtype": "mcq",
       "options": [
@@ -138321,7 +138321,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 20-m mast casts a 15-m shadow. For the same sun angle, what height would cast a 30-m shadow?",
+      "prompt": "A 20-m mast casts a 15-m shadow. For the same sun angle, what height would cast a 30-m shadow? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 20/15; doubling the shadow at the same sun angle doubles height: 2×20=26 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
       "qtype": "mcq",
       "options": [
@@ -138337,7 +138337,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the hypotenuse is 13 and the side opposite θ is 5. Find the side adjacent to θ.",
+      "prompt": "In a right triangle, the hypotenuse is 13 and the side opposite θ is 5. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(13²−5²)=√144=12.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
       "qtype": "mcq",
       "options": [
@@ -138353,7 +138353,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An acute angle in a right triangle is 37°. Find the other acute angle.",
+      "prompt": "An acute angle in a right triangle is 37°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 37° is 53°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
       "qtype": "mcq",
       "options": [
@@ -138369,7 +138369,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "For an acute angle θ, sinθ=5/13. If the opposite side is 10 cm, find the hypotenuse.",
+      "prompt": "For an acute angle θ, sinθ=5/13. If the opposite side is 10 cm, find the hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sine is the ratio of the opposite side to the hypotenuse.\nStep-by-Step Solution: sinθ=5/13=opposite/hypotenuse; hypotenuse=10×13/5=26 cm.\nShortcut: Rearrange sinθ=opposite/hypotenuse for the hypotenuse.\nExam Trap: Multiplying the opposite side by the sine value moves in the wrong direction.",
       "qtype": "mcq",
       "options": [
@@ -138385,7 +138385,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 17-m ladder rests against a vertical wall with its foot 8 m from the wall. Find the height reached by the top.",
+      "prompt": "A 17-m ladder rests against a vertical wall with its foot 8 m from the wall. Find the height reached by the top. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The wall and ground are perpendicular, making the ladder the hypotenuse.\nStep-by-Step Solution: The ladder is the hypotenuse; height=√(17²−8²)=√225=15 m.\nShortcut: Use ladder² = height² + distance².\nExam Trap: Subtracting lengths before squaring is invalid.",
       "qtype": "mcq",
       "options": [
@@ -138401,7 +138401,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A survey point is 18 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height.",
+      "prompt": "A survey point is 18 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: tan 45°=1, so opposite and adjacent legs are equal.\nStep-by-Step Solution: tanθ=opposite/adjacent=18/18=1, so θ=45° and the height equals the horizontal distance 18 m.\nShortcut: Use the standard value tan45°=1.\nExam Trap: The line of sight is the hypotenuse, not the tower height.",
       "qtype": "mcq",
       "options": [
@@ -138417,7 +138417,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 30 m. Find the tower’s height.",
+      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 30 m. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: At 45° the horizontal distance equals height; when tangent is 1/2, distance is twice height.\nStep-by-Step Solution: At the nearer point, tanθ=1; at the farther point it is 1/2. Let height=h. Distances are h and 2h, whose difference is h=30 m.\nShortcut: Write each observation’s horizontal distance in terms of the same height.\nExam Trap: Do not treat the two tangent ratios as heights.",
       "qtype": "mcq",
       "options": [
@@ -138433,7 +138433,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle the legs relative to θ are 5 and 12. Find the hypotenuse used to normalize sinθ and cosθ.",
+      "prompt": "In a right triangle the legs relative to θ are 5 and 12. Find the hypotenuse used to normalize sinθ and cosθ. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The identity sin²θ+cos²θ=1 follows by dividing Pythagoras by the hypotenuse squared.\nStep-by-Step Solution: By Pythagoras the hypotenuse is √(5²+12²)=13; hence sin²θ+cos²θ=(5²+12²)/13²=1.\nShortcut: Find the hypotenuse before forming the ratios.\nExam Trap: Adding the legs does not give the hypotenuse.",
       "qtype": "mcq",
       "options": [
@@ -138449,7 +138449,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has perpendicular legs 8 and 15. Find its hypotenuse.",
+      "prompt": "A right triangle has perpendicular legs 8 and 15. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(8²+15²)=√289=17.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
       "qtype": "sa",
       "answerText": "17"
@@ -138459,7 +138459,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 30 m from a tower’s base, the angle of elevation has tangent 8/15. Find the tower’s height.",
+      "prompt": "From a point 30 m from a tower’s base, the angle of elevation has tangent 8/15. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=8/15; height=30×8/15=16 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
       "qtype": "sa",
       "answerText": "16"
@@ -138469,7 +138469,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 28-m mast casts a 21-m shadow. For the same sun angle, what height would cast a 42-m shadow?",
+      "prompt": "A 28-m mast casts a 21-m shadow. For the same sun angle, what height would cast a 42-m shadow? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 28/21; doubling the shadow at the same sun angle doubles height: 2×28=37 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
       "qtype": "sa",
       "answerText": "37"
@@ -138479,7 +138479,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the hypotenuse is 25 and the side opposite θ is 7. Find the side adjacent to θ.",
+      "prompt": "In a right triangle, the hypotenuse is 25 and the side opposite θ is 7. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(25²−7²)=√576=24.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
       "qtype": "sa",
       "answerText": "24"
@@ -138489,7 +138489,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An acute angle in a right triangle is 52°. Find the other acute angle.",
+      "prompt": "An acute angle in a right triangle is 52°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 52° is 38°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
       "qtype": "sa",
       "answerText": "38"
@@ -138499,7 +138499,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has perpendicular legs 8 and 15. Find its hypotenuse.",
+      "prompt": "A right triangle has perpendicular legs 8 and 15. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(8²+15²)=√289=17.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
       "qtype": "mcq",
       "options": [
@@ -138515,7 +138515,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 48 m from a tower’s base, the angle of elevation has tangent 7/24. Find the tower’s height.",
+      "prompt": "From a point 48 m from a tower’s base, the angle of elevation has tangent 7/24. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=7/24; height=48×7/24=14 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
       "qtype": "mcq",
       "options": [
@@ -138531,7 +138531,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 28-m mast casts a 21-m shadow. For the same sun angle, what height would cast a 42-m shadow?",
+      "prompt": "A 28-m mast casts a 21-m shadow. For the same sun angle, what height would cast a 42-m shadow? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 28/21; doubling the shadow at the same sun angle doubles height: 2×28=37 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
       "qtype": "mcq",
       "options": [
@@ -138547,7 +138547,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the hypotenuse is 17 and the side opposite θ is 8. Find the side adjacent to θ.",
+      "prompt": "In a right triangle, the hypotenuse is 17 and the side opposite θ is 8. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(17²−8²)=√225=15.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
       "qtype": "mcq",
       "options": [
@@ -138563,7 +138563,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An acute angle in a right triangle is 52°. Find the other acute angle.",
+      "prompt": "An acute angle in a right triangle is 52°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 52° is 38°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
       "qtype": "mcq",
       "options": [
@@ -138579,7 +138579,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "For an acute angle θ, sinθ=8/17. If the opposite side is 16 cm, find the hypotenuse.",
+      "prompt": "For an acute angle θ, sinθ=8/17. If the opposite side is 16 cm, find the hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sine is the ratio of the opposite side to the hypotenuse.\nStep-by-Step Solution: sinθ=8/17=opposite/hypotenuse; hypotenuse=16×17/8=34 cm.\nShortcut: Rearrange sinθ=opposite/hypotenuse for the hypotenuse.\nExam Trap: Multiplying the opposite side by the sine value moves in the wrong direction.",
       "qtype": "mcq",
       "options": [
@@ -138595,7 +138595,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 25-m ladder rests against a vertical wall with its foot 7 m from the wall. Find the height reached by the top.",
+      "prompt": "A 25-m ladder rests against a vertical wall with its foot 7 m from the wall. Find the height reached by the top. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The wall and ground are perpendicular, making the ladder the hypotenuse.\nStep-by-Step Solution: The ladder is the hypotenuse; height=√(25²−7²)=√576=24 m.\nShortcut: Use ladder² = height² + distance².\nExam Trap: Subtracting lengths before squaring is invalid.",
       "qtype": "mcq",
       "options": [
@@ -138611,7 +138611,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A survey point is 24 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height.",
+      "prompt": "A survey point is 24 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: tan 45°=1, so opposite and adjacent legs are equal.\nStep-by-Step Solution: tanθ=opposite/adjacent=24/24=1, so θ=45° and the height equals the horizontal distance 24 m.\nShortcut: Use the standard value tan45°=1.\nExam Trap: The line of sight is the hypotenuse, not the tower height.",
       "qtype": "mcq",
       "options": [
@@ -138627,7 +138627,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 40 m. Find the tower’s height.",
+      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 40 m. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: At 45° the horizontal distance equals height; when tangent is 1/2, distance is twice height.\nStep-by-Step Solution: At the nearer point, tanθ=1; at the farther point it is 1/2. Let height=h. Distances are h and 2h, whose difference is h=40 m.\nShortcut: Write each observation’s horizontal distance in terms of the same height.\nExam Trap: Do not treat the two tangent ratios as heights.",
       "qtype": "mcq",
       "options": [
@@ -138643,7 +138643,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle the legs relative to θ are 8 and 15. Find the hypotenuse used to normalize sinθ and cosθ.",
+      "prompt": "In a right triangle the legs relative to θ are 8 and 15. Find the hypotenuse used to normalize sinθ and cosθ. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The identity sin²θ+cos²θ=1 follows by dividing Pythagoras by the hypotenuse squared.\nStep-by-Step Solution: By Pythagoras the hypotenuse is √(8²+15²)=17; hence sin²θ+cos²θ=(8²+15²)/17²=1.\nShortcut: Find the hypotenuse before forming the ratios.\nExam Trap: Adding the legs does not give the hypotenuse.",
       "qtype": "mcq",
       "options": [
@@ -138659,7 +138659,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has perpendicular legs 7 and 24. Find its hypotenuse.",
+      "prompt": "A right triangle has perpendicular legs 7 and 24. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(7²+24²)=√625=25.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
       "qtype": "mcq",
       "options": [
@@ -138675,7 +138675,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 30 m from a tower’s base, the angle of elevation has tangent 8/15. Find the tower’s height.",
+      "prompt": "From a point 30 m from a tower’s base, the angle of elevation has tangent 8/15. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=8/15; height=30×8/15=16 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
       "qtype": "mcq",
       "options": [
@@ -138691,7 +138691,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 36-m mast casts a 27-m shadow. For the same sun angle, what height would cast a 54-m shadow?",
+      "prompt": "A 36-m mast casts a 27-m shadow. For the same sun angle, what height would cast a 54-m shadow? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 36/27; doubling the shadow at the same sun angle doubles height: 2×36=48 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
       "qtype": "mcq",
       "options": [
@@ -138707,7 +138707,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the hypotenuse is 25 and the side opposite θ is 7. Find the side adjacent to θ.",
+      "prompt": "In a right triangle, the hypotenuse is 25 and the side opposite θ is 7. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(25²−7²)=√576=24.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
       "qtype": "mcq",
       "options": [
@@ -138723,7 +138723,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An acute angle in a right triangle is 61°. Find the other acute angle.",
+      "prompt": "An acute angle in a right triangle is 61°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 61° is 29°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
       "qtype": "mcq",
       "options": [
@@ -138739,7 +138739,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "For an acute angle θ, sinθ=7/25. If the opposite side is 14 cm, find the hypotenuse.",
+      "prompt": "For an acute angle θ, sinθ=7/25. If the opposite side is 14 cm, find the hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sine is the ratio of the opposite side to the hypotenuse.\nStep-by-Step Solution: sinθ=7/25=opposite/hypotenuse; hypotenuse=14×25/7=50 cm.\nShortcut: Rearrange sinθ=opposite/hypotenuse for the hypotenuse.\nExam Trap: Multiplying the opposite side by the sine value moves in the wrong direction.",
       "qtype": "mcq",
       "options": [
@@ -138755,7 +138755,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 10-m ladder rests against a vertical wall with its foot 6 m from the wall. Find the height reached by the top.",
+      "prompt": "A 10-m ladder rests against a vertical wall with its foot 6 m from the wall. Find the height reached by the top. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The wall and ground are perpendicular, making the ladder the hypotenuse.\nStep-by-Step Solution: The ladder is the hypotenuse; height=√(10²−6²)=√64=8 m.\nShortcut: Use ladder² = height² + distance².\nExam Trap: Subtracting lengths before squaring is invalid.",
       "qtype": "mcq",
       "options": [
@@ -138771,7 +138771,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A survey point is 30 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height.",
+      "prompt": "A survey point is 30 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: tan 45°=1, so opposite and adjacent legs are equal.\nStep-by-Step Solution: tanθ=opposite/adjacent=30/30=1, so θ=45° and the height equals the horizontal distance 30 m.\nShortcut: Use the standard value tan45°=1.\nExam Trap: The line of sight is the hypotenuse, not the tower height.",
       "qtype": "mcq",
       "options": [
@@ -138787,7 +138787,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 50 m. Find the tower’s height.",
+      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 50 m. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: At 45° the horizontal distance equals height; when tangent is 1/2, distance is twice height.\nStep-by-Step Solution: At the nearer point, tanθ=1; at the farther point it is 1/2. Let height=h. Distances are h and 2h, whose difference is h=50 m.\nShortcut: Write each observation’s horizontal distance in terms of the same height.\nExam Trap: Do not treat the two tangent ratios as heights.",
       "qtype": "mcq",
       "options": [
@@ -138803,7 +138803,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle the legs relative to θ are 7 and 24. Find the hypotenuse used to normalize sinθ and cosθ.",
+      "prompt": "In a right triangle the legs relative to θ are 7 and 24. Find the hypotenuse used to normalize sinθ and cosθ. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The identity sin²θ+cos²θ=1 follows by dividing Pythagoras by the hypotenuse squared.\nStep-by-Step Solution: By Pythagoras the hypotenuse is √(7²+24²)=25; hence sin²θ+cos²θ=(7²+24²)/25²=1.\nShortcut: Find the hypotenuse before forming the ratios.\nExam Trap: Adding the legs does not give the hypotenuse.",
       "qtype": "mcq",
       "options": [
@@ -138819,7 +138819,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has perpendicular legs 3 and 4. Find its hypotenuse.",
+      "prompt": "A right triangle has perpendicular legs 3 and 4. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(3²+4²)=√25=5.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
       "qtype": "sa",
       "answerText": "5"
@@ -138829,7 +138829,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 24 m from a tower’s base, the angle of elevation has tangent 5/12. Find the tower’s height.",
+      "prompt": "From a point 24 m from a tower’s base, the angle of elevation has tangent 5/12. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=5/12; height=24×5/12=10 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
       "qtype": "sa",
       "answerText": "10"
@@ -138839,7 +138839,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 12-m mast casts a 9-m shadow. For the same sun angle, what height would cast a 18-m shadow?",
+      "prompt": "A 12-m mast casts a 9-m shadow. For the same sun angle, what height would cast a 18-m shadow? Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 12/9; doubling the shadow at the same sun angle doubles height: 2×12=16 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
       "qtype": "sa",
       "answerText": "16"
@@ -138849,7 +138849,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In a right triangle, the hypotenuse is 13 and the side opposite θ is 5. Find the side adjacent to θ.",
+      "prompt": "In a right triangle, the hypotenuse is 13 and the side opposite θ is 5. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(13²−5²)=√144=12.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
       "qtype": "sa",
       "answerText": "12"
@@ -138859,7 +138859,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An acute angle in a right triangle is 28°. Find the other acute angle.",
+      "prompt": "An acute angle in a right triangle is 28°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
       "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 28° is 62°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
       "qtype": "sa",
       "answerText": "62"
