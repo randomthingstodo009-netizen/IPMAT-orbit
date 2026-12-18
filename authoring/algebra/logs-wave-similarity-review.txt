@@ -1,0 +1,96 @@
+24 selected drafts (of 205) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
+logs-wave-01: 0.698 local match sec-qa-m12-q02 — manual review required
+logs-wave-03: 0.705 local match nsx-pri-m1-q12 — manual review required
+logs-wave-04: 0.887 local match alg-lin-m3-q10 — manual review required
+logs-wave-06: 0.685 local match ind22-mc-35 — manual review required
+logs-wave-07: 0.714 local match sec-qa-m12-q02 — manual review required
+logs-wave-09: 0.753 local match mmx-stat-m1-s04 — manual review required
+logs-wave-10: 0.686 local match sec-qa-m9-q28 — manual review required
+logs-wave-11: 0.714 local match sec-qa-m11-q10 — manual review required
+logs-wave-12: 0.706 local match alg-lin-m3-q07 — manual review required
+logs-wave-16: 0.699 local match sec-qa-m12-q07 — manual review required
+logs-wave-17: 0.753 local match nsx-fac-m1-s01 — manual review required
+logs-wave-21: 0.707 local match nsx-fac-m1-q15 — manual review required
+logs-wave-01 vs logs-cand-05: 0.722 — manual review required
+logs-wave-02 vs function-wave-13: 0.897 — manual review required
+logs-wave-02 vs further-surds-01: 0.887 — manual review required
+logs-wave-02 vs ineq-wave-09: 0.768 — manual review required
+logs-wave-02 vs ineq-wave-14: 0.740 — manual review required
+logs-wave-02 vs ineq-wave-16: 0.759 — manual review required
+logs-wave-04 vs alg-draft-indices-01: 0.713 — manual review required
+logs-wave-04 vs ineq-wave-12: 0.727 — manual review required
+logs-wave-04 vs linear-advanced-05: 0.866 — manual review required
+logs-wave-04 vs linear-advanced-09: 0.735 — manual review required
+logs-wave-04 vs linear-review-04: 0.762 — manual review required
+logs-wave-05 vs logs-cand-04: 0.763 — manual review required
+logs-wave-05 vs logs-wave-03: 0.719 — manual review required
+logs-wave-06 vs function-wave-13: 0.797 — manual review required
+logs-wave-06 vs further-surds-01: 0.746 — manual review required
+logs-wave-06 vs ineq-wave-16: 0.745 — manual review required
+logs-wave-06 vs logs-wave-02: 0.826 — manual review required
+logs-wave-07 vs logs-cand-02: 0.851 — manual review required
+logs-wave-07 vs logs-wave-01: 0.777 — manual review required
+logs-wave-08 vs cont-logs-01: 0.720 — manual review required
+logs-wave-08 vs depth-logs-01: 0.732 — manual review required
+logs-wave-08 vs function-wave-13: 0.845 — manual review required
+logs-wave-08 vs further-surds-01: 0.736 — manual review required
+logs-wave-08 vs ineq-wave-09: 0.741 — manual review required
+logs-wave-08 vs ineq-wave-14: 0.734 — manual review required
+logs-wave-08 vs ineq-wave-16: 0.704 — manual review required
+logs-wave-08 vs logs-wave-02: 0.826 — manual review required
+logs-wave-08 vs logs-wave-06: 0.769 — manual review required
+logs-wave-09 vs function-wave-13: 0.727 — manual review required
+logs-wave-09 vs ineq-wave-09: 0.791 — manual review required
+logs-wave-09 vs ineq-wave-14: 0.826 — manual review required
+logs-wave-09 vs ineq-wave-16: 0.722 — manual review required
+logs-wave-09 vs logs-wave-02: 0.783 — manual review required
+logs-wave-09 vs logs-wave-08: 0.772 — manual review required
+logs-wave-10 vs ineq-cand-01: 0.892 — manual review required
+logs-wave-10 vs ineq-cand-02: 0.892 — manual review required
+logs-wave-10 vs ineq-cand-03: 0.914 — manual review required
+logs-wave-10 vs ineq-wave-03: 0.779 — manual review required
+logs-wave-10 vs ineq-wave-04: 0.972 — manual review required
+logs-wave-10 vs ineq-wave-05: 0.742 — manual review required
+logs-wave-10 vs ineq-wave-10: 0.763 — manual review required
+logs-wave-10 vs lin-draft-02: 0.733 — manual review required
+logs-wave-10 vs logs-cand-01: 0.742 — manual review required
+logs-wave-10 vs logs-cand-03: 0.742 — manual review required
+logs-wave-11 vs logs-wave-03: 0.710 — manual review required
+logs-wave-12 vs ineq-cand-01: 0.706 — manual review required
+logs-wave-12 vs ineq-cand-02: 0.706 — manual review required
+logs-wave-12 vs ineq-cand-03: 0.740 — manual review required
+logs-wave-12 vs ineq-wave-04: 0.703 — manual review required
+logs-wave-12 vs logs-wave-03: 0.782 — manual review required
+logs-wave-12 vs logs-wave-10: 0.710 — manual review required
+logs-wave-12 vs logs-wave-11: 0.746 — manual review required
+logs-wave-13 vs linear-advanced-06: 0.738 — manual review required
+logs-wave-15 vs cont-logs-01: 0.712 — manual review required
+logs-wave-15 vs function-wave-13: 0.881 — manual review required
+logs-wave-15 vs further-surds-01: 0.889 — manual review required
+logs-wave-15 vs ineq-wave-09: 0.792 — manual review required
+logs-wave-15 vs ineq-wave-14: 0.745 — manual review required
+logs-wave-15 vs ineq-wave-16: 0.780 — manual review required
+logs-wave-15 vs logs-wave-02: 0.980 — manual review required
+logs-wave-15 vs logs-wave-06: 0.846 — manual review required
+logs-wave-15 vs logs-wave-08: 0.919 — manual review required
+logs-wave-15 vs logs-wave-09: 0.787 — manual review required
+logs-wave-16 vs alg-draft-indices-01: 0.774 — manual review required
+logs-wave-16 vs logs-wave-04: 0.778 — manual review required
+logs-wave-17 vs logs-cand-06: 0.860 — manual review required
+logs-wave-18 vs logs-cand-04: 0.774 — manual review required
+logs-wave-18 vs logs-wave-03: 0.850 — manual review required
+logs-wave-18 vs logs-wave-05: 0.841 — manual review required
+logs-wave-21 vs logs-wave-05: 0.773 — manual review required
+logs-wave-21 vs logs-wave-18: 0.752 — manual review required
+logs-wave-22 vs function-wave-13: 0.731 — manual review required
+logs-wave-22 vs logs-wave-02: 0.709 — manual review required
+logs-wave-22 vs logs-wave-06: 0.878 — manual review required
+logs-wave-22 vs logs-wave-08: 0.868 — manual review required
+logs-wave-22 vs logs-wave-15: 0.791 — manual review required
+wave-poly-04 vs logs-wave-07: 0.726 — manual review required
+wave-poly-16 vs logs-wave-02: 0.876 — manual review required
+wave-poly-16 vs logs-wave-06: 0.778 — manual review required
+wave-poly-16 vs logs-wave-08: 0.877 — manual review required
+wave-poly-16 vs logs-wave-09: 0.804 — manual review required
+wave-poly-16 vs logs-wave-15: 0.879 — manual review required
+wave-poly-16 vs logs-wave-22: 0.758 — manual review required

@@ -1,0 +1,129 @@
+LOCAL text-word shortlist. Must review actual mathematical structure; not a novelty certificate.
+
+logs-wave-07: For positive x, suppose √(log₂ x) + √(4 − log₂ x) = √6. What is the product of all possible values of x?
+  0.826 mmx-fun-m1-s02: What is log₂ 64?
+  0.579 sec-qa-m5-q15: The value of log₂ 32 + log₃ 27 is:
+  0.579 mmx-fun-m1-q03: What is log₂ 32 + log₃ 81?
+
+novel-logs-01: Positive real x satisfies log base x of 8 plus log base 2x of 8 equals 5, with both logarithms defined. What is the product of all such x?
+  0.762 ind8-sa-04: A positive number x satisfies the equation log to the base 4 of x plus log to the base 8 of x equals 5. What is the value of x?
+  0.758 sec-qa-m8-q15: A value x greater than 3 satisfies log base 2 of (x + 3) plus log base 2 of (x - 1) equals 5. What is x?
+  0.758 sec-qa-m7-q15: A value x greater than 1 satisfies log base 3 of (x + 1) plus log base 3 of (x - 1) equals 1. What is x?
+
+logs-wave-04: Real numbers x and y satisfy 2ˣ + 2ʸ = 20 and 2^(x + y) = 64. What is x² + y²?
+  1.000 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  1.000 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.791 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+logs-wave-14: For 0 < t < 8 define f(t) = log₂[t/(8 − t)]. What is the real solution of f(x) + f(2x) = 1?
+  0.610 mmx-fun-m1-s02: What is log₂ 64?
+  0.491 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.491 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+
+cont-indices-01: Positive integers m and n satisfy 3ᵐ − 2ⁿ = 1. If S is the sum of m + n over all such ordered pairs (m, n), what is S?
+  0.780 alg-lin-m3-q07: How many ordered pairs of positive integers (x, y) satisfy 3x + 5y = 41?
+  0.584 nsx-lcm-m1-q12: How many ordered pairs of positive integers (a, b) satisfy a · b = 3600 and gcd(a, b) = 6?
+  0.544 sec-qa-m11-q01: The real numbers x satisfy |x − 2| + |x + 1| = 7. What is the sum of the squares of all such values of x?
+
+logs-wave-09: What is the real solution of √(x + 1) + √(2x + 3) = √(3x + 10)?
+  1.000 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  1.000 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+  0.797 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+
+logs-wave-01: For real x, the expression (log₂(log₂ x))·(log₄(log₂ x)) equals 2. What is the product of all possible values of x?
+  0.855 mmx-fun-m1-s02: What is log₂ 64?
+  0.657 ind21-mc-12: Suppose that log₂[log₃(log₄ a)] = log₃[log₄(log₂ b)] = log₄[log₂(log₃ c)] = 0, then the value of a + b + c is
+  0.599 sec-qa-m5-q15: The value of log₂ 32 + log₃ 27 is:
+
+weave-logs-01: Real numbers x, y and z are greater than 1, with log base x of y = 2 and log base y of z = 3. If z = 32x, what is x + y + z?
+  0.938 ind19-sa-02: Suppose that a, b and c are real numbers greater than 1. Then the value of
+1/(1 + log base a² of (c/a)) + 1/(1 + log base b² of (a/b)) + 1/(1 + log base c² of (b/c)) is ____.
+  0.918 ind25-mc-20: If log base 25 of [5 log base 3 of (1 + log base 3 of (1 + 2 log base 2 of x))] = 1/2, then x is
+  0.918 ind24-mc-27: If log base 4 of x = a and log base 25 of x = b, then log base x of 10 is
+
+logs-wave-11: For how many positive integers n at most 60 is 2^(2n) + 3^(2n) divisible by 13?
+  0.817 lr-s-29: Is the integer k divisible by 6?
+(1) k is divisible by 2.
+(2) k is divisible by 3.
+  0.817 jip23-qa-13: If k² − 1 is divisible by 8, then k is
+  0.651 sec-qa-m2-q05: How many integers from 1 to 100 are divisible by exactly one of 4 and 6?
+
+logs-wave-02: What is the sum of all real solutions of 4ˣ + 4^(1 − x) = 10?
+  0.763 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.695 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+  0.678 ind24-mc-19: The number of real solutions of the equation x² - 10|x| - 56 = 0 is
+
+logs-wave-22: What is the sum of the squares of all real solutions of log₂(x² − 5x + 7) = log₍₁⁄₂₎(x² − 5x + 1)?
+  0.575 mmx-fun-m1-s02: What is log₂ 64?
+  0.448 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.408 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+
+cont-logs-01: What is the complete real solution set of log base (x − 1) of (x² − 5x + 6) ≤ 1?
+  0.682 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+  0.600 ind25-mc-20: If log base 25 of [5 log base 3 of (1 + log base 3 of (1 + 2 log base 2 of x))] = 1/2, then x is
+  0.600 ind24-mc-27: If log base 4 of x = a and log base 25 of x = b, then log base x of 10 is
+
+logs-wave-17: How many real solutions does 6ˣ = 2ˣ + 3ˣ + 1 have?
+  0.872 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.794 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+  0.775 ind24-mc-19: The number of real solutions of the equation x² - 10|x| - 56 = 0 is
+
+logs-wave-06: What is the sum of the squares of all real solutions of 2^(2|x|) − 5·2^|x| + 4 = 0?
+  0.618 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.562 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+  0.548 ind24-mc-19: The number of real solutions of the equation x² - 10|x| - 56 = 0 is
+
+logs-wave-03: How many positive integers n at most 100 make ⌊log₂ n⌋ even?
+  0.666 mmx-fun-m1-s02: What is log₂ 64?
+  0.466 sec-qa-m5-q15: The value of log₂ 32 + log₃ 27 is:
+  0.466 mmx-fun-m1-q03: What is log₂ 32 + log₃ 81?
+
+logs-wave-15: What is the sum of all real solutions of 3^|x − 1| = 9^(|x| − 1)?
+  0.763 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.695 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+  0.678 ind24-mc-19: The number of real solutions of the equation x² - 10|x| - 56 = 0 is
+
+logs-wave-19: For how many integers n from 1 to 1000 inclusive does there exist an integer k such that log₂ n ≤ k < log₂(n + 3)?
+  0.785 mmx-fun-m1-s02: What is log₂ 64?
+  0.549 sec-qa-m5-q15: The value of log₂ 32 + log₃ 27 is:
+  0.549 mmx-fun-m1-q03: What is log₂ 32 + log₃ 81?
+
+logs-wave-13: For how many positive integers k at most 20 does 4ˣ − (k + 1)2ˣ + k = 0 have exactly one real solution x in (0, 3)?
+  0.736 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.736 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+  0.586 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+
+logs-wave-20: For how many integers n with 2 ≤ n ≤ 1000 is logₙ(1000), written as a fraction in lowest terms, a rational number with numerator 3?
+  0.428 mmx-prob-m1-s03: P(A) = 0.7, P(B) = 0.6 and P(A ∪ B) = 0.9. Find P(A | B), giving a fraction in lowest terms.
+  0.394 ind23-mc-18: Let a, b, c be real numbers greater than 1, and n be a positive real number not equal to 1. If logₙ(log₂a) = 1, logₙ(log₂b) = 2 and logₙ(log₂c) = 3, then which of the following is true?
+  0.326 ind9-mcq-16: For a set of fractions in lowest terms, the least common multiple is the smallest positive fraction of which each is a multiple. What is the LCM of 2/3, 8/9 and 16/15, each of which is already in lowest terms?
+
+logs-wave-16: Real numbers a and b satisfy 2ᵃ = 3ᵇ = 36. What is (a − 2)(b − 2)?
+  1.000 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  1.000 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.791 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+logs-cand-04: A positive integer n makes log₂ n + log₂(n + 2) an integer. Find n.
+  0.921 mmx-fun-m1-s02: What is log₂ 64?
+  0.645 sec-qa-m5-q15: The value of log₂ 32 + log₃ 27 is:
+  0.645 mmx-fun-m1-q03: What is log₂ 32 + log₃ 81?
+
+logs-wave-21: How many positive integers n have √(n + 2025) − √n equal to an integer?
+  1.000 jip26-qa-15: If P : Q = 5 : 2, then (2P − 3Q) : (3P − 5Q) is equal to
+  1.000 jip25-qa-17: √(2 + √3) x √(2 + √(2 + √3)) x √(2 + √(2 + √(2 + √3))) x √(2 − √(2 + √(2 + √3))) is equal to
+  1.000 jip25-qa-01: The value of 999 1/7 + 999 2/7 + 999 3/7 + 999 4/7 + 999 5/7 + 999 6/7 is equal to
+
+alg-draft-log-01: How many integers n make log₂(n − 1) + log₂(9 − n) at least 3?
+  0.903 mmx-fun-m1-s02: What is log₂ 64?
+  0.632 sec-qa-m5-q15: The value of log₂ 32 + log₃ 27 is:
+  0.632 mmx-fun-m1-q03: What is log₂ 32 + log₃ 81?
+
+logs-wave-24: Positive integers m, n and k satisfy 2ᵐ − 2ⁿ = 96 and 3ⁿ − 3ᵏ = 216. Find m + n + k.
+  0.814 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.814 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.644 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+logs-wave-23: Let A be the set of numbers 2ⁱ × 3ʲ, where i and j are nonnegative integers with i + j ≤ 8. How many members of A are perfect squares?
+  0.474 sec-qa-m11-q09: Let N = 2⁴ × 3³ × 5². How many positive divisors of N are both perfect squares and divisible by 30?
+  0.443 sa-p6-q01: How many divisors of 2^7 × 3^6 × 11^2 are perfect squares?
+  0.443 sa-p4-q02: How many divisors of 3^6 × 2^4 × 5^4 are perfect squares?

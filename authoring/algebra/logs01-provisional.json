@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-alg-logs-exam-01",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Algebra",
+    "subtopic": "Logs, Surds & Indices",
+    "exam": "IIM Indore level practice",
+    "title": "Logs, Surds & Indices | Indore Practice 01",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 45 minutes",
+    "note": "Original practice, not an official paper. One shared 45-minute timer. MCQ: +4, −1; short answer: +4, no negative marking.",
+    "durationMin": 45,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Logs, surds and indices: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 30,
+        "questionIds": [
+          "b2-alg-logs-exam-01-q01",
+          "b2-alg-logs-exam-01-q02",
+          "b2-alg-logs-exam-01-q03",
+          "b2-alg-logs-exam-01-q04",
+          "b2-alg-logs-exam-01-q05",
+          "b2-alg-logs-exam-01-q06",
+          "b2-alg-logs-exam-01-q07",
+          "b2-alg-logs-exam-01-q08",
+          "b2-alg-logs-exam-01-q09",
+          "b2-alg-logs-exam-01-q10",
+          "b2-alg-logs-exam-01-q11",
+          "b2-alg-logs-exam-01-q12",
+          "b2-alg-logs-exam-01-q13",
+          "b2-alg-logs-exam-01-q14",
+          "b2-alg-logs-exam-01-q15",
+          "b2-alg-logs-exam-01-q16",
+          "b2-alg-logs-exam-01-q17",
+          "b2-alg-logs-exam-01-q18",
+          "b2-alg-logs-exam-01-q19",
+          "b2-alg-logs-exam-01-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Logs, surds and indices: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-alg-logs-exam-01-q21",
+          "b2-alg-logs-exam-01-q22",
+          "b2-alg-logs-exam-01-q23",
+          "b2-alg-logs-exam-01-q24",
+          "b2-alg-logs-exam-01-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-alg-logs-exam-01-q01": {
+      "id": "b2-alg-logs-exam-01-q01",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "For positive x, suppose √(log₂ x) + √(4 − log₂ x) = √6. What is the product of all possible values of x?",
+      "explanation": "Set t = log₂ x. The radicals require 0 ≤ t ≤ 4. Squaring gives 4 + 2√(t(4 − t)) = 6, so t(4 − t) = 1 and t = 2 ± √3. Both lie in the domain and satisfy the original nonnegative equation. The corresponding values of x have product 2^[(2 − √3) + (2 + √3)] = 16.",
+      "options": [
+        "16",
+        "32",
+        "4",
+        "8"
+      ],
+      "answer": 0
+    },
+    "b2-alg-logs-exam-01-q02": {
+      "id": "b2-alg-logs-exam-01-q02",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "Positive real x satisfies log base x of 8 plus log base 2x of 8 equals 5, with both logarithms defined. What is the product of all such x?",
+      "explanation": "Set t = log₂x. The base restrictions are t ≠ 0 and t ≠ −1, and the equation becomes 3/t + 3/(t + 1) = 5, or 5t² − t − 3 = 0. Its two distinct roots are neither 0 nor −1 and have sum 1/5. Since each root t corresponds to x = 2ᵗ, the product of the two x values is 2^(1/5).",
+      "options": [
+        "2^(−1/5)",
+        "1",
+        "2^(1/5)",
+        "2"
+      ],
+      "answer": 2
+    },
+    "b2-alg-logs-exam-01-q03": {
+      "id": "b2-alg-logs-exam-01-q03",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "Real numbers x and y satisfy 2ˣ + 2ʸ = 20 and 2^(x + y) = 64. What is x² + y²?",
+      "explanation": "Put u = 2ˣ and v = 2ʸ. Then u + v = 20 and uv = 64, so u and v are the roots of t² − 20t + 64 = 0, namely 4 and 16. Thus (x, y) is (2, 4) or (4, 2), and x² + y² = 20.",
+      "options": [
+        "20",
+        "24",
+        "16",
+        "18"
+      ],
+      "answer": 0
+    },
+    "b2-alg-logs-exam-01-q04": {
+      "id": "b2-alg-logs-exam-01-q04",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "For 0 < t < 8 define f(t) = log₂[t/(8 − t)]. What is the real solution of f(x) + f(2x) = 1?",
+      "explanation": "Both inputs require 0 < x < 4. Combining the logarithms gives 2x²/[(8 − x)(8 − 2x)] = 2, hence x² − 24x + 64 = 0. Its roots are 12 ± 4√5. Only 12 − 4√5 lies in (0, 4), and all logarithm arguments are positive there. It is therefore the unique solution.",
+      "options": [
+        "12 + 4√5",
+        "12 − 4√5",
+        "4√5 − 8",
+        "12 − 2√5"
+      ],
+      "answer": 1
+    },
+    "b2-alg-logs-exam-01-q05": {
+      "id": "b2-alg-logs-exam-01-q05",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "Positive integers m and n satisfy 3ᵐ − 2ⁿ = 1. If S is the sum of m + n over all such ordered pairs (m, n), what is S?",
+      "explanation": "If n = 1, then 3ᵐ = 3 and (m, n) = (1, 1). If n = 2, 3ᵐ = 5 is impossible. For n ≥ 3, reduction modulo 8 gives 3ᵐ ≡ 1 (mod 8), so m is even. Then (3^(m/2) − 1)(3^(m/2) + 1) = 2ⁿ. Both factors are powers of 2 differing by 2, so they are 2 and 4; this gives m = 2 and n = 3. Both pairs satisfy the equation, and S = (1 + 1) + (2 + 3) = 7.",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "5"
+      ],
+      "answer": 1
+    },
+    "b2-alg-logs-exam-01-q06": {
+      "id": "b2-alg-logs-exam-01-q06",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "What is the real solution of √(x + 1) + √(2x + 3) = √(3x + 10)?",
+      "explanation": "The domain is x ≥ −1. Squaring gives √[(x + 1)(2x + 3)] = 3. Squaring again yields 2x² + 5x − 6 = 0, whose roots are (−5 ± √73)/4. The negative-sign root is less than −1 and violates the domain; the other is in the domain. Since both sides at each squaring step are nonnegative, the remaining root satisfies the original equation.",
+      "options": [
+        "(√49 − 5)/4",
+        "(5 − √73)/4",
+        "(√73 − 5)/4",
+        "(√73 + 5)/4"
+      ],
+      "answer": 2
+    },
+    "b2-alg-logs-exam-01-q07": {
+      "id": "b2-alg-logs-exam-01-q07",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "For real x, the expression (log₂(log₂ x))·(log₄(log₂ x)) equals 2. What is the product of all possible values of x?",
+      "explanation": "Both outer logarithms require log₂ x > 0, so x > 1. Put u = log₂(log₂ x). Since log₄(log₂ x) = u/2, the equation gives u = ±2. Therefore log₂ x is 4 or 1/4, so x is 2⁴ or 2^(1/4). Both satisfy the domain, and their product is 2^(17/4).",
+      "options": [
+        "2⁵",
+        "2^(15/4)",
+        "2⁴",
+        "2^(17/4)"
+      ],
+      "answer": 3
+    },
+    "b2-alg-logs-exam-01-q08": {
+      "id": "b2-alg-logs-exam-01-q08",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "Real numbers x, y and z are greater than 1, with log base x of y = 2 and log base y of z = 3. If z = 32x, what is x + y + z?",
+      "explanation": "The logarithm equations give y = x² and z = y³ = x⁶. As x > 1, x⁶ = 32x implies x⁵ = 32 and x = 2. Thus y = 4, z = 64, and their sum is 70. All bases satisfy the specified domain.",
+      "options": [
+        "70",
+        "72",
+        "38",
+        "54"
+      ],
+      "answer": 0
+    },
+    "b2-alg-logs-exam-01-q09": {
+      "id": "b2-alg-logs-exam-01-q09",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "For how many positive integers n at most 60 is 2^(2n) + 3^(2n) divisible by 13?",
+      "explanation": "Modulo 13, 2² ≡ 4 and 3² ≡ −4. Thus 2^(2n) + 3^(2n) ≡ 4ⁿ[1 + (−1)ⁿ] (mod 13). Since 4 is coprime to 13, the expression is divisible by 13 exactly when n is odd. There are 30 odd integers from 1 through 60.",
+      "options": [
+        "40",
+        "15",
+        "20",
+        "30"
+      ],
+      "answer": 3
+    },
+    "b2-alg-logs-exam-01-q10": {
+      "id": "b2-alg-logs-exam-01-q10",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "What is the sum of all real solutions of 4ˣ + 4^(1 − x) = 10?",
+      "explanation": "Set t = 4ˣ > 0. Then t + 4/t = 10, giving t² − 10t + 4 = 0. Its two distinct roots 5 ± √21 are positive and have product 4. Each gives a real x = log₄ t, and the sum of those two x values is log₄ 4 = 1.",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ],
+      "answer": 3
+    },
+    "b2-alg-logs-exam-01-q11": {
+      "id": "b2-alg-logs-exam-01-q11",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "What is the sum of the squares of all real solutions of log₂(x² − 5x + 7) = log₍₁⁄₂₎(x² − 5x + 1)?",
+      "explanation": "Set t = x² − 5x + 1. Both arguments are positive exactly when t > 0, since the other argument is t + 6. The equation is log₂(t + 6) = −log₂t, so t(t + 6) = 1. Its only positive root is √10 − 3. Hence x² − 5x + 4 − √10 = 0, which has two distinct real roots because its discriminant is 9 + 4√10 > 0. Both are valid because t > 0. Their sum is 5 and product is 4 − √10, so the required sum of squares is 25 − 2(4 − √10) = 17 + 2√10.",
+      "options": [
+        "25 − 2√10",
+        "17 + 2√10",
+        "17 − 2√10",
+        "25 + 2√10"
+      ],
+      "answer": 1
+    },
+    "b2-alg-logs-exam-01-q12": {
+      "id": "b2-alg-logs-exam-01-q12",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "What is the complete real solution set of log base (x − 1) of (x² − 5x + 6) ≤ 1?",
+      "explanation": "The base must be positive and not 1, and the argument must be positive. Since the argument is (x − 2)(x − 3), the domain is (1, 2) ∪ (3, ∞). On (1, 2) the base lies in (0, 1), so comparison with log base (x − 1) of (x − 1) reverses the inequality: x² − 6x + 7 ≥ 0, which gives x ≤ 3 − √2 in this interval. On (3, ∞) the base is greater than 1 and the comparison preserves its direction: x² − 6x + 7 ≤ 0, giving x ≤ 3 + √2. The point x = 3 is excluded because the argument is zero.",
+      "options": [
+        "[3 − √2, 2) ∪ (3, 3 + √2]",
+        "(1, 3 − √2] ∪ [3, 3 + √2]",
+        "(1, 3 + √2]",
+        "(1, 3 − √2] ∪ (3, 3 + √2]"
+      ],
+      "answer": 3
+    },
+    "b2-alg-logs-exam-01-q13": {
+      "id": "b2-alg-logs-exam-01-q13",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "How many real solutions does 6ˣ = 2ˣ + 3ˣ + 1 have?",
+      "explanation": "Set a = 2ˣ and b = 3ˣ. The equation is equivalent to (a − 1)(b − 1) = 2. For x ≤ 0, both a and b are in (0, 1], so the product is less than 1 and cannot equal 2. For x > 0, both positive factors increase strictly with x, so their product is strictly increasing. At x = 1 it equals (2 − 1)(3 − 1) = 2. Hence there is exactly one real solution.",
+      "options": [
+        "3",
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 2
+    },
+    "b2-alg-logs-exam-01-q14": {
+      "id": "b2-alg-logs-exam-01-q14",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "What is the sum of the squares of all real solutions of 2^(2|x|) − 5·2^|x| + 4 = 0?",
+      "explanation": "Let t = 2^|x| ≥ 1. The equation factors as (t − 1)(t − 4) = 0. The case t = 1 gives x = 0; t = 4 gives |x| = 2, or x = ±2. These are all the distinct real solutions, and their squares sum to 0 + 4 + 4 = 8.",
+      "options": [
+        "10",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer": 3
+    },
+    "b2-alg-logs-exam-01-q15": {
+      "id": "b2-alg-logs-exam-01-q15",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "How many positive integers n at most 100 make ⌊log₂ n⌋ even?",
+      "explanation": "The floor is even on n = 1; 4 through 7; 16 through 31; and 64 through 100. These four disjoint blocks contribute 1, 4, 16 and 37 integers, respectively. Their total is 58.",
+      "options": [
+        "58",
+        "59",
+        "56",
+        "57"
+      ],
+      "answer": 0
+    },
+    "b2-alg-logs-exam-01-q16": {
+      "id": "b2-alg-logs-exam-01-q16",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "What is the sum of all real solutions of 3^|x − 1| = 9^(|x| − 1)?",
+      "explanation": "Equal powers of base 3 imply |x − 1| = 2|x| − 2. For x ≤ 0 this gives 1 − x = −2x − 2, so x = −3. For 0 ≤ x ≤ 1 it gives 1 − x = 2x − 2, so x = 1. For x ≥ 1 it gives x − 1 = 2x − 2, again x = 1. The distinct solutions are −3 and 1, whose sum is −2.",
+      "options": [
+        "2",
+        "−3",
+        "−2",
+        "0"
+      ],
+      "answer": 2
+    },
+    "b2-alg-logs-exam-01-q17": {
+      "id": "b2-alg-logs-exam-01-q17",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "For how many integers n from 1 to 1000 inclusive does there exist an integer k such that log₂ n ≤ k < log₂(n + 3)?",
+      "explanation": "The condition is equivalent to n ≤ 2ᵏ < n + 3. Since n is a positive integer, k is nonnegative, and for each k the possible n lie in [2ᵏ − 2, 2ᵏ]. Powers 1, 2 and 4 together yield the four integers 1, 2, 3, 4. For k = 3 through 9, the seven blocks are disjoint and contain three integers each. For k ≥ 10 the lower endpoint exceeds 1000. The total is 4 + 7·3 = 25.",
+      "options": [
+        "24",
+        "25",
+        "27",
+        "23"
+      ],
+      "answer": 1
+    },
+    "b2-alg-logs-exam-01-q18": {
+      "id": "b2-alg-logs-exam-01-q18",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "For how many positive integers k at most 20 does 4ˣ − (k + 1)2ˣ + k = 0 have exactly one real solution x in (0, 3)?",
+      "explanation": "Put t = 2ˣ. The equation factors as (t − 1)(t − k) = 0. The interval 0 < x < 3 corresponds to 1 < t < 8, so the root t = 1 is excluded. Exactly one solution lies in the interval when 1 < k < 8. The allowed integers are k = 2, 3, 4, 5, 6, 7, so the count is six.",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 1
+    },
+    "b2-alg-logs-exam-01-q19": {
+      "id": "b2-alg-logs-exam-01-q19",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "For how many integers n with 2 ≤ n ≤ 1000 is logₙ(1000), written as a fraction in lowest terms, a rational number with numerator 3?",
+      "explanation": "Suppose logₙ(1000) = p/q in lowest terms, with p and q positive. Then nᵖ = 1000ᑫ = 2^(3q)5^(3q). Unique factorization forces n = 10ᵃ for a positive integer a and p/q = 3/a. The reduced numerator is 3 exactly when a is not divisible by 3. The bound gives a = 1, 2 or 3, and only the first two work. Conversely, n = 10 and 100 give 3 and 3/2 respectively.",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2
+    },
+    "b2-alg-logs-exam-01-q20": {
+      "id": "b2-alg-logs-exam-01-q20",
+      "qtype": "mcq",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "Real numbers a and b satisfy 2ᵃ = 3ᵇ = 36. What is (a − 2)(b − 2)?",
+      "explanation": "Both a and b are nonzero. Since 1/a = log₃₆2 and 1/b = log₃₆3, their sum is log₃₆6 = 1/2. Thus (a + b)/(ab) = 1/2, or 2(a + b) = ab. Expanding gives (a − 2)(b − 2) = ab − 2(a + b) + 4 = 4.",
+      "options": [
+        "4",
+        "6",
+        "2",
+        "3"
+      ],
+      "answer": 0
+    },
+    "b2-alg-logs-exam-01-q21": {
+      "id": "b2-alg-logs-exam-01-q21",
+      "qtype": "sa",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "A positive integer n makes log₂ n + log₂(n + 2) an integer. Find n.",
+      "explanation": "The condition says n(n + 2) is an integer power of 2. Consequently n and n + 2 are themselves powers of 2. They cannot be odd, since then both would have to equal 1. Write n = 2ᵃ and n + 2 = 2ᵇ with 1 ≤ a < b. Then 2ᵃ(2ᵇ⁻ᵃ − 1) = 2. The odd factor must be 1, yielding a = 1, b = 2 and n = 2. This checks: log₂2 + log₂4 = 3.",
+      "answerText": "2"
+    },
+    "b2-alg-logs-exam-01-q22": {
+      "id": "b2-alg-logs-exam-01-q22",
+      "qtype": "sa",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "How many positive integers n have √(n + 2025) − √n equal to an integer?",
+      "explanation": "Let the positive integer difference be d. From 2d√n = 2025 − d², √n is rational, hence an integer; √(n + 2025) is then an integer too. Write their values as b and a, with a > b > 0. Every solution corresponds to a factorization (a − b)(a + b) = 2025. All factors are odd, so each pair of positive divisors u < v gives integers a = (u + v)/2 and b = (v − u)/2 > 0, and a distinct n = b². Now 2025 = 3⁴·5² has 15 divisors; the equal pair is (45, 45), leaving seven unequal pairs and therefore seven solutions.",
+      "answerText": "7"
+    },
+    "b2-alg-logs-exam-01-q23": {
+      "id": "b2-alg-logs-exam-01-q23",
+      "qtype": "sa",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "How many integers n make log₂(n − 1) + log₂(9 − n) at least 3?",
+      "explanation": "The arguments must both be positive, so 1 < n < 9. The inequality is equivalent to (n − 1)(9 − n) ≥ 8, or (n − 5)² ≤ 8. Among the permitted integers this gives n = 3, 4, 5, 6, 7.",
+      "answerText": "5"
+    },
+    "b2-alg-logs-exam-01-q24": {
+      "id": "b2-alg-logs-exam-01-q24",
+      "qtype": "sa",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "Positive integers m, n and k satisfy 2ᵐ − 2ⁿ = 96 and 3ⁿ − 3ᵏ = 216. Find m + n + k.",
+      "explanation": "The first equation gives m > n and 2ⁿ(2^(m − n) − 1) = 96 = 2⁵·3. The bracket is odd, so the exact power of 2 dividing the left side is 2ⁿ. Therefore n = 5, and the bracket is 3, giving m = 7. The second equation gives n > k and 3ᵏ(3^(n − k) − 1) = 216 = 3³·8. The bracket is not divisible by 3, so k = 3. With n = 5, it equals 8, so both equations hold. The unique triple is (7, 5, 3), and its sum is 15.",
+      "answerText": "15"
+    },
+    "b2-alg-logs-exam-01-q25": {
+      "id": "b2-alg-logs-exam-01-q25",
+      "qtype": "sa",
+      "topic": "Algebra — Logs, Surds & Indices",
+      "prompt": "Let A be the set of numbers 2ⁱ × 3ʲ, where i and j are nonnegative integers with i + j ≤ 8. How many members of A are perfect squares?",
+      "explanation": "Unique prime factorization makes every permitted pair (i, j) give a distinct member of A. A member is a perfect square exactly when both exponents are even. Write i = 2a and j = 2b; then a and b are nonnegative integers with a + b ≤ 4. For a = 0, 1, 2, 3, 4, the corresponding counts of b are 5, 4, 3, 2, 1. Thus A contains 15 perfect squares.",
+      "answerText": "15"
+    }
+  }
+}
