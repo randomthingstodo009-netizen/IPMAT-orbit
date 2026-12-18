@@ -92,5 +92,10 @@ if (window.__orbitMocks) {
 } else check(false, 'mock engine booted');
 check(errors.length === 0, 'the built page has no jsdom errors', errors.slice(0, 3).join('; '));
 dom.window.close();
-if (failures.length) process.exit(1);
+if (failures.length) {
+  // Keep the failed assertions visible in the GitHub check annotation as well
+  // as the action log, which makes CI failures diagnosable at the PR surface.
+  process.stderr.write('::error title=CAT mock probe failed::' + failures.join('; ') + '\n');
+  process.exit(1);
+}
 console.log('\nCAT Mock 01 probe passed.');
