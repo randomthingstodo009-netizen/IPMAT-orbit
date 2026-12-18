@@ -724,10 +724,14 @@
   }
 
   function promptGuestOnLoad() {
-    if (!shouldPromptOnLoad()) return;
-    $('#auth-title').textContent = 'Sign in to Orbit';
-    $('#auth-sub').textContent = 'Signing in saves your progress, keeps your streak, and lets you carry on from any device. You can look around first if you like — some things need an account before they start.';
-    openDialog($('#auth-dialog'));
+    const title = $('#auth-title');
+    const sub = $('#auth-sub');
+    const dialog = $('#auth-dialog');
+    // Auth readiness can resolve after the host document has been torn down.
+    if (!title || !sub || !dialog || !shouldPromptOnLoad()) return;
+    title.textContent = 'Sign in to Orbit';
+    sub.textContent = 'Signing in saves your progress, keeps your streak, and lets you carry on from any device. You can look around first if you like — some things need an account before they start.';
+    openDialog(dialog);
   }
 
   auth.subscribe(paint);
