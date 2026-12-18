@@ -641,6 +641,10 @@
     const avatar = $('#account-avatar');
     const label = $('#account-label');
     const button = $('#account-button');
+    // Async auth notifications can resolve after a test harness (or host page)
+    // has torn down this UI. Ignore stale paints rather than dereferencing a
+    // detached/missing account header.
+    if (!avatar || !label || !button) return;
 
     if (signedIn) {
       const name = auth.displayName(snap.session, snap.profile);
