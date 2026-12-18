@@ -16,7 +16,7 @@ The digit-masked screen on 77 drafts is in `similarity-review.txt`; targeted scr
 
 ## Still required
 
-Independently verify every stem, solution, domains, options and unique answers; compare every item mathematically against the local and live catalog banks and each other; review difficulty and mixture against Indore and CAT calibration; replace rejected/weak items; assemble exactly 20 MCQ and 5 SA per set; validate, publish and register only after all gates. The first Linear selection has undergone the limited review in `LINEAR01-REVIEW.md`; publication and the other eleven sets remain outstanding.
+Independently verify every stem, solution, domains, options and unique answers; compare every item mathematically against the local and live catalog banks and each other; review difficulty and mixture against Indore and CAT calibration; replace rejected/weak items; assemble exactly 20 MCQ and 5 SA per set; validate, publish and register only after all gates. The first Linear selection has undergone the limited review in `LINEAR01-REVIEW.md`; the first set is now published, while the other eleven sets remain outstanding.
 
 ## Live catalogue reconnaissance
 

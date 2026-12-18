@@ -38,4 +38,4 @@ for path in sorted(HERE.glob('*candidates.json')):
 print('UNPUBLISHED drafts, NOT approved papers:')
 for topic,c in counts.items():
  print(f'{topic}: {c.total()//2} drafts ({c["mcq"]} MCQ, {c["sa"]} SA; {c["rejected"]} rejected)')
-print(f'Total {len(seen)} drafts; {sum(c["rejected"] for c in counts.values())} rejected; 0 approved sets.')
+print(f'Total {len(seen)} drafts; {sum(c["rejected"] for c in counts.values())} rejected; approval is tracked separately in paper review records.')
