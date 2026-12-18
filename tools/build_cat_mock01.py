@@ -20,7 +20,7 @@ COUNTS = {k: 0 for k in SECTIONS}
 
 
 def add(section, topic, prompt, explanation, *, options=None, answer=None,
-        answer_text=None, passage=None):
+        answer_text=None, passage=None, figures=None):
     COUNTS[section] += 1
     qid = f"cat-mock01-{section}-{COUNTS[section]:02d}"
     item = {
@@ -39,6 +39,8 @@ def add(section, topic, prompt, explanation, *, options=None, answer=None,
         item['answerText'] = str(answer_text)
     if passage:
         item['passage'] = passage
+    if figures:
+        item['figures'] = figures
     BANK[qid] = item
     SECTIONS[section].append(qid)
     return qid
@@ -194,21 +196,33 @@ add('dilr','Arrangements', 'How many complete orders satisfy all four rules?',
     answer_text='4', passage=S1)
 
 S2 = """Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"""
+FIG_S2 = [{
+    'kind': 'data-table',
+    'origin': 'original CAT-style practice data',
+    'caption': 'Branch sales by half-year (₹ lakh)',
+    'spec': {
+        'columns': ['Branch', '2024 H1', '2024 H2', '2025 H1', '2025 H2'],
+        'rows': [['A', '30', '36', '36', '42'], ['B', '30', '36', '45', '45'],
+                 ['C', '36', '30', '42', '48'], ['D', '30', '24', '27', '36']],
+        'caption': 'Branch sales by half-year (₹ lakh)',
+        'alt': 'Table of branch sales in lakh rupees for the first and second half of 2024 and 2025.'
+    }
+}]
 add('dilr','Data Interpretation', 'What were the four branches’ combined sales in 2025?',
     '2025 total = (36+45+42+27) + (42+45+48+36) = 150+171 = ₹321 lakh.',
-    answer_text='321', passage=S2)
+    answer_text='321', passage=S2, figures=FIG_S2)
 add('dilr','Data Interpretation', 'By what percentage did branch B’s H1 sales rise from 2024 to 2025?',
     'Branch B rose from 30 to 45, an increase of 15 on a base of 30: 15/30 × 100 = 50%.',
-    options=['40%','45%','50%','60%'], answer=2, passage=S2)
+    options=['40%','45%','50%','60%'], answer=2, passage=S2, figures=FIG_S2)
 add('dilr','Data Interpretation', 'What is the ratio of branch A’s total 2025 sales to branch D’s total 2025 sales?',
     'A totalled 36+42=78; D totalled 27+36=63. Dividing both by 3 gives 26:21.',
-    options=['13:10','26:21','6:5','7:6'], answer=1, passage=S2)
+    options=['13:10','26:21','6:5','7:6'], answer=1, passage=S2, figures=FIG_S2)
 add('dilr','Data Interpretation', 'By how many lakh did branch C’s annual sales increase from 2024 to 2025?',
     'C sold 36+30=66 in 2024 and 42+48=90 in 2025; the increase was 24 lakh.',
-    answer_text='24', passage=S2)
+    answer_text='24', passage=S2, figures=FIG_S2)
 add('dilr','Data Interpretation', 'Which pair of branches tied for the greatest percentage increase in annual sales from 2024 to 2025?',
     'B rose from 66 to 90 and C from 66 to 90; each gained 24/66. A rose from 66 to 78 and D from 54 to 63; both percentage gains are smaller than B’s and C’s.',
-    options=['A and D','A and B','B and C','C and D'], answer=2, passage=S2)
+    options=['A and D','A and B','B and C','C and D'], answer=2, passage=S2, figures=FIG_S2)
 
 S3 = """Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."""
 add('dilr','Arrangements', 'How many complete orders satisfy the rules?',
@@ -231,24 +245,36 @@ add('dilr','Arrangements', 'Which relation must hold in every valid order?',
     options=['P is immediately before R.','U is before P.','R is before T.','T is before Q.'], answer=2, passage=S3)
 
 S4 = """Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"""
+FIG_S4 = [{
+    'kind': 'data-table',
+    'origin': 'original CAT-style practice data',
+    'caption': 'Round-robin match results',
+    'spec': {
+        'columns': ['Match', 'Score'],
+        'rows': [['A–B', '2–1'], ['A–C', '1–1'], ['A–D', '0–1'],
+                 ['B–C', '3–0'], ['B–D', '2–2'], ['C–D', '1–0']],
+        'caption': 'Round-robin match results',
+        'alt': 'Table listing the scores in all six matches among teams A, B, C and D.'
+    }
+}]
 add('dilr','Data Interpretation', 'What is team B’s goal difference?',
     'B scored 1+3+2=6 and conceded 2+0+2=4, so its goal difference is +2.',
-    answer_text='2', passage=S4)
+    answer_text='2', passage=S4, figures=FIG_S4)
 add('dilr','Data Interpretation', 'How many goals were scored across all six matches?',
     'The match totals are 3, 2, 1, 3, 4 and 1; together they sum to 14.',
-    answer_text='14', passage=S4)
+    answer_text='14', passage=S4, figures=FIG_S4)
 add('dilr','Data Interpretation', 'How many matches had at least three goals in total?',
     'A–B had 3, B–C had 3, and B–D had 4 goals. The other three matches had fewer than 3.',
-    options=['2','3','4','5'], answer=1, passage=S4)
+    options=['2','3','4','5'], answer=1, passage=S4, figures=FIG_S4)
 add('dilr','Data Interpretation', 'How many matches ended in a draw?',
     'A–C (1–1) and B–D (2–2) were the two draws.',
-    options=['1','2','3','4'], answer=1, passage=S4)
+    options=['1','2','3','4'], answer=1, passage=S4, figures=FIG_S4)
 add('dilr','Data Interpretation', 'Which team scored the most goals?',
     'B scored 6 goals; A and D scored 3 each, while C scored 2.',
-    options=['A','B','C','D'], answer=1, passage=S4)
+    options=['A','B','C','D'], answer=1, passage=S4, figures=FIG_S4)
 add('dilr','Data Interpretation', 'Against which team did B score its highest number of goals?',
     'B scored 3 against C, compared with 1 against A and 2 against D.',
-    options=['A','C','D','B scored equally against all three'], answer=1, passage=S4)
+    options=['A','C','D','B scored equally against all three'], answer=1, passage=S4, figures=FIG_S4)
 
 # ----------------------------- QA (22) ---------------------------------
 add('qa','Arithmetic', 'A price is increased by 20% and then reduced by 25%. The final price is ₹540. What was the original price?',

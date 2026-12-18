@@ -139472,6 +139472,54 @@ window.ORBIT_MOCK_DATA = {
         "Data Interpretation"
       ],
       "answerText": "321",
+      "figures":       [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Branch sales by half-year (₹ lakh)",
+          "spec": {
+            "columns": [
+              "Branch",
+              "2024 H1",
+              "2024 H2",
+              "2025 H1",
+              "2025 H2"
+            ],
+            "rows": [
+              [
+                "A",
+                "30",
+                "36",
+                "36",
+                "42"
+              ],
+              [
+                "B",
+                "30",
+                "36",
+                "45",
+                "45"
+              ],
+              [
+                "C",
+                "36",
+                "30",
+                "42",
+                "48"
+              ],
+              [
+                "D",
+                "30",
+                "24",
+                "27",
+                "36"
+              ]
+            ],
+            "caption": "Branch sales by half-year (₹ lakh)",
+            "alt": "Table of branch sales in lakh rupees for the first and second half of 2024 and 2025."
+          }
+        }
+      ],
       "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
     },
     "cat-mock01-dilr-07": {
@@ -139492,6 +139540,54 @@ window.ORBIT_MOCK_DATA = {
         "60%"
       ],
       "answer": 2,
+      "figures":       [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Branch sales by half-year (₹ lakh)",
+          "spec": {
+            "columns": [
+              "Branch",
+              "2024 H1",
+              "2024 H2",
+              "2025 H1",
+              "2025 H2"
+            ],
+            "rows": [
+              [
+                "A",
+                "30",
+                "36",
+                "36",
+                "42"
+              ],
+              [
+                "B",
+                "30",
+                "36",
+                "45",
+                "45"
+              ],
+              [
+                "C",
+                "36",
+                "30",
+                "42",
+                "48"
+              ],
+              [
+                "D",
+                "30",
+                "24",
+                "27",
+                "36"
+              ]
+            ],
+            "caption": "Branch sales by half-year (₹ lakh)",
+            "alt": "Table of branch sales in lakh rupees for the first and second half of 2024 and 2025."
+          }
+        }
+      ],
       "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
     },
     "cat-mock01-dilr-08": {
@@ -139512,6 +139608,54 @@ window.ORBIT_MOCK_DATA = {
         "7:6"
       ],
       "answer": 0,
+      "figures":       [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Branch sales by half-year (₹ lakh)",
+          "spec": {
+            "columns": [
+              "Branch",
+              "2024 H1",
+              "2024 H2",
+              "2025 H1",
+              "2025 H2"
+            ],
+            "rows": [
+              [
+                "A",
+                "30",
+                "36",
+                "36",
+                "42"
+              ],
+              [
+                "B",
+                "30",
+                "36",
+                "45",
+                "45"
+              ],
+              [
+                "C",
+                "36",
+                "30",
+                "42",
+                "48"
+              ],
+              [
+                "D",
+                "30",
+                "24",
+                "27",
+                "36"
+              ]
+            ],
+            "caption": "Branch sales by half-year (₹ lakh)",
+            "alt": "Table of branch sales in lakh rupees for the first and second half of 2024 and 2025."
+          }
+        }
+      ],
       "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
     },
     "cat-mock01-dilr-09": {
@@ -139526,6 +139670,54 @@ window.ORBIT_MOCK_DATA = {
         "Data Interpretation"
       ],
       "answerText": "24",
+      "figures":       [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Branch sales by half-year (₹ lakh)",
+          "spec": {
+            "columns": [
+              "Branch",
+              "2024 H1",
+              "2024 H2",
+              "2025 H1",
+              "2025 H2"
+            ],
+            "rows": [
+              [
+                "A",
+                "30",
+                "36",
+                "36",
+                "42"
+              ],
+              [
+                "B",
+                "30",
+                "36",
+                "45",
+                "45"
+              ],
+              [
+                "C",
+                "36",
+                "30",
+                "42",
+                "48"
+              ],
+              [
+                "D",
+                "30",
+                "24",
+                "27",
+                "36"
+              ]
+            ],
+            "caption": "Branch sales by half-year (₹ lakh)",
+            "alt": "Table of branch sales in lakh rupees for the first and second half of 2024 and 2025."
+          }
+        }
+      ],
       "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
     },
     "cat-mock01-dilr-10": {
@@ -139546,6 +139738,54 @@ window.ORBIT_MOCK_DATA = {
         "C and D"
       ],
       "answer": 2,
+      "figures":       [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Branch sales by half-year (₹ lakh)",
+          "spec": {
+            "columns": [
+              "Branch",
+              "2024 H1",
+              "2024 H2",
+              "2025 H1",
+              "2025 H2"
+            ],
+            "rows": [
+              [
+                "A",
+                "30",
+                "36",
+                "36",
+                "42"
+              ],
+              [
+                "B",
+                "30",
+                "36",
+                "45",
+                "45"
+              ],
+              [
+                "C",
+                "36",
+                "30",
+                "42",
+                "48"
+              ],
+              [
+                "D",
+                "30",
+                "24",
+                "27",
+                "36"
+              ]
+            ],
+            "caption": "Branch sales by half-year (₹ lakh)",
+            "alt": "Table of branch sales in lakh rupees for the first and second half of 2024 and 2025."
+          }
+        }
+      ],
       "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
     },
     "cat-mock01-dilr-11": {
@@ -139674,6 +139914,47 @@ window.ORBIT_MOCK_DATA = {
         "Data Interpretation"
       ],
       "answerText": "2",
+      "figures":       [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
       "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
     },
     "cat-mock01-dilr-18": {
@@ -139688,6 +139969,47 @@ window.ORBIT_MOCK_DATA = {
         "Data Interpretation"
       ],
       "answerText": "14",
+      "figures":       [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
       "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
     },
     "cat-mock01-dilr-19": {
@@ -139708,6 +140030,47 @@ window.ORBIT_MOCK_DATA = {
         "5"
       ],
       "answer": 1,
+      "figures":       [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
       "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
     },
     "cat-mock01-dilr-20": {
@@ -139728,6 +140091,47 @@ window.ORBIT_MOCK_DATA = {
         "4"
       ],
       "answer": 1,
+      "figures":       [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
       "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
     },
     "cat-mock01-dilr-21": {
@@ -139748,6 +140152,47 @@ window.ORBIT_MOCK_DATA = {
         "D"
       ],
       "answer": 1,
+      "figures":       [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
       "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
     },
     "cat-mock01-dilr-22": {
@@ -139768,6 +140213,47 @@ window.ORBIT_MOCK_DATA = {
         "B scored equally against all three"
       ],
       "answer": 1,
+      "figures":       [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
       "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
     },
     "cat-mock01-qa-01": {
