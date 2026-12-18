@@ -1,0 +1,225 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "wave-poly-01",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "A monic polynomial P with integer coefficients has degree 4 and has both √2 and 1 + √2 as roots. What is the coefficient of x² in P(x)?",
+      "options": [
+        "−3",
+        "−2",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Because P has rational coefficients, √2 being a root forces −√2 to be a root as well. Likewise, 1 + √2 forces 1 − √2. These four roots are distinct and exhaust the degree, so P(x) = (x² − 2)(x² − 2x − 1) = x⁴ − 2x³ − 3x² + 4x + 2. The required coefficient is −3. The conjugate-root fact follows by collecting the rational and √2 parts of P(√2), and similarly for P(1 + √2)."
+    },
+    {
+      "id": "wave-poly-02",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "A polynomial P(x) leaves remainder 2x + 3 when divided by x² + 1. What is the remainder when P(x)P(−x) is divided by x² + 1?",
+      "options": [
+        "5",
+        "9",
+        "13",
+        "17"
+      ],
+      "answer": 2,
+      "explanation": "Write P(x) = (x² + 1)Q(x) + 2x + 3. Replacing x by −x shows that P(−x) has remainder −2x + 3 modulo x² + 1. The product is congruent to (2x + 3)(−2x + 3) = 9 − 4x², which is congruent to 13 because x² ≡ −1. The constant 13 has degree less than 2 and is the unique remainder."
+    },
+    {
+      "id": "wave-poly-03",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "The real roots r and s of x² + bx − 5 = 0 satisfy |r| + |s| = 6. What is the product of all possible values of b?",
+      "options": [
+        "−16",
+        "−8",
+        "8",
+        "16"
+      ],
+      "answer": 0,
+      "explanation": "Since rs = −5, the roots have opposite signs. Thus (|r| + |s|)² = (r + s)² − 4rs = b² + 20. The condition gives b² = 16, so b = 4 or −4. Both choices yield real roots with product −5 and the required absolute-value sum; their product is −16."
+    },
+    {
+      "id": "wave-poly-04",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "A nonzero real number x satisfies x² + 1/x² = 7. What is the product of all possible values of x³ + 1/x³?",
+      "options": [
+        "−324",
+        "−36",
+        "36",
+        "324"
+      ],
+      "answer": 0,
+      "explanation": "Let t = x + 1/x. Then t² = 9, so t = 3 or −3. Using x³ + 1/x³ = t³ − 3t gives 18 or −18. Both t values are attainable by real nonzero x because |t| ≥ 2. The product of the two distinct possible outputs is −324."
+    },
+    {
+      "id": "wave-poly-05",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "For how many integers k from 1 through 30 are both roots of x² − 2kx + k² − 9 = 0 prime numbers?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "The roots are k − 3 and k + 3. The smaller must be a prime at most 27 and the larger, six more, must also be prime. The eligible pairs are (5, 11), (7, 13), (11, 17), (13, 19), (17, 23), and (23, 29), giving k = 8, 10, 14, 16, 20, 26. Testing the other primes at most 27 gives no more pairs."
+    },
+    {
+      "id": "wave-poly-06",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "sa",
+      "prompt": "For how many integers k does x² − 2kx + k + 6 = 0 have two integer roots? Repeated roots are allowed.",
+      "answerText": "4",
+      "explanation": "The roots are k ± t, where t² = k² − k − 6. If the roots are integers, t is a nonnegative integer. Rearranging gives (2k − 1 − 2t)(2k − 1 + 2t) = 25. The two factors are odd integers of the same sign; with the first at most the second, their possibilities are (1, 25), (5, 5), (−25, −1), and (−5, −5). They give k = 7, 3, −6, and −2, respectively. All four work, including the two repeated-root cases."
+    },
+    {
+      "id": "wave-poly-07",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "sa",
+      "prompt": "For real k, the equation x² − kx + 1 = 0 has real roots r and s satisfying r³ + s³ = 18. Find k.",
+      "answerText": "3",
+      "explanation": "By Vieta, r + s = k and rs = 1, so r³ + s³ = k³ − 3k. Thus k³ − 3k − 18 = (k − 3)(k² + 3k + 6) = 0. The quadratic factor has negative discriminant, so the only real candidate is k = 3. The original quadratic then has discriminant 5 > 0, so its roots are real and the condition holds."
+    },
+    {
+      "id": "wave-poly-08",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "sa",
+      "prompt": "For how many prime numbers m at most 30 do the two roots of x² − (m + 2)x + 2m = 0 differ by a prime number?",
+      "answerText": "4",
+      "explanation": "The polynomial factors as (x − m)(x − 2), so the difference of the roots is |m − 2|. For m = 2 this is zero. The odd primes m at most 30 are 3, 5, 7, 11, 13, 17, 19, 23 and 29; among these, m − 2 is prime only for m = 5, 7, 13 and 19. Thus the count is four."
+    },
+    {
+      "id": "wave-poly-09",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "For how many integers m from −20 through 20 does 16(x − 1)(x − 2)(x − 3)(x − 4) = m have four distinct real solutions?",
+      "options": [
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "Put t = (x − 5/2)² ≥ 0. The equation becomes (t − 1/4)(t − 9/4) = m/16. Its two roots in t are 5/4 ± √(1 + m/16). Four distinct real x values arise exactly when these t roots are distinct and both strictly positive: −16 < m < 9. At either boundary roots merge in x. Thus m = −15, −14, …, 8, giving 24 integers."
+    },
+    {
+      "id": "wave-poly-10",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "A monic quartic P(x) has real coefficients and satisfies x⁴P(1/x) = P(x) for every nonzero x. If 2 and 3 are roots of P, what is P(−1)?",
+      "options": [
+        "12",
+        "18",
+        "24",
+        "36"
+      ],
+      "answer": 2,
+      "explanation": "The identity implies that the reciprocal of every nonzero root is also a root. Hence 2, 3, 1/2 and 1/3 are four distinct roots and exhaust the degree. Monicity gives P(x) = (x − 2)(x − 3)(x − 1/2)(x − 1/3), so P(−1) = (−3)(−4)(−3/2)(−4/3) = 24. This polynomial does satisfy the reciprocal identity."
+    },
+    {
+      "id": "wave-poly-11",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "The equation x² − kx + 4 = 0 has real roots r and s with r⁴ + s⁴ = 68. What is the product of all possible real values of k?",
+      "options": [
+        "−18",
+        "−16",
+        "16",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "Since r + s = k and rs = 4, r² + s² = k² − 8 and r⁴ + s⁴ = (k² − 8)² − 32. The condition gives (k² − 8)² = 100, so k² = 18 or −2. Only k² = 18 is real. Both k = ±3√2 give discriminant k² − 16 = 2 > 0 and thus satisfy the real-root condition. Their product is −18."
+    },
+    {
+      "id": "wave-poly-12",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "Both roots of x² + bx − 2 = 0 lie in the closed interval [−1, 3]. What is the smallest possible value of b?",
+      "options": [
+        "−3",
+        "−7/3",
+        "−2",
+        "−1"
+      ],
+      "answer": 1,
+      "explanation": "The roots have opposite signs. Write the positive root as s and the negative root as −2/s. The interval restrictions imply 2 ≤ s ≤ 3. The sum of the roots is s − 2/s, which is strictly increasing for positive s; hence its maximum is 3 − 2/3 = 7/3. Since b is minus the root sum, its smallest value is −7/3. It is attained by roots −2/3 and 3."
+    },
+    {
+      "id": "wave-poly-13",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "For how many integers k does x³ − 3x = k have three distinct real solutions?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "The cubic is strictly increasing on (−∞, −1] and [1, ∞), and strictly decreasing on [−1, 1]. For example, f(y) − f(x) = (y − x)(x² + xy + y² − 3) establishes these directions on the three intervals. Its local maximum is 2 at x = −1 and its local minimum is −2 at x = 1. A horizontal line meets all three pieces at distinct points exactly when −2 < k < 2. The eligible integers are −1, 0 and 1. At k = ±2 two intersections coincide."
+    },
+    {
+      "id": "wave-poly-14",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "The distinct positive roots r and s of x² − 12x + k = 0 satisfy r³ = s². What is k?",
+      "options": [
+        "24",
+        "30",
+        "32",
+        "36"
+      ],
+      "answer": 2,
+      "explanation": "Set t = s/r > 0. From r³ = s², it follows that r = t² and s = t³. Vieta gives t² + t³ = 12. The left side is strictly increasing for t > 0 and t = 2 works, so r = 4, s = 8. Therefore k = rs = 32; the roots are distinct and positive."
+    },
+    {
+      "id": "wave-poly-15",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "A cubic P(x) = x³ − 6x² + px − q has real coefficients, P(1) = 0, and at least two equal roots. What is the sum of all possible values of p + q?",
+      "options": [
+        "27",
+        "59/2",
+        "61/2",
+        "32"
+      ],
+      "answer": 2,
+      "explanation": "Either 1 is a repeated root, or it is the remaining simple root. In the first case the root sum 6 gives roots 1, 1, 4, so p = 9, q = 4 and p + q = 13. In the second case the two equal roots are each 5/2, giving p = 45/4, q = 25/4 and p + q = 35/2. Both cubics satisfy the conditions. The sum of the two distinct possibilities is 13 + 35/2 = 61/2."
+    },
+    {
+      "id": "wave-poly-16",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "What is the sum of all real solutions of x⁴ − 5x³ + 6x² − 5x + 1 = 0?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "The constant term shows x ≠ 0. Divide by x² and put t = x + 1/x to get t² − 5t + 4 = 0, so t = 1 or 4. For real nonzero x, t = 1 is impossible because x² − x + 1 = 0 has negative discriminant. The other case gives x² − 4x + 1 = 0, whose two distinct real roots have sum 4."
+    },
+    {
+      "id": "wave-poly-17",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "A monic polynomial P with integer coefficients satisfies P(1) = 4 and P(4) = 1. Across all such polynomials, what is the sum of the distinct integers that can occur as a root of P?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "If integer k is a root, P(x) = (x − k)Q(x) with integer-coefficient Q. Thus 1 − k divides 4 and 4 − k divides 1, forcing k = 3 or 5; both meet the first divisibility condition. Both actually occur: (x − 3)² is monic with P(1) = 4 and P(4) = 1, and so is (x − 5)[(x − 1)(x − 4) − 1]. Therefore the sum of the possible integer roots is 3 + 5 = 8."
+    }
+  ]
+}

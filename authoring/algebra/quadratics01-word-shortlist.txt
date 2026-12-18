@@ -1,0 +1,132 @@
+LOCAL text-word shortlist. Must review actual mathematical structure; not a novelty certificate.
+
+wave-poly-09: For how many integers m from −20 through 20 does 16(x − 1)(x − 2)(x − 3)(x − 4) = m have four distinct real solutions?
+  0.672 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
+  0.539 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.490 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+
+alg-draft-poly-01: For how many integer values of k does x² − (k + 1)x + k + 6 = 0 have two distinct positive integer roots?
+  1.000 iimb3-lr-14: Does x^2 + bx + c = 0 have two distinct real roots?
+(1) b = 5 and c = 6.
+(2) c < 0.
+  0.675 sec-qa-m3-q13: If α and β are the roots of 2x² − 8x + 5 = 0, what is the value of 1/α + 1/β?
+  0.675 sec-qa-m2-q15: If x² − 5x + 6 = 0, the roots are:
+
+wave-poly-02: A polynomial P(x) leaves remainder 2x + 3 when divided by x² + 1. What is the remainder when P(x)P(−x) is divided by x² + 1?
+  0.989 sa-p8-q04: A polynomial p(x) leaves a remainder of 9 when divided by x - 2 and a remainder of 11 when divided by x - 3. When p(x) is divided by (x - 2)(x - 3) the remainder is ax + b. The value of a + b is ____.
+  0.989 ind23-mc-26: A polynomial P(x) leaves a remainder 2 when divided by (x - 1) and a remainder 1 when divided by (x - 2). The remainder when P(x) is divided by (x - 1)(x - 2) is
+  0.900 nsx-rem-m1-s05: A number leaves remainder 2 when divided by 9. What is the remainder when its square is divided by 9?
+
+wave-poly-11: The equation x² − kx + 4 = 0 has real roots r and s with r⁴ + s⁴ = 68. What is the product of all possible real values of k?
+  0.686 sec-qa-m2-q14: The product of the roots of 2x² − 7x + 3 = 0 is:
+  0.622 jip24-qa-18: If the roots of the equation x² − px + 54 = 0 are in the ratio 2 : 3, then the value of p is
+  0.527 ind26-mc-16: The equation 2ˣ - x² = 0 has
+
+quad-cand-03: For how many integers k in [−10, 15] is x² − 2kx + k + 6 strictly negative for every real x in [1, 3]?
+  0.379 nsx-pri-m1-q01: How many primes lie strictly between 100 and 130?
+  0.370 ind22-mc-37: If f(x² + f(y)) = x f(x) + y for all non-negative integers x and y, then the value of [f(0)]² + f(0) equals
+  0.313 sec-qa-m12-q06: For non-negative real x, how many solutions are there to |x| + |x − 4| = x + 2?
+
+wave-poly-14: The distinct positive roots r and s of x² − 12x + k = 0 satisfy r³ = s². What is k?
+  0.806 iimb3-lr-14: Does x^2 + bx + c = 0 have two distinct real roots?
+(1) b = 5 and c = 6.
+(2) c < 0.
+  0.591 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.591 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+depth-poly-03: A monic polynomial P(x) = x⁴ + ax³ + bx² + cx + 6 has four distinct integer roots, including 1 and −1. How many ordered triples (a, b, c) are possible?
+  0.330 iimb3-lr-14: Does x^2 + bx + c = 0 have two distinct real roots?
+(1) b = 5 and c = 6.
+(2) c < 0.
+  0.279 sec-qa-m12-q23: How many ordered triples of non-negative integers (x, y, z) satisfy x + y + z = 10, x ≥ 2 and y ≤ 3?
+  0.223 sec-qa-m3-q13: If α and β are the roots of 2x² − 8x + 5 = 0, what is the value of 1/α + 1/β?
+
+wave-poly-01: A monic polynomial P with integer coefficients has degree 4 and has both √2 and 1 + √2 as roots. What is the coefficient of x² in P(x)?
+  0.303 sec-qa-m7-q10: The roots of x^2 - px + 27 = 0 are in the ratio 1 : 3. What is the value of p, given that both roots are positive?
+  0.298 sa-p10-q07: The two roots of x^2 - 8x + c = 0 differ by 4, and both roots are positive. What is the value of c?
+  0.275 sec-qa-m11-q24: What is the coefficient of x³ in the expansion of (1 + 2x)⁵(1 − x)²?
+
+wave-poly-16: What is the sum of all real solutions of x⁴ − 5x³ + 6x² − 5x + 1 = 0?
+  0.763 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.695 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+  0.678 ind24-mc-19: The number of real solutions of the equation x² - 10|x| - 56 = 0 is
+
+wave-poly-12: Both roots of x² + bx − 2 = 0 lie in the closed interval [−1, 3]. What is the smallest possible value of b?
+  0.407 mmx-fun-m1-q12: The function f(x) = x² on the interval (−∞, ∞) is:
+  0.349 sec-qa-m7-q10: The roots of x^2 - px + 27 = 0 are in the ratio 1 : 3. What is the value of p, given that both roots are positive?
+  0.343 sa-p10-q07: The two roots of x^2 - 8x + c = 0 differ by 4, and both roots are positive. What is the value of c?
+
+novel-poly-01: A polynomial P leaves remainder x + 2 on division by x² − 1, and remainder 2x + 1 on division by x² − 4. If R is the remainder on division by (x² − 1)(x² − 4), what is R(0)?
+  0.899 sec-qa-m7-q23: What is the largest three-digit number that leaves a remainder of 5 on division by 9 and a remainder of 3 on division by 7?
+  0.827 sec-qa-m11-q11: What is the least positive integer n for which 3ⁿ leaves remainder 16 on division by 17?
+  0.621 ind9-mcq-02: The polynomial x cubed plus ax plus b leaves a remainder of 5 on division by (x - 1) and a remainder of 3 on division by (x - 2), the coefficients a and b both being integers. Give a, and give the value of b. The value of b exceeds a by more than 20, which is a check rather than a shortcut.
+
+wave-poly-03: The real roots r and s of x² + bx − 5 = 0 satisfy |r| + |s| = 6. What is the product of all possible values of b?
+  0.690 sec-qa-m2-q14: The product of the roots of 2x² − 7x + 3 = 0 is:
+  0.610 sec-qa-m12-q01: The real numbers x satisfy |x − 1| = 2|x + 2|. What is the product of all such values of x?
+  0.520 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+
+depth-quad-01: For each positive integer m from 1 through 20, consider the equation |x² − 4x + 3| = x/m. For how many of these m does it have exactly four distinct real solutions?
+  0.563 ind24-mc-19: The number of real solutions of the equation x² - 10|x| - 56 = 0 is
+  0.498 ind24-mc-31: The number of solutions of the equation x₁ + x₂ + x₃ + x₄ = 50, where x₁, x₂, x₃, x₄ are integers with x₁ ≥ 1, x₂ ≥ 2, x₃ ≥ 0 and x₄ ≥ 0, is
+  0.474 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
+
+wave-poly-17: A monic polynomial P with integer coefficients satisfies P(1) = 4 and P(4) = 1. Across all such polynomials, what is the sum of the distinct integers that can occur as a root of P?
+  0.273 ind22-sa-08: The sum of the coefficients of all the terms in the expansion of (5x - 9)⁴ is ____.
+  0.249 ind26-mc-22: The number of values a can take such that x⁴ + ax³ + (3a - 4)x² + 2(a - 1)x - 4 can be expressed as a product of two quadratic polynomials x² + px + 2 and x² + qx - 2, where p and q are real, is
+  0.226 jip24-qa-28: The factors of the polynomial x³ − 6x² + 11x − 6 are
+
+novel-quad-02: For how many integers k does x² − (k + 3)x + 2k = 0 have both real roots in the closed interval [0, 4]?
+  0.527 mmx-fun-m1-q12: The function f(x) = x² on the interval (−∞, ∞) is:
+  0.452 sec-qa-m7-q10: The roots of x^2 - px + 27 = 0 are in the ratio 1 : 3. What is the value of p, given that both roots are positive?
+  0.445 sa-p10-q07: The two roots of x^2 - 8x + c = 0 differ by 4, and both roots are positive. What is the value of c?
+
+wave-poly-10: A monic quartic P(x) has real coefficients and satisfies x⁴P(1/x) = P(x) for every nonzero x. If 2 and 3 are roots of P, what is P(−1)?
+  0.242 sec-qa-m3-q13: If α and β are the roots of 2x² − 8x + 5 = 0, what is the value of 1/α + 1/β?
+  0.242 sec-qa-m2-q15: If x² − 5x + 6 = 0, the roots are:
+  0.242 sec-qa-m12-q03: If α and β are the roots of t² − 8t + 15 = 0, what is α²/β + β²/α?
+
+wave-poly-15: A cubic P(x) = x³ − 6x² + px − q has real coefficients, P(1) = 0, and at least two equal roots. What is the sum of all possible values of p + q?
+  0.414 sec-qa-m6-q13: The sum of the roots of 3x² − 12x + 7 = 0 is:
+  0.394 ind22-sa-08: The sum of the coefficients of all the terms in the expansion of (5x - 9)⁴ is ____.
+  0.331 sec-qa-m3-q13: If α and β are the roots of 2x² − 8x + 5 = 0, what is the value of 1/α + 1/β?
+
+wave-poly-13: For how many integers k does x³ − 3x = k have three distinct real solutions?
+  0.847 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
+  0.680 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.619 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+
+cont-poly-01: A quadratic polynomial P satisfies P(0) = 5 and P(1) = P(4) = −3. If its roots are r and s, what is 1/(r − 1) + 1/(s − 1)?
+  0.628 sec-qa-m7-q11: The roots of x^2 - 5x + 6 = 0 are p and q. Which quadratic has 2p and 2q as its roots?
+  0.468 ind11-sa-07: The quadratic equation x^2 - 8x + 15 = 0 has two integer roots. What is the larger of the two?
+  0.452 ind8-mcq-07: The quadratic x^2 - 7x + k has two roots that are equal to each other, and k is a constant. What is k?
+
+wave-poly-04: A nonzero real number x satisfies x² + 1/x² = 7. What is the product of all possible values of x³ + 1/x³?
+  0.420 ind19-mc-27: If x ∈ (a, b) satisfies the inequality (x - 3)/(x² + 3x + 2) ≥ 1, then the largest possible value of b - a is
+  0.336 ind6-mcq-20: A function satisfies f(x + y) = f(x)f(y) for all real x and y, and f(0) is known to be 1. If f(3) = 125, two values are wanted: f(6), and f(4) divided by 5. What is the product of those two values?
+  0.336 ind3-mcq-21: A function satisfies f(x + y) = f(x)f(y) for all real x and y, and f(0) is known to be 1. If f(4) = 16, two values are wanted: f(-6), and f(5) divided by 2. What is the product of those two values?
+
+depth-quad-02: For how many integers k does x² − 2kx + k² − k − 2 < 0 hold for exactly five integer values of x?
+  0.296 sec-qa-m2-q05: How many integers from 1 to 100 are divisible by exactly one of 4 and 6?
+  0.296 nsx-lcm-m1-q18: How many integers from 1 to 100 are divisible by exactly one of 4 and 6?
+  0.287 nsx-fac-m1-q10: A number N has exactly 6 divisors, and exactly two of them are prime. Which of the following could be N?
+
+quad-cand-02: For how many integers x is x² − 7x + 12 a perfect square? Count zero as a perfect square.
+  0.820 nsx-pri-m1-q16: Which of the following is a perfect square?
+  0.741 ind26-mc-27: If m is a positive integer then the values of k for which 6m + k cannot be a perfect square are
+  0.465 sa-p6-q01: How many divisors of 2^7 × 3^6 × 11^2 are perfect squares?
+
+wave-poly-06: For how many integers k does x² − 2kx + k + 6 = 0 have two integer roots? Repeated roots are allowed.
+  0.727 sec-qa-m3-q13: If α and β are the roots of 2x² − 8x + 5 = 0, what is the value of 1/α + 1/β?
+  0.727 sec-qa-m2-q15: If x² − 5x + 6 = 0, the roots are:
+  0.727 sec-qa-m12-q03: If α and β are the roots of t² − 8t + 15 = 0, what is α²/β + β²/α?
+
+quad-cand-05: A monic cubic P(x) = x³ − 10x² + ax + b has roots r, r + 1 and r + 3. Find a + b.
+  0.490 sa-p4-q06: The roots of x² − 13x + c = 0 are α and β. If α³ + β³ = 559, find c.
+  0.490 sa-p2-q04: The roots of x² − 9x + c = 0 are α and β. If α³ + β³ = 189, find c.
+  0.387 sec-qa-m3-q13: If α and β are the roots of 2x² − 8x + 5 = 0, what is the value of 1/α + 1/β?
+
+wave-poly-08: For how many prime numbers m at most 30 do the two roots of x² − (m + 2)x + 2m = 0 differ by a prime number?
+  0.628 ind10-sa-15: How many prime numbers are less than 20?
+  0.616 nsx-pri-m1-q09: Which of these numbers is prime?
+  0.580 nsx-pri-m1-s04: How many prime numbers are there between 40 and 60?
