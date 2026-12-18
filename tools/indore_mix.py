@@ -141,9 +141,18 @@ MIN_WORDS = 14              # below this it is a one-line recall, not a question
 # Either would make the "IIM Indore level" label on these six papers a claim the
 # content does not support, and the previous-year items in particular are the
 # benchmark these papers are measured against.
-EXCLUDED_PREFIXES = ("roh", "iimb", "jip", "varc", "indore-py-",
-                     "ind1-", "ind2-", "ind3-", "ind4-", "ind5-",
-                     "ind6-", "ind7-", "ind8-")
+# These sets are a Geometry practice shelf, not unused exam-grade inventory.
+# Keep their question IDs out of the sectional builder so a practice item cannot
+# silently be selected into a second sitting under a different paper ID.
+GEOMETRY_PRACTICE_PREFIXES = tuple(
+    f"geo-{topic}-m{form}-"
+    for topic in ("tri", "cir", "poly", "coord", "m2", "m3", "trig")
+    for form in (3, 4)
+)
+EXCLUDED_PREFIXES = (("roh", "iimb", "jip", "varc", "indore-py-",
+                      "ind1-", "ind2-", "ind3-", "ind4-", "ind5-",
+                      "ind6-", "ind7-", "ind8-")
+                     + GEOMETRY_PRACTICE_PREFIXES)
 LEGACY_CAP = 0.30           # at most 30% of a family may be a carried-over item
 MODERN_CAP = 0.40           # at most 40% of a family may be one of the new items
 
