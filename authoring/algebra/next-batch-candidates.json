@@ -1,0 +1,93 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "next-seq-01",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "An arithmetic progression has positive first term and positive common difference. Among its first 20 terms, the sum of the even-indexed terms exceeds the sum of the odd-indexed terms by 30. If the sum of the odd-indexed terms is 310, what is the 20th term?",
+      "options": [
+        "57",
+        "59",
+        "61",
+        "63"
+      ],
+      "answer": 2,
+      "explanation": "Each even-indexed term exceeds the immediately preceding odd-indexed term by the common difference d. There are ten such pairs, so 10d = 30 and d = 3. The odd-indexed sum is 10(a + 9d) = 310, giving a = 4 > 0. The 20th term is a + 19d = 61.",
+      "reviewStatus": "rejected",
+      "reviewReason": "Connected Special Series 2 contains the same adjacent even/odd AP sum setup; the alteration to the requested quantity is not enough for the no-superficial-variants rule."
+    },
+    {
+      "id": "next-quad-01",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "For how many integers k in [−5, 10] does x² − kx + k − 3 = 0 have one root in (0, 1) and the other greater than 2?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "Let p(x) = x² − kx + k − 3. If its roots satisfy the stated conditions, p(0) is positive, forcing k > 3. Conversely, if k > 3 then p(0) = k − 3 > 0, p(1) = −2 < 0, and p(2) = 1 − k < 0. The first sign change gives a root in (0, 1), and because the quadratic tends to infinity as x tends to infinity, the negative value at 2 gives the other root above 2. Thus k = 4, …, 10, giving seven values."
+    },
+    {
+      "id": "next-ineq-01",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive integers x and y satisfy x² + xy + y² = 91. What is the largest possible value of x + y?",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "answer": 1,
+      "explanation": "Put s = x + y. The condition gives s² = 91 + xy. Since xy ≤ s²/4, it follows that 3s² ≤ 364, so the positive integer s is at most 11. Equality in this integer upper bound is attainable: (x, y) = (5, 6) satisfies the original equation and has sum 11. Hence the maximum is 11."
+    },
+    {
+      "id": "next-seq-02",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "An infinite geometric progression has positive first term and a real common ratio r with |r| < 1. Its sum is 15 and the sum of the squares of all its terms is 45. How many of its terms are at least 1?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "Let the first term be a. Then a/(1 − r) = 15 and a²/(1 − r²) = 45. Dividing the second relation by the square of the first gives (1 − r)/(1 + r) = 1/5, so r = 2/3 and a = 5. The first four terms are at least 1: a₄ = 40/27 > 1, while a₅ = 80/81 < 1. The positive terms decrease thereafter, so the count is four.",
+      "reviewStatus": "rejected",
+      "reviewReason": "Connected Special Series 2 contains the same infinite GP sum and sum-of-squares setup. Asking for an additional threshold count is too close to the source."
+    },
+    {
+      "id": "next-func-01",
+      "topic": "Functions & Extrema",
+      "qtype": "mcq",
+      "prompt": "For an integer n in [−10, 10], let f(n) = (n² + 5n + 12)/(n + 3), whenever this is defined. For how many such n is f(n) the square of an integer?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Put d = n + 3, so d is a nonzero integer and f(n) = d − 1 + 6/d. If f(n) is an integer, d must divide 6. All eight signed divisors of 6 lie in the given range for d. For negative d, both d − 1 and 6/d are negative, so f(n) cannot be a square. For d = 1, 2, 3, 6, the values are respectively 6, 4, 4, 6. Thus d = 2 or 3, giving n = −1 or 0: two values."
+    },
+    {
+      "id": "next-seq-03",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Three distinct positive integers in increasing arithmetic progression have sum 45. For how many such progressions is the product of their terms divisible by 81?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "The terms are 15 − d, 15, 15 + d with integer d from 1 to 14. Their product is 15(225 − d²). Divisibility by 81 is equivalent to 27 dividing 225 − d², or d² ≡ 9 (mod 27). This implies 3 divides d, so write d = 3t. The condition becomes t² ≡ 1 (mod 3), i.e. 3 does not divide t. Among d = 3, 6, 9, 12, only 3, 6 and 12 qualify. Hence there are three progressions."
+    }
+  ]
+}
