@@ -9,6 +9,11 @@ const HTML = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const raw = fs.readFileSync(path.join(ROOT, 'src', 'mock-data.js'), 'utf8');
 const DATA = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
 const failures = [];
+process.on('uncaughtException', error => {
+  const detail = String(error && error.stack || error).replace(/[\r\n]+/g, ' | ').slice(0, 700);
+  process.stdout.write('::error title=CAT mock probe crashed::' + detail + '\n');
+  process.exit(1);
+});
 function check(ok, label, detail) {
   if (ok) console.log('  ok   ' + label);
   else { console.log('  FAIL ' + label + (detail ? ' -> ' + detail : '')); failures.push(label); }
