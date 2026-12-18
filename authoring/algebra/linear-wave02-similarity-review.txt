@@ -1,0 +1,6 @@
+3 selected drafts (of 208) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
+linear-wave02-01: 0.758 local match ind9-mcq-21 — manual review required
+linear-wave02-01 vs function-wave-06: 0.762 — manual review required
+linear-wave02-01 vs lin-draft-15: 0.794 — manual review required
+linear-wave02-01 vs linear-review-05: 0.865 — manual review required
+linear-wave02-03 vs linear-review-02: 0.702 — manual review required

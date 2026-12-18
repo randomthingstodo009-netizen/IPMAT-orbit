@@ -1,0 +1,41 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "linear-wave02-01",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "A function f defined on all real numbers satisfies f(x) + f(x + 1) = 2x + 1 for every real x. If f(0) = 3, what is f(101)?",
+      "options": [
+        "98",
+        "100",
+        "101",
+        "104"
+      ],
+      "answer": 0,
+      "explanation": "Subtract the relation at x from that at x + 1 to obtain f(x + 2) − f(x) = 2. At x = 0, f(1) = 1 − 3 = −2. Repeatedly applying the two-step relation gives f(101) = f(1) + 50·2 = 98. The conditions are consistent, for example f(x) = x + 3 cos(πx) satisfies them."
+    },
+    {
+      "id": "linear-wave02-02",
+      "topic": "Linear Equations & Systems",
+      "qtype": "sa",
+      "prompt": "A three-digit integer N has three distinct digits and equals 27 times the sum of its digits. Find the sum of all possible values of N.",
+      "answerText": "729",
+      "explanation": "Write N = 100a + 10b + c, where 1 ≤ a ≤ 9 and b, c are digits. The condition becomes 73a = 17b + 26c. The right side is at most 387, so a ≤ 5. Reducing modulo 17 gives 9c ≡ 5a, or c ≡ 10a (mod 17). For a = 1, 2, 3, 4, 5, the only residues that are digits occur at a = 2, c = 3 and a = 4, c = 6. Substitution gives b = 4 and b = 8 respectively. Both triples have distinct digits, giving N = 243 and 486; their sum is 729."
+    },
+    {
+      "id": "linear-wave02-03",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "For how many integers t from 0 to 12 inclusive does the system x + y = t, |x − 2y| = 3, x ≥ 0 and y ≥ 0 produce exactly two distinct values of xy?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 2,
+      "explanation": "The two branches have (x, y) = ((2t + 3)/3, (t − 3)/3) and ((2t − 3)/3, (t + 3)/3). Both are nonnegative exactly when t ≥ 3. Their products differ by 2t/3, so for every t ≥ 3 they are distinct. For 0 ≤ t < 3 at most one branch is feasible. Thus t = 3, 4, …, 12 works, giving ten values."
+    }
+  ]
+}
