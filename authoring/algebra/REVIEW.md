@@ -43,3 +43,7 @@ See `SEQUENCES01-REVIEW.md` for its mathematical and scoped novelty checks, diff
 ## Quadratics 01 publication
 
 `QUADRATICS01-REVIEW.md` records the calculation screens, targeted duplicate review, quality heuristic and verified publication. Three of twelve sets are now published; nine remain.
+
+## Inequalities 01 publication
+
+`INEQUALITIES01-REVIEW.md` records the calculation screens, targeted duplicate review, quality heuristic and verified publication. Four of twelve sets are now published; eight remain.

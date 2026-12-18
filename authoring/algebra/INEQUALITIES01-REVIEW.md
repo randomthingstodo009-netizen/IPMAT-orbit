@@ -11,3 +11,7 @@ Original practice, not an official paper: 20 MCQ and 5 SA. The source map is `in
 - `test_inequalities_ui.cjs` exercises the exact bytes with a mocked catalog and checks all 25 questions and 100-point scoring. Shared practice and loader regression probes and every draft screen pass. No real signed-in production sitting has been run.
 
 Publication verification, if performed, is recorded below. No existing content, student progress, sign-in gate or private-file system was altered.
+
+## Publication and verification
+
+Published and registered as `b2-alg-inequalities-exam-01`, B2 asset `site-assets/sha256-2e1cb447423e6b2d55da78d7316d75e505ff9575a0276750cf9adb8873674368.json`. The trusted publisher returned HTTP 200 for 19,580 bytes. The registered public proxy returned HTTP 200, the same SHA-256 and 25 questions (20 MCQ, 5 SA). Anonymous REST catalog discovery returned HTTP 200 and exactly one matching entry. The exact bytes passed the mocked full UI sitting; an actual signed-in production sitting remains untested.
