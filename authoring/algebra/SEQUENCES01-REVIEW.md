@@ -12,3 +12,7 @@ The 25-question set has 20 MCQs and 5 SA; original practice rather than an offic
 - `node authoring/algebra/test_sequences_ui.cjs` uses the exact bytes with a mocked catalog, loads the Sequences shelf, answers all 25 and checks a 100-point result. Shared loader tests `b2_practice_sitting_probe.cjs` and `b2_mock_probe.cjs` also pass. Mocked sign-in is not a real signed-in production sitting.
 
 Publication/production verification, if completed, is recorded below. The existing signed-in progress and private-file system have not been modified.
+
+## Publication and verification
+
+Published and registered as `b2-alg-sequences-exam-01`. B2 asset: `site-assets/sha256-4e017374fb590bcddaedb49a3dcfb27401e1c6d88ea3395ccf68cea62328c054.json`. The trusted publisher returned HTTP 200 for 20,164 bytes; after registration the public `site-content` proxy returned HTTP 200, the same SHA-256 and 25 questions (20 MCQ, 5 SA). Anonymous REST catalog discovery returned HTTP 200 and exactly one matching row. The exact content bytes passed the mocked full UI sitting; no real signed-in production sitting has been performed.

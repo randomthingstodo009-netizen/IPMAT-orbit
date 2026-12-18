@@ -16,7 +16,7 @@ The digit-masked screen on 77 drafts is in `similarity-review.txt`; targeted scr
 
 ## Still required
 
-Independently verify every stem, solution, domains, options and unique answers; compare every item mathematically against the local and live catalog banks and each other; review difficulty and mixture against Indore and CAT calibration; replace rejected/weak items; assemble exactly 20 MCQ and 5 SA per set; validate, publish and register only after all gates. The first Linear selection has undergone the limited review in `LINEAR01-REVIEW.md`; the first set is now published, while the other eleven sets remain outstanding.
+Independently verify every stem, solution, domains, options and unique answers; compare every item mathematically against the local and live catalog banks and each other; review difficulty and mixture against Indore and CAT calibration; replace rejected/weak items; assemble exactly 20 MCQ and 5 SA per set; validate, publish and register only after all gates. The first Linear selection has undergone the limited review in `LINEAR01-REVIEW.md`; the first set is now published, while the other eleven sets were outstanding at that review; Sequences 01 has since been published and ten sets remain outstanding.
 
 ## Live catalogue reconnaissance
 
@@ -35,3 +35,7 @@ Read the Drive Algebra documents **Integral Solution 2**, **Linear Equation 1**,
 - `next-quad-01` and `next-ineq-01` remain **unapproved**. Their proposed keys are independently screened; compare structurally to all local and live questions and assess difficulty before selecting. In particular `next-quad-01` and `novel-quad-02` both involve parameter-dependent root locations and should not be treated as interchangeable proof of diverse coverage. The digit-masked similarities for `next-ineq-01` are to other inequality/constraint problems but do not themselves establish that the mathematical problem is unique.
 
 This is a partial source review, not a comprehensive comparison to Drive, all existing B2 items or all other published content. Two further drafts (`next-func-01` and `next-seq-03`) have since been added and computationally screened, but also require full novelty and difficulty review. None of the four retained candidates has been published or approved.
+
+## Sequences 01 publication
+
+See `SEQUENCES01-REVIEW.md` for its mathematical and scoped novelty checks, difficulty heuristic caveat, publication, proxy SHA/counts and anonymous discovery. Three more candidates are rejected: `cont-seq-19` repeats local `ind19-sa-18` with a different index; `cont-seq-06` is too close to `sa-p8-q13`; and `cont-seq-20` duplicates the telescoping product technique in `cont-seq-10`. `further-seq-01` remains unapproved due to an overlap concern. The remaining ten sets are not finished.
