@@ -14,8 +14,8 @@
 (() => {
   'use strict';
 
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const $ = (sel, root = typeof document !== 'undefined' ? document : null) => root ? root.querySelector(sel) : null;
+  const $$ = (sel, root = typeof document !== 'undefined' ? document : null) => root ? [...root.querySelectorAll(sel)] : [];
   const auth = window.ORBIT_AUTH;
   const config = window.ORBIT_CONFIG || {};
 
