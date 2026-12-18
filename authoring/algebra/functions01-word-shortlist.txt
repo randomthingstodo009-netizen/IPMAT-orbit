@@ -1,0 +1,132 @@
+LOCAL text-word shortlist. Must review actual mathematical structure; not a novelty certificate.
+
+function-wave-10: What is the maximum value of f(x) = (x² + 1)/(x² + 2x + 2) over all real x?
+  0.457 ind19-mc-60: The percentage increase in imports over the previous year is maximum during
+  0.450 roh19-qa-16: If the minimum value of f(x) = x² + 2bx + 2c² is greater than the maximum value of g(x) = −x² − 2cx + b², then for real value of x.
+  0.434 ind23-sa-09: Let a, b, c, d be positive integers such that a + b + c + d = 2023. If a : b = 2 : 5 and c : d = 5 : 2, then the maximum possible value of a + c is ____.
+
+func-adv-01: Let f(x) = |x − 1| + |x − 4| + |x − 7|. For how many integers k in [0, 10] does f(x) = x + k have exactly two distinct real solutions?
+  0.928 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
+  0.534 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.486 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+
+function-wave-11: How many functions f from {1, 2, 3, 4, 5} to itself satisfy f(f(x)) = f(x) for every x and have exactly two distinct values in their image?
+  0.351 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.351 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.278 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+func-adv-03: A function is defined by f(x) = x² − 6x + 5 with domain [0, 5]. What is the domain of f(f(x))?
+  0.890 sec-qa-m4-q15: The domain of 1/√(x − 4) is:
+  0.890 mmx-fun-m1-q19: What is the domain of f(x) = √(x − 5)?
+  0.409 koz-qa-03: A function is defined by f(x) = 2x − 4 for every real x. What is the value of f(f(4))?
+
+function-wave-08: Let f(x) = (2x − 3)/(x + 2) for x in [−5, 3] with x ≠ −2. What is the range of f?
+  0.506 ind8-mcq-06: The values of n for which n^2 - 7n + 10 is less than or equal to zero form a range of consecutive integers. How many integers does that range contain?
+  0.398 jip21-qa-29: ABC is a right angled triangle at C. Let BC = a, CA = b and AB = c, and let p be the length of the perpendicular from C on AB. Then cp is equal to
+  0.367 ind21-mc-13: Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?
+
+cont-func-01: For real t, let {t} = t − ⌊t⌋. How many real numbers x in [0, 1) satisfy {4x} + {6x} = 1?
+  0.705 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.705 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.558 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+function-wave-01: Define f(x) = |x² − 4| on the real line. How many distinct real solutions does f(f(x)) = 4 have?
+  0.586 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
+  0.470 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.428 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+
+func-cand-01: Define f(x) = max{x, 2 − x} and g(x) = min{x, 4 − x} on the real line. Which is the full solution set of f(x) = g(x)?
+  0.542 ind26-mc-39: If x is a real number such that max(min(x, 2 - x), x - 4, 2x - 8) = π - 3, then the number of possible values of x is
+  0.441 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+  0.360 ind25-mc-19: Suppose a, b and c are three real numbers such that Max(a, b, c) + Min(a, b, c) = 15 and Median(a, b, c) - Mean(a, b, c) = 2. Then the median of a, b and c is
+
+function-wave-09: Let f(x) = 1/(1 + |x|) on the real line. What is the real solution of f(f(x)) = x?
+  0.644 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.644 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+  0.513 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+
+func-adv-02: For 0 ≤ x < 10, let f(x) = ⌊x⌋ + ⌊2x⌋. How many distinct values of f(x) are divisible by 4?
+  0.614 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
+  0.575 lr-s-29: Is the integer k divisible by 6?
+(1) k is divisible by 2.
+(2) k is divisible by 3.
+  0.575 jip23-qa-13: If k² − 1 is divisible by 8, then k is
+
+function-wave-16: How many functions f from {1, 2, 3, 4, 5} to itself satisfy f(f(x)) = x for every x and have exactly one fixed point?
+  0.386 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.386 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.306 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+function-wave-05: Let f(x) = x² − 2x. How many ordered pairs of distinct integers (x, y), each in [−1, 4], satisfy f(x) = f(y)?
+  0.777 alg-lin-m3-q07: How many ordered pairs of positive integers (x, y) satisfy 3x + 5y = 41?
+  0.582 nsx-lcm-m1-q12: How many ordered pairs of positive integers (a, b) satisfy a · b = 3600 and gcd(a, b) = 6?
+  0.538 nsx-rem-m1-q10: The five-digit number 8x2y6 is divisible by 11. How many ordered pairs of digits (x, y) satisfy this?
+
+weave-func-01: Let f(x) = ⌊x⌋ and g(x) = 2x − 3 on the real line. For how many integers k from 1 through 40 does f(g(k/4)) = g(f(k/4))?
+  0.439 ind21-mc-25: The x-intercept of the line that passes through the intersection of the lines x + 2y = 4 and 2x + 3y = 6, and is perpendicular to the line 3x - y = 2 is
+  0.374 ind25-mc-24: Let A(1, 3) and B(5, 1) be two points. If a line with slope m intersects AB at an angle of 45°, then the possible values of m are
+  0.363 jip21-qa-29: ABC is a right angled triangle at C. Let BC = a, CA = b and AB = c, and let p be the length of the perpendicular from C on AB. Then cp is equal to
+
+function-wave-15: Let f(t) = t + 1/t for t > 0. What is the sum of all real x for which both f(x) and f(4 − x) are defined and equal?
+  0.544 ind24-mc-36: The number of values of x for which C(17 - x, 3x + 1) is defined as an integer is
+  0.449 jip26-qa-15: If P : Q = 5 : 2, then (2P − 3Q) : (3P − 5Q) is equal to
+  0.449 jip25-qa-17: √(2 + √3) x √(2 + √(2 + √3)) x √(2 + √(2 + √(2 + √3))) x √(2 − √(2 + √(2 + √3))) is equal to
+
+next-func-01: For an integer n in [−10, 10], let f(n) = (n² + 5n + 12)/(n + 3), whenever this is defined. For how many such n is f(n) the square of an integer?
+  0.461 ind24-mc-36: The number of values of x for which C(17 - x, 3x + 1) is defined as an integer is
+  0.370 ind23-sa-09: Let a, b, c, d be positive integers such that a + b + c + d = 2023. If a : b = 2 : 5 and c : d = 5 : 2, then the maximum possible value of a + c is ____.
+  0.354 sa-p9-q06: The function f is defined by f(x) = (x + 3)/(x - 2) for every real x except x = 2, and f(f(x)) means the value of f at the number f(x). For how many integers x strictly between -20 and 40 is f(f(x)) defined and an integer, counting each such integer x once?
+
+function-wave-13: What is the sum of all real solutions in [−4, 4] of ⌊x⌋ = 3(x − ⌊x⌋) − 1?
+  0.763 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.695 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+  0.678 ind24-mc-19: The number of real solutions of the equation x² - 10|x| - 56 = 0 is
+
+further-functions-01: Let f(x) = x² − 4x + 5 for real x. How many integers x satisfy f(x) + f(6 − x) ≤ 22 and make f(x) divisible by 5?
+  0.498 lr-s-29: Is the integer k divisible by 6?
+(1) k is divisible by 2.
+(2) k is divisible by 3.
+  0.498 jip23-qa-13: If k² − 1 is divisible by 8, then k is
+  0.498 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+
+function-wave-12: For positive integers n define f(n) = gcd(n, 12) and g(n) = gcd(n, 18). How many n from 1 through 72 satisfy f(n) = g(n)?
+  0.734 ind26-mc-35: The number of integers n such that 1 ≤ n ≤ 10⁷ and gcd(n, 10⁷) = 10³ is
+  0.673 nsx-lcm-m1-q12: How many ordered pairs of positive integers (a, b) satisfy a · b = 3600 and gcd(a, b) = 6?
+  0.280 sec-qa-m11-q07: How many integers x from −8 through 3, inclusive, satisfy (x − 1)/(x + 2) ≥ 1/2?
+
+function-wave-17: What is the range of f(x) = √x + √(9 − x) on its real domain?
+  0.799 sec-qa-m4-q15: The domain of 1/√(x − 4) is:
+  0.799 mmx-fun-m1-q19: What is the domain of f(x) = √(x − 5)?
+  0.408 ind8-mcq-06: The values of n for which n^2 - 7n + 10 is less than or equal to zero form a range of consecutive integers. How many integers does that range contain?
+
+function-wave-14: For positive integers n let f(n) = ⌊n/2⌋ − ⌊n/3⌋. How many n from 1 through 100 make f(n) even?
+  0.426 lr-iimb-1-5: Is integer n even?
+(1) n² is even.
+(2) n+1 is odd.
+  0.332 ind8-sa-08: How many of the divisors of 2160 are even?
+  0.308 jip26-qa-07: Let a, b, c, d, e, f, g be seven consecutive even numbers and j, k, l, m, n be five consecutive odd numbers. What is the average of all the numbers?
+
+func-cand-02: For x > 2 define f(x) = (x² − 4x + 7)/(x − 2). How many integer x satisfy f(x) ≤ 4?
+  0.574 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.574 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.454 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+function-wave-02: Let f(x) = ||x| − 1| for every real x. Let f⁵ denote five successive applications of f. Find the sum of the squares of all real solutions of f⁵(x) = 0.
+  0.500 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
+  0.364 ind23-mc-27: Let [x] denote the greatest integer not exceeding x and {x} = x - [x]. If n is a natural number, then the sum of all values of x satisfying the equation 2[x] = x + n{x} is
+  0.363 ind21-mc-13: Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?
+
+func-cand-06: Define f(x) = (x − 1)/(x + 1) on the real numbers where it is defined. For how many integers x in [−10, 10] is the fourfold composition f(f(f(f(x)))) undefined?
+  0.326 ind24-mc-36: The number of values of x for which C(17 - x, 3x + 1) is defined as an integer is
+  0.231 alg-lin-m3-q01: A system is defined by 3x + 2y = 19 and 2x + 5y = 31. What is x + y?
+  0.212 koz-qa-03: A function is defined by f(x) = 2x − 4 for every real x. What is the value of f(f(4))?
+
+function-wave-03: A real-valued function f is defined for every real x and satisfies f(x + 1) = f(x) + 2x + 1. If f(0) = 3, find f(0) + f(1) + ⋯ + f(5).
+  0.696 ind19-sa-03: A real-valued function f satisfies the relation f(x)f(y) = f(2xy + 3) + 3f(x + y) - 3f(y) + 6y for all real numbers x and y. Then the value of f(8) is ____.
+  0.657 koz-qa-03: A function is defined by f(x) = 2x − 4 for every real x. What is the value of f(f(4))?
+  0.647 sa-p6-q04: A function f satisfies f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 8. Find f(10).
+
+func-cand-05: Let f(x) = √(9 − x²), with its real domain. The solutions to f(f(x)) = x form an interval. What is its length?
+  0.514 sec-qa-m4-q15: The domain of 1/√(x − 4) is:
+  0.514 mmx-fun-m1-q19: What is the domain of f(x) = √(x − 5)?
+  0.466 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
