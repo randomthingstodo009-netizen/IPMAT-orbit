@@ -1,0 +1,259 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "ineq-wave-01",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real numbers x and y satisfy xy = 16 and x + y ≤ 10. What is the greatest possible value of 2x + y?",
+      "options": [
+        "16",
+        "17",
+        "18",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "Substitute y = 16/x. Since x > 0, x + 16/x ≤ 10 gives (x − 2)(x − 8) ≤ 0, or 2 ≤ x ≤ 8. On this interval, 2x + 16/x ≤ 18 is equivalent to (x − 1)(x − 8) ≤ 0, which holds. Equality occurs at x = 8 and y = 2, satisfying all constraints, so the maximum is 18."
+    },
+    {
+      "id": "ineq-wave-02",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real numbers a, b and c satisfy a + 2b + 3c = 12. What is the greatest possible value of abc?",
+      "options": [
+        "8",
+        "9",
+        "32/3",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "Apply AM–GM to the three positive numbers a, 2b and 3c: 6abc ≤ [(a + 2b + 3c)/3]³ = 64. Hence abc ≤ 32/3. Equality requires a = 2b = 3c = 4; the positive values a = 4, b = 2, c = 4/3 meet the constraint, so the bound is attained."
+    },
+    {
+      "id": "ineq-wave-03",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "How many integers x from −10 through 10 satisfy (|x − 2| − 3)/(|x + 1| − 2) ≥ 0?",
+      "options": [
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "The numerator is zero at −1 and 5 and is negative between them. The denominator is zero at −3 and 1, negative between them, and positive outside. A sign chart, excluding both denominator zeros, gives x < −3, −1 ≤ x < 1, or x ≥ 5. Within the stated range the counts are 7, 2 and 6, respectively, totalling 15."
+    },
+    {
+      "id": "ineq-wave-04",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "How many integers x satisfy √(x + 2) > |x − 1|?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "The domain is x ≥ −2. Both sides are nonnegative, so the strict inequality is equivalent there to x + 2 > (x − 1)², or x² − 3x − 1 < 0. The interval between its roots (3 − √13)/2 and (3 + √13)/2 lies within the domain and contains exactly 0, 1, 2 and 3. The answer is four."
+    },
+    {
+      "id": "ineq-wave-05",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "How many integers x in [−5, 12] satisfy log₂|x − 1| ≥ log₄(x + 3) + 1?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "The domain is x > −3 and x ≠ 1. On this domain, convert to base 2, multiply by 2, and use monotonicity: the inequality is equivalent to (x − 1)² ≥ 4(x + 3). Thus x² − 6x − 11 ≥ 0, or x ≤ 3 − 2√5 or x ≥ 3 + 2√5. Intersecting the domain and the stated integer range gives x = −2 and x = 8, 9, 10, 11, 12, so six values."
+    },
+    {
+      "id": "ineq-wave-06",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "How many integers x attain the minimum value of |x − 2| + 2|x − 5| + 3|x − 9|?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "For x < 5 the expression is strictly decreasing; for 5 ≤ x ≤ 9 it equals (x − 2) + 2(x − 5) + 3(9 − x) = 15; and for x > 9 it is strictly increasing. Hence the full minimizer set is [5, 9], containing exactly the five integers 5, 6, 7, 8 and 9."
+    },
+    {
+      "id": "ineq-wave-07",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "For real x, what is the minimum value of max{x² − 4x + 5, x² − 8x + 20}?",
+      "options": [
+        "4",
+        "65/16",
+        "17/4",
+        "9/2"
+      ],
+      "answer": 1,
+      "explanation": "The two quadratics are equal at x = 15/4; the second is larger to its left and the first is larger to its right. Write them as (x − 2)² + 1 and (x − 4)² + 4. The second decreases throughout x ≤ 15/4 and the first increases throughout x ≥ 15/4. Thus their maximum is minimized at the intersection, where its value is (7/4)² + 1 = 65/16."
+    },
+    {
+      "id": "ineq-wave-08",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real numbers x, y and z satisfy x + y + z = 12 and x ≥ 6. What is the minimum possible value of 1/x + 1/y + 1/z?",
+      "options": [
+        "3/4",
+        "4/5",
+        "5/6",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "For fixed x, (1/y + 1/z)(y + z) ≥ 4, so the sum is at least 1/x + 4/(12 − x). For 6 ≤ x < 12, subtracting 5/6 gives (x − 6)(5x − 12)/[6x(12 − x)] ≥ 0. Equality holds at x = 6 and y = z = 3, so the minimum is 5/6."
+    },
+    {
+      "id": "ineq-wave-09",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "What is the complete solution set of 2|x² − 5x + 6| ≤ |x − 2|?",
+      "options": [
+        "[5/2, 7/2]",
+        "{2} ∪ [5/2, 7/2]",
+        "[2, 7/2]",
+        "{2} ∪ (5/2, 7/2)"
+      ],
+      "answer": 1,
+      "explanation": "Factor the quadratic to get 2|x − 2||x − 3| ≤ |x − 2|. The value x = 2 satisfies the original inequality and must be kept separately. For x ≠ 2, division by |x − 2| gives |x − 3| ≤ 1/2, or 5/2 ≤ x ≤ 7/2. Both endpoints work; the complete set is {2} ∪ [5/2, 7/2]."
+    },
+    {
+      "id": "ineq-wave-10",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "How many integers x from −10 through 10 satisfy (x² − 1)/(x² − 4) ≤ (x − 1)/(x − 2)?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "The original expressions require x ≠ −2 and x ≠ 2. Bringing the right side to the left gives −(x − 1)/[(x − 2)(x + 2)] ≤ 0. A sign chart yields (−2, 1] ∪ (2, ∞). In the stated range the eligible integers are −1, 0, 1 and 3 through 10, a total of eleven."
+    },
+    {
+      "id": "ineq-wave-11",
+      "topic": "Inequalities & Modulus",
+      "qtype": "sa",
+      "prompt": "How many ordered pairs of integers (x, y) satisfy |x| + |y| ≤ 4 and x + y is even?",
+      "answerText": "25",
+      "explanation": "For any integer, the parity of the integer and its absolute value is the same. Thus x + y is even exactly when |x| + |y| is even. On the boundary |x| + |y| = r there is one point for r = 0 and 4r points for each positive integer r. The admissible radii are 0, 2 and 4, giving 1 + 8 + 16 = 25 ordered pairs."
+    },
+    {
+      "id": "ineq-wave-12",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real numbers x and y satisfy x + y = 1 and x ≥ 2y. What is the minimum value of x³ + y³?",
+      "options": [
+        "1/4",
+        "1/3",
+        "3/8",
+        "4/9"
+      ],
+      "answer": 1,
+      "explanation": "Because x + y = 1 and x ≥ 2y, we have 0 < y ≤ 1/3 and x = 1 − y. On this interval y(1 − y) is increasing, so xy ≤ 2/9. The identity x³ + y³ = (x + y)³ − 3xy(x + y) gives x³ + y³ ≥ 1 − 3(2/9) = 1/3. Equality holds at x = 2/3 and y = 1/3."
+    },
+    {
+      "id": "ineq-wave-13",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real numbers x and y satisfy x + y = 6. Which statement is correct about |x − y| + xy?",
+      "options": [
+        "Its minimum is 6.",
+        "Its infimum is 6 but it has no minimum.",
+        "Its minimum is 9.",
+        "It has no finite lower bound."
+      ],
+      "answer": 1,
+      "explanation": "Put d = |x − y|. Positivity gives 0 ≤ d < 6, and xy = (36 − d²)/4. Therefore |x − y| + xy − 6 = (6 − d)(d + 2)/4 > 0. Taking x arbitrarily close to 6 and y to 0 makes d approach 6 and the expression approach 6. Thus 6 is the infimum, but it is not attained."
+    },
+    {
+      "id": "ineq-wave-14",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "What is the full solution set of |x − 3| + 2|x − 2| < |x − 1| + |x − 5|?",
+      "options": [
+        "(1, 11/3)",
+        "[1, 11/3)",
+        "(1, 4)",
+        "(2, 11/3)"
+      ],
+      "answer": 0,
+      "explanation": "Subtract the right side and split at 1, 2, 3 and 5. The difference is 1 − x for x ≤ 1, 3 − 3x for 1 ≤ x ≤ 2, x − 5 for 2 ≤ x ≤ 3, 3x − 11 for 3 ≤ x ≤ 5, and x − 1 for x ≥ 5. These expressions are negative precisely on (1, 11/3); neither endpoint is included because the inequality is strict."
+    },
+    {
+      "id": "ineq-wave-15",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Real numbers a, b and c lie in the closed interval [2, 6] and satisfy a + b + c = 12. What is the greatest possible value of a² + b² + c²?",
+      "options": [
+        "52",
+        "54",
+        "56",
+        "60"
+      ],
+      "answer": 2,
+      "explanation": "Put u = a − 2, v = b − 2, w = c − 2. These lie in [0, 4] and sum to 6. Let u be their largest. If u ≤ 3, then u² + v² + w² ≤ u(u + v + w) ≤ 18. If 3 ≤ u ≤ 4, then v² + w² ≤ (v + w)² and the sum is at most u² + (6 − u)² ≤ 20 on this interval. Equality is attainable at (u, v, w) = (4, 2, 0). Thus a² + b² + c² ≤ 20 + 4·6 + 12 = 56, attained at (6, 4, 2)."
+    },
+    {
+      "id": "ineq-wave-16",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "What is the total length of the real solution set of 1/(x − 2) + 1/(x + 2) > 1?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "2√5"
+      ],
+      "answer": 1,
+      "explanation": "The domain excludes x = ±2. Bringing 1 to the left gives (−x² + 2x + 4)/(x² − 4) > 0. The numerator vanishes at 1 ± √5. A sign chart gives (−2, 1 − √5) ∪ (2, 1 + √5). Their lengths sum to (3 − √5) + (√5 − 1) = 2."
+    },
+    {
+      "id": "ineq-wave-17",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "For −4 ≤ x ≤ 4, consider |x − ⌊x⌋ − 1/2| ≤ 1/4. What is the total length of the solution set?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "On each half-open interval [n, n + 1), where n is an integer, x − ⌊x⌋ is x − n. The inequality selects [n + 1/4, n + 3/4], of length 1/2. There are eight such integer intervals from n = −4 through n = 3; x = 4 does not satisfy the inequality. These pieces do not overlap, so the total length is 8 × 1/2 = 4."
+    },
+    {
+      "id": "ineq-wave-18",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real numbers x and y satisfy x² + 4y² = 20. What is the maximum possible value of x + y?",
+      "options": [
+        "4",
+        "2√5",
+        "5",
+        "3√3"
+      ],
+      "answer": 2,
+      "explanation": "By Cauchy–Schwarz, (x + y)² = [x·1 + (2y)·(1/2)]² ≤ (x² + 4y²)(1 + 1/4) = 25. Hence x + y ≤ 5. Equality holds at x = 4, y = 1, which satisfies the given equation, so the maximum is 5."
+    },
+    {
+      "id": "ineq-wave-19",
+      "topic": "Inequalities & Modulus",
+      "qtype": "sa",
+      "prompt": "For how many integers k from 0 through 12 do exactly three integers x in [−2, 6] satisfy |x − k| < |2x − 3|?",
+      "answerText": "3",
+      "explanation": "Squaring both nonnegative sides shows the inequality is equivalent to (x − (3 − k))(x − (k + 3)/3) > 0. Thus x lies strictly outside the interval whose endpoints are 3 − k and (k + 3)/3. Counting x in [−2, 6], the numbers of solutions for k = 0, 1, …, 12 are respectively 6, 8, 8, 6, 5, 4, 3, 3, 3, 2, 2, 2 and 1. Exactly three solutions occur for k = 6, 7, 8, so the answer is three."
+    }
+  ]
+}

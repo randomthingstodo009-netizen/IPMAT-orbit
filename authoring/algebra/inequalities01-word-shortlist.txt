@@ -1,0 +1,126 @@
+LOCAL text-word shortlist. Must review actual mathematical structure; not a novelty certificate.
+
+ineq-wave-07: For real x, what is the minimum value of max{x² − 4x + 5, x² − 8x + 20}?
+  0.600 mmx-fun-m1-q02: If f(x) = x² − 4x + 7, what is the minimum value of f?
+  0.499 ind22-sa-06: Given that f(x) = |x| + 2|x-1| + |x-2| + |x-4| + |x-6| + 2|x-10|, x ∈ (-∞, ∞), the minimum value of f(x) is ____.
+  0.494 ind26-mc-39: If x is a real number such that max(min(x, 2 - x), x - 4, 2x - 8) = π - 3, then the number of possible values of x is
+
+alg-draft-mod-01: How many integers x in the closed interval [−10, 10] satisfy (x − 2)(x + 1)² / ((x − 5)(x + 3)) > 0?
+  0.553 mmx-fun-m1-q12: The function f(x) = x² on the interval (−∞, ∞) is:
+  0.468 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.468 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+ineq-wave-02: Positive real numbers a, b and c satisfy a + 2b + 3c = 12. What is the greatest possible value of abc?
+  0.465 ind26-mc-32: If a, b and c are three prime numbers such that abc = 23(a + b + c), then the maximum possible value of a + b - c is
+  0.456 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.456 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+ineq-wave-09: What is the complete solution set of 2|x² − 5x + 6| ≤ |x − 2|?
+  0.853 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+  0.680 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.680 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+
+depth-ineq-01: Positive real numbers a, b and c satisfy a + b + c = 12 and ab + bc + ca = 44. What is the greatest possible value of a?
+  0.548 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.548 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.434 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+ineq-wave-13: Positive real numbers x and y satisfy x + y = 6. Which statement is correct about |x − y| + xy?
+  0.545 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.545 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.431 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+ineq-wave-01: Positive real numbers x and y satisfy xy = 16 and x + y ≤ 10. What is the greatest possible value of 2x + y?
+  0.548 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.548 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.434 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+ineq-wave-16: What is the total length of the real solution set of 1/(x − 2) + 1/(x + 2) > 1?
+  0.796 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+  0.635 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.635 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+
+ineq-wave-06: How many integers x attain the minimum value of |x − 2| + 2|x − 5| + 3|x − 9|?
+  0.587 mmx-fun-m1-q02: If f(x) = x² − 4x + 7, what is the minimum value of f?
+  0.488 ind22-sa-06: Given that f(x) = |x| + 2|x-1| + |x-2| + |x-4| + |x-6| + 2|x-10|, x ∈ (-∞, ∞), the minimum value of f(x) is ____.
+  0.455 ind20-sa-05: The minimum value of f(x) = |3 - x| + |2 + x| + |5 - x| is equal to ____.
+
+ineq-wave-15: Real numbers a, b and c lie in the closed interval [2, 6] and satisfy a + b + c = 12. What is the greatest possible value of a² + b² + c²?
+  0.411 mmx-fun-m1-q12: The function f(x) = x² on the interval (−∞, ∞) is:
+  0.347 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.347 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+ineq-wave-03: How many integers x from −10 through 10 satisfy (|x − 2| − 3)/(|x + 1| − 2) ≥ 0?
+  0.739 sec-qa-m11-q07: How many integers x from −8 through 3, inclusive, satisfy (x − 1)/(x + 2) ≥ 1/2?
+  0.715 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.715 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+next-ineq-01: Positive integers x and y satisfy x² + xy + y² = 91. What is the largest possible value of x + y?
+  0.585 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.585 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.522 ind19-mc-27: If x ∈ (a, b) satisfies the inequality (x - 3)/(x² + 3x + 2) ≥ 1, then the largest possible value of b - a is
+
+ineq-wave-08: Positive real numbers x, y and z satisfy x + y + z = 12 and x ≥ 6. What is the minimum possible value of 1/x + 1/y + 1/z?
+  0.717 ind25-sa-13: If m and n are two positive integers such that 7m + 11n = 200, then the minimum possible value of m + n is ____.
+  0.628 mmx-fun-m1-q02: If f(x) = x² − 4x + 7, what is the minimum value of f?
+  0.559 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+
+ineq-wave-14: What is the full solution set of |x − 3| + 2|x − 2| < |x − 1| + |x − 5|?
+  0.786 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+  0.627 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.627 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+
+ineq-wave-05: How many integers x in [−5, 12] satisfy log₂|x − 1| ≥ log₄(x + 3) + 1?
+  0.734 ind21-mc-12: Suppose that log₂[log₃(log₄ a)] = log₃[log₄(log₂ b)] = log₄[log₂(log₃ c)] = 0, then the value of a + b + c is
+  0.604 mmx-fun-m1-s02: What is log₂ 64?
+  0.432 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+
+ineq-wave-17: For −4 ≤ x ≤ 4, consider |x − ⌊x⌋ − 1/2| ≤ 1/4. What is the total length of the solution set?
+  0.653 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+  0.520 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.520 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+
+ineq-wave-12: Positive real numbers x and y satisfy x + y = 1 and x ≥ 2y. What is the minimum value of x³ + y³?
+  0.747 mmx-fun-m1-q02: If f(x) = x² − 4x + 7, what is the minimum value of f?
+  0.664 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.664 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+ineq-wave-10: How many integers x from −10 through 10 satisfy (x² − 1)/(x² − 4) ≤ (x − 1)/(x − 2)?
+  0.739 sec-qa-m11-q07: How many integers x from −8 through 3, inclusive, satisfy (x − 1)/(x + 2) ≥ 1/2?
+  0.715 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.715 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+ineq-wave-18: Positive real numbers x and y satisfy x² + 4y² = 20. What is the maximum possible value of x + y?
+  0.611 ind23-sa-09: Let a, b, c, d be positive integers such that a + b + c + d = 2023. If a : b = 2 : 5 and c : d = 5 : 2, then the maximum possible value of a + c is ____.
+  0.565 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.565 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+ineq-wave-04: How many integers x satisfy √(x + 2) > |x − 1|?
+  1.000 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  1.000 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.791 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+ineq-cand-01: How many integers x in [−10, 20] satisfy |x − 2| + |x − 6| < |x − 10|?
+  1.000 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  1.000 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.791 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+ineq-cand-03: How many integers x in [−5, 10] satisfy |x + 1| < 2|x − 2|?
+  1.000 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  1.000 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.791 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+depth-ineq-02: For each positive integer k, let N(k) be the number of integers x satisfying both |x − 1| + |x − 5| ≤ k and x² − 6x + 5 ≥ 0. Find the sum of all k for which N(k) = 4.
+  0.443 ind23-mc-27: Let [x] denote the greatest integer not exceeding x and {x} = x - [x]. If n is a natural number, then the sum of all values of x satisfying the equation 2[x] = x + n{x} is
+  0.406 ind23-mc-21: The set of all real values of x satisfying the inequality x²(x + 1)(x - 1)(2x + 1)³ > 0 is
+  0.397 ind21-mc-13: Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?
+
+ineq-wave-19: For how many integers k from 0 through 12 do exactly three integers x in [−2, 6] satisfy |x − k| < |2x − 3|?
+  0.650 sec-qa-m11-q07: How many integers x from −8 through 3, inclusive, satisfy (x − 1)/(x + 2) ≥ 1/2?
+  0.628 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.628 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+ineq-cand-04: For how many integers k is x² − 2kx + 2k + 8 strictly positive for every real x?
+  0.478 nsx-pri-m1-q01: How many primes lie strictly between 100 and 130?
+  0.393 sa-p9-q06: The function f is defined by f(x) = (x + 3)/(x - 2) for every real x except x = 2, and f(f(x)) means the value of f at the number f(x). For how many integers x strictly between -20 and 40 is f(f(x)) defined and an integer, counting each such integer x once?
+  0.333 mmx-prob-m1-q18: A die is rolled twice. What is the probability that the second roll is strictly greater than the first?
