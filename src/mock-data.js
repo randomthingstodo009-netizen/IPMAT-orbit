@@ -46,6 +46,11 @@ window.ORBIT_MOCK_DATA = {
       "id": "kozhikode",
       "label": "IIM Kozhikode BMS Aptitude Test Format",
       "url": "https://iimk.ac.in/academic-programmes/BMS/bms-aptitude-test-format"
+    },
+    {
+      "id": "cat-format",
+      "label": "CAT official website (confirm current notifications and test rules)",
+      "url": "https://iimcat.ac.in/"
     }
   ],
   "patterns": {
@@ -344,6 +349,55 @@ window.ORBIT_MOCK_DATA = {
         "15 short answers · 60 marks · 45 minutes.",
         "+4 correct, no negative marking — the same scoring as the real SA block.",
         "Answers are positive integers entered on the exam keypad."
+      ]
+    },
+    "cat": {
+      "key": "cat",
+      "label": "CAT recent-pattern model · original practice",
+      "durationMin": 120,
+      "correct": 3,
+      "negative": 1,
+      "negativeSA": 0,
+      "locked": true,
+      "sections": [
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 24,
+          "durationMin": 40,
+          "typedNoPenalty": true
+        },
+        {
+          "key": "dilr",
+          "short": "DILR",
+          "label": "Data Interpretation & Logical Reasoning",
+          "qtype": "mixed",
+          "count": 22,
+          "durationMin": 40,
+          "typedNoPenalty": true
+        },
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mixed",
+          "count": 22,
+          "durationMin": 40,
+          "typedNoPenalty": true
+        }
+      ],
+      "notes": [
+        "Recent-pattern practice model: 68 questions in 120 minutes, with three locked 40-minute sections.",
+        "+3 for a correct answer; −1 for a wrong MCQ; no penalty for a wrong TITA answer.",
+        "The paper is entirely original practice. It is not an official CAT paper, a previous-year paper, or a prediction of a future slot."
+      ],
+      "routes": [
+        "CAT practice"
+      ],
+      "sourceIds": [
+        "cat-format"
       ]
     }
   },
@@ -138863,6 +138917,1228 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 28° is 62°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
       "qtype": "sa",
       "answerText": "62"
+    },
+    "cat-mock01-varc-01": {
+      "id": "cat-mock01-varc-01",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The passage is primarily concerned with the claim that",
+      "explanation": "The author accepts that footfall is useful for some aims but argues that it is not a universal proxy and can distort activity when made a target.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options":       [
+        "an indicator is useful only when interpreted in relation to the purpose it is meant to serve.",
+        "measures should be abandoned whenever they influence behaviour.",
+        "library events are less valuable than quiet study.",
+        "repeat use is the only reliable measure of public value."
+      ],
+      "answer": 0,
+      "passage": "A city library may report that a redesign succeeded because daily visits rose. The number is useful, but it does not settle what the redesign was for. A quiet room that lets a student work for three hours can produce one entry in the count; a noisy event can produce hundreds. If the aim is access, counting visits may be informative. If the aim is sustained study, the same count is a poor proxy.\n\nThe problem is not that measurement is futile. It is that a measure can become a target. Once a branch is judged by footfall, staff have reason to schedule activities that bring people through the door, even if those activities crowd out the quieter use that some residents need. The resulting figures are not fabricated; they are partly produced by the incentives attached to them.\n\nA better evaluation would combine several kinds of evidence: visits, repeat use, access by neighbourhood, and whether users can find a place suited to their purpose. No single indicator can represent every public value. The practical task is to keep the indicator answerable to the purpose, rather than allowing the indicator to replace it.\n\nThat also means asking whose activity the count can see. A student who uses a branch for reliable internet access may remain for hours without borrowing a book; someone who finds every seat occupied may leave without appearing in the total at all. A single entry can therefore flatten distinct experiences of access into the same event, while some failures of access generate no entry. Managers cannot solve this by discovering a universally correct number, because quiet study, public events and digital access are not interchangeable outcomes. They can, however, state which purpose an indicator informs and what it leaves out. A group of measures is useful not because it removes judgement, but because it makes the choices behind judgement easier to inspect."
+    },
+    "cat-mock01-varc-02": {
+      "id": "cat-mock01-varc-02",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Why might a long study visit count as only one entry in the library’s daily figures?",
+      "explanation": "The entry system records a visit, not its duration; a prolonged study session therefore contributes only one to the footfall total.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "The library records only the first visit by each resident in a month.",
+        "A long visit is excluded from the count once the user enters a quiet room.",
+        "The measure counts entries rather than the duration or purpose of each visit.",
+        "The author assumes that study visits do not require library access."
+      ],
+      "answer": 2,
+      "passage": "A city library may report that a redesign succeeded because daily visits rose. The number is useful, but it does not settle what the redesign was for. A quiet room that lets a student work for three hours can produce one entry in the count; a noisy event can produce hundreds. If the aim is access, counting visits may be informative. If the aim is sustained study, the same count is a poor proxy.\n\nThe problem is not that measurement is futile. It is that a measure can become a target. Once a branch is judged by footfall, staff have reason to schedule activities that bring people through the door, even if those activities crowd out the quieter use that some residents need. The resulting figures are not fabricated; they are partly produced by the incentives attached to them.\n\nA better evaluation would combine several kinds of evidence: visits, repeat use, access by neighbourhood, and whether users can find a place suited to their purpose. No single indicator can represent every public value. The practical task is to keep the indicator answerable to the purpose, rather than allowing the indicator to replace it.\n\nThat also means asking whose activity the count can see. A student who uses a branch for reliable internet access may remain for hours without borrowing a book; someone who finds every seat occupied may leave without appearing in the total at all. A single entry can therefore flatten distinct experiences of access into the same event, while some failures of access generate no entry. Managers cannot solve this by discovering a universally correct number, because quiet study, public events and digital access are not interchangeable outcomes. They can, however, state which purpose an indicator informs and what it leaves out. A group of measures is useful not because it removes judgement, but because it makes the choices behind judgement easier to inspect."
+    },
+    "cat-mock01-varc-03": {
+      "id": "cat-mock01-varc-03",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The passage suggests that figures produced under an incentive are",
+      "explanation": "The figures can be factually correct while reflecting activity shaped by the incentive; the author distinguishes this from fabrication.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options":       [
+        "accurate records that may nevertheless reflect the behaviour encouraged by the target.",
+        "necessarily falsified by the staff who report them.",
+        "useless unless every visitor is interviewed.",
+        "proof that the stated public aim has been achieved."
+      ],
+      "answer": 0,
+      "passage": "A city library may report that a redesign succeeded because daily visits rose. The number is useful, but it does not settle what the redesign was for. A quiet room that lets a student work for three hours can produce one entry in the count; a noisy event can produce hundreds. If the aim is access, counting visits may be informative. If the aim is sustained study, the same count is a poor proxy.\n\nThe problem is not that measurement is futile. It is that a measure can become a target. Once a branch is judged by footfall, staff have reason to schedule activities that bring people through the door, even if those activities crowd out the quieter use that some residents need. The resulting figures are not fabricated; they are partly produced by the incentives attached to them.\n\nA better evaluation would combine several kinds of evidence: visits, repeat use, access by neighbourhood, and whether users can find a place suited to their purpose. No single indicator can represent every public value. The practical task is to keep the indicator answerable to the purpose, rather than allowing the indicator to replace it.\n\nThat also means asking whose activity the count can see. A student who uses a branch for reliable internet access may remain for hours without borrowing a book; someone who finds every seat occupied may leave without appearing in the total at all. A single entry can therefore flatten distinct experiences of access into the same event, while some failures of access generate no entry. Managers cannot solve this by discovering a universally correct number, because quiet study, public events and digital access are not interchangeable outcomes. They can, however, state which purpose an indicator informs and what it leaves out. A group of measures is useful not because it removes judgement, but because it makes the choices behind judgement easier to inspect."
+    },
+    "cat-mock01-varc-04": {
+      "id": "cat-mock01-varc-04",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which evaluation plan best follows the author’s recommendation?",
+      "explanation": "A mix of evidence tied to several stated purposes is recommended; a single target would repeat the problem identified in the passage.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "Rank branches solely by the number of event attendees.",
+        "Replace all numerical measures with staff impressions.",
+        "Use several indicators and explain which public purpose each one is intended to illuminate.",
+        "Reward the branch with the highest number of entries, regardless of its services."
+      ],
+      "answer": 2,
+      "passage": "A city library may report that a redesign succeeded because daily visits rose. The number is useful, but it does not settle what the redesign was for. A quiet room that lets a student work for three hours can produce one entry in the count; a noisy event can produce hundreds. If the aim is access, counting visits may be informative. If the aim is sustained study, the same count is a poor proxy.\n\nThe problem is not that measurement is futile. It is that a measure can become a target. Once a branch is judged by footfall, staff have reason to schedule activities that bring people through the door, even if those activities crowd out the quieter use that some residents need. The resulting figures are not fabricated; they are partly produced by the incentives attached to them.\n\nA better evaluation would combine several kinds of evidence: visits, repeat use, access by neighbourhood, and whether users can find a place suited to their purpose. No single indicator can represent every public value. The practical task is to keep the indicator answerable to the purpose, rather than allowing the indicator to replace it.\n\nThat also means asking whose activity the count can see. A student who uses a branch for reliable internet access may remain for hours without borrowing a book; someone who finds every seat occupied may leave without appearing in the total at all. A single entry can therefore flatten distinct experiences of access into the same event, while some failures of access generate no entry. Managers cannot solve this by discovering a universally correct number, because quiet study, public events and digital access are not interchangeable outcomes. They can, however, state which purpose an indicator informs and what it leaves out. A group of measures is useful not because it removes judgement, but because it makes the choices behind judgement easier to inspect."
+    },
+    "cat-mock01-varc-05": {
+      "id": "cat-mock01-varc-05",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The author’s position on restoration is best described as",
+      "explanation": "The passage rejects both invisible imitation and conspicuous display as universal answers, preferring legible, documented and preferably reversible intervention.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "every new repair should be indistinguishable from the original.",
+        "all modern materials should remain visibly separate from old structures.",
+        "interventions should balance visual coherence with evidence that lets later observers identify and assess them.",
+        "restoration should stop whenever records are incomplete."
+      ],
+      "answer": 2,
+      "passage": "When an old building is repaired, the visible result can suggest that the past has been made whole. Yet restoration is not a return to an untouched original. Materials have aged, records are incomplete, and later repairs may themselves have become part of the building’s history. A restorer must decide which moment to make legible, and that decision is interpretive even when it is guided by evidence.\n\nOne response is to make every new intervention look old. This can produce visual harmony, but it also makes it difficult for a future conservator to tell which material is original and which was added last year. Another response is to make every repair conspicuously modern. That protects the record of intervention, though it can make the building read as a collection of repairs rather than as a place with a continuous life.\n\nThe more defensible approach is often neither invisibility nor spectacle. A repair can respect the building’s visual coherence while remaining identifiable on close inspection and documented for later workers. Reversibility matters too: where possible, a future conservator should be able to remove the new work without damaging what it covers. The goal is not to eliminate judgement, but to leave enough evidence for others to examine it.\n\nThis is why a record of materials and methods belongs beside the finished surface. A repair may be sound in the present and still create a problem if it traps moisture, hides a crack or prevents access to an older joint. Such consequences may not be visible on opening day; they become apparent only after seasons of use. A conservator who records the reason for choosing one treatment over another gives a later worker something more useful than a photograph of the result: a basis for deciding whether the treatment still makes sense. The record does not guarantee that the choice was right. It allows the choice to remain revisable without making every new repair an act of guesswork."
+    },
+    "cat-mock01-varc-06": {
+      "id": "cat-mock01-varc-06",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "What is the chief risk of making every intervention look old?",
+      "explanation": "Visual imitation can obscure which material is original and which was newly introduced, weakening the historical record.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options":       [
+        "It can conceal the distinction between historic fabric and recent repair.",
+        "It prevents the building from being used by visitors.",
+        "It makes future repairs necessarily irreversible.",
+        "It requires restorers to ignore all documentary evidence."
+      ],
+      "answer": 0,
+      "passage": "When an old building is repaired, the visible result can suggest that the past has been made whole. Yet restoration is not a return to an untouched original. Materials have aged, records are incomplete, and later repairs may themselves have become part of the building’s history. A restorer must decide which moment to make legible, and that decision is interpretive even when it is guided by evidence.\n\nOne response is to make every new intervention look old. This can produce visual harmony, but it also makes it difficult for a future conservator to tell which material is original and which was added last year. Another response is to make every repair conspicuously modern. That protects the record of intervention, though it can make the building read as a collection of repairs rather than as a place with a continuous life.\n\nThe more defensible approach is often neither invisibility nor spectacle. A repair can respect the building’s visual coherence while remaining identifiable on close inspection and documented for later workers. Reversibility matters too: where possible, a future conservator should be able to remove the new work without damaging what it covers. The goal is not to eliminate judgement, but to leave enough evidence for others to examine it.\n\nThis is why a record of materials and methods belongs beside the finished surface. A repair may be sound in the present and still create a problem if it traps moisture, hides a crack or prevents access to an older joint. Such consequences may not be visible on opening day; they become apparent only after seasons of use. A conservator who records the reason for choosing one treatment over another gives a later worker something more useful than a photograph of the result: a basis for deciding whether the treatment still makes sense. The record does not guarantee that the choice was right. It allows the choice to remain revisable without making every new repair an act of guesswork."
+    },
+    "cat-mock01-varc-07": {
+      "id": "cat-mock01-varc-07",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Why does the author mention reversibility?",
+      "explanation": "Reversibility preserves future options and reduces the risk that a present intervention will damage the material it covers.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options":       [
+        "To show that a future worker should be able to remove new work without harming older material.",
+        "To argue that every repair should be temporary.",
+        "To claim that original materials can always be recovered.",
+        "To distinguish visual harmony from structural safety."
+      ],
+      "answer": 0,
+      "passage": "When an old building is repaired, the visible result can suggest that the past has been made whole. Yet restoration is not a return to an untouched original. Materials have aged, records are incomplete, and later repairs may themselves have become part of the building’s history. A restorer must decide which moment to make legible, and that decision is interpretive even when it is guided by evidence.\n\nOne response is to make every new intervention look old. This can produce visual harmony, but it also makes it difficult for a future conservator to tell which material is original and which was added last year. Another response is to make every repair conspicuously modern. That protects the record of intervention, though it can make the building read as a collection of repairs rather than as a place with a continuous life.\n\nThe more defensible approach is often neither invisibility nor spectacle. A repair can respect the building’s visual coherence while remaining identifiable on close inspection and documented for later workers. Reversibility matters too: where possible, a future conservator should be able to remove the new work without damaging what it covers. The goal is not to eliminate judgement, but to leave enough evidence for others to examine it.\n\nThis is why a record of materials and methods belongs beside the finished surface. A repair may be sound in the present and still create a problem if it traps moisture, hides a crack or prevents access to an older joint. Such consequences may not be visible on opening day; they become apparent only after seasons of use. A conservator who records the reason for choosing one treatment over another gives a later worker something more useful than a photograph of the result: a basis for deciding whether the treatment still makes sense. The record does not guarantee that the choice was right. It allows the choice to remain revisable without making every new repair an act of guesswork."
+    },
+    "cat-mock01-varc-08": {
+      "id": "cat-mock01-varc-08",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which assumption underlies the final sentence?",
+      "explanation": "The author assumes that future conservators benefit when present interventions leave evidence and records that permit scrutiny.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "Later conservators will agree with every present decision.",
+        "A building has only one historically meaningful moment.",
+        "Preserving evidence of judgement is more realistic than pretending judgement can be avoided.",
+        "Documentation can replace the need for physical conservation."
+      ],
+      "answer": 2,
+      "passage": "When an old building is repaired, the visible result can suggest that the past has been made whole. Yet restoration is not a return to an untouched original. Materials have aged, records are incomplete, and later repairs may themselves have become part of the building’s history. A restorer must decide which moment to make legible, and that decision is interpretive even when it is guided by evidence.\n\nOne response is to make every new intervention look old. This can produce visual harmony, but it also makes it difficult for a future conservator to tell which material is original and which was added last year. Another response is to make every repair conspicuously modern. That protects the record of intervention, though it can make the building read as a collection of repairs rather than as a place with a continuous life.\n\nThe more defensible approach is often neither invisibility nor spectacle. A repair can respect the building’s visual coherence while remaining identifiable on close inspection and documented for later workers. Reversibility matters too: where possible, a future conservator should be able to remove the new work without damaging what it covers. The goal is not to eliminate judgement, but to leave enough evidence for others to examine it.\n\nThis is why a record of materials and methods belongs beside the finished surface. A repair may be sound in the present and still create a problem if it traps moisture, hides a crack or prevents access to an older joint. Such consequences may not be visible on opening day; they become apparent only after seasons of use. A conservator who records the reason for choosing one treatment over another gives a later worker something more useful than a photograph of the result: a basis for deciding whether the treatment still makes sense. The record does not guarantee that the choice was right. It allows the choice to remain revisable without making every new repair an act of guesswork."
+    },
+    "cat-mock01-varc-09": {
+      "id": "cat-mock01-varc-09",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The central point of the passage is that a model-based map",
+      "explanation": "The author values interpolation but argues for making uncertainty visible and using discrepancies to improve measurement.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options":       [
+        "should display estimates and their limits so users can interpret and test it.",
+        "is unreliable because it includes estimates between sensors.",
+        "becomes accurate once every block is assigned a colour.",
+        "should replace residents’ reports with sensor readings."
+      ],
+      "answer": 0,
+      "passage": "A map of city temperatures can look authoritative because it covers every block in a smooth gradient. But the measurements beneath it may come from a handful of sensors, each placed at a particular height and near a particular surface. The blank spaces between sensors are filled by an interpolation rule. The map therefore combines observations with a model of how temperature is expected to vary between them.\n\nThis does not make the map deceptive. Interpolation is often necessary: a city cannot place a sensor on every rooftop, pavement and courtyard. The trouble begins when the smoothness of the display is mistaken for equal certainty everywhere. A shaded lane and a sunlit plaza may be close on the map but differ in ways the sensor network cannot resolve.\n\nThe map is most useful when it shows both the estimated pattern and the limits of the estimate. Those limits can guide the next measurement. If residents report repeated heat in a location the map renders cool, the discrepancy is not merely an annoyance to be smoothed away; it may identify where the network should be changed. A model earns trust not by hiding its gaps but by making them available for testing.\n\nThis distinction matters when maps guide public spending. If a department uses the coloured surface to choose where to plant trees, a location rendered cool may receive less attention even though it has no sensor nearby. The display then influences decisions in precisely the places where its evidence is thinnest. Showing sensor locations, uncertainty ranges or areas of extrapolation would not make the map less useful; it would tell a reader when to treat a pattern as a hypothesis rather than a direct observation. The next measurement can be placed where it is most likely to change a decision. In that sense, uncertainty is not merely a warning printed beside the result. It is information about what the city should learn next."
+    },
+    "cat-mock01-varc-10": {
+      "id": "cat-mock01-varc-10",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The smooth gradient can mislead viewers because they may infer that",
+      "explanation": "Visual continuity can be mistaken for uniform evidentiary support even though sensor coverage is uneven.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "the city has measured every surface directly.",
+        "the interpolation rule was selected by residents.",
+        "all locations are equally certain despite uneven measurements.",
+        "temperature cannot vary within a block."
+      ],
+      "answer": 2,
+      "passage": "A map of city temperatures can look authoritative because it covers every block in a smooth gradient. But the measurements beneath it may come from a handful of sensors, each placed at a particular height and near a particular surface. The blank spaces between sensors are filled by an interpolation rule. The map therefore combines observations with a model of how temperature is expected to vary between them.\n\nThis does not make the map deceptive. Interpolation is often necessary: a city cannot place a sensor on every rooftop, pavement and courtyard. The trouble begins when the smoothness of the display is mistaken for equal certainty everywhere. A shaded lane and a sunlit plaza may be close on the map but differ in ways the sensor network cannot resolve.\n\nThe map is most useful when it shows both the estimated pattern and the limits of the estimate. Those limits can guide the next measurement. If residents report repeated heat in a location the map renders cool, the discrepancy is not merely an annoyance to be smoothed away; it may identify where the network should be changed. A model earns trust not by hiding its gaps but by making them available for testing.\n\nThis distinction matters when maps guide public spending. If a department uses the coloured surface to choose where to plant trees, a location rendered cool may receive less attention even though it has no sensor nearby. The display then influences decisions in precisely the places where its evidence is thinnest. Showing sensor locations, uncertainty ranges or areas of extrapolation would not make the map less useful; it would tell a reader when to treat a pattern as a hypothesis rather than a direct observation. The next measurement can be placed where it is most likely to change a decision. In that sense, uncertainty is not merely a warning printed beside the result. It is information about what the city should learn next."
+    },
+    "cat-mock01-varc-11": {
+      "id": "cat-mock01-varc-11",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A resident report that conflicts with the map should, according to the author,",
+      "explanation": "A discrepancy can reveal where the sensor network or model should be tested and adjusted.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options":       [
+        "be discarded because local perception is subjective.",
+        "force the whole map to be rejected immediately.",
+        "be averaged into the nearest sensor reading without review.",
+        "be used as a reason to investigate a gap in the measurement network."
+      ],
+      "answer": 3,
+      "passage": "A map of city temperatures can look authoritative because it covers every block in a smooth gradient. But the measurements beneath it may come from a handful of sensors, each placed at a particular height and near a particular surface. The blank spaces between sensors are filled by an interpolation rule. The map therefore combines observations with a model of how temperature is expected to vary between them.\n\nThis does not make the map deceptive. Interpolation is often necessary: a city cannot place a sensor on every rooftop, pavement and courtyard. The trouble begins when the smoothness of the display is mistaken for equal certainty everywhere. A shaded lane and a sunlit plaza may be close on the map but differ in ways the sensor network cannot resolve.\n\nThe map is most useful when it shows both the estimated pattern and the limits of the estimate. Those limits can guide the next measurement. If residents report repeated heat in a location the map renders cool, the discrepancy is not merely an annoyance to be smoothed away; it may identify where the network should be changed. A model earns trust not by hiding its gaps but by making them available for testing.\n\nThis distinction matters when maps guide public spending. If a department uses the coloured surface to choose where to plant trees, a location rendered cool may receive less attention even though it has no sensor nearby. The display then influences decisions in precisely the places where its evidence is thinnest. Showing sensor locations, uncertainty ranges or areas of extrapolation would not make the map less useful; it would tell a reader when to treat a pattern as a hypothesis rather than a direct observation. The next measurement can be placed where it is most likely to change a decision. In that sense, uncertainty is not merely a warning printed beside the result. It is information about what the city should learn next."
+    },
+    "cat-mock01-varc-12": {
+      "id": "cat-mock01-varc-12",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which is most consistent with the author’s view of trust in models?",
+      "explanation": "Trust grows when limits are disclosed and exposed to testing, not when gaps are concealed.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options":       [
+        "A model is trustworthy when it never shows uncertainty.",
+        "Only direct observation can produce any useful knowledge.",
+        "The most detailed display is necessarily the most accurate.",
+        "A model can be useful while remaining open to revision."
+      ],
+      "answer": 3,
+      "passage": "A map of city temperatures can look authoritative because it covers every block in a smooth gradient. But the measurements beneath it may come from a handful of sensors, each placed at a particular height and near a particular surface. The blank spaces between sensors are filled by an interpolation rule. The map therefore combines observations with a model of how temperature is expected to vary between them.\n\nThis does not make the map deceptive. Interpolation is often necessary: a city cannot place a sensor on every rooftop, pavement and courtyard. The trouble begins when the smoothness of the display is mistaken for equal certainty everywhere. A shaded lane and a sunlit plaza may be close on the map but differ in ways the sensor network cannot resolve.\n\nThe map is most useful when it shows both the estimated pattern and the limits of the estimate. Those limits can guide the next measurement. If residents report repeated heat in a location the map renders cool, the discrepancy is not merely an annoyance to be smoothed away; it may identify where the network should be changed. A model earns trust not by hiding its gaps but by making them available for testing.\n\nThis distinction matters when maps guide public spending. If a department uses the coloured surface to choose where to plant trees, a location rendered cool may receive less attention even though it has no sensor nearby. The display then influences decisions in precisely the places where its evidence is thinnest. Showing sensor locations, uncertainty ranges or areas of extrapolation would not make the map less useful; it would tell a reader when to treat a pattern as a hypothesis rather than a direct observation. The next measurement can be placed where it is most likely to change a decision. In that sense, uncertainty is not merely a warning printed beside the result. It is information about what the city should learn next."
+    },
+    "cat-mock01-varc-13": {
+      "id": "cat-mock01-varc-13",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The author argues that scientific consensus is valuable chiefly because",
+      "explanation": "Agreement matters when produced through open challenge, checking and testing, not simply through a head count.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "a majority is always more accurate than a minority.",
+        "it results from methods that expose claims to criticism and evidence.",
+        "it prevents later theories from changing.",
+        "it gives the public a single answer in every situation."
+      ],
+      "answer": 1,
+      "passage": "A scientific consensus is sometimes described as though it were a vote: a large majority of researchers believes a proposition, and the count settles the matter. But consensus is not valuable merely because many people agree. It matters when agreement arises from methods that allow claims to be challenged, evidence to be checked, and explanations to survive attempts at failure.\n\nThat process does not make scientific conclusions permanent. New instruments can expose a pattern that earlier measurements could not detect; a theory that worked within one range may fail outside it. Revisability is therefore not the opposite of reliability. A conclusion can be dependable for the questions it has been tested against while remaining provisional beyond them.\n\nThe public often asks science for a single answer, especially when decisions are urgent. Researchers can sometimes provide one. At other times, the most responsible answer is a range, with an account of what is known, what remains uncertain, and what observation would change the conclusion. This is not an evasion. It is a way of making the boundary between evidence and inference visible enough for others to reason with.\n\nThere is still a communication problem. A range can be quoted as though its midpoint were a hidden prediction, and a caveat can be dropped when a finding moves from a technical report to a headline. Researchers cannot control every later use, but they can say what the range depends on and identify which observations would narrow or shift it. Decision-makers, in turn, must distinguish uncertainty about the size of an effect from uncertainty about whether the effect exists at all. Treating both as the same kind of doubt can make a strong but imprecise finding sound as weak as no evidence. Clear limits do not settle a policy choice; they make the evidence relevant to that choice more honestly."
+    },
+    "cat-mock01-varc-14": {
+      "id": "cat-mock01-varc-14",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "In the passage, revisability is compatible with reliability because",
+      "explanation": "A conclusion may be dependable within the tested range while remaining provisional beyond that range.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "scientific conclusions are never used in decisions.",
+        "a conclusion may be reliable for tested questions without being universal or permanent.",
+        "new instruments usually confirm old theories exactly.",
+        "reliable claims do not need to be tested."
+      ],
+      "answer": 1,
+      "passage": "A scientific consensus is sometimes described as though it were a vote: a large majority of researchers believes a proposition, and the count settles the matter. But consensus is not valuable merely because many people agree. It matters when agreement arises from methods that allow claims to be challenged, evidence to be checked, and explanations to survive attempts at failure.\n\nThat process does not make scientific conclusions permanent. New instruments can expose a pattern that earlier measurements could not detect; a theory that worked within one range may fail outside it. Revisability is therefore not the opposite of reliability. A conclusion can be dependable for the questions it has been tested against while remaining provisional beyond them.\n\nThe public often asks science for a single answer, especially when decisions are urgent. Researchers can sometimes provide one. At other times, the most responsible answer is a range, with an account of what is known, what remains uncertain, and what observation would change the conclusion. This is not an evasion. It is a way of making the boundary between evidence and inference visible enough for others to reason with.\n\nThere is still a communication problem. A range can be quoted as though its midpoint were a hidden prediction, and a caveat can be dropped when a finding moves from a technical report to a headline. Researchers cannot control every later use, but they can say what the range depends on and identify which observations would narrow or shift it. Decision-makers, in turn, must distinguish uncertainty about the size of an effect from uncertainty about whether the effect exists at all. Treating both as the same kind of doubt can make a strong but imprecise finding sound as weak as no evidence. Clear limits do not settle a policy choice; they make the evidence relevant to that choice more honestly."
+    },
+    "cat-mock01-varc-15": {
+      "id": "cat-mock01-varc-15",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Why might a range be more responsible than one answer?",
+      "explanation": "A range can communicate what is established and where uncertainty remains, while identifying what evidence could change the conclusion.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "It avoids making any claim that could be challenged.",
+        "It distinguishes established knowledge from uncertainty and inference.",
+        "It ensures that no decision is made under pressure.",
+        "It transfers scientific responsibility to the public."
+      ],
+      "answer": 1,
+      "passage": "A scientific consensus is sometimes described as though it were a vote: a large majority of researchers believes a proposition, and the count settles the matter. But consensus is not valuable merely because many people agree. It matters when agreement arises from methods that allow claims to be challenged, evidence to be checked, and explanations to survive attempts at failure.\n\nThat process does not make scientific conclusions permanent. New instruments can expose a pattern that earlier measurements could not detect; a theory that worked within one range may fail outside it. Revisability is therefore not the opposite of reliability. A conclusion can be dependable for the questions it has been tested against while remaining provisional beyond them.\n\nThe public often asks science for a single answer, especially when decisions are urgent. Researchers can sometimes provide one. At other times, the most responsible answer is a range, with an account of what is known, what remains uncertain, and what observation would change the conclusion. This is not an evasion. It is a way of making the boundary between evidence and inference visible enough for others to reason with.\n\nThere is still a communication problem. A range can be quoted as though its midpoint were a hidden prediction, and a caveat can be dropped when a finding moves from a technical report to a headline. Researchers cannot control every later use, but they can say what the range depends on and identify which observations would narrow or shift it. Decision-makers, in turn, must distinguish uncertainty about the size of an effect from uncertainty about whether the effect exists at all. Treating both as the same kind of doubt can make a strong but imprecise finding sound as weak as no evidence. Clear limits do not settle a policy choice; they make the evidence relevant to that choice more honestly."
+    },
+    "cat-mock01-varc-16": {
+      "id": "cat-mock01-varc-16",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The passage treats an uncertainty statement as",
+      "explanation": "The author explicitly says that setting out uncertainty and possible revision is not evasion; it makes evidentiary boundaries usable.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options":       [
+        "an admission that research has failed.",
+        "a substitute for gathering further evidence.",
+        "a reason to disregard expert judgement.",
+        "a transparent account of the limits of current evidence."
+      ],
+      "answer": 3,
+      "passage": "A scientific consensus is sometimes described as though it were a vote: a large majority of researchers believes a proposition, and the count settles the matter. But consensus is not valuable merely because many people agree. It matters when agreement arises from methods that allow claims to be challenged, evidence to be checked, and explanations to survive attempts at failure.\n\nThat process does not make scientific conclusions permanent. New instruments can expose a pattern that earlier measurements could not detect; a theory that worked within one range may fail outside it. Revisability is therefore not the opposite of reliability. A conclusion can be dependable for the questions it has been tested against while remaining provisional beyond them.\n\nThe public often asks science for a single answer, especially when decisions are urgent. Researchers can sometimes provide one. At other times, the most responsible answer is a range, with an account of what is known, what remains uncertain, and what observation would change the conclusion. This is not an evasion. It is a way of making the boundary between evidence and inference visible enough for others to reason with.\n\nThere is still a communication problem. A range can be quoted as though its midpoint were a hidden prediction, and a caveat can be dropped when a finding moves from a technical report to a headline. Researchers cannot control every later use, but they can say what the range depends on and identify which observations would narrow or shift it. Decision-makers, in turn, must distinguish uncertainty about the size of an effect from uncertainty about whether the effect exists at all. Treating both as the same kind of doubt can make a strong but imprecise finding sound as weak as no evidence. Clear limits do not settle a policy choice; they make the evidence relevant to that choice more honestly."
+    },
+    "cat-mock01-varc-17": {
+      "id": "cat-mock01-varc-17",
+      "section": "VARC",
+      "topic": "Para Summary",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Choose the option that best summarises the paragraph. A city replaces diesel buses with electric ones and reports lower emissions at the tailpipe. The change clearly improves local air, but the climate benefit depends on how electricity is generated and how batteries are produced and retired. Comparing only what leaves the vehicle ignores these stages; comparing the full life cycle gives a fairer account without denying the value of cleaner streets.",
+      "explanation": "The paragraph distinguishes local tailpipe benefits from total climate impact and recommends life-cycle comparison rather than a narrow vehicle-only measure.",
+      "tags": [
+        "Para Summary"
+      ],
+      "options": [
+        "Electric buses have no environmental benefit because battery production creates emissions.",
+        "Electric buses can improve local air, while their overall climate advantage must be assessed across production, electricity and disposal.",
+        "Diesel buses should remain in use until every power station is renewable.",
+        "Tailpipe emissions are the only reliable way to compare public transport."
+      ],
+      "answer": 1
+    },
+    "cat-mock01-varc-18": {
+      "id": "cat-mock01-varc-18",
+      "section": "VARC",
+      "topic": "Para Summary",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Choose the option that best summarises the paragraph. A recommendation system learns from the choices people make, then presents similar choices more often. Its apparent popularity can therefore be partly self-confirming: items shown less often receive fewer opportunities to be chosen. The system is not simply reflecting preference; by deciding what is visible, it also helps form the evidence from which future preference is inferred.",
+      "explanation": "The system both responds to recorded choices and shapes later evidence by controlling visibility, creating a feedback loop.",
+      "tags": [
+        "Para Summary"
+      ],
+      "options": [
+        "Recommendations are accurate because users freely choose every item shown to them.",
+        "A system that learns from choices can influence future choices by controlling exposure, so its data are not a neutral record of preference.",
+        "Users should avoid all personalised services because they suppress choice.",
+        "The popularity of an item proves that the recommendation system has no effect."
+      ],
+      "answer": 1
+    },
+    "cat-mock01-varc-19": {
+      "id": "cat-mock01-varc-19",
+      "section": "VARC",
+      "topic": "Odd Sentence Out",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Four sentences discuss the same idea. Identify the sentence that does not fit the paragraph. (1) A good field notebook records not only a measurement but also the conditions under which it was taken. (2) Wind, instrument height and nearby surfaces can alter a reading. (3) A second observer should be able to understand what was done without relying on the first observer’s memory. (4) Many laboratories now store their equipment in cabinets with coded locks.",
+      "explanation": "Sentences 1–3 concern the information needed to interpret and reproduce field measurements. Sentence 4 is about equipment security and does not continue that line.",
+      "tags": [
+        "Odd Sentence Out"
+      ],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 3
+    },
+    "cat-mock01-varc-20": {
+      "id": "cat-mock01-varc-20",
+      "section": "VARC",
+      "topic": "Odd Sentence Out",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Four sentences discuss the same idea. Identify the sentence that does not fit the paragraph. (1) A queue is often treated as wasted time because no visible work is being done. (2) Yet the order of a queue can determine who receives a scarce service first. (3) Designers therefore study waiting patterns as part of how a service allocates access. (4) The earliest mechanical clocks were powered by falling weights.",
+      "explanation": "Sentences 1–3 form a coherent argument about queues and allocation. Sentence 4 changes topic to the history of clocks.",
+      "tags": [
+        "Odd Sentence Out"
+      ],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 3
+    },
+    "cat-mock01-varc-21": {
+      "id": "cat-mock01-varc-21",
+      "section": "VARC",
+      "topic": "Para Jumbles",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "Arrange the four sentences into a coherent paragraph and enter the four-digit sequence of sentence numbers. A. The resulting archive can look complete even when some voices were never captured. B. A platform’s search ranking decides which traces become visible. C. What appears to be a full record is therefore partly a history of selection. D. Those rules can change while the underlying posts remain the same.",
+      "explanation": "B introduces the ranking rules; D refers to those rules; A identifies the less visible consequence of their change; C draws the conclusion. The order is B-D-A-C, or 2413.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "answerText": "2413"
+    },
+    "cat-mock01-varc-22": {
+      "id": "cat-mock01-varc-22",
+      "section": "VARC",
+      "topic": "Para Jumbles",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "Arrange the four sentences into a coherent paragraph and enter the four-digit sequence of sentence numbers. A. Only then can a comparison separate real change from a change in coverage. B. A survey repeated each year may seem to provide a direct trend. C. But the population sampled can shift as new households enter the frame. D. Analysts therefore need to record who was eligible and who actually responded.",
+      "explanation": "B introduces the repeated survey; C qualifies the apparent trend; D gives the needed record; A concludes why that information matters. The order is B-C-D-A, or 2341.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "answerText": "2341"
+    },
+    "cat-mock01-varc-23": {
+      "id": "cat-mock01-varc-23",
+      "section": "VARC",
+      "topic": "Para Jumbles",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "Arrange the four sentences into a coherent paragraph and enter the four-digit sequence of sentence numbers. A. Its failures at the edges can reveal which assumptions carry the prediction. B. A scientific model is often praised for its predictive range. C. The boundary is not a defect to erase but evidence about the conditions under which the rule works. D. That praise is most useful when the assumptions are stated alongside it.",
+      "explanation": "B introduces the model’s range; D qualifies the praise; A turns attention to edge failures; C interprets the boundary. The order is B-D-A-C, or 2413.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "answerText": "2413"
+    },
+    "cat-mock01-varc-24": {
+      "id": "cat-mock01-varc-24",
+      "section": "VARC",
+      "topic": "Para Jumbles",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "Arrange the four sentences into a coherent paragraph and enter the four-digit sequence of sentence numbers. A. A pilot can establish whether a process is workable in one setting. B. It cannot, by itself, show that the process will work everywhere. C. That broader claim requires evidence about how the setting differs from others. D. The distinction matters because scaling is often treated as a larger version of the pilot.",
+      "explanation": "A states what a pilot establishes; B limits that inference; C specifies what the broader inference needs; D explains why the distinction matters. The order is A-B-C-D, or 1234.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "answerText": "1234"
+    },
+    "cat-mock01-dilr-01": {
+      "id": "cat-mock01-dilr-01",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which presentation must be in position 5?",
+      "explanation": "Because B is immediately before E and E is before C, C must occur after E. The four valid orders all end in C.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ],
+      "answer": 3,
+      "passage": "Five presentations A, B, C, D and E are placed in positions 1 through 5. The rules are: A is before C; B is immediately followed by E; D is neither first nor last; and E is before C."
+    },
+    "cat-mock01-dilr-02": {
+      "id": "cat-mock01-dilr-02",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "If D is in position 2, who is in position 3?",
+      "explanation": "With D in position 2, A cannot precede C if placed at 3 while C must be last; B-E must occupy positions 3-4, giving A-D-B-E-C.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options":       [
+        "B",
+        "A",
+        "E",
+        "C"
+      ],
+      "answer": 0,
+      "passage": "Five presentations A, B, C, D and E are placed in positions 1 through 5. The rules are: A is before C; B is immediately followed by E; D is neither first nor last; and E is before C."
+    },
+    "cat-mock01-dilr-03": {
+      "id": "cat-mock01-dilr-03",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which presentation could be in position 1?",
+      "explanation": "A occurs first in ABEDC and ADBEC; B occurs first in BEADC and BEDAC. Of the listed choices, only A can be first.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options":       [
+        "A",
+        "D",
+        "C",
+        "E"
+      ],
+      "answer": 0,
+      "passage": "Five presentations A, B, C, D and E are placed in positions 1 through 5. The rules are: A is before C; B is immediately followed by E; D is neither first nor last; and E is before C."
+    },
+    "cat-mock01-dilr-04": {
+      "id": "cat-mock01-dilr-04",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "If A is in position 1 and E is in position 4, what must be in position 5?",
+      "explanation": "With E fourth, B must be third; A is first, and D cannot be first or last, so D is second and C must be fifth.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ],
+      "answer": 3,
+      "passage": "Five presentations A, B, C, D and E are placed in positions 1 through 5. The rules are: A is before C; B is immediately followed by E; D is neither first nor last; and E is before C."
+    },
+    "cat-mock01-dilr-05": {
+      "id": "cat-mock01-dilr-05",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "How many complete orders satisfy all four rules?",
+      "explanation": "The valid orders are ABEDC, ADBEC, BEADC and BEDAC, giving four arrangements.",
+      "tags": [
+        "Arrangements"
+      ],
+      "answerText": "4",
+      "passage": "Five presentations A, B, C, D and E are placed in positions 1 through 5. The rules are: A is before C; B is immediately followed by E; D is neither first nor last; and E is before C."
+    },
+    "cat-mock01-dilr-06": {
+      "id": "cat-mock01-dilr-06",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "What were the four branches’ combined sales in 2025?",
+      "explanation": "2025 total = (36+45+42+27) + (42+45+48+36) = 150+171 = ₹321 lakh.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "answerText": "321",
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
+    },
+    "cat-mock01-dilr-07": {
+      "id": "cat-mock01-dilr-07",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "By what percentage did branch B’s H1 sales rise from 2024 to 2025?",
+      "explanation": "Branch B rose from 30 to 45, an increase of 15 on a base of 30: 15/30 × 100 = 50%.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "40%",
+        "45%",
+        "50%",
+        "60%"
+      ],
+      "answer": 2,
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
+    },
+    "cat-mock01-dilr-08": {
+      "id": "cat-mock01-dilr-08",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "What is the ratio of branch A’s total 2025 sales to branch D’s total 2025 sales?",
+      "explanation": "A totalled 36+42=78; D totalled 27+36=63. Dividing both by 3 gives 26:21.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options":       [
+        "26:21",
+        "13:10",
+        "6:5",
+        "7:6"
+      ],
+      "answer": 0,
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
+    },
+    "cat-mock01-dilr-09": {
+      "id": "cat-mock01-dilr-09",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "By how many lakh did branch C’s annual sales increase from 2024 to 2025?",
+      "explanation": "C sold 36+30=66 in 2024 and 42+48=90 in 2025; the increase was 24 lakh.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "answerText": "24",
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
+    },
+    "cat-mock01-dilr-10": {
+      "id": "cat-mock01-dilr-10",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which pair of branches tied for the greatest percentage increase in annual sales from 2024 to 2025?",
+      "explanation": "B rose from 66 to 90 and C from 66 to 90; each gained 24/66. A rose from 66 to 78 and D from 54 to 63; both percentage gains are smaller than B’s and C’s.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "A and D",
+        "A and B",
+        "B and C",
+        "C and D"
+      ],
+      "answer": 2,
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
+    },
+    "cat-mock01-dilr-11": {
+      "id": "cat-mock01-dilr-11",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "How many complete orders satisfy the rules?",
+      "explanation": "Enumerating the constraints gives PRTUQS, PRUTQS, PURTQS and UPRTQS: four orders.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-12": {
+      "id": "cat-mock01-dilr-12",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Who must be in position 6?",
+      "explanation": "Q is immediately followed by S and U is before Q; in every valid order S is last.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options":       [
+        "S",
+        "Q",
+        "T",
+        "R"
+      ],
+      "answer": 0,
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-13": {
+      "id": "cat-mock01-dilr-13",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which researcher could be first?",
+      "explanation": "The valid orders begin with P in three cases and U in one. Among the choices, P is the only possible first researcher.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "Q",
+        "T",
+        "P",
+        "S"
+      ],
+      "answer": 2,
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-14": {
+      "id": "cat-mock01-dilr-14",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "If U is in position 1, what is P’s position?",
+      "explanation": "The only valid order beginning with U is UPRTQS, so P is in position 2.",
+      "tags": [
+        "Arrangements"
+      ],
+      "answerText": "2",
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-15": {
+      "id": "cat-mock01-dilr-15",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which pair is always consecutive, with the first named immediately before the second?",
+      "explanation": "The rule itself requires Q immediately before S in every valid order.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options":       [
+        "P and R",
+        "R and T",
+        "U and Q",
+        "Q and S"
+      ],
+      "answer": 3,
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-16": {
+      "id": "cat-mock01-dilr-16",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which relation must hold in every valid order?",
+      "explanation": "R is before T by an explicit rule. The other listed relations are not required in every valid arrangement.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options":       [
+        "P is immediately before R.",
+        "U is before P.",
+        "T is before Q.",
+        "R is before T."
+      ],
+      "answer": 3,
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-17": {
+      "id": "cat-mock01-dilr-17",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "What is team B’s goal difference?",
+      "explanation": "B scored 1+3+2=6 and conceded 2+0+2=4, so its goal difference is +2.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "answerText": "2",
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+    },
+    "cat-mock01-dilr-18": {
+      "id": "cat-mock01-dilr-18",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "How many goals were scored across all six matches?",
+      "explanation": "The match totals are 3, 2, 1, 3, 4 and 1; together they sum to 14.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "answerText": "14",
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+    },
+    "cat-mock01-dilr-19": {
+      "id": "cat-mock01-dilr-19",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "How many matches had at least three goals in total?",
+      "explanation": "A–B had 3, B–C had 3, and B–D had 4 goals. The other three matches had fewer than 3.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+    },
+    "cat-mock01-dilr-20": {
+      "id": "cat-mock01-dilr-20",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "How many matches ended in a draw?",
+      "explanation": "A–C (1–1) and B–D (2–2) were the two draws.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+    },
+    "cat-mock01-dilr-21": {
+      "id": "cat-mock01-dilr-21",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which team scored the most goals?",
+      "explanation": "B scored 6 goals; A and D scored 3 each, while C scored 2.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 1,
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+    },
+    "cat-mock01-dilr-22": {
+      "id": "cat-mock01-dilr-22",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Against which team did B score its highest number of goals?",
+      "explanation": "B scored 3 against C, compared with 1 against A and 2 against D.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "A",
+        "C",
+        "D",
+        "B scored equally against all three"
+      ],
+      "answer": 1,
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+    },
+    "cat-mock01-qa-01": {
+      "id": "cat-mock01-qa-01",
+      "section": "QA",
+      "topic": "Arithmetic",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A price is increased by 20% and then reduced by 25%. The final price is ₹540. What was the original price?",
+      "explanation": "The net multiplier is 1.20 × 0.75 = 0.90. Thus 0.9x=540 and x=₹600.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "options":       [
+        "₹600",
+        "₹580",
+        "₹640",
+        "₹675"
+      ],
+      "answer": 0
+    },
+    "cat-mock01-qa-02": {
+      "id": "cat-mock01-qa-02",
+      "section": "QA",
+      "topic": "Time and Work",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A can finish a job in 12 days and B in 18 days. What fraction of the job do they complete together in 3 days?",
+      "explanation": "Their daily rate is 1/12+1/18=5/36. In three days they complete 15/36=5/12.",
+      "tags": [
+        "Time and Work"
+      ],
+      "options":       [
+        "5/12",
+        "1/3",
+        "7/18",
+        "1/2"
+      ],
+      "answer": 0
+    },
+    "cat-mock01-qa-03": {
+      "id": "cat-mock01-qa-03",
+      "section": "QA",
+      "topic": "Mixtures",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A 30% solution and a 50% solution are mixed to obtain a 38% solution. What is the ratio of the 30% solution to the 50% solution?",
+      "explanation": "Alligation gives (50−38):(38−30)=12:8=3:2.",
+      "tags": [
+        "Mixtures"
+      ],
+      "options": [
+        "2:3",
+        "3:2",
+        "4:3",
+        "5:3"
+      ],
+      "answer": 1
+    },
+    "cat-mock01-qa-04": {
+      "id": "cat-mock01-qa-04",
+      "section": "QA",
+      "topic": "Geometry",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A chord of a circle of radius 13 cm is 10 cm long. What is the perpendicular distance from the centre to the chord?",
+      "explanation": "The perpendicular bisects the chord. Its half is 5 cm, so distance = √(13²−5²)=√144=12 cm.",
+      "tags": [
+        "Geometry"
+      ],
+      "options": [
+        "10 cm",
+        "11 cm",
+        "12 cm",
+        "13 cm"
+      ],
+      "answer": 2
+    },
+    "cat-mock01-qa-05": {
+      "id": "cat-mock01-qa-05",
+      "section": "QA",
+      "topic": "Algebra",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The roots of x²−7x+10=0 are r and s. What is 1/r + 1/s?",
+      "explanation": "r+s=7 and rs=10, so 1/r+1/s=(r+s)/(rs)=7/10.",
+      "tags": [
+        "Algebra"
+      ],
+      "options": [
+        "7/10",
+        "10/7",
+        "3/10",
+        "1"
+      ],
+      "answer": 0
+    },
+    "cat-mock01-qa-06": {
+      "id": "cat-mock01-qa-06",
+      "section": "QA",
+      "topic": "Sequences",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A sequence begins 3, 7, 15, 31, …, with each term twice the previous term plus 1. What is its eighth term?",
+      "explanation": "Adding 1 to each term gives 4, 8, 16, 32, …; the eighth term is 2⁹−1=511.",
+      "tags": [
+        "Sequences"
+      ],
+      "options": [
+        "255",
+        "383",
+        "511",
+        "1023"
+      ],
+      "answer": 2
+    },
+    "cat-mock01-qa-07": {
+      "id": "cat-mock01-qa-07",
+      "section": "QA",
+      "topic": "Combinatorics",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "How many three-letter selections can be made from A, B, C, D, E, F, G, H if no two selected letters are consecutive in the alphabet?",
+      "explanation": "For choosing 3 nonconsecutive positions from 8, transform positions i₁<i₂<i₃ with gaps by subtracting 0,1,2. This is choosing 3 positions from 6: C(6,3)=20.",
+      "tags": [
+        "Combinatorics"
+      ],
+      "options": [
+        "16",
+        "18",
+        "20",
+        "24"
+      ],
+      "answer": 2
+    },
+    "cat-mock01-qa-08": {
+      "id": "cat-mock01-qa-08",
+      "section": "QA",
+      "topic": "Logarithms",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "For x>2, log₂x + log₂(x−2)=3. What is the admissible value of x?",
+      "explanation": "Combine logs: log₂[x(x−2)]=3, so x²−2x−8=0. Roots are 4 and −2; only x=4 satisfies x>2.",
+      "tags": [
+        "Logarithms"
+      ],
+      "options": [
+        "3",
+        "4",
+        "5",
+        "8"
+      ],
+      "answer": 1
+    },
+    "cat-mock01-qa-09": {
+      "id": "cat-mock01-qa-09",
+      "section": "QA",
+      "topic": "Probability",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A bag contains 4 red, 3 blue and 2 green balls. Two balls are drawn without replacement. What is the probability that they have the same colour?",
+      "explanation": "Favourable pairs = C(4,2)+C(3,2)+C(2,2)=10. Total pairs=C(9,2)=36, giving 5/18.",
+      "tags": [
+        "Probability"
+      ],
+      "options": [
+        "1/4",
+        "5/18",
+        "1/3",
+        "7/18"
+      ],
+      "answer": 1
+    },
+    "cat-mock01-qa-10": {
+      "id": "cat-mock01-qa-10",
+      "section": "QA",
+      "topic": "Number System",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "How many integers from 1 to 100 are divisible by exactly one of 6 and 10?",
+      "explanation": "There are 16 multiples of 6, 10 of 10 and 3 of both (multiples of 30). Exactly one =16+10−2×3=20.",
+      "tags": [
+        "Number System"
+      ],
+      "options": [
+        "17",
+        "20",
+        "23",
+        "26"
+      ],
+      "answer": 1
+    },
+    "cat-mock01-qa-11": {
+      "id": "cat-mock01-qa-11",
+      "section": "QA",
+      "topic": "Geometry",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A rectangular plot has perimeter 34 cm and length 5 cm greater than width. What is its area in square centimetres?",
+      "explanation": "L+W=17 and L−W=5, so L=11 and W=6. Area=66 cm².",
+      "tags": [
+        "Geometry"
+      ],
+      "options": [
+        "60 cm²",
+        "63 cm²",
+        "66 cm²",
+        "72 cm²"
+      ],
+      "answer": 2
+    },
+    "cat-mock01-qa-12": {
+      "id": "cat-mock01-qa-12",
+      "section": "QA",
+      "topic": "Speed, Time and Distance",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A boat travels at 15 km/h in still water while the current flows at 3 km/h. Assuming both speeds remain constant, how many hours does the boat need to travel 72 km downstream?",
+      "explanation": "Downstream speed is 15+3=18 km/h; time=72/18=4 hours.",
+      "tags": [
+        "Speed, Time and Distance"
+      ],
+      "options":       [
+        "3 h",
+        "4.5 h",
+        "6 h",
+        "4 h"
+      ],
+      "answer": 3
+    },
+    "cat-mock01-qa-13": {
+      "id": "cat-mock01-qa-13",
+      "section": "QA",
+      "topic": "Algebra",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "If x is a root of x²−4x+1=0, what is x²+1/x²?",
+      "explanation": "Divide by x: x+1/x=4. Squaring gives x²+2+1/x²=16, so the required value is 14.",
+      "tags": [
+        "Algebra"
+      ],
+      "options":       [
+        "12",
+        "16",
+        "18",
+        "14"
+      ],
+      "answer": 3
+    },
+    "cat-mock01-qa-14": {
+      "id": "cat-mock01-qa-14",
+      "section": "QA",
+      "topic": "Averages",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The average of five numbers is 18. If 10 is replaced by x, the average becomes 20. What is x?",
+      "explanation": "The total rises from 90 to 100, so x−10=10 and x=20.",
+      "tags": [
+        "Averages"
+      ],
+      "options":       [
+        "18",
+        "22",
+        "24",
+        "20"
+      ],
+      "answer": 3
+    },
+    "cat-mock01-qa-15": {
+      "id": "cat-mock01-qa-15",
+      "section": "QA",
+      "topic": "Number System",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "Three consecutive positive integers have a sum of squares equal to 365. What is the middle integer?",
+      "explanation": "Let them be n−1,n,n+1. Their squares sum to 3n²+2=365, so n²=121 and n=11.",
+      "tags": [
+        "Number System"
+      ],
+      "answerText": "11"
+    },
+    "cat-mock01-qa-16": {
+      "id": "cat-mock01-qa-16",
+      "section": "QA",
+      "topic": "Time and Work",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "A pipe fills a tank in 6 hours while a leak empties a full tank in 9 hours. If both are open, how many hours are needed to fill an empty tank?",
+      "explanation": "Net rate =1/6−1/9=1/18 of the tank per hour, so the time is 18 hours.",
+      "tags": [
+        "Time and Work"
+      ],
+      "answerText": "18"
+    },
+    "cat-mock01-qa-17": {
+      "id": "cat-mock01-qa-17",
+      "section": "QA",
+      "topic": "Sequences",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "An arithmetic progression has first term 3 and common difference 2. How many terms have a sum of 224?",
+      "explanation": "Sₙ=n/2[6+2(n−1)]=n(n+2). Solving n²+2n−224=0 gives n=14 (the other root is negative).",
+      "tags": [
+        "Sequences"
+      ],
+      "answerText": "14"
+    },
+    "cat-mock01-qa-18": {
+      "id": "cat-mock01-qa-18",
+      "section": "QA",
+      "topic": "Coordinate Geometry",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "The vertices of a triangular plot on a coordinate grid are (0,0), (6,0) and (2,5). What is its area in square units?",
+      "explanation": "The base on the x-axis is 6 and the perpendicular height is 5, so area=½×6×5=15 square units.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "answerText": "15"
+    },
+    "cat-mock01-qa-19": {
+      "id": "cat-mock01-qa-19",
+      "section": "QA",
+      "topic": "Time and Work",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "A and B together complete a job in 12 days. A alone completes it in 20 days. How many days would B alone take?",
+      "explanation": "B’s daily rate is 1/12−1/20=(5−3)/60=1/30, so B needs 30 days.",
+      "tags": [
+        "Time and Work"
+      ],
+      "answerText": "30"
+    },
+    "cat-mock01-qa-20": {
+      "id": "cat-mock01-qa-20",
+      "section": "QA",
+      "topic": "Combinatorics",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "How many positive-integer solutions are there to x+y+z=12 with x≥1, y≥2 and z≥3?",
+      "explanation": "Set a=x−1, b=y−2, c=z−3. Then a+b+c=6 in nonnegative integers, giving C(8,2)=28 solutions.",
+      "tags": [
+        "Combinatorics"
+      ],
+      "answerText": "28"
+    },
+    "cat-mock01-qa-21": {
+      "id": "cat-mock01-qa-21",
+      "section": "QA",
+      "topic": "Ratios",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "A and B invest capital in a partnership. A invests ₹40,000 for 12 months and B invests ₹60,000 for 8 months. If the total profit is ₹24,000 and profit is shared in proportion to capital multiplied by time invested, how much does B receive?",
+      "explanation": "Capital-time products are 40,000×12 and 60,000×8, equal at 480,000 each. Profit is split equally, so B receives ₹12,000.",
+      "tags": [
+        "Ratios"
+      ],
+      "answerText": "12000"
+    },
+    "cat-mock01-qa-22": {
+      "id": "cat-mock01-qa-22",
+      "section": "QA",
+      "topic": "Permutations",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "How many three-digit positive integers with distinct digits are divisible by 5, in total?",
+      "explanation": "If the units digit is 0, there are 9 choices for hundreds and 8 for tens: 72. If it is 5, there are 8 choices for hundreds (1–9 except 5) and 8 for tens: 64. Total=136.",
+      "tags": [
+        "Permutations"
+      ],
+      "answerText": "136"
     }
   },
   "papers": [
@@ -144550,6 +145826,136 @@ window.ORBIT_MOCK_DATA = {
         "lr": "One eight-person arrangement, blood relations, coding, syllogisms, ranking, series and directions.",
         "varc": "Analogies, vocabulary in context, sentence connection, error spotting, comprehension and one-word substitution."
       }
+    },
+    {
+      "id": "cat-original-01",
+      "kind": "full",
+      "patternKey": "cat",
+      "exam": "CAT-style original practice",
+      "title": "CAT Full-Length Original Mock 01",
+      "subtitle": "68 original questions · CAT-style practice, not an official paper or PYQ.",
+      "durationMin": 120,
+      "questionCount": 68,
+      "difficulty": "Original CAT-style practice · not exam-calibrated",
+      "sections": [
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 24,
+          "durationMin": 40,
+          "typedNoPenalty": true,
+          "questionIds": [
+            "cat-mock01-varc-01",
+            "cat-mock01-varc-02",
+            "cat-mock01-varc-03",
+            "cat-mock01-varc-04",
+            "cat-mock01-varc-05",
+            "cat-mock01-varc-06",
+            "cat-mock01-varc-07",
+            "cat-mock01-varc-08",
+            "cat-mock01-varc-09",
+            "cat-mock01-varc-10",
+            "cat-mock01-varc-11",
+            "cat-mock01-varc-12",
+            "cat-mock01-varc-13",
+            "cat-mock01-varc-14",
+            "cat-mock01-varc-15",
+            "cat-mock01-varc-16",
+            "cat-mock01-varc-17",
+            "cat-mock01-varc-18",
+            "cat-mock01-varc-19",
+            "cat-mock01-varc-20",
+            "cat-mock01-varc-21",
+            "cat-mock01-varc-22",
+            "cat-mock01-varc-23",
+            "cat-mock01-varc-24"
+          ]
+        },
+        {
+          "key": "dilr",
+          "short": "DILR",
+          "label": "Data Interpretation & Logical Reasoning",
+          "qtype": "mixed",
+          "count": 22,
+          "durationMin": 40,
+          "typedNoPenalty": true,
+          "questionIds": [
+            "cat-mock01-dilr-01",
+            "cat-mock01-dilr-02",
+            "cat-mock01-dilr-03",
+            "cat-mock01-dilr-04",
+            "cat-mock01-dilr-05",
+            "cat-mock01-dilr-06",
+            "cat-mock01-dilr-07",
+            "cat-mock01-dilr-08",
+            "cat-mock01-dilr-09",
+            "cat-mock01-dilr-10",
+            "cat-mock01-dilr-11",
+            "cat-mock01-dilr-12",
+            "cat-mock01-dilr-13",
+            "cat-mock01-dilr-14",
+            "cat-mock01-dilr-15",
+            "cat-mock01-dilr-16",
+            "cat-mock01-dilr-17",
+            "cat-mock01-dilr-18",
+            "cat-mock01-dilr-19",
+            "cat-mock01-dilr-20",
+            "cat-mock01-dilr-21",
+            "cat-mock01-dilr-22"
+          ]
+        },
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mixed",
+          "count": 22,
+          "durationMin": 40,
+          "typedNoPenalty": true,
+          "questionIds": [
+            "cat-mock01-qa-01",
+            "cat-mock01-qa-02",
+            "cat-mock01-qa-03",
+            "cat-mock01-qa-04",
+            "cat-mock01-qa-05",
+            "cat-mock01-qa-06",
+            "cat-mock01-qa-07",
+            "cat-mock01-qa-08",
+            "cat-mock01-qa-09",
+            "cat-mock01-qa-10",
+            "cat-mock01-qa-11",
+            "cat-mock01-qa-12",
+            "cat-mock01-qa-13",
+            "cat-mock01-qa-14",
+            "cat-mock01-qa-15",
+            "cat-mock01-qa-16",
+            "cat-mock01-qa-17",
+            "cat-mock01-qa-18",
+            "cat-mock01-qa-19",
+            "cat-mock01-qa-20",
+            "cat-mock01-qa-21",
+            "cat-mock01-qa-22"
+          ]
+        }
+      ],
+      "notes": [
+        "68 questions · 204 maximum marks · 120 minutes. Each section locks after its own 40-minute timer.",
+        "+3 correct, −1 wrong MCQ, 0 wrong TITA or unattempted.",
+        "Original CAT-style practice only. Not an official CAT question paper or previous-year paper; the question mix is illustrative."
+      ],
+      "routes": [
+        "CAT practice"
+      ],
+      "sourceIds": [
+        "cat-format"
+      ],
+      "blueprint": {
+        "varc": "16 original reading-comprehension questions across four passages, plus 8 verbal ability questions.",
+        "dilr": "Four original data/logic sets with 22 questions.",
+        "qa": "22 original quantitative aptitude questions, including TITA items."
+      }
     }
   ],
   "topics": [
@@ -145154,7 +146560,7 @@ window.ORBIT_MOCK_DATA = {
       "dataVersion": 2
     }
   ],
-  "disclaimer": "IPMAT Indore previous year papers (2019 to 2026) are the actual papers, kept under Previous Year Papers with their own sections, timings and marking. The IPMAT Rohtak papers for 2019 and 2020 are also the actual thing; IIM Rohtak has not released its papers since 2020, so there are no later Rohtak papers to offer and the newer Rohtak material here is pattern practice, labelled as such. The other full papers and the sectional papers are curated pattern practice written to each institute's published blueprint, not official papers. Always confirm the latest notification before exam day. The ten-question topic drills live under Practice.",
+  "disclaimer": "IPMAT Indore previous year papers (2019 to 2026) are the actual papers, kept under Previous Year Papers with their own sections, timings and marking. The IPMAT Rohtak papers for 2019 and 2020 are also the actual thing; IIM Rohtak has not released its papers since 2020, so there are no later Rohtak papers to offer and the newer Rohtak material here is pattern practice, labelled as such. The other full papers and the sectional papers are curated pattern practice written to each institute's published blueprint, not official papers. Always confirm the latest notification before exam day. The ten-question topic drills live under Practice. The CAT Full-Length Original Mock is original timed practice, not an official CAT paper or a previous-year question set.",
   "practice": [
     {
       "id": "practice-QA",
