@@ -2,7 +2,7 @@
 
 This does not search live B2, detect paraphrases reliably, or certify novelty.
 """
-import json, math, re
+import json, math, re, sys
 from collections import Counter
 from pathlib import Path
 
@@ -13,7 +13,8 @@ for q in json.loads(line.strip().removeprefix('var questions = ').removesuffix('
 src={}
 for file in HERE.glob('*candidates.json'):
  for q in json.loads(file.read_text())['items']:src[q['id']]=q
-ids=json.loads((HERE/'linear-provisional-01-plan.json').read_text()); selected=ids['mcq']+ids['sa']
+plan=Path(sys.argv[1]) if len(sys.argv)>1 else HERE/'linear-provisional-01-plan.json'
+ids=json.loads(plan.read_text()); selected=ids['mcq']+ids['sa']
 STOP=set('the a an and or in of for to be is are was have has how many what that this which does do if its as from by on can all with than each their they it at then two three one real positive integer integers numbers number values value x y z k n a b c'.split())
 def toks(s):
  words=re.findall(r'[^\W\d_]+',s.casefold(),re.UNICODE)

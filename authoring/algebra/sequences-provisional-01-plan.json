@@ -1,0 +1,32 @@
+{
+  "status": "provisional-do-not-publish",
+  "mcq": [
+    "depth-seq-02",
+    "cont-seq-04",
+    "cont-seq-12",
+    "cont-seq-16",
+    "further-seq-02",
+    "cont-seq-03",
+    "cont-seq-17",
+    "cont-seq-08",
+    "cont-seq-13",
+    "cont-seq-05",
+    "cont-seq-07",
+    "cont-seq-09",
+    "cont-seq-18",
+    "cont-seq-02",
+    "cont-seq-24",
+    "cont-seq-01",
+    "next-seq-03",
+    "cont-seq-22",
+    "cont-seq-15",
+    "cont-seq-23"
+  ],
+  "sa": [
+    "seq-cand-03",
+    "seq-cand-05",
+    "seq-cand-06",
+    "weave-seq-01",
+    "alg-draft-seq-01"
+  ]
+}

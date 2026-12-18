@@ -13,7 +13,8 @@
         "9"
       ],
       "answer": 2,
-      "explanation": "Adding 3 gives aₙ₊₁ + 3 = 2(aₙ + 3), so aₙ = 2^(n+1) − 3. Thus 5 divides aₙ exactly when 2^(n+1) ≡ 3 (mod 5). Powers of 2 repeat modulo 5 with period 4, and 3 occurs at exponent 3 modulo 4. The eligible indices are n = 2, 6, …, 30: eight in all."
+      "explanation": "Adding 3 gives aₙ₊₁ + 3 = 2(aₙ + 3), so aₙ = 2^(n+1) − 3. Thus 5 divides aₙ exactly when 2^(n+1) ≡ 3 (mod 5). Powers of 2 repeat modulo 5 with period 4, and 3 occurs at exponent 3 modulo 4. The eligible indices are n = 2, 6, …, 30: eight in all.",
+      "reviewReason": "sa-p8-q13 has the same recurrence with a different starting value and requests one term; this draft instead counts modular divisibility. Not yet approved as non-superficial."
     },
     {
       "id": "further-seq-02",

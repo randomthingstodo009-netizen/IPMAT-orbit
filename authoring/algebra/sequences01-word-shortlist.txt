@@ -1,0 +1,130 @@
+LOCAL text-word shortlist. Must review actual mathematical structure; not a novelty certificate.
+
+depth-seq-02: An arithmetic progression has positive integer first term and positive integer common difference. Its ninth term is at most 50 and the sum of its first nine terms is divisible by 13. How many such progressions are possible?
+  0.674 sec-qa-m4-q14: The first term of an arithmetic progression is 7 and the common difference is 5. What is the sum of the first 21 terms?
+  0.613 ind12-sa-11: In an arithmetic progression the 5th term is 22 and the 12th term is 50. What is the sum of the first 20 terms?
+  0.578 ind12-mcq-03: An arithmetic progression has a positive common difference. Its third term is 7 and the sum of its first eight terms is 104. What is the sum of its first 30 terms?
+
+cont-seq-04: Three real numbers a, b, c in increasing arithmetic progression have sum 45. The numbers a, b, c + 4, in that order, form a geometric progression. What is ac?
+  0.669 ind22-sa-11: The 3rd, 14th and 69th terms of an arithmetic progression form three distinct and consecutive terms of a geometric progression. If the next term of the geometric progression is the nth term of the arithmetic progression, then n equals ____.
+  0.611 ind10-sa-08: An arithmetic progression starts at 7 and rises by 6, and a geometric progression starts at 3 and doubles. How many terms of the geometric progression are smaller than the 20th term of the arithmetic one?
+  0.603 sa-p5-q06: The 2nd, 6th and 24th terms of an arithmetic progression are three distinct consecutive terms of a geometric progression. The next term of that geometric progression equals some term of the arithmetic progression. Which term number?
+
+cont-seq-12: Let u₁ = u₂ = 1 and uₙ₊₂ = uₙ₊₁ + uₙ for n ≥ 1. What is the infinite sum u₁/3 + u₂/3² + u₃/3³ + ⋯?
+  0.601 mmx-fun-m1-q09: The sum of the infinite geometric series 1 + 1/3 + 1/9 + … is:
+  0.466 ind24-mc-21: The sum of a given infinite geometric progression is 80 and the sum of its first two terms is 35. Then the value of n for which the sum of its first n terms is closest to 100 is
+  0.446 ind21-mc-13: Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?
+
+cont-seq-16: For n = 1, 2, …, 100, define aₙ = ⌊100/n⌋. How many distinct values occur among these 100 terms?
+  0.265 iimb3-lr-14: Does x^2 + bx + c = 0 have two distinct real roots?
+(1) b = 5 and c = 6.
+(2) c < 0.
+  0.261 ind19-sa-17: The average of five distinct integers is 110 and the smallest number among them is 100. The maximum possible value of the largest integer is ____.
+  0.254 ind22-sa-15: Let 50 distinct positive integers be chosen such that the highest among them is 100, and the average of the largest 25 integers among them exceeds the average of the remaining integers by 50. Then the maximum possible value of the sum of all the 50 integers is ____.
+
+further-seq-02: An arithmetic progression has positive first term and positive common difference. The sum of its first and fifth terms is 20, and the product of its second and fourth terms is 84. What is the sum of its first ten terms?
+  0.795 sec-qa-m4-q14: The first term of an arithmetic progression is 7 and the common difference is 5. What is the sum of the first 21 terms?
+  0.793 sec-qa-m11-q04: In an arithmetic progression the sum of the first three terms is 18 and the fifth term is 15. What is the sum of the first twelve terms?
+  0.779 sec-qa-m12-q04: An arithmetic progression has first term 3. The sum of its first 10 terms is 4 times the sum of its first 5 terms. What are its 8th term and the sum of its first 8 terms, respectively?
+
+cont-seq-03: In a geometric progression of real numbers with nonzero first term and real common ratio, the sum of the first two terms is 6 and the sum of the first four terms is 30. What is the sum of all possible values of its fifth term?
+  0.810 sec-qa-m9-q14: A geometric progression has first term 5 and a positive common ratio. The sum of its first four terms is 200. What is the common ratio, and what is its fifth term?
+  0.754 sec-qa-m12-q04: An arithmetic progression has first term 3. The sum of its first 10 terms is 4 times the sum of its first 5 terms. What are its 8th term and the sum of its first 8 terms, respectively?
+  0.736 sec-qa-m11-q04: In an arithmetic progression the sum of the first three terms is 18 and the fifth term is 15. What is the sum of the first twelve terms?
+
+cont-seq-17: Three distinct positive integers in increasing arithmetic progression have product 120. What is the sum of all possible values of their middle term?
+  0.519 sec-qa-m12-q05: Three consecutive terms of a geometric progression are positive and increasing. Their sum is 14 and their middle term is 4. What is the fifth term of the progression if these are its first three terms?
+  0.500 ind12-sa-11: In an arithmetic progression the 5th term is 22 and the 12th term is 50. What is the sum of the first 20 terms?
+  0.478 sa-p5-q06: The 2nd, 6th and 24th terms of an arithmetic progression are three distinct consecutive terms of a geometric progression. The next term of that geometric progression equals some term of the arithmetic progression. Which term number?
+
+cont-seq-08: For positive integers n, let Sₙ = Σ from k = 1 to n of 1/(√k + √(k + 1)). For how many n from 1 to 100 inclusive is Sₙ an integer?
+  0.618 ind10-mcq-18: How many of the numbers from 1 to 20 inclusive are divisible by 4?
+  0.529 sec-qa-m11-q07: How many integers x from −8 through 3, inclusive, satisfy (x − 1)/(x + 2) ≥ 1/2?
+  0.520 sa-p8-q12: The number of integers from 1 to 1000 inclusive that are divisible by 3 but not by 5 is ____.
+
+cont-seq-13: The first 20 terms of a sequence are 3, 33, 333, and so on, with the kth term consisting of k copies of the digit 3. What is the remainder when their sum is divided by 11?
+  0.413 jip22-qa-09: The sum of n terms of the sequence 1/(1×2) + 1/(2×3) + 1/(3×4) + … is
+  0.402 jip2-qa-21: When a positive integer N is divided by 14, the remainder is 9. What is the remainder when (N² + 3N + 5) is divided by 7?
+  0.402 sec-qa-m5-q05: What is the remainder when 7 × 11 × 13 × 17 is divided by 12?
+
+cont-seq-05: An arithmetic progression has negative common difference. Its first ten terms sum to 100, and its first twenty terms sum to zero. What is the greatest possible sum of its first n terms, over all positive integers n?
+  0.739 ind22-mc-24: The sum of the first 15 terms in an arithmetic progression is 200, while the sum of the next 15 terms is 350. Then the common difference is
+  0.728 ind12-mcq-03: An arithmetic progression has a positive common difference. Its third term is 7 and the sum of its first eight terms is 104. What is the sum of its first 30 terms?
+  0.720 sa-p8-q01: In an arithmetic progression the sum of the first 10 terms is 155 and the sum of the first 20 terms is 610. The 15th term of this progression is ____.
+
+cont-seq-07: Positive numbers a, b and c form an arithmetic progression in that order. If a² + b² + c² = 35 and ab + bc + ca = 23, what is ac?
+  0.598 ind22-sa-13: The numbers -16, 2ˣ⁺³ - 2²ˣ⁻¹ - 16, 2²ˣ⁻¹ + 16 are in an arithmetic progression. Then x equals ____.
+  0.578 ind22-sa-11: The 3rd, 14th and 69th terms of an arithmetic progression form three distinct and consecutive terms of a geometric progression. If the next term of the geometric progression is the nth term of the arithmetic progression, then n equals ____.
+  0.485 ind10-sa-08: An arithmetic progression starts at 7 and rises by 6, and a geometric progression starts at 3 and doubles. How many terms of the geometric progression are smaller than the 20th term of the arithmetic one?
+
+cont-seq-09: A real sequence satisfies a₁ = a₂ = 1 and aₙ₊₂ = aₙ₊₁ − aₙ for n ≥ 1. What is the sum of its first 100 terms?
+  0.772 jip22-qa-09: The sum of n terms of the sequence 1/(1×2) + 1/(2×3) + 1/(3×4) + … is
+  0.729 mmx-fun-m1-q05: The sum of the first 20 terms of the arithmetic sequence 3, 7, 11, … is:
+  0.566 mmx-fun-m1-q14: The number of terms in the arithmetic sequence 5, 9, 13, …, 101 is:
+
+cont-seq-18: For n = 1, 2, …, 100, let aₙ = ⌊√n⌋. What is the sum of these 100 terms?
+  0.697 ind21-mc-13: Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?
+  0.482 sec-qa-m11-q05: A positive geometric progression has common ratio greater than 1. Its first three terms sum to 21, and its next three terms sum to 168. What is the sum of its first five terms?
+  0.460 ind21-sa-02: The sum up to 10 terms of the series 1·3 + 5·7 + 9·11 + … is ____.
+
+cont-seq-02: An infinite geometric progression has real terms, nonzero first term and common ratio r with |r| < 1. The sum of its terms is 12, while the sum of the absolute values of its terms is 18. What is r?
+  0.720 sec-qa-m11-q05: A positive geometric progression has common ratio greater than 1. Its first three terms sum to 21, and its next three terms sum to 168. What is the sum of its first five terms?
+  0.702 ind24-mc-21: The sum of a given infinite geometric progression is 80 and the sum of its first two terms is 35. Then the value of n for which the sum of its first n terms is closest to 100 is
+  0.670 ind25-mc-33: The sum of the first 5 terms of a geometric progression is the same as the sum of the first 7 terms of the same progression. If the sum of the first 9 terms is 24, then the 4th term of the progression is
+
+cont-seq-24: Evaluate the sum of 1/(1 + 2ᵏ) over all integers k from −10 through 10.
+  0.230 sec-qa-m11-q07: How many integers x from −8 through 3, inclusive, satisfy (x − 1)/(x + 2) ≥ 1/2?
+  0.223 sec-qa-m5-q16: A road runs straight through the survey points (1, 2) and (3, 8), and a second road runs through (0, 2) and (4, 10). Their junction falls at (a, b), and the sign board is ordered by the sum of its coordinates. What is a + b?
+  0.223 alg-lin-m2-q21: A road runs straight through the survey points (2, 3) and (4, 11), and a second road runs through (0, 1) and (3, 10). Their junction falls at (a, b), and the sign board is ordered by the sum of its coordinates. What is a + b?
+
+cont-seq-01: Let Sₙ be the sum of 1/[(3k − 2)(3k + 1)] over integers k from 1 to n. For how many positive integers n is 3/10 < Sₙ < 13/40?
+  0.546 ind21-mc-13: Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?
+  0.402 jip21-qa-29: ABC is a right angled triangle at C. Let BC = a, CA = b and AB = c, and let p be the length of the perpendicular from C on AB. Then cp is equal to
+  0.356 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
+
+next-seq-03: Three distinct positive integers in increasing arithmetic progression have sum 45. For how many such progressions is the product of their terms divisible by 81?
+  0.544 ind19-mc-43: The number of terms common to both the arithmetic progressions 2, 5, 8, 11, …, 179 and 3, 5, 7, 9, …, 101 is
+  0.452 sa-p8-q01: In an arithmetic progression the sum of the first 10 terms is 155 and the sum of the first 20 terms is 610. The 15th term of this progression is ____.
+  0.443 ind26-sa-04: The number of ways in which three distinct integers can be chosen from the set {1, 2, …, 9} such that their product is divisible by 4 is ____
+
+cont-seq-22: A sequence of positive numbers satisfies a₁ = 2 and aₙ₊₁ = aₙ/(1 + aₙ). If the sum of the reciprocals of its first N terms is 72, what is N?
+  0.640 jip22-qa-09: The sum of n terms of the sequence 1/(1×2) + 1/(2×3) + 1/(3×4) + … is
+  0.605 mmx-fun-m1-q05: The sum of the first 20 terms of the arithmetic sequence 3, 7, 11, … is:
+  0.469 mmx-fun-m1-q14: The number of terms in the arithmetic sequence 5, 9, 13, …, 101 is:
+
+cont-seq-15: The sum of the first n terms of a sequence is Sₙ = n(2n + 3), for every positive integer n. How many of its first 100 terms are perfect squares?
+  0.676 mmx-fun-m1-q05: The sum of the first 20 terms of the arithmetic sequence 3, 7, 11, … is:
+  0.663 jip22-qa-09: The sum of n terms of the sequence 1/(1×2) + 1/(2×3) + 1/(3×4) + … is
+  0.629 sec-qa-m12-q04: An arithmetic progression has first term 3. The sum of its first 10 terms is 4 times the sum of its first 5 terms. What are its 8th term and the sum of its first 8 terms, respectively?
+
+cont-seq-23: A sequence of integers is defined by a₁ = 1 and aₙ₊₁ = 3aₙ + 2ⁿ for every n ≥ 1. What is gcd(a₁₀, 3¹⁰ + 2¹⁰)?
+  0.546 sa-p8-q13: A sequence is defined by a₁ = 2 and a(n + 1) = 2a(n) + 3 for every n at least 1. The value of a₅ is ____.
+  0.485 ind26-mc-35: The number of integers n such that 1 ≤ n ≤ 10⁷ and gcd(n, 10⁷) = 10³ is
+  0.397 ind24-mc-36: The number of values of x for which C(17 - x, 3x + 1) is defined as an integer is
+
+seq-cand-03: An arithmetic progression has positive integer first term and positive integer common difference. Its fifth term is 17 and its ninth term is prime. What is the sum of its first ten terms?
+  0.743 ind12-sa-11: In an arithmetic progression the 5th term is 22 and the 12th term is 50. What is the sum of the first 20 terms?
+  0.734 sec-qa-m4-q14: The first term of an arithmetic progression is 7 and the common difference is 5. What is the sum of the first 21 terms?
+  0.655 sec-qa-m9-q14: A geometric progression has first term 5 and a positive common ratio. The sum of its first four terms is 200. What is the common ratio, and what is its fifth term?
+
+seq-cand-05: An infinite geometric progression has positive first term and real common ratio r with |r| < 1. The sum of all its terms is 12 and the sum of its odd-indexed terms is 8. What is eight times its fourth term?
+  0.643 sa-p8-q09: In an increasing geometric progression of positive terms the first term is 4 and the sum of the second and fourth terms is 120. The fourth term of the progression is ____.
+  0.633 ind12-mcq-03: An arithmetic progression has a positive common difference. Its third term is 7 and the sum of its first eight terms is 104. What is the sum of its first 30 terms?
+  0.619 sec-qa-m9-q14: A geometric progression has first term 5 and a positive common ratio. The sum of its first four terms is 200. What is the common ratio, and what is its fifth term?
+
+seq-cand-06: A sequence has sum Sₙ = n(n − 10) for its first n terms. Find the sum of the absolute values of its first ten terms.
+  0.694 jip22-qa-09: The sum of n terms of the sequence 1/(1×2) + 1/(2×3) + 1/(3×4) + … is
+  0.688 mmx-fun-m1-q05: The sum of the first 20 terms of the arithmetic sequence 3, 7, 11, … is:
+  0.657 sec-qa-m12-q04: An arithmetic progression has first term 3. The sum of its first 10 terms is 4 times the sum of its first 5 terms. What are its 8th term and the sum of its first 8 terms, respectively?
+
+weave-seq-01: Define a₁ = 1, a₂ = 2 and aₙ₊₂ = aₙ₊₁ + aₙ for n ≥ 1. How many of the first 100 terms are divisible by 3?
+  0.483 lr-s-29: Is the integer k divisible by 6?
+(1) k is divisible by 2.
+(2) k is divisible by 3.
+  0.483 jip23-qa-13: If k² − 1 is divisible by 8, then k is
+  0.404 sec-qa-m12-q04: An arithmetic progression has first term 3. The sum of its first 10 terms is 4 times the sum of its first 5 terms. What are its 8th term and the sum of its first 8 terms, respectively?
+
+alg-draft-seq-01: An arithmetic progression has positive integer first term a and positive integer common difference d, with gcd(a, d) = 1. Its sum through ten terms is five times its sum through four terms. Among its first 100 terms, how many are divisible by 7?
+  0.681 sec-qa-m12-q04: An arithmetic progression has first term 3. The sum of its first 10 terms is 4 times the sum of its first 5 terms. What are its 8th term and the sum of its first 8 terms, respectively?
+  0.674 ind12-mcq-03: An arithmetic progression has a positive common difference. Its third term is 7 and the sum of its first eight terms is 104. What is the sum of its first 30 terms?
+  0.672 sec-qa-m4-q14: The first term of an arithmetic progression is 7 and the common difference is 5. What is the sum of the first 21 terms?
