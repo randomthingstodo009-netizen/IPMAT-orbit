@@ -11,3 +11,7 @@ Original practice, not an official paper: 20 MCQ and 5 SA. Source mapping: `func
 - The exact bytes passed `test_functions_ui.cjs`, a mocked catalog discovery and complete 25-question 100-point sitting. Shared practice and loader probes passed earlier in this turn. Real signed-in production sitting remains untested.
 
 Publication and proxy verification, if performed, are noted below. No existing content, student progress, sign-in gate or private-file system was altered.
+
+## Publication and verification
+
+Published and registered as `b2-alg-functions-exam-01`, asset `site-assets/sha256-8bd3035abac4c4ca3247c95aa7668b22ed68812339b56b3abc215ab3d1ffd9fb.json`. Trusted publishing returned HTTP 200 for 19,554 bytes; the registered public proxy returned HTTP 200, matching SHA-256 and 25 items (20 MCQ, 5 SA). Anonymous REST catalog discovery returned HTTP 200 with exactly one matching entry. The exact bytes passed the mocked full UI sitting; a real signed-in production sitting has not been performed.

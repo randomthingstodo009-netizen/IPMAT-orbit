@@ -47,3 +47,7 @@ See `SEQUENCES01-REVIEW.md` for its mathematical and scoped novelty checks, diff
 ## Inequalities 01 publication
 
 `INEQUALITIES01-REVIEW.md` records the calculation screens, targeted duplicate review, quality heuristic and verified publication. Four of twelve sets are now published; eight remain.
+
+## Functions 01 publication
+
+`FUNCTIONS01-REVIEW.md` records calculation screens, targeted duplicate review, heuristic caveats and verified publication. Five of twelve sets are now published; seven remain.
