@@ -1,0 +1,33 @@
+{
+  "status": "provisional-do-not-publish",
+  "purpose": "Test a possible paper balance, not an approved or published set. IDs refer to drafts.",
+  "mcq": [
+    "linear-advanced-01",
+    "linear-advanced-02",
+    "linear-review-03",
+    "lin-draft-03",
+    "linear-comp-01",
+    "weave-linear-01",
+    "linear-advanced-08",
+    "linear-review-01",
+    "lin-draft-04",
+    "linear-advanced-04",
+    "linear-review-04",
+    "lin-draft-07",
+    "linear-advanced-09",
+    "linear-advanced-03",
+    "linear-review-02",
+    "linear-advanced-10",
+    "lin-draft-01",
+    "weave-linear-02",
+    "linear-comp-03",
+    "lin-draft-02"
+  ],
+  "sa": [
+    "lin-draft-11",
+    "lin-draft-12",
+    "lin-draft-13",
+    "lin-draft-15",
+    "linear-comp-02"
+  ]
+}

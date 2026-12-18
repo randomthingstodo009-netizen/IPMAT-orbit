@@ -1,0 +1,67 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "logs-cand-01",
+      "qtype": "sa",
+      "prompt": "How many integers x satisfy log base 1/2 of (x² − 5x + 7) ≥ −1?",
+      "answerText": "2",
+      "explanation": "The quadratic x² − 5x + 7 has discriminant −3 and is positive for every real x. Since the logarithm base is below 1, the inequality reverses to x² − 5x + 7 ≤ 2. Thus x² − 5x + 5 ≤ 0; its roots are (5 ± √5)/2, so the only integer solutions are 2 and 3."
+    },
+    {
+      "id": "logs-cand-02",
+      "qtype": "mcq",
+      "prompt": "For positive x ≠ 1, suppose log base x of 4 plus log base 4 of x is 5/2. What is the product of all possible values of x?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "64"
+      ],
+      "answer": 2,
+      "explanation": "Let t = log₄x, so t is nonzero and logₓ4 = 1/t. Then 2t² − 5t + 2 = 0, giving t = 2 or 1/2. Thus x = 16 or 2 and their product is 32. Both bases are positive and not 1."
+    },
+    {
+      "id": "logs-cand-03",
+      "qtype": "sa",
+      "prompt": "How many integers x from 1 through 20 satisfy log₂(x − 1) > log₄(x + 3)?",
+      "answerText": "17",
+      "explanation": "The domain is x > 1. Multiplying by 2 and using the increasing base-2 logarithm, the inequality becomes (x − 1)² > x + 3, or x² − 3x − 2 > 0. In the domain this means x > (3 + √17)/2. The integers 4 through 20 work, giving 17."
+    },
+    {
+      "id": "logs-cand-04",
+      "qtype": "sa",
+      "prompt": "A positive integer n makes log₂ n + log₂(n + 2) an integer. Find n.",
+      "answerText": "2",
+      "explanation": "The condition says n(n + 2) is an integer power of 2. Consequently n and n + 2 are themselves powers of 2. They cannot be odd, since then both would have to equal 1. Write n = 2ᵃ and n + 2 = 2ᵇ with 1 ≤ a < b. Then 2ᵃ(2ᵇ⁻ᵃ − 1) = 2. The odd factor must be 1, yielding a = 1, b = 2 and n = 2. This checks: log₂2 + log₂4 = 3."
+    },
+    {
+      "id": "logs-cand-05",
+      "qtype": "mcq",
+      "prompt": "For x > 0 with x ≠ 1, log base x of 16 equals log base 4 of x. What is the product of all possible values of x?",
+      "options": [
+        "1/4",
+        "1/2",
+        "1",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Let u = log₂x, which is nonzero. The equation becomes 4/u = u/2, so u² = 8. The two logarithms are opposites, and the corresponding positive values of x are 2^(2√2) and 2^(−2√2). Their product is 1.",
+      "reviewStatus": "rejected",
+      "reviewNote": "Same underlying question as sec-qa-m12-q02 in the local bank, differing only in requested aggregate; do not publish."
+    },
+    {
+      "id": "logs-cand-06",
+      "qtype": "mcq",
+      "prompt": "How many real solutions does log₂(x² − 5x + 6) = log₂(x − 2) have?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "Both arguments must be strictly positive. In particular x > 2, and (x − 2)(x − 3) > 0 then forces x > 3. Equality of the arguments gives (x − 2)(x − 3) = x − 2. As x − 2 is nonzero, x = 4; it is in the domain. The apparent root x = 2 from expanding is inadmissible."
+    }
+  ]
+}

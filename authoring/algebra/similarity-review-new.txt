@@ -1,0 +1,11 @@
+9 selected drafts (of 86) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
+linear-review-04: 0.827 local match sec-qa-m12-q07 — manual review required
+linear-review-05: 0.782 local match ind9-mcq-21 — manual review required
+novel-poly-01: 0.767 local match ind23-mc-26 — manual review required
+linear-review-01 vs linear-advanced-01: 0.822 — manual review required
+linear-review-02 vs func-adv-01: 0.741 — manual review required
+linear-review-02 vs linear-advanced-06: 0.808 — manual review required
+linear-review-03 vs linear-review-02: 0.731 — manual review required
+linear-review-04 vs linear-advanced-05: 0.848 — manual review required
+linear-review-05 vs lin-draft-15: 0.789 — manual review required
+quad-cand-06 vs novel-poly-01: 0.872 — manual review required

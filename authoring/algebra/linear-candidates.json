@@ -1,0 +1,161 @@
+{
+  "status": "unpublished-candidates",
+  "purpose": "Draft items for the first of two new Linear Equations & Systems sets. Not a complete paper.",
+  "items": [
+    {
+      "id": "lin-draft-01",
+      "prompt": "A dispatch uses three types of crates. There are x small crates, y medium crates and z large crates, where x, y and z are positive integers and z = x + y. Each small, medium and large crate costs ₹5, ₹7 and ₹4 respectively to process. If the total cost is ₹221 and x ≠ y, how many ordered triples (x, y, z) are possible?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Substituting z = x + y gives 9x + 11y = 221. Modulo 9, 2y ≡ 5, so y ≡ 7 (mod 9). Positive y is at most 19, so y = 7 or 16. These give (x, y, z) = (16, 7, 23) and (5, 16, 21), both allowed."
+    },
+    {
+      "id": "lin-draft-02",
+      "prompt": "How many ordered pairs of integers (x, y) satisfy 5x + 3y = 31 and |x| + |y| ≤ 12?",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "All integer solutions are x = 2 + 3t and y = 7 − 5t for integer t. For t ≤ −1 the sum |x| + |y| is at least 13, and for t ≥ 3 it is at least 19. The three values t = 0, 1, 2 give (2, 7), (5, 2), (8, −3), all within the bound."
+    },
+    {
+      "id": "lin-draft-03",
+      "prompt": "A lab buys positive integer quantities x, y and z of three grades of sample. It buys 30 samples in total. Their prices are ₹1, ₹2 and ₹3 respectively, and the total price is ₹68. If x < y < z, how many triples (x, y, z) are possible?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Subtracting the total count from the total cost gives y + 2z = 38, while x = z − 8 and y = 38 − 2z. The inequalities 0 < x < y < z imply 38/3 < z < 46/3. Thus z = 13, 14 or 15, giving three triples."
+    },
+    {
+      "id": "lin-draft-04",
+      "prompt": "For which real values of k does the system x + y = 5, (k − 1)x + 2y = 10, and 3x + (k − 2)y = 15 have at least one real solution?",
+      "options": [
+        "3 only",
+        "5 only",
+        "3 and 5",
+        "Every real k"
+      ],
+      "answer": 2,
+      "explanation": "Subtract twice the first equation from the second and three times it from the third. This gives (k − 3)x = 0 and (k − 5)y = 0. Since x + y = 5, x and y cannot both be zero, so k must be 3 or 5. At k = 3, (x, y) = (5, 0); at k = 5, (x, y) = (0, 5). Both satisfy all three equations."
+    },
+    {
+      "id": "lin-draft-05",
+      "prompt": "A payment of ₹330 is made using at least one ₹7 voucher and at least one ₹11 voucher. If the total number of vouchers is even, how many possible ordered pairs (number of ₹7 vouchers, number of ₹11 vouchers) are there?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "Let x and y count ₹7 and ₹11 vouchers. Modulo 11, 7x ≡ 0, so x = 11t. Then y = 30 − 7t. Positivity gives t = 1, 2, 3, 4, and x + y = 30 + 4t is even in all four cases."
+    },
+    {
+      "id": "lin-draft-06",
+      "prompt": "A basket contains x red and y blue counters, with x and y positive integers. Red counters weigh 3 g each and blue counters weigh 5 g each. If the basket's contents weigh 77 g, how many distinct total numbers of counters can occur?",
+      "options": [
+        "4",
+        "6",
+        "3",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "The equation is 3x + 5y = 77. Modulo 3, y ≡ 1 (mod 3), so positivity permits y = 1, 4, 7, 10, 13. The corresponding totals x + y are 25, 23, 21, 19, 17, respectively. They are distinct, so the answer is five."
+    },
+    {
+      "id": "lin-draft-07",
+      "prompt": "For a positive integer number n of items, shop A charges ₹(2n + 17), but deducts ₹4 if n is divisible by 3. Shop B charges ₹(3n + 5) with no deduction. For how many integers n from 1 to 20 inclusive is A's final charge strictly less than B's?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 2,
+      "explanation": "If 3 does not divide n, A is cheaper exactly when n > 12: the eligible values are 13, 14, 16, 17, 19, 20. If 3 divides n, the deduction changes the inequality to n > 8: the eligible values are 9, 12, 15, 18. The two disjoint lists contain 10 values."
+    },
+    {
+      "id": "lin-draft-08",
+      "prompt": "How many real ordered pairs (x, y) satisfy x + y = 8 and |x − 2| + |y − 3| = 5?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Infinitely many"
+      ],
+      "answer": 2,
+      "explanation": "Substitute y = 8 − x to obtain |x − 2| + |x − 5| = 5. Between 2 and 5 the left side is 3. For x < 2 it equals 7 − 2x, yielding x = 1; for x > 5 it equals 2x − 7, yielding x = 6. Thus the two ordered pairs are (1, 7) and (6, 2)."
+    },
+    {
+      "id": "lin-draft-09",
+      "prompt": "Three positive prices a, b and c satisfy 2a + 3b + 4c = 101 and 5a + 4b + 3c = 106. What is the combined price a + b + c?",
+      "options": [
+        "29",
+        "207/7",
+        "30",
+        "207/5"
+      ],
+      "answer": 1,
+      "explanation": "Adding the two given equations produces 7a + 7b + 7c = 207, so a + b + c = 207/7. The individual prices need not be uniquely determined for their sum to be fixed. For example b = 10 gives positive a = 51/14 and c = 223/14, so the conditions are consistent."
+    },
+    {
+      "id": "lin-draft-10",
+      "prompt": "A line with equation 4x + 7y = 100 contains positive integer lattice points. How many of these points also satisfy x > y?",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Modulo 4, y is a multiple of 4. The positive solutions are (18, 4), (11, 8) and (4, 12). Only the first two have x > y."
+    },
+    {
+      "id": "lin-draft-11",
+      "qtype": "sa",
+      "prompt": "A basket contains exactly 20 fruits, each weighing either 8 units or 5 units. Both weights occur. How many different total weights divisible by 7 are possible?",
+      "answerText": "3",
+      "explanation": "If x fruits weigh 8 units, the total is 8x + 5(20 − x) = 100 + 3x, with 1 ≤ x ≤ 19. Divisibility by 7 gives 3x ≡ 5 (mod 7), or x ≡ 4 (mod 7). Thus x = 4, 11 or 18. These give three distinct weights."
+    },
+    {
+      "id": "lin-draft-12",
+      "qtype": "sa",
+      "prompt": "For a real constant k the system (k − 3)x + 2y = 6 and 2x + (k − 3)y = 6 has a real solution satisfying x + y = 3. Find k.",
+      "answerText": "5",
+      "explanation": "Adding the two equations yields (k − 1)(x + y) = 12. The stated sum therefore forces k − 1 = 4, giving k = 5. At k = 5 both equations reduce to 2x + 2y = 6, so solutions exist."
+    },
+    {
+      "id": "lin-draft-13",
+      "qtype": "sa",
+      "prompt": "A four-digit integer has the form abab, where a and b are digits and a is nonzero. How many such integers are divisible by 36?",
+      "answerText": "2",
+      "explanation": "Divisibility by 36 requires divisibility by both 4 and 9. The digit sum is 2(a+b), so a+b is a multiple of 9; since 1 ≤ a+b ≤ 18, it is 9 or 18. When the sum is 18 the only possibility is (9,9), which fails divisibility by 4. For a+b=9, the last two digits equal 9a+9 and must be divisible by 4. Thus a ≡ 3 (mod 4), giving a=3 or 7. The two integers are 3636 and 7272."
+    },
+    {
+      "id": "lin-draft-14",
+      "qtype": "sa",
+      "prompt": "A real linear function f satisfies f(1) = 5 and f(f(1)) = 17. Find f(7).",
+      "answerText": "23",
+      "explanation": "Since f(1) = 5, the second condition is f(5) = 17. The slope is therefore (17−5)/(5−1) = 3, so f(x) = 3x + 2 and f(7) = 23."
+    },
+    {
+      "id": "lin-draft-15",
+      "qtype": "sa",
+      "prompt": "A function f is defined for every real number and satisfies f(x) + 2f(1 − x) = 3x + 9 for every real x. Find f(−1).",
+      "answerText": "8",
+      "explanation": "At x=2 and x=−1 the relation gives f(2)+2f(−1)=15 and 2f(2)+f(−1)=6. Eliminating f(2) yields 3f(−1)=24, so f(−1)=8. These equations have a unique solution; the original relation is consistent, for example with f(x)=−3x+5."
+    }
+  ]
+}

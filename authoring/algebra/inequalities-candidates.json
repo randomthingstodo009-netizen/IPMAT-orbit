@@ -1,0 +1,10 @@
+{
+ "status":"unpublished-candidates",
+ "items":[
+  {"id":"ineq-cand-01","qtype":"sa","prompt":"How many integers x in [−10, 20] satisfy |x − 2| + |x − 6| < |x − 10|?","answerText":"7","explanation":"For x ≤ 2 the inequality is 8 − 2x < 10 − x, giving x > −2. For 2 ≤ x ≤ 6 it is 4 < 10 − x, giving x < 6. For 6 ≤ x ≤ 10 it would require x < 6, and for x ≥ 10 it would require x < −2; neither yields a solution in its case. Thus −2 < x < 6, containing the seven integers −1 through 5."},
+  {"id":"ineq-cand-02","qtype":"mcq","prompt":"How many integers x in [−4, 8] satisfy (x − 3)²/(x − 1) < x + 1?","options":["10","11","12","13"],"answer":2,"explanation":"The original denominator requires x ≠ 1. Bringing the right side across gives (10 − 6x)/(x − 1) < 0, hence x < 1 or x > 5/3. In the stated range these give −4 through 0 and 2 through 8, a total of 5 + 7 = 12."},
+  {"id":"ineq-cand-03","qtype":"sa","prompt":"How many integers x in [−5, 10] satisfy |x + 1| < 2|x − 2|?","answerText":"11","explanation":"Both sides are nonnegative, so squaring preserves this strict comparison. The resulting inequality simplifies to 3(x − 1)(x − 5) > 0, hence x < 1 or x > 5. There are six integers from −5 to 0 and five from 6 to 10: eleven in all."},
+  {"id":"ineq-cand-04","qtype":"sa","prompt":"For how many integers k is x² − 2kx + 2k + 8 strictly positive for every real x?","answerText":"5","explanation":"The minimum occurs at x = k and equals −k² + 2k + 8. Strict positivity requires k² − 2k − 8 < 0, i.e. −2 < k < 4. The five integers are −1, 0, 1, 2 and 3. At the endpoints the minimum is zero and is not allowed."},
+  {"id":"ineq-cand-05","qtype":"mcq","prompt":"Positive real x and y obey xy = 9. What is the smallest possible value of x + 4y?","options":["6","9","12","18"],"answer":2,"explanation":"By AM–GM, x + 4y ≥ 2√(4xy) = 12. Equality requires x = 4y; together with xy = 9 and positivity this gives x = 6 and y = 3/2. The lower bound is attained, so it is the minimum."}
+ ]
+}

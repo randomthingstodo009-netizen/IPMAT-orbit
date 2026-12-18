@@ -1,0 +1,126 @@
+LOCAL text-word shortlist. Must review actual mathematical structure; not a novelty certificate.
+
+linear-advanced-01: Two positive real numbers g and b satisfy 3g + 5b = 150 and b ≤ g ≤ 2b. How many distinct integer values can g + 5b take?
+  0.597 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.597 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.472 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+linear-advanced-02: Courier A charges ₹4 per parcel holding up to 3 items; courier B charges ₹5 per parcel holding up to 4 items. Each courier uses the fewest parcels possible, and a consignment uses only one courier. For how many integer consignment sizes n from 1 to 24 inclusive are the two total charges equal?
+  0.315 rpv2-mcq-18: A courier firm splits a consignment among three depots A, B and C in a fixed ratio, but the agreement is written only as A to B is 2 : 5 and B to C is 3 : 4. The branch manager at C reports that C holds 280 more parcels than A, and the regional office needs the parcel count at B before it can send a vehicle. How many parcels are at B?
+  0.307 geo-m3-m2-q28: A stationer is packing cardboard gift boxes that are 12 cm long, 5 cm wide and 4 cm high on the inside, and charges the courier by internal volume. The courier's form wants the volume of one box in cubic centimetres before the consignment is accepted. What should the stationer enter?
+  0.307 geo-m3-m1-q28: A stationer is packing cardboard gift boxes that are 8 cm long, 5 cm wide and 3 cm high on the inside, and charges the courier by internal volume. The courier's form wants the volume of one box in cubic centimetres before the consignment is accepted. What should the stationer enter?
+
+linear-review-03: For how many integers a in [−5, 10] does the system ax + 3y = 10 and 2x + ay = 10 have a solution with x > 0 and y > 0?
+  0.714 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.714 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+  0.569 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+
+lin-draft-03: A lab buys positive integer quantities x, y and z of three grades of sample. It buys 30 samples in total. Their prices are ₹1, ₹2 and ₹3 respectively, and the total price is ₹68. If x < y < z, how many triples (x, y, z) are possible?
+  0.254 ind11-sa-11: A trader buys an article for Rs 400 and sells it for Rs 500. What is the profit as a percentage of the cost price?
+  0.245 roh2-qa-12: Price of oil drops by 20%. A housewife buys 5 kg more for Rs 800. Reduced price per kg?
+  0.245 pct2-mcq-10: Price of oil drops by 20%. A housewife buys 5 kg more for Rs 800. Reduced price per kg?
+
+linear-comp-01: Let f(x) = max{2x + 1, 10 − x} and g(x) = max{x + 4, 7 − 2x}. What is the sum of all real solutions to f(x) = g(x)?
+  0.534 ind26-mc-39: If x is a real number such that max(min(x, 2 - x), x - 4, 2x - 8) = π - 3, then the number of possible values of x is
+  0.488 ind21-sa-09: If a function f(a) = max(a, 0), then the smallest integer value of x for which the equation f(x - 3) + 2f(x + 1) = 8 holds true is ____.
+  0.392 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
+
+weave-linear-01: Three positive lengths x, y and z satisfy x + y = 10, y + z = 12 and z + x = k. For how many integer values of k can x, y and z form a non-degenerate triangle?
+  0.354 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.354 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.328 ind23-mc-31: In a triangle ABC, let D be the mid-point of BC, and AM be the altitude on BC. If the lengths of AB, BC and CA are in the ratio of 2 : 4 : 3, then the ratio of the lengths of BM and AD would be
+
+linear-advanced-08: Positive real x and y satisfy log₂x + log₄y = 5 and log₂y + log₄x = 4. Find xy.
+  0.438 sa-p7-q04: For a real x greater than 1, log₂x + log₄x + log₈x = 11. A second number y satisfies log_x y = 2. The value of y is ____.
+  0.295 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.295 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+linear-review-01: Non-negative real numbers u and v satisfy 2u + 3v = 30. How many distinct integer values can ⌊u⌋ + ⌊v⌋ take?
+  0.601 sec-qa-m12-q23: How many ordered triples of non-negative integers (x, y, z) satisfy x + y + z = 10, x ≥ 2 and y ≤ 3?
+  0.590 ind22-mc-37: If f(x² + f(y)) = x f(x) + y for all non-negative integers x and y, then the value of [f(0)]² + f(0) equals
+  0.498 sec-qa-m12-q06: For non-negative real x, how many solutions are there to |x| + |x − 4| = x + 2?
+
+lin-draft-04: For which real values of k does the system x + y = 5, (k − 1)x + 2y = 10, and 3x + (k − 2)y = 15 have at least one real solution?
+  0.625 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.625 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+  0.498 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+
+linear-advanced-04: Positive integers a, b and c satisfy 2a + 3b + 4c = 105 and 5a + 4b + 3c = 105. How many distinct values can c take?
+  0.597 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.597 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.472 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+linear-review-04: Nonzero real numbers x, y and z satisfy x + y + z = 0, 2x + 3y + 5z = 0 and 1/x + 1/y + 1/z = 7/60. What is xyz?
+  0.762 sec-qa-m12-q07: Real numbers x, y and z satisfy x + y + z = 9, xy + yz + zx = 23 and xyz = 15. What is x³ + y³ + z³?
+  0.451 jip26-qa-22: If x + y + z = 7, x² + y² + z² = 85 and x³ + y³ + z³ = 913, then the value of the cube root of xyz is
+  0.413 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+
+lin-draft-07: For a positive integer number n of items, shop A charges ₹(2n + 17), but deducts ₹4 if n is divisible by 3. Shop B charges ₹(3n + 5) with no deduction. For how many integers n from 1 to 20 inclusive is A's final charge strictly less than B's?
+  0.344 sa-p8-q12: The number of integers from 1 to 1000 inclusive that are divisible by 3 but not by 5 is ____.
+  0.326 ind10-mcq-18: How many of the numbers from 1 to 20 inclusive are divisible by 4?
+  0.252 jip24-lr-28: If the miscellaneous charges are ₹6,000, how much more are 'Binding and Cutting charges' than 'Royalty'?
+
+linear-advanced-09: Real numbers x and y satisfy x ≥ 0, y ≥ 0, x + y ≤ 10 and 2x + y ≤ 14. What is the maximum possible value of 3x + 2y?
+  0.611 ind23-sa-09: Let a, b, c, d be positive integers such that a + b + c + d = 2023. If a : b = 2 : 5 and c : d = 5 : 2, then the maximum possible value of a + c is ____.
+  0.565 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.565 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+linear-advanced-03: For an integer k with 1 ≤ k ≤ 30, the equations x + y = k + 4 and 2x + 5y = 3k + 22 have a solution in positive integers with x < y. For how many values of k is this true?
+  0.908 sec-qa-m8-q16: The equations kx + 4y = 9 and 3x + 6y = 11 have no solution. What is the value of k?
+  0.908 sec-qa-m7-q16: The equations kx + 3y = 7 and 2x + 6y = 11 have no solution. What is the value of k?
+  0.650 sec-qa-m10-q08: The pair of equations 3x + 4y = 29 and 2x + 3y = 21 has a unique solution. What is the value of x + y?
+
+linear-review-02: For how many integers k in [−8, 8] does the system |x| + |y| = 5 and x + y = k have exactly two distinct real ordered-pair solutions (x, y)?
+  0.548 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
+  0.439 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.400 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+
+linear-advanced-10: The equations (k − 1)x + 2y = 1 and 2x + (k − 1)y = k have either no solution or infinitely many solutions. What is the sum of all possible real values of k?
+  0.640 alg-lin-m3-q11: For what value of m do 2x + 4y = 10 and 3x + my = 15 have infinitely many solutions?
+  0.577 sec-qa-m8-q16: The equations kx + 4y = 9 and 3x + 6y = 11 have no solution. What is the value of k?
+  0.577 sec-qa-m7-q16: The equations kx + 3y = 7 and 2x + 6y = 11 have no solution. What is the value of k?
+
+lin-draft-01: A dispatch uses three types of crates. There are x small crates, y medium crates and z large crates, where x, y and z are positive integers and z = x + y. Each small, medium and large crate costs ₹5, ₹7 and ₹4 respectively to process. If the total cost is ₹221 and x ≠ y, how many ordered triples (x, y, z) are possible?
+  0.249 roh2-qa-01: Three crates are weighed at a depot. Crate A is 25% heavier than crate C, and crate B is 10% lighter than crate C. The loader quotes the excess of A over B as a percentage of B, because that is how the vehicle's allowance is written. What is that percentage?
+  0.249 pct1-mcq-22: Three crates are weighed at a depot. Crate A is 25% heavier than crate C, and crate B is 10% lighter than crate C. The loader quotes the excess of A over B as a percentage of B, because that is how the vehicle's allowance is written. What is that percentage?
+  0.234 alg-ineq-m2-q12: A lift is rated to carry at most 750 kg. A delivery of 8 identical crates is loaded into it along with a driver who weighs 70 kg. What is the greatest whole-number weight, in kilograms, that each crate can have?
+
+weave-linear-02: The system x + y + z = 12, 2x + 3y + 5z = 36, and 4x + 5y + kz = t has infinitely many real solutions. What is k + t?
+  0.867 alg-lin-m3-q11: For what value of m do 2x + 4y = 10 and 3x + my = 15 have infinitely many solutions?
+  0.492 ind23-sa-03: The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.
+  0.448 sec-qa-m12-q08: For real x, 1/(x − 1) + 1/(x − 3) = 1. What is the product of all solutions?
+
+linear-comp-03: Positive integers x and y satisfy x² − y² = 80. How many distinct values can x + y take?
+  0.597 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.597 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.472 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+lin-draft-02: How many ordered pairs of integers (x, y) satisfy 5x + 3y = 31 and |x| + |y| ≤ 12?
+  1.000 alg-lin-m3-q07: How many ordered pairs of positive integers (x, y) satisfy 3x + 5y = 41?
+  0.749 nsx-lcm-m1-q12: How many ordered pairs of positive integers (a, b) satisfy a · b = 3600 and gcd(a, b) = 6?
+  0.692 nsx-rem-m1-q10: The five-digit number 8x2y6 is divisible by 11. How many ordered pairs of digits (x, y) satisfy this?
+
+lin-draft-11: A basket contains exactly 20 fruits, each weighing either 8 units or 5 units. Both weights occur. How many different total weights divisible by 7 are possible?
+  0.334 ind21-sa-07: What is the minimum number of weights which enable us to weigh any integer number of grams of gold from 1 to 100 on a standard balance with two pans? (Weights can be placed only on the left pan.)
+  0.243 sec-qa-m1-q06: How many integers from 1 to 1000 are divisible by both 6 and 8?
+  0.243 nsx-lcm-m1-s02: How many integers from 1 to 500 are divisible by both 4 and 6?
+
+lin-draft-12: For a real constant k the system (k − 3)x + 2y = 6 and 2x + (k − 3)y = 6 has a real solution satisfying x + y = 3. Find k.
+  0.467 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.467 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+  0.372 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+
+lin-draft-13: A four-digit integer has the form abab, where a and b are digits and a is nonzero. How many such integers are divisible by 36?
+  0.467 nsx-dig-m1-q07: How many four-digit numbers are divisible by 7?
+  0.393 ind25-mc-39: The number of integers greater than 5000 and divisible by 5 that can be formed with the digits 1, 3, 5, 7, 8, 9, where no digit is repeated, is
+  0.377 sec-qa-m7-q29: How many four-digit numbers divisible by 4 can be formed from the digits 1, 2, 3, 4 and 5 without repeating any digit?
+
+lin-draft-15: A function f is defined for every real number and satisfies f(x) + 2f(1 − x) = 3x + 9 for every real x. Find f(−1).
+  0.811 koz-qa-03: A function is defined by f(x) = 2x − 4 for every real x. What is the value of f(f(4))?
+  0.670 sa-p6-q04: A function f satisfies f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 8. Find f(10).
+  0.670 sa-p4-q05: A function f satisfies f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 7. Find f(8).
+
+linear-comp-02: A real-valued function f is defined for every real x and obeys f(3x + 2) = 2f(x) + x for every real x. Given f(2) = 4, find f(−1) + f(0).
+  0.635 koz-qa-03: A function is defined by f(x) = 2x − 4 for every real x. What is the value of f(f(4))?
+  0.427 ind8-mcq-08: The function f is defined by f(x) = ax + b, where a and b are constants with a greater than zero, and it is given that f(f(x)) = 9x + 8 for every x. What is f(3)?
+  0.414 ind19-sa-03: A real-valued function f satisfies the relation f(x)f(y) = f(2xy + 3) + 3f(x + y) - 3f(y) + 6y for all real numbers x and y. Then the value of f(8) is ____.

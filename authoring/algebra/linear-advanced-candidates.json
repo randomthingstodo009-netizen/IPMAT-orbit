@@ -1,0 +1,65 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "linear-advanced-01", "qtype": "mcq",
+      "prompt": "Two positive real numbers g and b satisfy 3g + 5b = 150 and b ≤ g ≤ 2b. How many distinct integer values can g + 5b take?",
+      "options": ["15", "16", "17", "18"], "answer": 2,
+      "explanation": "Write g = (150 − 5b)/3. The inequalities give 150/11 ≤ b ≤ 75/4. The requested expression is 50 + 10b/3, so it can be any real number in [1050/11, 225/2]. Its integer values are 96 through 112, inclusive: 17 values. Every value in this interval is attained because the expression varies continuously with b."
+    },
+    {
+      "id": "linear-advanced-02", "qtype": "mcq",
+      "prompt": "Courier A charges ₹4 per parcel holding up to 3 items; courier B charges ₹5 per parcel holding up to 4 items. Each courier uses the fewest parcels possible, and a consignment uses only one courier. For how many integer consignment sizes n from 1 to 24 inclusive are the two total charges equal?",
+      "options": ["2", "3", "4", "5"], "answer": 1,
+      "explanation": "Equality is 4⌈n/3⌉ = 5⌈n/4⌉. Coprimality forces the two parcel counts to be 5t and 4t. The upper bound n ≤ 24 makes t = 1 the only positive possibility. The two ceiling conditions are 13 ≤ n ≤ 15 and 13 ≤ n ≤ 16 respectively, so n = 13, 14, 15."
+    },
+    {
+      "id": "linear-advanced-03", "qtype": "mcq",
+      "prompt": "For an integer k with 1 ≤ k ≤ 30, the equations x + y = k + 4 and 2x + 5y = 3k + 22 have a solution in positive integers with x < y. For how many values of k is this true?",
+      "options": ["3", "4", "5", "6"], "answer": 1,
+      "explanation": "Elimination yields y = (k + 14)/3 and x = (2k − 2)/3. The integrality condition is k ≡ 1 (mod 3). Positivity requires k > 1, and x < y requires k < 16. In the stated range the four valid values are 4, 7, 10 and 13."
+    },
+    {
+      "id": "linear-advanced-04", "qtype": "mcq",
+      "prompt": "Positive integers a, b and c satisfy 2a + 3b + 4c = 105 and 5a + 4b + 3c = 105. How many distinct values can c take?",
+      "options": ["5", "6", "7", "8"], "answer": 2,
+      "explanation": "Adding gives a + b + c = 30; subtracting gives c = 3a + b. Thus 2a + b = 15, with a, b positive integers. The possible a values are 1 through 7, and c = a + 15 takes the seven distinct values 16 through 22."
+    },
+    {
+      "id": "linear-advanced-05", "qtype": "mcq",
+      "prompt": "Nonzero real numbers x and y satisfy 1/x + 1/y = 5/12 and 2/x − 1/y = 1/12. What is x² + y²?",
+      "options": ["40", "48", "52", "64"], "answer": 2,
+      "explanation": "Put u = 1/x and v = 1/y. Adding the equations gives 3u = 1/2, so u = 1/6; then v = 1/4. Both are nonzero, yielding x = 6, y = 4 and x² + y² = 52."
+    },
+    {
+      "id": "linear-advanced-06", "qtype": "mcq",
+      "prompt": "For how many integers a in [−5, 15] does |x − a| + |x − 5| = 6 have exactly two distinct real solutions x?",
+      "options": ["9", "10", "11", "12"], "answer": 2,
+      "explanation": "The least possible value of the left side is |a − 5|, attained on the interval between a and 5. If |a − 5| < 6 there is one solution on each outside ray; if equality holds there are infinitely many solutions, and if it exceeds 6 there are none. Therefore −1 < a < 11, giving the eleven integers 0 through 10."
+    },
+    {
+      "id": "linear-advanced-07", "qtype": "mcq",
+      "prompt": "Workers A and B together complete a job in 12 days, B and C in 15 days, and A and C in 20 days. All three work together for t days; then A leaves, and B and C finish the remainder in exactly 2 days. What is t?",
+      "options": ["22/3 days", "8 days", "26/3 days", "28/3 days"], "answer": 2,
+      "explanation": "The sum of the three pair rates is twice the all-worker rate, so the latter is (1/12 + 1/15 + 1/20)/2 = 1/10 per day. B and C complete 2/15 of the job after A leaves. Hence t/10 + 2/15 = 1, giving t = 26/3 days. The individual rates 1/30, 1/20 and 1/60 are positive."
+    },
+    {
+      "id": "linear-advanced-08", "qtype": "mcq",
+      "prompt": "Positive real x and y satisfy log₂x + log₄y = 5 and log₂y + log₄x = 4. Find xy.",
+      "options": ["16", "32", "64", "128"], "answer": 2,
+      "explanation": "Set u = log₂x and v = log₂y. The equations are 2u + v = 10 and u + 2v = 8, giving u = 4 and v = 2. Thus xy = 2^(u+v) = 64."
+    },
+    {
+      "id": "linear-advanced-09", "qtype": "mcq",
+      "prompt": "Real numbers x and y satisfy x ≥ 0, y ≥ 0, x + y ≤ 10 and 2x + y ≤ 14. What is the maximum possible value of 3x + 2y?",
+      "options": ["20", "21", "24", "28"], "answer": 2,
+      "explanation": "Add the last two constraints to obtain 3x + 2y ≤ 24. Equality is attained where x + y = 10 and 2x + y = 14, namely at (4, 6), which is feasible. Therefore the bound is the maximum, 24."
+    },
+    {
+      "id": "linear-advanced-10", "qtype": "mcq",
+      "prompt": "The equations (k − 1)x + 2y = 1 and 2x + (k − 1)y = k have either no solution or infinitely many solutions. What is the sum of all possible real values of k?",
+      "options": ["0", "1", "2", "4"], "answer": 2,
+      "explanation": "The determinant (k − 1)² − 4 is zero exactly at k = −1 and k = 3. At k = −1 the second equation is the negative of the first, so there are infinitely many solutions. At k = 3 the left sides coincide but the right sides differ, so there is no solution. The required sum is −1 + 3 = 2."
+    }
+  ]
+}

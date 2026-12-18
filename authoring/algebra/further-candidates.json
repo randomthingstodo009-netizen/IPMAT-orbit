@@ -1,0 +1,61 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "further-seq-01",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "The sequence a₁, a₂, … is defined by a₁ = 1 and aₙ₊₁ = 2aₙ + 3 for n ≥ 1. How many of its first 30 terms are divisible by 5?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "Adding 3 gives aₙ₊₁ + 3 = 2(aₙ + 3), so aₙ = 2^(n+1) − 3. Thus 5 divides aₙ exactly when 2^(n+1) ≡ 3 (mod 5). Powers of 2 repeat modulo 5 with period 4, and 3 occurs at exponent 3 modulo 4. The eligible indices are n = 2, 6, …, 30: eight in all."
+    },
+    {
+      "id": "further-seq-02",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "An arithmetic progression has positive first term and positive common difference. The sum of its first and fifth terms is 20, and the product of its second and fourth terms is 84. What is the sum of its first ten terms?",
+      "options": [
+        "180",
+        "190",
+        "200",
+        "210"
+      ],
+      "answer": 2,
+      "explanation": "Let the first term be a and common difference d. The first condition is a + 2d = 10. The second is (a + d)(a + 3d) = (10 − d)(10 + d) = 84, giving d² = 16. Positivity of d selects d = 4, so a = 2 and S₁₀ = 5(2a + 9d) = 200. Both original conditions hold."
+    },
+    {
+      "id": "further-surds-01",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "Find the sum of all real solutions of √(x + 4) + √(12 − x) = 5.",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "Put u = √(x + 4) and v = √(12 − x). Then u, v ≥ 0, u² + v² = 16 and u + v = 5, so 2uv = 9. Hence u and v are the two distinct positive roots of t² − 5t + 9/2 = 0. Both orders (u, v) occur and give the two x values u² − 4 and v² − 4. Their sum is u² + v² − 8 = 8. The construction verifies both solutions rather than relying on squaring alone."
+    },
+    {
+      "id": "further-functions-01",
+      "topic": "Functions & Extrema",
+      "qtype": "mcq",
+      "prompt": "Let f(x) = x² − 4x + 5 for real x. How many integers x satisfy f(x) + f(6 − x) ≤ 22 and make f(x) divisible by 5?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Completing the square gives f(x) + f(6 − x) = 2(x − 3)² + 4. The inequality therefore restricts integer x to 0 through 6. Modulo 5, f(x) ≡ x(x − 4), so f(x) is divisible by 5 exactly when x ≡ 0 or 4 (mod 5). The permitted values are 0, 4 and 5, making three."
+    }
+  ]
+}

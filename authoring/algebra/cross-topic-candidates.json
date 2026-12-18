@@ -1,0 +1,57 @@
+{
+  "status": "unpublished-candidates",
+  "purpose": "Further original candidates for examination-level review, not complete practice sets.",
+  "items": [
+    {
+      "id": "alg-draft-poly-01",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "For how many integer values of k does x² − (k + 1)x + k + 6 = 0 have two distinct positive integer roots?",
+      "options": ["1", "2", "3", "4"],
+      "answer": 1,
+      "explanation": "Let the roots be r and s. Evaluating the monic polynomial at 1 gives (r − 1)(s − 1) = 6. Since r and s are positive integers, neither equals 1 and both r − 1 and s − 1 are positive. The unordered factor pairs of 6 give roots {2, 7} or {3, 4}; both are distinct. Their sums are 9 and 7, so k is 8 or 6."
+    },
+    {
+      "id": "alg-draft-mod-01",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "How many integers x in the closed interval [−10, 10] satisfy (x − 2)(x + 1)² / ((x − 5)(x + 3)) > 0?",
+      "options": ["6", "7", "8", "9"],
+      "answer": 2,
+      "explanation": "The denominator excludes x = −3 and 5. The square is positive except at x = −1, which is also excluded by strictness. A sign chart using −3, 2 and 5 gives the positive intervals (−3, 2) and (5, ∞), with −1 removed. In [−10, 10], these give −2, 0, 1 and 6, 7, 8, 9, 10: eight integers."
+    },
+    {
+      "id": "alg-draft-log-01",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "sa",
+      "prompt": "How many integers n make log₂(n − 1) + log₂(9 − n) at least 3?",
+      "answerText": "5",
+      "explanation": "The arguments must both be positive, so 1 < n < 9. The inequality is equivalent to (n − 1)(9 − n) ≥ 8, or (n − 5)² ≤ 8. Among the permitted integers this gives n = 3, 4, 5, 6, 7."
+    },
+    {
+      "id": "alg-draft-indices-01",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "A real number x satisfies 2ˣ + 2⁻ˣ = 3. What is 8ˣ + 8⁻ˣ?",
+      "options": ["9", "15", "18", "27"],
+      "answer": 2,
+      "explanation": "Let u = 2ˣ and v = 2⁻ˣ. Then u + v = 3 and uv = 1. The required sum is u³ + v³ = (u + v)³ − 3uv(u + v) = 27 − 9 = 18. Both real x values give the same result."
+    },
+    {
+      "id": "alg-draft-seq-01",
+      "topic": "Sequences & Series",
+      "qtype": "sa",
+      "prompt": "An arithmetic progression has positive integer first term a and positive integer common difference d, with gcd(a, d) = 1. Its sum through ten terms is five times its sum through four terms. Among its first 100 terms, how many are divisible by 7?",
+      "answerText": "14",
+      "explanation": "The sum condition gives 5(2a + 9d) = 10(2a + 3d), hence 2a = 3d. Positivity and gcd(a, d) = 1 force (a, d) = (3, 2). Term n is 2n + 1, which is divisible by 7 exactly when n ≡ 3 (mod 7). The indices are 3, 10, …, 94, giving 14 terms."
+    },
+    {
+      "id": "alg-draft-func-01",
+      "topic": "Functions & Extrema",
+      "qtype": "sa",
+      "prompt": "Let f(x) = |x − 1| + |x − 5| + |x − 9| for real x. How many integers x satisfy f(x) ≤ 10?",
+      "answerText": "5",
+      "explanation": "For 1 ≤ x ≤ 5, f(x) = 13 − x, which is at most 10 exactly when x ≥ 3. For 5 ≤ x ≤ 9, f(x) = x + 3, which is at most 10 exactly when x ≤ 7. Outside [1, 9], the value is at least 12. Thus the complete solution interval is [3, 7], containing five integers."
+    }
+  ]
+}
