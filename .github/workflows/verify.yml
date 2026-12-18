@@ -655,8 +655,11 @@ jobs:
 
       # The CAT full-length practice paper is entirely original, separate from
       # the Previous Year shelf, and runs with CAT-style section locks/scoring.
-      - name: Original CAT mock matches its stated blueprint and is reachable
-        run: python3 tools/build_cat_mock01.py --check && node tools/cat_mock01_probe.js
+      - name: Original CAT mock data matches its generator
+        run: python3 tools/build_cat_mock01.py --check || { echo '::error title=CAT mock data check failed::Committed CAT paper data does not match the generator.'; exit 1; }
+
+      - name: Original CAT mock is reachable and follows its blueprint
+        run: node tools/cat_mock01_probe.js
 
       # The two IPMAT Rohtak papers carry questions the paper itself dropped.
       # This asserts the cards match the paper, that no note contradicts itself,

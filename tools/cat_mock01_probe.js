@@ -95,7 +95,7 @@ dom.window.close();
 if (failures.length) {
   // Keep the failed assertions visible in the GitHub check annotation as well
   // as the action log, which makes CI failures diagnosable at the PR surface.
-  process.stderr.write('::error title=CAT mock probe failed::' + failures.join('; ') + '\n');
+  process.stdout.write('::error title=CAT mock probe failed::' + failures.join('; ') + '\n');
   process.exit(1);
 }
 console.log('\nCAT Mock 01 probe passed.');
