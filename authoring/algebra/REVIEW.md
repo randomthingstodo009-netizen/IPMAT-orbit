@@ -51,3 +51,7 @@ See `SEQUENCES01-REVIEW.md` for its mathematical and scoped novelty checks, diff
 ## Functions 01 publication
 
 `FUNCTIONS01-REVIEW.md` records calculation screens, targeted duplicate review, heuristic caveats and verified publication. Five of twelve sets are now published; seven remain.
+
+## Logs 01 publication
+
+`LOGS01-REVIEW.md` records its calculation and targeted novelty checks, remaining concerns about variety and independent difficulty certification, and verified publication. Six of twelve sets are published; the second set in each topic remains outstanding.

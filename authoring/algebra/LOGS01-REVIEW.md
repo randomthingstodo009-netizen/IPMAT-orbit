@@ -12,3 +12,7 @@ Provisional original practice, not an official paper: 20 MCQ and 5 SA. Source ma
 - The exact provisional bytes passed `test_logs_ui.cjs`, a mocked 25-question, 100-point sitting. Shared practice/loader probes also passed. This is not a real signed-in production sitting.
 
 Publication is not implied by this file; record live publication and verification below if completed.
+
+## Publication and verification
+
+Published and registered as `b2-alg-logs-exam-01`, asset `site-assets/sha256-5257b273ec352c14560df338adc48bf3239e75374c8b0ab3b736066b1d1bb702.json`. Trusted publishing returned HTTP 200 for 19,288 bytes. The registered public proxy returned HTTP 200 with matching SHA-256 and 25 questions (20 MCQ, 5 SA). Anonymous REST catalog discovery returned HTTP 200 and exactly one matching entry. The exact bytes passed a mocked full sitting; a real signed-in production sitting remains untested.
