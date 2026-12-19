@@ -137,6 +137,14 @@ Fetched all nine chunks of Apti4all's CAT 2024 VARC Slot 1 page. Matched all 24 
 
 The secondary keyed answers and answer text in Orbit align on this crosswalk. Both sentence-placement answers are matched by blank number rather than source letter; the source page itself notes shuffled choice ordering. This is secondary evidence only. The present step matched source question/stem and answer; it did not compare every source option character-for-character or systematically validate all Orbit explanations. Official IIM response sheets were not available.
 
+## CAT 2020 QA Slot 1 source answer crosswalk (new)
+
+Fetched all five chunks of Apti4all CAT 2020 QA Slot 1. Matched the 26 Apti questions to Orbit by wording/content; these question numbers differ substantially. Source question → Orbit record → source worked value:
+
+`1→14 (≈82 s); 2→07 (90 km/h); 3→19 (12 km/h); 4→04 (≈67% increase); 5→12 (20,000); 6→23 (≈66.4%); 7→10 (5,544); 8→25 (62); 9→08 (6); 10→15 (6 positive integers); 11→06 (0 roots); 12→01 (21); 13→26 (8 litres); 14→22 (3√π(5+12/π)); 15→13 (9); 16→17 (243); 17→09 (unresolved OCR form; Orbit remains void); 18→11 (1 root); 19→20 (46); 20→24 (84 kg); 21→03 (12 years); 22→18 (6π/25); 23→21 (log₂(1/3)); 24→02 (20); 25→05 (36); 26→16 (3).`
+
+This crosswalk supports answer-value matching against a secondary solved page, not official verification or exact choice-letter transfer. In particular, source Q14 is the rectangle/perimeter problem and maps by content to Orbit Q22; do not confuse it with source Q22, the rhombus-circle ratio (Orbit Q18). Orbit's rectangle answer follows the displayed formula and independent geometry; no source option letter is claimed. Orbit QA Q9 (`cat-pyq-2020-qa-08`, A+B=6) and Q17 (`cat-pyq-2020-qa-09`, radical-power expression) remain void because the supplied export's choice sets/OCR are unreliable, even though Apti4all offers answer material. No key was added for them. Exact option and explanation audit of the other 24 items remains incomplete.
+
 ## Reproducibility and test results
 
 Latest validation after voiding the unresolved CAT 2021 VARC Q1/Q11 key conflicts, restoring CAT 2021 QA Q4's missing radical, and updating Previous Year shelf-count probes for the CAT partial records: `python3 tools/build_cat_pyq.py --check`, `python3 tools/build_cat_pyq.py`, `python3 build.py`, `node tools/smoke_test.js` (**153/153 passed**), and `git diff --check` all succeeded. `node tools/topic_mocks_probe.js` and `node tools/rohtak_pattern_probe.js` also passed after their count assertions were updated. The builder reports seven 2020–2025 papers and 436 questions. These checks validate generation and the added regressions; they do not establish complete coverage or universal answer correctness.
