@@ -105,7 +105,7 @@ CAT 2024 DILR election-margin Q22 maps to Orbit `cat-pyq-2024-dilr-09`. Apti4all
 
 ## Reproducibility and test results
 
-Latest validation after voiding the unresolved CAT 2021 VARC Q1/Q11 key conflicts and correcting the CAT Previous Year availability probe: `python3 tools/build_cat_pyq.py --check`, `python3 tools/build_cat_pyq.py`, `python3 build.py`, `node tools/smoke_test.js` (**149/149 passed**), `node tools/topic_mocks_probe.js` (all checks passed), and `git diff --check` all succeeded. The builder reports seven 2020–2025 papers and 436 questions. These checks validate generation and the added regressions; they do not establish complete coverage or universal answer correctness.
+Latest validation after voiding the unresolved CAT 2021 VARC Q1/Q11 key conflicts and updating Previous Year shelf-count probes for the additional CAT partial records: `python3 tools/build_cat_pyq.py --check`, `python3 tools/build_cat_pyq.py`, `python3 build.py`, `node tools/smoke_test.js` (**149/149 passed**), `node tools/topic_mocks_probe.js` (all checks passed), and `git diff --check` all succeeded. The builder reports seven 2020–2025 papers and 436 questions. These checks validate generation and the added regressions; they do not establish complete coverage or universal answer correctness.
 
 ## Work still required for “every single”
 
