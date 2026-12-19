@@ -1,6 +1,5 @@
-# Orbit has a homepage plus one page per content area.
-# Mocks and questions behind sign-in are rendered in the browser, so the
-# pages below are what a crawler can read.
+# Public Orbit pages are open to search and AI crawlers.
+# User-agent * applies to any crawler not listed separately.
 User-agent: *
 Allow: /
 

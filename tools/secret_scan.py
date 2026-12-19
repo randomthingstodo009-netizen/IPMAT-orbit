@@ -29,7 +29,7 @@ PATTERNS = [
 ]
 
 # What publishes, plus the source that decides what publishes.
-SCAN = ['index.html', 'robots.txt', 'sitemap.xml']
+SCAN = ['index.html', 'robots.txt', 'sitemap.xml', 'llms.txt']
 SCAN_DIRS = ['pages', 'src', 'supabase/functions']
 
 

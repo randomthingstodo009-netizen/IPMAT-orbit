@@ -21,6 +21,9 @@ assert(endpoint.includes("searchParams.get('format') === 'html'"), 'endpoint ser
 assert(endpoint.includes('escapeHtml(item.message)') && endpoint.includes('escapeHtml(item.display_name'), 'server-rendered public notes are HTML-escaped');
 assert(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8').includes('public-feedback?format=html'), 'Vercel exposes the server-rendered route on the canonical site');
 assert(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').includes('https://ipmatorbit1.vercel.app/feedback'), 'crawlable feedback route is listed in the sitemap');
+const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
+assert(llms.includes('IPMAT Orbit') && llms.includes('Public feedback'), 'AI-readable site guide describes Orbit and public feedback');
+assert(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8').includes('llms.txt'), 'Vercel publishes the AI-readable site guide');
 assert(endpoint.includes('verifiedAccount(base, service, req)'), 'submission identity is verified from the bearer token');
 assert(endpoint.includes('accountDisplayName(base, service, account)'), 'public author name comes from the Orbit profile');
 assert(!endpoint.includes('input.display_name'), 'clients cannot spoof the public author name');
