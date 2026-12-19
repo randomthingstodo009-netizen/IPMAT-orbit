@@ -153,7 +153,7 @@ async function main() {
     panel.parentElement === doc.body, panel.parentElement.tagName);
 
   // Ask about a second word: it must be the SAME conversation.
-  const beforeSecond = requests.length;
+  const beforeSecond = requests.filter((r) => r.url.includes('/functions/v1/tutor')).length;
   safeClick($('[data-mode="daily"][data-subject="VARC"]'));
   await sleep(80);
   const d2 = $('#content-dialog');
