@@ -200,6 +200,198 @@ CAT2023_VISA_PROOF = (
 )
 
 EXPLANATION_OVERRIDES = {
+    "cat-pyq-2023-qa-01": {
+        "prompt_contains": "x² + (x − 2y − 1)²",
+        "expected_answer": 0,
+        "explanation": (
+            "Move the right side to the left and group terms: x²+4xy+4y²+(x−2y−1)²=0, "
+            "so (x+2y)²+(x−2y−1)²=0. Both squares must vanish, giving x+2y=0 and "
+            "x−2y−1=0. Hence x−2y=1 (choice A)."
+        ),
+    },
+    "cat-pyq-2023-qa-02": {
+        "prompt_contains": "If √(5x + 9) + √(5x − 9)",
+        "expected_answer": 0,
+        "explanation": (
+            "Let A=√(5x+9), B=√(5x−9). Then (A+B)(A−B)=18. Since A+B=6+3√2, "
+            "A−B=18/(6+3√2)=6−3√2. Thus A=6, B=3√2 and 10x=A²+B²=54. "
+            "Therefore √(10x+9)=√63=3√7 (choice A)."
+        ),
+    },
+    "cat-pyq-2023-qa-03": {
+        "prompt_contains": "least positive integer such that 168 is a factor",
+        "expected_answer": 0,
+        "explanation": (
+            "168=2³·3·7 and 1134=2·3⁴·7. For 168|1134ⁿ, the 2-adic exponent requires n≥3, "
+            "so the least n is 3. For 1134ⁿ|168ᵐ, the 3-adic exponent requires m≥4n, while the "
+            "2- and 7-adic requirements are weaker; hence m=12 and m+n=15 (choice A)."
+        ),
+    },
+    "cat-pyq-2023-qa-04": {
+        "prompt_contains": "logₓ(x² + 12) = 4",
+        "expected_answer": 2,
+        "explanation": (
+            "The first logarithm gives x⁴=x²+12. With t=x², t²−t−12=0, so t=4 (the other root −3 "
+            "is impossible) and x=2. From 3logᵧx=1, logᵧ2=1/3, hence y^(1/3)=2 and y=8. "
+            "Thus x+y=10 (choice C)."
+        ),
+    },
+    "cat-pyq-2023-qa-05": {
+        "prompt_contains": "2|x|(x² + 1) = 5x²",
+        "expected_answer_text": "3",
+        "explanation": (
+            "x=0 is one solution. For x≠0 divide by |x| and put t=|x|>0: "
+            "2(t²+1)=5t, so (2t−1)(t−2)=0. Only t=2 gives integer x, namely x=±2. "
+            "Including zero, there are 3 integer solutions."
+        ),
+    },
+    "cat-pyq-2023-qa-06": {
+        "prompt_contains": "has −2 as one of the roots",
+        "expected_answer_text": "2",
+        "explanation": (
+            "Dividing by x+2 (since −2 is a root) gives x²+(2r−1)x+1. Its roots are real when "
+            "(2r−1)²−4≥0. Testing non-negative integers: r=0 and r=1 give −3, while r=2 gives 5≥0. "
+            "The minimum is 2."
+        ),
+    },
+    "cat-pyq-2023-qa-07": {
+        "prompt_contains": "α + β and αβ are the distinct roots",
+        "expected_answer_text": "6",
+        "explanation": (
+            "For 2x²−6x+k=0, α+β=3 and αβ=k/2. These are the roots of x²+px+p=0, so their sum "
+            "is −p and product is p. Thus p=3k/2 and 3+k/2=−p, giving k=−3/2 and p=−9/4. "
+            "Therefore 8(k−p)=6."
+        ),
+    },
+    "cat-pyq-2023-qa-08": {
+        "prompt_contains": "average marks of 4 girls and 6 boys is 24",
+        "expected_answer": 2,
+        "explanation": (
+            "Let each girl's and boy's marks be G and B. The total gives 4G+6B=240, so G=60−1.5B. "
+            "The condition B≤G≤2B gives 120/7≤B≤24. The requested total is 2G+6B=120+3B, "
+            "which ranges from 171.43… to 192. Every integer from 172 through 192 is attainable, "
+            "so there are 21 (choice C)."
+        ),
+    },
+    "cat-pyq-2023-qa-10": {
+        "prompt_contains": "salary hikes of 20%,25% and 20%",
+        "expected_answer": 1,
+        "explanation": (
+            "Scale initial salaries to 5, 6 and 7. After year 1 they are 6, 7.5 and 8.4. After year 2, "
+            "Sita has 8.4 and Mita 10.5; if Gita's final salary is g, equality to the three-person mean gives "
+            "g=(8.4+g+10.5)/3=>(g=9.45). Relative to 7.5, Gita's second-year hike is "
+            "(9.45/7.5−1)×100=26% (choice B)."
+        ),
+    },
+    "cat-pyq-2023-qa-11": {
+        "prompt_contains": "ratio of coffee and cocoa in the mixture Q is 16:9",
+        "expected_answer": 0,
+        "explanation": (
+            "If a fraction r is replaced each time, coffee's final fraction after two operations is "
+            "(1−r)²=16/25, so 1−r=4/5 and r=1/5. Cocoa is 1/5 in P and 9/25 in Q. Their ratio "
+            "is (1/5):(9/25)=5:9 (choice A)."
+        ),
+    },
+    "cat-pyq-2023-qa-12": {
+        "prompt_contains": "profit of 20% on object A and a loss of 10% on object B",
+        "expected_answer": 0,
+        "explanation": (
+            "Let the equal original selling price be S. Then cost(A)=S/1.2=5S/6 and cost(B)=S/0.9=10S/9. "
+            "A revised common price that gives B a 10% profit is 1.1·10S/9=11S/9. A's profit rate is "
+            "(11S/9−5S/6)/(5S/6)=7/15≈46.67%, nearest 47% (choice A)."
+        ),
+    },
+    "cat-pyq-2023-qa-13": {
+        "prompt_contains": "26862 km till then",
+        "expected_answer": 1,
+        "explanation": (
+            "The starting odometer x is a palindrome and 26862−x≤8×110=880, so x≥25982. The smallest "
+            "five-digit palindrome in [25982,26862] is 26062. The trip is 26862−26062=800 km in 8 hours, "
+            "an average of 100 km/h, which is the greatest possible. (choice B)"
+        ),
+    },
+    "cat-pyq-2023-qa-14": {
+        "prompt_contains": "amount of job that Amal, Sunil and Kamal can individually do in a day",
+        "expected_answer_text": "27",
+        "explanation": (
+            "Let Amal's one-day work be A. Kamal takes twice Amal's time, so his rate is A/2. The rates "
+            "A, S and A/2 are in harmonic progression, so their reciprocals are in arithmetic progression: "
+            "2/S=1/A+2/A=3/A, hence S=2A/3. The completed job is 4A+9(2A/3)+16(A/2)=18A. "
+            "Sunil alone therefore needs 18A/(2A/3)=27 days."
+        ),
+    },
+    "cat-pyq-2023-qa-15": {
+        "prompt_contains": "After meeting each other, Arvind takes 6 hours",
+        "expected_answer_text": "972",
+        "explanation": (
+            "Let t be the time to meet and v Sunil's speed. Arvind's remaining 6-hour trip is the distance "
+            "Sunil covered before meeting: vt=54×6=324. Sunil's remaining distance 24v equals Arvind's "
+            "pre-meeting distance 54t. Combining gives t²=6×24=144, so t=12 and v=27 km/h. The route "
+            "length is (54+27)×12=972 km."
+        ),
+    },
+    "cat-pyq-2023-qa-16": {
+        "prompt_contains": "invests Rs. 22000 for 6 years",
+        "expected_answer_text": "20808",
+        "explanation": (
+            "At 4% compounded half-yearly, the six-year growth factor is 1.02¹². Sunil's five-year "
+            "compounded investment followed by one year at 10% simple interest has factor 1.02¹⁰×1.10. "
+            "Equating final amounts gives P=22000×1.02²/1.10=Rs.20,808."
+        ),
+    },
+    "cat-pyq-2023-qa-17": {
+        "prompt_contains": "angle between the two tangents equal to 60°",
+        "expected_answer": 3,
+        "explanation": (
+            "The circle has center (−2,3) and radius 4. For two tangents meeting at 60°, the center-to-"
+            "intersection line bisects that angle; the right triangle with tangent radius 4 has a 30° "
+            "angle at the intersection, so its hypotenuse is 8. The locus is the concentric circle of radius 8. "
+            "On x=6, the horizontal offset from the center is already 8, so y=3 and the point is (6,3) (choice D)."
+        ),
+    },
+    "cat-pyq-2023-qa-18": {
+        "prompt_contains": "AB : CD = 2:1 and BC : AD = 5:4",
+        "expected_answer": 2,
+        "explanation": (
+            "Because A,B,C,D are cyclic, ∠ABD=∠ACD and ∠CBD=∠CAD. Using areas of triangles ABE and CBE "
+            "with their common altitude to AC gives AE/CE=(AB/BC)(sin∠ABD/sin∠CBD). In triangle ACD, "
+            "the sine ratio is AD/CD, so AE/CE=(AB/CD)(AD/BC)=2×4/5=8/5 (choice C)."
+        ),
+    },
+    "cat-pyq-2023-qa-19": {
+        "prompt_contains": "areas of Δ ABP",
+        "expected_answer_text": "2",
+        "explanation": (
+            "Area ABC=(1/2)·5·12=30, so area ABP=30/1.5=20. The three areas in AP are therefore "
+            "20,25,30. With the same altitude from A to BC, BP=2·20/5=8 and BQ=2·25/5=10; hence PQ=2 cm."
+        ),
+    },
+    "cat-pyq-2023-qa-20": {
+        "prompt_contains": "natural numbers up to 1000 with non-repeating digits",
+        "expected_answer": 3,
+        "explanation": (
+            "Count by length: 9 one-digit numbers; 9×9=81 two-digit numbers; and 9×9×8=648 three-digit "
+            "numbers. The four-digit number 1000 repeats zero, so it is excluded. Total=9+81+648=738 (choice D)."
+        ),
+    },
+    "cat-pyq-2023-qa-21": {
+        "prompt_contains": "1/(√y + √z) is the arithmetic mean",
+        "expected_answer": 2,
+        "explanation": (
+            "Set a=√x, b=√y, c=√z. The condition is 2/(b+c)=1/(a+c)+1/(a+b). Clearing positive "
+            "denominators and cancelling 2a(b+c) gives 2a²=b²+c², i.e. 2x=y+z. Thus x is the arithmetic "
+            "mean of y and z, so y,x,z are in arithmetic progression (choice C)."
+        ),
+    },
+    "cat-pyq-2023-qa-22": {
+        "prompt_contains": "number of organisms at 8 am every day",
+        "expected_answer_text": "19",
+        "explanation": (
+            "Let aₙ be the population on day n. Shifting by 3 gives aₙ+3=2(aₙ₋₁+3), so "
+            "aₙ+3=5·2ⁿ⁻¹ and aₙ=5·2ⁿ⁻¹−3. At n=18 this is 655,357, below one million; "
+            "at n=19 it is 1,310,717, so the least n is 19."
+        ),
+    },
     "cat-pyq-2020-qa-06": {
         "prompt_contains": "2ˣ + 2⁻ˣ",
         "expected_answer": 1,

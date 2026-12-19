@@ -396,10 +396,11 @@ const overlayButton = (re) => {
     ['19', '2'], ['20', '738'], ['21', 'y, x, and z are in arithmetic progression'], ['22', '19'],
   ];
   const cat2023QaClock = data.bank['cat-pyq-2023-qa-09'];
-  check('CAT 2023 QA answer crosswalk matches all 21 keyed source items and preserves the unresolved clock item as void',
+  check('CAT 2023 QA all 21 scored items have independently worked explanations; the clock item stays void',
     cat2023QaExpected.every(([n, expected]) => {
       const q = data.bank[`cat-pyq-2023-qa-${n}`];
-      return !!q && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected);
+      return !!q && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected) &&
+        q.explanation && !q.explanation.startsWith('Answer key transcribed');
     }) && !!cat2023QaClock && cat2023QaClock.void === true,
     `${cat2023QaExpected.map(([n, expected]) => `${n}=${expected}`).join(', ')}; Q09 void=${Boolean(cat2023QaClock && cat2023QaClock.void)}`);
   const cat2021Graph = window.ORBIT_FIGURES &&
