@@ -434,6 +434,33 @@ const overlayButton = (re) => {
       /Careers360 export keys option A/.test(cat2020Varc13.explanation) &&
       /Apti4all labels its answer D/.test(cat2020Varc13.explanation),
     cat2020Varc13 ? `${cat2020Varc13.void ? 'void' : 'scored'} · ${cat2020Varc13.explanation}` : 'question missing');
+  const cat2020VarcExpected = [
+    ['01', 'Both prioritise individual autonomy; but the former also emphasise mutual dependence, while the latter do not do so.'],
+    ['02', 'The popular perception of anarchism as espousing lawlessness and violence comes from a mainstream mistrust of collectivism.'],
+    ['03', 'They are all opposed to the centralisation of power in the state.'],
+    ['04', 'The new ruling class rode to power on the strength of the workers’ revolutionary anger, but then turned to oppress that very class.'],
+    ['05', 'Anarchism, State, Individual, Freedom.'],
+    ['06', 'The call tempo of individual immigrant male seals changed to match the average tempo of resident male seals in the host colony.'],
+    ['07', 'the influx of new northern elephant seals into Año Nuevo Island would have soon made the call pulse rate of its male seals exceed that of those at Isla Guadalupe.'],
+    ['08', 'The calls have transformed from exhibiting simple composition, less individual variety, and great regional variety to complex composition, great individual variety, and less regional variety.'],
+    ['09', 'the male northern elephant seals of Isla Guadalupe with faster call pulse rates might have been the original settlers of the southern rookeries.'],
+    ['10', 'Currency usage was similar to that of modern times.'], ['11', 'it is undergoing transformation.'],
+    ['12', 'reliable transportation.'], ['14', '“Bad grammar produces bad sentences.”'],
+    ['15', 'Perish the thought that complete sentences necessarily need nouns and verbs!'],
+    ['16', 'the primary purpose of grammar is to ensure that sentences remain simple.'],
+    ['17', 'Take any vegetable, put some spices in it, and you have a dish.'],
+    ['18', 'The availability of language software that will standardise the rules of grammar as an aid to writers.'],
+    ['19', 'CABD'], ['20', 'Biologists have questioned the long-standing view that ‘intelligence’ is a single entity and the attempts to estimate it\'s heritability.'],
+    ['21', 'ADCB'], ['22', 'Movies and televisions have led to the belief that the use of forensic phonetics in legal investigations is robust and fool proof.'],
+    ['23', 'Europe has chosen to lower political and economic heterogeneity, in order to adapt itself to an emerging multi-polar world.'],
+    ['24', 'ACBD'], ['25', '3'], ['26', '3'],
+  ];
+  check('CAT 2020 VARC secondary answer crosswalk matches all 25 scored records and keeps Q13 void',
+    cat2020VarcExpected.every(([n, expected]) => {
+      const q = data.bank[`cat-pyq-2020-varc-${n}`];
+      return !!q && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected);
+    }) && !!cat2020Varc13 && cat2020Varc13.void === true,
+    `${cat2020VarcExpected.length} keyed answers; Q13 void=${Boolean(cat2020Varc13 && cat2020Varc13.void)}`);
   const cat2020Varc26 = data.bank['cat-pyq-2020-varc-26'];
   check('CAT 2020 VARC Q26 treats five odd-one-out sentences as typed answer data',
     !!cat2020Varc26 && cat2020Varc26.qtype === 'sa' && cat2020Varc26.answerText === '3' &&
