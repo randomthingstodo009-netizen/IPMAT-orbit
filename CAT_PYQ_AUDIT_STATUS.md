@@ -121,9 +121,17 @@ These are secondary-page answer and rationale cross-checks, not official IIM ver
 
 A systematic item-by-item exact option-order comparison and Orbit-explanation review remain open for this section; answer-value agreement does not establish full-section fidelity.
 
+## CAT 2024 QA Slot 1 secondary-source answer crosswalk (new)
+
+Fetched all four chunks of Apti4all's CAT 2024 QA Slot 1 page and matched the 22 items to Orbit by stem/content (the paper banks order them differently). The source-key/result crosswalk is:
+
+`source→Orbit: 1→08 (18); 2→06 (1125√2π); 3→04 (6); 4→05 (217); 5→03 (31); 6→18 (13.26%); 7→10 (3); 8→12 (14); 9→21 (12 km/h); 10→22 (4); 11→01 (2π); 12→17 (38); 13→14 (6); 14→16 (10); 15→20 (1:80); 16→15 (66); 17→19 (−194); 18→13 (15); 19→09 (42); 20→11 (540); 21→02 (−2/3); 22→07 (31).`
+
+Answer-value matches were checked against the source's keys and worked outcomes, with selected numerical derivations independently recalculated (including the sphere volume, annulus area, AP endpoint, and logarithm floor). Orbit QA Q6's two OCR-damaged radical choices have been restored (`1125π√2`, `750π√2`) under a source-text/options guard; its sphere-volume derivation is now explicit. Orbit QA Q8 now carries an independent derivation for the positive surd and maximum integer representation. Apti4all's explanation for source Q1 is malformed: its displayed algebra does not correctly explain the positive root, although the source key 18 is independently supported. Since `√(29−12√5)=2√5−3`, the allowed representations include `(a,b,n)=(-3,2,5)` giving 4 and `(-3,1,20)` giving 18; the maximum is 18. This illustrates why an aligned secondary key is not proof that its explanation is sound. No official IIM answer sheet was available. Full option-order/source-exhibit matching and Orbit explanation-quality review remain open.
+
 ## Reproducibility and test results
 
-Latest validation after voiding the unresolved CAT 2021 VARC Q1/Q11 key conflicts, restoring CAT 2021 QA Q4's missing radical, and updating Previous Year shelf-count probes for the CAT partial records: `python3 tools/build_cat_pyq.py --check`, `python3 tools/build_cat_pyq.py`, `python3 build.py`, `node tools/smoke_test.js` (**152/152 passed**), and `git diff --check` all succeeded. `node tools/topic_mocks_probe.js` and `node tools/rohtak_pattern_probe.js` also passed after their count assertions were updated. The builder reports seven 2020–2025 papers and 436 questions. These checks validate generation and the added regressions; they do not establish complete coverage or universal answer correctness.
+Latest validation after voiding the unresolved CAT 2021 VARC Q1/Q11 key conflicts, restoring CAT 2021 QA Q4's missing radical, and updating Previous Year shelf-count probes for the CAT partial records: `python3 tools/build_cat_pyq.py --check`, `python3 tools/build_cat_pyq.py`, `python3 build.py`, `node tools/smoke_test.js` (**153/153 passed**), and `git diff --check` all succeeded. `node tools/topic_mocks_probe.js` and `node tools/rohtak_pattern_probe.js` also passed after their count assertions were updated. The builder reports seven 2020–2025 papers and 436 questions. These checks validate generation and the added regressions; they do not establish complete coverage or universal answer correctness.
 
 ## Work still required for “every single”
 

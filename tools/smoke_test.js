@@ -314,6 +314,14 @@ const overlayButton = (re) => {
       /source OCR flattened the square-root denominator/i.test(cat2021LogNotation.explanation) &&
       /100x=99/.test(cat2021LogNotation.explanation),
     cat2021LogNotation ? `${cat2021LogNotation.prompt} → ${cat2021LogNotation.answerText}` : 'question missing');
+  const cat2024Sphere = data.bank['cat-pyq-2024-qa-06'];
+  const cat2024Surd = data.bank['cat-pyq-2024-qa-08'];
+  check('CAT 2024 QA restores OCR-lost radicals and independently derives the sphere volume and maximum surd form',
+    !!cat2024Sphere && cat2024Sphere.answer === 1 && cat2024Sphere.options[1] === '1125π√2' &&
+      /space diagonal.*450/s.test(cat2024Sphere.explanation) && /1125π√2/.test(cat2024Sphere.explanation) &&
+      !!cat2024Surd && cat2024Surd.answer === 3 && cat2024Surd.options[3] === '18' &&
+      /a\+b\+n values 18 and 4/i.test(cat2024Surd.explanation),
+    `${cat2024Sphere ? cat2024Sphere.options.join(' | ') : 'sphere missing'}; ${cat2024Surd ? cat2024Surd.options.join(' | ') : 'surd missing'}`);
   const cat2021QaExpected = [
     ['01', '-5 < x < -2 or 3 < x < 9'], ['02', '19'], ['03', '127'], ['04', '99'],
     ['05', '13'], ['06', '2 √6'], ['07', '18'], ['08', '17'], ['09', '1000'],

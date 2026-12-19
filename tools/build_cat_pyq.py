@@ -108,6 +108,18 @@ EXPLANATION_OVERRIDES = {
             "also matches the supplied key and the written secondary solution."
         ),
     },
+    "cat-pyq-2024-qa-08": {
+        "prompt_contains": "positive square root of 29 − 12√5",
+        "expected_answer": 3,
+        "explanation": (
+            "Compute √(29−12√5) by writing 29−12√5=(2√5−3)²; since 2√5>3, "
+            "the positive square root is 2√5−3. Therefore a=−3 and b√n=2√5. "
+            "For integer b and natural n, b²n=20. The possible positive integer pairs "
+            "(b,n) are (1,20) and (2,5), giving a+b+n values 18 and 4. The maximum is "
+            "18 (choice D). The secondary answer agrees, although its written derivation "
+            "is malformed; this result is independently derived here."
+        ),
+    },
 }
 
 UNSCORABLE_OVERRIDES = {
@@ -194,6 +206,21 @@ VERIFIED_KEY_OVERRIDES = {
     },
     # Careers360's OCR adds the page-15 folio twice to option A. The publisher's
     # source key and the mean calculation both give 5544.
+    "cat-pyq-2024-qa-06": {
+        "prompt_contains": "surface area of a closed rectangular box",
+        "source_options": ["750π", "1125π 2", "1125π", "750π 2"],
+        "options": ["750π", "1125π√2", "1125π", "750π√2"],
+        "answer": 1,
+        "explanation": (
+            "The total edge length gives 4(a+b+c)=144, so a+b+c=36. "
+            "The surface area gives ab+bc+ca=423. Thus the squared space diagonal is "
+            "a²+b²+c²=(a+b+c)²−2(ab+bc+ca)=1296−846=450. This is the sphere's "
+            "diameter squared, so its radius is 15√2/2. Its volume is "
+            "(4/3)π(15√2/2)³=1125π√2, choice B. The source OCR dropped the radical in "
+            "the two affected options; this restores the notation from the secondary solution "
+            "and verifies the keyed value independently."
+        ),
+    },
     "cat-pyq-2020-qa-10": {
         "prompt_contains": "mean of all 4 digit even natural numbers of the form",
         "options": ["5544", "4466", "4864", "5050"],
