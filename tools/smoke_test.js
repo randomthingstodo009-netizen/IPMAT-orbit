@@ -327,6 +327,19 @@ const overlayButton = (re) => {
       return !!q && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected);
     }),
     cat2021QaExpected.map(([n, expected]) => `${n}=${expected}`).join(', '));
+  const cat2023QaExpected = [
+    ['01', '1'], ['02', '3√7'], ['03', '15'], ['04', '10'], ['05', '3'], ['06', '2'],
+    ['07', '6'], ['08', '21'], ['10', '26%'], ['11', '5 : 9'], ['12', '47%'], ['13', '100'],
+    ['14', '27'], ['15', '972'], ['16', '20808'], ['17', '(6, 3)'], ['18', '8 : 5'],
+    ['19', '2'], ['20', '738'], ['21', 'y, x, and z are in arithmetic progression'], ['22', '19'],
+  ];
+  const cat2023QaClock = data.bank['cat-pyq-2023-qa-09'];
+  check('CAT 2023 QA answer crosswalk matches all 21 keyed source items and preserves the unresolved clock item as void',
+    cat2023QaExpected.every(([n, expected]) => {
+      const q = data.bank[`cat-pyq-2023-qa-${n}`];
+      return !!q && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected);
+    }) && !!cat2023QaClock && cat2023QaClock.void === true,
+    `${cat2023QaExpected.map(([n, expected]) => `${n}=${expected}`).join(', ')}; Q09 void=${Boolean(cat2023QaClock && cat2023QaClock.void)}`);
   const cat2021Graph = window.ORBIT_FIGURES &&
     window.ORBIT_FIGURES.render('cat-pyq-embedded-image', { asset: 'cat2021-sales' }, 'CAT 2021 Slot 1 sales graph');
   const cat2023HouseSet = [6, 7, 8, 9, 10].map((n) => data.bank[`cat-pyq-2023-dilr-${String(n).padStart(2, '0')}`]);

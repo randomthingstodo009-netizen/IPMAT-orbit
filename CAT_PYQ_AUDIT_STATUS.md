@@ -111,9 +111,19 @@ Fetched the full Apti4all CAT 2023 VARC Slot 1 question/solution page and matche
 
 The keyed values above align with the page's answer labels and cited reasoning, including the set/paragraph items. Source access did not provide official IIM answer sheets; this is a secondary-source key/value crosswalk, not official verification. A systematic Orbit-explanation-to-source-rationale comparison and detailed explanation-quality review remain open. This crosswalk does not certify that Apti4all's own explanations are error-free.
 
+## CAT 2023 QA Slot 1 secondary-source answer crosswalk (new)
+
+Fetched all five chunks of Apti4all's CAT 2023 QA Slot 1 page (22 items). Matched the source order to Orbit by exact stem/content; Orbit has different ordering. For the keyed items, source answer labels and written numeric outcomes agree with Orbit's keyed answer value:
+
+`source→Orbit: 1→20 (738); 2→19 (2); 3→11 (5:9); 4→13 (100); 5→01 (1); 6→05 (3); 7→12 (47%); 8→09 (24/11 minutes; Orbit intentionally void); 9→07 (6); 10→16 (20,808); 11→15 (972); 12→04 (10); 13→22 (19); 14→03 (15); 15→06 (2); 16→10 (26%); 17→08 (21); 18→14 (27); 19→02 (3√7); 20→21 (y, x, z in AP); 21→17 ((6, 3)); 22→18 (8:5).`
+
+These are secondary-page answer and rationale cross-checks, not official IIM verification. I also checked the clock calculation: at 8:48, the minute hand is 24° ahead of the hour hand and the separation increases at 5.5°/minute, so a 50% increase (to 36°) takes 12/(5.5) = 24/11 minutes, agreeing with Apti4all. Orbit's clock item remains void because the local option/key reconstruction is unresolved; the source answer does not repair the missing option evidence.
+
+A systematic item-by-item exact option-order comparison and Orbit-explanation review remain open for this section; answer-value agreement does not establish full-section fidelity.
+
 ## Reproducibility and test results
 
-Latest validation after voiding the unresolved CAT 2021 VARC Q1/Q11 key conflicts, restoring CAT 2021 QA Q4's missing radical, and updating Previous Year shelf-count probes for the CAT partial records: `python3 tools/build_cat_pyq.py --check`, `python3 tools/build_cat_pyq.py`, `python3 build.py`, `node tools/smoke_test.js` (**151/151 passed**), and `git diff --check` all succeeded. `node tools/topic_mocks_probe.js` and `node tools/rohtak_pattern_probe.js` also passed after their count assertions were updated. The builder reports seven 2020–2025 papers and 436 questions. These checks validate generation and the added regressions; they do not establish complete coverage or universal answer correctness.
+Latest validation after voiding the unresolved CAT 2021 VARC Q1/Q11 key conflicts, restoring CAT 2021 QA Q4's missing radical, and updating Previous Year shelf-count probes for the CAT partial records: `python3 tools/build_cat_pyq.py --check`, `python3 tools/build_cat_pyq.py`, `python3 build.py`, `node tools/smoke_test.js` (**152/152 passed**), and `git diff --check` all succeeded. `node tools/topic_mocks_probe.js` and `node tools/rohtak_pattern_probe.js` also passed after their count assertions were updated. The builder reports seven 2020–2025 papers and 436 questions. These checks validate generation and the added regressions; they do not establish complete coverage or universal answer correctness.
 
 ## Work still required for “every single”
 
