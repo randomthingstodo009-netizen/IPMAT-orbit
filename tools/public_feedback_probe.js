@@ -5,15 +5,27 @@ const { JSDOM } = require('jsdom');
 
 const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'src/public-feedback.js'), 'utf8');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const endpoint = fs.readFileSync(path.join(root, 'supabase/functions/public-feedback/index.ts'), 'utf8');
+const migration = fs.readFileSync(path.join(root, 'supabase/migrations/0014_public_feedback_account_limit.sql'), 'utf8');
+const built = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const { JSDOM: DOM } = require('jsdom');
-const page = new DOM(html);
-assert(page.window.document.querySelector('#feedback'), 'public feedback section is in the built website');
-assert(page.window.document.querySelector('#public-feedback-form [name="consent"][required]'), 'public-display consent is required');
-assert(page.window.document.querySelector('#feedback-list[aria-live="polite"]'), 'public wall is announced accessibly');
-page.window.close();
+const builtPage = new DOM(built);
+assert(builtPage.window.document.querySelector('#feedback'), 'public feedback section is in the built website');
+assert(builtPage.window.document.querySelector('#public-feedback-form [name="consent"][required]'), 'public-display consent is required');
+assert(builtPage.window.document.querySelector('#feedback-list[aria-live="polite"]'), 'public wall is announced accessibly');
+assert(builtPage.window.document.querySelector('#feedback-account-prompt'), 'account submission prompt exists');
+builtPage.window.close();
+assert(endpoint.includes("format') === 'html'"), 'endpoint serves server-rendered HTML for indexing');
+assert(endpoint.includes('escapeHtml(item.message)') && endpoint.includes('escapeHtml(item.display_name'), 'server-rendered public notes are HTML-escaped');
+assert(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8').includes('public-feedback?format=html'), 'Vercel exposes the server-rendered route on the canonical site');
+assert(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').includes('https://ipmatorbit1.vercel.app/feedback'), 'crawlable feedback route is listed in the sitemap');
+assert(endpoint.includes('verifiedUserId(base, service, req)'), 'submission identity is verified from the bearer token');
+assert(endpoint.includes('orbit_submit_public_feedback'), 'submissions use the database-enforced account limit');
+assert(migration.includes('already_posted >= 2'), 'database enforces a two-submission ceiling');
+assert(migration.includes('pg_advisory_xact_lock'), 'simultaneous posts are serialized for each account');
 
 const dom = new JSDOM(`<!doctype html><body><section id="feedback">
+  <div id="feedback-account-prompt"><p id="feedback-account-message"></p><button id="feedback-sign-in"></button></div>
   <form id="public-feedback-form">
     <input name="display_name"><textarea name="message" required minlength="8"></textarea>
     <input type="checkbox" name="consent" required><input name="website">
@@ -22,15 +34,22 @@ const dom = new JSDOM(`<!doctype html><body><section id="feedback">
 </section></body>`, { url: 'https://orbit.test/', runScripts: 'outside-only' });
 const w = dom.window, d = w.document;
 w.ORBIT_CONFIG = { supabaseUrl: 'https://demo.supabase.co', supabaseKey: 'a'.repeat(40) };
+w.ORBIT_AUTH = {
+  snapshot: () => ({ mode: 'user', session: { access_token: 'verified-user-session' } }),
+  subscribe: callback => { w.authListener = callback; return () => {}; },
+};
 const calls = [];
+let posts = 0;
 w.fetch = async (url, options = {}) => {
   calls.push({ url, options });
-  if (options.method === 'GET') return { ok: true, json: async () => ({ items: [
+  if (options.method === 'GET') return { ok: true, json: async () => ({ remaining: 2, items: [
     { id: 'old', display_name: 'Reader', message: '<img src=x onerror=alert(1)> Nice site', created_at: '2026-12-01T00:00:00.000Z' },
   ] }) };
-  return { ok: true, status: 201, json: async () => ({ ok: true, item: {
+  posts++;
+  if (posts === 1) return { ok: true, status: 201, json: async () => ({ ok: true, remaining: 1, item: {
     id: 'new', display_name: 'Student', message: 'More worked examples, please.', created_at: '2026-12-02T00:00:00.000Z',
   } }) };
+  return { ok: false, status: 409, json: async () => ({ code: 'limit_reached', error: 'Your Orbit account has already posted two feedback notes.', remaining: 0 }) };
 };
 w.HTMLFormElement.prototype.reportValidity = () => true;
 w.IntersectionObserver = class {
@@ -40,24 +59,36 @@ w.IntersectionObserver = class {
 };
 w.eval(source);
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-(async () => {
-  await wait(0);
-  assert.strictEqual(d.querySelectorAll('.feedback-card').length, 1, 'initial public feedback renders');
-  assert.strictEqual(d.querySelector('.feedback-card p').textContent, '<img src=x onerror=alert(1)> Nice site', 'feedback is inserted as text, not markup');
-  assert.strictEqual(d.querySelector('.feedback-card img'), null, 'user text cannot create HTML elements');
-
+async function post() {
   d.querySelector('[name="display_name"]').value = 'Student';
   d.querySelector('[name="message"]').value = 'More worked examples, please.';
   d.querySelector('[name="consent"]').checked = true;
   d.querySelector('#public-feedback-form').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
   await wait(0);
-  assert.strictEqual(calls.length, 2, 'loads and posts through the public endpoint');
-  const sent = JSON.parse(calls[1].options.body);
+}
+(async () => {
+  await wait(0);
+  assert.strictEqual(d.querySelectorAll('.feedback-card').length, 1, 'initial public feedback renders');
+  assert.strictEqual(d.querySelector('.feedback-card p').textContent, '<img src=x onerror=alert(1)> Nice site', 'feedback is inserted as text, not markup');
+  assert.strictEqual(d.querySelector('.feedback-card img'), null, 'user text cannot create HTML elements');
+  assert.strictEqual(d.querySelector('#public-feedback-form').hidden, false, 'signed-in account with allowance can submit');
+  assert(calls.some(call => call.options.headers?.Authorization === 'Bearer verified-user-session'), 'account requests send the Orbit session token');
+
+  await post();
+  const firstPost = calls.find(call => call.options.method === 'POST');
+  assert(firstPost, 'feedback is posted through the public endpoint');
+  const sent = JSON.parse(firstPost.options.body);
   assert.strictEqual(sent.consent, true, 'consent is sent with the submission');
   assert.strictEqual(sent.message, 'More worked examples, please.', 'feedback text is sent');
+  assert.strictEqual(firstPost.options.headers.Authorization, 'Bearer verified-user-session', 'write request is authenticated as the Orbit account');
   assert.strictEqual(d.querySelectorAll('.feedback-card').length, 2, 'new submission appears in the public wall immediately');
-  assert.strictEqual(d.querySelector('#feedback-status').textContent, 'Thanks — your note is now public.');
+  assert.match(d.querySelector('#feedback-status').textContent, /now public/);
   assert.strictEqual(d.querySelector('.feedback-card strong').textContent, 'Student', 'author is shown publicly');
-  console.log('Public feedback probe — 12 checks passed');
+
+  await post();
+  assert.strictEqual(d.querySelector('#public-feedback-form').hidden, true, 'form hides when server reports the account limit');
+  assert.match(d.querySelector('#feedback-account-message').textContent, /two feedback notes/);
+  assert.strictEqual(posts, 2, 'the account reaches the server limit on its next submission');
+  console.log('Public feedback probe — 27 checks passed');
   dom.window.close();
 })().catch(error => { console.error(error); process.exitCode = 1; });

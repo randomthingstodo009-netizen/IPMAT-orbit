@@ -193,10 +193,14 @@
       <div class="feedback-intro">
         <p class="eyebrow"><svg class="icon"><use href="#i-chat"/></svg>YOUR VOICE, OUT IN THE OPEN</p>
         <h2 id="feedback-heading">Feedback makes Orbit better.</h2>
-        <p>Leave a note about your experience. Once you submit, it will appear publicly here for everyone to read.</p>
+        <p>Leave a note about your experience. Once you submit, it will appear publicly here for everyone to read. <a href="https://ipmatorbit1.vercel.app/feedback">Browse the public feedback page</a>.</p>
         <p class="feedback-privacy">Please don’t include private details. Your display name and message will be public; no email is requested.</p>
       </div>
-      <form class="feedback-form" id="public-feedback-form">
+      <div class="feedback-account-prompt" id="feedback-account-prompt">
+        <p id="feedback-account-message">Sign in to your Orbit account to post feedback. Each account can share up to two notes.</p>
+        <button class="solid-button" type="button" id="feedback-sign-in">Sign in to post <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
+      <form class="feedback-form" id="public-feedback-form" hidden>
         <label for="feedback-name">Name <span>(optional; shown publicly)</span></label>
         <input id="feedback-name" name="display_name" maxlength="50" autocomplete="nickname" placeholder="Your name, or leave blank for Anonymous">
         <label for="feedback-message">Your feedback</label>

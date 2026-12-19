@@ -46,6 +46,12 @@
       ]
     }
   ],
+  "rewrites": [
+    {
+      "source": "/feedback",
+      "destination": "https://pwqqmgysmvvjnycnjjel.supabase.co/functions/v1/public-feedback?format=html"
+    }
+  ],
   "redirects": [
     {
       "source": "/home",
