@@ -47,9 +47,14 @@ PROMPT_OVERRIDES = {
     "cat-pyq-2023-qa-17": ("circle x 2 + y 2", "Let C be the circle x² + y² + 4x − 6y − 3 = 0, and L be the locus of the point of intersection of a pair of tangents to C with the angle between the two tangents equal to 60°. Then the point at which L touches the line x = 6 is"),
     "cat-pyq-2023-qa-21": ("positive and distinct real numbers", "For some positive and distinct real numbers x, y, and z, if 1/(√y + √z) is the arithmetic mean of 1/(√x + √z) and 1/(√x + √y), then the relationship which will always hold true is"),
     "cat-pyq-2020-qa-05": ("If log4 5", "If log₄ 5 = (log₄ y)(log₆ √5), then y equals"),
+    "cat-pyq-2021-dilr-15": ("What is the correct sequence of number of papers written by B, C, E and G", "What is the correct sequence of number of papers written by B, C, E and G, respectively?"),
+    "cat-pyq-2021-dilr-20": ("Which of the following is the correct sequence of number of papers by authors", "Which of the following is the correct sequence of number of papers by authors from Automation, Manufacturing and Logistics areas, respectively?"),
+    "cat-pyq-2020-qa-06": ("number of real-valued solutions of the equation", "The number of real-valued solutions of the equation 2ˣ + 2⁻ˣ = 2 − (x − 2)² is"),
+    "cat-pyq-2020-qa-11": ("number of distinct real roots of the equation", "The number of distinct real roots of the equation (x + 1/x)² − 3(x + 1/x) + 2 = 0 equals"),
     "cat-pyq-2020-qa-09": ("4096", "If x = 4096⁽⁷⁺⁴√³⁾, then which of the following equals 64?"),
     "cat-pyq-2020-qa-13": ("Among 100 students", "Among 100 students, x₁ have birthdays in January, x₂ have birthdays in February, and so on. If x₀ = max(x₁, x₂, …, x₁₂), then the smallest possible value of x₀ is"),
-    "cat-pyq-2020-qa-15": ("distinct positive integer-valued solutions", "How many distinct positive integer-valued solutions exist to the equation (x² − 7x + 11)(x² − 13x + 42) = 1?"),
+    "cat-pyq-2020-qa-15": ("distinct positive integer-valued solutions", "How many distinct positive integer-valued solutions exist to the equation (x² − 7x + 11)^(x² − 13x + 42) = 1?"),
+    "cat-pyq-2020-qa-21": ("If y is a negative number such that", "If y is a negative number such that 2^(y² log₃ 5) = 5^(log₂ 3), then y equals"),
     "cat-pyq-2021-qa-04": ("If 5 - log10 root", "If 5 − log₁₀√(1 + x) + 4 log₁₀√(1 − x) = log₁₀(1 / (1 − x²)), then 100x equals"),
     "cat-pyq-2021-qa-08": ("|x2 - 4 x - 13|", "If r is a constant such that |x² − 4x − 13| = r has exactly three distinct real roots, then the value of r is"),
     "cat-pyq-2021-qa-22": ("If x0 = 1, x1 = 2", "If x₀ = 1, x₁ = 2, and xₙ₊₂ = (1 + xₙ₊₁) / xₙ, n = 0, 1, 2, 3, …, then x₂₀₂₁ is equal to?"),
@@ -63,7 +68,163 @@ PROMPT_OVERRIDES = {
     "cat-pyq-2024-qa-19": ("arithmetic progression", "Suppose x₁, x₂, x₃, …, x₁₀₀ are in arithmetic progression such that x₅ = −4 and 2x₆ + 2x₉ = x₁₁ + x₁₃. Then x₁₀₀ equals"),
 }
 
+EXPLANATION_OVERRIDES = {
+    "cat-pyq-2020-qa-06": {
+        "prompt_contains": "2ˣ + 2⁻ˣ",
+        "expected_answer": 1,
+        "explanation": (
+            "For every real x, 2ˣ + 2⁻ˣ ≥ 2, with equality only at x = 0. "
+            "The right side 2 − (x − 2)² is at most 2, with equality only at x = 2. "
+            "The two sides therefore cannot be equal for any real x. There are 0 solutions (choice B)."
+        ),
+    },
+    "cat-pyq-2020-qa-11": {
+        "prompt_contains": "(x + 1/x)²",
+        "expected_answer_text": "1",
+        "explanation": (
+            "Let t = x + 1/x, with x ≠ 0. Then t² − 3t + 2 = 0, so t = 1 or 2. "
+            "For real nonzero x, x + 1/x ≤ −2 or ≥ 2, so t = 1 is impossible. "
+            "The equation x + 1/x = 2 has the single solution x = 1. Thus there is 1 distinct real root."
+        ),
+    },
+    "cat-pyq-2020-qa-21": {
+        "prompt_contains": "2^(y² log₃ 5)",
+        "expected_answer": 0,
+        "explanation": (
+            "Take log base 3 of both sides and divide by log₃ 5: "
+            "y² log₃ 2 = log₂ 3. Since log₃ 2 = 1/log₂ 3, "
+            "y² = (log₂ 3)². Given y < 0, y = −log₂ 3 = log₂(1/3), choice A."
+        ),
+    },
+}
+
+UNSCORABLE_OVERRIDES = {
+    "cat-pyq-2021-varc-01": {
+        "prompt_contains": "The author of this book review is LEAST likely to support the view that",
+        "options": [
+            "tea drinking was sometimes promoted as a patriotic duty.",
+            "the ritual of drinking tea promotes congeniality and camaraderie.",
+            "tea drinking has become a social ritual worldwide.",
+            "tea became the leading drink in Britain in the nineteenth century.",
+        ],
+        "explanation": (
+            "This item is displayed but unscored because the supplied Careers360 key text "
+            "identifies a claim the passage appears to support, while Apti4all's worked solution "
+            "identifies a different option and its choice ordering differs. The passage itself "
+            "appears to leave option D unsupported, but without a reliable source-key mapping or "
+            "official response sheet Orbit does not assign a scored key."
+        ),
+    },
+    "cat-pyq-2021-varc-11": {
+        "prompt_contains": "All of the following statements can be inferred from the passage EXCEPT that",
+        "options": [
+            "it is possible to see utopias as dystopias, with a change in perspective, because one person's utopia could be seen as another's dystopia.",
+            "utopian and dystopian societies are twins, the progeny of the same parents.",
+            "utopian societies exist in a long tradition of literature dealing with imaginary people practicing imaginary customs, in imaginary worlds.",
+            "many conceptions of utopian societies emphasise the importance of social uniformity and cultural homogeneity.",
+        ],
+        "explanation": (
+            "This item is displayed but unscored because the supplied Careers360 key text "
+            "selects the passage's explicit statement that utopian and dystopian societies are twins, "
+            "while Apti4all's worked answer and our passage reading identify a different option. "
+            "The secondary sources therefore conflict on the key; without official response-sheet "
+            "verification, Orbit does not assign a scored answer."
+        ),
+    },
+    "cat-pyq-2023-dilr-07": {
+        "prompt_contains": "Which of the following houses is definitely occupied?",
+        "options": ["D2", "A1", "B1", "F2"],
+        "explanation": (
+            "This CAT 2023 question has two accepted correct choices, B1 and D2, "
+            "as disclosed by the secondary solution page (which says both were "
+            "accepted by IIM Lucknow). Orbit's current scoring model permits only "
+            "one MCQ key, so this item is displayed but not scored rather than "
+            "accepting only one of the reported valid choices."
+        ),
+    },
+    "cat-pyq-2023-qa-09": {
+        "prompt_contains": "The minor angle between the hours hand and minutes hand of a clock",
+        "options": [],
+        "explanation": (
+            "This is displayed but unscored because the supplied source export "
+            "does not preserve a complete option set. Apti4all's answer label says B, "
+            "but its written calculation yields 24/11 minutes, and the extracted "
+            "option layout is ambiguous about which listed choice contains that value. "
+            "The key is therefore not assigned until the original choices are verified."
+        ),
+    },
+}
+
 VERIFIED_KEY_OVERRIDES = {
+    "cat-pyq-2021-dilr-15": {
+        "prompt_contains": "sequence of number of papers written by B, C, E and G",
+        "source_options": [],
+        "options": ["3, 1, 1, 3", "1, 2, 2, 1", "1, 2, 2, 3", "1, 3, 3, 1"],
+        "answer": 2,
+        "explanation": (
+            "The source extract placed all four choices in the stem, so the parser "
+            "had mistaken this MCQ for a typed-answer item. The choices are restored "
+            "as A–D, and the supplied source key value 1, 2, 2, 3 maps to choice C. "
+            "The key is source-transcribed; a full independent solution of the DILR set remains outstanding."
+        ),
+    },
+    "cat-pyq-2021-dilr-20": {
+        "prompt_contains": "sequence of number of papers by authors from Automation",
+        "source_options": [],
+        "options": ["6, 5, 7", "6, 7, 5", "5, 6, 7", "6, 6, 6"],
+        "answer": 0,
+        "explanation": (
+            "The source extract placed all four choices in the stem, so the parser "
+            "had mistaken this MCQ for a typed-answer item. The choices are restored "
+            "as A–D, and the supplied source key value 6, 5, 7 maps to choice A. "
+            "The key is source-transcribed; a full independent solution of the DILR set remains outstanding."
+        ),
+    },
+    # Careers360's OCR adds the page-15 folio twice to option A. The publisher's
+    # source key and the mean calculation both give 5544.
+    "cat-pyq-2020-qa-10": {
+        "prompt_contains": "mean of all 4 digit even natural numbers of the form",
+        "options": ["5544", "4466", "4864", "5050"],
+        "answer": 0,
+        "explanation": (
+            "Write each number as 1100a + 11b, where a = 1,…,9 and "
+            "b = 0,2,4,6,8. The 45 choices pair every a with every b, so the "
+            "mean is 1100·(1+…+9)/9 + 11·(0+2+4+6+8)/5 = 5500 + 44 = 5544 "
+            "(option A). The repeated ‘15 15’ in the Careers360 text export was a page footer, not part of the option."
+        ),
+    },
+    # Geometry restores the pi denominators lost by the source OCR in the
+    # perimeter choices; keep the flattened source text as the override guard.
+    "cat-pyq-2020-qa-22": {
+        "prompt_contains": "On a rectangular metal sheet of area 135 sq in",
+        "source_options": ["3√π(5 + 12π)", "4√π(3 + 12π)", "5√π(3 + 12π)", "3√π(52 + 6π)"],
+        "options": ["3√π(5 + 12/π)", "4√π(3 + 12/π)", "5√π(3 + 12/π)", "3√π(52 + 6/π)"],
+        "answer": 0,
+        "explanation": (
+            "The circle area is 3/5 of 135, or 81, so its radius is 9/√π and the "
+            "rectangle's width is 18/√π. Its length is 135 ÷ (18/√π) = 15√π/2. "
+            "Thus the perimeter is 2(15√π/2 + 18/√π) = 3√π(5 + 12/π), option A. "
+            "The supplied OCR dropped the denominator in the option expressions; these "
+            "choices are normalized to the geometry-derived formula. The Apti4all item is Q14 (not Q22) and its option order is different; its written calculation corroborates the formula, while Careers360 labels this text-extract choice A."
+        ),
+    },
+    # The source OCR dropped the exponent marker, turning a power equation into
+    # a product. Apti4all's written solution and direct case analysis confirm
+    # the intended equation and the six positive integer solutions.
+    "cat-pyq-2020-qa-15": {
+        "prompt_contains": "positive integer-valued solutions",
+        "options": ["6", "2", "4", "8"],
+        "answer": 0,
+        "explanation": (
+            "Interpret the source equation as (x²−7x+11)^(x²−13x+42)=1; the OCR "
+            "had lost the exponent marker. For positive integer x, the base is "
+            "positive for x=1,2,5 and x≥8, and is −1 only at x=3,4. A positive "
+            "base gives 1 when the base is 1 (x=2,5) or the exponent is 0 "
+            "(x=6,7); base −1 gives 1 when the exponent is even (x=3,4). These "
+            "six values give option A, 6. Cross-checked against the written "
+            "secondary-source solution; the product rendering was incorrect."
+        ),
+    },
     "cat-pyq-2020-dilr-18": {
         "prompt_contains": "Who among the following is DEFINITELY an expert in mridangam",
         "options": ["B", "J", "G", "E"],
@@ -92,6 +253,198 @@ VERIFIED_KEY_OVERRIDES = {
             "+ Labels 0.2 + Paper 1.5 + Storage 4.3 + Supplies 1.1 = 13.5 million. "
             "The supplied transcript's answer line says 16.5, which conflicts with "
             "the graph; the graph gives option D, 13.5."
+        ),
+    },
+    "cat-pyq-2024-dilr-03": {
+        "prompt_contains": "Which among the shares A, B, F and G had the highest daily loss",
+        "options": ["A", "B", "F", "G"],
+        "answer": 0,
+        "explanation": (
+            "Daily loss is (open − close) / open. From the candlestick chart: "
+            "A = (2200−1800)/2200 ≈ 18.2%; B = (2000−1700)/2000 = 15%; "
+            "F = (1800−1600)/1800 ≈ 11.1%; G is bullish, so its value is negative. "
+            "A is therefore largest (option A). The Apti4all page's answer label says B, "
+            "but its own worked calculations identify A; the calculation and the source "
+            "graph support A, so Orbit retains A rather than copying the conflicting label."
+        ),
+    },
+    # CAT 2023 QA Q19 in the source page corresponds to Orbit Q2. OCR flattened
+    # square roots in all four choices; the source solution and direct algebra
+    # confirm the first choice is 3√7.
+    "cat-pyq-2023-qa-02": {
+        "prompt_contains": "If √(5x + 9) + √(5x − 9)",
+        "source_options": ["3 7", "4 5", "3 31", "2 7"],
+        "options": ["3√7", "4√5", "3√31", "2√7"],
+        "answer": 0,
+        "explanation": (
+            "The source solution splits 3(2+√2) as 6+3√2 = √36+√18, so "
+            "5x+9=36 and 5x−9=18, giving x=27/5. Therefore √(10x+9)="
+            "√63=3√7 (option A). The text extraction flattened the radicals "
+            "in each choice; the answer is verified from the equation."
+        ),
+    },
+    # Two CAT 2023 DILR choices inherited nearby PDF folio numbers from OCR.
+    # Retain the source option order, but remove only the confirmed suffixes.
+    "cat-pyq-2023-dilr-03": {
+        "prompt_contains": "If Prof. Samuel belongs to B&H",
+        "source_options": ["Only statement A 14", "Both statements A and B", "Neither statement A nor statement B", "Only statement B"],
+        "options": ["Only statement A", "Both statements A and B", "Neither statement A nor statement B", "Only statement B"],
+        "answer": 1,
+        "explanation": "With Samuel in B&H, the election deductions put Pakrasi and Qureshi in M&S and Ramaswamy in O&Q. Both statements are true (the second option). The trailing 14 on option A was a PDF folio artifact and is removed.",
+    },
+    "cat-pyq-2023-dilr-20": {
+        "prompt_contains": "Which among the following restaurants gave its median rating to exactly one of the workers",
+        "source_options": ["R3", "R5 19", "R4", "R2 20"],
+        "options": ["R3", "R5", "R4", "R2"],
+        "answer": 2,
+        "explanation": "R4's median rating of 3 was given to exactly one worker; the other restaurants' median ratings were each shared by two workers. The key is R4 (the third option). The trailing 19 and 20 on other choices are PDF folios, not part of the option text.",
+    },
+    # CAT 2023 VARC source comparison found OCR debris in several options and
+    # two keys that had followed the extracted choice index instead of the
+    # source answer meaning. The source paper's numbering differs from the
+    # Apti4all page for some sets, so these keys were checked by choice text.
+    "cat-pyq-2023-varc-01": {
+        "prompt_contains": "On the basis of the nature of the relationship between the items",
+        "source_options": ["Postcolonial novels : Anti-colonial nationalism", "Indian Ocean novels : Outward-looking", "Indian Ocean world : Slavery", "ostcolonial novels : Border-crossing"],
+        "options": ["Postcolonial novels : Anti-colonial nationalism", "Indian Ocean novels : Outward-looking", "Indian Ocean world : Slavery", "Postcolonial novels : Border-crossing"],
+        "answer": 3,
+        "explanation": "The source's fourth pair is ‘Postcolonial novels : Border-crossing’. Early postcolonial novels are described as land-focused and inward-looking, while border-crossing characterizes the Indian Ocean novels. The leading P was lost by OCR and is restored here; the source solution identifies this pair as odd.",
+    },
+    "cat-pyq-2023-varc-03": {
+        "prompt_contains": "Which one of the following statements is not true about migration in the Indian Ocean world",
+        "source_options": ["The Indian Ocean world's migration networks were shaped by religious and commercial histories of the region.", "Migration in the Indian Ocean world was an ambivalent experience.", "Geographical location rather than geographical proximity determined the choice of destination for migrants.", "The Indian Ocean world's migration networks connected the global north with the global south. 2"],
+        "options": ["The Indian Ocean world's migration networks were shaped by religious and commercial histories of the region.", "Migration in the Indian Ocean world was an ambivalent experience.", "Geographical location rather than geographical proximity determined the choice of destination for migrants.", "The Indian Ocean world's migration networks connected the global north with the global south."],
+        "answer": 3,
+        "explanation": "The passage describes south-south interconnection and does not say these networks connected the global north with the global south. This is the not-true choice (option D in Orbit's reordered list). The trailing ‘2’ is a page-folio OCR artifact and is removed.",
+    },
+    "cat-pyq-2023-varc-05": {
+        "prompt_contains": "The examples of the Inuit and Aboriginal Australians are offered in the passage to show",
+        "options": ["that despite geographical isolation, traditional societies were self-sufficient and adaptive.", "how physical circumstances can dictate human behaviour and cultures.", "how environmental factors lead to comparatively divergent paths in livelihoods and development.", "human resourcefulness across cultures in adapting to their surroundings."],
+        "answer": 1,
+        "explanation": "The examples illustrate geographic factors shaping human behaviours and cultures; the source solution identifies that choice (option B in Orbit's list). The key was cross-checked by answer text because the secondary page and supplied paper use different question ordering.",
+    },
+    "cat-pyq-2023-varc-07": {
+        "prompt_contains": "All of the following are advanced by the author as reasons why non-geographers disregard geographic influences",
+        "options": ["belief in the central role of humans, unrelated to physical surroundings, in influencing phenomena.", "dismissal of explanations that involve geographical causes for human behaviour.", "lingering impressions of past geographic analyses that were politically offensive.", "disciplinary training which typically does not include technical knowledge of geography."],
+        "answer": 0,
+        "explanation": "The author lists racist associations of earlier geographic explanations, historians' emphasis on contingency, and lack of technical training as reasons. The general dismissal of geographic explanations is the behaviour being explained, not one of the reasons. The source solution marks the first choice as the exception.",
+    },
+    "cat-pyq-2023-varc-10": {
+        "prompt_contains": "The author of the passage criticises Sahlins's essay for its",
+        "source_options": ["cursory treatment of the effects of racism and colonialism on societies.", "failure to supplement its thesis with robust empirical data.", "outdated values regarding present-day foragers versus ancient foraging communities.", "critique of anthropologists who disparage the choices of foragers in today's society. 6"],
+        "options": ["cursory treatment of the effects of racism and colonialism on societies.", "failure to supplement its thesis with robust empirical data.", "outdated values regarding present-day foragers versus ancient foraging communities.", "critique of anthropologists who disparage the choices of foragers in today's society."],
+        "answer": 0,
+        "explanation": "The passage criticises the essay for not thematizing colonialism, racism, and dispossession as heavily as contemporary readers might. The source solution identifies that choice; the trailing ‘6’ is a page-folio OCR artifact and is removed.",
+    },
+    "cat-pyq-2023-varc-14": {
+        "prompt_contains": "The inhabitants of Lozère have to grapple with all of the following problems",
+        "source_options": ["decline in the number of hunting licences.", "poor rural communication infrastructure.", "livestock losses. 8", "lack of educational facilities."],
+        "options": ["decline in the number of hunting licences.", "poor rural communication infrastructure.", "livestock losses.", "lack of educational facilities."],
+        "answer": 0,
+        "explanation": "The passage identifies communication, education, jobs, and livestock losses as residents' problems, but the decline in hunting licences is discussed as a contributor to wolf recovery, not as a local problem. The source solution identifies this exception; the trailing ‘8’ page folio is removed.",
+    },
+    "cat-pyq-2023-varc-24": {
+        "prompt_contains": "The passage given below is followed by four alternate summaries",
+        "source_options": ["Colonialism surged in the 16th century due to advancements in navigation, enabling British settlements abroad and global dominance.", "As a result of developments in navigation technology, European colonialism, led to the displacement of indigenous populations and global political changes in the 16th century.", "Colonialism, conceptualized in the 16th century, allowed colonizers to expand their territories, establish settlements, and exercise political power.", "Technological advancements in navigation in the 16th century, transformed colonialism, enabling Europeans to establish settlements and exert political dominance over distant regions. 13"],
+        "options": ["Colonialism surged in the 16th century due to advancements in navigation, enabling British settlements abroad and global dominance.", "As a result of developments in navigation technology, European colonialism, led to the displacement of indigenous populations and global political changes in the 16th century.", "Colonialism, conceptualized in the 16th century, allowed colonizers to expand their territories, establish settlements, and exercise political power.", "Technological advancements in navigation in the 16th century, transformed colonialism, enabling Europeans to establish settlements and exert political dominance over distant regions."],
+        "answer": 3,
+        "explanation": "The passage says navigation advances transformed European colonialism by enabling distant settlement and political control. The fourth summary captures that; the trailing ‘13’ is a page-folio OCR artifact and is removed.",
+    },
+    "cat-pyq-2021-varc-07": {
+        "prompt_contains": "On the basis of the passage, which one of the following worldviews can be inferred",
+        "options": [
+            "A tribe that perceives its hunting weapons as sacred person-artefacts because of their significance to its survival.",
+            "A futuristic society that perceives robots to be persons as well as robots because of their similarity to humans.",
+            "A tribe that perceives plants as person-plants because they form an ecosystem and are marked by needs of nutrition.",
+            "A tribe that perceives its utensils as person-utensils in light of their functionality and bodily needs.",
+        ],
+        "answer": 2,
+        "explanation": (
+            "The passage says Classic Maya personhood was activated by bodily needs and "
+            "participation in social activity, and explicitly rejects personhood based on "
+            "a human connection or usefulness to humans. The plant-ecosystem option applies "
+            "both community and nutritional needs without reducing personhood to human utility. "
+            "The supplied Careers360 key selected the hunting-weapons option; Apti4all's "
+            "worked answer and the passage support the plants option (C in Orbit's ordering)."
+        ),
+    },
+    "cat-pyq-2021-varc-01": {
+        "prompt_contains": "The author of this book review is LEAST likely to support the view that",
+        "options": [
+            "tea drinking was sometimes promoted as a patriotic duty.",
+            "the ritual of drinking tea promotes congeniality and camaraderie.",
+            "tea drinking has become a social ritual worldwide.",
+            "tea became the leading drink in Britain in the nineteenth century.",
+        ],
+        "answer": 3,
+        "explanation": (
+            "The passage explicitly says tea was presented as a patriotic activity during World War II, "
+            "describes tea as advancing friendship and human dialogue, and gives examples of tea offered "
+            "in social settings across several countries. It does not state that tea became Britain's "
+            "leading drink in the nineteenth century. That unsupported claim is option D. The supplied "
+            "Careers360 answer text points to option B, which the passage supports; Apti4all's written "
+            "solution marks its option A unsupported, but its option order differs from Careers360. Orbit "
+            "keys the semantically unsupported Careers360 choice D and records the source-key discrepancy."
+        ),
+    },
+    "cat-pyq-2021-varc-11": {
+        "prompt_contains": "All of the following statements can be inferred from the passage EXCEPT that",
+        "options": [
+            "it is possible to see utopias as dystopias, with a change in perspective, because one person's utopia could be seen as another's dystopia.",
+            "utopian and dystopian societies are twins, the progeny of the same parents.",
+            "utopian societies exist in a long tradition of literature dealing with imaginary people practicing imaginary customs, in imaginary worlds.",
+            "many conceptions of utopian societies emphasise the importance of social uniformity and cultural homogeneity.",
+        ],
+        "answer": 0,
+        "explanation": (
+            "The passage explicitly proposes that utopia and dystopia may be twins, so option B is "
+            "supported, not the exception. It also gives the tradition of utopian literature and the role "
+            "of homogeneity. Option A extends this into the broader claim that one person's utopia can be "
+            "another's dystopia, which the passage does not establish; it expressly cautions that this is "
+            "not an argument that all utopias are or tend to produce dystopias. Apti4all's written solution "
+            "supports A. The supplied Careers360 answer text says B, conflicting with the passage and the "
+            "worked reasoning, so the key is corrected to A."
+        ),
+    },
+    "cat-pyq-2024-dilr-09": {
+        "prompt_contains": "What is the maximum possible voting margin with which one of the candidates can win",
+        "options": ["29%", "26%", "20%", "28%"],
+        "answer": 0,
+        "explanation": (
+            "Let a and r (each 1 or 2) be Amiya's and Ramya's campaign intensities. "
+            "If both focus on issues, votes are 20a and 20r, so the maximum margin is 20 points. "
+            "If Amiya attacks and Ramya focuses on issues, votes are 16a and 20r+2a; "
+            "checking all four intensity pairs gives a largest margin of 26 points. "
+            "If Ramya attacks and Amiya focuses on issues, votes are 20a+4r and 15r; "
+            "at (a,r)=(2,1) the margin is 44−15=29 points, the largest. "
+            "If both attack, votes are 18a and 18r, with maximum margin 18 points. "
+            "Therefore the maximum possible winning margin is 29% (option A). "
+            "Apti4all's page lists an answer label but says no written solution is available; "
+            "this explanation independently checks all campaign cases."
+        ),
+    },
+    "cat-pyq-2024-varc-05": {
+        "prompt_contains": "There is a sentence that is missing in the paragraph below",
+        "options": ["Option 3", "Option 1", "Option 2", "Option 4"],
+        "answer": 0,
+        "explanation": (
+            "The inserted sentence describes Renaissance music's balanced, moderate emotional "
+            "range. It belongs at blank (3), before the sentence explaining that extreme contrasts "
+            "in dynamics, rhythm, and tone colour do not occur. The actual answer choice is the text "
+            "‘Option 3’. The secondary page labels that choice D (fourth in its own list); Orbit's "
+            "reordered list places ‘Option 3’ first, so the stored key must follow the choice text, not D."
+        ),
+    },
+    "cat-pyq-2024-varc-22": {
+        "prompt_contains": "There is a sentence that is missing in the paragraph below",
+        "options": ["Option 1", "Option 3", "Option 4", "Option 2"],
+        "answer": 2,
+        "explanation": (
+            "The sentence ‘Understanding central Asia's role helps developments make more sense not "
+            "only across Asia but in Europe, the Americas and Africa’ belongs at blank (4): it names "
+            "what ‘It’ refers to in the following sentence. Therefore the correct answer choice is "
+            "‘Option 4’. The secondary solution identifies that choice as second in its own option "
+            "order; Orbit's reordered list has ‘Option 4’ at index 2, so key by the choice text, not the letter."
         ),
     },
 }
@@ -167,7 +520,14 @@ def clean_option(value: str) -> str:
         re.fullmatch(r"\d+(?:\.\d+)?", line) for line in lines[1:]
     ):
         return f"{lines[0]}{lines[1]}/{lines[2]}"
-    return clean_text(value, keep_standalone_numbers=True)
+    text = clean_text(value, keep_standalone_numbers=True)
+    # Careers360's PDF-to-text export inserts the page folio twice between
+    # adjacent pages. When an option ends in the same standalone page number
+    # twice (e.g. "3.2 20 20" or "Exactly 4 22 22"), those tokens are layout
+    # debris, not part of the answer choice. A repeated numeric suffix is not a
+    # valid CAT option form; strip only this guarded, trailing duplicate pair.
+    text = re.sub(r"(?<!\S)(\d{1,3})\s+\1$", "", text).strip()
+    return text
 
 
 def locate_sections(year: int, text: str) -> list[tuple[str, str, str]]:
@@ -551,7 +911,7 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
             ]
             qtype, answer, answer_text, void = "mcq", 2, None, False
         if qid == "cat-pyq-2020-qa-15":
-            if "positive integer-valued solutions" not in prompt or options != ["6", "2 16 16", "4", "8"]:
+            if "positive integer-valued solutions" not in prompt or options != ["6", "2", "4", "8"]:
                 raise ValueError(f"{qid}: source no longer matches the verified option cleanup")
             options = ["6", "2", "4", "8"]
         if qid == "cat-pyq-2024-qa-02":
@@ -567,15 +927,6 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
                 raise ValueError(f"{qid}: source no longer matches the verified option repair")
             options = ["3", "1 1/3", "1", "4"]
             qtype, answer, answer_text, void = "mcq", 0, None, False
-        # In the source transcript for CAT 2023 VARC Q5, "A." labels the stem
-        # and the answer choices run B-E. The answer table's B therefore maps
-        # to the first displayed choice, not zero-based option index 1.
-        if year == 2023 and key == "varc" and block["number"] == 5:
-            if ("examples of the Inuit and Aboriginal Australians" not in prompt or
-                    answer_key != "B" or len(options) != 4):
-                raise ValueError(f"{qid}: source no longer matches the verified B-E option layout")
-            answer = 0
-            void = False
         extraction_warning = bool(
             re.search(r"(?i)(?:See Explanation|Download Now|CAT 20\d\d.*Question Paper)", prompt)
             or any(re.search(r"(?i)(?:See Explanation|Download Now|DIRECTIONS for questions?|"
@@ -623,14 +974,67 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
             item["explanation"] = "The supplied export does not provide a reliable answer for this question, so it is shown but not scored."
         override = VERIFIED_KEY_OVERRIDES.get(qid)
         if override:
-            if override["prompt_contains"] not in prompt or options != override["options"]:
+            if (override["prompt_contains"] not in prompt or
+                    options != override.get("source_options", override["options"])):
                 raise ValueError(f"{qid}: question/options no longer match the verified-key override")
             item["qtype"] = "mcq"
+            item["options"] = override["options"]
             item["answer"] = override["answer"]
             item["explanation"] = override["explanation"]
+            item.pop("answerText", None)
             item.pop("void", None)
+        explanation_override = EXPLANATION_OVERRIDES.get(qid)
+        if explanation_override:
+            if explanation_override["prompt_contains"] not in item["prompt"]:
+                raise ValueError(f"{qid}: question no longer matches the worked-explanation override")
+            if "expected_answer" in explanation_override and item.get("answer") != explanation_override["expected_answer"]:
+                raise ValueError(f"{qid}: source key changed; recheck the independent derivation")
+            if "expected_answer_text" in explanation_override and item.get("answerText") != explanation_override["expected_answer_text"]:
+                raise ValueError(f"{qid}: source key changed; recheck the independent derivation")
+            item["explanation"] = explanation_override["explanation"]
+        unscorable = UNSCORABLE_OVERRIDES.get(qid)
+        if unscorable:
+            if unscorable["prompt_contains"] not in prompt or options != unscorable["options"]:
+                raise ValueError(f"{qid}: question/options no longer match the unscorable-item record")
+            item["void"] = True
+            item.pop("answer", None)
+            item.pop("answerText", None)
+            item["explanation"] = unscorable["explanation"]
         out.append(item)
         previous_raw = raw
+
+    # The Careers360 export omits the printed "Question 17" label, but the
+    # complete VARC summary question (directions, passage, four options and
+    # inline answer key) appears between Q16 and Q18. Recover it by its unique
+    # directions sentence rather than silently shipping a 65-question sitting.
+    if year == 2021 and key == "varc":
+        if any(q["id"] == "cat-pyq-2021-varc-17" for q in out):
+            raise ValueError("CAT 2021 VARC Q17 unexpectedly parsed twice")
+        match = re.search(
+            r"(?is)(The passage given below is followed by four alternate summaries\."
+            r"\s*Choose the option that best\s+captures the essence of the passage\."
+            r".*?)(?=Question\s+18\s*[-–:])",
+            raw_section,
+        )
+        if not match:
+            raise ValueError("CAT 2021 VARC Q17 source passage/options missing")
+        raw_q17 = match.group(1)
+        prompt, options = find_options_and_prompt(raw_q17)
+        key_text = parse_inline_key(raw_q17)
+        qtype, answer, answer_text, void = key_to_answer(key_text, options)
+        if qtype != "mcq" or len(options) != 4 or answer != 3 or void:
+            raise ValueError("CAT 2021 VARC Q17 source key/options failed validation")
+        q17 = {
+            "id": "cat-pyq-2021-varc-17", "section": "VARC",
+            "topic": f"CAT {year} {label}",
+            "difficulty": "CAT previous-year question", "qtype": "mcq",
+            "prompt": prompt,
+            "explanation": "Answer key transcribed from the supplied CAT PYQ source. A worked solution was not included in that export.",
+            "options": options, "answer": answer,
+        }
+        insert_at = next((i for i, q in enumerate(out)
+                          if q["id"] == "cat-pyq-2021-varc-18"), len(out))
+        out.insert(insert_at, q17)
     return out
 
 
@@ -926,19 +1330,54 @@ def make_papers(year: int, sections: list[tuple[str, str, list[dict]]], slot: st
         })
     count = sum(len(s["questionIds"]) for s in section_defs)
     title = f"CAT {year}" + (f" {slot}" if slot else "") + " — Previous-Year Paper"
-    paper = {
-        "id": paper_id, "kind": "full", "patternKey": "cat",
-        "exam": "CAT previous year", "title": title,
-        "subtitle": f"{year} CAT PYQ transcribed from the supplied source export · {count} available questions.",
-        "difficulty": "Actual CAT previous-year questions",
-        "durationMin": 120, "questionCount": count,
-        "sections": section_defs,
-        "notes": [
+    subtitle = f"{year} CAT PYQ transcribed from the supplied source export · {count} available questions."
+    difficulty = "Actual CAT previous-year questions"
+    if year == 2025:
+        # This export contains a sparse, OCR-damaged subset and no answer key.
+        # Never title it as a complete previous-year paper or a scored mock.
+        question_ranges = {"varc": range(1, 25), "dilr": range(25, 47), "qa": range(47, 69)}
+        missing = {}
+        for key, _label, questions in sections:
+            have = {int(q["id"].rsplit("-", 1)[1]) for q in questions}
+            missing[key] = sorted(set(question_ranges[key]) - have)
+        missing_note = "; ".join(
+            f"{key.upper()} Q{', '.join(map(str, numbers))}"
+            for key, numbers in missing.items() if numbers
+        )
+        title = f"CAT 2025 {slot} — Source extract (partial, unscored)"
+        subtitle = (
+            f"{count} source records from the 68-question slot; the export has no answer key, "
+            "so none can be scored. Incomplete extract, not a full paper."
+        )
+        difficulty = "CAT source material · partial and unscored"
+        notes = [
+            f"Partial source extract only: {count} records represent fewer than all 68 printed questions. Missing question numbers are not reconstructed: {missing_note}.",
+            "The supplied Careers360 text export contains no answer key; every included item is unscored. Several stems/options are incomplete or OCR-damaged, so do not treat this as a complete or scored interactive mock.",
+            "The original CAT slot used a 120-minute sitting; that full-slot timing does not make this partial extract a full mock.",
+        ]
+    else:
+        notes = [
             "This is a CAT previous-year paper, separate from Orbit’s original CAT-pattern practice mock.",
             "+3 for correct MCQ, −1 for incorrect MCQ; typed answers carry no penalty.",
             "The supplied text export omits some question content and/or answer keys; omitted or unkeyed items are not scored.",
-        ] + (["The supplied 2025 text extract contains questions but no answer key; all extracted items are unscored."] if year == 2025 else []),
-        "sourceIds": ["cat-format"],
+        ]
+    paper = {
+        "id": paper_id, "kind": "full", "patternKey": "cat",
+        "exam": "CAT previous year", "title": title,
+        "subtitle": subtitle,
+        "difficulty": difficulty,
+        "durationMin": 120, "questionCount": count,
+        "sections": section_defs,
+        "notes": notes,
+        "sourceIds": ["cat-careers360-exports"] + (
+            ["cat-apti4all-cat-2020-varc", "cat-apti4all-cat-2020-dilr", "cat-apti4all-cat-2020-qa"] if year == 2020 else []
+        ) + (
+            ["cat-apti4all-cat-2021-varc", "cat-apti4all-cat-2021-dilr", "cat-apti4all-cat-2021-qa"] if year == 2021 else []
+        ) + (
+            ["cat-apti4all-cat-2023-varc", "cat-apti4all-cat-2023-dilr", "cat-apti4all-cat-2023-qa"] if year == 2023 else []
+        ) + (
+            ["cat-apti4all-cat-2024-varc", "cat-apti4all-cat-2024-dilr", "cat-apti4all-cat-2024-qa"] if year == 2024 else []
+        ),
     }
     return [paper], bank
 
@@ -1010,10 +1449,77 @@ def main() -> None:
     if "--check" in sys.argv:
         print(json.dumps(summary, indent=2))
         return
-    payload = {"papers": papers, "bank": bank}
+    sources = [
+        {
+            "id": "cat-careers360-exports",
+            "label": "Careers360 · CAT question-paper text exports (secondary source; not official IIM response sheets)",
+            "url": "https://www.careers360.com/mba/articles/cat-question-papers",
+        },
+        {
+            "id": "cat-apti4all-cat-2020-varc",
+            "label": "Apti4all · CAT 2020 Slot 1 VARC questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2020-varc-slot-1",
+        },
+        {
+            "id": "cat-apti4all-cat-2020-dilr",
+            "label": "Apti4all · CAT 2020 Slot 1 DILR questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2020-lrdi-slot-1",
+        },
+        {
+            "id": "cat-apti4all-cat-2020-qa",
+            "label": "Apti4all · CAT 2020 Slot 1 QA questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2020-qa-slot-1",
+        },
+        {
+            "id": "cat-apti4all-cat-2021-varc",
+            "label": "Apti4all · CAT 2021 Slot 1 VARC questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2021-varc-slot-1",
+        },
+        {
+            "id": "cat-apti4all-cat-2021-dilr",
+            "label": "Apti4all · CAT 2021 Slot 1 DILR questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2021-lrdi-slot-1",
+        },
+        {
+            "id": "cat-apti4all-cat-2021-qa",
+            "label": "Apti4all · CAT 2021 Slot 1 QA questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2021-qa-slot-1",
+        },
+        {
+            "id": "cat-apti4all-cat-2023-varc",
+            "label": "Apti4all · CAT 2023 Slot 1 VARC questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2023-varc-slot-1",
+        },
+        {
+            "id": "cat-apti4all-cat-2023-dilr",
+            "label": "Apti4all · CAT 2023 Slot 1 DILR questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2023-lrdi-slot-1",
+        },
+        {
+            "id": "cat-apti4all-cat-2023-qa",
+            "label": "Apti4all · CAT 2023 Slot 1 QA questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2023-qa-slot-1",
+        },
+        {
+            "id": "cat-apti4all-cat-2024-varc",
+            "label": "Apti4all · CAT 2024 Slot 1 VARC questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2024-varc-slot-1",
+        },
+        {
+            "id": "cat-apti4all-cat-2024-dilr",
+            "label": "Apti4all · CAT 2024 Slot 1 DILR questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2024-lrdi-slot-1",
+        },
+        {
+            "id": "cat-apti4all-cat-2024-qa",
+            "label": "Apti4all · CAT 2024 Slot 1 QA questions, answer keys and written solutions (secondary cross-check)",
+            "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2024-qa-slot-1",
+        },
+    ]
     OUT.write_text("/* Generated by tools/build_cat_pyq.py from private Dropbox exports. */\n" +
                    "(function () {\n  const data = window.ORBIT_MOCK_DATA;\n" +
                    "  if (!data) throw new Error('Mock data must load before CAT PYQ data');\n" +
+                   "  data.sources.push(..." + json.dumps(sources, ensure_ascii=False, separators=(",", ":")) + ");\n" +
                    "  data.papers.push(..." + json.dumps(papers, ensure_ascii=False, separators=(",", ":")) + ");\n" +
                    "  Object.assign(data.bank, " + json.dumps(bank, ensure_ascii=False, separators=(",", ":")) + ");\n})();\n",
                    encoding="utf-8")

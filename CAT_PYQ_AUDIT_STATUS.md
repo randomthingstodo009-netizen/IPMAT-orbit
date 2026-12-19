@@ -1,0 +1,118 @@
+# CAT PYQ audit status
+
+**Status: incomplete.** The requested question-by-question audit of wording, options, answer keys, and explanations has not been completed. The current code/data checks establish import integrity and guard against some known parsing failures; they do not prove that every published answer is correct. Do not describe the bank as fully audited or officially verified.
+
+## Current audit scope and counts
+
+| Source extract | Imported records | Current key state | Audit status |
+|---|---:|---|---|
+| CAT 2018 Slot 1 QA extract | 12 | Source-keyed TITA subset | All 12 selected stems/answers compared with Apti4all and independently recalculated; still only 12 of 34 section questions, so not a full-slot audit |
+| CAT 2018 Slot 2 QA extract | 11 | Source-keyed TITA subset | All 11 selected stems/answers compared with Apti4all and independently recalculated; still only 11 of 34 section questions, so not a full-slot audit |
+| CAT 2019 Slot 1 QA extract | 11 | Source-keyed TITA subset | All 11 selected stems/answers compared with Apti4all and independently recalculated; still only 11 of 34 section questions, so not a full-slot audit |
+| CAT 2019 Slot 2 QA extract | 11 | Source-keyed TITA subset | All 11 selected stems/answers compared with Apti4all and independently recalculated; still only 11 of 34 section questions, so not a full-slot audit |
+| CAT 2020 | 76 | 75 scored, 1 void | Question prompts and all available MCQ choices compared to the extract; six QA OCR/notation repairs documented; answer values cross-checked by content against Apti4all; passage/set exhibits and Orbit explanations still need item-level audit; QA Q9 remains void for missing choices |
+| CAT 2021 Slot 1 | 66 | 64 scored, 2 void | All 24 VARC and 22 QA stems/options text-compared; DILR Q15/Q20 MCQ choices recovered; VARC Q1/Q11 source-key conflicts remain unresolved and are now void/unscored; explanations and full independent DILR-set validation remain incomplete |
+| CAT 2023 Slot 1 | 66 | 64 scored, 2 void | QA/DILR answer crosswalks reviewed; selected VARC keys and OCR option text corrected; full prompt/options/explanation audit remains incomplete |
+| CAT 2024 Slot 1 | 68 | 68 scored | Full key crosswalk against Apti4all completed across 24 VARC, 22 DILR and 22 QA items; two VARC placement keys corrected and two DILR items checked/derived; exact wording/options/explanation audit still incomplete |
+| CAT 2025 Slots 1/2/3 | 52/55/53 | All 160 void/unscored | Incomplete OCR/source extracts, no key in supplied exports; explicitly not full mocks |
+
+The 2025 source extracts contain fewer than the 68 expected questions per slot. They are now titled **“Source extract (partial, unscored)”**, their missing question numbers are disclosed in the paper notes, and their cards say “Open extract” rather than “Start paper.” No 2025 answer is scored. A record count is not evidence that every retained stem, option set, or passage is complete.
+
+## CAT 2018 QA partial extracts reviewed
+
+Fetched the full Apti4all QA pages for both 2018 slots and checked each TITA item included in Orbit against the secondary source. The selected item counts are 12/34 for Slot 1 and 11/34 for Slot 2; these are still explicitly partial extracts, not full papers. I independently recomputed every included numeric answer and confirmed the keyed value:
+
+- Slot 1: Q1–Q5, Q20, and Q26–Q31 (12 items) match the source prompts/answers; calculations independently checked.
+- Slot 2: Q1–Q5, Q20, and Q27–Q31 (11 items) match the source prompts/answers; calculations independently checked.
+
+Source pages: [Slot 1](https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2018-qa-slot-1) · [Slot 2](https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2018-qa-slot-2). Secondary evidence only; the other 45 questions across the two 34-question QA sections are not imported or audited here.
+
+## CAT 2019 QA partial extracts reviewed
+
+Fetched both complete Apti4all QA section pages and compared every imported TITA item by question content. Independently recalculated the answer values for all 22 imported items:
+
+- Slot 1: Q2, Q6, Q8, Q12, Q15, Q16, Q19, Q20, Q23, Q29, Q33 (11/34).
+- Slot 2: Q6, Q10, Q11, Q14, Q17, Q22, Q26, Q29, Q31, Q32, Q34 (11/34).
+
+Sources: [Slot 1](https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2019-qa-slot-1) · [Slot 2](https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2019-qa-slot-2). This verifies only the included TITA extracts; the remaining 46 QA questions and all VARC/DILR sections are outside these imports.
+
+## CAT 2020 review in progress
+
+Fetched all available Apti4all CAT 2020 Slot 1 VARC, DILR, and QA question/solution page chunks (secondary sources). Answer values across 26 VARC, 24 DILR, and 26 QA items were cross-checked by content. I compared the question stems and available MCQ choices across all three sections to the supplied Careers360 text extract; the extracted choices match after removing confirmed repeated page folios and applying the documented math-notation restorations. QA Q9's choices are missing from the export and remain void/unscored. Q6, Q10, Q11, Q15, Q21, and Q22 have documented OCR/notation normalization. Full passage/set-exhibit fidelity and Orbit explanations still need item-level review. Apti4all is secondary, not official IIM response-sheet verification.
+
+Pages reviewed:
+
+- VARC: https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2020-varc-slot-1
+- DILR: https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2020-lrdi-slot-1
+- QA: https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2020-qa-slot-1
+
+Confirmed repairs:
+
+- `cat-pyq-2020-qa-10`: removed duplicated PDF page-folio text from option A (`5544 15 15` → `5544`); independently recalculated the mean as 5544 and confirmed answer A.
+- `cat-pyq-2020-qa-15`: the OCR had dropped the exponent marker, changing a power equation into a product. Restored `(x² − 7x + 11)^(x² − 13x + 42) = 1`; checked the six positive integer solutions (2, 3, 4, 5, 6, 7) and retained answer 6. The stored explanation documents the repair and cases.
+- `clean_option()` now removes the publisher's duplicated page folios only when the trailing number is repeated (e.g. `3.2 20 20`), and checks guard the known option cleanup.
+- `cat-pyq-2020-qa-09` remains void: the supplied source loses the choices, and the source solution page supplies only a letter key, not enough information to reconstruct the exact choice set confidently.
+- `cat-pyq-2020-qa-22` (rectangular sheet; Apti4all labels the same-content question Q14, not Q22): restored the OCR-lost denominators using the source solution's geometry and an independent derivation; the perimeter is `3√π(5 + 12/π)`. Careers360's extract labels this choice A, while Apti4all's written solution labels its differently ordered choice C. Its text-rendered options are not available in the fetched page, so only the formula—not the option-letter mapping—is cross-confirmed. The flattened OCR option strings are retained as override guards.
+- `cat-pyq-2020-qa-06`: restored the flattened powers to `2ˣ + 2⁻ˣ = 2 − (x − 2)²`; the left side is at least 2 (equality at x=0), while the right side is at most 2 (equality at x=2), so there are no real solutions (choice B, 0).
+- `cat-pyq-2020-qa-11`: restored `x + 1/x` and the squared expression; substitution `t=x+1/x` leaves only the single real root x=1, matching the numeric response 1.
+- `cat-pyq-2020-qa-21`: restored the exponent grouping as `2^(y² log₃ 5) = 5^(log₂ 3)`; logarithms give `y²=(log₂ 3)²`, and y<0 selects `log₂(1/3)` (choice A). Apti4all's same-content items are numbered Q11, Q18 and Q23 for the three expressions above; its written solutions corroborate the equations/values, although its choice ordering differs from the supplied extract.
+
+## CAT 2021 review in progress
+
+Fetched the complete Apti4all Slot 1 VARC, DILR, and QA question/key/solution pages across their available chunks (secondary sources) and attached the source links to the CAT 2021 paper record. Source crosswalks for QA (22), DILR (20), and VARC (24) were performed by question content rather than relying on page question numbers; the two unresolved VARC key conflicts are listed below and kept unscored. I have now compared all 24 VARC stems, four-choice sets, and TITA content to the supplied Careers360 text extract; no remaining wording/option transcription differences were found in that section. A normalized source-to-bank comparison also matched all 22 CAT 2021 QA stems and all available option sets (only duplicated page-folio text was discarded). For DILR, all 20 stems and option sets now match the supplied extract; this found two MCQs (Q15/Q20) whose inline choices had been misclassified as typed answers. Their four choices and source-key mappings are restored, with regression guards. This source-key crosswalk does not replace a full independent solve of every DILR set. The independent recurrence derivation above is also a separate answer check, not a complete explanation audit. This source-text pass does not certify the passage-layout/OCR fidelity of every image or provide worked Orbit explanations. VARC review identified key conflicts in the supplied secondary sources:
+
+- `cat-pyq-2021-varc-01` (tea review, least likely support): the Careers360 key text identifies an option that appears supported by the passage, while Apti4all's solution identifies the unsupported nineteenth-century claim but its answer-choice ordering does not map reliably to the supplied extract. The semantic reading points toward that latter choice, but without a stable source-key mapping or official answer record the item is now void/unscored.
+- `cat-pyq-2021-varc-11` (utopia EXCEPT): Careers360's key text selects the explicit “utopian and dystopian societies are twins” statement, while Apti4all's written solution selects a different option. The passage interpretation supports the Apti4all reading, but this source conflict is unresolved; the item is now void/unscored.
+- `cat-pyq-2021-varc-07` (Classic Maya worldview): Careers360 keys the hunting-weapons-as-person-artifacts option, which depends on usefulness to humans and conflicts with the passage's explicit distinction. Apti4all's solution supports the choice about plants as persons through ecological/community relationships and nutritional needs; Orbit retains that choice (C) as its provisional interpretation, based on the passage and secondary solution.
+
+These corrections are guarded and have regression checks. They rely on secondary sources and close reading, not official response-sheet verification. The text/choice comparison is complete for CAT 2021, but shared passage/image fidelity, independent verification of the remaining answers, and worked-explanation quality still require item-level review.
+
+Independent CAT 2021 QA check: `cat-pyq-2021-qa-22` has recurrence values `1, 2, 3, 2, 1, 1, 2, 3, 2, 1, …`, a period-5 sequence from index 4. Since `(2021 - 4) mod 5 = 2`, `x₂₀₂₁ = 2`; Orbit's keyed value agrees with the supplied Careers360 key. This isolated derivation does not independently validate the other 21 QA answers or the complete section.
+
+The supplied Careers360 CAT 2021 text export contained the complete VARC Q17 summary passage, its four choices, and the inline key, but omitted the printed question-number heading. The parser previously lost it. The question is now restored as `cat-pyq-2021-varc-17`, with answer index 3 (the fourth option), increasing CAT 2021 Slot 1 from 65 to the expected 66 questions. The key is attributed to the supplied secondary source, not represented as official IIM response-sheet verification. The export did not provide a worked solution, so the explanation says so.
+
+## CAT 2023/2024 review in progress
+
+Apti4all section pages were fetched for CAT 2023 VARC/DILR/QA and CAT 2024 VARC/DILR/QA, and section-source links were added to the generated paper records. Several available section pages have been reviewed in chunks, but the complete question-by-question match to Orbit—including exact wording, choices, keys, and explanations—has not been completed for either year.
+
+CAT 2023 QA answer-text crosswalk: all 22 source questions were matched to Orbit by content (the source page and supplied paper number items in different orders). The checked source answers match Orbit's keyed answer values except for the safely unscored clock item Orbit QA Q9. Its source export has incomplete/malformed choices; Apti4all's answer label says B while the written calculation yields 24/11, and the extracted choice layout does not establish an unambiguous choice/key mapping. It remains unscored. Orbit QA Q2's four options had OCR-flattened square roots; restored them as 3√7, 4√5, 3√31, and 2√7, with the first choice independently derived from the equation and tested.
+
+CAT 2023 DILR answer-text crosswalk: all 20 questions were matched by content to the Apti4all page, including the question-set shifts in numbering. Aside from the previously voided housing question with two accepted keys, the Orbit keyed values match the page solutions. Removed confirmed page-folio debris from DILR Q3 and Q20 choices. This crosswalk does not yet verify all source wording, diagrams, or Orbit explanations item by item.
+
+CAT 2023 VARC cross-checks identified and corrected these items by prompt and answer text (the secondary page and supplied paper number some questions differently):
+
+- `cat-pyq-2023-varc-05`: corrected the key to “how physical circumstances can dictate human behaviour and cultures,” matching the Inuit/Australia passage and source solution.
+- `cat-pyq-2023-varc-07`: corrected the EXCEPT key to the first option, since the general dismissal of geographic explanations is the behavior being explained, not one of the listed causes.
+- `cat-pyq-2023-varc-01`: restored the OCR-dropped initial P in “Postcolonial.”
+- `cat-pyq-2023-varc-03`, `-10`, `-14`, and `-24`: removed trailing PDF folio digits from options; Q3 retains the unsupported north-south-connection claim as its answer.
+
+These changes are guarded in the builder and covered by smoke checks. They do not amount to a full VARC audit; remaining question/option/explanation comparisons are outstanding.
+
+Two CAT 2024 VARC sentence-placement keys were misaligned because the correct response is the text "Option N" (the blank), while the source answer letters reflected a different option order:
+
+- `cat-pyq-2024-varc-05` (Renaissance music) belongs at blank 3, so the answer text is **Option 3**. Orbit had selected "Option 4"; corrected to "Option 3".
+- `cat-pyq-2024-varc-22` (Silk Roads) belongs at blank 4, so the answer text is **Option 4**. Orbit had selected "Option 3"; corrected to "Option 4".
+
+The current option arrays are guarded in the builder and both answer-text mappings have smoke tests. This is a confirmed option-order transcription defect, not an Apti4all solution conflict.
+
+A separate source conflict was confirmed in CAT 2024 DILR Q3 (`cat-pyq-2024-dilr-03`): Apti4all's answer label says B, while its written calculation says A. Independent arithmetic on the displayed chart yields A: A loses 400/2200 ≈ 18.2%, B loses 300/2000 = 15%, F loses 200/1800 ≈ 11.1%, and G is a gain. Orbit already had key A; the explanation now records the contradiction and why A is retained. A regression check guards the key and note.
+
+CAT 2023 DILR Q7 (`cat-pyq-2023-dilr-07`) asks which house is definitely occupied. The Apti4all worked solution states that **both B1 and D2 are correct and both were accepted by IIM Lucknow**; Orbit's single-answer scoring cannot represent both. It is now explicitly void/unscored, with the two valid choices stated in the explanation and a regression check. This raises CAT 2023 to 2 void items; the rest of that paper is not thereby verified.
+
+CAT 2024 DILR election-margin Q22 maps to Orbit `cat-pyq-2024-dilr-09`. Apti4all's page reports no written solution. An independent four-case check of issue/attack campaign combinations and intensities 1 or 2 confirms 29 percentage points as the maximum (option A in Orbit). The explanation now gives the case-by-case formulas; a smoke assertion guards the 29% key and derivation.
+
+## Reproducibility and test results
+
+Latest validation after voiding the unresolved CAT 2021 VARC Q1/Q11 key conflicts and correcting the CAT Previous Year availability probe: `python3 tools/build_cat_pyq.py --check`, `python3 tools/build_cat_pyq.py`, `python3 build.py`, `node tools/smoke_test.js` (**149/149 passed**), `node tools/topic_mocks_probe.js` (all checks passed), and `git diff --check` all succeeded. The builder reports seven 2020–2025 papers and 436 questions. These checks validate generation and the added regressions; they do not establish complete coverage or universal answer correctness.
+
+## Work still required for “every single”
+
+1. Complete the remaining item-level coverage across the four partial 2018/2019 extracts and the 2020–2025 bank. The selected CAT 2018 TITA extracts (12 Slot 1, 11 Slot 2) and CAT 2019 TITA extracts (11 items from each slot) have been cross-checked against secondary-source prompts/answers and their numeric answers independently recalculated; these are partial subsets, not complete QA sections. Their solution-quality/explanation presentation and unsupplied QA/VARC/DILR items are not audited. CAT 2020 prompts/available choices and CAT 2021 section prompts/choices are text-compared; for those years the open work is passage/set-exhibit fidelity, independently verified keys, and worked explanations. CAT 2023/2024 still need full question-by-question text/choice/key/explanation matching.
+2. Independently derive/check every answer and explanation where possible; secondary answer-key transcription alone is not independent verification. Distinguish provisional keys from final/official keys wherever verifiable.
+3. Resolve all missing-number gaps in the 2025 exports by comparing full source question papers; retain missing items as unavailable unless complete wording/options and a reliable key are sourced.
+4. Inspect every OCR-damaged stem, chart/table, option set, and set passage; void or remove records that cannot be reliably reconstructed.
+5. Re-run the parser/build, `node tools/smoke_test.js`, and relevant structural checks after changes. Update this status file with item-level evidence and unresolved exceptions.
+
+## Source provenance limitation
+
+The generated bank links to Careers360's CAT paper resource page and labels it a **secondary source**, not official IIM response sheets. Apti4all pages were used for answer/solution cross-checks, including the selected CAT 2018 Slot 1 TITA items; these secondary-source checks do not substitute for official response sheets and do not turn partial extracts into full-paper audits. Official candidate response sheets/answer keys may require sign-in and should not be claimed verified unless the actual relevant paper/key is examined.

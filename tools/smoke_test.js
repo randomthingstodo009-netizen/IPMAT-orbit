@@ -145,14 +145,140 @@ const overlayButton = (re) => {
       paper.sections[0].questionIds.every((id) => data.bank[id] && data.bank[id].qtype === 'sa' && data.bank[id].answerText)) &&
       [1, 2].every((slot) => data.sources.some((source) => source.id === `cat-2019-slot-${slot}-qa-apti4all`)),
     cat2019Partial.map((paper) => paper ? `${paper.title}: ${paper.questionCount}` : 'missing').join(' | '));
-  check('CAT 2025 source-only questions are explicitly unscored',
-    catPyqs.filter((p) => p.title.includes('2025')).every((p) =>
-      p.sections.every((sec) => sec.questionIds.every((id) => data.bank[id].void))),
-    catPyqs.filter((p) => p.title.includes('2025')).map((p) => p.title).join(' | '));
+  const cat2021Full = data.papers.find((p) => p.id === 'cat-pyq-2021-slot-1');
+  const cat2021Varc17 = data.bank['cat-pyq-2021-varc-17'];
+  check('CAT 2021 Slot 1 restores the source-backed VARC Q17 and has all 66 questions',
+    !!cat2021Full && cat2021Full.questionCount === 66 && cat2021Full.sections.find((s) => s.key === 'varc').questionIds.length === 24 &&
+      !!cat2021Varc17 && cat2021Varc17.qtype === 'mcq' && cat2021Varc17.options.length === 4 &&
+      cat2021Varc17.answer === 3 && /McGurk effect/i.test(cat2021Varc17.prompt),
+    cat2021Full ? `${cat2021Full.questionCount} questions; VARC Q17 key=${cat2021Varc17 && cat2021Varc17.answer}` : 'CAT 2021 paper missing');
+  const cat2025Papers = [1, 2, 3].map((slot) => data.papers.find((p) => p.id === `cat-pyq-2025-slot-${slot}`));
+  check('CAT 2025 cards are explicitly partial and unscored, never labelled as complete papers',
+    cat2025Papers.every((paper, i) => paper && paper.questionCount === [52, 55, 53][i] &&
+      /source extract.*partial.*unscored/i.test(paper.title) &&
+      /no answer key/i.test(paper.subtitle) && /not a (?:complete|full) paper/i.test(paper.subtitle) &&
+      paper.sections.every((sec) => sec.questionIds.every((id) => data.bank[id].void))) &&
+      data.sources.some((source) => source.id === 'cat-careers360-exports' && /secondary source/i.test(source.label)),
+    cat2025Papers.map((paper) => paper ? `${paper.title}: ${paper.questionCount}` : 'missing').join(' | '));
   const cat2020 = catPyqs.find((p) => p.id === 'cat-pyq-2020');
   const cat2020Ids = cat2020 ? cat2020.sections.flatMap((sec) => sec.questionIds) : [];
   const cat2020Voids = cat2020Ids.filter((id) => data.bank[id].void);
   const cat2020Recovered = data.bank['cat-pyq-2020-dilr-18'];
+  check('CAT 2020 paper links the answer/solution cross-check and labels it secondary',
+    !!cat2020 && cat2020.sourceIds.includes('cat-careers360-exports') &&
+      ['cat-apti4all-cat-2020-varc', 'cat-apti4all-cat-2020-dilr', 'cat-apti4all-cat-2020-qa'].every((id) =>
+        cat2020.sourceIds.includes(id) && data.sources.some((source) => source.id === id && /secondary cross-check/i.test(source.label))),
+    cat2020 ? cat2020.sourceIds.join(', ') : 'CAT 2020 paper missing');
+  const cat2021 = catPyqs.find((p) => p.id === 'cat-pyq-2021-slot-1');
+  check('CAT 2021 paper links all three Apti4all section key/solution cross-checks',
+    !!cat2021 && ['cat-apti4all-cat-2021-varc', 'cat-apti4all-cat-2021-dilr', 'cat-apti4all-cat-2021-qa'].every((id) =>
+      cat2021.sourceIds.includes(id) && data.sources.some((source) => source.id === id && /secondary cross-check/i.test(source.label))),
+    cat2021 ? cat2021.sourceIds.join(', ') : 'CAT 2021 paper missing');
+  for (const year of [2023, 2024]) {
+    const paper = catPyqs.find((p) => p.id === `cat-pyq-${year}-slot-1`);
+    check(`CAT ${year} paper links all three Apti4all section key/solution cross-checks`,
+      !!paper && ['varc', 'dilr', 'qa'].every((section) => {
+        const id = `cat-apti4all-cat-${year}-${section}`;
+        return paper.sourceIds.includes(id) && data.sources.some((source) => source.id === id && /secondary cross-check/i.test(source.label));
+      }), paper ? paper.sourceIds.join(', ') : `CAT ${year} paper missing`);
+  }
+  const cat2021DilrQ15 = data.bank['cat-pyq-2021-dilr-15'];
+  const cat2021DilrQ20 = data.bank['cat-pyq-2021-dilr-20'];
+  check('CAT 2021 DILR Q15 and Q20 restore inline MCQ choices and map their source-key values',
+    !!cat2021DilrQ15 && cat2021DilrQ15.qtype === 'mcq' && !cat2021DilrQ15.answerText &&
+      cat2021DilrQ15.options.join('|') === '3, 1, 1, 3|1, 2, 2, 1|1, 2, 2, 3|1, 3, 3, 1' && cat2021DilrQ15.answer === 2 &&
+      !!cat2021DilrQ20 && cat2021DilrQ20.qtype === 'mcq' && !cat2021DilrQ20.answerText &&
+      cat2021DilrQ20.options.join('|') === '6, 5, 7|6, 7, 5|5, 6, 7|6, 6, 6' && cat2021DilrQ20.answer === 0,
+    `${cat2021DilrQ15 ? `${cat2021DilrQ15.qtype}:${cat2021DilrQ15.options.join('|')}` : 'Q15 missing'}; ${cat2021DilrQ20 ? `${cat2021DilrQ20.qtype}:${cat2021DilrQ20.options.join('|')}` : 'Q20 missing'}`);
+  const cat2020Rectangle = data.bank['cat-pyq-2020-qa-22'];
+  check('CAT 2020 QA rectangle option restores the OCR-lost pi denominator',
+    !!cat2020Rectangle && cat2020Rectangle.options[cat2020Rectangle.answer] === '3√π(5 + 12/π)' &&
+      /perimeter is 2/.test(cat2020Rectangle.explanation),
+    cat2020Rectangle ? `key=${cat2020Rectangle.options[cat2020Rectangle.answer]}` : 'question missing');
+  const cat2023Voting = data.bank['cat-pyq-2023-dilr-03'];
+  const cat2023Ratings = data.bank['cat-pyq-2023-dilr-20'];
+  check('CAT 2023 DILR removes only the confirmed page-folio debris from options',
+    !!cat2023Voting && cat2023Voting.options[0] === 'Only statement A' &&
+      !!cat2023Ratings && cat2023Ratings.options.join('|') === 'R3|R5|R4|R2' &&
+      cat2023Ratings.options[cat2023Ratings.answer] === 'R4',
+    `${cat2023Voting ? cat2023Voting.options.join('|') : 'voting question missing'}; ${cat2023Ratings ? cat2023Ratings.options.join('|') : 'ratings question missing'}`);
+  const cat2023Radicals = data.bank['cat-pyq-2023-qa-02'];
+  check('CAT 2023 QA restores radical choices and keys the derived 3 root 7 answer',
+    !!cat2023Radicals && cat2023Radicals.options.join('|') === '3√7|4√5|3√31|2√7' &&
+      cat2023Radicals.options[cat2023Radicals.answer] === '3√7',
+    cat2023Radicals ? `key=${cat2023Radicals.options[cat2023Radicals.answer]}` : 'question missing');
+  const cat2023Clock = data.bank['cat-pyq-2023-qa-09'];
+  check('CAT 2023 QA clock question with conflicting/malformed option evidence remains unscored',
+    !!cat2023Clock && cat2023Clock.void && !Number.isInteger(cat2023Clock.answer) &&
+      /complete option set/.test(cat2023Clock.explanation),
+    cat2023Clock ? `void=${!!cat2023Clock.void}; options=${(cat2023Clock.options || []).length}` : 'question missing');
+  const cat2023OddPair = data.bank['cat-pyq-2023-varc-01'];
+  check('CAT 2023 VARC restores the OCR-dropped initial in the postcolonial option',
+    !!cat2023OddPair && cat2023OddPair.options[3] === 'Postcolonial novels : Border-crossing' &&
+      cat2023OddPair.options[cat2023OddPair.answer] === 'Postcolonial novels : Border-crossing',
+    cat2023OddPair ? `key=${cat2023OddPair.options[cat2023OddPair.answer]}` : 'question missing');
+  const cat2023Migration = data.bank['cat-pyq-2023-varc-03'];
+  check('CAT 2023 VARC migration question cleans folio debris and keys unsupported north-south claim',
+    !!cat2023Migration && !/\s2$/.test(cat2023Migration.options[3]) && cat2023Migration.answer === 3,
+    cat2023Migration ? `key=${cat2023Migration.options[cat2023Migration.answer]}` : 'question missing');
+  const cat2023Geography = data.bank['cat-pyq-2023-varc-05'];
+  check('CAT 2023 VARC Inuit/Australia key matches geographic explanation',
+    !!cat2023Geography && cat2023Geography.options[cat2023Geography.answer].startsWith('how physical circumstances'),
+    cat2023Geography ? `key=${cat2023Geography.options[cat2023Geography.answer]}` : 'question missing');
+  const cat2023GeoExcept = data.bank['cat-pyq-2023-varc-07'];
+  check('CAT 2023 VARC geographic-influences EXCEPT key distinguishes behavior from its causes',
+    !!cat2023GeoExcept && cat2023GeoExcept.options[cat2023GeoExcept.answer].startsWith('belief in the central role'),
+    cat2023GeoExcept ? `key=${cat2023GeoExcept.options[cat2023GeoExcept.answer]}` : 'question missing');
+  const cat2023SahlinsCritique = data.bank['cat-pyq-2023-varc-10'];
+  const cat2023Lozere = data.bank['cat-pyq-2023-varc-14'];
+  const cat2023Colonialism = data.bank['cat-pyq-2023-varc-24'];
+  check('CAT 2023 VARC option text is clean of source page-folio debris',
+    !!cat2023SahlinsCritique && !/\s6$/.test(cat2023SahlinsCritique.options[3]) &&
+      !!cat2023Lozere && !/\s8$/.test(cat2023Lozere.options[2]) &&
+      !!cat2023Colonialism && !/\s13$/.test(cat2023Colonialism.options[3]),
+    'checked VARC Q10, Q14, and Q24');
+  const cat2021MayaWorldview = data.bank['cat-pyq-2021-varc-07'];
+  check('CAT 2021 VARC Maya worldview key matches personhood through social and bodily needs',
+    !!cat2021MayaWorldview && cat2021MayaWorldview.options[cat2021MayaWorldview.answer].startsWith('A tribe that perceives plants as person-plants') &&
+      /Careers360 key selected the hunting-weapons option/.test(cat2021MayaWorldview.explanation),
+    cat2021MayaWorldview ? `key=${cat2021MayaWorldview.options[cat2021MayaWorldview.answer]}` : 'question missing');
+  const cat2021TeaLeastSupported = data.bank['cat-pyq-2021-varc-01'];
+  check('CAT 2021 VARC tea key conflict remains unscored with provenance disclosed',
+    !!cat2021TeaLeastSupported && cat2021TeaLeastSupported.void &&
+      cat2021TeaLeastSupported.answer === undefined && cat2021TeaLeastSupported.answerText === undefined &&
+      /Careers360 key text/.test(cat2021TeaLeastSupported.explanation) &&
+      /Apti4all's worked solution/.test(cat2021TeaLeastSupported.explanation));
+  const cat2021UtopiaExcept = data.bank['cat-pyq-2021-varc-11'];
+  check('CAT 2021 VARC utopia key conflict remains unscored with provenance disclosed',
+    !!cat2021UtopiaExcept && cat2021UtopiaExcept.void &&
+      cat2021UtopiaExcept.answer === undefined && cat2021UtopiaExcept.answerText === undefined &&
+      /Careers360 key text/.test(cat2021UtopiaExcept.explanation) &&
+      /Apti4all's worked answer/.test(cat2021UtopiaExcept.explanation));
+  const cat2024PlacementMusic = data.bank['cat-pyq-2024-varc-05'];
+  check('CAT 2024 VARC Renaissance sentence placement keys the blank answer text after option reordering',
+    !!cat2024PlacementMusic && cat2024PlacementMusic.options[cat2024PlacementMusic.answer] === 'Option 3' &&
+      /blank \(3\)/.test(cat2024PlacementMusic.explanation),
+    cat2024PlacementMusic ? `key=${cat2024PlacementMusic.options[cat2024PlacementMusic.answer]}` : 'question missing');
+  const cat2024PlacementSilk = data.bank['cat-pyq-2024-varc-22'];
+  check('CAT 2024 VARC Silk Roads sentence placement keys the blank answer text after option reordering',
+    !!cat2024PlacementSilk && cat2024PlacementSilk.options[cat2024PlacementSilk.answer] === 'Option 4' &&
+      /blank \(4\)/.test(cat2024PlacementSilk.explanation),
+    cat2024PlacementSilk ? `key=${cat2024PlacementSilk.options[cat2024PlacementSilk.answer]}` : 'question missing');
+  const cat2024DailyLoss = data.bank['cat-pyq-2024-dilr-03'];
+  check('CAT 2024 DILR daily-loss key follows the chart calculation, not a conflicting secondary answer label',
+    !!cat2024DailyLoss && cat2024DailyLoss.answer === 0 && cat2024DailyLoss.options[0] === 'A' &&
+      /18\.2%/.test(cat2024DailyLoss.explanation) && /answer label says B/.test(cat2024DailyLoss.explanation),
+    cat2024DailyLoss ? `key=${cat2024DailyLoss.options[cat2024DailyLoss.answer]}; ${cat2024DailyLoss.explanation}` : 'question missing');
+  const cat2023MultiKey = data.bank['cat-pyq-2023-dilr-07'];
+  check('CAT 2023 DILR multi-key item is disclosed and left unscored',
+    !!cat2023MultiKey && cat2023MultiKey.void && cat2023MultiKey.answer === undefined &&
+      /two accepted correct choices, B1 and D2/.test(cat2023MultiKey.explanation),
+    cat2023MultiKey ? `void=${cat2023MultiKey.void}; key=${cat2023MultiKey.answer}` : 'question missing');
+  const cat2024Margin = data.bank['cat-pyq-2024-dilr-09'];
+  check('CAT 2024 DILR election margin key is independently derived across all campaign cases',
+    !!cat2024Margin && cat2024Margin.options[cat2024Margin.answer] === '29%' &&
+      /independently checks all campaign cases/.test(cat2024Margin.explanation),
+    cat2024Margin ? `key=${cat2024Margin.options[cat2024Margin.answer]}; ${cat2024Margin.explanation}` : 'question missing');
   check('CAT 2020 DILR Q18 has the verified matching key and is scored',
     !!cat2020Recovered && !cat2020Recovered.void && cat2020Recovered.qtype === 'mcq' &&
       cat2020Recovered.answer === 1 && cat2020Recovered.options[1] === 'J',
@@ -229,6 +355,23 @@ const overlayButton = (re) => {
   check('CAT 2020 QA Q2 keeps numeric choices instead of dropping them as page numbers',
     !!cat2020Qa2 && cat2020Qa2.options.join('|') === '0|40|10|20' && cat2020Qa2.answer === 3,
     cat2020Qa2 ? cat2020Qa2.options.join(' | ') : 'question missing');
+  const cat2020Qa6 = data.bank['cat-pyq-2020-qa-06'];
+  const cat2020Qa11 = data.bank['cat-pyq-2020-qa-11'];
+  const cat2020Qa21 = data.bank['cat-pyq-2020-qa-21'];
+  check('CAT 2020 QA restores flattened powers/fractions and explains the verified answers',
+    !!cat2020Qa6 && /2ˣ \+ 2⁻ˣ = 2 − \(x − 2\)²/.test(cat2020Qa6.prompt) &&
+      cat2020Qa6.options[cat2020Qa6.answer] === '0' && /cannot be equal/.test(cat2020Qa6.explanation) &&
+      !!cat2020Qa11 && /\(x \+ 1\/x\)²/.test(cat2020Qa11.prompt) && cat2020Qa11.answerText === '1' &&
+      /single solution x = 1/.test(cat2020Qa11.explanation) &&
+      !!cat2020Qa21 && /2\^\(y² log₃ 5\) = 5\^\(log₂ 3\)/.test(cat2020Qa21.prompt) &&
+      cat2020Qa21.options[cat2020Qa21.answer] === 'log2 (1/3)' && /y < 0/.test(cat2020Qa21.explanation),
+    `${cat2020Qa6 ? cat2020Qa6.prompt : 'Q6 missing'}; ${cat2020Qa11 ? cat2020Qa11.prompt : 'Q11 missing'}; ${cat2020Qa21 ? cat2020Qa21.prompt : 'Q21 missing'}`);
+  const cat2020Qa10 = data.bank['cat-pyq-2020-qa-10'];
+  const cat2020DilrQ1 = data.bank['cat-pyq-2020-dilr-01'];
+  check('CAT 2020 source page-number debris is removed from the answer choices',
+    !!cat2020Qa10 && cat2020Qa10.options.join('|') === '5544|4466|4864|5050' && cat2020Qa10.answer === 0 &&
+      !!cat2020DilrQ1 && cat2020DilrQ1.options.join('|') === '3.4|3.6|3.8|3.2' && cat2020DilrQ1.answer === 1,
+    `${cat2020Qa10 ? cat2020Qa10.options.join('|') : 'QA Q10 missing'}; ${cat2020DilrQ1 ? cat2020DilrQ1.options.join('|') : 'DILR Q1 missing'}`);
   const cat2020Varc26 = data.bank['cat-pyq-2020-varc-26'];
   check('CAT 2020 VARC Q26 treats five odd-one-out sentences as typed answer data',
     !!cat2020Varc26 && cat2020Varc26.qtype === 'sa' && cat2020Varc26.answerText === '3' &&
@@ -246,8 +389,8 @@ const overlayButton = (re) => {
       q.options.every((option) => String(option).trim()) && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4),
     `${catScoredMcqs.length} scored MCQs`);
   const cat2023Q5 = data.bank['cat-pyq-2023-varc-05'];
-  check('CAT 2023 VARC Q5 cleanly separates its stem and B-E options',
-    !!cat2023Q5 && cat2023Q5.answer === 0 &&
+  check('CAT 2023 VARC Q5 cleanly separates its stem and keys the geography-based explanation',
+    !!cat2023Q5 && cat2023Q5.answer === 1 &&
       cat2023Q5.prompt === 'The examples of the Inuit and Aboriginal Australians are offered in the passage to show:' &&
       cat2023Q5.options.length === 4 && cat2023Q5.options[3].includes('human resourcefulness') &&
       !cat2023Q5.options[3].includes('Question 6'),
@@ -270,7 +413,9 @@ const overlayButton = (re) => {
     ['cat-pyq-2023-qa-04', 'logₓ(x² + 12) = 4'],
     ['cat-pyq-2023-qa-17', 'x² + y² + 4x − 6y − 3 = 0'],
     ['cat-pyq-2023-qa-21', '1/(√y + √z)'],
-    ['cat-pyq-2020-qa-15', '(x² − 7x + 11)(x² − 13x + 42)'],
+    ['cat-pyq-2020-qa-15', '(x² − 7x + 11)^(x² − 13x + 42)'],
+    ['cat-pyq-2020-dilr-01', 'If Damodaran does not get a bonus'],
+    ['cat-pyq-2020-qa-10', 'The mean of all 4 digit even natural numbers'],
     ['cat-pyq-2021-qa-04', 'log₁₀√(1 + x)'],
     ['cat-pyq-2021-qa-22', 'xₙ₊₂ = (1 + xₙ₊₁) / xₙ'],
     ['cat-pyq-2024-qa-01', '−4 ≤ x² + y²'],
@@ -736,7 +881,19 @@ const overlayButton = (re) => {
   const slot1Card = [...catCards.querySelectorAll('.mx-card')]
     .find((card) => /CAT 2025 Slot 1/.test(text(card)));
   check('CAT 2025 Slot 1 card is present', !!slot1Card);
-  const slot1Start = slot1Card && buttonByText(slot1Card, /Start paper/);
+  check('all CAT 2025 cards state they are partial, unscored source extracts',
+    [1, 2, 3].every((slot, i) => {
+      const card = Array.from(document.querySelectorAll('.mx-card'))
+        .find((candidate) => new RegExp(`CAT 2025 Slot ${slot}`).test(text(candidate)));
+      return !!card && /source extract \(partial, unscored\)/i.test(text(card)) &&
+        new RegExp(`${[52, 55, 53][i]} source records`).test(text(card)) && /no answer key/i.test(text(card));
+    }),
+    [1, 2, 3].map((slot) => {
+      const card = Array.from(document.querySelectorAll('.mx-card'))
+        .find((candidate) => new RegExp(`CAT 2025 Slot ${slot}`).test(text(candidate)));
+      return card ? text(card).slice(0, 220) : `Slot ${slot} card missing`;
+    }).join(' | '));
+  const slot1Start = slot1Card && buttonByText(slot1Card, /Open extract/);
   click(slot1Start);
   await wait(40);
   check('CAT 2025 instructions disclose unscored items', /cannot be scored/i.test(text(body())),

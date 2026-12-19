@@ -492,11 +492,16 @@ window.__orbitMocks.openCatalogue('previous');
 
 const rows = [...body.querySelectorAll('button.mx-menu-row')];
 check(rows.length === 2, 'Previous Year offers two in-app sections', String(rows.length));
-const sourceRows = [...body.querySelectorAll('a.mx-source-link')];
-check(sourceRows.length === 9, 'Previous Year lists CAT 2018, 2019, 2022 and 2026 source references',
-  String(sourceRows.length));
-check(sourceRows.some(a => /CAT 2018/.test(a.textContent)) && sourceRows.some(a => /CAT 2019/.test(a.textContent)) && sourceRows.some(a => /CAT 2026/.test(a.textContent)),
-  'CAT source list names the added years', sourceRows.map(a => a.textContent).join(' | '));
+const unavailableHeading = body.querySelector('#cat-source-papers-heading');
+const unavailableRows = [...body.querySelectorAll('.mx-source-unavailable')];
+check(!!unavailableHeading && /2018–2026/.test(unavailableHeading.textContent),
+  'Previous Year discloses CAT years not yet available as interactive papers');
+check(unavailableRows.length === 8 && unavailableRows.every(r => /Not yet an interactive mock/.test(r.textContent)),
+  'CAT gaps are listed as unavailable, not as third-party source links or fake mocks',
+  unavailableRows.map(r => r.textContent).join(' | '));
+check([2018, 2019, 2022, 2026].every(y => unavailableRows.some(r => new RegExp('CAT ' + y).test(r.textContent))),
+  'CAT unavailable-paper list names the known year gaps',
+  unavailableRows.map(r => r.textContent).join(' | '));
 const labels = rows.map(r => r.textContent);
 check(labels.some(t => /Full Length Papers/.test(t)), 'one is Full Length Papers', labels.join(' | '));
 check(labels.some(t => /JIPMAT/.test(t)),

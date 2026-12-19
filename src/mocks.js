@@ -234,7 +234,7 @@ window.initOrbitMocks = function (deps) {
   // quietly drop a paper into the wrong group the day somebody renames one.
   const PREVIOUS_EXAMS = [
     { key: 'cat', name: 'CAT',
-      note: 'actual CAT previous-year papers, separate from original CAT-pattern practice' },
+      note: 'actual CAT papers and clearly labelled source extracts, separate from original CAT-pattern practice' },
     { key: 'indore', name: 'IIM Indore',
       note: 'the paper IPMAT Indore set that year' },
     { key: 'rohtak', name: 'IIM Rohtak',
@@ -685,8 +685,8 @@ window.initOrbitMocks = function (deps) {
   // that is how four real JIPMAT papers stayed unread behind this menu.
   const PREVIOUS_ROWS = [
     { key: 'prev-full', title: 'Full Length Papers',
-      note: 'Actual past papers, sat whole — CAT, IIM Indore, IIM Rohtak and JIPMAT, ' +
-        'each under its own heading' },
+      note: 'Actual past papers plus clearly marked partial source extracts — CAT, IIM Indore, IIM Rohtak and JIPMAT, ' +
+        'each under its own heading; partial extracts are not full mocks' },
     { key: 'prev-topic', title: 'Topic Wise',
       note: 'Past questions grouped by topic, with each exam kept separate' },
   ];
@@ -730,7 +730,7 @@ window.initOrbitMocks = function (deps) {
 
   function previousLanding() {
     setHeader('MOCK / PREVIOUS YEAR', 'Previous Year',
-      'Actual past papers, each with its own sections, timings and marking — kept separate from pattern practice.');
+      'Actual past papers and clearly labelled source extracts, kept separate from pattern practice; partial extracts are not full mocks.');
     dialog.classList.remove('exam-mode', 'is-wide');
     body.replaceChildren();
     const back = btn('‹ Mock', 'mx-link', () => mockLanding());
@@ -1382,7 +1382,9 @@ window.initOrbitMocks = function (deps) {
         if (paper.subtitle) card.append(h('p', 'mx-sub', paper.subtitle));
         const meta = h('div', 'mx-meta');
         meta.append(h('span', '', paper.questionCount + ' questions'));
-        meta.append(h('span', '', paper.durationMin + ' min'));
+        meta.append(h('span', '', /Source extract \(partial, unscored\)/i.test(paper.title)
+          ? `${paper.durationMin} min original slot timing · partial extract`
+          : paper.durationMin + ' min'));
         const hasMCQ = paper.sections.some(s => s.qtype === 'mcq' || s.qtype === 'mixed');
         // The typed row asks typedIsFree() rather than reading qtype, so a
         // verbal paper stops advertising an exemption the engine never gives.
@@ -1410,7 +1412,8 @@ window.initOrbitMocks = function (deps) {
         card.append(sectionLine);
         const actions = h('div', 'mx-row');
         const hasSaved = saved && saved.paperId === paper.id && !saved.finished;
-        actions.append(btn(hasSaved ? 'Resume attempt' : 'Start paper', 'solid-button', () => hasSaved ? resumeSession(saved) : renderInstructions(paper)));
+        const partialExtract = /Source extract \(partial, unscored\)/i.test(paper.title);
+        actions.append(btn(hasSaved ? 'Resume attempt' : partialExtract ? 'Open extract' : 'Start paper', 'solid-button', () => hasSaved ? resumeSession(saved) : renderInstructions(paper)));
         const last = getAttempts().find(a => a.paperId === paper.id);
         if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
         card.append(actions);
