@@ -6794,6 +6794,7 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
 .feedback-account-prompt p{margin:0;max-width:38rem}
 .feedback-form[hidden],.feedback-account-prompt[hidden]{display:none}
 .feedback-form{background:var(--paper);border:1px solid #e4e9dc;border-radius:.75rem;padding:1.25rem;display:grid;gap:.55rem}
+.feedback-account-name{font-size:.75rem;color:#6e7a69;margin:.15rem 0 .3rem}
 .feedback-form>label:not(.feedback-consent):not(.feedback-honeypot){font-size:.7rem;font-weight:700;color:#5c6d54;margin-top:.25rem}
 .feedback-form>label span{font-weight:400;color:#90998a}
 .feedback-form input:not([type=checkbox]),.feedback-form textarea{width:100%;border:1px solid #dce3d4;border-radius:.45rem;background:#fbfcf7;color:var(--ink);padding:.72rem .8rem;font:inherit;font-size:.78rem;line-height:1.6;outline:none}

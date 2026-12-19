@@ -194,18 +194,17 @@
         <p class="eyebrow"><svg class="icon"><use href="#i-chat"/></svg>YOUR VOICE, OUT IN THE OPEN</p>
         <h2 id="feedback-heading">Feedback makes Orbit better.</h2>
         <p>Leave a note about your experience. Once you submit, it will appear publicly here for everyone to read. <a href="https://ipmatorbit1.vercel.app/feedback">Browse the public feedback page</a>.</p>
-        <p class="feedback-privacy">Please don’t include private details. Your display name and message will be public; no email is requested.</p>
+        <p class="feedback-privacy">Please don’t include private details. Your Orbit account name and message will be public; your email address won’t be displayed.</p>
       </div>
       <div class="feedback-account-prompt" id="feedback-account-prompt">
         <p id="feedback-account-message">Sign in to your Orbit account to post feedback. Each account can share up to two notes.</p>
         <button class="solid-button" type="button" id="feedback-sign-in">Sign in to post <svg class="icon"><use href="#i-arrow"/></svg></button>
       </div>
       <form class="feedback-form" id="public-feedback-form" hidden>
-        <label for="feedback-name">Name <span>(optional; shown publicly)</span></label>
-        <input id="feedback-name" name="display_name" maxlength="50" autocomplete="nickname" placeholder="Your name, or leave blank for Anonymous">
+        <p class="feedback-account-name" id="feedback-account-name">Your Orbit account name will be shown with your note.</p>
         <label for="feedback-message">Your feedback</label>
         <textarea id="feedback-message" name="message" required minlength="8" maxlength="600" rows="4" placeholder="What’s working well? What could be better?"></textarea>
-        <label class="feedback-consent"><input type="checkbox" name="consent" required><span>I understand this message and name will be displayed publicly as soon as I submit.</span></label>
+        <label class="feedback-consent"><input type="checkbox" name="consent" required><span>I understand my Orbit account name and this message will be displayed publicly as soon as I submit.</span></label>
         <label class="feedback-honeypot" aria-hidden="true">Leave this blank<input name="website" tabindex="-1" autocomplete="off"></label>
         <div class="feedback-submit-row"><button class="solid-button" type="submit">Post feedback <svg class="icon"><use href="#i-arrow"/></svg></button><p id="feedback-status" role="status" aria-live="polite"></p></div>
       </form>

@@ -6,6 +6,7 @@
   const prompt = document.getElementById('feedback-account-prompt');
   const promptMessage = document.getElementById('feedback-account-message');
   const signIn = document.getElementById('feedback-sign-in');
+  const accountName = document.getElementById('feedback-account-name');
   if (!form || !list || !count || !status) return;
 
   const config = window.ORBIT_CONFIG || {};
@@ -22,6 +23,13 @@
   function sessionToken() {
     const session = latestSnapshot?.session;
     return latestSnapshot?.mode === 'user' && session?.access_token ? session.access_token : '';
+  }
+  function renderAccountName() {
+    if (!accountName) return;
+    const display = latestSnapshot?.session && auth?.displayName
+      ? auth.displayName(latestSnapshot.session, latestSnapshot.profile)
+      : 'your Orbit account name';
+    accountName.textContent = `Posting as ${display}. This name will be shown publicly.`;
   }
   function setPrompt(message, buttonText = '') {
     if (!prompt) return;
@@ -154,7 +162,6 @@
         headers: { ...publicHeaders, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
         credentials: 'omit',
         body: JSON.stringify({
-          display_name: String(data.get('display_name') || '').trim(),
           message: String(data.get('message') || '').trim(),
           consent: data.get('consent') === 'on',
           website: String(data.get('website') || ''),
@@ -192,9 +199,11 @@
   });
 
   signIn?.addEventListener('click', () => window.ORBIT_ACCOUNTS?.showAuth?.());
+  renderAccountName();
   if (auth?.subscribe) auth.subscribe(snapshot => {
     const previousToken = sessionToken();
     latestSnapshot = snapshot;
+    renderAccountName();
     const token = sessionToken();
     if (!token) {
       remaining = null;
