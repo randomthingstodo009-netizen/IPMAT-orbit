@@ -93,7 +93,7 @@ def canonical_tags():
             "stroke='%23306450' stroke-width='2'/%3E%3Ccircle cx='24' cy='24' "
             "r='3' fill='%23306450'/%3E%3Cellipse cx='11' cy='24' rx='3' ry='6' "
             "fill='none' stroke='%23dc987b' stroke-width='2'/%3E%3C/svg%3E")
-    title = 'Orbit — Your IPMAT, in orbit'
+    title = 'IPMAT Orbit — Free IPMAT Preparation'
     # The counts are read, never typed. This sentence used to say "14
     # full-length mocks" long after the library held 35, which was the one
     # claim a stranger saw before visiting. shelf_counts derives them from the
@@ -103,22 +103,24 @@ def canonical_tags():
     # No article before a number: "a 8,262-question bank" is wrong and will be
     # wrong in the other direction the moment the bank crosses a round number.
     description = (
-        'Your IPMAT, in orbit. Plan your preparation, practise on '
+        'Free IPMAT preparation from Orbit: practise on '
         f"{shelf['questions']:,} questions, sit {shelf['pattern']} original full-length "
-        f"mocks, browse {shelf['previous_year']} real previous-year papers, or take "
+        f"mocks, browse {shelf['previous_year']} real previous-year papers, and take "
         f"{shelf['sectionals']} sectionals. Free, and stays free.")
     # Structured data lets Google show the site name rather than the raw URL.
     structured = json.dumps({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        'name': 'Orbit',
+        'name': 'IPMAT Orbit',
         'url': url,
     }, ensure_ascii=False)
     lines = [
         f'<link rel="canonical" href="{url}">',
         '<meta property="og:type" content="website">',
         f'<meta property="og:url" content="{url}">',
-        '<meta property="og:site_name" content="Orbit">',
+        '<title>IPMAT Orbit — Free IPMAT Preparation</title>',
+        f'<meta name="description" content="{description}">',
+        '<meta property="og:site_name" content="IPMAT Orbit">',
         f'<meta property="og:title" content="{title}">',
         f'<meta property="og:description" content="{description}">',
         f'<meta property="og:image" content="{origin}/og-image.png">',

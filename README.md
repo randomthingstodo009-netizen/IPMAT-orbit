@@ -1,6 +1,15 @@
-# Orbit — IPMAT preparation website
+# IPMAT Orbit — Free IPMAT preparation
 
-A self-contained, offline-capable IPMAT preparation site. The **Mock** section holds the curated **exam-plus** full-length papers plus a **Sectional** library of single-section papers. The **Practice** section holds the topic drills. Learn and Daily Practice remain placeholders until you supply material.
+**Live website:** https://ipmatorbit1.vercel.app/
+
+IPMAT Orbit is a free student-built preparation project for learners exploring the IPMAT and related undergraduate management entrance exams. It brings practice questions, mock-test resources, sectional practice and vocabulary/VARC learning into one place.
+
+- **Website:** https://ipmatorbit1.vercel.app/
+- **Repository:** https://github.com/randomthingstodo009-netizen/IPMAT-orbit
+- **Purpose:** make structured IPMAT practice more accessible to students.
+
+The site includes mock and sectional practice, topic-wise question drills and learning resources. Availability and coverage can change as the project develops; check the live website for the current resources.
+
 
 ## Run
 
