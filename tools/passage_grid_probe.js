@@ -136,7 +136,7 @@ const text = (el) => (el.textContent || '').trim();
         const begin = [...doc.querySelectorAll('button')].find((b) => /Begin test/i.test(text(b)));
         if (begin) begin.click();
         await T(500);
-        const agree = doc.querySelector('input[type=checkbox]');
+        const agree = doc.querySelector('#mock-dialog-body input[type=checkbox]');
         if (agree && !agree.checked) {
           agree.checked = true;
           agree.dispatchEvent(new w.Event('change', { bubbles: true }));
