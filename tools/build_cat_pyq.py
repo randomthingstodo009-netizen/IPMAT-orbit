@@ -1955,6 +1955,39 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
                 figure_asset = "cat2024-stars"
             elif 19 <= block["number"] <= 22:
                 figure_asset = "cat2024-countries"
+        if year == 2020 and key == "dilr" and block["number"] == 1:
+            item["figures"] = {
+                "kind": "data-table",
+                "spec": {
+                    "columns": ["Driver", "P1", "P2", "P3", "P4", "P5", "Fixed payment", "Bonus per rating point"],
+                    "rows": [
+                        ["Arun", "—", "—", "—", "4", "—", "₹1000", "₹250"],
+                        ["Barun", "3", "—", "—", "—", "—", "₹1200", "₹200"],
+                        ["Chandan", "—", "—", "2", "—", "—", "₹1400", "₹100"],
+                        ["Damodaran", "—", "3", "—", "—", "—", "₹1300", "₹150"],
+                        ["Eman", "—", "—", "—", "—", "2", "₹1100", "₹200"],
+                    ],
+                    "caption": "Reconstructed driver-rating/payment exhibit (secondary Apti4all source; not official IIM verification)",
+                    "alt": "Reconstructed driver-rating and payment table from a secondary Apti4all source; values are also transcribed in the case passage.",
+                },
+            }
+        elif year == 2020 and key == "dilr" and block["number"] == 11:
+            item["figures"] = {
+                "kind": "data-table",
+                "spec": {
+                    "columns": ["Student", "English", "Hindi", "Mathematics", "Science", "Social Science"],
+                    "rows": [
+                        ["Alva", "80", "75", "70", "75", "60"],
+                        ["Bithi", "90", "80", "55", "85", "85"],
+                        ["Carl", "75", "80", "90", "100", "90"],
+                        ["Deep", "70", "90", "100", "90", "80"],
+                        ["Esha", "80", "85", "95", "60", "55"],
+                        ["Foni", "83", "72", "78", "88", "83"],
+                    ],
+                    "caption": "Reconstructed examination-marks exhibit (secondary CAT 2020 DILR source images; not official IIM verification)",
+                    "alt": "Reconstructed examination-marks table from secondary CAT 2020 DILR source images; values are also transcribed in the case passage.",
+                },
+            }
         if figure_asset:
             item["figures"] = {
                 "kind": "cat-pyq-embedded-image",

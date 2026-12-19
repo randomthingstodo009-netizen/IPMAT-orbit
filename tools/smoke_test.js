@@ -486,11 +486,19 @@ const overlayButton = (re) => {
   const cat2020DriverPassage = data.bank['cat-pyq-2020-dilr-01'] && data.bank['cat-pyq-2020-dilr-01'].passage;
   const cat2020MarksPassage = data.bank['cat-pyq-2020-dilr-11'] && data.bank['cat-pyq-2020-dilr-11'].passage;
   const cat2020DILRTableItems = [1, 2, 3, 4, 11, 12, 13, 14, 15, 16].map((n) => data.bank[`cat-pyq-2020-dilr-${String(n).padStart(2, '0')}`]);
-  check('CAT 2020 DILR restores missing driver/marks exhibits and independently explains all table-set answers',
+  const cat2020DriverFigure = data.bank['cat-pyq-2020-dilr-01'] && data.bank['cat-pyq-2020-dilr-01'].figures;
+  const cat2020MarksFigure = data.bank['cat-pyq-2020-dilr-11'] && data.bank['cat-pyq-2020-dilr-11'].figures;
+  check('CAT 2020 DILR restores source-backed driver/marks grids, draws them, and independently explains all set answers',
     !!cat2020DriverPassage && /Arun \| — \| — \| — \| 4 \| — \| ₹1000/.test(cat2020DriverPassage) &&
       /secondary Apti4all table image/.test(cat2020DriverPassage) &&
+      cat2020DriverFigure && cat2020DriverFigure.kind === 'data-table' &&
+      cat2020DriverFigure.spec.columns[0] === 'Driver' && cat2020DriverFigure.spec.rows[0][0] === 'Arun' &&
+      /secondary Apti4all source/.test(cat2020DriverFigure.spec.caption) &&
       !!cat2020MarksPassage && /Alva \| 80 \| 75 \| 70 \| 75 \| 60/.test(cat2020MarksPassage) &&
       /secondary CAT 2020 DILR table images/.test(cat2020MarksPassage) &&
+      cat2020MarksFigure && cat2020MarksFigure.kind === 'data-table' &&
+      cat2020MarksFigure.spec.columns[0] === 'Student' && cat2020MarksFigure.spec.rows[0].join('|') === 'Alva|80|75|70|75|60' &&
+      /secondary CAT 2020 DILR source images/.test(cat2020MarksFigure.spec.caption) &&
       cat2020DILRTableItems.every((q) => q && q.explanation && !q.explanation.startsWith('Answer key transcribed')),
     `${cat2020DILRTableItems.map((q) => q && q.id).join(', ')}; driver=${cat2020DriverPassage ? cat2020DriverPassage.slice(-100) : 'missing'}; marks=${cat2020MarksPassage ? cat2020MarksPassage.slice(-100) : 'missing'}`);
   const cat2020Varc13 = data.bank['cat-pyq-2020-varc-13'];
