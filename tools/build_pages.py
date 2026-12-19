@@ -197,14 +197,14 @@ def page_shell(*, slug, title, description, canonical, body, nav_items):
 <link rel="canonical" href="{esc(canonical)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23f5f6f0'/%3E%3Ccircle cx='24' cy='24' r='15' fill='none' stroke='%23306450' stroke-width='2'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%23306450'/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Orbit">
+<meta property="og:site_name" content="IPMAT Orbit">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <style>{CSS}</style>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="../">orbit<span>.</span></a>
+<a class="brand" href="../" aria-label="IPMAT Orbit home">IPMAT Orbit<span>.</span></a>
 <nav aria-label="Content pages">{nav}</nav>
 </div></header>
 <main><div class="wrap">
@@ -212,7 +212,7 @@ def page_shell(*, slug, title, description, canonical, body, nav_items):
 </div></main>
 <footer class="site"><div class="wrap">
 <nav aria-label="Footer">{footer_nav}</nav>
-<p>Orbit &mdash; free IPMAT preparation. Every question, mock and word list here is free and stays free.
+<p>IPMAT Orbit &mdash; free IPMAT preparation. Every question, mock and word list here is free and stays free.
 <a href="../">Open Orbit</a></p>
 </div></footer>
 </body>
