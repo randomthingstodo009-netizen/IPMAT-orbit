@@ -66,6 +66,7 @@ PROMPT_OVERRIDES = {
     "cat-pyq-2024-qa-10": ("real numbers satisfying", "Let x, y, and z be real numbers satisfying 4(x² + y² + z²) = a and 4(x − y − z) = 3 + a. Then a equals"),
     "cat-pyq-2024-qa-17": ("common negative root", "If the equations x² + mx + 9 = 0, x² + nx + 17 = 0, and x² + (m + n)x + 35 = 0 have a common negative root, then the value of 2m + 3n is"),
     "cat-pyq-2024-qa-19": ("arithmetic progression", "Suppose x₁, x₂, x₃, …, x₁₀₀ are in arithmetic progression such that x₅ = −4 and 2x₆ + 2x₉ = x₁₁ + x₁₃. Then x₁₀₀ equals"),
+    "cat-pyq-2024-qa-22": ("When 10100 is divided by 7", "When 10¹⁰⁰ is divided by 7, the remainder is"),
 }
 
 # Some table cells were dropped by the supplied PDF text extraction. Recover
@@ -160,6 +161,43 @@ CAT2021_JOURNAL_PROOF = (
     "pairing that fills the 5,5,4,4 issue totals). The resulting area totals are Automation 6, "
     "Manufacturing 5, Logistics 7. "
 )
+CAT2023_FACULTY_PROOF = (
+    "Use the fixed candidate ballots P→R, Q→S, R→Q and S→P. Testing department placements "
+    "against the four vote totals, one O&Q candidate, the two-candidate cap, and the same-vote "
+    "rule for non-candidates leaves two layouts: P,Q in M&S and R in O&Q/S in B&H, or P,Q in "
+    "M&S and S in O&Q/R in B&H. In both, the non-candidate blocs are F&A→Q (9 votes), "
+    "M&S→R (5), O&Q→Q (4), B&H→P (2). Adding candidate ballots gives P=3, Q=14, R=6, S=1. "
+)
+CAT2023_HOUSING_PROOF = (
+    "Exhausting the 12 occupied/vacant statuses under the row-1, empty-E-column and D/F "
+    "occupancy rules, then applying the road/neighbor pricing formula and the single YY parking "
+    "space, leaves two layouts. Both have B1, A2, C2, D2 and F1 occupied; F2 is vacant or occupied. "
+    "In both, the three vacant XX houses A1, C1 and B2 quote 16, 21 and 24 lakhs. E1 has the "
+    "only YY parking space and quotes 15. With F2 vacant, E2/F2 quote 18/18; with F2 occupied, "
+    "E2 quotes 21. Thus row 2 has either three or two vacant houses, and both B1 and D2 are "
+    "definitely occupied. This is an independent case enumeration against the secondary-source "
+    "reconstruction; the original accepted-key issue remains disclosed. "
+)
+CAT2023_RATINGS_PROOF = (
+    "Applying each worker's exact mean, median, mode and range to the five ratings, the supplied "
+    "1/5 clues, and each restaurant's row total yields a unique matrix (columns U,V,W,X,Y): "
+    "R1 1,4,5,3,4; R2 2,2,1,5,1; R3 4,4,5,5,1; R4 2,4,4,1,3; R5 2,5,2,4,4. "
+    "Every row sums to its stated total (17,11,19,14,17), and all column summary statistics "
+    "match the passage. "
+)
+CAT2023_VISA_PROOF = (
+    "There are 200 applications, so 5 US applicants per slot and 5 per slot across UK, Schengen "
+    "and Others. The named 9:15 Schengen trio forces at least 3 Schengen per slot; the named "
+    "9:30 Others pair forces at least 2 Others. Therefore UK=0, Schengen=3 and Others=2 per slot. "
+    "For Schengen, the third 9:00 applicant starts at 9:00+t and finishes at 9:00+2t. Ira starts "
+    "at 9:20 and Vijay at 9:25, so 9:00+2t=9:25 and t=12.5 minutes. Nandini takes Ira's counter "
+    "at 9:32.5 and finishes at 9:45. At 9:20 the 9:15 Others pair must have cleared its two "
+    "counters, so Others service p≤5 minutes. There are 40 Others applicants total, hence their "
+    "maximum aggregate processing time is 40×5=200 minutes. Mahira and Osman start at 9:30 and "
+    "finish by 9:35. For US, 5 arrive every 15 minutes and 4 counters process one each per 10 "
+    "minutes; the last-slot start times are 1:45, 1:45, 1:45, 1:50 and 1:55, so the final one ends "
+    "at 2:05 pm. "
+)
 
 EXPLANATION_OVERRIDES = {
     "cat-pyq-2020-qa-06": {
@@ -250,6 +288,101 @@ EXPLANATION_OVERRIDES = {
         "prompt_contains": "definite about which examinations they missed",
         "expected_answer_text": "4",
         "explanation": CAT2020_MARKS_PROOF + "Bithi, Carl, Esha and Foni have fixed absence sets; Alva and Deep swap the Hindi-only and Hindi+Science roles. Hence 4 students are definite.",
+    },
+    "cat-pyq-2023-dilr-01": {
+        "prompt_contains": "Which two candidates can belong to the same department?",
+        "expected_answer": 0,
+        "explanation": CAT2023_FACULTY_PROOF + "Only Pakrasi and Qureshi share a department in either feasible layout (choice A).",
+    },
+    "cat-pyq-2023-dilr-02": {
+        "prompt_contains": "number of votes that Prof. Qureshi received from a single department",
+        "expected_answer": 3,
+        "explanation": CAT2023_FACULTY_PROOF + "All nine non-candidate F&A members vote for Qureshi, so 9 is possible (choice D).",
+    },
+    "cat-pyq-2023-dilr-03": {
+        "prompt_contains": "If Prof. Samuel belongs to B&H",
+        "expected_answer": 1,
+        "explanation": CAT2023_FACULTY_PROOF + "With Samuel fixed in B&H, Ramaswamy must be the O&Q candidate and Pakrasi/Qureshi are the M&S pair; both statements follow (choice B).",
+    },
+    "cat-pyq-2023-dilr-04": {
+        "prompt_contains": "What best can be concluded about the candidate from O&Q?",
+        "expected_answer": 0,
+        "explanation": CAT2023_FACULTY_PROOF + "The two feasible layouts put either Ramaswamy or Samuel in O&Q (choice A).",
+    },
+    "cat-pyq-2023-dilr-05": {
+        "prompt_contains": "Non-candidates from M&S voted for Prof. Qureshi",
+        "expected_answer": 3,
+        "explanation": CAT2023_FACULTY_PROOF + "M&S non-candidates vote for Ramaswamy, while F&A non-candidates vote for Qureshi; only statement B is true (choice D).",
+    },
+    "cat-pyq-2023-dilr-06": {
+        "prompt_contains": "How many houses are vacant in Block XX?",
+        "expected_answer_text": "3",
+        "explanation": CAT2023_HOUSING_PROOF + "A1, C1 and B2 are the three vacant houses in Block XX.",
+    },
+    "cat-pyq-2023-dilr-08": {
+        "prompt_contains": "number of vacant houses in Row-2",
+        "expected_answer": 0,
+        "explanation": CAT2023_HOUSING_PROOF + "The two feasible layouts leave either B2/E2/F2 or B2/E2 vacant in Row 2, so the answer is either 3 or 2 (choice A).",
+    },
+    "cat-pyq-2023-dilr-09": {
+        "prompt_contains": "maximum possible quoted price (in lakhs of Rs.) for a vacant house in Column-E",
+        "expected_answer_text": "21",
+        "explanation": CAT2023_HOUSING_PROOF + "E1 is fixed at 15 lakhs; E2 can reach 21 lakhs when both D2 and F2 are occupied, which is the maximum.",
+    },
+    "cat-pyq-2023-dilr-10": {
+        "prompt_contains": "Which house in Block YY has parking space?",
+        "expected_answer": 2,
+        "explanation": CAT2023_HOUSING_PROOF + "E1 is vacant, has one occupied neighbor, and with parking is priced at 12 + 0 + 3 = 15 lakhs, the required YY minimum; the other YY houses cannot carry the sole parking space while preserving that minimum (choice C).",
+    },
+    "cat-pyq-2023-dilr-11": {
+        "prompt_contains": "How many UK applications were scheduled on that day?",
+        "expected_answer_text": "0",
+        "explanation": CAT2023_VISA_PROOF + "No UK applications were scheduled; 20 slots × 0 gives 0 for the day.",
+    },
+    "cat-pyq-2023-dilr-12": {
+        "prompt_contains": "maximum possible value of the total time",
+        "expected_answer_text": "200",
+        "explanation": CAT2023_VISA_PROOF + "The maximum is 40 Others applications × 5 minutes each = 200 aggregate processing minutes.",
+    },
+    "cat-pyq-2023-dilr-13": {
+        "prompt_contains": "time when Nandini's application process got over",
+        "expected_answer": 0,
+        "explanation": CAT2023_VISA_PROOF + "Nandini starts at 9:32.5 after Ira's counter frees and finishes 12.5 minutes later, at 9:45 (choice A).",
+    },
+    "cat-pyq-2023-dilr-14": {
+        "prompt_contains": "Which of the following statements is false?",
+        "expected_answer": 1,
+        "explanation": CAT2023_VISA_PROOF + "Mahira starts at 9:30, before Nandini starts at 9:32.5, so the claim that Mahira started after Nandini is false (choice B). Osman finishes by 9:35, before Vijay at 9:37.5 and before 9:45; Mahira also finishes before Nandini.",
+    },
+    "cat-pyq-2023-dilr-15": {
+        "prompt_contains": "When did the application processing for all US applicants get over",
+        "expected_answer": 3,
+        "explanation": CAT2023_VISA_PROOF + "In the last 1:45 pm slot, the fifth US applicant starts at 1:55 and takes 10 minutes, finishing at 2:05 pm (choice D).",
+    },
+    "cat-pyq-2023-dilr-16": {
+        "prompt_contains": "How many individual ratings cannot be determined",
+        "expected_answer_text": "0",
+        "explanation": CAT2023_RATINGS_PROOF + "The constraints determine all 25 cells, so none is undetermined.",
+    },
+    "cat-pyq-2023-dilr-17": {
+        "prompt_contains": "To how many workers did R2 give a rating of 4?",
+        "expected_answer_text": "0",
+        "explanation": CAT2023_RATINGS_PROOF + "R2's row is 2,2,1,5,1; it contains no rating of 4.",
+    },
+    "cat-pyq-2023-dilr-18": {
+        "prompt_contains": "What rating did R1 give to Xavier?",
+        "expected_answer_text": "3",
+        "explanation": CAT2023_RATINGS_PROOF + "In the unique matrix, the R1–Xavier cell is 3.",
+    },
+    "cat-pyq-2023-dilr-19": {
+        "prompt_contains": "median of the ratings given by R3",
+        "expected_answer_text": "4",
+        "explanation": CAT2023_RATINGS_PROOF + "R3's sorted ratings are 1,4,4,5,5, so its median is 4.",
+    },
+    "cat-pyq-2023-dilr-20": {
+        "prompt_contains": "gave its median rating to exactly one of the workers",
+        "expected_answer": 2,
+        "explanation": CAT2023_RATINGS_PROOF + "Restaurant medians are R1=4, R2=2, R3=4, R4=3 and R5=4. R1, R2, R3 and R5 each give their median to two workers; only R4 gives its median 3 to exactly one (choice C).",
     },
     "cat-pyq-2021-dilr-02": {
         "prompt_contains": "percentage increase in sales in Furniture category",
@@ -359,6 +492,180 @@ EXPLANATION_OVERRIDES = {
         "prompt_contains": "sequence of number of papers by authors from Automation",
         "expected_answer": 0,
         "explanation": CAT2021_JOURNAL_PROOF + "There are six Automation, five Manufacturing and seven Logistics papers, respectively (choice A).",
+    },
+    "cat-pyq-2024-qa-01": {
+        "prompt_contains": "area, in sq. units, of the region defined by the inequalities",
+        "expected_answer": 1,
+        "explanation": (
+            "Complete squares: x²+y²+4(x−y)=(x+2)²+(y−2)²−8. The second inequality "
+            "therefore describes the annulus 4≤(x+2)²+(y−2)²≤8, with radii 2 and 2√2. "
+            "The line y=x+4 passes through the center (−2,2), so y≥x+4 cuts the annulus in exactly half. "
+            "Its area is ½π[(2√2)²−2²]=2π (choice B)."
+        ),
+    },
+    "cat-pyq-2024-qa-02": {
+        "prompt_contains": "sum of all real values of k",
+        "expected_answer": 1,
+        "explanation": (
+            "Write 1/8=2⁻³ and 1/32768=2⁻¹⁵. Equating powers gives −3k−5=−3−15/k, "
+            "or 3k²+2k−15=0. The sum of the two real roots is −2/3 (choice B)."
+        ),
+    },
+    "cat-pyq-2024-qa-03": {
+        "prompt_contains": "sum of all four-digit numbers that can be formed",
+        "expected_answer_text": "31",
+        "explanation": (
+            "There are 4! permutations, and each of a,b,c,d appears six times in each place. "
+            "Their total is 6(a+b+c+d)×1111=6666(a+b+c+d). Since this equals 153310+n, "
+            "the only single-digit n is 8 with digit-sum 23. Thus a+b+c+d+n=31."
+        ),
+    },
+    "cat-pyq-2024-qa-04": {
+        "prompt_contains": "Renu would take 15 days working 4 hours per day",
+        "expected_answer_text": "6",
+        "explanation": (
+            "The task is 60 Renu-hours or 40 Seema-hours. If Seema works d days, Renu works 2d days; "
+            "at 2 hours/day and 4 hours/day respectively, they complete 4d/60+d×4/40=d/15+d/10=d/6 "
+            "of the job. Setting this to 1 gives d=6 days."
+        ),
+    },
+    "cat-pyq-2024-qa-05": {
+        "prompt_contains": "aₙ = ⌊√n⌋",
+        "expected_answer_text": "217",
+        "explanation": (
+            "Group n by its integer square root: n=1 contributes 1; 2–3 contribute 1 each; "
+            "4–8 contribute 2 each; 9–15 contribute 3 each; 16–24 contribute 4 each; "
+            "25–35 contribute 5 each; 36–48 contribute 6 each; and 49–50 contribute 7 each. "
+            "The sum is 1+2+10+21+36+55+78+14=217 (choice A)."
+        ),
+    },
+    "cat-pyq-2024-qa-07": {
+        "prompt_contains": "greatest integer not exceeding x",
+        "expected_answer_text": "31",
+        "explanation": (
+            "Let L=log₁₀x. Then log₁₀₀x=L/2 and log₁₀₀₀x=L/3, so "
+            "(4+2+8/3)L=13 and L=3/2. Hence x=10^(3/2)=10√10≈31.62 and ⌊x⌋=31."
+        ),
+    },
+    "cat-pyq-2024-qa-09": {
+        "prompt_contains": "Finally, when the shop sells half of the remaining quantity",
+        "expected_answer": 2,
+        "explanation": (
+            "Reverse the final sale: if q is the starting quantity, the amounts remaining after each "
+            "customer are q/2−3, q/4−4.5, and q/8−5.25. Setting the last to zero gives q=42 kg (choice C)."
+        ),
+    },
+    "cat-pyq-2024-qa-10": {
+        "prompt_contains": "4(x² + y² + z²) = a",
+        "expected_answer": 0,
+        "explanation": (
+            "By Cauchy, x−y−z≤√(3(x²+y²+z²))=√(3a/4), so a+3=4(x−y−z)≤2√(3a). "
+            "Squaring yields (a−3)²≤0, hence a=3; equality is attained at "
+            "(x,y,z)=(1/2,−1/2,−1/2). (choice A)"
+        ),
+    },
+    "cat-pyq-2024-qa-11": {
+        "prompt_contains": "total number of such functions f",
+        "expected_answer": 3,
+        "explanation": (
+            "Count onto maps from six elements to three labeled values by inclusion–exclusion: "
+            "3⁶−3·2⁶+3·1⁶=729−192+3=540 (choice D)."
+        ),
+    },
+    "cat-pyq-2024-qa-12": {
+        "prompt_contains": "The selling price of a product is fixed to ensure 40% profit",
+        "expected_answer": 2,
+        "explanation": (
+            "Let the original cost be C, so its selling price is 1.4C. With cost 40% lower and selling "
+            "price Rs.5 lower, the new 50% profit equation is 1.4C−5=1.5(0.6C)=0.9C. Thus C=10 and "
+            "the original selling price is Rs.14 (choice C)."
+        ),
+    },
+    "cat-pyq-2024-qa-13": {
+        "prompt_contains": "average of first two numbers is 1 more than the first number",
+        "expected_answer_text": "15",
+        "explanation": (
+            "Let the first number be x. The first condition gives the second as x+2. The first-three "
+            "average is then 2 more than x+1, namely x+3, forcing the third number to x+7. The first-four "
+            "average is x+6, so the fourth number is x+15. The numbers increase, and largest−smallest=15."
+        ),
+    },
+    "cat-pyq-2024-qa-14": {
+        "prompt_contains": "If the interests received from bank A and bank B are in the ratio 10:13",
+        "expected_answer": 0,
+        "explanation": (
+            "Bank A interest is 10000·0.05t=500t, leaving 10000+500t for bank B. Its five-year "
+            "interest is 0.06·5(10000+500t)=3000+150t. Set 500t/(3000+150t)=10/13; solving gives t=6 years."
+        ),
+    },
+    "cat-pyq-2024-qa-15": {
+        "prompt_contains": "total number of unsold fruits",
+        "expected_answer_text": "66",
+        "explanation": (
+            "Let apples and mangoes be 5k and 2k; oranges are 187−7k. The unsold apple/orange ratio gives "
+            "2(5k−75)=3(187−7k)/2, hence k=21. Unsold counts are 30 apples, 16 mangoes and 20 oranges, "
+            "for a total of 66."
+        ),
+    },
+    "cat-pyq-2024-qa-16": {
+        "prompt_contains": "radius of incircle of ADE",
+        "expected_answer_text": "10",
+        "explanation": (
+            "Since E is the midpoint of CD, DE=28 and AD=45. Triangle ADE is right-angled at D, with "
+            "AE=√(28²+45²)=53. The inradius of a right triangle is (legs−hypotenuse)/2, so "
+            "r=(28+45−53)/2=10 cm."
+        ),
+    },
+    "cat-pyq-2024-qa-17": {
+        "prompt_contains": "common negative root",
+        "expected_answer_text": "38",
+        "explanation": (
+            "Let r<0 be the common root. The third equation combined with the first gives nr=−26; "
+            "substituting into the second yields r²=9, hence r=−3 and n=26/3. The first equation then "
+            "gives m=6. Therefore 2m+3n=12+26=38."
+        ),
+    },
+    "cat-pyq-2024-qa-18": {
+        "prompt_contains": "percentage of their total income that will be paid as house rent",
+        "expected_answer": 1,
+        "explanation": (
+            "Let September incomes be 8k, 6k and 5k. The fixed rent is 15%·8k+12%·6k+18%·5k=2.82k. "
+            "October total income is 8.8k+6.72k+5.75k=21.27k, so the rent share is "
+            "(2.82/21.27)×100≈13.26% (choice B)."
+        ),
+    },
+    "cat-pyq-2024-qa-19": {
+        "prompt_contains": "2x₆ + 2x₉ = x₁₁ + x₁₃",
+        "expected_answer": 3,
+        "explanation": (
+            "Write xₙ=a+(n−1)d. The condition becomes 4a+26d=2a+22d, so a=−2d. "
+            "Since x₅=a+4d=−4, d=−2 and a=4. Thus x₁₀₀=4+99(−2)=−194 (choice D)."
+        ),
+    },
+    "cat-pyq-2024-qa-20": {
+        "prompt_contains": "process of pouring out two-thirds the content and replacing with water",
+        "expected_answer": 1,
+        "explanation": (
+            "Each operation leaves one-third of the milk then present. After four operations the milk "
+            "fraction is (1/3)⁴=1/81; the remaining 80/81 is water. Therefore milk:water=1:80 (choice B)."
+        ),
+    },
+    "cat-pyq-2024-qa-21": {
+        "prompt_contains": "cross each other in exactly 1 hour 30 minutes",
+        "expected_answer": 2,
+        "explanation": (
+            "Their combined speed is 45/1.5=30 km/h. If Anil's speed is v, the arrival-time difference "
+            "is 45/v−45/(30−v)=1.25. v=12 satisfies this equation (3.75−2.5=1.25); solving the quadratic "
+            "gives the other root outside 0<v<30, so Anil's speed is 12 km/h (choice C)."
+        ),
+    },
+    "cat-pyq-2024-qa-22": {
+        "prompt_contains": "When 10¹⁰⁰ is divided by 7",
+        "expected_answer": 2,
+        "explanation": (
+            "Powers of 10 modulo 7 repeat every six: 3,2,6,4,5,1. Since 100≡4 (mod 6), "
+            "10¹⁰⁰≡10⁴≡4 (mod 7), so the remainder is 4 (choice C)."
+        ),
     },
     "cat-pyq-2024-qa-08": {
         "prompt_contains": "positive square root of 29 − 12√5",
@@ -1688,7 +1995,7 @@ def make_papers(year: int, sections: list[tuple[str, str, list[dict]]], slot: st
         ) + (
             ["cat-apti4all-cat-2021-varc", "cat-apti4all-cat-2021-dilr", "cat-apti4all-cat-2021-qa"] if year == 2021 else []
         ) + (
-            ["cat-apti4all-cat-2023-varc", "cat-apti4all-cat-2023-dilr", "cat-apti4all-cat-2023-qa"] if year == 2023 else []
+            ["cat-apti4all-cat-2023-varc", "cat-apti4all-cat-2023-dilr", "cat-apti4all-cat-2023-qa", "cat-2iim-cat-2023-dilr"] if year == 2023 else []
         ) + (
             ["cat-apti4all-cat-2024-varc", "cat-apti4all-cat-2024-dilr", "cat-apti4all-cat-2024-qa"] if year == 2024 else []
         ),
@@ -1798,6 +2105,11 @@ def main() -> None:
             "id": "cat-apti4all-cat-2021-qa",
             "label": "Apti4all · CAT 2021 Slot 1 QA questions, answer keys and written solutions (secondary cross-check)",
             "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2021-qa-slot-1",
+        },
+        {
+            "id": "cat-2iim-cat-2023-dilr",
+            "label": "2IIM · CAT 2023 Slot 1 DILR question text and set exhibits (secondary source; houses item modified on source page)",
+            "url": "https://online.2iim.com/CAT-question-paper/CAT-2023-Question-Paper-Slot-1-DILR/",
         },
         {
             "id": "cat-apti4all-cat-2023-varc",

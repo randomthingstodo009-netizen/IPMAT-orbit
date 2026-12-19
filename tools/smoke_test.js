@@ -348,6 +348,20 @@ const overlayButton = (re) => {
       !!cat2024Surd && cat2024Surd.answer === 3 && cat2024Surd.options[3] === '18' &&
       /a\+b\+n values 18 and 4/i.test(cat2024Surd.explanation),
     `${cat2024Sphere ? cat2024Sphere.options.join(' | ') : 'sphere missing'}; ${cat2024Surd ? cat2024Surd.options.join(' | ') : 'surd missing'}`);
+  const cat2024QaExpected = [
+    ['01', '2π'], ['02', '−2/3'], ['03', '31'], ['04', '6'], ['05', '217'],
+    ['06', '1125π√2'], ['07', '31'], ['08', '18'], ['09', '42'], ['10', '3'],
+    ['11', '540'], ['12', '14'], ['13', '15'], ['14', '6'], ['15', '66'], ['16', '10'],
+    ['17', '38'], ['18', '13.26'], ['19', '-194'], ['20', '1:80'], ['21', '12'], ['22', '4'],
+  ];
+  check('CAT 2024 QA all 22 answer values have worked derivations; the exponent OCR is repaired',
+    cat2024QaExpected.every(([n, expected]) => {
+      const q = data.bank[`cat-pyq-2024-qa-${n}`];
+      return !!q && !q.void &&
+        (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected) &&
+        q.explanation && !q.explanation.startsWith('Answer key transcribed');
+    }) && data.bank['cat-pyq-2024-qa-22'].prompt.startsWith('When 10¹⁰⁰ is divided by 7'),
+    cat2024QaExpected.map(([n, expected]) => `${n}=${expected}`).join('; '));
   const cat2020QaExpected = [
     ['01', '21'], ['02', '20'], ['03', '12'], ['04', '67'], ['05', '36'], ['06', '0'],
     ['07', '90'], ['08', '6'], ['10', '5544'], ['11', '1'], ['12', '20000'], ['13', '9'],
@@ -521,6 +535,28 @@ const overlayButton = (re) => {
     !!cat2023DilrQ5 && cat2023DilrQ5.options.join('|') ===
       'Neither statement A nor statement B|Both statements A and B|Only statement A|Only statement B',
     cat2023DilrQ5 ? cat2023DilrQ5.options.join(' | ') : 'question missing');
+  const cat2023DilrSolved = [
+    ['01', 'Prof. Pakrasi and Prof. Qureshi'], ['02', '9'],
+    ['03', 'Both statements A and B'], ['04', 'It was either Prof. Ramaswamy or Prof. Samuel.'],
+    ['05', 'Only statement B'], ['06', '3'], ['08', 'Either 2 or 3'],
+    ['09', '21'], ['10', 'E1'], ['11', '0'], ['12', '200'], ['13', '9:45am'],
+    ['14', "The application process of Mahira started after Nandini's."], ['15', '2 : 05 pm'],
+    ['16', '0'], ['17', '0'], ['18', '3'],
+    ['19', '4'], ['20', 'R4'],
+  ];
+  check('CAT 2023 DILR all four sets have independently worked answers for each scored item',
+    cat2023DilrSolved.every(([n, expected]) => {
+      const q = data.bank[`cat-pyq-2023-dilr-${n}`];
+      return !!q && !q.void &&
+        (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected) &&
+        q.explanation && !q.explanation.startsWith('Answer key transcribed');
+    }),
+    cat2023DilrSolved.map(([n, expected]) => `${n}=${expected}`).join('; '));
+  const cat2023DilrPaper = data.papers.find((paper) => paper.id === 'cat-pyq-2023-slot-1');
+  check('CAT 2023 DILR audit cites the additional 2IIM secondary question/exhibit source',
+    !!cat2023DilrPaper && cat2023DilrPaper.sourceIds.includes('cat-2iim-cat-2023-dilr') &&
+      data.sources.some((source) => source.id === 'cat-2iim-cat-2023-dilr' && /secondary source/.test(source.label)),
+    cat2023DilrPaper ? cat2023DilrPaper.sourceIds.join(', ') : 'CAT 2023 paper missing');
   const catScoredMcqs = Object.values(data.bank).filter((q) =>
     /^CAT 20\d\d/.test(q.topic || '') && q.qtype === 'mcq' && !q.void);
   check('scored CAT PYQs have four non-empty options and an in-range key',
