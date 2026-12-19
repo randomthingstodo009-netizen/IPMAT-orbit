@@ -427,6 +427,20 @@ const overlayButton = (re) => {
     !!cat2020Qa10 && cat2020Qa10.options.join('|') === '5544|4466|4864|5050' && cat2020Qa10.answer === 0 &&
       !!cat2020DilrQ1 && cat2020DilrQ1.options.join('|') === '3.4|3.6|3.8|3.2' && cat2020DilrQ1.answer === 1,
     `${cat2020Qa10 ? cat2020Qa10.options.join('|') : 'QA Q10 missing'}; ${cat2020DilrQ1 ? cat2020DilrQ1.options.join('|') : 'DILR Q1 missing'}`);
+  const cat2020DilrExpected = [
+    ['01', '3.6'], ['02', '3.0'], ['03', '1700'], ['04', '1960'], ['05', '2015'],
+    ['06', 'D had a contract with Y in 2019'], ['07', '3'], ['08', 'Exactly 3'],
+    ['09', 'A and B only'], ['10', 'A, B, W, and X'], ['11', 'Carl'], ['12', 'Esha and Foni'],
+    ['13', 'Alva and Deep'], ['14', 'Bithi and one out of Alva and Deep'], ['15', '3'], ['16', '4'],
+    ['17', 'H'], ['18', 'J'], ['19', 'C and E'], ['20', 'E, F and H'], ['21', '340'],
+    ['22', '10'], ['23', '150'], ['24', '325'],
+  ];
+  check('CAT 2020 DILR source answer crosswalk matches all 24 items by set/content',
+    cat2020DilrExpected.every(([n, expected]) => {
+      const q = data.bank[`cat-pyq-2020-dilr-${n}`];
+      return !!q && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected);
+    }),
+    cat2020DilrExpected.map(([n, expected]) => `${n}=${expected}`).join(', '));
   const cat2020Varc13 = data.bank['cat-pyq-2020-varc-13'];
   check('CAT 2020 VARC Tang textile question remains unscored while Careers360 and Apti4all keys conflict',
     !!cat2020Varc13 && cat2020Varc13.void === true &&
