@@ -34,6 +34,8 @@ Fetched both complete Apti4all QA section pages and compared every imported TITA
 - Slot 1: Q2, Q6, Q8, Q12, Q15, Q16, Q19, Q20, Q23, Q29, Q33 (11/34).
 - Slot 2: Q6, Q10, Q11, Q14, Q17, Q22, Q26, Q29, Q31, Q32, Q34 (11/34).
 
+Recorded answer-value crosswalks (question number = numeric answer): 2018 Slot 1 — 1=15, 2=12, 3=121000, 4=10, 5=60, 20=198, 26=54, 27=5, 28=40, 29=502, 30=32, 31=52; 2018 Slot 2 — 1=50, 2=5, 3=105, 4=48, 5=4000, 20=24, 27=36, 28=8, 29=1098, 30=24, 31=20; 2019 Slot 1 — 2=3920, 6=2, 8=9, 12=6144, 15=5, 16=13, 19=10, 20=880, 23=20, 29=9, 33=3; 2019 Slot 2 — 6=44, 10=12, 11=150, 14=48, 17=80, 22=4, 26=7, 29=4851, 31=13, 32=20920, 34=12. These values were independently recalculated; no MCQ options are claimed because the imported subsets are TITA-only.
+
 Sources: [Slot 1](https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2019-qa-slot-1) · [Slot 2](https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2019-qa-slot-2). This verifies only the included TITA extracts; the remaining 46 QA questions and all VARC/DILR sections are outside these imports.
 
 ## CAT 2020 review in progress
