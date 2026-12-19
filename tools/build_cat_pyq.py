@@ -55,7 +55,7 @@ PROMPT_OVERRIDES = {
     "cat-pyq-2020-qa-13": ("Among 100 students", "Among 100 students, x₁ have birthdays in January, x₂ have birthdays in February, and so on. If x₀ = max(x₁, x₂, …, x₁₂), then the smallest possible value of x₀ is"),
     "cat-pyq-2020-qa-15": ("distinct positive integer-valued solutions", "How many distinct positive integer-valued solutions exist to the equation (x² − 7x + 11)^(x² − 13x + 42) = 1?"),
     "cat-pyq-2020-qa-21": ("If y is a negative number such that", "If y is a negative number such that 2^(y² log₃ 5) = 5^(log₂ 3), then y equals"),
-    "cat-pyq-2021-qa-04": ("If 5 - log10 root", "If 5 − log₁₀√(1 + x) + 4 log₁₀√(1 − x) = log₁₀(1 / (1 − x²)), then 100x equals"),
+    "cat-pyq-2021-qa-04": ("If 5 - log10 root", "If 5 − log₁₀√(1 + x) + 4 log₁₀√(1 − x) = log₁₀(1 / √(1 − x²)), then 100x equals"),
     "cat-pyq-2021-qa-08": ("|x2 - 4 x - 13|", "If r is a constant such that |x² − 4x − 13| = r has exactly three distinct real roots, then the value of r is"),
     "cat-pyq-2021-qa-22": ("If x0 = 1, x1 = 2", "If x₀ = 1, x₁ = 2, and xₙ₊₂ = (1 + xₙ₊₁) / xₙ, n = 0, 1, 2, 3, …, then x₂₀₂₁ is equal to?"),
     "cat-pyq-2024-qa-01": ("area, in sq. units", "In the XY-plane, the area, in sq. units, of the region defined by the inequalities y ≥ x + 4 and −4 ≤ x² + y² + 4(x − y) ≤ 0 is"),
@@ -94,6 +94,18 @@ EXPLANATION_OVERRIDES = {
             "Take log base 3 of both sides and divide by log₃ 5: "
             "y² log₃ 2 = log₂ 3. Since log₃ 2 = 1/log₂ 3, "
             "y² = (log₂ 3)². Given y < 0, y = −log₂ 3 = log₂(1/3), choice A."
+        ),
+    },
+    "cat-pyq-2021-qa-04": {
+        "prompt_contains": "log₁₀(1 / √(1 − x²))",
+        "expected_answer_text": "99",
+        "explanation": (
+            "The source OCR flattened the square-root denominator. Apti4all's written "
+            "solution uses log₁₀(1/√(1−x²)), consistent with the radical notation "
+            "in the other terms. Let A=log₁₀(1+x), B=log₁₀(1−x). Then the equation is "
+            "5−A/2+2B=−(A+B)/2, so 5=−5B/2 and B=−2. Thus 1−x=10⁻², "
+            "x=0.99 and 100x=99. This repairs the OCR, not the source key; the result "
+            "also matches the supplied key and the written secondary solution."
         ),
     },
 }

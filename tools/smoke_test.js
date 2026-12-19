@@ -307,6 +307,26 @@ const overlayButton = (re) => {
     !!cat2021Qa1 && cat2021Qa1.prompt ===
       'f(x) = (x² + 2x − 15) / (x² − 7x − 18) is negative if and only if',
     cat2021Qa1 ? cat2021Qa1.prompt : 'question missing');
+  const cat2021LogNotation = data.bank['cat-pyq-2021-qa-04'];
+  check('CAT 2021 QA restores the OCR-dropped square root in the logarithm denominator',
+    !!cat2021LogNotation && cat2021LogNotation.answerText === '99' &&
+      cat2021LogNotation.prompt.includes('log₁₀(1 / √(1 − x²))') &&
+      /source OCR flattened the square-root denominator/i.test(cat2021LogNotation.explanation) &&
+      /100x=99/.test(cat2021LogNotation.explanation),
+    cat2021LogNotation ? `${cat2021LogNotation.prompt} → ${cat2021LogNotation.answerText}` : 'question missing');
+  const cat2021QaExpected = [
+    ['01', '-5 < x < -2 or 3 < x < 9'], ['02', '19'], ['03', '127'], ['04', '99'],
+    ['05', '13'], ['06', '2 √6'], ['07', '18'], ['08', '17'], ['09', '1000'],
+    ['10', '931.72'], ['11', '200'], ['12', '32'], ['13', '47'], ['14', '120'],
+    ['15', '√13'], ['16', '35'], ['17', '11 : 3'], ['18', '6119'], ['19', '7'],
+    ['20', '70'], ['21', '190'], ['22', '2'],
+  ];
+  check('all 22 CAT 2021 QA keys agree with independent derivations and the content-matched secondary key',
+    cat2021QaExpected.every(([n, expected]) => {
+      const q = data.bank[`cat-pyq-2021-qa-${n}`];
+      return !!q && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected);
+    }),
+    cat2021QaExpected.map(([n, expected]) => `${n}=${expected}`).join(', '));
   const cat2021Graph = window.ORBIT_FIGURES &&
     window.ORBIT_FIGURES.render('cat-pyq-embedded-image', { asset: 'cat2021-sales' }, 'CAT 2021 Slot 1 sales graph');
   const cat2023HouseSet = [6, 7, 8, 9, 10].map((n) => data.bank[`cat-pyq-2023-dilr-${String(n).padStart(2, '0')}`]);
