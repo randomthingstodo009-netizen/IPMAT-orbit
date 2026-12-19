@@ -136,9 +136,9 @@ def canonical_tags():
 def crawler_files(pages=()):
     """robots.txt and sitemap.xml for the canonical host.
 
-    The app itself is one indexable page: everything behind sign-in is built in
-    the browser and cannot be crawled, so the sitemap names the homepage only
-    rather than advertising hundreds of URLs that do not exist.
+    The public feedback route is server-rendered by the feedback Edge Function
+    through Vercel, so crawlers receive note text in the initial HTML response
+    instead of needing to execute the app's client-side wall loader.
     """
     url = canonical_url()
     origin = url.rstrip('/')
@@ -151,7 +151,9 @@ def crawler_files(pages=()):
         f'\nSitemap: {origin}/sitemap.xml\n'
     )
     entries = [f'  <url><loc>{url}</loc><changefreq>weekly</changefreq>'
-               '<priority>1.0</priority></url>']
+               '<priority>1.0</priority></url>',
+               f'  <url><loc>{origin}/feedback</loc><changefreq>daily</changefreq>'
+               '<priority>0.7</priority></url>']
     for slug, _title, _size in pages:
         entries.append(
             f'  <url><loc>{url}{slug}</loc><changefreq>monthly</changefreq>'
