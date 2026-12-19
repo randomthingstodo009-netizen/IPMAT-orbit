@@ -200,6 +200,190 @@ CAT2023_VISA_PROOF = (
 )
 
 EXPLANATION_OVERRIDES = {
+    "cat-pyq-2021-qa-01": {
+        "prompt_contains": "f(x) = (x² + 2x − 15)",
+        "expected_answer": 0,
+        "explanation": (
+            "Factor: f(x)=(x+5)(x−3)/((x−9)(x+2)). The critical points are −5, −2, 3 and 9; "
+            "a sign chart shows the quotient is negative on (−5,−2) and (3,9). The zeros are excluded "
+            "because the inequality is strict, and the poles are undefined. (choice A)"
+        ),
+    },
+    "cat-pyq-2021-qa-02": {
+        "prompt_contains": "|n - 60| < |n - 100|",
+        "expected_answer": 3,
+        "explanation": (
+            "Squaring the first strict distance inequality gives n<80; squaring |n−100|<|n−20| "
+            "gives n>60. Thus n is one of 61,62,…,79, for 19 integers."
+        ),
+    },
+    "cat-pyq-2021-qa-03": {
+        "prompt_contains": "selling price per gram of chocolate in the large box is 12% less",
+        "expected_answer": 0,
+        "explanation": (
+            "Let the small box cost P and contain w grams. The large box costs 2P, while its unit price "
+            "is 0.88(P/w); its weight is therefore 2P/[0.88(P/w)]=(25/11)w. The increase is "
+            "(25/11−1)×100≈127.27%, nearest 127% (choice A)."
+        ),
+    },
+    "cat-pyq-2021-qa-05": {
+        "prompt_contains": "basket of 2 apples, 4 oranges and 6 mangoes",
+        "expected_answer": 1,
+        "explanation": (
+            "Let unit costs be A,O,M. Equality of the first two baskets gives A=2M. Equality of the first "
+            "and third gives 2A+4O+6M=8O+7M, hence 3M=4O. The common cost is then "
+            "2A+4O+6M=4M+3M+6M=13M, so 13 mangoes have that cost."
+        ),
+    },
+    "cat-pyq-2021-qa-06": {
+        "prompt_contains": "area of a regular hexagon is equal to the area",
+        "expected_answer": 2,
+        "explanation": (
+            "A regular hexagon of side s is six equilateral triangles, so its area is (3√3/2)s². "
+            "The side-12 equilateral triangle has area 36√3. Equating gives s²=24 and s=2√6 cm (choice C)."
+        ),
+    },
+    "cat-pyq-2021-qa-07": {
+        "prompt_contains": "spends a fixed amount of money on onion",
+        "expected_answer": 0,
+        "explanation": (
+            "Let the first-three-month expense be E each month, then E/2 in each later month. Total spend is 4E. "
+            "The kilograms bought are E(1/10+1/20+1/25+1/50+1/100)=0.22E. The average price is "
+            "4E/(0.22E)≈Rs.18.18/kg, nearest Rs.18 (choice A)."
+        ),
+    },
+    "cat-pyq-2021-qa-08": {
+        "prompt_contains": "|x² − 4x − 13| = r",
+        "expected_answer": 2,
+        "explanation": (
+            "Write x²−4x−13=(x−2)²−17, whose minimum is −17. For r=17, the equation gives "
+            "(x−2)²−17=17 (two roots) or (x−2)²−17=−17 (one root x=2), totaling exactly three. "
+            "Other r values yield two or four distinct roots, so r=17 (choice C)."
+        ),
+    },
+    "cat-pyq-2021-qa-09": {
+        "prompt_contains": "makes a net profit of ₹ 300",
+        "expected_answer_text": "1000",
+        "explanation": (
+            "Let N be the number of pens and W the wage. Profit with the remaining pens at Rs.11 gives "
+            "(1200+11(N−100))−8N−W=300, so W=3N−200. A Rs.300 loss at Rs.9 gives "
+            "(1200+9(N−100))−8N−W=−300, so W=N+600. Hence N=400 and W=Rs.1000."
+        ),
+    },
+    "cat-pyq-2021-qa-10": {
+        "prompt_contains": "interests accrued during the second and third year",
+        "expected_answer": 0,
+        "explanation": (
+            "With principal P and annual rate i, second-year interest is Pi(1+i)=806.25 and third-year "
+            "interest is Pi(1+i)²=866.72. Their ratio gives 1+i≈866.72/806.25≈1.075. The fourth-year "
+            "interest is the third-year interest times 1+i, about Rs.931.72 (choice A)."
+        ),
+    },
+    "cat-pyq-2021-qa-11": {
+        "prompt_contains": "has now changed to 21%",
+        "expected_answer_text": "200",
+        "explanation": (
+            "If v cc is replaced, the resulting first-bottle strength is "
+            "[33(800−v)+17v]/800=21. Thus 26400−16v=16800, so v=600 cc was transferred from bottle 2. "
+            "It has 800−600=200 cc left."
+        ),
+    },
+    "cat-pyq-2021-qa-12": {
+        "prompt_contains": "Amar, Akbar and Anthony are working on a project",
+        "expected_answer_text": "32",
+        "explanation": (
+            "Let their annual work rates be A,B,C. From the pair times, A+B=1, B+C=12/16=3/4, and "
+            "C+A=1/2. Therefore A=[(A+B)+(A+C)−(B+C)]/2=3/8 per year. The neither-fastest-nor-slowest "
+            "worker is Amar, whose solo time is 8/3 years=32 months."
+        ),
+    },
+    "cat-pyq-2021-qa-13": {
+        "prompt_contains": "groups of three or more distinct numbers",
+        "expected_answer_text": "47",
+        "explanation": (
+            "The group must contain 3 and 5. Choose any subset of the other six numbers, giving 2⁶=64 "
+            "subsets; remove the empty subset because the group must have at least three elements. "
+            "Among the remaining subsets, 2⁴=16 contain both 7 and 8 and are forbidden. Thus 64−1−16=47."
+        ),
+    },
+    "cat-pyq-2021-qa-14": {
+        "prompt_contains": "circle of diameter 8 inches is inscribed",
+        "expected_answer_text": "120",
+        "explanation": (
+            "The right triangle has inradius 4 and leg BC=10. For a right triangle, r=(a+b−c)/2, so "
+            "the hypotenuse is AB+BC−8=AB+2. By Pythagoras, AB²+100=(AB+2)², giving AB=24. "
+            "Its area is (1/2)·24·10=120 square inches."
+        ),
+    },
+    "cat-pyq-2021-qa-15": {
+        "prompt_contains": "T is the mid point of CD",
+        "expected_answer": 1,
+        "explanation": (
+            "Place a side-2 regular hexagon at A=(2,0), B=(1,√3), C=(−1,√3), D=(−2,0), etc. "
+            "Then T, the midpoint of CD, is (−3/2,√3/2). Therefore "
+            "AT²=(7/2)²+(√3/2)²=13 and AT=√13 cm (choice B)."
+        ),
+    },
+    "cat-pyq-2021-qa-16": {
+        "prompt_contains": "sum of recovery days for patients in hospitals A and B",
+        "expected_answer_text": "35",
+        "explanation": (
+            "Let hospital A admit n patients and B n+21. The average-day condition is "
+            "200/n=152/(n+21)+3. Clearing denominators gives n²+5n−1400=0, whose positive root is 35."
+        ),
+    },
+    "cat-pyq-2021-qa-17": {
+        "prompt_contains": "Neeta and Geeta together earn in a day",
+        "expected_answer": 1,
+        "explanation": (
+            "Let daily earnings be N,G,S. The statements give N+G=6S and S+N=2G. Substituting the second "
+            "into the first yields 7N=11G, so N=11G/7 and S=3G/7. Neeta earns the most and Sita the least; "
+            "their ratio is 11:3 (choice B)."
+        ),
+    },
+    "cat-pyq-2021-qa-18": {
+        "prompt_contains": "natural numbers are divided into groups as",
+        "expected_answer": 0,
+        "explanation": (
+            "Group k contains 2k−1 consecutive numbers. The first k groups contain k² numbers, so group 15 "
+            "runs from 14²+1=197 to 15²=225, with 29 terms. Its sum is 29(197+225)/2=6119 (choice A)."
+        ),
+    },
+    "cat-pyq-2021-qa-19": {
+        "prompt_contains": "Vinu works everyday",
+        "expected_answer": 3,
+        "explanation": (
+            "On odd days Anu and Vinu work: 1/15+1/12=3/20. On even days Manu and Vinu work: "
+            "1/20+1/12=2/15. Each two-day pair completes 17/60 of the job; three pairs complete 51/60. "
+            "Day 7 completes the remaining 9/60, so seven days are needed (choice D)."
+        ),
+    },
+    "cat-pyq-2021-qa-20": {
+        "prompt_contains": "increase by 198 when the three digits are arranged",
+        "expected_answer_text": "70",
+        "explanation": (
+            "For a three-digit number abc, reversal changes it by 99(c−a). Setting this to 198 gives c−a=2. "
+            "The hundreds digit a can be 1 through 7 (7 choices), the units digit is then fixed, and the tens "
+            "digit has 10 choices. Thus there are 70 numbers."
+        ),
+    },
+    "cat-pyq-2021-qa-21": {
+        "prompt_contains": "cross each other in 14 seconds",
+        "expected_answer": 2,
+        "explanation": (
+            "The faster train's speed is 160/12=40/3 m/s=48 km/h, so the other travels at 42 km/h=35/3 m/s. "
+            "Their relative speed is 25 m/s; in 14 seconds they cover 350 m, the sum of their lengths. "
+            "Subtracting the 160 m train gives 190 m. (choice C)"
+        ),
+    },
+    "cat-pyq-2021-qa-22": {
+        "prompt_contains": "xₙ₊₂ = (1 + xₙ₊₁) / xₙ",
+        "expected_answer": 3,
+        "explanation": (
+            "The recurrence begins 1,2,3,2,1,1,2,3,2,1,…; from index 5 the five-term cycle is 1,2,3,2,1. "
+            "Since (2021−5) mod 5=1, x₂₀₂₁ equals the second term of that cycle, 2 (choice D)."
+        ),
+    },
     "cat-pyq-2023-qa-01": {
         "prompt_contains": "x² + (x − 2y − 1)²",
         "expected_answer": 0,
