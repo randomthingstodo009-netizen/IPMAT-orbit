@@ -123,6 +123,23 @@ EXPLANATION_OVERRIDES = {
 }
 
 UNSCORABLE_OVERRIDES = {
+    "cat-pyq-2020-varc-13": {
+        "prompt_contains": "would not be an economically sound decision for a small purchase",
+        "options": [
+            "Cutting one-eighth of the fabric from a new bolt to pay the amount.",
+            "Making the payment with the appropriate weight of grain.",
+            "Using coins issued by the government to make the payment.",
+            "Paying with a faded bolt of cloth that has approximately the same value.",
+        ],
+        "explanation": (
+            "This item is displayed but unscored because the supplied Careers360 export "
+            "keys option A (cutting cloth from a new bolt), while Apti4all labels its answer D "
+            "and its written rationale is internally inconsistent about which numbered choice "
+            "is unsound. The differing source key/choice references cannot be reconciled from "
+            "the available evidence, so Orbit does not score the item pending reliable or "
+            "official option-key verification."
+        ),
+    },
     "cat-pyq-2021-varc-01": {
         "prompt_contains": "The author of this book review is LEAST likely to support the view that",
         "options": [

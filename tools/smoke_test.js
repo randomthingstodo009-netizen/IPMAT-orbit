@@ -322,6 +322,20 @@ const overlayButton = (re) => {
       !!cat2024Surd && cat2024Surd.answer === 3 && cat2024Surd.options[3] === '18' &&
       /a\+b\+n values 18 and 4/i.test(cat2024Surd.explanation),
     `${cat2024Sphere ? cat2024Sphere.options.join(' | ') : 'sphere missing'}; ${cat2024Surd ? cat2024Surd.options.join(' | ') : 'surd missing'}`);
+  const cat2020QaExpected = [
+    ['01', '21'], ['02', '20'], ['03', '12'], ['04', '67'], ['05', '36'], ['06', '0'],
+    ['07', '90'], ['08', '6'], ['10', '5544'], ['11', '1'], ['12', '20000'], ['13', '9'],
+    ['14', '82'], ['15', '6'], ['16', '3'], ['17', '243'], ['18', '6π/25'], ['19', '12'],
+    ['20', '46'], ['21', 'log2 (1/3)'], ['22', '3√π(5 + 12/π)'], ['23', '66'],
+    ['24', '84'], ['25', '62'], ['26', '8'],
+  ];
+  const cat2020QaVoided = data.bank['cat-pyq-2020-qa-09'];
+  check('CAT 2020 QA source crosswalk preserves all 25 keyed values and leaves the OCR-ambiguous item void',
+    cat2020QaExpected.every(([n, expected]) => {
+      const q = data.bank[`cat-pyq-2020-qa-${n}`];
+      return !!q && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected);
+    }) && !!cat2020QaVoided && cat2020QaVoided.void === true,
+    `${cat2020QaExpected.map(([n, expected]) => `${n}=${expected}`).join(', ')}; Q09 void=${Boolean(cat2020QaVoided && cat2020QaVoided.void)}`);
   const cat2021QaExpected = [
     ['01', '-5 < x < -2 or 3 < x < 9'], ['02', '19'], ['03', '127'], ['04', '99'],
     ['05', '13'], ['06', '2 √6'], ['07', '18'], ['08', '17'], ['09', '1000'],
@@ -413,6 +427,13 @@ const overlayButton = (re) => {
     !!cat2020Qa10 && cat2020Qa10.options.join('|') === '5544|4466|4864|5050' && cat2020Qa10.answer === 0 &&
       !!cat2020DilrQ1 && cat2020DilrQ1.options.join('|') === '3.4|3.6|3.8|3.2' && cat2020DilrQ1.answer === 1,
     `${cat2020Qa10 ? cat2020Qa10.options.join('|') : 'QA Q10 missing'}; ${cat2020DilrQ1 ? cat2020DilrQ1.options.join('|') : 'DILR Q1 missing'}`);
+  const cat2020Varc13 = data.bank['cat-pyq-2020-varc-13'];
+  check('CAT 2020 VARC Tang textile question remains unscored while Careers360 and Apti4all keys conflict',
+    !!cat2020Varc13 && cat2020Varc13.void === true &&
+      cat2020Varc13.options[0] === 'Cutting one-eighth of the fabric from a new bolt to pay the amount.' &&
+      /Careers360 export keys option A/.test(cat2020Varc13.explanation) &&
+      /Apti4all labels its answer D/.test(cat2020Varc13.explanation),
+    cat2020Varc13 ? `${cat2020Varc13.void ? 'void' : 'scored'} · ${cat2020Varc13.explanation}` : 'question missing');
   const cat2020Varc26 = data.bank['cat-pyq-2020-varc-26'];
   check('CAT 2020 VARC Q26 treats five odd-one-out sentences as typed answer data',
     !!cat2020Varc26 && cat2020Varc26.qtype === 'sa' && cat2020Varc26.answerText === '3' &&
