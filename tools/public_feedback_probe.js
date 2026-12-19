@@ -13,13 +13,13 @@ assert(page.window.document.querySelector('#public-feedback-form [name="consent"
 assert(page.window.document.querySelector('#feedback-list[aria-live="polite"]'), 'public wall is announced accessibly');
 page.window.close();
 
-const dom = new JSDOM(`<!doctype html><body>
+const dom = new JSDOM(`<!doctype html><body><section id="feedback">
   <form id="public-feedback-form">
     <input name="display_name"><textarea name="message" required minlength="8"></textarea>
     <input type="checkbox" name="consent" required><input name="website">
     <button type="submit">Post</button>
   </form><p id="feedback-status"></p><span id="feedback-count"></span><div id="feedback-list"></div>
-</body>`, { url: 'https://orbit.test/', runScripts: 'outside-only' });
+</section></body>`, { url: 'https://orbit.test/', runScripts: 'outside-only' });
 const w = dom.window, d = w.document;
 w.ORBIT_CONFIG = { supabaseUrl: 'https://demo.supabase.co', supabaseKey: 'a'.repeat(40) };
 const calls = [];
@@ -33,6 +33,11 @@ w.fetch = async (url, options = {}) => {
   } }) };
 };
 w.HTMLFormElement.prototype.reportValidity = () => true;
+w.IntersectionObserver = class {
+  constructor(callback) { this.callback = callback; }
+  observe(target) { queueMicrotask(() => this.callback([{ target, isIntersecting: true }])); }
+  disconnect() {}
+};
 w.eval(source);
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 (async () => {

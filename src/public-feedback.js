@@ -46,7 +46,10 @@
     count.textContent = items.length === 50 ? 'Latest 50 notes' : `${items.length} ${items.length === 1 ? 'note' : 'notes'}`;
   }
 
+  let loaded = false;
   async function load() {
+    if (loaded) return;
+    loaded = true;
     if (!ready) {
       empty('Public feedback is not available yet. Please check back soon.');
       count.textContent = 'Unavailable';
@@ -107,5 +110,24 @@
     }
   });
 
-  load();
+  const section = document.getElementById('feedback');
+  if ('IntersectionObserver' in window && section) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        load();
+      }
+    }, { rootMargin: '180px 0px' });
+    observer.observe(section);
+  } else if (section) {
+    // Older browsers fetch only as the reader approaches the wall.
+    const onScroll = () => {
+      if (section.getBoundingClientRect().top < window.innerHeight + 180) {
+        window.removeEventListener('scroll', onScroll);
+        load();
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  form.addEventListener('focusin', () => load());
 })();
