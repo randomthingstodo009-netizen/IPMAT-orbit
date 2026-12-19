@@ -343,7 +343,7 @@ const overlayButton = (re) => {
     ['15', '√13'], ['16', '35'], ['17', '11 : 3'], ['18', '6119'], ['19', '7'],
     ['20', '70'], ['21', '190'], ['22', '2'],
   ];
-  check('all 22 CAT 2021 QA keys agree with independent derivations and the content-matched secondary key',
+  check('all 22 CAT 2021 QA keys match the content-matched secondary answer crosswalk',
     cat2021QaExpected.every(([n, expected]) => {
       const q = data.bank[`cat-pyq-2021-qa-${n}`];
       return !!q && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected);
