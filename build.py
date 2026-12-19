@@ -318,6 +318,8 @@ def build():
         '/*__AUTH__*/': 'src/auth.js',
         '/*__MOCK_DATA__*/': 'src/mock-data.js',
         '/*__CAT_PYQ_DATA__*/': 'src/cat-pyq-data.js',
+        '/*__CAT_PYQ_PARTIAL_DATA__*/': 'src/cat-pyq-partial-2018.js',
+        '/*__CAT_PYQ_2019_PARTIAL_DATA__*/': 'src/cat-pyq-partial-2019.js',
         '/*__ALGEBRA_LINEAR_CHALLENGE__*/': 'src/algebra-linear-challenge.js',
         '/*__VARC_SECTIONAL__*/': 'src/varc-sectionals.js',
         '/*__VARC_SECTIONAL_LATEST__*/': 'src/varc-sectionals-latest.js',

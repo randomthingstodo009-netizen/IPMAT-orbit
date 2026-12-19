@@ -116,8 +116,35 @@ const overlayButton = (re) => {
   const catPyqs = data.papers.filter((p) => p.patternKey === 'cat' && /previous year/i.test(p.exam || ''));
   const catOriginals = data.papers.filter((p) => p.patternKey === 'cat' && !/previous year/i.test(p.exam || ''));
   check('all selected CAT PYQs are marked as real previous-year papers',
-    catPyqs.length === 7 && [1, 2, 3].every((slot) => catPyqs.some((p) => p.title.includes('2025 Slot ' + slot))),
+    catPyqs.length === 11 && [1, 2, 3].every((slot) => catPyqs.some((p) => p.title.includes('2025 Slot ' + slot))),
     catPyqs.map((p) => p.title).join(' | '));
+  const cat2018Partial = data.papers.find((p) => p.id === 'cat-pyq-2018-slot-1-qa-tita-extract');
+  const cat2018PartialIds = cat2018Partial ? cat2018Partial.sections[0].questionIds : [];
+  check('CAT 2018 partial is an explicitly labelled 12-question source extract, not a full-paper claim',
+    !!cat2018Partial && cat2018Partial.questionCount === 12 && /partial/i.test(cat2018Partial.title) &&
+      /not a full/i.test(cat2018Partial.subtitle) &&
+      /not the complete/i.test(cat2018Partial.notes.join(' ')) && cat2018PartialIds.length === 12,
+    cat2018Partial ? `${cat2018Partial.questionCount} questions` : 'partial paper missing');
+  check('CAT 2018 TITA extract carries source keys and keeps no reconstructed MCQs',
+    cat2018PartialIds.every((id) => data.bank[id] && data.bank[id].qtype === 'sa' && data.bank[id].answerText && !data.bank[id].void) &&
+      data.sources.some((source) => source.id === 'cat-2018-slot-1-qa-apti4all'),
+    `${cat2018PartialIds.length} keyed items`);
+  const cat2018Slot2Partial = data.papers.find((p) => p.id === 'cat-pyq-2018-slot-2-qa-tita-extract');
+  check('CAT 2018 Slot 2 has an 11-question partial extract with source provenance and no fake full-paper claim',
+    !!cat2018Slot2Partial && cat2018Slot2Partial.questionCount === 11 && /partial/i.test(cat2018Slot2Partial.title) &&
+      /not a full/i.test(cat2018Slot2Partial.subtitle) &&
+      cat2018Slot2Partial.sections[0].questionIds.every((id) => data.bank[id] && data.bank[id].qtype === 'sa' && data.bank[id].answerText) &&
+      data.sources.some((source) => source.id === 'cat-2018-slot-2-qa-apti4all'),
+    cat2018Slot2Partial ? `${cat2018Slot2Partial.questionCount} sourced questions` : 'partial paper missing');
+  const cat2019Partial = [1, 2].map((slot) => data.papers.find((p) => p.id === `cat-pyq-2019-slot-${slot}-qa-tita-extract`));
+  const cat2019Counts = [11, 11];
+  check('CAT 2019 Slots 1 and 2 are separately labelled partial QA TITA extracts with sourced, keyed items',
+    cat2019Partial.every((paper, i) => paper && paper.questionCount === cat2019Counts[i] && /partial/i.test(paper.title) &&
+      /not a full/i.test(paper.subtitle) && /not the complete/i.test(paper.notes.join(' ')) &&
+      paper.sections[0].questionIds.length === cat2019Counts[i] &&
+      paper.sections[0].questionIds.every((id) => data.bank[id] && data.bank[id].qtype === 'sa' && data.bank[id].answerText)) &&
+      [1, 2].every((slot) => data.sources.some((source) => source.id === `cat-2019-slot-${slot}-qa-apti4all`)),
+    cat2019Partial.map((paper) => paper ? `${paper.title}: ${paper.questionCount}` : 'missing').join(' | '));
   check('CAT 2025 source-only questions are explicitly unscored',
     catPyqs.filter((p) => p.title.includes('2025')).every((p) =>
       p.sections.every((sec) => sec.questionIds.every((id) => data.bank[id].void))),
@@ -663,30 +690,19 @@ const overlayButton = (re) => {
   await wait(30);
   click(buttonByText(body(), /^Previous Year Papers/));
   await wait(30);
-  const catSourceLinks = [...body().querySelectorAll('#cat-source-papers-heading ~ .mx-menu a.mx-source-link')];
-  check('CAT source references cover 2018–2026 while disclosing publisher and login limitations',
-    catSourceLinks.length === 9 &&
-      catSourceLinks.some((a) => a.textContent.includes('CAT 2018 · Question paper & answer key') && a.href.includes('careers360.com')) &&
-      catSourceLinks.some((a) => a.textContent.includes('CAT 2019 · Question papers & answer key') && a.href.includes('careers360.com')) &&
-      catSourceLinks.some((a) => a.textContent.includes('CAT 2026 · Official CAT website') && a.href === 'https://iimcat.ac.in/') &&
-      catSourceLinks.some((a) => a.textContent.includes('No public complete paper verified')) &&
-      [1, 2, 3].every((slot) =>
-        catSourceLinks.some((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Question paper PDF`)) &&
-        catSourceLinks.some((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Solutions page`))) &&
-      catSourceLinks.every((a) => a.rel.includes('noopener')) &&
-      [1, 2, 3].every((slot) =>
-        catSourceLinks.find((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Question paper PDF`)).href.includes('collegedunia.com') &&
-        catSourceLinks.find((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Question paper PDF`)).target === '' &&
-        catSourceLinks.find((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Solutions page`)).target === '_blank'),
-    `${catSourceLinks.length} CAT source links`);
-  click(catSourceLinks.find((a) => a.textContent.includes('CAT 2022 Slot 1 · Question paper PDF')));
-  await wait(30);
-  const embeddedCatPdf = body().querySelector('iframe.mx-source-pdf');
-  check('CAT 2022 question paper opens in the Orbit source reader',
-    !!embeddedCatPdf && embeddedCatPdf.src.includes('Slot-1-Official-Question-Paper-PDF.pdf'),
-    embeddedCatPdf ? embeddedCatPdf.src : 'embedded PDF missing');
-  click(buttonByText(body(), /^‹ CAT source papers/));
-  await wait(30);
+  const catUnavailableRows = [...body().querySelectorAll('#cat-source-papers-heading ~ .mx-menu .mx-source-unavailable')];
+  check('CAT gaps are disclosed as unavailable, not represented by external links or fake mocks',
+    catUnavailableRows.length === 8 &&
+      catUnavailableRows.some((row) => row.textContent.includes('CAT 2018 Slot 1') && row.textContent.includes('12-question QA TITA extract')) &&
+      catUnavailableRows.some((row) => row.textContent.includes('CAT 2018 Slot 2') && row.textContent.includes('11-question QA TITA extract')) &&
+      catUnavailableRows.some((row) => row.textContent.includes('CAT 2019 Slot 1') && row.textContent.includes('11-question QA TITA extract')) &&
+      catUnavailableRows.some((row) => row.textContent.includes('CAT 2019 Slot 2') && row.textContent.includes('11-question QA TITA extract')) &&
+      [1, 2, 3].every((slot) => catUnavailableRows.some((row) => row.textContent.includes(`CAT 2022 Slot ${slot}`) && row.textContent.includes('not yet transcribed'))) &&
+      catUnavailableRows.some((row) => row.textContent.includes('CAT 2026') && row.textContent.includes('No public complete paper')) &&
+      !body().querySelector('#cat-source-papers-heading ~ .mx-menu a'),
+    `${catUnavailableRows.length} unavailable paper rows`);
+  check('CAT missing-paper notice rejects invented questions and keys',
+    /will not invent missing questions or answer keys/i.test(text(body())));
   click(buttonByText(body(), /Full Length Papers/));
   await wait(40);
   const catGroup = body().querySelector('#prev-group-cat');
@@ -695,6 +711,21 @@ const overlayButton = (re) => {
   check('all imported CAT PYQ cards are in that group',
     !!catCards && [...catCards.querySelectorAll('.mx-card h3')].length === catPyqs.length,
     catCards ? text(catCards) : 'cards missing');
+  const cat2018PartialCard = catCards && [...catCards.querySelectorAll('.mx-card')]
+    .find((card) => /CAT 2018 Slot 1 QA — TITA extract/.test(text(card)));
+  check('CAT 2018 Slot 1 sourced extract appears as an explicitly partial interactive paper',
+    !!cat2018PartialCard && /12 questions/.test(text(cat2018PartialCard)) && /partial/i.test(text(cat2018PartialCard)),
+    cat2018PartialCard ? text(cat2018PartialCard).slice(0, 220) : 'CAT 2018 partial card missing');
+  const cat2018Slot2PartialCard = catCards && [...catCards.querySelectorAll('.mx-card')]
+    .find((card) => /CAT 2018 Slot 2 QA — TITA extract/.test(text(card)));
+  check('CAT 2018 Slot 2 sourced extract also appears as an explicitly partial paper',
+    !!cat2018Slot2PartialCard && /11 questions/.test(text(cat2018Slot2PartialCard)) && /partial/i.test(text(cat2018Slot2PartialCard)),
+    cat2018Slot2PartialCard ? text(cat2018Slot2PartialCard).slice(0, 220) : 'CAT 2018 Slot 2 partial card missing');
+  const cat2019PartialCards = [1, 2].map((slot) => catCards && [...catCards.querySelectorAll('.mx-card')]
+    .find((card) => new RegExp(`CAT 2019 Slot ${slot} QA — TITA extract`).test(text(card))));
+  check('CAT 2019 Slot 1 and Slot 2 extracts appear as distinct partial interactive papers',
+    cat2019PartialCards.every((card, i) => card && new RegExp(`${cat2019Counts[i]} questions`).test(text(card)) && /partial/i.test(text(card))),
+    cat2019PartialCards.map((card) => card ? text(card).slice(0, 120) : 'partial card missing').join(' | '));
   check('CAT original-practice cards are not mixed into the PYQ group',
     !!catCards && !/CAT pattern mock/i.test(text(catCards)), text(catCards));
 
