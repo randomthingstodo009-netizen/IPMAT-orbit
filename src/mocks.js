@@ -233,6 +233,8 @@ window.initOrbitMocks = function (deps) {
   // title is prose that can be reworded, and a shelf that sorted on it would
   // quietly drop a paper into the wrong group the day somebody renames one.
   const PREVIOUS_EXAMS = [
+    { key: 'cat', name: 'CAT',
+      note: 'actual CAT previous-year papers, separate from original CAT-pattern practice' },
     { key: 'indore', name: 'IIM Indore',
       note: 'the paper IPMAT Indore set that year' },
     { key: 'rohtak', name: 'IIM Rohtak',
@@ -683,10 +685,10 @@ window.initOrbitMocks = function (deps) {
   // that is how four real JIPMAT papers stayed unread behind this menu.
   const PREVIOUS_ROWS = [
     { key: 'prev-full', title: 'Full Length Papers',
-      note: 'Every past paper, sat whole — IIM Indore, IIM Rohtak and JIPMAT, ' +
+      note: 'Actual past papers, sat whole — CAT, IIM Indore, IIM Rohtak and JIPMAT, ' +
         'each under its own heading' },
     { key: 'prev-topic', title: 'Topic Wise',
-      note: 'Past questions grouped by topic, IIM Indore, IIM Rohtak and JIPMAT kept apart' },
+      note: 'Past questions grouped by topic, with each exam kept separate' },
   ];
 
   function mockLanding() {
@@ -713,7 +715,7 @@ window.initOrbitMocks = function (deps) {
 
   function previousLanding() {
     setHeader('MOCK / PREVIOUS YEAR', 'Previous Year',
-      'The real papers, each with its own sections, timings and marking.');
+      'Actual past papers, each with its own sections, timings and marking — kept separate from pattern practice.');
     dialog.classList.remove('exam-mode', 'is-wide');
     body.replaceChildren();
     const back = btn('‹ Mock', 'mx-link', () => mockLanding());
@@ -3239,7 +3241,7 @@ window.initOrbitMocks = function (deps) {
       if (item.q.qtype === 'mcq') {
         const optWrap = h('div', 'mx-rev-options');
         item.q.options.forEach((opt, oi) => {
-          const isCorrectOpt = oi === item.q.answer;
+          const isCorrectOpt = !item.q.void && oi === item.q.answer;
           const isUserChoice = result.answers[item.id] === oi;
           let optCls = 'mx-rev-option';
           if (isCorrectOpt) optCls += ' correct';
@@ -3258,8 +3260,10 @@ window.initOrbitMocks = function (deps) {
         // Result banner
         const banner = h('div', 'mx-rev-banner ' + (isOk ? 'correct' : answered ? 'wrong' : 'skipped'));
         const userChoiceLetter = answered ? String.fromCharCode(65 + result.answers[item.id]) : '—';
-        const correctChoiceLetter = String.fromCharCode(65 + item.q.answer);
-        if (isOk) {
+        const correctChoiceLetter = Number.isInteger(item.q.answer) ? String.fromCharCode(65 + item.q.answer) : '';
+        if (item.q.void) {
+          banner.innerHTML = `<span>ⓘ</span> <strong>Answer key unavailable in the supplied source.</strong> This question was not scored.`;
+        } else if (isOk) {
           banner.innerHTML = `<span>✓</span> <strong>Your answer:</strong> ${userChoiceLetter} &nbsp;&nbsp; <strong>Correct:</strong> ${correctChoiceLetter} &nbsp;&nbsp; <span class="score-pill">+${pat.correct}</span>`;
         } else if (answered) {
           banner.innerHTML = `<span>✕</span> <strong>Your answer:</strong> ${userChoiceLetter} &nbsp;&nbsp; <strong>Correct:</strong> ${correctChoiceLetter} &nbsp;&nbsp; <span class="score-pill">−${neg}</span>`;
@@ -3271,8 +3275,10 @@ window.initOrbitMocks = function (deps) {
         // SA
         const banner = h('div', 'mx-rev-banner ' + (isOk ? 'correct' : answered ? 'wrong' : 'skipped'));
         const userTyped = escapeHtml(answered ? (result.typed[item.id] || '—') : '—');
-        const correctTyped = escapeHtml(item.q.answerText);
-        if (isOk) {
+        const correctTyped = escapeHtml(item.q.answerText || '');
+        if (item.q.void) {
+          banner.innerHTML = `<span>ⓘ</span> <strong>Answer key unavailable in the supplied source.</strong> This question was not scored.`;
+        } else if (isOk) {
           banner.innerHTML = `<span>✓</span> <strong>Your answer:</strong> ${userTyped} &nbsp;&nbsp; <strong>Correct:</strong> ${correctTyped} &nbsp;&nbsp; <span class="score-pill">+${pat.correct}</span>`;
         } else if (answered) {
           banner.innerHTML = `<span>✕</span> <strong>Your answer:</strong> ${userTyped} &nbsp;&nbsp; <strong>Correct:</strong> ${correctTyped} &nbsp;&nbsp; <span class="score-pill">0</span>`;

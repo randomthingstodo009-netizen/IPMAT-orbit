@@ -462,7 +462,7 @@ check(rohtakFull.length === 2, 'both Rohtak past papers are on the shelf',
 // One flat list of sixteen cards is why four real JIPMAT papers went unread.
 const heads = [...body.querySelectorAll('.mx-shelf-group .mx-topic-group')]
   .map(n => n.textContent.trim());
-check(heads.length === 3 && /JIPMAT/.test(heads[2]),
+check(heads.length === 4 && /CAT/.test(heads[0]) && /JIPMAT/.test(heads[3]),
   'the shelf is split into a sub-section per exam', heads.join(' | '));
 // A student who wants JIPMAT should not have to scroll past eight Indore
 // papers to reach it: the exam filter narrows the shelf to one exam.

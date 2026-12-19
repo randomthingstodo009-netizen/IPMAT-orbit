@@ -41,6 +41,7 @@ _site/
 
 # Downloaded reference material (Drive screenshots, past papers) never ships.
 google_drive/
+dropbox/
 
 # Never commit secrets. The real protection is that provider keys live in
 # Supabase's secret store and are read with Deno.env.get at runtime, so they are

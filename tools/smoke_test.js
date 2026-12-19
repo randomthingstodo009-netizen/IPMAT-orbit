@@ -96,6 +96,18 @@ const overlayButton = (re) => {
     for (const s of p.sections) for (const id of s.questionIds) if (!data.bank[id]) dangling++;
   }
   check('every referenced question resolves', dangling === 0, `${dangling} dangling`);
+  const catPyqs = data.papers.filter((p) => p.patternKey === 'cat' && /previous year/i.test(p.exam || ''));
+  const catOriginals = data.papers.filter((p) => p.patternKey === 'cat' && !/previous year/i.test(p.exam || ''));
+  check('all selected CAT PYQs are marked as real previous-year papers',
+    catPyqs.length === 7 && [1, 2, 3].every((slot) => catPyqs.some((p) => p.title.includes('2025 Slot ' + slot))),
+    catPyqs.map((p) => p.title).join(' | '));
+  check('CAT 2025 source-only questions are explicitly unscored',
+    catPyqs.filter((p) => p.title.includes('2025')).every((p) =>
+      p.sections.every((sec) => sec.questionIds.every((id) => data.bank[id].void))),
+    catPyqs.filter((p) => p.title.includes('2025')).map((p) => p.title).join(' | '));
+  check('original CAT-pattern mock remains separate from CAT PYQs',
+    catOriginals.length > 0 && catOriginals.every((p) => !/previous year/i.test(p.exam || '')),
+    catOriginals.map((p) => p.title).join(' | '));
 
   // ---- homepage -------------------------------------------------------- //
   check('hero renders', /A big goal/i.test(text(document.querySelector('#hero-heading'))));
@@ -459,6 +471,24 @@ const overlayButton = (re) => {
   const topicCount = Number((text(topicChip).match(/\((\d+)\)/) || [])[1]);
   check('a topic chip narrows the shelf to that topic', topicCards === topicCount && topicCards < allCards,
     topicCards + ' cards for ' + text(topicChip) + ', area had ' + allCards);
+
+  // ---- CAT previous-year catalogue ------------------------------------ //
+  document.querySelector('#mock-dialog').close();
+  await wait(10);
+  click(document.querySelector('#mock-option'));
+  await wait(30);
+  click(buttonByText(body(), /^Previous Year Papers/));
+  await wait(30);
+  click(buttonByText(body(), /Full Length Papers/));
+  await wait(40);
+  const catGroup = body().querySelector('#prev-group-cat');
+  const catCards = catGroup && catGroup.nextElementSibling;
+  check('CAT has its own Previous Year group', !!catGroup, catGroup ? text(catGroup) : 'group missing');
+  check('all imported CAT PYQ cards are in that group',
+    !!catCards && [...catCards.querySelectorAll('.mx-card h3')].length === catPyqs.length,
+    catCards ? text(catCards) : 'cards missing');
+  check('CAT original-practice cards are not mixed into the PYQ group',
+    !!catCards && !/CAT pattern mock/i.test(text(catCards)), text(catCards));
 
   // ---- report ---------------------------------------------------------- //
   const failed = results.filter((r) => !r.ok);
