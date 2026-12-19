@@ -195,7 +195,7 @@ add('dilr','Arrangements', 'How many complete orders satisfy all four rules?',
     'The valid orders are ABEDC, ADBEC, BEADC and BEDAC, giving four arrangements.',
     answer_text='4', passage=S1)
 
-S2 = """Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"""
+S2 = """Four branches reported sales (in ₹ lakh) in four half-years. The table shows each branch’s sales for 2024 H1, 2024 H2, 2025 H1 and 2025 H2."""
 FIG_S2 = [{
     'kind': 'data-table',
     'origin': 'original CAT-style practice data',
@@ -244,7 +244,7 @@ add('dilr','Arrangements', 'Which relation must hold in every valid order?',
     'R is before T by an explicit rule. The other listed relations are not required in every valid arrangement.',
     options=['P is immediately before R.','U is before P.','R is before T.','T is before Q.'], answer=2, passage=S3)
 
-S4 = """Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"""
+S4 = """Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."""
 FIG_S4 = [{
     'kind': 'data-table',
     'origin': 'original CAT-style practice data',

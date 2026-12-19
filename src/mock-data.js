@@ -139520,7 +139520,7 @@ window.ORBIT_MOCK_DATA = {
           }
         }
       ],
-      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The table shows each branch’s sales for 2024 H1, 2024 H2, 2025 H1 and 2025 H2."
     },
     "cat-mock01-dilr-07": {
       "id": "cat-mock01-dilr-07",
@@ -139588,7 +139588,7 @@ window.ORBIT_MOCK_DATA = {
           }
         }
       ],
-      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The table shows each branch’s sales for 2024 H1, 2024 H2, 2025 H1 and 2025 H2."
     },
     "cat-mock01-dilr-08": {
       "id": "cat-mock01-dilr-08",
@@ -139656,7 +139656,7 @@ window.ORBIT_MOCK_DATA = {
           }
         }
       ],
-      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The table shows each branch’s sales for 2024 H1, 2024 H2, 2025 H1 and 2025 H2."
     },
     "cat-mock01-dilr-09": {
       "id": "cat-mock01-dilr-09",
@@ -139718,7 +139718,7 @@ window.ORBIT_MOCK_DATA = {
           }
         }
       ],
-      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The table shows each branch’s sales for 2024 H1, 2024 H2, 2025 H1 and 2025 H2."
     },
     "cat-mock01-dilr-10": {
       "id": "cat-mock01-dilr-10",
@@ -139786,7 +139786,7 @@ window.ORBIT_MOCK_DATA = {
           }
         }
       ],
-      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The columns are 2024 H1, 2024 H2, 2025 H1 and 2025 H2.\n\nBranch | 2024 H1 | 2024 H2 | 2025 H1 | 2025 H2\nA | 30 | 36 | 36 | 42\nB | 30 | 36 | 45 | 45\nC | 36 | 30 | 42 | 48\nD | 30 | 24 | 27 | 36"
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The table shows each branch’s sales for 2024 H1, 2024 H2, 2025 H1 and 2025 H2."
     },
     "cat-mock01-dilr-11": {
       "id": "cat-mock01-dilr-11",
@@ -139955,7 +139955,7 @@ window.ORBIT_MOCK_DATA = {
           }
         }
       ],
-      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
     },
     "cat-mock01-dilr-18": {
       "id": "cat-mock01-dilr-18",
@@ -140010,7 +140010,7 @@ window.ORBIT_MOCK_DATA = {
           }
         }
       ],
-      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
     },
     "cat-mock01-dilr-19": {
       "id": "cat-mock01-dilr-19",
@@ -140071,7 +140071,7 @@ window.ORBIT_MOCK_DATA = {
           }
         }
       ],
-      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
     },
     "cat-mock01-dilr-20": {
       "id": "cat-mock01-dilr-20",
@@ -140132,7 +140132,7 @@ window.ORBIT_MOCK_DATA = {
           }
         }
       ],
-      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
     },
     "cat-mock01-dilr-21": {
       "id": "cat-mock01-dilr-21",
@@ -140193,7 +140193,7 @@ window.ORBIT_MOCK_DATA = {
           }
         }
       ],
-      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
     },
     "cat-mock01-dilr-22": {
       "id": "cat-mock01-dilr-22",
@@ -140254,7 +140254,7 @@ window.ORBIT_MOCK_DATA = {
           }
         }
       ],
-      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0.\n\nA–B: 2–1\nA–C: 1–1\nA–D: 0–1\nB–C: 3–0\nB–D: 2–2\nC–D: 1–0"
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
     },
     "cat-mock01-qa-01": {
       "id": "cat-mock01-qa-01",
