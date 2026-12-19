@@ -29,8 +29,30 @@ SECTION_LABELS = {
 }
 EXPLANATION = "Answer key transcribed from the supplied CAT PYQ source. A worked solution was not included in that export."
 
+# The supplied CAT 2020 export omits this inline key even though it preserves
+# the full question, passage and options. The answer is independently confirmed
+# by Arun Sharma Academy and 2IIM, and follows directly from the set constraints.
+# Keep the source-text guard so a future parser/source change cannot misapply it.
+VERIFIED_KEY_OVERRIDES = {
+    "cat-pyq-2020-dilr-18": {
+        "prompt_contains": "Who among the following is DEFINITELY an expert in mridangam",
+        "options": ["B", "J", "G", "E"],
+        "answer": 1,
+        "explanation": (
+            "I is not an expert in tabla or mridangam, and everyone is an expert "
+            "in at least one instrument, so I must be ghatam-only. Since exactly "
+            "one of H and I is an expert in ghatam, H is not; H is also not an "
+            "expert in mridangam, so H must be tabla-only. The five stated "
+            "exclusive regions contain 3 + 3 + 1 + 2 + 1 = 10 musicians, "
+            "accounting for everyone and leaving no additional overlap region. "
+            "J is not in tabla, and I is already the sole ghatam-only musician, "
+            "so J must be mridangam-only. The answer is J (option B)."
+        ),
+    },
+}
 
-def clean_lines(value: str) -> list[str]:
+
+def clean_lines(value: str, *, keep_standalone_numbers: bool = False) -> list[str]:
     value = value.replace("\f", "\n").replace("\u200b", "").replace("\u200b", "")
     value = value.replace("CAREERS360", "\n")
     out = []
@@ -38,7 +60,7 @@ def clean_lines(value: str) -> list[str]:
         line = raw.strip()
         if not line or line.startswith("http://") or line.startswith("https://"):
             continue
-        if re.fullmatch(r"\d{1,3}", line):
+        if not keep_standalone_numbers and re.fullmatch(r"\d{1,3}", line):
             continue
         if re.match(r"CAT 20\d\d (?:QUESTION PAPER|Question Paper)", line, re.I):
             continue
@@ -48,8 +70,15 @@ def clean_lines(value: str) -> list[str]:
     return out
 
 
-def clean_text(value: str) -> str:
-    lines = clean_lines(value)
+def clean_text(value: str, *, keep_standalone_numbers: bool = False) -> str:
+    # Publisher UI text is occasionally concatenated to stems by the source
+    # extraction. It is not part of the exam question.
+    value = re.split(
+        r"(?i)(?:See Explanation|Download Now:|For the detailed question paper with solutions|"
+        r"CAT 2025 Slot \d+ Question Paper with Solutions PDF)",
+        value, maxsplit=1,
+    )[0]
+    lines = clean_lines(value, keep_standalone_numbers=keep_standalone_numbers)
     # Preserve line breaks between paragraphs and table rows; join hard-wrapped
     # prose lines within a paragraph for a readable question stem.
     paragraphs: list[str] = []
@@ -66,6 +95,26 @@ def clean_text(value: str) -> str:
     text = "\n\n".join(paragraphs)
     text = re.sub(r"[ \t]+", " ", text)
     return text.strip()
+
+
+def clean_option(value: str) -> str:
+    """Clean one labelled choice without discarding numeric answers.
+
+    Some PDF exports put a fraction's numerator and denominator on separate
+    lines. Preserve that meaning as `n/d` rather than either dropping digits or
+    flattening the fraction into an ambiguous pair of numbers.
+    """
+    normalized = value.replace("\u200b", "").replace("−", "-").replace("–", "-")
+    lines = [line.strip() for line in normalized.splitlines() if line.strip()]
+    if len(lines) == 2 and lines[0] in ("-", "+") and re.fullmatch(r"\d+(?:\.\d+)?", lines[1]):
+        return f"{lines[0]}{lines[1]}"
+    if len(lines) == 2 and all(re.fullmatch(r"\d+(?:\.\d+)?", line) for line in lines):
+        return f"{lines[0]}/{lines[1]}"
+    if len(lines) == 3 and lines[0] in ("-", "+") and all(
+        re.fullmatch(r"\d+(?:\.\d+)?", line) for line in lines[1:]
+    ):
+        return f"{lines[0]}{lines[1]}/{lines[2]}"
+    return clean_text(value, keep_standalone_numbers=True)
 
 
 def locate_sections(year: int, text: str) -> list[tuple[str, str, str]]:
@@ -180,7 +229,7 @@ def split_q_blocks(year: int, section_text: str, answer_at_end: bool) -> list[di
     return blocks
 
 
-OPTION_RE = re.compile(r"(?im)^\s*([A-D])\s*[.)]\s*")
+OPTION_RE = re.compile(r"(?im)^\s*([A-E])\s*[.)]\s*")
 ANSWER_RE = re.compile(r"(?i)Correct\s+Answer\s*(?:[-:]\s*)?(.*)")
 
 
@@ -201,28 +250,63 @@ def parse_inline_key(raw: str) -> str | None:
     return " ".join(parts).strip() or None
 
 
-def find_options_and_prompt(raw: str) -> tuple[str, list[str]]:
+def find_options_and_prompt(raw: str, *, five_label_stem: bool = False) -> tuple[str, list[str]]:
     # The answer key is not part of the question stem.
     raw = ANSWER_RE.split(raw, maxsplit=1)[0]
     starts = list(OPTION_RE.finditer(raw))
     if len(starts) < 2:
         return clean_text(raw), []
-    # Remove the section/page footer and any next-question context that occurs
-    # after the last answer choice. The option list itself is retained intact.
     labels = [m.group(1).upper() for m in starts]
-    if labels[:4] != ["A", "B", "C", "D"]:
-        # Ignore numbered prose and partial option-like text rather than
-        # assigning an unreliable answer index.
-        return clean_text(raw), []
-    prompt = clean_text(raw[:starts[0].start()])
+    # CAT 2023 VARC Q5 is transcribed with the stem itself prefixed "A." and
+    # the four actual choices labelled B-E. Treat the first label as part of
+    # the stem and the next four as the answer choices.
+    five_label_question = five_label_stem and labels[:5] == ["A", "B", "C", "D", "E"]
+    if five_label_question:
+        prompt = clean_text(raw[:starts[1].start()])
+        prompt = re.sub(r"(?is)^\s*Q\s*[.>]\s*\d+\s*[).:-]\s*", "", prompt).strip()
+        prompt = re.sub(r"(?is)^A\s*[.)]\s*", "", prompt).strip()
+        option_starts = starts[1:5]
+    elif (labels[:5] == ["A", "B", "C", "D", "E"] and
+          re.search(r"(?i)(?:jumbled|odd one out|properly sequenced|sequence of the sentences)",
+                    clean_text(raw[:starts[0].start()]))):
+        # Five labelled sentences in a para-jumble/odd-one-out stem are the
+        # question data, not four MCQ choices with the fifth sentence appended.
+        prompt = clean_text(raw[:starts[0].start()])
+        option_starts = starts[:5]
+    else:
+        if labels[:4] != ["A", "B", "C", "D"]:
+            # Ignore numbered prose and partial option-like text rather than
+            # assigning an unreliable answer index.
+            return clean_text(raw), []
+        prompt = clean_text(raw[:starts[0].start()])
+        option_starts = starts[:4]
+
+    next_context = re.compile(
+        r"(?is)(?:Comprehension:\s*(?:The passage below|The passage given below)|"
+        r"The passage below is accompanied by|The passage given below is followed by|"
+        r"DIRECTIONS for questions?\s+\d+|The schematic diagram below|"
+        r"A visa processing office(?:\s*\([^)]*\))?\s+accepts|"
+        r"The following information is also known|"
+        r"The following additional facts are known|"
+        r"The game of QUIET is played|"
+        r"The chart below provides complete information|"
+        r"Two students, Amiya and Ramya|"
+        r"Five restaurants, coded|"
+        r"(?:^|\s)2\.\s*Row-1 has two occupied houses|"
+        r"(?:^|\s)[1-9]\.\s*(?:Team \d+|Half of the countries|In Round \d+|"
+        r"Each (?:team|country|column)|Every team|Nepal is|The number of|"
+        r"Both houses|All houses|There is only one))"
+    )
     options = []
-    for i, m in enumerate(starts[:4]):
-        end = starts[i + 1].start() if i + 1 < 4 else len(raw)
-        value = clean_text(raw[m.end():end])
-        # A next passage sometimes follows the last answer in the same extracted
-        # question block. Trim it rather than folding it into option D.
-        value = re.split(r"(?im)(?:^|\n\n)(?:The passage below|The passage given below|Comprehension:|DIRECTIONS for questions|A journal plans|A visa processing office|The following information is also known)", value)[0].strip()
-        options.append(value)
+    for i, marker in enumerate(option_starts):
+        end = option_starts[i + 1].start() if i + 1 < len(option_starts) else len(raw)
+        value = clean_option(raw[marker.end():end])
+        # A following passage or caselet can be concatenated onto the final
+        # option by PDF text extraction. Stop at the next recognizable set cue.
+        cue = next_context.search(value)
+        if cue:
+            value = value[:cue.start()]
+        options.append(value.strip())
     return prompt, options
 
 
@@ -231,9 +315,17 @@ def key_to_answer(key: str | None, options: list[str]) -> tuple[str, int | None,
     if key is None:
         return ("sa", None, None, True)
     key = key.strip().strip(" .")
+    complete_options = len(options) == 4 and all(str(option).strip() for option in options)
     letter = re.match(r"^\(?([A-Da-d])\)?(?:\s*[).:-].*|\s+.*)?$", key)
-    if letter and options:
-        return ("mcq", ord(letter.group(1).upper()) - 65, None, False)
+    if letter:
+        if complete_options:
+            return ("mcq", ord(letter.group(1).upper()) - 65, None, False)
+        # A letter key cannot be applied when OCR has dropped one or more
+        # choices; treating four empty strings as options silently created
+        # scored questions with blank answer buttons.
+        return ("mcq", None, None, True)
+    if options and not complete_options:
+        return ("mcq", None, None, True)
     if options:
         # The inline-key exports often repeat the answer wording after its
         # letter ("(B) wording"), while the table-key exports may contain only
@@ -320,16 +412,27 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
             active_passage = ""
             remaining = 0
 
-        prompt, options = find_options_and_prompt(raw_question)
+        prompt, options = find_options_and_prompt(
+            raw_question,
+            five_label_stem=(year == 2023 and key == "varc" and block["number"] == 5),
+        )
         prompt = re.sub(r"(?is)^Q\s*[.>]\s*\d+\s*[).:-]\s*", "", prompt).strip()
         prompt = re.sub(r"(?is)^Question\s+\d+\s*[-–:]\s*", "", prompt).strip()
         answer_key = inline_key if inline_source else (key_map or {}).get(key, {}).get(block["number"])
-        # Para-jumbles use four labelled sentences as the question data, not
-        # four selectable alternatives. Rejoin them into the stem and score the
-        # ordered sequence as a typed answer.
-        para_jumble = bool(re.search(r"(?i)(?:sentences? .*properly sequenced|sentences? .*sequenced|sequence of the sentences|sequence of number)", prompt))
+        # Para-jumbles and odd-one-out items use labelled sentences as the
+        # question data, not selectable MCQ alternatives.
+        para_jumble = bool(re.search(
+            r"(?i)(?:sentences? .*properly sequenced|sentences? .*sequenced|"
+            r"sequence of the sentences|sequence of number|odd one out|"
+            r"key in the number of the sentence)", prompt
+        ))
         if para_jumble and options:
-            prompt += "\n\n" + "\n".join(f"{label}. {text}" for label, text in zip("ABCD", options))
+            labels = "ABCDE" if len(options) == 5 else "ABCD"
+            prompt += "\n\n" + "\n".join(
+                f"{label}. {text}" for label, text in zip(labels, options)
+            )
+            if inline_source and answer_key and re.fullmatch(r"\(?[A-Ea-e]\)?", answer_key.strip()):
+                answer_key = str(ord(answer_key.strip().strip("()").upper()) - ord("A") + 1)
             options = []
         # A few 2023 quantitative answer choices lost their letter labels in
         # the text extraction, but the four choices remain unambiguous.
@@ -352,9 +455,28 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
             remaining -= 1
         if not prompt:
             prompt = clean_text(raw_question)
-        answer_key = inline_key if inline_source else (key_map or {}).get(key, {}).get(block["number"])
         qtype, answer, answer_text, void = key_to_answer(answer_key, options)
         qid = f"cat-pyq-{year}-{key}-{block['number']:02d}"
+        # In the source transcript for CAT 2023 VARC Q5, "A." labels the stem
+        # and the answer choices run B-E. The answer table's B therefore maps
+        # to the first displayed choice, not zero-based option index 1.
+        if year == 2023 and key == "varc" and block["number"] == 5:
+            if ("examples of the Inuit and Aboriginal Australians" not in prompt or
+                    answer_key != "B" or len(options) != 4):
+                raise ValueError(f"{qid}: source no longer matches the verified B-E option layout")
+            answer = 0
+            void = False
+        extraction_warning = bool(
+            re.search(r"(?i)(?:See Explanation|Download Now|CAT 20\d\d.*Question Paper)", prompt)
+            or any(re.search(r"(?i)(?:See Explanation|Download Now|DIRECTIONS for questions?|"
+                             r"A visa processing office|The following information is also known)", option)
+                   for option in options)
+            or any(len(option) > 500 for option in options)
+        )
+        if extraction_warning:
+            void = True
+            answer = None
+            answer_text = None
         item = {
             "id": qid, "section": key.upper(), "topic": f"CAT {year} {label}",
             "difficulty": "CAT previous-year question",
@@ -363,7 +485,7 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
         }
         if passage:
             item["passage"] = passage
-        if options:
+        if len(options) == 4 and all(option.strip() for option in options):
             item["options"] = options
         if answer is not None:
             item["answer"] = answer
@@ -372,6 +494,14 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
         if void:
             item["void"] = True
             item["explanation"] = "The supplied export does not provide a reliable answer for this question, so it is shown but not scored."
+        override = VERIFIED_KEY_OVERRIDES.get(qid)
+        if override:
+            if override["prompt_contains"] not in prompt or options != override["options"]:
+                raise ValueError(f"{qid}: question/options no longer match the verified-key override")
+            item["qtype"] = "mcq"
+            item["answer"] = override["answer"]
+            item["explanation"] = override["explanation"]
+            item.pop("void", None)
         out.append(item)
         previous_raw = raw
     return out
@@ -411,18 +541,45 @@ def numeric_options(raw: str) -> tuple[str, list[str]]:
             groups.append(group)
     if not groups:
         return clean_text(raw), []
-    group = groups[-1]
+    # When a source block accidentally spans a later question, the first
+    # complete 1-4 run belongs to the current item; later runs are usually the
+    # next question's choices.
+    group = groups[0]
     options = []
     for i, match in enumerate(group):
         start = match.end()
         end = group[i + 1].start() if i < 3 else len(raw)
-        options.append(clean_text(raw[start:end]))
-    return clean_text(raw[:group[0].start()]), options
+        option = raw[start:end]
+        if i == 3:
+            cue = re.search(
+                r"(?is)(?:DIRECTIONS|See Explanation|"
+                r"CAT 2025(?: Slot \d+)? Question Paper|From the table in explanation|CAREERS360)", option
+            )
+            if cue:
+                option = option[:cue.start()]
+            # Column-layout OCR can leave a following formula/table attached
+            # after a complete numeric choice (e.g. `54000 Monthly Cost Price`).
+            first_value = re.match(r"\s*([-+]?\d+(?:\s*:\s*\d+)?%?)", option)
+            if first_value and (
+                re.search(
+                    r"(?i)(?:Monthly\s+Cost|[𝑥𝑦𝑧xyz]\s*[+−=]|𝑓𝑥|f\s*\()",
+                    option[first_value.end():],
+                ) or re.match(r"\s*\n\s*\n", option[first_value.end():])
+            ):
+                option = option[:first_value.end()]
+        numeric_value = re.sub(r"\s+", " ", option).strip()
+        if re.fullmatch(r"[-+]?\d[\d,.]*(?:\s*%|\s*/\s*\d+)?", numeric_value):
+            options.append(numeric_value)
+        else:
+            options.append(clean_option(option))
+    prompt = clean_text(raw[:group[0].start()])
+    return prompt, options
 
 
 VARC_QUESTION_CUE = re.compile(
-    r"(?i)^(?:which|what|how|why|who|when|where|in |all of the following|according to|"
-    r"based on|the author|the passage|the given sentence|sentence:|the four sentences|"
+    r"(?i)^[\"“‘(]*(?:which|what|how|why|who|when|where|in |passage:|study |"
+    r"all of the following|according to|"
+    r"based on|the author|the given sentence|sentence:|the four sentences|"
     r"five jumbled|the goal|the mention|from the context|in the context|choose|identify|"
     r"select|the return|the question|the following|the best|the last paragraph|"
     r"the passage suggests|the passage refers|the passage compares|the statement)"
@@ -440,14 +597,65 @@ def parse_2025_section(key: str, label: str, raw_section: str, slot: int) -> lis
         marker_re = re.compile(r"(?m)^\s*(\d{2})[.:)]\s+(.+)$")
         low, high = 47, 68
     candidates = []
+    inline_meta: dict[tuple[int, int], tuple[int, int, str, bool]] = {}
     for match in marker_re.finditer(raw_section):
         number = int(match.group(1))
         if not low <= number <= high:
             continue
         first_line = match.group(2).strip()
-        if key == "varc" and not VARC_QUESTION_CUE.match(first_line):
-            continue
+        if key == "varc":
+            prompt_like = bool(VARC_QUESTION_CUE.match(first_line))
+            if not prompt_like and first_line.startswith(('"', "“", "‘")):
+                nearby = raw_section[match.start():match.start() + 600]
+                prompt_like = bool(re.search(r"(?i)\b(?:which|what|how|why|who)\b", nearby))
+            if not prompt_like:
+                continue
         candidates.append((number, match.start(), match.end()))
+    if key in ("dilr", "qa"):
+        # Some CAT 2025 PDF lines concatenate the next printed question number
+        # to a page fragment or previous option instead of starting a new line.
+        # Recover those boundaries only when a section-range number is followed
+        # by a recognizable question opening (not arbitrary arithmetic text).
+        if key == "dilr":
+            inline_re = re.compile(
+                r"(?i)(2[5-9]|3\d|4[0-6])[.)]\s+"
+                r"(?=(?:What|How|Which|Who|For|According|The|One|If|A|An|In|Among|At)\b)"
+            )
+        else:
+            inline_re = re.compile(
+                r"(?i)(4[7-9]|5\d|6[0-8])[.:)]\s+"
+                r"(?=(?:If|For|The|What|How|Which|A|An|In|Let|Suppose|Given|Consider|At|Among|When|Two|There)\b)"
+            )
+        already_found = {candidate[0] for candidate in candidates}
+        for match in inline_re.finditer(raw_section):
+            number = int(match.group(1))
+            if low <= number <= high and number not in already_found:
+                marker_start = match.start()
+                line_start = raw_section.rfind("\n", 0, marker_start) + 1
+                prefix = raw_section[line_start:marker_start]
+                math_prefix = bool(re.search(r"[=+×*/]|[𝑎-𝑧]", prefix))
+                candidate_start = line_start if math_prefix else marker_start
+                candidates.append((number, candidate_start, match.end()))
+                inline_meta[(number, candidate_start)] = (marker_start, match.end(), prefix, math_prefix)
+                already_found.add(number)
+    if key == "varc":
+        # Some para-jumble questions have the printed number on a line by
+        # itself, with the task instructions immediately above it.
+        for match in re.finditer(r"(?m)^\s*(\d{1,2})[.)]\s*$", raw_section):
+            number = int(match.group(1))
+            preceding = raw_section[max(0, match.start() - 600):match.start()]
+            if (low <= number <= high and
+                    re.search(r"(?i)(?:properly sequenced|key in the sequence|DIRECTIONS(?:\s*CAREERS360)?\s*for .*question)", preceding)):
+                candidates.append((number, match.start(), match.end()))
+        # CAREERS360 watermarks are sometimes concatenated with the next
+        # printed VARC question number (e.g. "...framework.CAREERS3608.").
+        glued_question = re.compile(r"(?i)CAREERS360\s*(\d{1,2})[.)]\s+([A-Z].*?)(?=\n|$)")
+        for match in glued_question.finditer(raw_section):
+            number = int(match.group(1))
+            if low <= number <= high and VARC_QUESTION_CUE.match(match.group(2).strip()):
+                marker = match.start(1)
+                candidates.append((number, marker, match.end(2)))
+    candidates.sort(key=lambda candidate: candidate[1])
     # A repeated number can be an answer choice or a page-layout artifact.
     # Keep the first prompt-like occurrence for each printed question number.
     unique = []
@@ -461,7 +669,7 @@ def parse_2025_section(key: str, label: str, raw_section: str, slot: int) -> lis
 
     # Set up shared reading/caselet text using the printed range in its direction.
     group_passages: dict[int, str] = {}
-    direction_re = re.compile(r"(?im)^\s*DIRECTIONS for (?:the )?questions?\s+(\d+)(?:\s*[–-]\s*(\d+))?[^\n]*")
+    direction_re = re.compile(r"(?i)DIRECTIONS(?:\s*CAREERS360)?\s*for (?:the )?questions?\s+(\d+)(?:\s*[–-]\s*(\d+))?[^\n]*")
     for direction in direction_re.finditer(raw_section):
         first = int(direction.group(1))
         last = int(direction.group(2) or direction.group(1))
@@ -477,13 +685,70 @@ def parse_2025_section(key: str, label: str, raw_section: str, slot: int) -> lis
     for i, (number, start, end_marker) in enumerate(unique):
         end = unique[i + 1][1] if i + 1 < len(unique) else len(raw_section)
         raw = raw_section[start:end]
+        inline_info = inline_meta.get((number, start))
+        inline_boundary_unreliable = False
+        if inline_info and inline_info[3]:
+            marker_start, marker_end, prefix_on_line, _math_prefix = inline_info
+            prefix_on_line = re.sub(r"(?i)CAREERS360", " ", prefix_on_line).strip()
+            prefix_on_line = re.sub(r"^=\s*\d+\s*[.:)-]?\s*", "", prefix_on_line)
+            raw = prefix_on_line + " " + raw[marker_end - start:]
+        else:
+            line_start = raw_section.rfind("\n", 0, start) + 1
+            prefix_on_line = raw_section[line_start:start]
+            inline_boundary_unreliable = bool(
+                prefix_on_line.strip() and not re.search(r"(?i)CAREERS360\s*$", prefix_on_line)
+            )
+        # 2025 publisher watermarks can be inserted inside an option list or
+        # between adjacent question fragments. Keep through the watermark only
+        # when it sits between choices 1-4; otherwise stop before it.
+        watermark = re.search(r"(?i)CAREERS360", raw)
+        if watermark:
+            prefix = raw[:watermark.start()]
+            without_watermark = raw[:watermark.start()] + " " + raw[watermark.end():]
+            labels_all = [int(m.group(1)) for m in re.finditer(
+                r"(?m)(?:^|(?<=\s))([1-4])[.)]\s+", without_watermark.replace("\u200b", "")
+            )]
+            has_full_choices = any(labels_all[i:i + 4] == [1, 2, 3, 4]
+                                   for i in range(max(0, len(labels_all) - 3)))
+            raw = without_watermark if has_full_choices else prefix
+        if key == "qa":
+            page_bleed = re.search(r"\s*=\s*3\s*\.\s*The smallest natural number", raw)
+            if page_bleed:
+                raw = raw[:page_bleed.start()]
+        question_core = re.split(r"(?i)DIRECTIONS", raw, maxsplit=1)[0]
+        sequence_source = question_core + " " + group_passages.get(number, "")
         typed_sequence = bool(re.search(
             r"(?i)(?:jumbled sentences|sentences .*properly sequenced|odd sentence out|"
-            r"key in (?:the )?(?:sequence|number)|properly sequenced|sequence of the sentences)", raw))
-        prompt, options = (clean_text(raw), []) if typed_sequence else numeric_options(raw)
+            r"key in (?:the )?(?:sequence|number)|properly sequenced|sequence of the sentences)", sequence_source))
+        prompt, options = (clean_text(question_core), []) if typed_sequence else numeric_options(question_core)
+        prompt = re.sub(r"(?is)^\s*\d{1,2}[.:)]\s*", "", prompt).strip()
+        embedded_passage = ""
+        if key == "varc" and re.match(r"(?is)^Passage:\s*", prompt):
+            embedded_passage = re.sub(r"(?is)^Passage:\s*", "", prompt).strip()
+            prompt = group_passages.get(number, "Choose the option that best captures the essence of the passage.")
+        if inline_boundary_unreliable:
+            prompt = "Question text could not be reliably recovered from the supplied source."
+            options = []
         prompt = re.sub(r"(?is)^\s*\d{1,2}[.:)]\s*", "", prompt).strip()
         if not prompt:
-            continue
+            prompt = "Question text could not be reliably recovered from the supplied source."
+        # Math-layout OCR occasionally puts all four answer labels into the
+        # stem but loses their boundaries. Hiding that fragment is safer than
+        # displaying a false choice set (these 2025 items are all void).
+        if key == "qa" and not options:
+            # Some math OCR attaches the choice labels to the end of each
+            # fraction/expression (for example `... + p+1. 3 ... q2. 3 ...`).
+            # Treat a compact ordered label run as a failed MCQ extraction;
+            # do not present its option text as part of the stem.
+            labels = list(re.finditer(r"(?<!\d)([1-4])\s*\.", prompt))
+            has_choice_run = any(
+                [int(m.group(1)) for m in labels[i:i + size]] == run and
+                labels[i + size - 1].start() - labels[i].start() <= 100
+                for size, run in ((4, [1, 2, 3, 4]), (3, [2, 3, 4]))
+                for i in range(max(0, len(labels) - size + 1))
+            )
+            if has_choice_run:
+                prompt = "Question text and choices could not be reliably reconstructed from the supplied source."
         qid = f"cat-pyq-2025-slot-{slot}-{key}-{number:02d}"
         item = {
             "id": qid, "section": key.upper(), "topic": f"CAT 2025 Slot {slot} {label}",
@@ -491,9 +756,11 @@ def parse_2025_section(key: str, label: str, raw_section: str, slot: int) -> lis
             "prompt": prompt, "explanation": "The supplied 2025 text export contains no answer key; this item is shown but not scored.",
             "void": True,
         }
-        if options:
+        if len(options) == 4 and all(option.strip() for option in options):
             item["options"] = options
-        if number in group_passages:
+        if embedded_passage:
+            item["passage"] = embedded_passage
+        elif number in group_passages:
             item["passage"] = group_passages[number]
         out.append(item)
     out.sort(key=lambda item: int(item["id"].rsplit("-", 1)[1]))

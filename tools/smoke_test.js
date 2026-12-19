@@ -41,7 +41,13 @@ html = html.slice(0, s0) + SIGNED_IN + html.slice(e0);
 
 const problems = [];
 const vc = new VirtualConsole();
-vc.on('jsdomError', (e) => problems.push('jsdomError: ' + (e.detail || e.message)));
+vc.on('jsdomError', (e) => {
+  const message = e.detail || e.message || '';
+  // jsdom cannot navigate the source-reader iframe to a remote PDF; the
+  // browser-facing iframe behavior is separately asserted below.
+  if (/navigation to another Document/.test(message)) return;
+  problems.push('jsdomError: ' + message);
+});
 vc.on('error', (...a) => problems.push('console.error: ' + a.join(' ')));
 
 const dom = new JSDOM(html, {
@@ -105,6 +111,83 @@ const overlayButton = (re) => {
     catPyqs.filter((p) => p.title.includes('2025')).every((p) =>
       p.sections.every((sec) => sec.questionIds.every((id) => data.bank[id].void))),
     catPyqs.filter((p) => p.title.includes('2025')).map((p) => p.title).join(' | '));
+  const cat2020 = catPyqs.find((p) => p.id === 'cat-pyq-2020');
+  const cat2020Ids = cat2020 ? cat2020.sections.flatMap((sec) => sec.questionIds) : [];
+  const cat2020Voids = cat2020Ids.filter((id) => data.bank[id].void);
+  const cat2020Recovered = data.bank['cat-pyq-2020-dilr-18'];
+  check('CAT 2020 DILR Q18 has the verified matching key and is scored',
+    !!cat2020Recovered && !cat2020Recovered.void && cat2020Recovered.qtype === 'mcq' &&
+      cat2020Recovered.answer === 1 && cat2020Recovered.options[1] === 'J',
+    `answer=${cat2020Recovered && cat2020Recovered.answer}; void=${cat2020Voids.length}`);
+  const cat2020Qa2 = data.bank['cat-pyq-2020-qa-02'];
+  check('CAT 2020 QA Q2 keeps numeric choices instead of dropping them as page numbers',
+    !!cat2020Qa2 && cat2020Qa2.options.join('|') === '0|40|10|20' && cat2020Qa2.answer === 3,
+    cat2020Qa2 ? cat2020Qa2.options.join(' | ') : 'question missing');
+  const cat2020Varc26 = data.bank['cat-pyq-2020-varc-26'];
+  check('CAT 2020 VARC Q26 treats five odd-one-out sentences as typed answer data',
+    !!cat2020Varc26 && cat2020Varc26.qtype === 'sa' && cat2020Varc26.answerText === '3' &&
+      !cat2020Varc26.void && !cat2020Varc26.options && /E\. Slave-owners/.test(cat2020Varc26.prompt),
+    cat2020Varc26 ? `${cat2020Varc26.qtype} · ${cat2020Varc26.answerText}` : 'question missing');
+  const cat2023DilrQ5 = data.bank['cat-pyq-2023-dilr-05'];
+  check('CAT 2023 DILR Q5 ignores the next set heading as an option',
+    !!cat2023DilrQ5 && cat2023DilrQ5.options.join('|') ===
+      'Neither statement A nor statement B|Both statements A and B|Only statement A|Only statement B',
+    cat2023DilrQ5 ? cat2023DilrQ5.options.join(' | ') : 'question missing');
+  const catScoredMcqs = Object.values(data.bank).filter((q) =>
+    /^CAT 20\d\d/.test(q.topic || '') && q.qtype === 'mcq' && !q.void);
+  check('scored CAT PYQs have four non-empty options and an in-range key',
+    catScoredMcqs.every((q) => Array.isArray(q.options) && q.options.length === 4 &&
+      q.options.every((option) => String(option).trim()) && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4),
+    `${catScoredMcqs.length} scored MCQs`);
+  const cat2023Q5 = data.bank['cat-pyq-2023-varc-05'];
+  check('CAT 2023 VARC Q5 cleanly separates its stem and B-E options',
+    !!cat2023Q5 && cat2023Q5.answer === 0 &&
+      cat2023Q5.prompt === 'The examples of the Inuit and Aboriginal Australians are offered in the passage to show:' &&
+      cat2023Q5.options.length === 4 && cat2023Q5.options[3].includes('human resourcefulness') &&
+      !cat2023Q5.options[3].includes('Question 6'),
+    cat2023Q5 ? cat2023Q5.options.join(' | ') : 'question missing');
+  const cat2023DilrQ10 = data.bank['cat-pyq-2023-dilr-10'];
+  const cat2024DilrQ9 = data.bank['cat-pyq-2024-dilr-09'];
+  check('CAT 2023 DILR Q10 does not absorb the next caselet',
+    !!cat2023DilrQ10 && cat2023DilrQ10.options.join('|') === 'E2|F2|E1|F1',
+    cat2023DilrQ10 ? cat2023DilrQ10.options.join(' | ') : 'question missing');
+  check('CAT 2024 DILR Q9 has four clean percentage choices',
+    !!cat2024DilrQ9 && cat2024DilrQ9.options.join('|') === '29%|26%|20%|28%',
+    cat2024DilrQ9 ? cat2024DilrQ9.options.join(' | ') : 'question missing');
+  const cat2024Qa2 = data.bank['cat-pyq-2024-qa-02'];
+  check('CAT 2024 QA Q2 preserves stacked fractions and its keyed choice',
+    !!cat2024Qa2 && cat2024Qa2.options.join('|') === '3/4|-3/2|3/2|-3' && cat2024Qa2.answer === 3,
+    cat2024Qa2 ? cat2024Qa2.options.join(' | ') : 'question missing');
+  const cat2025VarcQ14 = data.bank['cat-pyq-2025-slot-3-varc-14'];
+  const cat2025VarcQ20 = data.bank['cat-pyq-2025-slot-3-varc-20'];
+  const cat2025DilrQ33 = data.bank['cat-pyq-2025-slot-2-dilr-33'];
+  const cat2025Slot2Qa47 = data.bank['cat-pyq-2025-slot-2-qa-47'];
+  const cat2025Slot3Qa47 = data.bank['cat-pyq-2025-slot-3-qa-47'];
+  check('CAT 2025 math questions with OCR-scrambled choice runs do not leak options into the stem',
+    !!cat2025Slot2Qa47 && !!cat2025Slot3Qa47 && cat2025Slot2Qa47.void && cat2025Slot3Qa47.void &&
+      /choices could not be reliably reconstructed/i.test(cat2025Slot2Qa47.prompt) &&
+      /choices could not be reliably reconstructed/i.test(cat2025Slot3Qa47.prompt) &&
+      !cat2025Slot2Qa47.options && !cat2025Slot3Qa47.options,
+    `${cat2025Slot2Qa47 && cat2025Slot2Qa47.prompt} | ${cat2025Slot3Qa47 && cat2025Slot3Qa47.prompt}`);
+  check('CAT 2025 Slot 2 DILR Q33 keeps answer choices separate from worked-table text',
+    !!cat2025DilrQ33 && cat2025DilrQ33.options.join('|') === '54|60|45|80' &&
+      cat2025DilrQ33.options.every((option) => !/table in explanation/i.test(option)),
+    cat2025DilrQ33 ? cat2025DilrQ33.options.join(' | ') : 'question missing');
+  check('CAT 2025 Slot 3 VARC Q14 stops before the next question directions',
+    !!cat2025VarcQ14 && cat2025VarcQ14.options.length === 4 &&
+      cat2025VarcQ14.options.every((option) => !/DIRECTIONS/i.test(option)) &&
+      cat2025VarcQ14.options[3].endsWith('Quarter century'),
+    cat2025VarcQ14 ? cat2025VarcQ14.options.join(' | ') : 'question missing');
+  check('CAT 2025 Slot 3 VARC Q20 has only its four position choices',
+    !!cat2025VarcQ20 && cat2025VarcQ20.options.join('|') === 'Option 3|Option 4|Option 1|Option 2' &&
+      cat2025VarcQ20.options.every((option) => !/DIRECTIONS/i.test(option)),
+    cat2025VarcQ20 ? cat2025VarcQ20.options.join(' | ') : 'question missing');
+  const cat2025VarcQ15 = data.bank['cat-pyq-2025-slot-3-varc-15'];
+  check('CAT 2025 Slot 3 VARC Q15 is represented as an unscored typed para-jumble',
+    !!cat2025VarcQ15 && cat2025VarcQ15.qtype === 'sa' && cat2025VarcQ15.void &&
+      cat2025VarcQ15.prompt.startsWith('The effigy of a candidate') &&
+      /properly sequenced/i.test(cat2025VarcQ15.passage || ''),
+    cat2025VarcQ15 ? `${cat2025VarcQ15.qtype}: ${cat2025VarcQ15.prompt.slice(0, 80)}` : 'question missing');
   check('original CAT-pattern mock remains separate from CAT PYQs',
     catOriginals.length > 0 && catOriginals.every((p) => !/previous year/i.test(p.exam || '')),
     catOriginals.map((p) => p.title).join(' | '));
@@ -478,6 +561,24 @@ const overlayButton = (re) => {
   click(document.querySelector('#mock-option'));
   await wait(30);
   click(buttonByText(body(), /^Previous Year Papers/));
+  await wait(30);
+  const catSourceLinks = [...body().querySelectorAll('#cat-source-papers-heading ~ .mx-menu a.mx-source-link')];
+  check('CAT 2022 source papers are linked for all three slots without pretending to be scored tests',
+    catSourceLinks.length === 6 && [1, 2, 3].every((slot) =>
+      catSourceLinks.some((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Question paper PDF`)) &&
+      catSourceLinks.some((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Solutions page`))) &&
+      catSourceLinks.every((a) => a.href.includes('collegedunia.com') && a.rel.includes('noopener')) &&
+      [1, 2, 3].every((slot) =>
+        catSourceLinks.find((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Question paper PDF`)).target === '' &&
+        catSourceLinks.find((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Solutions page`)).target === '_blank'),
+    `${catSourceLinks.length} CAT 2022 source links`);
+  click(catSourceLinks.find((a) => a.textContent.includes('CAT 2022 Slot 1 · Question paper PDF')));
+  await wait(30);
+  const embeddedCatPdf = body().querySelector('iframe.mx-source-pdf');
+  check('CAT 2022 question paper opens in the Orbit source reader',
+    !!embeddedCatPdf && embeddedCatPdf.src.includes('Slot-1-Official-Question-Paper-PDF.pdf'),
+    embeddedCatPdf ? embeddedCatPdf.src : 'embedded PDF missing');
+  click(buttonByText(body(), /^‹ CAT source papers/));
   await wait(30);
   click(buttonByText(body(), /Full Length Papers/));
   await wait(40);

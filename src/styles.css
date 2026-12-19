@@ -819,6 +819,11 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
   transition:background .18s,padding .18s;border-radius:0.375rem}
 .mx-menu-row:hover{background:#e7eddb66;padding-left:0.625rem}
 .mx-menu-row:focus-visible{outline:0.125rem solid #94ae71;outline-offset:0.125rem}
+.mx-source-link{text-decoration:none;color:inherit}
+.mx-source-heading{margin:1.25rem 0 0.25rem;color:#3c4f41;font-size:0.8125rem;font-weight:700}
+.mx-source-note{margin:0.125rem 0 0.5rem;color:#77816f;font-size:0.6875rem;line-height:1.5}
+.mx-source-pdf{display:block;width:100%;height:min(68vh,48rem);min-height:28rem;border:0.0625rem solid #e1e6d8;border-radius:0.5rem;background:#f6f7f2}
+.mx-source-fallback{display:block;margin:0.75rem 0;color:#526c3f;font-size:0.75rem;text-decoration:underline}
 .mx-menu-copy{display:flex;flex-direction:column;gap:0.1875rem;flex:1;min-width:0}
 .mx-menu-copy strong{font-size:0.8125rem;font-weight:700;color:#3c4f41;line-height:1.35}
 .mx-menu-copy>span{font-size:0.75rem;color:#8b9781;line-height:1.5}
