@@ -68,6 +68,99 @@ PROMPT_OVERRIDES = {
     "cat-pyq-2024-qa-19": ("arithmetic progression", "Suppose x₁, x₂, x₃, …, x₁₀₀ are in arithmetic progression such that x₅ = −4 and 2x₆ + 2x₉ = x₁₁ + x₁₃. Then x₁₀₀ equals"),
 }
 
+# Some table cells were dropped by the supplied PDF text extraction. Recover
+# only the data needed to make those question sets answerable, and label any
+# secondary-source reconstruction explicitly in the rendered caselet.
+PASSAGE_APPEND_OVERRIDES = {
+    "cat-pyq-2020-dilr-01": (
+        "The partial information related to the ratings of the drivers",
+        "Reconstructed driver-rating table (the supplied export omitted the table; values were transcribed from the secondary Apti4all table image and are not official IIM verification):\n"
+        "Driver | P1 | P2 | P3 | P4 | P5 | Fixed payment | Bonus per rating point\n"
+        "Arun | — | — | — | 4 | — | ₹1000 | ₹250\n"
+        "Barun | 3 | — | — | — | — | ₹1200 | ₹200\n"
+        "Chandan | — | — | 2 | — | — | ₹1400 | ₹100\n"
+        "Damodaran | — | 3 | — | — | — | ₹1300 | ₹150\n"
+        "Eman | — | — | — | — | 2 | ₹1100 | ₹200."
+    ),
+    "cat-pyq-2020-dilr-11": (
+        "The marks obtained by six students in the examination are given in the table below",
+        "Reconstructed marks table (the supplied export omitted the exhibit; values were transcribed from secondary CAT 2020 DILR table images and are not official IIM verification):\n"
+        "Student | English | Hindi | Mathematics | Science | Social Science\n"
+        "Alva | 80 | 75 | 70 | 75 | 60\n"
+        "Bithi | 90 | 80 | 55 | 85 | 85\n"
+        "Carl | 75 | 80 | 90 | 100 | 90\n"
+        "Deep | 70 | 90 | 100 | 90 | 80\n"
+        "Esha | 80 | 85 | 95 | 60 | 55\n"
+        "Foni | 83 | 72 | 78 | 88 | 83."
+    ),
+    "cat-pyq-2021-dilr-05": (
+        "Partial information about the number of friends",
+        "Reconstructed count table (the supplied text export omitted several cells; counts were restored from the available secondary-source table/solution evidence and checked against the remaining source text. This is not official IIM verification):\n"
+        "Person — friends, acquaintances, strangers\n"
+        "Amudha — 1, 1, 4\n"
+        "Bharatan — 1, 1, 4\n"
+        "Chandran — 1, 1, 4\n"
+        "Dhinesh — 2, 2, 2\n"
+        "Ezhil — 3, 2, 1\n"
+        "Fani — 1, 2, 3\n"
+        "Gowtham — 1, 3, 2."
+    ),
+    "cat-pyq-2021-dilr-11": (
+        "The amount, in rupees, received from sales (revenue)",
+        "For clarity, the source's cost-plus-profit rule gives unit sale revenues of ₹12 for mango smoothie, "
+        "₹11 for apple smoothie, ₹10 for banana smoothie, ₹19 for mixed-fruit smoothie and ₹12 for fruit salad.\n"
+        "Hourly revenue table transcribed from the supplied text export (Ganga, Kaveri, Narmada): "
+        "Hour 1 — ₹23, ₹19, ₹31; "
+        "Hour 2 — ₹21, ₹22, ₹21; Hour 3 — ₹29, ₹30, ₹23; Hour 4 — ₹30, ₹27, ₹22.\n"
+        "In the last hour, leftover raw materials are sold for one rupee less than their unit cost."
+    ),
+}
+
+CAT2020_DRIVER_PROOF = (
+    "Enumerating integer 1–5 rating vectors that fit the recovered partial table, require exactly one 5 for Arun/Barun and two 5s for Chandan, and never repeat any rating three times gives the following checks. Damodaran's no-bonus maximum is (1,3,4,5,5), total 18 and average 3.6. Eman's minimum bonus-eligible vector is (5,3,3,2,2), average 3. For all drivers bonus-eligible, the minimum attainable payments are Arun ₹1800, Barun ₹1800, Chandan ₹1740, Damodaran ₹1750, Eman ₹1700; the maximums are ₹1950, ₹1960, ₹1800, ₹1930 and ₹1900, respectively. Bonus requires at least one 5 and no 1. These are exhaustive checks of the stated rating constraints. "
+)
+CAT2020_MARKS_PROOF = (
+    "Applying the award rule to each possible one- or two-subject absence, together with the attendance totals and the two Hindi/Science conditions, leaves exactly two assignments: Carl misses Mathematics only; Esha misses English only; Foni misses English and Social Science; Bithi misses Science and Social Science; and Alva/Deep split Hindi-only versus Hindi+Science in either order. Both assignments satisfy the best-three/best-two average rule against the reconstructed marks table. The four fixed absence patterns and the Alva/Deep swap produce the answers below. The missing table was recovered from secondary images; this is not official verification. "
+)
+CAT2021_SMOOTHIE_PROOF = (
+    "Unit sale revenues are ₹12 (mango smoothie), ₹11 (apple smoothie), ₹10 (banana smoothie), "
+    "₹19 (mixed-fruit smoothie), and ₹12 (fruit salad). Combining these products with the four "
+    "hourly revenue totals and the permitted two one-unit leftovers gives these exhaustive daily cases: "
+    "Ganga sells (apple+mango smoothies or apple smoothie+fruit salad), then apple+banana smoothies, "
+    "then banana+mixed-fruit smoothies, and finally fruit salad+mango smoothie; her leftovers are "
+    "mango and milk. Kaveri sells mixed-fruit smoothie, then banana smoothie+fruit salad, then "
+    "apple+mixed-fruit smoothies, and finally either apple+banana smoothies (mango+milk leftover) "
+    "or banana smoothie+fruit salad (apple+milk leftover). Narmada sells fruit salad+mixed-fruit "
+    "smoothie, then apple+banana smoothies, then apple smoothie+fruit salad, and finally mixed-fruit "
+    "smoothie; her leftovers are mango and apple. No banana is leftover. "
+)
+CAT2021_NETWORK_PROOF = (
+    "The recovered count table gives friend/acquaintance/stranger degrees: Amudha 1/1/4, "
+    "Bharatan 1/1/4, Chandran 1/1/4, Dhinesh 2/2/2, Ezhil 3/2/1, Fani 1/2/3, Gowtham 1/3/2. "
+    "Applying the mutual-stranger, friendship, and Amudha/Bharatan swap constraints to all 21 "
+    "unordered pairs yields one consistent relation map: Amudha is friends with Ezhil, acquainted "
+    "with Dhinesh, and strangers with Bharatan, Chandran, Fani and Gowtham; Bharatan is friends "
+    "with Dhinesh, acquainted with Ezhil, and strangers with Amudha, Chandran, Fani and Gowtham; "
+    "Chandran is friends with Gowtham, acquainted with Fani, and strangers with Amudha, Bharatan, "
+    "Dhinesh and Ezhil; Dhinesh is friends with Bharatan and Ezhil, acquainted with Amudha and "
+    "Gowtham, and strangers with Chandran and Fani; Ezhil is friends with Amudha, Dhinesh and Fani, "
+    "acquainted with Bharatan and Gowtham, and a stranger to Chandran; Fani is friends with Ezhil, "
+    "acquainted with Chandran and Gowtham, and strangers with Amudha, Bharatan and Dhinesh; "
+    "Gowtham is friends with Chandran, acquainted with Dhinesh, Ezhil and Fani, and strangers with "
+    "Amudha and Bharatan. The result is independently solved from the recovered counts and constraints. "
+)
+CAT2021_JOURNAL_PROOF = (
+    "Let S=A+D+G+H and T=B+C+E+F. Since S=2T and S+T=18, T=6 and S=12. F=1; C=E and "
+    "E has consecutive-issue papers, so C=E≥2. With B≥1, T forces C=E=2 and B=1; the cap of "
+    "three papers then makes A,D,G,H each 3. The country/area rules assign A,G to Automation, "
+    "D,C to Manufacturing, and B,F,E,H to Logistics; A,G,B,F are Indian, while D,H are Japanese "
+    "and C,E Chinese. A has Jan/Apr/Jul and H has the same issues; D has Jan/Apr/Oct; B has April; "
+    "F has October; and G, which cannot share an issue with B, has Jan/Jul/Oct. Issue capacities "
+    "then force E to April/July and C to January/October (the only consecutive/nonconsecutive "
+    "pairing that fills the 5,5,4,4 issue totals). The resulting area totals are Automation 6, "
+    "Manufacturing 5, Logistics 7. "
+)
+
 EXPLANATION_OVERRIDES = {
     "cat-pyq-2020-qa-06": {
         "prompt_contains": "2ˣ + 2⁻ˣ",
@@ -107,6 +200,165 @@ EXPLANATION_OVERRIDES = {
             "x=0.99 and 100x=99. This repairs the OCR, not the source key; the result "
             "also matches the supplied key and the written secondary solution."
         ),
+    },
+    "cat-pyq-2020-dilr-01": {
+        "prompt_contains": "If Damodaran does not get a bonus",
+        "expected_answer": 1,
+        "explanation": CAT2020_DRIVER_PROOF + "With a 1 and two 5s, Damodaran can reach a maximum total of 18, giving 18/5=3.6 (option B).",
+    },
+    "cat-pyq-2020-dilr-02": {
+        "prompt_contains": "If Eman gets a bonus",
+        "expected_answer": 2,
+        "explanation": CAT2020_DRIVER_PROOF + "Eman's minimum bonus-eligible average is 3 (option C).",
+    },
+    "cat-pyq-2020-dilr-03": {
+        "prompt_contains": "minimum possible value of the monthly payment",
+        "expected_answer": 1,
+        "explanation": CAT2020_DRIVER_PROOF + "The smallest of the five minimum payments is Eman's ₹1700 (option B).",
+    },
+    "cat-pyq-2020-dilr-04": {
+        "prompt_contains": "maximum possible value of the monthly payment",
+        "expected_answer": 0,
+        "explanation": CAT2020_DRIVER_PROOF + "The largest of the five maximum payments is Barun's ₹1960 (option A).",
+    },
+    "cat-pyq-2020-dilr-11": {
+        "prompt_contains": "did not appear for the Mathematics examination",
+        "expected_answer": 0,
+        "explanation": CAT2020_MARKS_PROOF + "Carl is the student who missed Mathematics (option A).",
+    },
+    "cat-pyq-2020-dilr-12": {
+        "prompt_contains": "did not appear for the English examination",
+        "expected_answer": 3,
+        "explanation": CAT2020_MARKS_PROOF + "Esha and Foni are the two students who missed English (option D).",
+    },
+    "cat-pyq-2020-dilr-13": {
+        "prompt_contains": "did not appear for the Hindi examination",
+        "expected_answer": 2,
+        "explanation": CAT2020_MARKS_PROOF + "Both Alva and Deep missed Hindi, though which one also missed Science is not fixed (option C).",
+    },
+    "cat-pyq-2020-dilr-14": {
+        "prompt_contains": "missed the Science examination",
+        "expected_answer": 3,
+        "explanation": CAT2020_MARKS_PROOF + "Bithi definitely missed Science, as did exactly one of Alva and Deep (option D).",
+    },
+    "cat-pyq-2020-dilr-15": {
+        "prompt_contains": "missed exactly one examination",
+        "expected_answer_text": "3",
+        "explanation": CAT2020_MARKS_PROOF + "Carl and Esha each missed one exam; one of Alva/Deep missed Hindi only. Hence 3 students missed exactly one.",
+    },
+    "cat-pyq-2020-dilr-16": {
+        "prompt_contains": "definite about which examinations they missed",
+        "expected_answer_text": "4",
+        "explanation": CAT2020_MARKS_PROOF + "Bithi, Carl, Esha and Foni have fixed absence sets; Alva and Deep swap the Hindi-only and Hindi+Science roles. Hence 4 students are definite.",
+    },
+    "cat-pyq-2021-dilr-02": {
+        "prompt_contains": "percentage increase in sales in Furniture category",
+        "expected_answer": 1,
+        "explanation": (
+            "From the graph, 2019 furniture sales total 1.9 + 6.2 + 2.0 + 4.4 = ₹14.5m; "
+            "2020 totals 2.2 + 7.0 + 2.1 + 4.5 = ₹15.8m. The increase is "
+            "(15.8−14.5)/14.5 × 100 ≈ 8.97%, so the nearest listed value is 8%. "
+            "This is recalculated from the embedded chart, not just copied from the key."
+        ),
+    },
+    "cat-pyq-2021-dilr-03": {
+        "prompt_contains": "sales of ₹ 4 million or more in 2019",
+        "expected_answer_text": "1",
+        "explanation": (
+            "Among categories with 2019 sales of at least ₹4m, Chairs, Tables and Storage "
+            "rise by less than 25% on the chart. Phones is the only one whose 2019 marker is "
+            "at least ₹4m and whose 2020 bar exceeds it by more than 25%. The count is 1."
+        ),
+    },
+    "cat-pyq-2021-dilr-04": {
+        "prompt_contains": "improvement index for a category",
+        "expected_answer": 3,
+        "explanation": (
+            "Read each category's largest subcategory percentage increase from the chart. "
+            "Furniture is led by Chairs (about 13%); technology by Accessories (about 40%); "
+            "office supplies by Appliances (about 60%). Thus the increasing order is "
+            "furniture, technology, office supply."
+        ),
+    },
+    "cat-pyq-2021-dilr-05": {
+        "prompt_contains": "Who are Gowtham",
+        "expected_answer": 1,
+        "explanation": CAT2021_NETWORK_PROOF + "Gowtham's three acquaintances are Dhinesh, Ezhil and Fani (choice B).",
+    },
+    "cat-pyq-2021-dilr-06": {
+        "prompt_contains": "Which of these pairs share the same type of relationship?",
+        "expected_answer": 3,
+        "explanation": CAT2021_NETWORK_PROOF + "Both Bharatan–Ezhil and Fani–Gowtham are acquaintances (choice D).",
+    },
+    "cat-pyq-2021-dilr-07": {
+        "prompt_contains": "Who is an acquaintance of Amudha?",
+        "expected_answer": 0,
+        "explanation": CAT2021_NETWORK_PROOF + "Amudha's sole acquaintance is Dhinesh (choice A).",
+    },
+    "cat-pyq-2021-dilr-08": {
+        "prompt_contains": "Who is an acquaintance of Chandran?",
+        "expected_answer": 2,
+        "explanation": CAT2021_NETWORK_PROOF + "Chandran's sole acquaintance is Fani (choice C).",
+    },
+    "cat-pyq-2021-dilr-09": {
+        "prompt_contains": "How many friends does Ezhil have?",
+        "expected_answer_text": "3",
+        "explanation": CAT2021_NETWORK_PROOF + "Ezhil's friends are Amudha, Dhinesh and Fani, so the count is 3.",
+    },
+    "cat-pyq-2021-dilr-10": {
+        "prompt_contains": "friend or a friend-of-a-friend of Ezhil",
+        "expected_answer_text": "4",
+        "explanation": CAT2021_NETWORK_PROOF + "Ezhil's direct friends are Amudha, Dhinesh and Fani. Dhinesh's friend Bharatan is the only additional person reached in two steps, so the total is 4.",
+    },
+    "cat-pyq-2021-dilr-11": {
+        "prompt_contains": "number of units of fruit salad sold in the first hour",
+        "expected_answer": 3,
+        "explanation": CAT2021_SMOOTHIE_PROOF + "Narmada always sells one fruit salad in Hour 1; Kaveri sells none there, and Ganga may sell zero or one. Thus the total is either 1 or 2 (choice D).",
+    },
+    "cat-pyq-2021-dilr-12": {
+        "prompt_contains": "Which of the following is NECESSARILY true?",
+        "expected_answer": 2,
+        "explanation": CAT2021_SMOOTHIE_PROOF + "Ganga's two feasible configurations both leave mango and milk, never apple. Therefore she did not sell leftover apples (choice C).",
+    },
+    "cat-pyq-2021-dilr-13": {
+        "prompt_contains": "total number of units of milk the three women had in the beginning",
+        "expected_answer": 0,
+        "explanation": CAT2021_SMOOTHIE_PROOF + "Initial milk equals milk used in products plus the leftover unit (if milk is one of the two leftovers): Ganga has 7 or 8, Kaveri 6 or 7, and Narmada 5. The possible totals are 18, 19 and 20 (choice A).",
+    },
+    "cat-pyq-2021-dilr-14": {
+        "prompt_contains": "three leftover units of mangoes were sold",
+        "expected_answer_text": "6",
+        "explanation": CAT2021_SMOOTHIE_PROOF + "Ganga and Narmada necessarily leave one mango each. Three mango leftovers therefore force Kaveri's mango+milk leftover case. The resulting apple-smoothie counts are Ganga 2, Kaveri 2 and Narmada 2, total 6.",
+    },
+    "cat-pyq-2021-dilr-15": {
+        "prompt_contains": "sequence of number of papers written by B, C, E and G",
+        "expected_answer": 2,
+        "explanation": CAT2021_JOURNAL_PROOF + "B,C,E,G wrote 1,2,2,3 papers, respectively (choice C).",
+    },
+    "cat-pyq-2021-dilr-16": {
+        "prompt_contains": "How many papers were written by Indian authors?",
+        "expected_answer_text": "8",
+        "explanation": CAT2021_JOURNAL_PROOF + "The Indian authors A, B, F and G wrote 3+1+1+3=8 papers.",
+    },
+    "cat-pyq-2021-dilr-17": {
+        "prompt_contains": "Which of the following statement(s) MUST be true?",
+        "expected_answer": 0,
+        "explanation": CAT2021_JOURNAL_PROOF + "Every issue contains at least one paper from each country. Statement B fails: April has three Logistics papers (H, B and E). Only Statement A is true (choice A).",
+    },
+    "cat-pyq-2021-dilr-18": {
+        "prompt_contains": "Which of the following statements is FALSE?",
+        "expected_answer": 2,
+        "explanation": CAT2021_JOURNAL_PROOF + "Chinese papers number one per issue; each issue has Automation; and Indian authors contribute two per issue. Logistics counts by issue are 1,3,2,1, so the false statement is that every issue has exactly two Logistics papers (choice C).",
+    },
+    "cat-pyq-2021-dilr-19": {
+        "prompt_contains": "Which of the following statements is FALSE?",
+        "expected_answer": 2,
+        "explanation": CAT2021_JOURNAL_PROOF + "Manufacturing counts in January, April, July and October are 2,1,0,2. Therefore the statement claiming two Manufacturing papers in July is false (choice C).",
+    },
+    "cat-pyq-2021-dilr-20": {
+        "prompt_contains": "sequence of number of papers by authors from Automation",
+        "expected_answer": 0,
+        "explanation": CAT2021_JOURNAL_PROOF + "There are six Automation, five Manufacturing and seven Logistics papers, respectively (choice A).",
     },
     "cat-pyq-2024-qa-08": {
         "prompt_contains": "positive square root of 29 − 12√5",
@@ -206,7 +458,7 @@ VERIFIED_KEY_OVERRIDES = {
             "The source extract placed all four choices in the stem, so the parser "
             "had mistaken this MCQ for a typed-answer item. The choices are restored "
             "as A–D, and the supplied source key value 1, 2, 2, 3 maps to choice C. "
-            "The key is source-transcribed; a full independent solution of the DILR set remains outstanding."
+            "The schedule and answer are independently checked in the CAT 2021 DILR audit."
         ),
     },
     "cat-pyq-2021-dilr-20": {
@@ -218,7 +470,7 @@ VERIFIED_KEY_OVERRIDES = {
             "The source extract placed all four choices in the stem, so the parser "
             "had mistaken this MCQ for a typed-answer item. The choices are restored "
             "as A–D, and the supplied source key value 6, 5, 7 maps to choice A. "
-            "The key is source-transcribed; a full independent solution of the DILR set remains outstanding."
+            "The schedule and answer are independently checked in the CAT 2021 DILR audit."
         ),
     },
     # Careers360's OCR adds the page-15 folio twice to option A. The publisher's
@@ -950,6 +1202,12 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
             prompt = clean_text(raw_question)
         qtype, answer, answer_text, void = key_to_answer(answer_key, options)
         qid = f"cat-pyq-{year}-{key}-{block['number']:02d}"
+        passage_append = PASSAGE_APPEND_OVERRIDES.get(qid)
+        if passage_append:
+            expected, appendix = passage_append
+            if expected.casefold() not in passage.casefold():
+                raise ValueError(f"{qid}: source no longer matches the recovered passage data")
+            passage = f"{passage}\n\n{appendix}"
         prompt_override = PROMPT_OVERRIDES.get(qid)
         if prompt_override:
             expected, corrected = prompt_override

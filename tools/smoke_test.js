@@ -190,6 +190,32 @@ const overlayButton = (re) => {
       !!cat2021DilrQ20 && cat2021DilrQ20.qtype === 'mcq' && !cat2021DilrQ20.answerText &&
       cat2021DilrQ20.options.join('|') === '6, 5, 7|6, 7, 5|5, 6, 7|6, 6, 6' && cat2021DilrQ20.answer === 0,
     `${cat2021DilrQ15 ? `${cat2021DilrQ15.qtype}:${cat2021DilrQ15.options.join('|')}` : 'Q15 missing'}; ${cat2021DilrQ20 ? `${cat2021DilrQ20.qtype}:${cat2021DilrQ20.options.join('|')}` : 'Q20 missing'}`);
+  const cat2021DilrExpected = [
+    ['01', '13.5'], ['02', '8%'], ['03', '1'], ['04', 'furniture, technology, office supply'],
+    ['05', 'Dhinesh, Ezhil and Fani'], ['06', '(Bharatan, Ezhil) and (Fani, Gowtham)'], ['07', 'Dhinesh'],
+    ['08', 'Fani'], ['09', '3'], ['10', '4'], ['11', 'Either 1 or 2.'],
+    ['12', 'Ganga did not sell any leftover apples.'], ['13', 'Either 18 or 19 or 20 units.'], ['14', '6'],
+    ['15', '1, 2, 2, 3'], ['16', '8'], ['17', 'Only Statement A'],
+    ['18', 'Every issue had exactly two papers by authors from Logistics area.'],
+    ['19', 'There were exactly two papers by authors from Manufacturing area in the July issue.'],
+    ['20', '6, 5, 7'],
+  ];
+  check('CAT 2021 DILR all 20 keys have independent case solutions and worked explanations',
+    cat2021DilrExpected.every(([n, expected]) => {
+      const q = data.bank[`cat-pyq-2021-dilr-${n}`];
+      return !!q && !q.void &&
+        (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected) &&
+        q.explanation && !q.explanation.startsWith('Answer key transcribed');
+    }),
+    cat2021DilrExpected.map(([n, expected]) => `${n}=${expected}`).join('; '));
+  const cat2021NetworkPassage = data.bank['cat-pyq-2021-dilr-05'] && data.bank['cat-pyq-2021-dilr-05'].passage;
+  const cat2021SmoothiePassage = data.bank['cat-pyq-2021-dilr-11'] && data.bank['cat-pyq-2021-dilr-11'].passage;
+  check('CAT 2021 DILR restores dropped relationship and smoothie table data with provenance',
+    !!cat2021NetworkPassage && /Amudha — 1, 1, 4/.test(cat2021NetworkPassage) &&
+      /secondary-source table\/solution evidence/.test(cat2021NetworkPassage) &&
+      !!cat2021SmoothiePassage && /Hour 1 — ₹23, ₹19, ₹31/.test(cat2021SmoothiePassage) &&
+      /Hour 4 — ₹30, ₹27, ₹22/.test(cat2021SmoothiePassage),
+    `${cat2021NetworkPassage ? cat2021NetworkPassage.slice(-120) : 'network table missing'}; ${cat2021SmoothiePassage ? cat2021SmoothiePassage.slice(-150) : 'smoothie table missing'}`);
   const cat2020Rectangle = data.bank['cat-pyq-2020-qa-22'];
   check('CAT 2020 QA rectangle option restores the OCR-lost pi denominator',
     !!cat2020Rectangle && cat2020Rectangle.options[cat2020Rectangle.answer] === '3√π(5 + 12/π)' &&
@@ -441,6 +467,16 @@ const overlayButton = (re) => {
       return !!q && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected);
     }),
     cat2020DilrExpected.map(([n, expected]) => `${n}=${expected}`).join(', '));
+  const cat2020DriverPassage = data.bank['cat-pyq-2020-dilr-01'] && data.bank['cat-pyq-2020-dilr-01'].passage;
+  const cat2020MarksPassage = data.bank['cat-pyq-2020-dilr-11'] && data.bank['cat-pyq-2020-dilr-11'].passage;
+  const cat2020DILRTableItems = [1, 2, 3, 4, 11, 12, 13, 14, 15, 16].map((n) => data.bank[`cat-pyq-2020-dilr-${String(n).padStart(2, '0')}`]);
+  check('CAT 2020 DILR restores missing driver/marks exhibits and independently explains all table-set answers',
+    !!cat2020DriverPassage && /Arun \| — \| — \| — \| 4 \| — \| ₹1000/.test(cat2020DriverPassage) &&
+      /secondary Apti4all table image/.test(cat2020DriverPassage) &&
+      !!cat2020MarksPassage && /Alva \| 80 \| 75 \| 70 \| 75 \| 60/.test(cat2020MarksPassage) &&
+      /secondary CAT 2020 DILR table images/.test(cat2020MarksPassage) &&
+      cat2020DILRTableItems.every((q) => q && q.explanation && !q.explanation.startsWith('Answer key transcribed')),
+    `${cat2020DILRTableItems.map((q) => q && q.id).join(', ')}; driver=${cat2020DriverPassage ? cat2020DriverPassage.slice(-100) : 'missing'}; marks=${cat2020MarksPassage ? cat2020MarksPassage.slice(-100) : 'missing'}`);
   const cat2020Varc13 = data.bank['cat-pyq-2020-varc-13'];
   check('CAT 2020 VARC Tang textile question remains unscored while Careers360 and Apti4all keys conflict',
     !!cat2020Varc13 && cat2020Varc13.void === true &&
