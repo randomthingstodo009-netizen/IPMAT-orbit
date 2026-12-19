@@ -653,6 +653,14 @@ jobs:
       - name: Topic mocks read correctly in the built page
         run: node tools/topic_mocks_probe.js
 
+      # The CAT full-length practice paper is entirely original, separate from
+      # the Previous Year shelf, and runs with CAT-style section locks/scoring.
+      - name: Original CAT mock data matches its generator
+        run: python3 tools/build_cat_mock01.py --check || { echo '::error title=CAT mock data check failed::Committed CAT paper data does not match the generator.'; exit 1; }
+
+      - name: Original CAT mock is reachable and follows its blueprint
+        run: node tools/cat_mock01_probe.js
+
       # The two IPMAT Rohtak papers carry questions the paper itself dropped.
       # This asserts the cards match the paper, that no note contradicts itself,
       # that a void question is shown but never scored (the maximum excludes it),

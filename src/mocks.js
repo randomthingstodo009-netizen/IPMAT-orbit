@@ -376,7 +376,7 @@ window.initOrbitMocks = function (deps) {
       // penalise a quant item that the section might have exempted.
       return true;
     }
-    return String(sec.qtype || '') === 'sa';
+    return String(sec.qtype || '') === 'sa' || sec.typedNoPenalty === true;
   }
   function patternFor(paper) {
     if (paper.practiceId) {
@@ -1012,9 +1012,11 @@ window.initOrbitMocks = function (deps) {
         : 'ALL IIMS'),
       curCat === 'section' ? 'Sectional papers'
         : curCat === 'previous' ? 'IPMAT previous year papers'
+        : curCat === 'cat' ? 'CAT-style original mocks'
         : 'Full-length mock library',
       curCat === 'section' ? 'One section, one stream, one block — exactly like sitting a real exam section. Pick the section, then the block, then a paper.'
         : curCat === 'previous' ? 'Actual previous-year papers, each with its own sections, timings and marking. Pattern mocks are kept separate.'
+        : curCat === 'cat' ? 'Original CAT-pattern practice papers. These are not official CAT papers or previous-year questions.'
         : 'Pattern mocks written to each exam’s published blueprint, plus the real IPMAT Indore papers under Previous Year. Fixed blueprints, multi-step questions, no random easy-template sampling.');
     body.replaceChildren();
 
@@ -1038,7 +1040,8 @@ window.initOrbitMocks = function (deps) {
     const rohtakCount = mockPapers.filter(p => p.patternKey === 'rohtak').length;
     const jipmatCount = mockPapers.filter(p => p.patternKey === 'jipmat').length;
     const iimbCount = mockPapers.filter(p => p.patternKey === 'iimb-ug').length;
-    const otherCount = mockPapers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug').length;
+    const catCount = mockPapers.filter(p => p.patternKey === 'cat').length;
+    const otherCount = mockPapers.filter(p => !['indore', 'rohtak', 'jipmat', 'iimb-ug', 'cat'].includes(p.patternKey)).length;
     const previousCount = DATA.papers.filter(p => isPreviousYear(p)).length;
     const tabsDef = [
       { id: 'all', label: 'All Mocks (' + mockPapers.length + ')' },
@@ -1052,6 +1055,7 @@ window.initOrbitMocks = function (deps) {
       // These tabs are the practice library, so they say so.
       { id: 'jipmat', label: 'JIPMAT pattern (' + jipmatCount + ' practice)' },
       { id: 'iimb-ug', label: 'IIM Bangalore UG (' + iimbCount + ' Mocks)' },
+      { id: 'cat', label: 'CAT-style originals (' + catCount + ')' },
       { id: 'other', label: 'Other IIMs (' + otherCount + ')' },
       { id: 'section', label: 'Sectional (' + sectionalCount() + ')' }
     ];
@@ -1302,7 +1306,8 @@ window.initOrbitMocks = function (deps) {
       else if (curCat === 'rohtak') items = mockPapers.filter(p => p.patternKey === 'rohtak');
       else if (curCat === 'jipmat') items = mockPapers.filter(p => p.patternKey === 'jipmat');
       else if (curCat === 'iimb-ug') items = mockPapers.filter(p => p.patternKey === 'iimb-ug');
-      else if (curCat === 'other') items = mockPapers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug');
+      else if (curCat === 'cat') items = mockPapers.filter(p => p.patternKey === 'cat');
+      else if (curCat === 'other') items = mockPapers.filter(p => !['indore', 'rohtak', 'jipmat', 'iimb-ug', 'cat'].includes(p.patternKey));
 
       // A shelf holding four exams in one column is one long ribbon of cards,
       // and a student cannot tell where Indore ends and JIPMAT begins -- which

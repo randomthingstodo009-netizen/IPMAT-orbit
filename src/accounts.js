@@ -14,8 +14,8 @@
 (() => {
   'use strict';
 
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const $ = (sel, root = typeof document !== 'undefined' ? document : null) => root ? root.querySelector(sel) : null;
+  const $$ = (sel, root = typeof document !== 'undefined' ? document : null) => root ? [...root.querySelectorAll(sel)] : [];
   const auth = window.ORBIT_AUTH;
   const config = window.ORBIT_CONFIG || {};
 
@@ -641,6 +641,10 @@
     const avatar = $('#account-avatar');
     const label = $('#account-label');
     const button = $('#account-button');
+    // Async auth notifications can resolve after a test harness (or host page)
+    // has torn down this UI. Ignore stale paints rather than dereferencing a
+    // detached/missing account header.
+    if (!avatar || !label || !button) return;
 
     if (signedIn) {
       const name = auth.displayName(snap.session, snap.profile);
@@ -720,10 +724,14 @@
   }
 
   function promptGuestOnLoad() {
-    if (!shouldPromptOnLoad()) return;
-    $('#auth-title').textContent = 'Sign in to Orbit';
-    $('#auth-sub').textContent = 'Signing in saves your progress, keeps your streak, and lets you carry on from any device. You can look around first if you like — some things need an account before they start.';
-    openDialog($('#auth-dialog'));
+    const title = $('#auth-title');
+    const sub = $('#auth-sub');
+    const dialog = $('#auth-dialog');
+    // Auth readiness can resolve after the host document has been torn down.
+    if (!title || !sub || !dialog || !shouldPromptOnLoad()) return;
+    title.textContent = 'Sign in to Orbit';
+    sub.textContent = 'Signing in saves your progress, keeps your streak, and lets you carry on from any device. You can look around first if you like — some things need an account before they start.';
+    openDialog(dialog);
   }
 
   auth.subscribe(paint);
