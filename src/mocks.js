@@ -691,14 +691,53 @@ window.initOrbitMocks = function (deps) {
       note: 'Past questions grouped by topic, with each exam kept separate' },
   ];
 
-  // Public CAT 2022 source papers not yet transcribed into Orbit's scored bank.
-  // Keep these clearly separate from interactive papers, and link directly to
-  // the hosted question-paper PDFs plus the publisher's solution pages.
-  const CAT_SOURCE_PAPERS = [1, 2, 3].map(slot => ({
-    slot,
-    pdf: `https://image-static.collegedunia.com/public/questions/cat/2022/1792755936_CAT-2022-Nov-27-Slot-${slot}-Official-Question-Paper-PDF.pdf`,
-    solutions: `https://collegedunia.com/articles/e-242-cat-2022-slot-${slot}-question-paper-with-solutions-pdf`,
-  }));
+  // Source references for years not yet transcribed into Orbit's scored bank.
+  // A link is not an Orbit PYQ: keep publisher copies, candidate-login access,
+  // and unverified answer keys clearly labeled rather than importing them as
+  // official, scored questions without a verifiable authorized source.
+  const CAT_SOURCE_PAPERS = [
+    {
+      year: 2018,
+      links: [{
+        label: 'Question paper & answer key',
+        url: 'https://www.careers360.com/mba/download/sample-papers/cat-2018-question-paper-and-answer-key',
+        detail: 'Careers360 resource page; says IIM Calcutta released the official paper and key.',
+      }],
+    },
+    {
+      year: 2019,
+      links: [{
+        label: 'Question papers & answer key · Slots 1 and 2',
+        url: 'https://www.careers360.com/mba/download/sample-papers/cat-2019-question-paper-and-answer-key',
+        detail: 'Careers360-hosted compilation; cross-check answers against official CAT records where available.',
+      }],
+    },
+    ...[1, 2, 3].map(slot => ({
+      year: 2022,
+      slot,
+      links: [
+        {
+          label: 'Question paper PDF',
+          url: `https://image-static.collegedunia.com/public/questions/cat/2022/1792755936_CAT-2022-Nov-27-Slot-${slot}-Official-Question-Paper-PDF.pdf`,
+          detail: 'Collegedunia-hosted copy; official provenance not independently verified.',
+          pdf: true,
+        },
+        {
+          label: 'Solutions page',
+          url: `https://collegedunia.com/articles/e-242-cat-2022-slot-${slot}-question-paper-with-solutions-pdf`,
+          detail: 'Secondary-source explanations; verify answers independently.',
+        },
+      ],
+    })),
+    {
+      year: 2026,
+      links: [{
+        label: 'Official CAT website · response / final key',
+        url: 'https://iimcat.ac.in/',
+        detail: 'Official portal; candidate response and key require login. No public complete paper verified.',
+      }],
+    },
+  ];
 
   function mockLanding() {
     setHeader('MOCK', 'Mock',
@@ -723,14 +762,14 @@ window.initOrbitMocks = function (deps) {
   }
 
   function showCatSourcePaper(paper) {
-    setHeader('CAT / PREVIOUS YEAR', `CAT 2022 Slot ${paper.slot}`, 'Original question-paper PDF · source reference');
+    setHeader('CAT / PREVIOUS YEAR', `CAT ${paper.year} Slot ${paper.slot}`, 'Source-hosted question-paper PDF · reference only');
     dialog.classList.remove('exam-mode', 'is-wide');
     body.replaceChildren();
     body.append(btn('‹ CAT source papers', 'mx-link', () => previousLanding()));
     body.append(h('p', 'mx-source-note',
       'This is the source-hosted paper displayed inside Orbit. It is a reading reference, not an interactive or scored Orbit test.'));
     const frame = h('iframe', 'mx-source-pdf');
-    frame.title = `CAT 2022 Slot ${paper.slot} question paper PDF`;
+    frame.title = `CAT ${paper.year} Slot ${paper.slot} question paper PDF`;
     frame.loading = 'lazy';
     frame.referrerPolicy = 'no-referrer';
     frame.src = paper.pdf;
@@ -778,33 +817,30 @@ window.initOrbitMocks = function (deps) {
     });
     body.append(list);
 
-    const sourceHeading = h('h3', 'mx-source-heading', 'More CAT papers · 2022');
+    const sourceHeading = h('h3', 'mx-source-heading', 'More CAT papers · 2018–2026');
     sourceHeading.id = 'cat-source-papers-heading';
     body.append(sourceHeading);
     const sourceNote = h('p', 'mx-source-note',
-      'Question papers and secondary-source solutions, hosted off-site. These links are reference material, not timed or scored Orbit tests.');
+      'External reference links only—not interactive or scored Orbit tests. Publisher-hosted copies and answer keys are labeled by provenance; CAT 2026 currently points to the official login portal because no public complete paper was verified.');
     body.append(sourceNote);
     const sourceList = h('div', 'mx-menu');
     CAT_SOURCE_PAPERS.forEach(paper => {
-      const links = [
-        { label: 'Question paper PDF', url: paper.pdf, detail: 'PDF · Collegedunia-hosted copy' },
-        { label: 'Solutions page', url: paper.solutions, detail: 'Secondary-source explanations · opens on Collegedunia' },
-      ];
-      links.forEach(link => {
+      paper.links.forEach(link => {
         const a = h('a', 'mx-menu-row mx-source-link');
         a.href = link.url;
         a.rel = 'noopener noreferrer';
-        if (link.label === 'Solutions page') a.target = '_blank';
+        if (!link.pdf) a.target = '_blank';
         const copy = h('span', 'mx-menu-copy');
-        copy.append(h('strong', '', `CAT 2022 Slot ${paper.slot} · ${link.label}`));
+        const sitting = paper.slot ? ` Slot ${paper.slot}` : '';
+        copy.append(h('strong', '', `CAT ${paper.year}${sitting} · ${link.label}`));
         copy.append(h('span', '', link.detail));
         a.append(copy);
         a.append(h('svg', 'icon mx-menu-arrow', ''));
         a.querySelector('svg').innerHTML = '<use href="#i-arrow"/>';
-        if (link.label === 'Question paper PDF') {
+        if (link.pdf) {
           a.addEventListener('click', event => {
             event.preventDefault();
-            showCatSourcePaper(paper);
+            showCatSourcePaper({ year: paper.year, slot: paper.slot, pdf: link.url });
           });
         }
         sourceList.append(a);

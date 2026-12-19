@@ -96,6 +96,17 @@ const overlayButton = (re) => {
   check('mock data loaded', !!(data && data.papers && data.papers.length >= 13),
     String(data && data.papers && data.papers.length));
   check('bank loaded', data && Object.keys(data.bank).length > 2000, String(data && Object.keys(data.bank).length));
+  const publicFeedback = document.querySelector('#feedback');
+  check('public feedback has a form and a public wall',
+    !!publicFeedback && !!publicFeedback.querySelector('#public-feedback-form') && !!publicFeedback.querySelector('#feedback-list'),
+    publicFeedback ? 'section and form rendered' : 'feedback section missing');
+  check('feedback gives clear public-display notice and requires consent',
+    !!publicFeedback && /appear publicly here/i.test(text(publicFeedback)) &&
+      !!publicFeedback.querySelector('[name="consent"][required]') &&
+      !!publicFeedback.querySelector('[name="message"][maxlength="600"]'),
+    publicFeedback ? text(publicFeedback.querySelector('.feedback-privacy')) : 'feedback section missing');
+  check('feedback wall has a footer shortcut',
+    !!document.querySelector('.site-footer a[href="#feedback"]'), 'footer Feedback link');
 
   let dangling = 0;
   for (const p of [...data.papers, ...data.topics]) {
@@ -127,6 +138,17 @@ const overlayButton = (re) => {
       q.figures.spec.asset === 'cat2021-sales') &&
       cat2021DilrQ1.answer === 3 && cat2021DilrQ1.options[3] === '13.5',
     cat2021DilrQ1 ? `key=${cat2021DilrQ1.options[cat2021DilrQ1.answer]}; figure=${cat2021DilrQ1.figures && cat2021DilrQ1.figures.kind}` : 'question missing');
+  const contaminatedTypedKeys = [
+    ['cat-pyq-2020-dilr-16', '4'],
+    ['cat-pyq-2021-dilr-10', '4'],
+    ['cat-pyq-2021-dilr-14', '6'],
+  ];
+  check('CAT 2020/2021 short-answer keys stop before the next caselet',
+    contaminatedTypedKeys.every(([id, answer]) => {
+      const q = data.bank[id];
+      return q && q.qtype === 'sa' && q.answerText === answer && !/Ten musicians|Ganga, Kaveri|A journal plans/i.test(q.answerText);
+    }),
+    contaminatedTypedKeys.map(([id]) => `${id}=${data.bank[id] && data.bank[id].answerText}`).join(' | '));
   const cat2021Qa1 = data.bank['cat-pyq-2021-qa-01'];
   check('CAT 2021 QA Q1 renders its rational expression with a superscript and explicit fraction',
     !!cat2021Qa1 && cat2021Qa1.prompt ===
@@ -642,15 +664,21 @@ const overlayButton = (re) => {
   click(buttonByText(body(), /^Previous Year Papers/));
   await wait(30);
   const catSourceLinks = [...body().querySelectorAll('#cat-source-papers-heading ~ .mx-menu a.mx-source-link')];
-  check('CAT 2022 source papers are linked for all three slots without pretending to be scored tests',
-    catSourceLinks.length === 6 && [1, 2, 3].every((slot) =>
-      catSourceLinks.some((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Question paper PDF`)) &&
-      catSourceLinks.some((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Solutions page`))) &&
-      catSourceLinks.every((a) => a.href.includes('collegedunia.com') && a.rel.includes('noopener')) &&
+  check('CAT source references cover 2018–2026 while disclosing publisher and login limitations',
+    catSourceLinks.length === 9 &&
+      catSourceLinks.some((a) => a.textContent.includes('CAT 2018 · Question paper & answer key') && a.href.includes('careers360.com')) &&
+      catSourceLinks.some((a) => a.textContent.includes('CAT 2019 · Question papers & answer key') && a.href.includes('careers360.com')) &&
+      catSourceLinks.some((a) => a.textContent.includes('CAT 2026 · Official CAT website') && a.href === 'https://iimcat.ac.in/') &&
+      catSourceLinks.some((a) => a.textContent.includes('No public complete paper verified')) &&
       [1, 2, 3].every((slot) =>
+        catSourceLinks.some((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Question paper PDF`)) &&
+        catSourceLinks.some((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Solutions page`))) &&
+      catSourceLinks.every((a) => a.rel.includes('noopener')) &&
+      [1, 2, 3].every((slot) =>
+        catSourceLinks.find((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Question paper PDF`)).href.includes('collegedunia.com') &&
         catSourceLinks.find((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Question paper PDF`)).target === '' &&
         catSourceLinks.find((a) => a.textContent.includes(`CAT 2022 Slot ${slot} · Solutions page`)).target === '_blank'),
-    `${catSourceLinks.length} CAT 2022 source links`);
+    `${catSourceLinks.length} CAT source links`);
   click(catSourceLinks.find((a) => a.textContent.includes('CAT 2022 Slot 1 · Question paper PDF')));
   await wait(30);
   const embeddedCatPdf = body().querySelector('iframe.mx-source-pdf');

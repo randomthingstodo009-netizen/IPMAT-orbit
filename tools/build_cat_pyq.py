@@ -296,11 +296,22 @@ def parse_inline_key(raw: str) -> str | None:
     tail = raw[m.end():]
     tail = re.split(r"(?im)(?:^|\n)\s*(?:CAREERS360|CAT 20\d\d|\d{1,3})\s*$", tail)[0]
     parts = [m.group(1).strip()]
-    if not parts[0]:
-        parts.extend(line.strip() for line in tail.splitlines() if line.strip())
-    else:
-        parts.extend(line.strip() for line in tail.splitlines() if line.strip())
-    return " ".join(parts).strip() or None
+    parts.extend(line.strip() for line in tail.splitlines() if line.strip())
+    answer = " ".join(parts).strip()
+    # Inline answer exports sometimes concatenate the next DILR set immediately
+    # after a short TITA key (for example, "Correct Answer- 4" followed by a
+    # new caselet). Do not turn the caselet into part of the accepted response:
+    # it makes the right numeric answer impossible to enter and can mis-score
+    # students. Numeric keys are complete on their own line; preserve any
+    # wrapped free-text/MCQ key wording for the option matcher below.
+    first_line = (m.group(1).strip() or next(
+        (line.strip() for line in tail.splitlines() if line.strip()), ""))
+    if re.fullmatch(
+        r"[-+−]?\d+(?:\.\d+)?(?:\s*,\s*[-+−]?\d+(?:\.\d+)?)*(?:\s*/\s*\d+)?",
+        first_line,
+    ):
+        return first_line
+    return answer or None
 
 
 def find_options_and_prompt(raw: str, *, five_label_stem: bool = False) -> tuple[str, list[str]]:
