@@ -33,6 +33,36 @@ EXPLANATION = "Answer key transcribed from the supplied CAT PYQ source. A worked
 # the full question, passage and options. The answer is independently confirmed
 # by Arun Sharma Academy and 2IIM, and follows directly from the set constraints.
 # Keep the source-text guard so a future parser/source change cannot misapply it.
+# Correct math typography that the source PDF's OCR/text layer flattens. These
+# overrides are guarded by stable question text so a changed source cannot be
+# silently rewritten as though it were the same item.
+PROMPT_OVERRIDES = {
+    "cat-pyq-2023-qa-01": ("If x and y are real numbers", "If x and y are real numbers such that x² + (x − 2y − 1)² = −4y(x + y), then the value of x − 2y is"),
+    "cat-pyq-2023-qa-02": ("If 5 x + 9", "If √(5x + 9) + √(5x − 9) = 3(2 + √2), then √(10x + 9) is equal to"),
+    "cat-pyq-2023-qa-03": ("least positive integer such that 168", "Let n be the least positive integer such that 168 is a factor of 1134ⁿ. If m is the least positive integer such that 1134ⁿ is a factor of 168ᵐ, then m + n equals"),
+    "cat-pyq-2023-qa-04": ("x 2 + 12 = 4 and", "If x and y are positive real numbers such that logₓ(x² + 12) = 4 and 3 logᵧ x = 1, then x + y equals"),
+    "cat-pyq-2023-qa-05": ("integer solutions of equation", "The number of integer solutions of the equation 2|x|(x² + 1) = 5x² is"),
+    "cat-pyq-2023-qa-06": ("The equation x 3", "The equation x³ + (2r + 1)x² + (4r − 1)x + 2 = 0 has −2 as one of the roots. If the other two roots are real, then the minimum possible non-negative integer value of r is"),
+    "cat-pyq-2023-qa-07": ("two distinct roots of the equation", "Let α and β be the two distinct roots of 2x² − 6x + k = 0, such that α + β and αβ are the distinct roots of x² + px + p = 0. Then the value of 8(k − p) is"),
+    "cat-pyq-2023-qa-17": ("circle x 2 + y 2", "Let C be the circle x² + y² + 4x − 6y − 3 = 0, and L be the locus of the point of intersection of a pair of tangents to C with the angle between the two tangents equal to 60°. Then the point at which L touches the line x = 6 is"),
+    "cat-pyq-2023-qa-21": ("positive and distinct real numbers", "For some positive and distinct real numbers x, y, and z, if 1/(√y + √z) is the arithmetic mean of 1/(√x + √z) and 1/(√x + √y), then the relationship which will always hold true is"),
+    "cat-pyq-2020-qa-05": ("If log4 5", "If log₄ 5 = (log₄ y)(log₆ √5), then y equals"),
+    "cat-pyq-2020-qa-09": ("4096", "If x = 4096⁽⁷⁺⁴√³⁾, then which of the following equals 64?"),
+    "cat-pyq-2020-qa-13": ("Among 100 students", "Among 100 students, x₁ have birthdays in January, x₂ have birthdays in February, and so on. If x₀ = max(x₁, x₂, …, x₁₂), then the smallest possible value of x₀ is"),
+    "cat-pyq-2020-qa-15": ("distinct positive integer-valued solutions", "How many distinct positive integer-valued solutions exist to the equation (x² − 7x + 11)(x² − 13x + 42) = 1?"),
+    "cat-pyq-2021-qa-04": ("If 5 - log10 root", "If 5 − log₁₀√(1 + x) + 4 log₁₀√(1 − x) = log₁₀(1 / (1 − x²)), then 100x equals"),
+    "cat-pyq-2021-qa-08": ("|x2 - 4 x - 13|", "If r is a constant such that |x² − 4x − 13| = r has exactly three distinct real roots, then the value of r is"),
+    "cat-pyq-2021-qa-22": ("If x0 = 1, x1 = 2", "If x₀ = 1, x₁ = 2, and xₙ₊₂ = (1 + xₙ₊₁) / xₙ, n = 0, 1, 2, 3, …, then x₂₀₂₁ is equal to?"),
+    "cat-pyq-2024-qa-01": ("area, in sq. units", "In the XY-plane, the area, in sq. units, of the region defined by the inequalities y ≥ x + 4 and −4 ≤ x² + y² + 4(x − y) ≤ 0 is"),
+    "cat-pyq-2024-qa-02": ("sum of all real values of k", "The sum of all real values of k for which (1/8)ᵏ × (1/32768)^(1/3) = (1/8) × (1/32768)^(1/k), is"),
+    "cat-pyq-2024-qa-05": ("For any natural number n", "For any natural number n, let aₙ = ⌊√n⌋, the largest integer not exceeding √n. Then the value of a₁ + a₂ + ⋯ + a₅₀ is"),
+    "cat-pyq-2024-qa-07": ("positive real number", "If x is a positive real number such that 4 log₁₀ x + 4 log₁₀₀ x + 8 log₁₀₀₀ x = 13, then the greatest integer not exceeding x is"),
+    "cat-pyq-2024-qa-08": ("positive square root of 29", "If a + b√n is the positive square root of 29 − 12√5, where a and b are integers and n is a natural number, then the maximum possible value of a + b + n is"),
+    "cat-pyq-2024-qa-10": ("real numbers satisfying", "Let x, y, and z be real numbers satisfying 4(x² + y² + z²) = a and 4(x − y − z) = 3 + a. Then a equals"),
+    "cat-pyq-2024-qa-17": ("common negative root", "If the equations x² + mx + 9 = 0, x² + nx + 17 = 0, and x² + (m + n)x + 35 = 0 have a common negative root, then the value of 2m + 3n is"),
+    "cat-pyq-2024-qa-19": ("arithmetic progression", "Suppose x₁, x₂, x₃, …, x₁₀₀ are in arithmetic progression such that x₅ = −4 and 2x₆ + 2x₉ = x₁₁ + x₁₃. Then x₁₀₀ equals"),
+}
+
 VERIFIED_KEY_OVERRIDES = {
     "cat-pyq-2020-dilr-18": {
         "prompt_contains": "Who among the following is DEFINITELY an expert in mridangam",
@@ -49,11 +79,34 @@ VERIFIED_KEY_OVERRIDES = {
             "so J must be mridangam-only. The answer is J (option B)."
         ),
     },
+    # The transcript's key says 16.5, but the graph's 2019 office-supply
+    # markers sum to 13.5; independent worked solutions also identify 13.5.
+    # Keep a source-shape guard so this correction cannot drift to another item.
+    "cat-pyq-2021-dilr-01": {
+        "prompt_contains": "The total sales (in ₹ million) in 2019 from products in office supplies category",
+        "options": ["16.5", "12.5", "18.0", "13.5"],
+        "answer": 3,
+        "explanation": (
+            "Read the 2019 markers for the office-supply subcategories from the graph: "
+            "Binders 3.6 + Art 0.4 + Appliances 1.9 + Envelopes 0.4 + Fasteners 0.1 "
+            "+ Labels 0.2 + Paper 1.5 + Storage 4.3 + Supplies 1.1 = 13.5 million. "
+            "The supplied transcript's answer line says 16.5, which conflicts with "
+            "the graph; the graph gives option D, 13.5."
+        ),
+    },
 }
 
 
 def clean_lines(value: str, *, keep_standalone_numbers: bool = False) -> list[str]:
     value = value.replace("\f", "\n").replace("\u200b", "").replace("\u200b", "")
+    # CAREERS360's PDF text layer uses a private-use symbol font for common
+    # Greek/geometry and inequality characters. Restore those glyphs instead
+    # of leaking tofu/private-use characters into every paper.
+    value = value.translate(str.maketrans({
+        "\uf044": "Δ", "\uf061": "α", "\uf062": "β", "\uf070": "π",
+        "\uf07b": "{", "\uf07d": "}", "\uf0a3": "≤", "\uf0b3": "≥",
+        "\uf0bc": "…",
+    }))
     value = value.replace("CAREERS360", "\n")
     out = []
     for raw in value.splitlines():
@@ -350,6 +403,8 @@ def key_to_answer(key: str | None, options: list[str]) -> tuple[str, int | None,
 
 
 def set_count_from_context(context: str) -> int:
+    if re.search(r"(?i)schematic diagram.*12 rectangular houses", context, re.S):
+        return 5
     m = re.search(r"(?i)(?:questions|question)\s+(\d+)\s*[–-]\s*(\d+)", context)
     if m:
         return max(1, int(m.group(2)) - int(m.group(1)) + 1)
@@ -369,6 +424,11 @@ def context_after_block(raw: str, inline_key: bool) -> str:
     if inline_key:
         match = ANSWER_RE.search(raw)
         return raw[match.end():] if match else ""
+    # This 2023 housing diagram follows Q5, while its first question is Q6.
+    # Keep the complete exhibit preamble rather than only the final clue list.
+    housing = re.search(r"(?is)(?:^|\n)\s*The schematic diagram below shows 12 rectangular houses", raw)
+    if housing:
+        return raw[housing.start():]
     # With end-of-document key tables, a new passage/set appears after the
     # previous question's options. The text export often places it in the same
     # block; recognize its own directions rather than mistaking option D for a
@@ -400,11 +460,12 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
             context_candidate = clean_context(raw_section[:block["start"]])
         else:
             context_candidate = clean_context(context_after_block(previous_raw, inline_source))
-        if len(context_candidate) > 180 and re.search(
+        if remaining <= 0 and len(context_candidate) > 180 and re.search(
             r"(?i)(passage|following information|following table|following chart|following figure|"
             r"the chart|the table|additional facts|following facts|following data|read the information|"
             r"comprehension|set of questions|question below|directions for questions|a journal|"
-            r"visa processing office|round table|web surfers|countries engage|train travels)", context_candidate
+            r"visa processing office|round table|web surfers|countries engage|train travels|"
+            r"horizontal bars|aggregate sales|schematic diagram|housing complex)", context_candidate
         ):
             active_passage = context_candidate
             remaining = set_count_from_context(context_candidate)
@@ -418,6 +479,11 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
         )
         prompt = re.sub(r"(?is)^Q\s*[.>]\s*\d+\s*[).:-]\s*", "", prompt).strip()
         prompt = re.sub(r"(?is)^Question\s+\d+\s*[-–:]\s*", "", prompt).strip()
+        if year == 2021 and key == "qa" and block["number"] == 1:
+            # The text export loses the superscript and fraction layout. Restore
+            # the expression from its source sequence so x2 cannot read as x·2.
+            if re.search(r"(?i)f\(x\)\s*=\s*x2\+2x−15/x2−7x−18", prompt):
+                prompt = "f(x) = (x² + 2x − 15) / (x² − 7x − 18) is negative if and only if"
         answer_key = inline_key if inline_source else (key_map or {}).get(key, {}).get(block["number"])
         # Para-jumbles and odd-one-out items use labelled sentences as the
         # question data, not selectable MCQ alternatives.
@@ -457,6 +523,39 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
             prompt = clean_text(raw_question)
         qtype, answer, answer_text, void = key_to_answer(answer_key, options)
         qid = f"cat-pyq-{year}-{key}-{block['number']:02d}"
+        prompt_override = PROMPT_OVERRIDES.get(qid)
+        if prompt_override:
+            expected, corrected = prompt_override
+            if expected.casefold() not in prompt.casefold():
+                raise ValueError(f"{qid}: source no longer matches the math-notation repair")
+            prompt = corrected
+        if qid == "cat-pyq-2023-qa-21":
+            if "arithmetic mean" not in prompt or len(options) != 4:
+                raise ValueError(f"{qid}: source no longer matches the verified radical-option repair")
+            options = [
+                "√x, √y, and √z are in arithmetic progression",
+                "√x, √z, and √y are in arithmetic progression",
+                "y, x, and z are in arithmetic progression",
+                "x, y, and z are in arithmetic progression",
+            ]
+            qtype, answer, answer_text, void = "mcq", 2, None, False
+        if qid == "cat-pyq-2020-qa-15":
+            if "positive integer-valued solutions" not in prompt or options != ["6", "2 16 16", "4", "8"]:
+                raise ValueError(f"{qid}: source no longer matches the verified option cleanup")
+            options = ["6", "2", "4", "8"]
+        if qid == "cat-pyq-2024-qa-02":
+            # The PDF extraction reverses stacked numerator/denominator glyphs;
+            # restore the options and answer from the independently rendered
+            # 2IIM question (the equation gives a sum of roots of -2/3).
+            if "sum of all real values of k" not in prompt.casefold():
+                raise ValueError(f"{qid}: source no longer matches the verified fraction repair")
+            options = ["2/3", "−2/3", "4/3", "−4/3"]
+            qtype, answer, answer_text, void = "mcq", 1, None, False
+        if qid == "cat-pyq-2024-qa-10":
+            if "real numbers satisfying" not in prompt or options != ["1", "3", "4/1", "13"]:
+                raise ValueError(f"{qid}: source no longer matches the verified option repair")
+            options = ["3", "1 1/3", "1", "4"]
+            qtype, answer, answer_text, void = "mcq", 0, None, False
         # In the source transcript for CAT 2023 VARC Q5, "A." labels the stem
         # and the answer choices run B-E. The answer table's B therefore maps
         # to the first displayed choice, not zero-based option index 1.
@@ -485,6 +584,23 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
         }
         if passage:
             item["passage"] = passage
+        figure_asset = None
+        if year == 2021 and key == "dilr" and 1 <= block["number"] <= 4:
+            figure_asset = "cat2021-sales"
+        elif year == 2023 and key == "dilr" and 6 <= block["number"] <= 10:
+            figure_asset = "cat2023-houses"
+        elif year == 2024 and key == "dilr":
+            if 1 <= block["number"] <= 4:
+                figure_asset = "cat2024-candlesticks"
+            elif 15 <= block["number"] <= 18:
+                figure_asset = "cat2024-stars"
+            elif 19 <= block["number"] <= 22:
+                figure_asset = "cat2024-countries"
+        if figure_asset:
+            item["figures"] = {
+                "kind": "cat-pyq-embedded-image",
+                "spec": {"asset": figure_asset},
+            }
         if len(options) == 4 and all(option.strip() for option in options):
             item["options"] = options
         if answer is not None:
@@ -762,6 +878,24 @@ def parse_2025_section(key: str, label: str, raw_section: str, slot: int) -> lis
             item["passage"] = embedded_passage
         elif number in group_passages:
             item["passage"] = group_passages[number]
+        figure_asset = None
+        if key == "dilr":
+            if slot == 1 and 43 <= number <= 45:
+                figure_asset = "cat2025-tariffs"
+            elif slot == 2 and 39 <= number <= 42:
+                figure_asset = "cat2025-research"
+            elif slot == 3 and 34 <= number <= 37:
+                figure_asset = "cat2025-puzzle-progress"
+        if figure_asset:
+            item["figures"] = {
+                "kind": "cat-pyq-embedded-image",
+                "spec": {"asset": figure_asset},
+            }
+        if slot == 1 and key == "dilr" and 43 <= number <= 45:
+            item["figures"] = [
+                {"kind": "cat-pyq-embedded-image", "spec": {"asset": "cat2025-tariff-radar"}},
+                {"kind": "cat-pyq-embedded-image", "spec": {"asset": "cat2025-tariffs"}},
+            ]
         out.append(item)
     out.sort(key=lambda item: int(item["id"].rsplit("-", 1)[1]))
     return out

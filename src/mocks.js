@@ -1920,7 +1920,8 @@ window.initOrbitMocks = function (deps) {
   // that a student reads before the questions -- rather than as part of the
   // question itself, like a number ring.
   const EXHIBIT_KINDS = { 'b2-image': true, 'pie-chart': true, 'bar-chart': true,
-                          'data-table': true, 'venn-sets': true };
+                          'data-table': true, 'venn-sets': true,
+                          'cat-pyq-embedded-image': true };
   function hasExhibit(figures) {
     if (!figures) return false;
     return (Array.isArray(figures) ? figures : [figures])

@@ -490,8 +490,11 @@ check(jipFull.length === 6 && jipFull.some(c => /JIPMAT 2024/.test(c.textContent
 // Leave the dialog where the next section expects it: no step selected.
 window.__orbitMocks.openCatalogue('previous');
 
-const rows = [...body.querySelectorAll('.mx-menu-row')];
-check(rows.length === 2, 'Previous Year offers two sections', String(rows.length));
+const rows = [...body.querySelectorAll('button.mx-menu-row')];
+check(rows.length === 2, 'Previous Year offers two in-app sections', String(rows.length));
+const sourceRows = [...body.querySelectorAll('a.mx-source-link')];
+check(sourceRows.length === 6, 'Previous Year also lists six CAT 2022 reference links',
+  String(sourceRows.length));
 const labels = rows.map(r => r.textContent);
 check(labels.some(t => /Full Length Papers/.test(t)), 'one is Full Length Papers', labels.join(' | '));
 check(labels.some(t => /JIPMAT/.test(t)),

@@ -282,10 +282,10 @@ def page_mock_tests(mocks, by_section, by_type):
     sample = render_question(mocks, 'ind-mcq-01', 'Sample from an IPMAT Indore pattern mock')
     body = f"""
 <h1>Free IPMAT mock tests with timers, marking and solutions</h1>
-<p class="lede">{len(mocks['papers'])} full-length papers for IIM Indore, IPMAT Rohtak, JIPMAT, IIM Bangalore and IIM Kozhikode &mdash; {pattern_n} written against each institute&rsquo;s published pattern and {pyp_n} the real published papers &mdash; {total_q:,} curated questions in all.</p>
-{facts((len(mocks['papers']), 'full-length mocks'), (f'{total_q:,}', 'questions in the bank'),
-       (f'{by_type.get("mcq", 0):,}', 'MCQs'), (f'{by_type.get("sa", 0)}', 'short-answer items'))}
-<p>Each paper is timed, marked with negative marking where the real exam applies it, and ships with a worked solution for every question. Nothing is randomly sampled: every paper has a fixed blueprint, so two students sitting "Mock 03" see the same paper and a score is comparable.</p>
+<p class="lede">{len(mocks['papers'])} full-length papers for IIM Indore, IPMAT Rohtak, JIPMAT, IIM Bangalore and IIM Kozhikode: {pattern_n} original pattern mocks and {pyp_n} real previous-year papers, with {total_q:,} questions in all.</p>
+{facts((len(mocks['papers']), 'full-length papers'), (pattern_n, 'original pattern mocks'),
+       (pyp_n, 'real previous-year papers'), (f'{total_q:,}', 'questions in the bank'))}
+<p>Each paper has a fixed question set and exam-specific scoring. Original pattern mocks include worked explanations; previous-year papers preserve the source key where it is available, and questions whose text or key cannot be verified are shown as unscored rather than guessed.</p>
 <h2>The {len(mocks['papers'])} papers</h2>
 <table><thead><tr><th>Paper</th><th>Questions</th><th>Duration</th><th>Sections</th></tr></thead>
 <tbody>{rows}</tbody></table>
@@ -396,12 +396,12 @@ def page_practice(mocks, by_section, by_type):
 <p class="lede">{total_qs:,} practice questions in {total_sets} timed sets, organised by topic so you can drill the thing that is actually costing you marks.</p>
 {facts((f'{total_qs:,}', 'practice questions'), (f'{total_sets}', 'timed sets'),
        (f'{len(rows)}', 'streams'), ('+4 / &minus;1', 'marking, as in the exam'))}
-<p>Every question is written at exam-plus difficulty &mdash; the standard the harder IPMAT papers set, not a school test. Each one carries a full explanation plus, where it applies, a shortcut that saves time under the clock and a named trap that catches students who rush.</p>
+<p>These are focused practice sets, not additional full-length mocks. Set descriptions state the topic, question count and timing; the runner presents each question with its available explanation and applies the marking for its answer type.</p>
 <h2>What is in the shelf</h2>
 <table><thead><tr><th>Topic</th><th>Stream</th><th>Sets</th><th>Questions</th><th>Covers</th></tr></thead><tbody>{group_rows}</tbody></table>
 {sample}
 <h2>Why topic drills work</h2>
-<p>A mock gives you a score. A drill gives you a diagnosis. Twenty percentages questions in a row expose whether you actually know successive-change arithmetic or have been guessing your way through it &mdash; and the shortcut note on each question shows the method that fits in 40 seconds.</p>
+<p>A mock measures performance across a whole paper; a topic drill isolates one skill so you can practise it deliberately. Use the set label to choose between a short single-caselet drill, a topic set and a full section, then review the explanation shown for each question.</p>
 <p class="note">Practice sets are marked the way the section they belong to is marked: +4 / &minus;1 for MCQ, no negative marking for numeric answers.</p>
 <p><a class="cta" href="../">Open the practice shelf</a></p>
 <p>Want the whole paper? <a href="../ipmat-mock-tests">Mock tests</a>. Want one section under time? <a href="../ipmat-sectional-mocks">Sectional mocks</a>. Building vocabulary? <a href="../ipmat-vocabulary">Vocabulary</a>.</p>
@@ -693,7 +693,7 @@ def page_previous_papers(mocks):
     body = f"""
 <h1>IPMAT previous year papers &mdash; what is actually available, and what to practise</h1>
 <p class="lede">IPMAT papers are not all published. This page links the official documents that do exist, shows the pattern each institute sets, and explains how to practise when there is no paper to download.</p>
-<p class="note"><strong>Straight answer first:</strong> {previous_note} are here, as full-length mocks under <strong>Mock &rarr; Previous Year Papers</strong>, with each paper&rsquo;s own sections, timings and marking. The other {pattern_count} papers in the library are curated practice written to each institute&rsquo;s published pattern.</p>
+<p class="note"><strong>Straight answer first:</strong> {previous_note} are here as full-length previous-year papers under <strong>Mock &rarr; Previous Year Papers</strong>, with each paper&rsquo;s own sections, timings and marking. The other {pattern_count} papers in the library are original pattern mocks written for practice against each institute&rsquo;s published pattern.</p>
 {previous_table}
 <h2>Official documents</h2>
 <p>These are the primary sources the patterns here are checked against. Use them to confirm dates, marking and eligibility &mdash; never a coaching blog.</p>

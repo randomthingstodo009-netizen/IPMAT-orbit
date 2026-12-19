@@ -119,6 +119,63 @@ const overlayButton = (re) => {
     !!cat2020Recovered && !cat2020Recovered.void && cat2020Recovered.qtype === 'mcq' &&
       cat2020Recovered.answer === 1 && cat2020Recovered.options[1] === 'J',
     `answer=${cat2020Recovered && cat2020Recovered.answer}; void=${cat2020Voids.length}`);
+  const cat2021DilrQ1 = data.bank['cat-pyq-2021-dilr-01'];
+  const cat2021DilrSet = [1, 2, 3, 4].map((n) => data.bank[`cat-pyq-2021-dilr-${String(n).padStart(2, '0')}`]);
+  check('CAT 2021 DILR sales set carries its graph and shared case text through all four questions',
+    cat2021DilrSet.every((q) => q && /horizontal bars/i.test(q.passage || '') &&
+      q.figures && q.figures.kind === 'cat-pyq-embedded-image' &&
+      q.figures.spec.asset === 'cat2021-sales') &&
+      cat2021DilrQ1.answer === 3 && cat2021DilrQ1.options[3] === '13.5',
+    cat2021DilrQ1 ? `key=${cat2021DilrQ1.options[cat2021DilrQ1.answer]}; figure=${cat2021DilrQ1.figures && cat2021DilrQ1.figures.kind}` : 'question missing');
+  const cat2021Qa1 = data.bank['cat-pyq-2021-qa-01'];
+  check('CAT 2021 QA Q1 renders its rational expression with a superscript and explicit fraction',
+    !!cat2021Qa1 && cat2021Qa1.prompt ===
+      'f(x) = (x² + 2x − 15) / (x² − 7x − 18) is negative if and only if',
+    cat2021Qa1 ? cat2021Qa1.prompt : 'question missing');
+  const cat2021Graph = window.ORBIT_FIGURES &&
+    window.ORBIT_FIGURES.render('cat-pyq-embedded-image', { asset: 'cat2021-sales' }, 'CAT 2021 Slot 1 sales graph');
+  const cat2023HouseSet = [6, 7, 8, 9, 10].map((n) => data.bank[`cat-pyq-2023-dilr-${String(n).padStart(2, '0')}`]);
+  check('CAT 2023 DILR housing set shows the shared layout through Q10',
+    cat2023HouseSet.every((q) => q && /housing complex/i.test(q.passage || '') &&
+      q.figures && q.figures.spec.asset === 'cat2023-houses'),
+    cat2023HouseSet.map((q) => q && Boolean(q.passage)).join(','));
+  const cat2024GraphQuestions = ['cat-pyq-2024-dilr-01', 'cat-pyq-2024-dilr-15', 'cat-pyq-2024-dilr-19'];
+  const cat2024GraphAssets = ['cat2024-candlesticks', 'cat2024-stars', 'cat2024-countries'];
+  check('CAT 2024 DILR chart-based sets all carry their source exhibits',
+    cat2024GraphQuestions.every((id, i) => data.bank[id] && data.bank[id].figures &&
+      data.bank[id].figures.spec.asset === cat2024GraphAssets[i]),
+    cat2024GraphQuestions.map((id) => data.bank[id] && data.bank[id].figures && data.bank[id].figures.spec.asset).join(', '));
+  const cat2025GraphQuestions = [
+    ['cat-pyq-2025-slot-1-dilr-43', ['cat2025-tariff-radar', 'cat2025-tariffs']],
+    ['cat-pyq-2025-slot-2-dilr-39', ['cat2025-research']],
+    ['cat-pyq-2025-slot-3-dilr-34', ['cat2025-puzzle-progress']],
+  ];
+  check('CAT 2025 DILR chart sets carry their figures while remaining unscored',
+    cat2025GraphQuestions.every(([id, assets]) => {
+      const q = data.bank[id];
+      const figures = Array.isArray(q && q.figures) ? q.figures : [q && q.figures];
+      return q && q.void && figures.map((f) => f && f.spec.asset).join('|') === assets.join('|');
+    }),
+    cat2025GraphQuestions.map(([id]) => id).join(', '));
+  const catFigureAssets = [
+    ['cat2021-sales', 'image/png'], ['cat2023-houses', 'image/jpeg'],
+    ['cat2024-candlesticks', 'image/png'], ['cat2024-stars', 'image/png'],
+    ['cat2024-countries', 'image/png'], ['cat2025-tariffs', 'image/png'],
+    ['cat2025-tariff-radar', 'image/png'], ['cat2025-research', 'image/png'],
+    ['cat2025-puzzle-progress', 'image/png'],
+  ];
+  check('all restored CAT figures are accessible embedded images, not remote dependencies',
+    catFigureAssets.every(([asset, mime]) => {
+      const figure = window.ORBIT_FIGURES && window.ORBIT_FIGURES.render('cat-pyq-embedded-image', { asset });
+      const image = figure && figure.querySelector('img');
+      return image && image.src.startsWith(`data:${mime};base64,`) && image.alt.length > 20;
+    }),
+    catFigureAssets.map(([asset]) => asset).join(', '));
+  check('CAT 2021 sales graph renders its accessibility description',
+    !!cat2021Graph && !!cat2021Graph.querySelector('img') &&
+      cat2021Graph.querySelector('img').src.startsWith('data:image/png;base64,') &&
+      /2019 sales/i.test(cat2021Graph.querySelector('img').alt),
+    cat2021Graph ? cat2021Graph.querySelector('img').src.slice(0, 30) : 'figure renderer missing');
   const cat2020Qa2 = data.bank['cat-pyq-2020-qa-02'];
   check('CAT 2020 QA Q2 keeps numeric choices instead of dropping them as page numbers',
     !!cat2020Qa2 && cat2020Qa2.options.join('|') === '0|40|10|20' && cat2020Qa2.answer === 3,
@@ -155,9 +212,31 @@ const overlayButton = (re) => {
     !!cat2024DilrQ9 && cat2024DilrQ9.options.join('|') === '29%|26%|20%|28%',
     cat2024DilrQ9 ? cat2024DilrQ9.options.join(' | ') : 'question missing');
   const cat2024Qa2 = data.bank['cat-pyq-2024-qa-02'];
-  check('CAT 2024 QA Q2 preserves stacked fractions and its keyed choice',
-    !!cat2024Qa2 && cat2024Qa2.options.join('|') === '3/4|-3/2|3/2|-3' && cat2024Qa2.answer === 3,
-    cat2024Qa2 ? cat2024Qa2.options.join(' | ') : 'question missing');
+  check('CAT 2024 QA Q2 restores stacked fractions and the verified -2/3 key',
+    !!cat2024Qa2 && cat2024Qa2.options.join('|') === '2/3|−2/3|4/3|−4/3' && cat2024Qa2.answer === 1,
+    cat2024Qa2 ? `${cat2024Qa2.options.join(' | ')}; answer=${cat2024Qa2.answer}` : 'question missing');
+  const catMathAudit = [
+    ['cat-pyq-2020-qa-09', '4096⁽⁷⁺⁴√³⁾'],
+    ['cat-pyq-2023-qa-02', '√(5x + 9) + √(5x − 9)'],
+    ['cat-pyq-2023-qa-04', 'logₓ(x² + 12) = 4'],
+    ['cat-pyq-2023-qa-17', 'x² + y² + 4x − 6y − 3 = 0'],
+    ['cat-pyq-2023-qa-21', '1/(√y + √z)'],
+    ['cat-pyq-2020-qa-15', '(x² − 7x + 11)(x² − 13x + 42)'],
+    ['cat-pyq-2021-qa-04', 'log₁₀√(1 + x)'],
+    ['cat-pyq-2021-qa-22', 'xₙ₊₂ = (1 + xₙ₊₁) / xₙ'],
+    ['cat-pyq-2024-qa-01', '−4 ≤ x² + y²'],
+    ['cat-pyq-2024-qa-05', 'aₙ = ⌊√n⌋'],
+    ['cat-pyq-2024-qa-19', 'x₁₀₀'],
+  ];
+  const catMathOptionsOk = data.bank['cat-pyq-2020-qa-15'] &&
+    data.bank['cat-pyq-2020-qa-15'].options.join('|') === '6|2|4|8' &&
+    data.bank['cat-pyq-2024-qa-10'] && data.bank['cat-pyq-2024-qa-10'].options.join('|') === '3|1 1/3|1|4' &&
+    data.bank['cat-pyq-2024-qa-10'].answer === 0 &&
+    data.bank['cat-pyq-2023-qa-21'] && data.bank['cat-pyq-2023-qa-21'].options.length === 4 &&
+    data.bank['cat-pyq-2023-qa-21'].answer === 2;
+  check('CAT 2020–2024 QA math audit renders powers, roots, indices, inequalities, and repaired choices cleanly',
+    catMathAudit.every(([id, fragment]) => data.bank[id] && data.bank[id].prompt.includes(fragment)) && catMathOptionsOk,
+    `${catMathAudit.map(([id, fragment]) => `${id}: ${data.bank[id] && data.bank[id].prompt.includes(fragment)}`).join('; ')}; options repaired=${Boolean(catMathOptionsOk)}`);
   const cat2025VarcQ14 = data.bank['cat-pyq-2025-slot-3-varc-14'];
   const cat2025VarcQ20 = data.bank['cat-pyq-2025-slot-3-varc-20'];
   const cat2025DilrQ33 = data.bank['cat-pyq-2025-slot-2-dilr-33'];
@@ -590,6 +669,51 @@ const overlayButton = (re) => {
     catCards ? text(catCards) : 'cards missing');
   check('CAT original-practice cards are not mixed into the PYQ group',
     !!catCards && !/CAT pattern mock/i.test(text(catCards)), text(catCards));
+
+  // CAT 2025 is deliberately presented as an unscored source extract until the
+  // missing source questions and final key are independently verified. Still
+  // exercise the signed-in attempt path: render, select, save, submit, and open
+  // the source-status explanation rather than silently treating a guess as key.
+  const slot1Card = [...catCards.querySelectorAll('.mx-card')]
+    .find((card) => /CAT 2025 Slot 1/.test(text(card)));
+  check('CAT 2025 Slot 1 card is present', !!slot1Card);
+  const slot1Start = slot1Card && buttonByText(slot1Card, /Start paper/);
+  click(slot1Start);
+  await wait(40);
+  check('CAT 2025 instructions disclose unscored items', /cannot be scored/i.test(text(body())),
+    text(body()).slice(0, 180));
+  const catAgree = document.querySelector('#mx-agree');
+  if (catAgree) { catAgree.checked = true; radio(catAgree); }
+  click(buttonByText(body(), /Begin test/));
+  await wait(50);
+  const catPrompt = text(document.querySelector('.mx-prompt'));
+  check('CAT 2025 question renders after signed-in start', catPrompt.length > 20, catPrompt.slice(0, 90));
+  const catOptions = [...document.querySelectorAll('.mx-option input[type=radio]')];
+  check('CAT 2025 MCQ options render', catOptions.length === 4, String(catOptions.length));
+  if (catOptions[0]) catOptions[0].click();
+  await wait(10);
+  check('CAT 2025 answer selection is interactive', !!catOptions[0] && catOptions[0].checked);
+  click(buttonByText(body(), /Save & next/));
+  await wait(25);
+  check('CAT 2025 answer is reflected as answered',
+    document.querySelectorAll('.mx-palette-item.answered').length === 1,
+    String(document.querySelectorAll('.mx-palette-item.answered').length));
+  click(buttonByText(body(), /Submit test/));
+  await wait(20);
+  click(overlayButton(/Confirm submission/));
+  await wait(90);
+  const catReview = buttonByText(body(), /Review|Solutions|Answer key/);
+  check('CAT 2025 result offers question review', !!catReview);
+  click(catReview);
+  await wait(40);
+  check('CAT 2025 review explains unavailable key and unscored status',
+    /Answer key unavailable in the supplied source/i.test(text(body())), text(body()).slice(0, 180));
+  const showCatSolution = buttonByText(body(), /View Solution/);
+  check('CAT 2025 review offers explanation panel', !!showCatSolution);
+  click(showCatSolution);
+  await wait(25);
+  check('CAT 2025 explanation panel renders source limitation',
+    /Explanation/i.test(text(body())) && /no answer key/i.test(text(body())), text(body()).slice(-240));
 
   // ---- report ---------------------------------------------------------- //
   const failed = results.filter((r) => !r.ok);
