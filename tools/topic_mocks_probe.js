@@ -493,8 +493,10 @@ window.__orbitMocks.openCatalogue('previous');
 const rows = [...body.querySelectorAll('button.mx-menu-row')];
 check(rows.length === 2, 'Previous Year offers two in-app sections', String(rows.length));
 const sourceRows = [...body.querySelectorAll('a.mx-source-link')];
-check(sourceRows.length === 6, 'Previous Year also lists six CAT 2022 reference links',
+check(sourceRows.length === 9, 'Previous Year lists CAT 2018, 2019, 2022 and 2026 source references',
   String(sourceRows.length));
+check(sourceRows.some(a => /CAT 2018/.test(a.textContent)) && sourceRows.some(a => /CAT 2019/.test(a.textContent)) && sourceRows.some(a => /CAT 2026/.test(a.textContent)),
+  'CAT source list names the added years', sourceRows.map(a => a.textContent).join(' | '));
 const labels = rows.map(r => r.textContent);
 check(labels.some(t => /Full Length Papers/.test(t)), 'one is Full Length Papers', labels.join(' | '));
 check(labels.some(t => /JIPMAT/.test(t)),
