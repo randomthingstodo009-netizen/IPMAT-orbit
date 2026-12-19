@@ -38,6 +38,26 @@ sys.path.insert(0, str(ROOT / 'tools'))
 SUPABASE_URL_PLACEHOLDER = '__SUPABASE_URL__'
 SUPABASE_KEY_PLACEHOLDER = '__SUPABASE_PUBLISHABLE_KEY__'
 PUBLIC_CONFIG = ROOT / 'supabase' / 'config.json'
+CAT_PYQ_FIGURE_ASSETS = {
+    'cat2021-sales': ('src/assets/cat-2021-slot1-dilr-sales.png', 'image/png',
+                      'CAT 2021 Slot 1: 2020 sales bars with 2019 sales markers across product subcategories.'),
+    'cat2023-houses': ('src/assets/cat-2023-slot1-dilr-houses.jpg', 'image/jpeg',
+                       'CAT 2023 Slot 1: twelve-house layout, blocks, columns, rows and roads.'),
+    'cat2024-candlesticks': ('src/assets/cat-2024-slot1-dilr-candlesticks.png', 'image/png',
+                             'CAT 2024 Slot 1: candlestick chart of daily prices for shares A to G.'),
+    'cat2024-stars': ('src/assets/cat-2024-slot1-dilr-stars.png', 'image/png',
+                      'CAT 2024 Slot 1: numbers of stars received by bloggers A and B from six surfers.'),
+    'cat2024-countries': ('src/assets/cat-2024-slot1-dilr-countries.png', 'image/png',
+                          'CAT 2024 Slot 1: country counts by region and visitor combination.'),
+    'cat2025-tariffs': ('src/assets/cat-2025-slot1-dilr-tariffs.png', 'image/png',
+                        'CAT 2025 Slot 1: import tariff amount bar chart by exporter and importer.'),
+    'cat2025-tariff-radar': ('src/assets/cat-2025-slot1-dilr-tariff-radar.png', 'image/png',
+                             'CAT 2025 Slot 1: import tariff percentage radar chart.'),
+    'cat2025-research': ('src/assets/cat-2025-slot2-dilr-research.png', 'image/png',
+                         'CAT 2025 Slot 2: research paper counts by author and number of co-authors.'),
+    'cat2025-puzzle-progress': ('src/assets/cat-2025-slot3-dilr-puzzle-progress.png', 'image/png',
+                                'CAT 2025 Slot 3: all-puzzles and visual-puzzles progress charts.'),
+}
 
 # The official address of the site, read from src/config.js so there is one
 # place to change it. Everything below is derived from it: the canonical link,
@@ -83,9 +103,10 @@ def canonical_tags():
     # No article before a number: "a 8,262-question bank" is wrong and will be
     # wrong in the other direction the moment the bank crosses a round number.
     description = (
-        'Free IPMAT preparation from IPMAT Orbit: practise on '
-        f"{shelf['questions']:,} questions, take {shelf['full_length']} full-length "
-        f"mock tests and {shelf['sectionals']} sectional tests. Free for aspiring IIM students.")
+        'Free IPMAT preparation from Orbit: practise on '
+        f"{shelf['questions']:,} questions, sit {shelf['pattern']} original full-length "
+        f"mocks, browse {shelf['previous_year']} real previous-year papers, and take "
+        f"{shelf['sectionals']} sectionals. Free, and stays free.")
     # Structured data lets Google show the site name rather than the raw URL.
     structured = json.dumps({
         '@context': 'https://schema.org',
@@ -306,6 +327,7 @@ def build():
         '/*__PRIVATE_FILES__*/': 'src/private-files.js',
         '/*__SITE_RESOURCES__*/': 'src/site-resources.js',
         '/*__TUTOR__*/': 'src/tutor.js',
+        '/*__PUBLIC_FEEDBACK__*/': 'src/public-feedback.js',
         # KaTeX renders the maths. The formula key needs real fraction bars and
         # radicals, not ASCII approximations. Vendored and inlined, so the page
         # still fetches nothing at runtime.
@@ -321,6 +343,11 @@ def build():
         if marker not in html:
             raise SystemExit(f'index.template.html is missing the {marker} slot')
         html = html.replace(marker, (ROOT / path).read_text())
+    figure_map = {
+        name: {'src': data_uri(path, mime), 'alt': alt}
+        for name, (path, mime, alt) in CAT_PYQ_FIGURE_ASSETS.items()
+    }
+    html = html.replace('/*__CAT_PYQ_FIGURES_DATA__*/', json.dumps(figure_map))
 
     # The spoken cues go in once, as a small key -> data-URI map. Writing them
     # inline at every reference would add tens of megabytes for no benefit.

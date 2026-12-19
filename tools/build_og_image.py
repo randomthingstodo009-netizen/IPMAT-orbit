@@ -49,7 +49,7 @@ def text_lines() -> list[str]:
     """The two lines under the wordmark, from the derived counts."""
     c = shelf_counts.counts()
     return [
-        f"{c['full_length']} full-length mocks · {c['sectionals']} sectionals",
+        f"{c['pattern']} pattern mocks · {c['previous_year']} PYQ papers · {c['sectionals']} sectionals",
         f"{c['questions']:,} questions · Free, and stays free.",
     ]
 

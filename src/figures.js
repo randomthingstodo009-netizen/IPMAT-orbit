@@ -30,6 +30,9 @@
  */
 (function (window) {
   const NS = 'http://www.w3.org/2000/svg';
+  // CAT PYQ diagrams are inlined at build time to keep the self-contained
+  // papers readable offline, with their alt text stored alongside the data URI.
+  const CAT_PYQ_FIGURES = window.ORBIT_CAT_PYQ_FIGURES || {};
 
   function svgEl(tag, attrs) {
     const node = document.createElementNS(NS, tag);
@@ -993,7 +996,18 @@
     return { svg: polynomialGraph(spec, 300), legend: null };
   }
 
+  function catPyqEmbeddedImage(spec) {
+    const figure = CAT_PYQ_FIGURES[String((spec && spec.asset) || '')];
+    if (!figure || !figure.src) return null;
+    const image = document.createElement('img');
+    image.src = figure.src;
+    image.alt = figure.alt || 'Figure from a CAT previous-year paper.';
+    image.className = 'orbit-figure-svg orbit-figure-cat-chart';
+    return { svg: image };
+  }
+
   const KINDS = {
+    'cat-pyq-embedded-image': catPyqEmbeddedImage,
     'pie-chart': activityPie,
     'bar-chart': barFigure,
     'number-ring': numberCircle,
