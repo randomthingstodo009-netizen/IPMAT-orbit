@@ -1,6 +1,6 @@
 """Write the drawn caselet tables into src/mock-data.js.
 
-    python3 tools/di_tables/apply.py [--check]
+    python3 tools/di_tables/apply.py [--check] [--paper PAPER_ID ...]
 
 The bank is rebuilt from several directions -- `tools/pypapers/build.py` for the
 previous-year papers, `tools/topic_mocks.py` for the topic shelves -- and a table
@@ -31,6 +31,10 @@ DRAW_KINDS = {extract.DRAWN}
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--paper", action="append", default=[], metavar="PAPER_ID",
+                    help="limit table updates to this paper ID; may be repeated")
+    ap.add_argument("--question", action="append", default=[], metavar="QUESTION_ID",
+                    help="limit table updates to a question ID; may be repeated")
     args = ap.parse_args()
 
     raw = extract.DATA.read_text(encoding="utf-8")
@@ -39,16 +43,38 @@ def main() -> int:
     # part of what it returns. That is what makes `--check` honest: it reports a
     # caselet whose grid is still in its passage, which is exactly the state the
     # writer would change.
+    known_papers = {paper["id"]: paper for paper in data["papers"]}
+    unknown_papers = sorted(set(args.paper) - set(known_papers))
+    if unknown_papers:
+        raise SystemExit("unknown paper ID(s): " + ", ".join(unknown_papers))
+    unknown_questions = sorted(set(args.question) - set(data["bank"]))
+    if unknown_questions:
+        raise SystemExit("unknown question ID(s): " + ", ".join(unknown_questions))
+    target_qids = ({qid for paper_id in args.paper
+                    for section in known_papers[paper_id].get("sections", [])
+                    for qid in section.get("questionIds", [])}
+                    | set(args.question)
+                   if args.paper or args.question else None)
     figures, skipped, undrawable, groups = extract.build(data)
 
-    if undrawable:
+    def in_scope(qids):
+        return target_qids is None or bool(set(qids) & target_qids)
+
+    scoped_bad = {
+        key: why for key, why in undrawable.items()
+        if in_scope(next((qids for text, qids in groups.items()
+                          if qids and sorted(qids)[0] == key), []))
+    }
+    if scoped_bad:
         print("Refusing to write: a caselet table does not read cleanly.", file=sys.stderr)
-        for key, why in sorted(undrawable.items()):
+        for key, why in sorted(scoped_bad.items()):
             print(f"  {key}: {'; '.join(why)}", file=sys.stderr)
         return 1
 
     changed = 0
     for qid, payload in figures.items():
+        if target_qids is not None and qid not in target_qids:
+            continue
         item = data["bank"][qid]
         drawn = payload if isinstance(payload, list) else [payload]
         drawn = [f for f in drawn if f]

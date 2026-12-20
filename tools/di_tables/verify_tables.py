@@ -15,6 +15,7 @@ and fails the build; it is never waved through.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -1498,14 +1499,22 @@ def device_for(table, item):
     return None
 
 
-def run():
+def run(question_ids=None):
     data = extract.load()
     bank = data["bank"]
+    targets = set(question_ids or [])
+    unknown = sorted(targets - set(bank))
+    if unknown:
+        raise SystemExit("unknown question ID(s): " + ", ".join(unknown))
     # Read the caselets that ARE drawn: the grid may be in the passage (not yet
     # applied) or in the figure (already applied), and this checks the keys of
     # the caselets the site actually shows.
     figures, skipped, undrawable, groups = extract.build(data)
     figures = extract.caselet_figures(data)
+    if targets:
+        groups = {text: qids for text, qids in groups.items() if set(qids) & targets}
+        scoped_heads = {sorted(qids)[0] for qids in groups.values() if qids}
+        undrawable = {k: v for k, v in undrawable.items() if k in scoped_heads}
     if undrawable:
         for k, why in undrawable.items():
             print(f"  ! {k}: {'; '.join(why)}")
@@ -1550,4 +1559,8 @@ def run():
 
 
 if __name__ == "__main__":
-    sys.exit(run())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--question", action="append", default=[], metavar="QUESTION_ID",
+                        help="verify only the caselet containing this question; may be repeated")
+    args = parser.parse_args()
+    sys.exit(run(args.question))

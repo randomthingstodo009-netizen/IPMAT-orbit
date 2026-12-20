@@ -84,10 +84,11 @@ def check(data):
     net = 1 / 12 + 1 / 18 - 1 / 36
     want("ind7-sa-02", round((2 / 3) / net),
          "two thirds over the net rate of the three pipes")
-    # 3 milk share of 40 litres in the ratio 3 : 1 -> 3 of 4 parts
-    want("ind7-sa-03", 40 * 3 // (3 + 1), "total x milk's share of the parts")
-    # 4 simple interest, P x R x T / 100
-    want("ind7-sa-04", 8000 * 10 * 2 // 100, "P x R x T / 100")
+    # 3 add water to a 3:1, 40-litre mix until it is 3:2
+    milk, water = 40 * 3 // 4, 40 // 4
+    want("ind7-sa-03", milk * 2 // 3 - water, "target water from the fixed milk quantity")
+    # 4 compound amount doubles in three years; six years is two such periods
+    want("ind7-sa-04", (2 ** 2 - 1) * 100, "two doubling periods, expressed as growth percent")
     # 5 catch-up: gap over relative speed
     want("ind7-sa-05", 200 / (8 - 6), "gap / (v1 - v2)")
     # 6 p + q = 9, p - q = 5: recover the roots, then p^2 + q^2 - pq
@@ -116,14 +117,12 @@ def check(data):
     figA = SA[0][0] + SA[1][1] + 2 * det(MA)
     figB = SB[0][0] + SB[1][1] + 2 * det(MB)
     want("ind7-sa-08", figA - figB, "multiplied both matrices out, then subtracted")
-    # 9 interior angle of a regular 9-gon
-    want("ind7-sa-09", (9 - 2) * 180 // 9, "(n-2) x 180 / n")
-    # 10 square divisors of 2^4 x 3^3 x 5^2, by an enumeration that builds the
-    # divisor set rather than halving exponents
-    n = 2 ** 4 * 3 ** 3 * 5 ** 2
-    want("ind7-sa-10",
-         len([d for d in range(1, n + 1) if n % d == 0 and math.isqrt(d) ** 2 == d]),
-         "brute-force divisor scan")
+    # 9 interior is five times exterior; exterior angles sum to 360 degrees
+    exterior = 180 // 6
+    want("ind7-sa-09", 360 // exterior, "exterior-angle sum divided by one exterior")
+    # 10 square divisors, excluding the sole divisor that is also a cube (1)
+    want("ind7-sa-10", (4 // 2 + 1) * (3 // 2 + 1) * (2 // 2 + 1) - 1,
+         "square-exponent choices, less 1")
     # 11 mean minus median of the seven printed values
     vals = [11, 12, 13, 14, 15, 19, 21]
     want("ind7-sa-11", sum(vals) / len(vals) - sorted(vals)[len(vals) // 2],

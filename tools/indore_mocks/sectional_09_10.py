@@ -737,11 +737,11 @@ def build_paper_10():
 
     out.append(mcq(
         "sec-qa-m10-q24", "Modern Maths — Probability",
-        "In a game A wins a round with probability 1/2, B wins with probability 1/4, and with the rest the round is a draw and is replayed. Rounds are independent. What is the probability that A eventually wins, and what is it conditional on the game ending in someone's win?",
-        ['2/3 and 2/3', '1/2 and 2/3', '2/3 and 1/2', '3/4 and 2/3'], 0,
-        "Across all rounds A wins with probability 1/2 + (1/4)(1/2) + ... which sums to (1/2)/(1 - 1/4) = 2/3. Given that the game ends in a win, A holds 1/2 of the decisive probability against B's 1/4, which is again 2/3, so the two answers agree.",
-        'Redistribute the draw probability in proportion to the two win probabilities; the draw cancels out.',
-        'Answering 1/2 for the first part forgets that draws are replayed rather than being a win for B.',
+        "In a game A wins a round with probability 1/2, B wins with probability 1/4, and with the rest the round is a draw and is replayed. Rounds are independent. What are the probability that A eventually wins, the probability that A wins conditional on the game ending in someone's win, and the probability that the game is decided within the first 3 rounds?",
+        ['2/3, 2/3, 63/64', '1/2, 2/3, 63/64', '2/3, 1/2, 63/64', '2/3, 2/3, 15/16'], 0,
+        "The draw probability is 1/4, so A eventually wins with (1/2)/(1 - 1/4) = 2/3. Conditional on a decisive round, A's share is (1/2)/(1/2 + 1/4) = 2/3. The game is decided within 3 rounds unless all 3 are draws, so that probability is 1 - (1/4)^3 = 63/64.",
+        'Use the geometric series for eventual wins, normalize by the total decisive probability for the conditional part, and use the complement of three consecutive draws for the final part.',
+        'The first-round probability 1/2 is not the eventual probability, and 15/16 subtracts only two consecutive draws.'
         ))
 
     out.append(mcq(

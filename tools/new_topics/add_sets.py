@@ -138,7 +138,7 @@ def set_record(group, set_id, title, subtitle, note, items):
     ids = interleave(items)
     return {
         "id": set_id,
-        "kind": "sectional",
+        "kind": "practice",
         "title": title,
         "subject": "QA",
         "category": "QA",
@@ -264,7 +264,7 @@ def verify_existing(data, built):
             problems.append(f"{set_id}: missing from practice/{group}")
             continue
 
-        for field in ("title", "subcategory", "durationMin", "questionCount",
+        for field in ("kind", "title", "subcategory", "durationMin", "questionCount",
                       "difficulty", "note"):
             if stored.get(field) != record.get(field):
                 problems.append(f"{set_id}: {field} differs from the generator")

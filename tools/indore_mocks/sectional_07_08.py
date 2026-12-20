@@ -519,16 +519,16 @@ def build_paper_7():
 
     out.append(mcq(
         "sec-qa-m7-q26", "Set Theory — Sets & Counting",
-        "From 1 to 240, let A be the multiples of 5, B those of 6 and C those of "
-        "8. How many are in exactly one of the three sets?",
-        ["76", "144", "132", "156"], 0,
-        "The single sets hold 48, 40 and 30, the pairs 8, 10 and 6, and the "
-        "triple 2. Exactly one removes each pair twice and restores the triple "
-        "three times: 118 - 2(24) + 3(2) = 76.",
-        "Exactly one is the singles, less twice the pairs, plus three times the "
-        "triple.",
-        "Answering 144, which is what lies in no set at all, and is the "
-        "complement of the union rather than the count inside it."))
+        "From 1 to 240, how many integers are divisible by exactly one of 5 "
+        "and 6?",
+        ["72", "80", "88", "64"], 0,
+        "There are 240/5 = 48 multiples of 5 and 240/6 = 40 multiples of 6. "
+        "The 240/30 = 8 multiples of both were counted twice, so exactly one "
+        "is 48 + 40 - 2(8) = 72.",
+        "Count each set, find their overlap using the least common multiple, "
+        "then remove the overlap from both counts.",
+        "Answering 80 counts the union, including the 8 integers divisible "
+        "by both 5 and 6."))
 
     out.append(mcq(
         "sec-qa-m7-q27", "Permutation & Combination",
@@ -719,15 +719,18 @@ def build_paper_8():
     out.append(mcq(
         "sec-qa-m8-q07", "Arithmetic — Time & Work",
         "A and B finish a job together in 12 days, and B alone would need 30. "
-        "They work together for six days, after which B leaves. In how many more "
-        "days does A finish the job alone?",
-        ["10", "12", "8", "15"], 0,
-        "A's rate is 1/12 - 1/30 = 5/60 - 2/60 = 1/20, so A alone takes 20 days. "
-        "Six days of joint work is 6/12 = 1/2 of the job, so the remaining half "
-        "takes A ten days.",
-        "Joint rate less B's rate gives A's rate; then hand the remainder to A.",
-        "Giving the remainder to both men, which finishes it in six more days "
-        "and ignores that B has left."))
+        "They work together for 6 days, after which B leaves. A then works "
+        "alone for 4 days; B returns and works alone for 3 days before A "
+        "finishes the remaining work. How many more days does A need?",
+        ["4", "5", "6", "8"], 0,
+        "The joint rate is 1/12 and B's rate is 1/30, so A's rate is 1/20. "
+        "The first six days complete 1/2 of the job. A's next four days complete "
+        "1/5, and B's three days complete 1/10. The remainder is "
+        "1 - 1/2 - 1/5 - 1/10 = 1/5, which A finishes in (1/5)/(1/20) = 4 days.",
+        "Convert each phase into completed work, subtract from one job, then "
+        "divide the remainder by A's rate.",
+        "Stopping after the first phase and assigning all remaining work to A "
+        "ignores B's return and three days of work."))
 
     out.append(mcq(
         "sec-qa-m8-q08", "Arithmetic — Profit & Loss",

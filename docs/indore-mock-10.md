@@ -206,7 +206,7 @@ or because the whole stem had to grow to carry a second decision.
 
 ```
 cd tools/indore_mocks && python3 build_papers.py --paper 10 --replace
-cd ../.. && python3 tools/di_tables/apply.py
+cd ../.. && python3 tools/di_tables/apply.py --paper indore-exam-12
 python3 build.py
 python3 tools/build_daily_qa.py
 ```

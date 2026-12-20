@@ -189,6 +189,12 @@ jobs:
       - name: Sectionals 11–12 keys and drawn caselets re-derive
         run: python3 tools/verify_sectional_11_12.py
 
+      - name: Tougher sectional questions re-derive independently
+        run: python3 tools/verify_indore_tougher_sectionals.py
+
+      - name: Indore sectional caselets re-derive from their drawn tables
+        run: python3 tools/verify_indore_sectional_caselets.py
+
       - name: The sectional QA archive still validates and repeats nothing
         run: python3 tools/sectional_qa_indore.py --check
 

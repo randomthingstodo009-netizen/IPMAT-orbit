@@ -338,6 +338,11 @@ for k in order:
     w(f"| {k} share | {pool[k]/tot:.0%} | {secfam[k]/sectot:.0%} | {'short' if secfam[k]/sectot < pool[k]/tot - 0.05 else ('over' if secfam[k]/sectot > pool[k]/tot + 0.05 else 'close')} |")
 w(f"| Median rigor | {realrig:.1f} | {secrig:.1f} | {'below' if secrig < realrig else 'at or above'} |")
 w(f"| Hard share | {realhard/realn:.1%} | {sechard/sectot:.1%} | {'below' if sechard/sectot < realhard/realn else 'at or above'} |")
+w("\nEach QA sectional is also checked on its own: its median rigor must be at "
+  "least the real MCQ median, and its hard share must exceed the recent real MCQ "
+  "block by about four percentage points, allowing half an item for rounding. "
+  "The drawn caselet is excluded from this text-based difficulty comparison and "
+  "remains separately checked against its table.")
 w("")
 # The prose is COMPUTED from the same numbers as the table above, because it was
 # hardcoded and went stale the moment the sectionals were rebuilt: after the
@@ -456,6 +461,7 @@ print(f"wrote {DOC}")
 VARC_VOCAB_TOLERANCE = 0.20
 RIGOR_FLOOR = 7.0           # real pooled median is 8.0
 HARD_FLOOR = 0.15           # real pooled hard share is 24%
+QA_SECTIONAL_HARD_MARGIN = 0.04  # each MCQ sectional should be modestly tougher than real
 
 
 varc_bank = {}
@@ -765,16 +771,27 @@ def check() -> int:
             ref = ref_by_block["mcq"]
         else:
             ref = dict(rig=target_rig, hard=target_hard)
-        if m["rig"] < ref["rig"] - 0.5:
+        rig_slack = 0.0 if name.startswith("QA sectional") else 0.5
+        if m["rig"] < ref["rig"] - rig_slack:
             problems.append(
                 f"{name}: median rigor {m['rig']:.1f} against the real "
-                f"{'short-answer' if ref is ref_by_block['sa'] else 'paper'} "
-                f"figure {ref['rig']:.1f} (allowed half a point)")
-        if m["hard"] < ref["hard"] - slack:
+                f"{'short-answer' if ref is ref_by_block['sa'] else 'MCQ' if name.startswith('QA sectional') else 'paper'} "
+                f"figure {ref['rig']:.1f} (allowed {rig_slack:g} points)")
+        # A QA sectional is deliberate practice, so simply tying the real MCQ
+        # hard share is not enough: it should be about four percentage points
+        # harder. Keep the half-item resolution allowance for small samples; it
+        # prevents a one-question rounding boundary from making the gate noisy.
+        hard_target = ref["hard"]
+        if name.startswith("QA sectional"):
+            hard_target += QA_SECTIONAL_HARD_MARGIN
+        if m["hard"] < hard_target - slack:
             problems.append(
                 f"{name}: {m['hard']:.0%} hard ({round(m['hard'] * m['n'])}/"
-                f"{m['n']}) against the real {'short-answer' if ref is ref_by_block['sa'] else 'paper'} "
-                f"figure {ref['hard']:.0%} (allowed half an item of slack)")
+                f"{m['n']}) against the real "
+                f"{'short-answer' if ref is ref_by_block['sa'] else 'MCQ' if name.startswith('QA sectional') else 'paper'} "
+                f"figure {ref['hard']:.0%}"
+                f"{' + 4 percentage points for a tougher sectional' if name.startswith('QA sectional') else ''} "
+                "(allowed half an item of slack)")
 
     print()
     if problems:
