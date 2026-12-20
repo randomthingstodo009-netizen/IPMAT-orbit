@@ -698,43 +698,6 @@ window.initOrbitMocks = function (deps) {
       note: 'Past questions grouped by topic, with each exam kept separate' },
   ];
 
-  // Present a source coverage inventory without exposing excluded void or
-  // unscored question records as practice material.
-  const CAT_COVERAGE_STATUS = [
-    { year: 2018, slot: 1, state: 'partial', detail: 'Only a 12-question QA TITA extract is in Orbit; the other sections and questions are missing.' },
-    { year: 2018, slot: 2, state: 'partial', detail: 'Only an 11-question QA TITA extract is in Orbit; the other sections and questions are missing.' },
-    { year: 2019, slot: 1, state: 'partial', detail: 'Only an 11-question QA TITA extract is in Orbit; the other sections and questions are missing.' },
-    { year: 2019, slot: 2, state: 'partial', detail: 'Only an 11-question QA TITA extract is in Orbit; the other sections and questions are missing.' },
-    { year: 2020, state: 'record', detail: 'A 76-question record is in Orbit: 74 scored, 2 void/unscored. Secondary-source transcription; not official IIM verification.' },
-    { year: 2021, slot: 1, state: 'record', detail: 'All 66 question records are in Orbit: 64 scored, 2 unscored because secondary answer sources conflict.' },
-    ...[2, 3].map(slot => ({
-      year: 2021, slot, state: 'unverified',
-      detail: 'Apti4all lists a 66-question slot with keys/solutions; the source has not been fully checked or imported into Orbit.',
-    })),
-    ...[1, 2, 3].map(slot => ({
-      year: 2022, slot, state: 'unverified',
-      detail: 'Apti4all lists a 66-question slot with keys/solutions; the source has not been fully checked or imported into Orbit.',
-    })),
-    { year: 2023, slot: 1, state: 'record', detail: 'All 66 question records are in Orbit: 64 scored, 2 void/unscored because the available evidence is ambiguous.' },
-    ...[2, 3].map(slot => ({
-      year: 2023, slot, state: 'unverified',
-      detail: 'Third-party sources advertise a 66-question paper; no full slot has been independently audited or imported into Orbit.',
-    })),
-    { year: 2024, slot: 1, state: 'record', detail: 'All 68 questions are in Orbit and scored; wording/figure fidelity is secondary-source checked, not official IIM verified.' },
-    ...[2, 3].map(slot => ({
-      year: 2024, slot, state: 'unverified',
-      detail: 'Thinkoraa advertises a complete 68-question memory-based reconstruction with key/solutions; it is not official and has not been independently checked or imported into Orbit.',
-    })),
-    ...[1, 2, 3].map((slot, index) => ({
-      year: 2025, slot, state: 'partial',
-      detail: `Only ${[52, 55, 53][index]} secondary-source questions are in Orbit, all unscored. Thinkoraa advertises a separate 68-question memory-based reconstruction; it is not official and has not been independently verified or imported.`,
-    })),
-    ...[1, 2, 3].map(slot => ({
-      year: 2026, slot, state: 'unverified',
-      detail: 'Third-party slot pages exist, but question completeness and answer-key reliability have not been independently verified; no full paper is imported in Orbit.',
-    })),
-  ];
-
   function mockLanding() {
     setHeader('MOCK', 'Mock',
       'Test yourself under real exam conditions.');
@@ -787,25 +750,6 @@ window.initOrbitMocks = function (deps) {
     });
     body.append(list);
 
-    const sourceHeading = h('h3', 'mx-source-heading', 'CAT coverage status · 2018–2026');
-    sourceHeading.id = 'cat-source-papers-heading';
-    body.append(sourceHeading);
-    body.append(h('p', 'mx-source-note',
-      'This is an Orbit coverage inventory, not a list of external source links. A full-length question record may still contain void or unscored items; secondary-source transcription is not official IIM verification. Partial extracts and missing keys are labelled; we will not invent missing questions or answer keys.'));
-    const statusList = h('div', 'mx-menu');
-    CAT_COVERAGE_STATUS.forEach(paper => {
-      const row = h('div', 'mx-menu-row mx-source-status');
-      const copy = h('span', 'mx-menu-copy');
-      const sitting = paper.slot ? ` Slot ${paper.slot}` : '';
-      const statusLabel = paper.state === 'record' ? 'Full-length record in Orbit'
-        : paper.state === 'partial' ? 'Partial extract only'
-          : 'Not independently verified / not imported';
-      copy.append(h('strong', '', `CAT ${paper.year}${sitting} · ${statusLabel}`));
-      copy.append(h('span', '', paper.detail));
-      row.append(copy);
-      statusList.append(row);
-    });
-    body.append(statusList);
     open();
   }
 
