@@ -698,9 +698,8 @@ window.initOrbitMocks = function (deps) {
       note: 'Past questions grouped by topic, with each exam kept separate' },
   ];
 
-  // Present a status inventory rather than calling every incomplete or
-  // unverified record simply "unavailable". A complete question-count record
-  // can still contain void/unscored items and secondary-source caveats.
+  // Present a source coverage inventory without exposing excluded void or
+  // unscored question records as practice material.
   const CAT_COVERAGE_STATUS = [
     { year: 2018, slot: 1, state: 'partial', detail: 'Only a 12-question QA TITA extract is in Orbit; the other sections and questions are missing.' },
     { year: 2018, slot: 2, state: 'partial', detail: 'Only an 11-question QA TITA extract is in Orbit; the other sections and questions are missing.' },
@@ -971,7 +970,7 @@ window.initOrbitMocks = function (deps) {
     const sets = setsFor(section, institute);
     const totalQs = sets.reduce((n, x) => n + x.questionCount, 0);
     const catCoverageNote = institute === 'cat'
-      ? ' CAT topic shelf now includes every record held in Orbit: partial QA extracts for 2018–19; full-length question records for 2020, 2021 Slot 1, 2023 Slot 1 and 2024 Slot 1; plus 160 partial, secondary-source CAT 2025 records in explicitly unscored sets. Void items never count toward a score. These are not official IIM response sheets. CAT 2022 and CAT 2026 records are not in Orbit, and missing questions/keys are not invented. The 2025 extracts remain incomplete and unscored.'
+      ? ' CAT topic practice includes only scoreable questions from the available source records. Partial QA extracts for 2018–19 and checked papers for 2020, 2021 Slot 1, 2023 Slot 1 and 2024 Slot 1 are represented. Void/unscored CAT 2025 source records are excluded. These are secondary-source transcriptions, not official IIM response sheets. CAT 2022 and CAT 2026 records are not currently in Orbit; no missing questions or keys are invented.'
       : '';
     setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
       (INSTITUTE_NAME[institute] || institute) + ' — ' + sectionLabel,

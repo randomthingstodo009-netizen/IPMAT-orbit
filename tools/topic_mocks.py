@@ -1252,21 +1252,6 @@ CAT_QA_TOPIC_OVERRIDES = {
     "cat-2018-slot-2-qa-30": ("algebra", "Sequences & Series"),
     "cat-2019-slot-1-qa-12": ("algebra", "Sequences & Series"),
     "cat-2019-slot-2-qa-29": ("algebra", "Sequences & Series"),
-    # CAT 2025 records which have no recoverable stem remain visible only as
-    # explicitly void source gaps, never as invented/scoreable questions.
-    "cat-pyq-2025-slot-2-qa-47": ("algebra", "Unclassified Source Gaps"),
-    "cat-pyq-2025-slot-2-qa-66": ("algebra", "Unclassified Source Gaps"),
-    "cat-pyq-2025-slot-3-qa-47": ("algebra", "Unclassified Source Gaps"),
-    "cat-pyq-2025-slot-3-qa-61": ("numbers", "Number System"),
-    "cat-pyq-2025-slot-3-qa-66": ("algebra", "Indices & Surds"),
-    "cat-pyq-2025-slot-3-qa-68": ("algebra", "Indices & Surds"),
-    "cat-pyq-2025-slot-1-qa-62": ("algebra", "Linear Equations"),
-    "cat-pyq-2025-slot-1-qa-68": ("algebra", "Indices & Surds"),
-    "cat-pyq-2025-slot-2-qa-49": ("algebra", "Inequalities & Modulus"),
-    "cat-pyq-2025-slot-2-qa-53": ("algebra", "Sequences & Series"),
-    "cat-pyq-2025-slot-2-qa-58": ("algebra", "Inequalities & Modulus"),
-    "cat-pyq-2025-slot-2-qa-60": ("algebra", "Quadratic Equations"),
-    "cat-pyq-2025-slot-2-qa-68": ("algebra", "Inequalities & Modulus"),
 }
 
 
@@ -1337,8 +1322,8 @@ def cat_varc_topic(prompt, passage="", qid=""):
     return "Critical Reasoning"
 
 
-def cat_source_index(papers):
-    """Question id -> (paper, question order) for the imported CAT papers."""
+def cat_source_index(papers, bank):
+    """Scoreable question id -> (paper, order) for imported CAT papers."""
     out = {}
     for paper in papers:
         year = year_of(paper) or 0
@@ -1348,7 +1333,9 @@ def cat_source_index(papers):
         for sec in paper.get("sections") or []:
             for qid in sec.get("questionIds") or []:
                 order += 1
-                out[qid] = (paper, order)
+                item = bank.get(qid) or {}
+                if item and not item.get("void"):
+                    out[qid] = (paper, order)
     return out
 
 
@@ -1381,22 +1368,22 @@ def repeated_passage_groups(paper, short, bank, exclude_pattern=None):
 def build_cat_topic_items(papers, bank):
     """Build topic shelves from every CAT question record currently in Orbit.
 
-    Complete passage/caselet groups stay together. Partial 2018/19 QA extracts
-    and the partial, all-void 2025 OCR resources are included as records, with
-    void status kept intact so an unkeyed item cannot be scored.
+    Complete passage/caselet groups stay together. Only scored, answerable CAT
+    questions enter the topic shelves; void and unscored source records are
+    deliberately excluded rather than offered as practice.
     """
-    source = cat_source_index(papers)
+    source = cat_source_index(papers, bank)
     grouped = defaultdict(list)
     included = set()
     rc_sets = []
     di_sets = []
 
-    # Quant: include every source record, including questions explicitly voided
-    # for scoring. These remain visible, but never become scored questions.
+    # Quant: classify only scoreable records. Void/unscored records are not
+    # practice questions and are intentionally absent from the shelf.
     for qid, (paper, order) in source.items():
         q = bank.get(qid) or {}
         year = year_of(paper) or 0
-        if q.get("section") != "QA":
+        if q.get("section") != "QA" or q.get("void"):
             continue
         sec, topic = cat_qa_topic(qid, q.get("prompt"))
         grouped[(sec, topic)].append((year, order, qid))
@@ -1414,6 +1401,8 @@ def build_cat_topic_items(papers, bank):
         year = year_of(paper) or 0
         if year != 2025:
             continue
+        if not any(qid in source for qid in cat_questions_in_section(paper, "VARC")):
+            continue
         by_passage = OrderedDict()
         for qid in cat_questions_in_section(paper, "VARC"):
             q = bank.get(qid) or {}
@@ -1427,13 +1416,13 @@ def build_cat_topic_items(papers, bank):
         rc_groups.extend((year, 0, 0, ids) for ids in by_passage.values())
     rc_groups.sort(key=lambda row: (row[0], source.get(row[3][0], (None, 0))[1]))
     for part, (year, first, last, ids) in enumerate(rc_groups, start=1):
-        ids = [qid for qid in ids if qid in source and qid in bank]
+        ids = [qid for qid in ids if qid in source and qid in bank
+               and not (bank.get(qid) or {}).get("void")]
         if not ids:
             continue
         passages = {(bank[qid].get("passage") or "").strip() for qid in ids}
         passage_text = next(iter(passages), "")
-        unscored_missing_passage = year == 2025 and all((bank.get(qid) or {}).get("void") for qid in ids)
-        if len(ids) > SET_SIZE or len(passages) != 1 or (not passage_text and not unscored_missing_passage):
+        if len(ids) > SET_SIZE or len(passages) != 1 or not passage_text:
             raise ValueError(f"CAT {year} VARC RC group {first}-{last}: incomplete shared passage")
         rc_sets.append(cat_set_spec("Reading Comprehension", "varc", ids, source, bank,
                                     part=part, parts=len(rc_groups)))
@@ -1442,7 +1431,7 @@ def build_cat_topic_items(papers, bank):
     rc_ids_all = {qid for spec in rc_sets for qid in spec["ids"]}
     for qid, (paper, order) in source.items():
         q = bank.get(qid) or {}
-        if q.get("section") != "VARC" or qid in rc_ids_all:
+        if q.get("section") != "VARC" or qid in rc_ids_all or q.get("void"):
             continue
         sec, topic = "varc", cat_varc_topic(q.get("prompt"), q.get("passage"), qid)
         grouped[(sec, topic)].append((year_of(paper) or 0, order, qid))
@@ -1461,12 +1450,15 @@ def build_cat_topic_items(papers, bank):
         year = year_of(paper) or 0
         if year != 2025:
             continue
+        if not any(qid in source for qid in cat_questions_in_section(paper, "DILR")):
+            continue
         for ids in repeated_passage_groups(paper, "DILR", bank):
             dilr_groups.append((year, 0, 0, ids))
 
     caselets_by_topic = defaultdict(list)
     for year, first, last, raw_ids in dilr_groups:
-        ids = [qid for qid in raw_ids if qid in source and qid in bank]
+        ids = [qid for qid in raw_ids if qid in source and qid in bank
+               and not (bank.get(qid) or {}).get("void")]
         if not ids:
             continue
         passages = {(bank[qid].get("passage") or "").strip() for qid in ids}
@@ -1794,9 +1786,9 @@ def verify(data):
                 f"{topic}: holds {len(extra)} question(s) from another topic "
                 f"that were not declared in CROSS_TOPIC: {sorted(extra)[:4]}")
 
-    # CAT has its own explicit topic classification. Every CAT record currently
-    # present must be reachable, including partial/unscored records; validate
-    # exact once-only coverage and that each grouped passage/caselet stays intact.
+    # CAT has its own explicit topic classification. Every scoreable CAT
+    # record must be reachable exactly once; void/unscored records must not be
+    # placed on the practice shelves.
     cat_papers = [p for p in py_papers if institute_of(p) == "cat"]
     if cat_papers:
         expected_items, expected_ids = build_cat_topic_items(cat_papers, bank)
@@ -1822,16 +1814,12 @@ def verify(data):
             for item in items:
                 ids = [qid for sec in item["sections"] for qid in sec["questionIds"]]
                 passages = {(bank[qid].get("passage") or "").strip() for qid in ids}
-                missing_passage_is_unscored_2025 = all(
-                    qid.startswith("cat-pyq-2025-") and (bank.get(qid) or {}).get("void")
-                    for qid in ids
-                )
-                if len(ids) > SET_SIZE or len(passages) != 1 or (
-                        not next(iter(passages), "") and not missing_passage_is_unscored_2025):
+                if len(ids) > SET_SIZE or len(passages) != 1 or not next(iter(passages), ""):
                     problems.append(f"{item['id']}: CAT {label} set is not one complete shared-passage set")
-        for item in cat_items:
-            if item.get("unscoredCount", 0) and "unscored" not in item.get("title", "").lower():
-                problems.append(f"{item['id']}: void CAT records are not disclosed on the shelf card")
+        if any((bank.get(qid) or {}).get("void") for qid in actual_ids):
+            problems.append("CAT topic shelves include void/unscored records")
+        if any(item.get("unscoredCount", 0) for item in cat_items):
+            problems.append("CAT topic shelves advertise unscored records")
         expected_set_keys = {(x["id"], tuple(x["sections"][0]["questionIds"]))
                              for x in expected_items}
         actual_set_keys = {(x["id"], tuple(x["sections"][0]["questionIds"]))
