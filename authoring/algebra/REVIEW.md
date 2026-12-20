@@ -89,3 +89,7 @@ The unpublished candidate shelf now has 27 screened items. A provisional 20-MCQ/
 ## Inequalities 02 publication
 
 `INEQUALITIES02-REVIEW.md` records the selection, checks, limitations and verified B2 publication. Ten of twelve Algebra sets are published; Logs 02 and Functions 02 remain outstanding.
+
+## Logs 02 publication
+
+`LOGS02-REVIEW.md` records the selection, checks, material difficulty-calibration limitation, and verified B2 publication. Eleven of twelve Algebra sets are published; Functions 02 remains outstanding.

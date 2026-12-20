@@ -11,3 +11,7 @@ Twenty MCQs and five short answers, original practice and not an official paper.
 - The exact bytes passed `test_logs02_ui.cjs`, a mocked 25-item, 100-point sitting. This validates delivery and scoring with the supplied keys, not independent key correctness. No real signed-in production sitting has been performed.
 
 Publication and verification, if completed, are recorded below.
+
+## Publication and verification
+
+Published and registered as `b2-alg-logs-exam-02`, asset `site-assets/sha256-4f31998f912226e85d008736c6be44a91633c0eb8c11ef9a64817c9eacc43f0e.json`. Trusted publishing returned HTTP 200 for 16,999 bytes; the public proxy returned HTTP 200 with the matching SHA-256 and 25 questions (20 MCQ, 5 SA). An `anon` role database query returned one matching catalog entry; this was not a separate anonymous REST/browser test. The exact asset passed a mocked full sitting, not a real signed-in production sitting.
