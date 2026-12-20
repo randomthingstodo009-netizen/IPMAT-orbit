@@ -745,7 +745,7 @@ def record(topic, version, items):
     title=f"{topic['title']} — Mock {version:02d}"
     ids=_question_order(items)
     return {
-        "id":set_id,"kind":"sectional","title":title,"subject":"QA","category":"QA",
+        "id":set_id,"kind":"practice","title":title,"subject":"QA","category":"QA",
         "subcategory":"Modern Maths","subtopicGroup":topic["subtopic"],"durationMin":DURATION,
         "questionCount":25,"correct":4,"negative":1,"negativeSA":0,"locked":False,
         "note":NOTE,"difficulty":"IPMAT Indore / CAT QA calibration · Topic Mock",
@@ -773,7 +773,7 @@ def legacy_rows():
         set_id=prefix
         title_full={"pnc":"Permutations & Combinations — Mock 01","prob":"Probability & Counting Outcomes — Mock 01","stat":"Averages, Mean-Median-Mode & Dispersion — Mock 01","mat":"Matrices & Determinants — Mock 01","fun":"Functions, Logs & Series — Mock 01"}[key]
         ids=_question_order(items)
-        record_legacy={"id":set_id,"kind":"sectional","title":title_full,"subject":"QA","category":"QA","subcategory":"Modern Maths","subtopicGroup":subgroup,
+        record_legacy={"id":set_id,"kind":"practice","title":title_full,"subject":"QA","category":"QA","subcategory":"Modern Maths","subtopicGroup":subgroup,
             "durationMin":40,"questionCount":25,"correct":4,"negative":1,"negativeSA":0,"locked":False,
             "sections":[{"key":"main","short":"QA","label":title_full,"qtype":"mixed","count":25,"questionIds":ids}],"stream":"QA"}
         out.append((topic,1,record_legacy,items))

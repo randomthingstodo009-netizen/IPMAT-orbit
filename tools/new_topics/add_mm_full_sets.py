@@ -62,7 +62,7 @@ def validate_rows(data, rows):
 
         stored_set = all_sets.get(set_id)
         if stored_set is not None:
-            for key in ("id", "title", "subcategory", "subtopicGroup", "questionCount", "durationMin"):
+            for key in ("id", "kind", "title", "subcategory", "subtopicGroup", "questionCount", "durationMin"):
                 if stored_set.get(key) != record.get(key):
                     problems.append(f"{set_id}: stored {key} differs")
             if stored_set.get("sections") != record.get("sections"):

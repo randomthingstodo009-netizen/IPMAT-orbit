@@ -304,12 +304,12 @@ def _legacy_items():
 def _used_ids(data):
     """Every question id already printed in a paper or sectional shelf card.
 
-    The duplicate-paper gate compares `papers`, `topics`, and practice items
-    whose kind is `sectional`. Omitting those cards let the six new sectionals
-    select prompts already printed by topic-mock papers. The six `sec-qa-mock-*`
-    cards are the output being rebuilt, so keep their prompts eligible; exclude
-    the other paper-like surfaces the gate compares. Short practice drills
-    remain valid source material.
+    The duplicate-paper gate compares `papers`, `topics`, whole-section
+    practice cards, and full-length Modern Maths topic mocks. Omitting those
+    cards let the six new sectionals select prompts already printed by topic
+    mocks. The six `sec-qa-mock-*` cards are the output being rebuilt, so keep
+    their prompts eligible; exclude the other paper-like surfaces. Short
+    practice drills remain valid source material.
     """
     used = set()
 
@@ -323,8 +323,10 @@ def _used_ids(data):
     for stream in data.get("practice") or []:
         for group in stream.get("groups") or []:
             add_sections(item for item in group.get("items") or []
-                        if item.get("kind") == "sectional"
-                        and not str(item.get("id", "")).startswith("sec-qa-mock-"))
+                        if not str(item.get("id", "")).startswith("sec-qa-mock-")
+                        and (item.get("kind") == "sectional"
+                             or (item.get("subcategory") == "Modern Maths"
+                                 and (item.get("questionCount") or 0) >= 25)))
 
     return used
 
@@ -1077,6 +1079,20 @@ def validate(pl):
                 key_text = it["options"][it["answer"]]
                 it["options"] = it["options"][shift:] + it["options"][:shift]
                 it["answer"] = it["options"].index(key_text)
+        # A tighter candidate pool can shift several correct answers into the
+        # same slot. Move the correct option, not the question, until no slot
+        # holds more than 40% of the paper; explanations are answer-text based.
+        while True:
+            slots = [it["answer"] for it in items]
+            counts = [slots.count(k) for k in range(4)]
+            if max(counts) <= PAPER_SIZE * 0.4:
+                break
+            source = max(range(4), key=lambda k: counts[k])
+            target = min(range(4), key=lambda k: counts[k])
+            it = next(it for it in reversed(items) if it["answer"] == source)
+            shift = (target - source) % 4
+            it["options"] = it["options"][shift:] + it["options"][:shift]
+            it["answer"] = target
         slots = [it["answer"] for it in items]
         if max(slots.count(k) for k in range(4)) > PAPER_SIZE * 0.4:
             errs.append(f"paper {n}: answer positions unbalanced {slots}")

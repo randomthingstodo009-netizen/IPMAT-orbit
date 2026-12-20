@@ -116,9 +116,10 @@ def key_of(item):
 def papers_of(data):
     """Every paper-like object in the app, with the shelf it belongs to.
 
-    Three places hold them: the full mocks and pattern papers in `papers`, the
-    Indore SA sectionals in `topics`, and the sectional cards on the practice
-    shelves. A check that reads only `papers` misses two thirds of them.
+    Paper-like surfaces live in `papers`, `topics`, and the practice shelves.
+    Practice includes whole-section cards (`kind: sectional`) plus the full-length
+    25-question Modern Maths topic mocks. Short drills remain practice, not
+    papers, and are not included. A check that reads only `papers` misses many.
     """
     out = []
     for p in data.get("papers") or []:
@@ -128,7 +129,11 @@ def papers_of(data):
     for stream in data.get("practice") or []:
         for group in stream.get("groups") or []:
             for item in group.get("items") or []:
-                if item.get("kind") == "sectional":
+                full_modern_topic_mock = (
+                    item.get("subcategory") == "Modern Maths"
+                    and (item.get("questionCount") or 0) >= 25
+                )
+                if item.get("kind") == "sectional" or full_modern_topic_mock:
                     out.append((item.get("id"), "practice/" + str(stream.get("stream")),
                                 item))
     return out
