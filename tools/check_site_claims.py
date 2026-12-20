@@ -131,7 +131,7 @@ def main() -> int:
            want in sectional_page, want)
 
     # ---- 4. no stale count anywhere published ---------------------------
-    published = [Path('index.html'), Path('robots.txt'), Path('sitemap.xml')]
+    published = [Path('index.html'), Path('robots.txt'), Path('sitemap.xml'), Path('llms.txt')]
     published += sorted(Path('.').glob('pages/*/index.html'))
     published += sorted(Path('.').glob('papers/*.html'))
     for path in published:

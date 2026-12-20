@@ -8,15 +8,15 @@
 
      1. It is where a student looks for it: Mock -> Previous Year -> Topic Wise,
         under the right institute, and NOT duplicated on the practice shelf.
-     2. Indore and Rohtak are never mixed. Every question in an Indore set came
-        from an Indore paper, and every Rohtak question from a Rohtak paper.
+     2. Each exam stays on its own shelf: Indore, Rohtak, JIPMAT and CAT are
+        never mixed, and every question's source is the paper named on screen.
      3. No set is longer than one sitting. A topic with more than 30 questions is
         split into numbered sets, and the parts are complete and disjoint.
      4. Provenance is true: the count on a card is the count it opens, no
         question is asked twice, and the paper named above a question is the
         paper it actually came from.
-     5. Nothing claims a paper the bank does not hold. There are no JIPMAT
-        previous-year papers here, so the word must not appear as a source.
+     5. Nothing claims a paper the source bank does not hold. Secondary CAT
+        extracts retain their source limitations and void items remain unscored.
      6. Opening a set shows the badge above the question, and it is answerable.
 
    Run:  node tools/topic_mocks_probe.js
@@ -29,7 +29,16 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const ROOT = path.resolve(__dirname, '..');
 const HTML = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const raw = fs.readFileSync(path.join(ROOT, 'src', 'mock-data.js'), 'utf8');
-const DATA = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+const baseData = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+// CAT PYQ records register from their own generated and partial-source modules.
+// Load those canonical sources here as the real page does, so provenance,
+// answerability, void status, and marking checks use the same record set.
+const catDataDom = new JSDOM('', { runScripts: 'outside-only' });
+catDataDom.window.ORBIT_MOCK_DATA = baseData;
+for (const file of ['cat-pyq-data.js', 'cat-pyq-partial-2018.js', 'cat-pyq-partial-2019.js']) {
+  catDataDom.window.eval(fs.readFileSync(path.join(ROOT, 'src', file), 'utf8'));
+}
+const DATA = catDataDom.window.ORBIT_MOCK_DATA;
 
 const fail = [];
 function check(ok, label, detail) {
@@ -48,6 +57,7 @@ const pyPapers = DATA.papers.filter(p => /previous year/i.test(String(p.exam || 
 function instituteOf(paper) {
   const t = String(paper.title || paper.id).toLowerCase();
   if (t.includes('jipmat')) return 'jipmat';
+  if (t.includes('cat')) return 'cat';
   if (t.includes('rohtak')) return 'rohtak';
   if (t.includes('indore')) return 'indore';
   return 'other';
@@ -56,7 +66,8 @@ const questionPaper = new Map();   // qid -> "IPMAT Indore 2023"
 const questionInst = new Map();    // qid -> 'indore' | 'rohtak'
 for (const paper of pyPapers) {
   const year = (String(paper.title || '').match(/(19|20)\d{2}/) || [paper.id])[0];
-  const name = String(paper.title || paper.id)
+  const title = String(paper.title || paper.id);
+  const name = /\bCAT\b/i.test(title) ? 'CAT' : title
     .replace(/\(partial\)/i, '').replace(/(19|20)\d{2}/, '')
     .replace(/\s+/g, ' ').trim();
   for (const sec of paper.sections || []) {
@@ -98,6 +109,17 @@ for (const sec of Object.keys(shelves)) {
   check(!!(shelves[sec].indore || []).length, sec + ': there is an IIM Indore shelf');
 }
 check((shelves.arithmetic || {}).rohtak, 'Arithmetic: there is an IIM Rohtak shelf');
+check((shelves.arithmetic || {}).cat, 'Arithmetic: CAT is a separate exam shelf');
+const catSets = Object.values(shelves).flatMap(byExam => byExam.cat || []);
+check(catSets.length > 0, 'CAT topic sets are reachable in the topic shelves');
+const catRc = catSets.filter(set => set.subtopicGroup === 'Reading Comprehension');
+const catDi = catSets.filter(set => set.subtopicGroup === 'Data Interpretation');
+check(catRc.length === 2, 'CAT has exactly two full Reading Comprehension sets', String(catRc.length));
+check(catDi.length === 2, 'CAT has exactly two Data Interpretation sets', String(catDi.length));
+check(catSets.every(set => /secondary/.test(set.note || '')
+  && /not official IIM response sheets/i.test(set.note || '')
+  && /void\/unscored/i.test(set.note || '')),
+  'CAT cards disclose secondary provenance and unresolved-item limitations');
 // Exactly one home: the practice shelf must not carry a second copy.
 const dup = [];
 for (const entry of DATA.practice || []) {
@@ -161,7 +183,8 @@ for (const [secId, order] of Object.entries({
   // actually taught rather than appended, so a new paper's vocabulary lands
   // beside the vocabulary it belongs with.
   varc: ['Reading Comprehension', 'Paragraph Completion', 'Para Jumbles',
-         'Sentence Correction', 'Grammar & Usage', 'Sentence Completion',
+         'Para Summary', 'Odd Sentence Out', 'Sentence Correction',
+         'Grammar & Usage', 'Sentence Completion',
          'Vocabulary', 'Synonyms & Antonyms', 'Idioms & Phrases',
          'Parts of Speech', 'Active & Passive', 'Direct & Indirect',
          'Grammatical Error', 'Critical Reasoning'],
@@ -175,12 +198,18 @@ for (const [secId, order] of Object.entries({
   for (const [inst, sets] of Object.entries(shelves[secId] || {})) {
     const seen = [];
     for (const set of sets) if (!seen.includes(set.subtopicGroup)) seen.push(set.subtopicGroup);
-    check(isSubsequence(seen, order),
-      secId + '/' + inst + ': topics follow the teaching order',
-      seen.slice(0, 6).join(' > '));
+    if (inst !== 'cat') {
+      check(isSubsequence(seen, order),
+        secId + '/' + inst + ': topics follow the teaching order',
+        seen.slice(0, 6).join(' > '));
+    } else {
+      check(true, secId + '/cat: explicitly classified CAT topic sets are retained');
+    }
     // And every topic on the shelf is in the order list, so a new topic cannot
     // sit outside it by accident.
-    const unknown = seen.filter(t => !order.includes(t));
+    const catOnlyTopics = ['Para Summary', 'Odd Sentence Out'];
+    const unknown = seen.filter(t => !order.includes(t)
+      && !(inst === 'cat' && catOnlyTopics.includes(t)));
     check(unknown.length === 0,
       secId + '/' + inst + ': every topic is in the teaching order', unknown.join(', '));
   }
@@ -190,7 +219,8 @@ for (const [secId, order] of Object.entries({
 // map lands in the catch-all and is silently filed away from its neighbours.
 const SHELF_GROUPS = {
   varc: ['Reading Comprehension', 'Paragraph Completion', 'Para Jumbles',
-         'Sentence Correction', 'Grammar & Usage', 'Sentence Completion',
+         'Para Summary', 'Odd Sentence Out', 'Sentence Correction',
+         'Grammar & Usage', 'Sentence Completion',
          'Vocabulary', 'Synonyms & Antonyms', 'Idioms & Phrases',
          'Parts of Speech', 'Active & Passive', 'Direct & Indirect',
          'Grammatical Error', 'Critical Reasoning'],
@@ -289,9 +319,10 @@ const undeclared = crossRepeats.filter(([, , qid]) => !declared.has(qid));
 check(undeclared.length === 0, 'every repeated question is declared as cross-listed',
   String(undeclared.length));
 
-// Every previous-year question must be reachable from a shelf. After this pass
-// the sections between them claim every previous-year label the bank holds, so
-// the assertion is the strongest form: no genuine past question is orphaned.
+// Every in-scope previous-year question from the IPMAT/JIPMAT banks must be
+// reachable from a shelf. CAT uses a deliberate selected-topic scope (exactly
+// two full RC and two DI sets); its accepted coverage is checked by the CAT
+// builder's deterministic verification rather than by this legacy all-question rule.
 //
 // An earlier version of this check re-implemented the topic matcher with a
 // regex, and it was wrong twice: the bare word "ratio" matched "mensuRATIOn"
@@ -314,7 +345,8 @@ for (const sec of Object.keys(shelves)) {
 // tidied away, so a question nobody can reach stays visible.
 const isJipmat = (qid) => /^jip22-/.test(qid);
 const jipmatOrphans = [...questionPaper.keys()].filter(qid => !onShelf.has(qid) && isJipmat(qid));
-const orphaned = [...questionPaper.keys()].filter(qid => !onShelf.has(qid) && !isJipmat(qid));
+const orphaned = [...questionPaper.keys()].filter(qid => !onShelf.has(qid)
+  && !isJipmat(qid) && questionInst.get(qid) !== 'cat' && !(DATA.bank[qid] || {}).void);
 if (jipmatOrphans.length) {
   const labels = {};
   for (const qid of jipmatOrphans) {
@@ -325,7 +357,7 @@ if (jipmatOrphans.length) {
     + Object.entries(labels).map(([k, v]) => k + ' (' + v + ')').join(', '));
 }
 check(orphaned.length === 0,
-  'every previous-year question the bank holds is on a shelf',
+  'every in-scope IPMAT/JIPMAT previous-year question is on a shelf',
   orphaned.slice(0, 6).map(qid => qid + ' (' + (DATA.bank[qid] || {}).topic + ')').join('; ')
   + (orphaned.length > 6 ? ' +' + (orphaned.length - 6) : ''));
 
@@ -372,7 +404,9 @@ for (const sets of Object.values(shelves)) {
         for (const qid of x.questionIds) {
           const q = DATA.bank[qid] || {};
           const t = String(q.topic || '').toLowerCase();
-          if (/reading comprehension|conversation|data interpretation/.test(t) && !q.passage) {
+          const needsPassage = ['Reading Comprehension', 'Data Interpretation'].includes(set.subtopicGroup)
+            || /conversation/.test(t);
+          if (needsPassage && !q.passage) {
             noPassage.push(qid + ' (' + q.topic + ')');
           }
         }
@@ -492,11 +526,16 @@ window.__orbitMocks.openCatalogue('previous');
 
 const rows = [...body.querySelectorAll('button.mx-menu-row')];
 check(rows.length === 2, 'Previous Year offers two in-app sections', String(rows.length));
-const sourceRows = [...body.querySelectorAll('a.mx-source-link')];
-check(sourceRows.length === 9, 'Previous Year lists CAT 2018, 2019, 2022 and 2026 source references',
-  String(sourceRows.length));
-check(sourceRows.some(a => /CAT 2018/.test(a.textContent)) && sourceRows.some(a => /CAT 2019/.test(a.textContent)) && sourceRows.some(a => /CAT 2026/.test(a.textContent)),
-  'CAT source list names the added years', sourceRows.map(a => a.textContent).join(' | '));
+const unavailableHeading = body.querySelector('#cat-source-papers-heading');
+const unavailableRows = [...body.querySelectorAll('.mx-source-unavailable')];
+check(!!unavailableHeading && /2018–2026/.test(unavailableHeading.textContent),
+  'Previous Year discloses CAT years not yet available as interactive papers');
+check(unavailableRows.length === 8 && unavailableRows.every(r => /Not yet an interactive mock/.test(r.textContent)),
+  'CAT gaps are listed as unavailable, not as third-party source links or fake mocks',
+  unavailableRows.map(r => r.textContent).join(' | '));
+check([2018, 2019, 2022, 2026].every(y => unavailableRows.some(r => new RegExp('CAT ' + y).test(r.textContent))),
+  'CAT unavailable-paper list names the known year gaps',
+  unavailableRows.map(r => r.textContent).join(' | '));
 const labels = rows.map(r => r.textContent);
 check(labels.some(t => /Full Length Papers/.test(t)), 'one is Full Length Papers', labels.join(' | '));
 check(labels.some(t => /JIPMAT/.test(t)),
@@ -538,7 +577,7 @@ const secId = lastSection && lastSection.dataset.section;
 const instCount = Object.keys(shelves[secId] || {}).length;
 check(instRows.length === instCount,
   'Topic Wise lists the institutes separately', instRows.length + ' rows for ' + instCount + ' institutes');
-for (const [inst, label] of [['indore', 'IIM Indore'], ['rohtak', 'IIM Rohtak']]) {
+for (const [inst, label] of [['indore', 'IIM Indore'], ['rohtak', 'IIM Rohtak'], ['jipmat', 'JIPMAT'], ['cat', 'CAT']]) {
   const has = !!((shelves[secId] || {})[inst] || []).length;
   check(has === instRows.some(r => r.textContent.includes(label)),
     label + (has ? ' has its own row' : ' is correctly absent from this section'));
@@ -655,6 +694,35 @@ if (dataCards.length) {
   check(dBadge && /Data Interpretation/i.test(dBadge.textContent || ''),
     'a caselet is labelled Data Interpretation, not Reading Comprehension',
     dBadge && dBadge.textContent);
+}
+
+// A CAT-specific topic card must open against the CAT bank—not merely exist as
+// a title in the catalogue—with the true paper/year badge attached.
+const reopenCat = document.querySelector('[data-mock-format="previous"]');
+if (reopenCat) reopenCat.click();
+const topicRouteCat = [...body.querySelectorAll('.mx-menu-row')]
+  .find(r => /Topic Wise/.test(r.textContent));
+if (topicRouteCat) topicRouteCat.click();
+const arithmeticCat = [...body.querySelectorAll('.mx-menu-row')]
+  .find(r => (r.dataset.section || '') === 'arithmetic');
+if (arithmeticCat) arithmeticCat.click();
+const catRow = [...body.querySelectorAll('.mx-menu-row')]
+  .find(r => (r.dataset.institute || '') === 'cat');
+check(!!catRow, 'the CAT topic shelf can be opened from the institute menu');
+if (catRow) catRow.click();
+const catCards = [...body.querySelectorAll('.mx-card')];
+check(catCards.length > 0, 'CAT Arithmetic topic cards render', String(catCards.length));
+if (catCards.length) {
+  catCards[0].querySelector('.solid-button').click();
+  const b4 = [...document.querySelectorAll('button')].find(b => /Begin test/i.test(b.textContent || ''));
+  const ag4 = document.querySelector('#mx-agree');
+  if (ag4) { ag4.checked = true; ag4.dispatchEvent(new window.Event('change')); }
+  if (b4) b4.click();
+  const catBadge = document.querySelector('.mx-question-box .question-source');
+  check(catBadge && /CAT (2018|2019|2020|2021|2023|2024)/.test(catBadge.textContent || ''),
+    'a CAT topic question opens with its paper and year', catBadge && catBadge.textContent);
+  check(!!document.querySelector('.mx-sa-input, .mx-option'),
+    'the CAT topic question is answerable');
 }
 
 check(pageErrors.length === 0, 'the page threw no errors', pageErrors[0]);

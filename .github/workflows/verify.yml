@@ -410,6 +410,12 @@ jobs:
           robots = pathlib.Path("robots.txt").read_text(encoding="utf-8")
           assert f"Sitemap: {origin}/sitemap.xml" in robots, \
               "robots.txt points at the wrong sitemap"
+          assert "User-agent: *" in robots and "Allow: /" in robots, \
+              "robots.txt must allow all compliant crawlers"
+
+          llms = pathlib.Path("llms.txt").read_text(encoding="utf-8")
+          assert f"# IPMAT Orbit" in llms and f"{origin}/feedback" in llms, \
+              "llms.txt must describe Orbit and link the public feedback route"
 
           sitemap = pathlib.Path("sitemap.xml").read_text(encoding="utf-8")
           assert f"<loc>{url}</loc>" in sitemap, "sitemap does not list the canonical URL"
@@ -434,7 +440,7 @@ jobs:
 
           # Every HTML file the build publishes, plus the crawler files.
           targets = [pathlib.Path("index.html"), pathlib.Path("robots.txt"),
-                     pathlib.Path("sitemap.xml")]
+                     pathlib.Path("sitemap.xml"), pathlib.Path("llms.txt")]
           targets += sorted(pathlib.Path(".").glob("pages/*/index.html"))
           targets += sorted(pathlib.Path(".").glob("papers/*.html"))
 

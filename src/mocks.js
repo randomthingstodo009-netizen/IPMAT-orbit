@@ -234,7 +234,7 @@ window.initOrbitMocks = function (deps) {
   // quietly drop a paper into the wrong group the day somebody renames one.
   const PREVIOUS_EXAMS = [
     { key: 'cat', name: 'CAT',
-      note: 'actual CAT previous-year papers, separate from original CAT-pattern practice' },
+      note: 'actual CAT papers and clearly labelled source extracts, separate from original CAT-pattern practice' },
     { key: 'indore', name: 'IIM Indore',
       note: 'the paper IPMAT Indore set that year' },
     { key: 'rohtak', name: 'IIM Rohtak',
@@ -685,58 +685,25 @@ window.initOrbitMocks = function (deps) {
   // that is how four real JIPMAT papers stayed unread behind this menu.
   const PREVIOUS_ROWS = [
     { key: 'prev-full', title: 'Full Length Papers',
-      note: 'Actual past papers, sat whole — CAT, IIM Indore, IIM Rohtak and JIPMAT, ' +
-        'each under its own heading' },
+      note: 'Actual past papers plus clearly marked partial source extracts — CAT, IIM Indore, IIM Rohtak and JIPMAT, ' +
+        'each under its own heading; partial extracts are not full mocks' },
     { key: 'prev-topic', title: 'Topic Wise',
       note: 'Past questions grouped by topic, with each exam kept separate' },
   ];
 
-  // Source references for years not yet transcribed into Orbit's scored bank.
-  // A link is not an Orbit PYQ: keep publisher copies, candidate-login access,
-  // and unverified answer keys clearly labeled rather than importing them as
-  // official, scored questions without a verifiable authorized source.
-  const CAT_SOURCE_PAPERS = [
-    {
-      year: 2018,
-      links: [{
-        label: 'Question paper & answer key',
-        url: 'https://www.careers360.com/mba/download/sample-papers/cat-2018-question-paper-and-answer-key',
-        detail: 'Careers360 resource page; says IIM Calcutta released the official paper and key.',
-      }],
-    },
-    {
-      year: 2019,
-      links: [{
-        label: 'Question papers & answer key · Slots 1 and 2',
-        url: 'https://www.careers360.com/mba/download/sample-papers/cat-2019-question-paper-and-answer-key',
-        detail: 'Careers360-hosted compilation; cross-check answers against official CAT records where available.',
-      }],
-    },
+  // Never show third-party source links as a substitute for the interactive
+  // CAT PYQ papers the student expects here. These years remain explicitly
+  // unavailable until complete, verifiable question data can be imported.
+  const CAT_UNAVAILABLE_PAPERS = [
+    { year: 2018, slot: 1, detail: 'A 12-question QA TITA extract is available in the CAT group; the complete three-section paper is not transcribed.' },
+    { year: 2018, slot: 2, detail: 'An 11-question QA TITA extract is available in the CAT group; the complete three-section paper is not transcribed.' },
+    { year: 2019, slot: 1, detail: 'An 11-question QA TITA extract is available in the CAT group; the complete three-section paper is not transcribed.' },
+    { year: 2019, slot: 2, detail: 'An 11-question QA TITA extract is available in the CAT group; the complete three-section paper is not transcribed.' },
     ...[1, 2, 3].map(slot => ({
-      year: 2022,
-      slot,
-      links: [
-        {
-          label: 'Question paper PDF',
-          url: `https://image-static.collegedunia.com/public/questions/cat/2022/1792755936_CAT-2022-Nov-27-Slot-${slot}-Official-Question-Paper-PDF.pdf`,
-          detail: 'Collegedunia-hosted copy; official provenance not independently verified.',
-          pdf: true,
-        },
-        {
-          label: 'Solutions page',
-          url: `https://collegedunia.com/articles/e-242-cat-2022-slot-${slot}-question-paper-with-solutions-pdf`,
-          detail: 'Secondary-source explanations; verify answers independently.',
-        },
-      ],
+      year: 2022, slot,
+      detail: 'This slot is not yet transcribed into an interactive Orbit paper; questions and answer keys still need checking.',
     })),
-    {
-      year: 2026,
-      links: [{
-        label: 'Official CAT website · response / final key',
-        url: 'https://iimcat.ac.in/',
-        detail: 'Official portal; candidate response and key require login. No public complete paper verified.',
-      }],
-    },
+    { year: 2026, detail: 'No public complete paper has been verified for an interactive mock.' },
   ];
 
   function mockLanding() {
@@ -761,35 +728,9 @@ window.initOrbitMocks = function (deps) {
     open();
   }
 
-  function showCatSourcePaper(paper) {
-    setHeader('CAT / PREVIOUS YEAR', `CAT ${paper.year} Slot ${paper.slot}`, 'Source-hosted question-paper PDF · reference only');
-    dialog.classList.remove('exam-mode', 'is-wide');
-    body.replaceChildren();
-    body.append(btn('‹ CAT source papers', 'mx-link', () => previousLanding()));
-    body.append(h('p', 'mx-source-note',
-      'This is the source-hosted paper displayed inside Orbit. It is a reading reference, not an interactive or scored Orbit test.'));
-    const frame = h('iframe', 'mx-source-pdf');
-    frame.title = `CAT ${paper.year} Slot ${paper.slot} question paper PDF`;
-    frame.loading = 'lazy';
-    frame.referrerPolicy = 'no-referrer';
-    frame.src = paper.pdf;
-    body.append(frame);
-    const fallback = h('a', 'mx-source-fallback', 'If the embedded PDF does not load, open the source PDF in a new tab.');
-    fallback.href = paper.pdf;
-    fallback.target = '_blank';
-    fallback.rel = 'noopener noreferrer';
-    body.append(fallback);
-    const solutions = h('a', 'mx-source-fallback', 'Open the secondary-source solutions page.');
-    solutions.href = paper.solutions;
-    solutions.target = '_blank';
-    solutions.rel = 'noopener noreferrer';
-    body.append(solutions);
-    open();
-  }
-
   function previousLanding() {
     setHeader('MOCK / PREVIOUS YEAR', 'Previous Year',
-      'Actual past papers, each with its own sections, timings and marking — kept separate from pattern practice.');
+      'Actual past papers and clearly labelled source extracts, kept separate from pattern practice; partial extracts are not full mocks.');
     dialog.classList.remove('exam-mode', 'is-wide');
     body.replaceChildren();
     const back = btn('‹ Mock', 'mx-link', () => mockLanding());
@@ -817,36 +758,22 @@ window.initOrbitMocks = function (deps) {
     });
     body.append(list);
 
-    const sourceHeading = h('h3', 'mx-source-heading', 'More CAT papers · 2018–2026');
+    const sourceHeading = h('h3', 'mx-source-heading', 'CAT papers not yet in Orbit · 2018–2026');
     sourceHeading.id = 'cat-source-papers-heading';
     body.append(sourceHeading);
-    const sourceNote = h('p', 'mx-source-note',
-      'External reference links only—not interactive or scored Orbit tests. Publisher-hosted copies and answer keys are labeled by provenance; CAT 2026 currently points to the official login portal because no public complete paper was verified.');
-    body.append(sourceNote);
-    const sourceList = h('div', 'mx-menu');
-    CAT_SOURCE_PAPERS.forEach(paper => {
-      paper.links.forEach(link => {
-        const a = h('a', 'mx-menu-row mx-source-link');
-        a.href = link.url;
-        a.rel = 'noopener noreferrer';
-        if (!link.pdf) a.target = '_blank';
-        const copy = h('span', 'mx-menu-copy');
-        const sitting = paper.slot ? ` Slot ${paper.slot}` : '';
-        copy.append(h('strong', '', `CAT ${paper.year}${sitting} · ${link.label}`));
-        copy.append(h('span', '', link.detail));
-        a.append(copy);
-        a.append(h('svg', 'icon mx-menu-arrow', ''));
-        a.querySelector('svg').innerHTML = '<use href="#i-arrow"/>';
-        if (link.pdf) {
-          a.addEventListener('click', event => {
-            event.preventDefault();
-            showCatSourcePaper({ year: paper.year, slot: paper.slot, pdf: link.url });
-          });
-        }
-        sourceList.append(a);
-      });
+    body.append(h('p', 'mx-source-note',
+      'These are not mocks or source links. Orbit will list a paper here only after its questions are transcribed and checked; we will not invent missing questions or answer keys. Interactive CAT papers already available are grouped above.'));
+    const unavailableList = h('div', 'mx-menu');
+    CAT_UNAVAILABLE_PAPERS.forEach(paper => {
+      const row = h('div', 'mx-menu-row mx-source-unavailable');
+      const copy = h('span', 'mx-menu-copy');
+      const sitting = paper.slot ? ` Slot ${paper.slot}` : '';
+      copy.append(h('strong', '', `CAT ${paper.year}${sitting} · Not yet an interactive mock`));
+      copy.append(h('span', '', paper.detail));
+      row.append(copy);
+      unavailableList.append(row);
     });
-    body.append(sourceList);
+    body.append(unavailableList);
     open();
   }
 
@@ -862,9 +789,9 @@ window.initOrbitMocks = function (deps) {
   // own exam rather than an IIM shelf: it is set and run separately and its
   // questions should never sit under an Indore card. Leaving it out of this list
   // meant its sixteen data questions were stored, reachable by no row at all.
-  const INSTITUTE_ORDER = ['indore', 'rohtak', 'jipmat'];
+  const INSTITUTE_ORDER = ['indore', 'rohtak', 'jipmat', 'cat'];
   const INSTITUTE_NAME = { indore: 'IIM Indore', rohtak: 'IIM Rohtak',
-                           jipmat: 'JIPMAT' };
+                           jipmat: 'JIPMAT', cat: 'CAT' };
 
   // A shelf this large reads better in groups. The keys are the topic names the
   // generator writes, and every topic on a grouped shelf appears here -- a probe
@@ -875,6 +802,8 @@ window.initOrbitMocks = function (deps) {
       'Reading Comprehension': 'Comprehension',
       'Paragraph Completion': 'Comprehension',
       'Para Jumbles': 'Comprehension',
+      'Para Summary': 'Comprehension',
+      'Odd Sentence Out': 'Comprehension',
       'Vocabulary': 'Words',
       'Idioms & Phrases': 'Words',
       'Sentence Correction': 'Grammar',
@@ -1455,7 +1384,9 @@ window.initOrbitMocks = function (deps) {
         if (paper.subtitle) card.append(h('p', 'mx-sub', paper.subtitle));
         const meta = h('div', 'mx-meta');
         meta.append(h('span', '', paper.questionCount + ' questions'));
-        meta.append(h('span', '', paper.durationMin + ' min'));
+        meta.append(h('span', '', /Source extract \(partial, unscored\)/i.test(paper.title)
+          ? `${paper.durationMin} min original slot timing · partial extract`
+          : paper.durationMin + ' min'));
         const hasMCQ = paper.sections.some(s => s.qtype === 'mcq' || s.qtype === 'mixed');
         // The typed row asks typedIsFree() rather than reading qtype, so a
         // verbal paper stops advertising an exemption the engine never gives.
@@ -1483,7 +1414,8 @@ window.initOrbitMocks = function (deps) {
         card.append(sectionLine);
         const actions = h('div', 'mx-row');
         const hasSaved = saved && saved.paperId === paper.id && !saved.finished;
-        actions.append(btn(hasSaved ? 'Resume attempt' : 'Start paper', 'solid-button', () => hasSaved ? resumeSession(saved) : renderInstructions(paper)));
+        const partialExtract = /Source extract \(partial, unscored\)/i.test(paper.title);
+        actions.append(btn(hasSaved ? 'Resume attempt' : partialExtract ? 'Open extract' : 'Start paper', 'solid-button', () => hasSaved ? resumeSession(saved) : renderInstructions(paper)));
         const last = getAttempts().find(a => a.paperId === paper.id);
         if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
         card.append(actions);

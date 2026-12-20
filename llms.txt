@@ -1,0 +1,23 @@
+# IPMAT Orbit
+
+> Free online preparation resources for the Integrated Programme in Management Aptitude Test (IPMAT).
+
+## Public pages
+- [Home](https://ipmatorbit1.vercel.app/): overview of Orbit and its study tools.
+- [Public feedback](https://ipmatorbit1.vercel.app/feedback): public community notes; readable without an account.
+- [Sitemap](https://ipmatorbit1.vercel.app/sitemap.xml): the canonical list of crawlable site pages.
+
+## Study resources
+- [IPMAT Mock Tests — 37 free full-length papers with solutions](https://ipmatorbit1.vercel.app/ipmat-mock-tests): public overview and sample content.
+- [IPMAT Sectional Mocks — free timed section practice with solutions](https://ipmatorbit1.vercel.app/ipmat-sectional-mocks): public overview and sample content.
+- [IPMAT Practice Questions — exam-level drills with explanations](https://ipmatorbit1.vercel.app/ipmat-practice-questions): public overview and sample content.
+- [IPMAT Daily Practice — words, idioms and RC, fifteen minutes a day](https://ipmatorbit1.vercel.app/ipmat-daily-practice): public overview and sample content.
+- [IPMAT Vocabulary List — 824 words and 2,105 idioms](https://ipmatorbit1.vercel.app/ipmat-vocabulary): public overview and sample content.
+- [IPMAT Previous Year Papers — official sources and how to practise](https://ipmatorbit1.vercel.app/ipmat-previous-year-papers): public overview and sample content.
+- [Orbit Daily — How to Analyse an IPMAT Mock Test](https://ipmatorbit1.vercel.app/orbit-daily): public overview and sample content.
+
+## Access and accuracy
+- Public content pages and feedback can be read without signing in.
+- Accounts are used for saved study progress and interactive study sessions.
+- Feedback is user-submitted and should not be treated as independently verified claims.
+- Orbit is an independent preparation resource; confirm exam rules and dates with the relevant official institution.

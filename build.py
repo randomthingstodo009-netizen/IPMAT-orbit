@@ -134,7 +134,7 @@ def canonical_tags():
 
 
 def crawler_files(pages=()):
-    """robots.txt and sitemap.xml for the canonical host.
+    """Publish crawler guidance, an AI-readable site overview and sitemap.
 
     The public feedback route is server-rendered by the feedback Edge Function
     through Vercel, so crawlers receive note text in the initial HTML response
@@ -143,9 +143,8 @@ def crawler_files(pages=()):
     url = canonical_url()
     origin = url.rstrip('/')
     robots = (
-        '# Orbit has a homepage plus one page per content area.\n'
-        '# Mocks and questions behind sign-in are rendered in the browser, so the\n'
-        '# pages below are what a crawler can read.\n'
+        '# Public Orbit pages are open to search and AI crawlers.\n'
+        '# User-agent * applies to any crawler not listed separately.\n'
         'User-agent: *\n'
         'Allow: /\n'
         f'\nSitemap: {origin}/sitemap.xml\n'
@@ -161,7 +160,32 @@ def crawler_files(pages=()):
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + '\n'.join(entries) + '\n</urlset>\n')
-    return {'robots.txt': robots, 'sitemap.xml': sitemap}
+
+    llms_lines = [
+        '# IPMAT Orbit',
+        '',
+        '> Free online preparation resources for the Integrated Programme in Management Aptitude Test (IPMAT).',
+        '',
+        '## Public pages',
+        f'- [Home]({url}): overview of Orbit and its study tools.',
+        f'- [Public feedback]({origin}/feedback): public community notes; readable without an account.',
+        f'- [Sitemap]({origin}/sitemap.xml): the canonical list of crawlable site pages.',
+        '',
+        '## Study resources',
+    ]
+    for slug, title, _size in pages:
+        llms_lines.append(f'- [{title}]({url}{slug}): public overview and sample content.')
+    llms_lines.extend([
+        '',
+        '## Access and accuracy',
+        '- Public content pages and feedback can be read without signing in.',
+        '- Accounts are used for saved study progress and interactive study sessions.',
+        '- Feedback is user-submitted and should not be treated as independently verified claims.',
+        '- Orbit is an independent preparation resource; confirm exam rules and dates with the relevant official institution.',
+        '',
+    ])
+    llms = '\n'.join(llms_lines)
+    return {'robots.txt': robots, 'sitemap.xml': sitemap, 'llms.txt': llms}
 
 
 def data_uri(path, mime):
@@ -294,6 +318,8 @@ def build():
         '/*__AUTH__*/': 'src/auth.js',
         '/*__MOCK_DATA__*/': 'src/mock-data.js',
         '/*__CAT_PYQ_DATA__*/': 'src/cat-pyq-data.js',
+        '/*__CAT_PYQ_PARTIAL_DATA__*/': 'src/cat-pyq-partial-2018.js',
+        '/*__CAT_PYQ_2019_PARTIAL_DATA__*/': 'src/cat-pyq-partial-2019.js',
         '/*__ALGEBRA_LINEAR_CHALLENGE__*/': 'src/algebra-linear-challenge.js',
         '/*__VARC_SECTIONAL__*/': 'src/varc-sectionals.js',
         '/*__VARC_SECTIONAL_LATEST__*/': 'src/varc-sectionals-latest.js',
@@ -377,7 +403,7 @@ def build():
     mode = 'accounts enabled' if injected else 'local only (no Supabase credentials)'
     print(f'Built index.html ({len(html.encode()):,} bytes), fully self-contained — {mode}.')
     print(f'Canonical URL: {canonical_url()}')
-    print(f'Content pages: {len(pages)} (robots.txt and sitemap.xml written)')
+    print(f'Content pages: {len(pages)} (robots.txt, sitemap.xml and llms.txt written)')
     if injected:
         print(f'  credentials from {source}')
 
