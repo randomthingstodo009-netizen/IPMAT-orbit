@@ -139,8 +139,12 @@ async function run() {
     'Divisor counts': 'Divisors & Primes', 'Cyclic powers': 'Remainders & Cyclicity',
     'HCF-LCM products': 'HCF & LCM', 'Digit sums': 'Digits & Bases', 'Two- and three-set': 'Set Counting',
     'Prime counting': 'Primes & Factorisation', 'Complements, conditioning': 'Probability',
+    'Conditioning': 'Probability',
     'Arrangements with repeats': 'Permutations & Combinations', 'Weighted means': 'Statistics & Averages',
-    'Order, determinant rules': 'Matrices & Determinants', 'Composition, inverses': 'Functions & Graphs',
+    'Table caselet': 'Statistics & Averages',
+    'Order, determinant rules': 'Matrices & Determinants', 'Determinant scaling': 'Matrices & Determinants',
+    'Composition, inverses': 'Functions & Graphs', 'Composition': 'Functions & Graphs',
+    'Three-set inclusion-exclusion': 'Multi-Topic Hybrid',
     'Number theory, probability': 'Multi-Topic Hybrid'
   };
   function topicKeyOf(set, groupTitle) {
