@@ -1,0 +1,130 @@
+LOCAL text-word shortlist. Must review actual mathematical structure; not a novelty certificate.
+
+linear-wave02-01: A function f defined on all real numbers satisfies f(x) + f(x + 1) = 2x + 1 for every real x. If f(0) = 3, what is f(101)?
+  0.843 koz-qa-03: A function is defined by f(x) = 2x − 4 for every real x. What is the value of f(f(4))?
+  0.730 ind9-mcq-21: A function defined on the real line satisfies f(x) = f(4 - x) for every real x, and f(0) = 7. Give f(4), and give f(4) + f(0).
+  0.717 sa-p7-q12: A function f defined on the reals satisfies f(x + y) = f(x) + f(y) + xy for all x and y, and f(4) = 22. The value of f(6) is ____.
+
+linear-wave02-15: Three distinct nonparallel lines f(x) = ax + p, g(x) = bx + q and h(x) = cx + r have their pairwise intersections f = g, g = h and f = h at x = 1, 2 and 3 respectively. Which relation must hold?
+  0.338 alg-lin-m3-q06: The lines ax + 2y = 8 and 3x + 6y = 12 are distinct and parallel. What is a?
+  0.262 ind21-sa-04: There are 5 parallel lines on the plane. On the same plane, there are n other lines that are perpendicular to the 5 parallel lines. If the number of distinct rectangles formed by these lines is 360, what is the value of n?
+  0.228 jip26-qa-23: For which value of k are the lines x + 2y = 9 and kx + 4y = −5 parallel?
+
+linear-wave02-04: A real linear function f(x) = ax + b satisfies f(f(x)) = 4x + 9 for every real x. What is the sum of all possible values of f(0)?
+  0.550 sa-p6-q04: A function f satisfies f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 8. Find f(10).
+  0.550 sa-p4-q05: A function f satisfies f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 7. Find f(8).
+  0.550 sa-p3-q06: A function f satisfies f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 3. Find f(11).
+
+linear-wave02-16: Four positive integers a < b < c < d obey 2(b − a) = 3(c − b) = 6(d − c) and a + b + c + d = 50. What is the sum of all possible values of d − a?
+  0.456 ind21-mc-19: The highest possible value of the ratio of a four-digit number and the sum of its four digits is
+  0.345 ind22-mc-17: The set of all possible values of f(x) for which (81)ˣ + (81)ᶠ⁽ˣ⁾ = 3 is
+  0.343 ind26-sa-10: If n is an integer such that √(100 - n³) / ( |n + 6| - |n - 3| ) ≥ 0, then the number of possible values of n is ____
+
+
+linear-wave02-05: For how many positive integers n at most 100 is ⌊n/3⌋ + ⌊n/5⌋ = ⌊8n/15⌋?
+  0.401 sec-qa-m7-q17: How many integers n between 1 and 100 satisfy n^2 - 20n + 51 at most zero?
+  0.344 roh19-va-25: _______ is the most important city of a country.
+  0.329 varc-p12-x2: The author would most likely agree that
+
+linear-wave02-19: A line through (2, 3) meets the positive coordinate axes at A and B. If OA + OB = 12, where O is the origin, what is the sum of the distinct possible areas of triangle OAB?
+  0.443 geo-master2-q08: A cut line in a sheet-metal layout has slope -3 and passes through the point (2, 6), and it meets both axes of the drawing. The scrap between the line and the two axes is priced by area, so that triangle has to be measured. Find the area of the triangle it cuts off from the coordinate axes.
+  0.443 geo-master1-q08: A cut line in a sheet-metal layout has slope -2 and passes through the point (3, 2), and it meets both axes of the drawing. The scrap between the line and the two axes is priced by area, so that triangle has to be measured. Find the area of the triangle it cuts off from the coordinate axes.
+  0.381 geo-master2-s05: A triangular sail is bounded by the line 5x + 12y = 60 and the two axes of the drawing, which meet at A and B with O the origin. The sailmaker prices by area, so the triangle has to be measured. Give the area of triangle OAB.
+
+linear-wave02-06: Positive real numbers x, y and z satisfy x + y + z = 12 and 1/x + 1/y = 1/z. What is the largest possible value of z?
+  0.585 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.585 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.522 ind19-mc-27: If x ∈ (a, b) satisfies the inequality (x - 3)/(x² + 3x + 2) ≥ 1, then the largest possible value of b - a is
+
+linear-wave02-23: Four distinct integers from 1 through 9 fill a 2 by 2 grid. The first and second row sums are 10 and 12, and both column sums are 11. How many such grids have a prime sum on the diagonal from upper left to lower right?
+  0.329 ind19-sa-19: The number of pairs of integers whose sums are equal to their products is ____.
+  0.265 ind24-sa-07: If A = [[x₁, x₂, 7], [y₁, y₂, y₃], [z₁, 8, 3]] is a matrix such that the sum of all three elements along any row, column or diagonal are equal to each other, then the value of the determinant of A is ____.
+  0.264 sa-p8-q07: Let A be the 2 × 2 matrix with first row 2, 3 and second row 1, 2. The sum of the two diagonal entries of A⁴ is ____.
+
+linear-wave02-07: Real x, y and z satisfy x + y + z = 12. What is the minimum possible value of max{2x + y, 3y + z, 4z + x}?
+  0.562 ind26-mc-39: If x is a real number such that max(min(x, 2 - x), x - 4, 2x - 8) = π - 3, then the number of possible values of x is
+  0.549 ind25-sa-13: If m and n are two positive integers such that 7m + 11n = 200, then the minimum possible value of m + n is ____.
+  0.482 mmx-fun-m1-q02: If f(x) = x² − 4x + 7, what is the minimum value of f?
+
+linear-wave02-10: For how many integers t from −5 through 5 do the graphs y = |2x − 1| and y = tx + 1 have exactly one real intersection?
+  0.353 ind21-mc-25: The x-intercept of the line that passes through the intersection of the lines x + 2y = 4 and 2x + 3y = 6, and is perpendicular to the line 3x - y = 2 is
+  0.319 ind26-mc-20: A circle of non-zero radius has the origin as its centre. If it passes through the point of intersection of the two curves y² = 4ax and x² = 4ay, then its equation is
+
+  0.254 ind23-sa-15: The length of the line segment joining the two intersection points of the curves y = 4970 - |x| and y = x² is ____.
+
+linear-wave02-08: Integers x < y < z satisfy x + y + z = 0 and xy + yz + zx = −7. How many such triples exist?
+  0.497 sec-qa-m12-q23: How many ordered triples of non-negative integers (x, y, z) satisfy x + y + z = 10, x ≥ 2 and y ≤ 3?
+  0.457 sec-qa-m12-q01: The real numbers x satisfy |x − 1| = 2|x + 2|. What is the product of all such values of x?
+  0.427 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+
+linear-wave02-17: An operation P simultaneously replaces (x, y) by (x + y, x + 2y), and Q simultaneously replaces it by (2x + y, x + y). Starting with (1, 2), one operation of each type is applied, in either order. What is the product of the two possible final values of x + y?
+  0.220 cr-04-02: A hospital pays its consultants a fixed salary. A review finds that patients waiting for routine operations wait longer at this hospital than at nearby hospitals that pay consultants for each operation performed.
+
+Which of the following, if true, most weakens the inference that payment by operation would shorten waits here?
+  0.165 jip25-qa-18: The traffic lights at three different road crossings change after every 48 sec, 72 sec and 108 sec, respectively. They all change simultaneously at 08:20:00 hours. When will they again change simultaneously?
+  0.149 arith-mcq-06: A vessel contains 100 litres of an alcohol-water mixture with 80% alcohol concentration. A bartender removes 20 litres of the mixture and replaces it with pure water. He then removes 25 litres of the resulting mixture and replaces it with pure alcohol. What is the final percentage of alcohol in the mixture?
+
+linear-wave02-09: A test has 20 MCQs and 5 short-answer questions. All questions are attempted. A correct answer earns 4 points, an incorrect MCQ loses 1 point, and an incorrect short answer earns 0. A student scores 55. What is the sum of all possible numbers of correct answers?
+  0.503 alg-ineq-m2-q02: An entrance test has 50 questions. A correct answer earns 4 marks, a wrong answer costs 1 mark, and every question has to be attempted. If a candidate answers x questions correctly and the rest wrongly, what is the least value of x that still earns at least 120 marks?
+  0.503 alg-ineq-m1-q02: An entrance test has 40 questions. A correct answer earns 4 marks, a wrong answer costs 1 mark, and every question has to be attempted. If a candidate answers x questions correctly and the rest wrongly, what is the least value of x that still earns at least 100 marks?
+  0.365 mmx-perm-m1-s03: A true-false test has 6 questions. In how many ways can a student answer all six?
+
+linear-wave02-20: Real numbers x and y satisfy x − 2y = 3 and x² + y² = 13. What is the product of the distinct possible values of x + y?
+  0.597 sec-qa-m12-q01: The real numbers x satisfy |x − 1| = 2|x + 2|. What is the product of all such values of x?
+  0.509 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.509 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+linear-wave02-11: In a group of 60 students, each student takes exactly two or all three of subjects A, B and C. The numbers taking A, B and C are 42, 40 and 45 respectively. How many students take A and B but not C?
+  0.531 lr-iimb-2-2: How many students like exactly two subjects?
+  0.437 lr-iimb-2-4: How many students like at least two subjects?
+  0.424 jip21-lr-27: The diagram indicates the number of students taking different subjects. Which subject was taken by the largest number of students?
+
+linear-wave02-24: Positive real numbers x, y and z satisfy x + y + z = 12, 2x + 3y + 4z = 40, and x ≥ 2y. What is the complete set of possible values of y?
+  0.699 ind22-mc-17: The set of all possible values of f(x) for which (81)ˣ + (81)ᶠ⁽ˣ⁾ = 3 is
+  0.542 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.542 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+
+linear-wave02-12: Sequences (aₙ) and (bₙ) satisfy a₁ = 2, b₁ = 1 and aₙ₊₁ = aₙ + bₙ, bₙ₊₁ = aₙ − bₙ for every positive integer n. What is a₉ + b₉?
+  0.502 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.502 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.397 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+linear-wave02-29: For how many integers n from 1 to 100 does there exist a pair of positive integers (x, y) satisfying x + y = n and (n + 1)x + (n − 1)y = n² − 1?
+  0.445 nsx-dig-m1-q06: How many three-digit numbers exist in base 7?
+  0.375 ind23-mc-21: The set of all real values of x satisfying the inequality x²(x + 1)(x - 1)(2x + 1)³ > 0 is
+  0.359 ind19-sa-16: If |x| < 100 and |y| < 100, then the number of integer solutions of (x, y) satisfying the equation 4x + 7y = 3 is ____.
+
+linear-wave02-18: For which real values of p does the system x + y = 5 and x + py = 1 have a solution with x ≥ 0, y ≥ 0 and xy ≥ 4?
+  0.714 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.714 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+  0.569 sec-qa-m5-q13: The solution set of 2x − 5 < 3x + 1 is:
+
+linear-wave02-26: For how many integers p from −10 through 10 does the system px + 2y = 1, 2x + py = 1 have a unique solution in integers x and y?
+  0.583 sec-qa-m10-q08: The pair of equations 3x + 4y = 29 and 2x + 3y = 21 has a unique solution. What is the value of x + y?
+  0.481 sec-qa-m4-q13: The solution of 5x − 7 = 3x + 9 is:
+  0.481 alg-lin-m3-q02: For what value of k does 2x + 3y = 7 and (k − 1)x + (k + 1)y = 3k have no solution?
+
+linear-wave02-27: Real numbers a₁, a₂, …, a₂₅ satisfy aₙ + aₙ₊₁ = n for n = 1, 2, …, 24. If the sum of the odd-indexed terms is 182, find the sum of all 25 terms.
+  0.483 sec-qa-m11-q05: A positive geometric progression has common ratio greater than 1. Its first three terms sum to 21, and its next three terms sum to 168. What is the sum of its first five terms?
+  0.461 ind21-sa-02: The sum up to 10 terms of the series 1·3 + 5·7 + 9·11 + … is ____.
+  0.455 jip22-qa-09: The sum of n terms of the sequence 1/(1×2) + 1/(2×3) + 1/(3×4) + … is
+
+linear-wave02-14: How many ordered pairs of nonnegative integers (x, y) satisfy x + 2y ≤ 12 and 2x + y ≤ 12?
+  0.745 alg-lin-m3-q07: How many ordered pairs of positive integers (x, y) satisfy 3x + 5y = 41?
+  0.558 nsx-lcm-m1-q12: How many ordered pairs of positive integers (a, b) satisfy a · b = 3600 and gcd(a, b) = 6?
+  0.516 nsx-rem-m1-q10: The five-digit number 8x2y6 is divisible by 11. How many ordered pairs of digits (x, y) satisfy this?
+
+linear-wave02-21: Real linear functions f(x) = ax + b and g(x) = cx + d satisfy f(0) = 1, f(g(x)) = 6x + 7 and g(f(x)) = 6x + 12 for every real x. Find g(2).
+  0.416 ind7-mcq-09: Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?
+  0.416 alg-lin-m3-q10: Two numbers x and y satisfy 3x + 2y = 38 and 2x + 5y = 51. What is y?
+  0.330 sec-qa-m9-q28: How many positive integers satisfy both x^2 - 5x + 4 < 0 and x^2 - 9x + 18 > 0?
+
+linear-wave02-28: Integers k and m each lie from 1 through 10. For how many ordered pairs (k, m) are the three points (2, 3), (4, k) and (m, 7) collinear?
+  0.588 jip21-qa-14: If the points (t, 2t), (−2, 6) and (3, 1) are collinear, then t is equal to
+  0.517 ind21-mc-24: There are 10 points in the plane, of which 5 points are collinear and no three among the remaining are collinear. Then the number of distinct straight lines that can be formed out of these 10 points is
+  0.425 alg-lin-m3-q07: How many ordered pairs of positive integers (x, y) satisfy 3x + 5y = 41?
+
+linear-wave02-22: How many ordered pairs of positive integers (x, y) satisfy 5x + 7y = 1080 and gcd(x, y) = 6?
+  1.000 nsx-lcm-m1-q12: How many ordered pairs of positive integers (a, b) satisfy a · b = 3600 and gcd(a, b) = 6?
+  0.749 alg-lin-m3-q07: How many ordered pairs of positive integers (x, y) satisfy 3x + 5y = 41?
+  0.579 ind26-mc-35: The number of integers n such that 1 ≤ n ≤ 10⁷ and gcd(n, 10⁷) = 10³ is

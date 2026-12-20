@@ -1,0 +1,80 @@
+31 selected drafts (of 292) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
+quadratics-wave02-02: 0.904 local match nsx-rem-m1-q16 — manual review required
+quadratics-wave02-03: 0.702 local match nsx-rem-m1-q13 — manual review required
+quadratics-wave02-09: 0.901 local match alg-lin-m3-q07 — manual review required
+quadratics-wave02-10: 0.790 local match nsx-lcm-m1-q03 — manual review required
+quadratics-wave02-13: 0.708 local match sa-p2-q04 — manual review required
+quadratics-wave02-24: 0.935 local match nsx-rem-m1-q01 — manual review required
+quadratics-wave02-25: 0.690 local match ind24-mc-19 — manual review required
+quadratics-wave02-31: 0.723 local match sa-p2-q04 — manual review required
+quadratics-wave02-02 vs cont-seq-21: 0.839 — manual review required
+quadratics-wave02-03 vs function-wave-13: 0.765 — manual review required
+quadratics-wave02-03 vs further-surds-01: 0.724 — manual review required
+quadratics-wave02-03 vs ineq-wave-16: 0.710 — manual review required
+quadratics-wave02-03 vs logs-wave-02: 0.796 — manual review required
+quadratics-wave02-03 vs logs-wave-06: 0.775 — manual review required
+quadratics-wave02-03 vs logs-wave-08: 0.786 — manual review required
+quadratics-wave02-03 vs logs-wave-09: 0.740 — manual review required
+quadratics-wave02-03 vs logs-wave-15: 0.800 — manual review required
+quadratics-wave02-03 vs logs-wave-22: 0.756 — manual review required
+quadratics-wave02-05 vs quadratics-wave02-01: 0.825 — manual review required
+quadratics-wave02-06 vs function-wave-13: 0.708 — manual review required
+quadratics-wave02-06 vs linear-comp-01: 0.724 — manual review required
+quadratics-wave02-06 vs logs-wave-02: 0.748 — manual review required
+quadratics-wave02-06 vs logs-wave-08: 0.727 — manual review required
+quadratics-wave02-06 vs logs-wave-15: 0.768 — manual review required
+quadratics-wave02-06 vs quadratics-wave02-03: 0.702 — manual review required
+quadratics-wave02-07 vs function-wave-13: 0.702 — manual review required
+quadratics-wave02-07 vs linear-comp-01: 0.720 — manual review required
+quadratics-wave02-07 vs logs-wave-02: 0.726 — manual review required
+quadratics-wave02-07 vs logs-wave-15: 0.730 — manual review required
+quadratics-wave02-07 vs quadratics-wave02-06: 0.884 — manual review required
+quadratics-wave02-09 vs ineq-wave-11: 0.779 — manual review required
+quadratics-wave02-09 vs lin-draft-02: 0.818 — manual review required
+quadratics-wave02-09 vs linear-wave02-14: 0.917 — manual review required
+quadratics-wave02-09 vs linear-wave02-22: 0.828 — manual review required
+quadratics-wave02-10 vs ineq-wave-03: 0.712 — manual review required
+quadratics-wave02-10 vs ineq-wave-10: 0.700 — manual review required
+quadratics-wave02-10 vs logs-cand-03: 0.700 — manual review required
+quadratics-wave02-14 vs ineq-wave-07: 0.847 — manual review required
+quadratics-wave02-14 vs linear-wave02-07: 0.730 — manual review required
+quadratics-wave02-15 vs function-wave-13: 0.770 — manual review required
+quadratics-wave02-15 vs further-surds-01: 0.714 — manual review required
+quadratics-wave02-15 vs ineq-wave-16: 0.718 — manual review required
+quadratics-wave02-15 vs logs-wave-02: 0.783 — manual review required
+quadratics-wave02-15 vs logs-wave-06: 0.721 — manual review required
+quadratics-wave02-15 vs logs-wave-08: 0.742 — manual review required
+quadratics-wave02-15 vs logs-wave-09: 0.748 — manual review required
+quadratics-wave02-15 vs logs-wave-15: 0.821 — manual review required
+quadratics-wave02-15 vs quadratics-wave02-03: 0.780 — manual review required
+quadratics-wave02-15 vs quadratics-wave02-07: 0.763 — manual review required
+quadratics-wave02-16 vs quadratics-wave02-01: 0.742 — manual review required
+quadratics-wave02-16 vs quadratics-wave02-05: 0.729 — manual review required
+quadratics-wave02-16 vs quadratics-wave02-08: 0.707 — manual review required
+quadratics-wave02-21 vs quadratics-wave02-13: 0.814 — manual review required
+quadratics-wave02-23 vs quadratics-wave02-01: 0.865 — manual review required
+quadratics-wave02-23 vs quadratics-wave02-05: 0.762 — manual review required
+quadratics-wave02-24 vs cont-seq-21: 0.811 — manual review required
+quadratics-wave02-24 vs quadratics-wave02-02: 0.941 — manual review required
+quadratics-wave02-25 vs function-wave-13: 0.867 — manual review required
+quadratics-wave02-25 vs further-surds-01: 0.854 — manual review required
+quadratics-wave02-25 vs ineq-wave-09: 0.743 — manual review required
+quadratics-wave02-25 vs ineq-wave-14: 0.792 — manual review required
+quadratics-wave02-25 vs ineq-wave-16: 0.738 — manual review required
+quadratics-wave02-25 vs logs-wave-02: 0.925 — manual review required
+quadratics-wave02-25 vs logs-wave-06: 0.835 — manual review required
+quadratics-wave02-25 vs logs-wave-08: 0.870 — manual review required
+quadratics-wave02-25 vs logs-wave-09: 0.796 — manual review required
+quadratics-wave02-25 vs logs-wave-15: 0.926 — manual review required
+quadratics-wave02-25 vs logs-wave-22: 0.752 — manual review required
+quadratics-wave02-25 vs quadratics-wave02-03: 0.807 — manual review required
+quadratics-wave02-25 vs quadratics-wave02-06: 0.729 — manual review required
+quadratics-wave02-25 vs quadratics-wave02-07: 0.708 — manual review required
+quadratics-wave02-25 vs quadratics-wave02-15: 0.793 — manual review required
+quadratics-wave02-28 vs lin-draft-04: 0.745 — manual review required
+quadratics-wave02-31 vs quadratics-wave02-13: 0.907 — manual review required
+quadratics-wave02-31 vs quadratics-wave02-21: 0.829 — manual review required
+wave-poly-16 vs quadratics-wave02-03: 0.814 — manual review required
+wave-poly-16 vs quadratics-wave02-06: 0.719 — manual review required
+wave-poly-16 vs quadratics-wave02-15: 0.800 — manual review required
+wave-poly-16 vs quadratics-wave02-25: 0.991 — manual review required

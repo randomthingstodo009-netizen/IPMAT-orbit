@@ -1,0 +1,7 @@
+4 selected drafts (of 90) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
+further-seq-02: 0.697 local match ind12-mcq-03 — manual review required
+further-seq-01 vs depth-seq-01: 0.909 — manual review required
+further-functions-01 vs alg-draft-func-01: 0.752 — manual review required
+weave-seq-01 vs further-seq-01: 0.820 — manual review required
+seq-cand-03 vs further-seq-02: 0.813 — manual review required
+seq-cand-05 vs further-seq-02: 0.710 — manual review required

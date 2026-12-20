@@ -1,0 +1,8 @@
+{
+ "status": "unpublished-candidates",
+ "items": [
+  {"id":"func-adv-01","qtype":"mcq","prompt":"Let f(x) = |x − 1| + |x − 4| + |x − 7|. For how many integers k in [0, 10] does f(x) = x + k have exactly two distinct real solutions?","options":["6","7","8","9"],"answer":2,"explanation":"Put h(x) = f(x) − x. On (−∞, 1], [1, 4], [4, 7], [7, ∞), respectively, h(x) equals 12 − 4x, 10 − 2x, 2, 2x − 12. Thus its minimum is 2 on the entire interval [4, 7]. For k > 2, h(x) = k has one solution on either side of this interval; k = 2 has infinitely many solutions, and k < 2 has none. Therefore k = 3, …, 10 gives eight values."},
+  {"id":"func-adv-02","qtype":"mcq","prompt":"For 0 ≤ x < 10, let f(x) = ⌊x⌋ + ⌊2x⌋. How many distinct values of f(x) are divisible by 4?","options":["5","6","7","10"],"answer":1,"explanation":"Write x = n + t with n in {0, …, 9} and 0 ≤ t < 1. The only possible outputs are 3n and 3n + 1, and these are all distinct. The first is divisible by 4 when n is 0, 4 or 8; the second when n is 1, 5 or 9. That gives six outputs."},
+  {"id":"func-adv-03","qtype":"mcq","prompt":"A function is defined by f(x) = x² − 6x + 5 with domain [0, 5]. What is the domain of f(f(x))?","options":["[0, 1] ∪ {5}","[0, 1] ∪ [5, 6]","[0, 5]","[0, 1)"],"answer":0,"explanation":"The input x must lie in [0, 5], and f(x) must also lie in [0, 5]. Since f(x) = (x − 3)² − 4, this requires 4 ≤ (x − 3)² ≤ 9. Its intersection with [0, 5] is [0, 1] ∪ {5}. In particular x = 5 is allowed because f(5) = 0."}
+ ]
+}

@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-alg-inequalities-exam-01",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Algebra",
+    "subtopic": "Inequalities & Modulus",
+    "exam": "IIM Indore level practice",
+    "title": "Inequalities & Modulus | Indore Practice 01",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 45 minutes",
+    "note": "Original practice, not an official paper. One shared 45-minute timer. MCQ: +4, −1; short answer: +4, no negative marking.",
+    "durationMin": 45,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Inequalities and modulus: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 30,
+        "questionIds": [
+          "b2-alg-inequalities-exam-01-q01",
+          "b2-alg-inequalities-exam-01-q02",
+          "b2-alg-inequalities-exam-01-q03",
+          "b2-alg-inequalities-exam-01-q04",
+          "b2-alg-inequalities-exam-01-q05",
+          "b2-alg-inequalities-exam-01-q06",
+          "b2-alg-inequalities-exam-01-q07",
+          "b2-alg-inequalities-exam-01-q08",
+          "b2-alg-inequalities-exam-01-q09",
+          "b2-alg-inequalities-exam-01-q10",
+          "b2-alg-inequalities-exam-01-q11",
+          "b2-alg-inequalities-exam-01-q12",
+          "b2-alg-inequalities-exam-01-q13",
+          "b2-alg-inequalities-exam-01-q14",
+          "b2-alg-inequalities-exam-01-q15",
+          "b2-alg-inequalities-exam-01-q16",
+          "b2-alg-inequalities-exam-01-q17",
+          "b2-alg-inequalities-exam-01-q18",
+          "b2-alg-inequalities-exam-01-q19",
+          "b2-alg-inequalities-exam-01-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Inequalities and modulus: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-alg-inequalities-exam-01-q21",
+          "b2-alg-inequalities-exam-01-q22",
+          "b2-alg-inequalities-exam-01-q23",
+          "b2-alg-inequalities-exam-01-q24",
+          "b2-alg-inequalities-exam-01-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-alg-inequalities-exam-01-q01": {
+      "id": "b2-alg-inequalities-exam-01-q01",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "For real x, what is the minimum value of max{x² − 4x + 5, x² − 8x + 20}?",
+      "explanation": "The two quadratics are equal at x = 15/4; the second is larger to its left and the first is larger to its right. Write them as (x − 2)² + 1 and (x − 4)² + 4. The second decreases throughout x ≤ 15/4 and the first increases throughout x ≥ 15/4. Thus their maximum is minimized at the intersection, where its value is (7/4)² + 1 = 65/16.",
+      "options": [
+        "17/4",
+        "9/2",
+        "4",
+        "65/16"
+      ],
+      "answer": 3
+    },
+    "b2-alg-inequalities-exam-01-q02": {
+      "id": "b2-alg-inequalities-exam-01-q02",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "How many integers x in the closed interval [−10, 10] satisfy (x − 2)(x + 1)² / ((x − 5)(x + 3)) > 0?",
+      "explanation": "The denominator excludes x = −3 and 5. The square is positive except at x = −1, which is also excluded by strictness. A sign chart using −3, 2 and 5 gives the positive intervals (−3, 2) and (5, ∞), with −1 removed. In [−10, 10], these give −2, 0, 1 and 6, 7, 8, 9, 10: eight integers.",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2
+    },
+    "b2-alg-inequalities-exam-01-q03": {
+      "id": "b2-alg-inequalities-exam-01-q03",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "Positive real numbers a, b and c satisfy a + 2b + 3c = 12. What is the greatest possible value of abc?",
+      "explanation": "Apply AM–GM to the three positive numbers a, 2b and 3c: 6abc ≤ [(a + 2b + 3c)/3]³ = 64. Hence abc ≤ 32/3. Equality requires a = 2b = 3c = 4; the positive values a = 4, b = 2, c = 4/3 meet the constraint, so the bound is attained.",
+      "options": [
+        "12",
+        "8",
+        "9",
+        "32/3"
+      ],
+      "answer": 3
+    },
+    "b2-alg-inequalities-exam-01-q04": {
+      "id": "b2-alg-inequalities-exam-01-q04",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "What is the complete solution set of 2|x² − 5x + 6| ≤ |x − 2|?",
+      "explanation": "Factor the quadratic to get 2|x − 2||x − 3| ≤ |x − 2|. The value x = 2 satisfies the original inequality and must be kept separately. For x ≠ 2, division by |x − 2| gives |x − 3| ≤ 1/2, or 5/2 ≤ x ≤ 7/2. Both endpoints work; the complete set is {2} ∪ [5/2, 7/2].",
+      "options": [
+        "{2} ∪ [5/2, 7/2]",
+        "[2, 7/2]",
+        "{2} ∪ (5/2, 7/2)",
+        "[5/2, 7/2]"
+      ],
+      "answer": 0
+    },
+    "b2-alg-inequalities-exam-01-q05": {
+      "id": "b2-alg-inequalities-exam-01-q05",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "Positive real numbers a, b and c satisfy a + b + c = 12 and ab + bc + ca = 44. What is the greatest possible value of a?",
+      "explanation": "Since b + c = 12 − a and bc = 44 − a(12 − a), the inequality (b − c)² ≥ 0 gives (12 − a)² − 4(44 − 12a + a²) ≥ 0, or 3a² − 24a + 32 ≤ 0. Hence a ≤ 4 + 4√3/3. Equality is attained when b = c = (12 − a)/2, which is positive; the original sum and pairwise-product conditions then both hold.",
+      "options": [
+        "6",
+        "4 + 2√3/3",
+        "4 + 4√3/3",
+        "4 + 2√3"
+      ],
+      "answer": 2
+    },
+    "b2-alg-inequalities-exam-01-q06": {
+      "id": "b2-alg-inequalities-exam-01-q06",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "Positive real numbers x and y satisfy x + y = 6. Which statement is correct about |x − y| + xy?",
+      "explanation": "Put d = |x − y|. Positivity gives 0 ≤ d < 6, and xy = (36 − d²)/4. Therefore |x − y| + xy − 6 = (6 − d)(d + 2)/4 > 0. Taking x arbitrarily close to 6 and y to 0 makes d approach 6 and the expression approach 6. Thus 6 is the infimum, but it is not attained.",
+      "options": [
+        "Its infimum is 6 but it has no minimum.",
+        "Its minimum is 9.",
+        "It has no finite lower bound.",
+        "Its minimum is 6."
+      ],
+      "answer": 0
+    },
+    "b2-alg-inequalities-exam-01-q07": {
+      "id": "b2-alg-inequalities-exam-01-q07",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "Positive real numbers x and y satisfy xy = 16 and x + y ≤ 10. What is the greatest possible value of 2x + y?",
+      "explanation": "Substitute y = 16/x. Since x > 0, x + 16/x ≤ 10 gives (x − 2)(x − 8) ≤ 0, or 2 ≤ x ≤ 8. On this interval, 2x + 16/x ≤ 18 is equivalent to (x − 1)(x − 8) ≤ 0, which holds. Equality occurs at x = 8 and y = 2, satisfying all constraints, so the maximum is 18.",
+      "options": [
+        "17",
+        "18",
+        "20",
+        "16"
+      ],
+      "answer": 1
+    },
+    "b2-alg-inequalities-exam-01-q08": {
+      "id": "b2-alg-inequalities-exam-01-q08",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "What is the total length of the real solution set of 1/(x − 2) + 1/(x + 2) > 1?",
+      "explanation": "The domain excludes x = ±2. Bringing 1 to the left gives (−x² + 2x + 4)/(x² − 4) > 0. The numerator vanishes at 1 ± √5. A sign chart gives (−2, 1 − √5) ∪ (2, 1 + √5). Their lengths sum to (3 − √5) + (√5 − 1) = 2.",
+      "options": [
+        "2",
+        "3",
+        "2√5",
+        "1"
+      ],
+      "answer": 0
+    },
+    "b2-alg-inequalities-exam-01-q09": {
+      "id": "b2-alg-inequalities-exam-01-q09",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "How many integers x attain the minimum value of |x − 2| + 2|x − 5| + 3|x − 9|?",
+      "explanation": "For x < 5 the expression is strictly decreasing; for 5 ≤ x ≤ 9 it equals (x − 2) + 2(x − 5) + 3(9 − x) = 15; and for x > 9 it is strictly increasing. Hence the full minimizer set is [5, 9], containing exactly the five integers 5, 6, 7, 8 and 9.",
+      "options": [
+        "6",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 3
+    },
+    "b2-alg-inequalities-exam-01-q10": {
+      "id": "b2-alg-inequalities-exam-01-q10",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "Real numbers a, b and c lie in the closed interval [2, 6] and satisfy a + b + c = 12. What is the greatest possible value of a² + b² + c²?",
+      "explanation": "Put u = a − 2, v = b − 2, w = c − 2. These lie in [0, 4] and sum to 6. Let u be their largest. If u ≤ 3, then u² + v² + w² ≤ u(u + v + w) ≤ 18. If 3 ≤ u ≤ 4, then v² + w² ≤ (v + w)² and the sum is at most u² + (6 − u)² ≤ 20 on this interval. Equality is attainable at (u, v, w) = (4, 2, 0). Thus a² + b² + c² ≤ 20 + 4·6 + 12 = 56, attained at (6, 4, 2).",
+      "options": [
+        "54",
+        "56",
+        "60",
+        "52"
+      ],
+      "answer": 1
+    },
+    "b2-alg-inequalities-exam-01-q11": {
+      "id": "b2-alg-inequalities-exam-01-q11",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "How many integers x from −10 through 10 satisfy (|x − 2| − 3)/(|x + 1| − 2) ≥ 0?",
+      "explanation": "The numerator is zero at −1 and 5 and is negative between them. The denominator is zero at −3 and 1, negative between them, and positive outside. A sign chart, excluding both denominator zeros, gives x < −3, −1 ≤ x < 1, or x ≥ 5. Within the stated range the counts are 7, 2 and 6, respectively, totalling 15.",
+      "options": [
+        "16",
+        "13",
+        "14",
+        "15"
+      ],
+      "answer": 3
+    },
+    "b2-alg-inequalities-exam-01-q12": {
+      "id": "b2-alg-inequalities-exam-01-q12",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "Positive integers x and y satisfy x² + xy + y² = 91. What is the largest possible value of x + y?",
+      "explanation": "Put s = x + y. The condition gives s² = 91 + xy. Since xy ≤ s²/4, it follows that 3s² ≤ 364, so the positive integer s is at most 11. Equality in this integer upper bound is attainable: (x, y) = (5, 6) satisfies the original equation and has sum 11. Hence the maximum is 11.",
+      "options": [
+        "12",
+        "13",
+        "10",
+        "11"
+      ],
+      "answer": 3
+    },
+    "b2-alg-inequalities-exam-01-q13": {
+      "id": "b2-alg-inequalities-exam-01-q13",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "Positive real numbers x, y and z satisfy x + y + z = 12 and x ≥ 6. What is the minimum possible value of 1/x + 1/y + 1/z?",
+      "explanation": "For fixed x, (1/y + 1/z)(y + z) ≥ 4, so the sum is at least 1/x + 4/(12 − x). For 6 ≤ x < 12, subtracting 5/6 gives (x − 6)(5x − 12)/[6x(12 − x)] ≥ 0. Equality holds at x = 6 and y = z = 3, so the minimum is 5/6.",
+      "options": [
+        "3/4",
+        "4/5",
+        "5/6",
+        "1"
+      ],
+      "answer": 2
+    },
+    "b2-alg-inequalities-exam-01-q14": {
+      "id": "b2-alg-inequalities-exam-01-q14",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "What is the full solution set of |x − 3| + 2|x − 2| < |x − 1| + |x − 5|?",
+      "explanation": "Subtract the right side and split at 1, 2, 3 and 5. The difference is 1 − x for x ≤ 1, 3 − 3x for 1 ≤ x ≤ 2, x − 5 for 2 ≤ x ≤ 3, 3x − 11 for 3 ≤ x ≤ 5, and x − 1 for x ≥ 5. These expressions are negative precisely on (1, 11/3); neither endpoint is included because the inequality is strict.",
+      "options": [
+        "(1, 4)",
+        "(2, 11/3)",
+        "(1, 11/3)",
+        "[1, 11/3)"
+      ],
+      "answer": 2
+    },
+    "b2-alg-inequalities-exam-01-q15": {
+      "id": "b2-alg-inequalities-exam-01-q15",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "How many integers x in [−5, 12] satisfy log₂|x − 1| ≥ log₄(x + 3) + 1?",
+      "explanation": "The domain is x > −3 and x ≠ 1. On this domain, convert to base 2, multiply by 2, and use monotonicity: the inequality is equivalent to (x − 1)² ≥ 4(x + 3). Thus x² − 6x − 11 ≥ 0, or x ≤ 3 − 2√5 or x ≥ 3 + 2√5. Intersecting the domain and the stated integer range gives x = −2 and x = 8, 9, 10, 11, 12, so six values.",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "4"
+      ],
+      "answer": 1
+    },
+    "b2-alg-inequalities-exam-01-q16": {
+      "id": "b2-alg-inequalities-exam-01-q16",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "For −4 ≤ x ≤ 4, consider |x − ⌊x⌋ − 1/2| ≤ 1/4. What is the total length of the solution set?",
+      "explanation": "On each half-open interval [n, n + 1), where n is an integer, x − ⌊x⌋ is x − n. The inequality selects [n + 1/4, n + 3/4], of length 1/2. There are eight such integer intervals from n = −4 through n = 3; x = 4 does not satisfy the inequality. These pieces do not overlap, so the total length is 8 × 1/2 = 4.",
+      "options": [
+        "3",
+        "4",
+        "8",
+        "2"
+      ],
+      "answer": 1
+    },
+    "b2-alg-inequalities-exam-01-q17": {
+      "id": "b2-alg-inequalities-exam-01-q17",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "Positive real numbers x and y satisfy x + y = 1 and x ≥ 2y. What is the minimum value of x³ + y³?",
+      "explanation": "Because x + y = 1 and x ≥ 2y, we have 0 < y ≤ 1/3 and x = 1 − y. On this interval y(1 − y) is increasing, so xy ≤ 2/9. The identity x³ + y³ = (x + y)³ − 3xy(x + y) gives x³ + y³ ≥ 1 − 3(2/9) = 1/3. Equality holds at x = 2/3 and y = 1/3.",
+      "options": [
+        "4/9",
+        "1/4",
+        "1/3",
+        "3/8"
+      ],
+      "answer": 2
+    },
+    "b2-alg-inequalities-exam-01-q18": {
+      "id": "b2-alg-inequalities-exam-01-q18",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "How many integers x from −10 through 10 satisfy (x² − 1)/(x² − 4) ≤ (x − 1)/(x − 2)?",
+      "explanation": "The original expressions require x ≠ −2 and x ≠ 2. Bringing the right side to the left gives −(x − 1)/[(x − 2)(x + 2)] ≤ 0. A sign chart yields (−2, 1] ∪ (2, ∞). In the stated range the eligible integers are −1, 0, 1 and 3 through 10, a total of eleven.",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "9"
+      ],
+      "answer": 1
+    },
+    "b2-alg-inequalities-exam-01-q19": {
+      "id": "b2-alg-inequalities-exam-01-q19",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "Positive real numbers x and y satisfy x² + 4y² = 20. What is the maximum possible value of x + y?",
+      "explanation": "By Cauchy–Schwarz, (x + y)² = [x·1 + (2y)·(1/2)]² ≤ (x² + 4y²)(1 + 1/4) = 25. Hence x + y ≤ 5. Equality holds at x = 4, y = 1, which satisfies the given equation, so the maximum is 5.",
+      "options": [
+        "5",
+        "3√3",
+        "4",
+        "2√5"
+      ],
+      "answer": 0
+    },
+    "b2-alg-inequalities-exam-01-q20": {
+      "id": "b2-alg-inequalities-exam-01-q20",
+      "qtype": "mcq",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "How many integers x satisfy √(x + 2) > |x − 1|?",
+      "explanation": "The domain is x ≥ −2. Both sides are nonnegative, so the strict inequality is equivalent there to x + 2 > (x − 1)², or x² − 3x − 1 < 0. The interval between its roots (3 − √13)/2 and (3 + √13)/2 lies within the domain and contains exactly 0, 1, 2 and 3. The answer is four.",
+      "options": [
+        "4",
+        "5",
+        "2",
+        "3"
+      ],
+      "answer": 0
+    },
+    "b2-alg-inequalities-exam-01-q21": {
+      "id": "b2-alg-inequalities-exam-01-q21",
+      "qtype": "sa",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "How many integers x in [−10, 20] satisfy |x − 2| + |x − 6| < |x − 10|?",
+      "explanation": "For x ≤ 2 the inequality is 8 − 2x < 10 − x, giving x > −2. For 2 ≤ x ≤ 6 it is 4 < 10 − x, giving x < 6. For 6 ≤ x ≤ 10 it would require x < 6, and for x ≥ 10 it would require x < −2; neither yields a solution in its case. Thus −2 < x < 6, containing the seven integers −1 through 5.",
+      "answerText": "7"
+    },
+    "b2-alg-inequalities-exam-01-q22": {
+      "id": "b2-alg-inequalities-exam-01-q22",
+      "qtype": "sa",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "How many integers x in [−5, 10] satisfy |x + 1| < 2|x − 2|?",
+      "explanation": "Both sides are nonnegative, so squaring preserves this strict comparison. The resulting inequality simplifies to 3(x − 1)(x − 5) > 0, hence x < 1 or x > 5. There are six integers from −5 to 0 and five from 6 to 10: eleven in all.",
+      "answerText": "11"
+    },
+    "b2-alg-inequalities-exam-01-q23": {
+      "id": "b2-alg-inequalities-exam-01-q23",
+      "qtype": "sa",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "For each positive integer k, let N(k) be the number of integers x satisfying both |x − 1| + |x − 5| ≤ k and x² − 6x + 5 ≥ 0. Find the sum of all k for which N(k) = 4.",
+      "explanation": "The quadratic condition is x ≤ 1 or x ≥ 5. If k < 4 there are no solutions; if k ≥ 4, the modulus condition is 3 − k/2 ≤ x ≤ 3 + k/2. By symmetry, each side contributes the same number of integers. Exactly two integers on each side occur when k = 6 or 7: for k = 4 or 5 each side has just one, while for k ≥ 8 each side has at least three. Their sum is 13.",
+      "answerText": "13"
+    },
+    "b2-alg-inequalities-exam-01-q24": {
+      "id": "b2-alg-inequalities-exam-01-q24",
+      "qtype": "sa",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "For how many integers k from 0 through 12 do exactly three integers x in [−2, 6] satisfy |x − k| < |2x − 3|?",
+      "explanation": "Squaring both nonnegative sides shows the inequality is equivalent to (x − (3 − k))(x − (k + 3)/3) > 0. Thus x lies strictly outside the interval whose endpoints are 3 − k and (k + 3)/3. Counting x in [−2, 6], the numbers of solutions for k = 0, 1, …, 12 are respectively 6, 8, 8, 6, 5, 4, 3, 3, 3, 2, 2, 2 and 1. Exactly three solutions occur for k = 6, 7, 8, so the answer is three.",
+      "answerText": "3"
+    },
+    "b2-alg-inequalities-exam-01-q25": {
+      "id": "b2-alg-inequalities-exam-01-q25",
+      "qtype": "sa",
+      "topic": "Algebra — Inequalities & Modulus",
+      "prompt": "For how many integers k is x² − 2kx + 2k + 8 strictly positive for every real x?",
+      "explanation": "The minimum occurs at x = k and equals −k² + 2k + 8. Strict positivity requires k² − 2k − 8 < 0, i.e. −2 < k < 4. The five integers are −1, 0, 1, 2 and 3. At the endpoints the minimum is zero and is not allowed.",
+      "answerText": "5"
+    }
+  }
+}

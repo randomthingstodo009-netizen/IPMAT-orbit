@@ -1,0 +1,417 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "cont-logs-01",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the complete real solution set of log base (x − 1) of (x² − 5x + 6) ≤ 1?",
+      "options": [
+        "(1, 3 − √2] ∪ (3, 3 + √2]",
+        "[3 − √2, 2) ∪ (3, 3 + √2]",
+        "(1, 3 − √2] ∪ [3, 3 + √2]",
+        "(1, 3 + √2]"
+      ],
+      "answer": 0,
+      "explanation": "The base must be positive and not 1, and the argument must be positive. Since the argument is (x − 2)(x − 3), the domain is (1, 2) ∪ (3, ∞). On (1, 2) the base lies in (0, 1), so comparison with log base (x − 1) of (x − 1) reverses the inequality: x² − 6x + 7 ≥ 0, which gives x ≤ 3 − √2 in this interval. On (3, ∞) the base is greater than 1 and the comparison preserves its direction: x² − 6x + 7 ≤ 0, giving x ≤ 3 + √2. The point x = 3 is excluded because the argument is zero."
+    },
+    {
+      "id": "cont-poly-01",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "A quadratic polynomial P satisfies P(0) = 5 and P(1) = P(4) = −3. If its roots are r and s, what is 1/(r − 1) + 1/(s − 1)?",
+      "options": [
+        "−2",
+        "−1",
+        "1",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "Because P(1) = P(4) = −3, write P(x) = a(x − 1)(x − 4) − 3. At x = 0, 4a − 3 = 5, so a = 2. By Vieta, r + s = 5; also (1 − r)(1 − s) = P(1)/2 = −3/2. Therefore 1/(r − 1) + 1/(s − 1) = (r + s − 2)/[(r − 1)(s − 1)] = 3/(−3/2) = −2. The denominators are nonzero because P(1) ≠ 0."
+    },
+    {
+      "id": "cont-seq-01",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Let Sₙ be the sum of 1/[(3k − 2)(3k + 1)] over integers k from 1 to n. For how many positive integers n is 3/10 < Sₙ < 13/40?",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "Partial fractions give 1/[(3k − 2)(3k + 1)] = (1/3)[1/(3k − 2) − 1/(3k + 1)]. The sum telescopes to Sₙ = n/(3n + 1). Since the denominator is positive, 3/10 < n/(3n + 1) implies n > 3, while n/(3n + 1) < 13/40 implies n < 13. Thus n = 4, 5, …, 12, giving nine values."
+    },
+    {
+      "id": "cont-func-01",
+      "topic": "Functions & Extrema",
+      "qtype": "mcq",
+      "prompt": "For real t, let {t} = t − ⌊t⌋. How many real numbers x in [0, 1) satisfy {4x} + {6x} = 1?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "The equation is 10x = 1 + ⌊4x⌋ + ⌊6x⌋, so 10x is an integer. Within [0, 1), the candidates are x = k/10 for k = 0, 1, …, 9. For k = 1, 2, …, 9, the numbers 4k/10 and 6k/10 sum to the integer k, so their fractional parts sum to 1 unless both are integers, in which case they sum to 0. Both are integers exactly for k = 5 in this range. The candidate k = 0 also gives sum 0. Thus the other eight values work."
+    },
+    {
+      "id": "cont-indices-01",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "Positive integers m and n satisfy 3ᵐ − 2ⁿ = 1. If S is the sum of m + n over all such ordered pairs (m, n), what is S?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "If n = 1, then 3ᵐ = 3 and (m, n) = (1, 1). If n = 2, 3ᵐ = 5 is impossible. For n ≥ 3, reduction modulo 8 gives 3ᵐ ≡ 1 (mod 8), so m is even. Then (3^(m/2) − 1)(3^(m/2) + 1) = 2ⁿ. Both factors are powers of 2 differing by 2, so they are 2 and 4; this gives m = 2 and n = 3. Both pairs satisfy the equation, and S = (1 + 1) + (2 + 3) = 7."
+    },
+    {
+      "id": "cont-linear-01",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Positive integers x and y satisfy 3x + 2y = 35, and their product xy is a perfect square. What is the sum of the distinct possible values of x + y?",
+      "options": [
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "answer": 2,
+      "explanation": "Reducing the equation modulo 3 gives y ≡ 1 (mod 3), and positivity permits y = 1, 4, 7, 10, 13 or 16. The corresponding pairs are (11, 1), (9, 4), (7, 7), (5, 10), (3, 13) and (1, 16). Their products are 11, 36, 49, 50, 39 and 16. The perfect-square products give distinct sums 13, 14 and 17, whose sum is 44."
+    },
+    {
+      "id": "cont-seq-02",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "An infinite geometric progression has real terms, nonzero first term and common ratio r with |r| < 1. The sum of its terms is 12, while the sum of the absolute values of its terms is 18. What is r?",
+      "options": [
+        "−1/2",
+        "−1/5",
+        "1/5",
+        "1/2"
+      ],
+      "answer": 1,
+      "explanation": "Let the first term be a. Since a/(1 − r) = 12 and 1 − r > 0, a is positive. A nonnegative r would make every term nonnegative and the two sums equal, so r < 0. The absolute-value sum is a/(1 + r) = 18. Thus 12(1 − r) = 18(1 + r), giving r = −1/5. The resulting first term 72/5 satisfies both sums."
+    },
+    {
+      "id": "cont-seq-03",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "In a geometric progression of real numbers with nonzero first term and real common ratio, the sum of the first two terms is 6 and the sum of the first four terms is 30. What is the sum of all possible values of its fifth term?",
+      "options": [
+        "−96",
+        "−64",
+        "32",
+        "64"
+      ],
+      "answer": 1,
+      "explanation": "Let the first term be a and ratio r. Since a(1 + r) = 6, neither a nor 1 + r is zero. The four-term sum equals a(1 + r)(1 + r²) = 30, so r² = 4. For r = 2, a = 2 and the fifth term is 32. For r = −2, a = −6 and the fifth term is −96. Both progressions satisfy the stated sums, so the required sum is −64."
+    },
+    {
+      "id": "cont-seq-04",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Three real numbers a, b, c in increasing arithmetic progression have sum 45. The numbers a, b, c + 4, in that order, form a geometric progression. What is ac?",
+      "options": [
+        "171",
+        "189",
+        "207",
+        "225"
+      ],
+      "answer": 1,
+      "explanation": "The arithmetic progression has middle term b = 15; write a = 15 − d and c = 15 + d with d > 0. The geometric condition gives 15² = (15 − d)(19 + d), so d² + 4d − 60 = 0. The roots are 6 and −10, and the increasing condition selects d = 6. The two progressions are (9, 15, 21) and (9, 15, 25); the required product is 9 × 21 = 189."
+    },
+    {
+      "id": "cont-seq-05",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "An arithmetic progression has negative common difference. Its first ten terms sum to 100, and its first twenty terms sum to zero. What is the greatest possible sum of its first n terms, over all positive integers n?",
+      "options": [
+        "90",
+        "95",
+        "100",
+        "105"
+      ],
+      "answer": 2,
+      "explanation": "Write the first term as a and common difference as d. The conditions give a + 9d/2 = 10 and a + 19d/2 = 0. Hence d = −2 and a = 19. For every positive integer n, Sₙ = n(20 − n) = 100 − (n − 10)². This is at most 100, attained at n = 10."
+    },
+    {
+      "id": "cont-seq-06",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "A sequence is defined by a₁ = 2 and aₙ₊₁ = 2aₙ + n for n ≥ 1. What is a₆?",
+      "options": [
+        "111",
+        "116",
+        "121",
+        "126"
+      ],
+      "answer": 2,
+      "explanation": "Define bₙ = aₙ + n + 1. Then bₙ₊₁ = 2aₙ + n + n + 2 = 2bₙ. Since b₁ = 4, b₆ = 4 × 2⁵ = 128 and a₆ = b₆ − 6 − 1 = 121.",
+      "reviewStatus": "rejected",
+      "reviewReason": "Local sa-p8-q13 asks for a near-term value of the same kind of first-order doubling recurrence; replacing the constant additive term by n is not enough to avoid a superficial variant."
+    },
+    {
+      "id": "cont-seq-07",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Positive numbers a, b and c form an arithmetic progression in that order. If a² + b² + c² = 35 and ab + bc + ca = 23, what is ac?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "The square of the sum is 35 + 2 × 23 = 81. Positivity gives a + b + c = 9, so b = 3. Write a = 3 − d and c = 3 + d. The square-sum condition gives 27 + 2d² = 35, so d² = 4. Therefore ac = 9 − d² = 5. The values (1, 3, 5) verify that the conditions are attainable."
+    },
+    {
+      "id": "cont-seq-08",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "For positive integers n, let Sₙ = Σ from k = 1 to n of 1/(√k + √(k + 1)). For how many n from 1 to 100 inclusive is Sₙ an integer?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "Rationalizing each term gives 1/(√k + √(k + 1)) = √(k + 1) − √k. Therefore Sₙ = √(n + 1) − 1. It is an integer exactly when n + 1 is a perfect square. In 2 ≤ n + 1 ≤ 101 the possible squares are 2² through 10², so nine values of n work."
+    },
+    {
+      "id": "cont-seq-09",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "A real sequence satisfies a₁ = a₂ = 1 and aₙ₊₂ = aₙ₊₁ − aₙ for n ≥ 1. What is the sum of its first 100 terms?",
+      "options": [
+        "−1",
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "The first six terms are 1, 1, 0, −1, −1, 0. The next two terms repeat 1, 1, so the entire six-term pattern repeats. Each full block sums to zero. One hundred terms comprise sixteen full blocks and four further terms, which sum to 1 + 1 + 0 − 1 = 1."
+    },
+    {
+      "id": "cont-seq-10",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Evaluate the product of (1 − 1/k²) over integers k from 2 through 20.",
+      "options": [
+        "19/40",
+        "1/2",
+        "21/40",
+        "11/20"
+      ],
+      "answer": 2,
+      "explanation": "Factor each term as [(k − 1)/k]·[(k + 1)/k]. The first product telescopes to 1/20, and the second telescopes to 21/2. Their product is 21/40."
+    },
+    {
+      "id": "cont-seq-11",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Evaluate 1² − 2² + 3² − 4² + ⋯ + 19² − 20².",
+      "options": [
+        "−220",
+        "−210",
+        "−200",
+        "−190"
+      ],
+      "answer": 1,
+      "explanation": "Pair consecutive terms. For k = 1, …, 10, (2k − 1)² − (2k)² = 1 − 4k. The sum is 10 − 4(10 × 11/2) = −210."
+    },
+    {
+      "id": "cont-seq-12",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Let u₁ = u₂ = 1 and uₙ₊₂ = uₙ₊₁ + uₙ for n ≥ 1. What is the infinite sum u₁/3 + u₂/3² + u₃/3³ + ⋯?",
+      "options": [
+        "1/2",
+        "3/5",
+        "2/3",
+        "3/4"
+      ],
+      "answer": 1,
+      "explanation": "Let the sum be S. The terms satisfy uₙ ≤ 2ⁿ⁻¹ by induction, so the series converges absolutely and shifting it is valid. The part from n = 3 onwards is (S − 1/3)/3 + S/9. Thus S = 1/3 + 1/9 + (S − 1/3)/3 + S/9, giving 5S/9 = 1/3 and S = 3/5."
+    },
+    {
+      "id": "cont-seq-13",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "The first 20 terms of a sequence are 3, 33, 333, and so on, with the kth term consisting of k copies of the digit 3. What is the remainder when their sum is divided by 11?",
+      "options": [
+        "3",
+        "5",
+        "8",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "The kth term is (10ᵏ − 1)/3. Modulo 11, 10 ≡ −1 and the inverse of 3 is 4. Thus a term with even k is congruent to 0; a term with odd k is congruent to −2 × 4 ≡ 3. Of the first 20 terms, ten have odd k, so the sum is congruent to 30 ≡ 8 modulo 11."
+    },
+    {
+      "id": "cont-seq-14",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Positive real numbers a, 8 and c are in increasing order, and their reciprocals 1/a, 1/8 and 1/c form an arithmetic progression in that order. If c − a = 6, what is a + c?",
+      "options": [
+        "16",
+        "18",
+        "20",
+        "22"
+      ],
+      "answer": 1,
+      "explanation": "The reciprocal AP gives 1/a + 1/c = 1/4, or ac = 4(a + c). Put c = a + 6; then a² − 2a − 24 = 0, so a is 6 or −4. Positivity selects a = 6 and c = 12, which satisfy 6 < 8 < 12. Hence a + c = 18."
+    },
+    {
+      "id": "cont-seq-15",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "The sum of the first n terms of a sequence is Sₙ = n(2n + 3), for every positive integer n. How many of its first 100 terms are perfect squares?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "The nth term is Sₙ − Sₙ₋₁ = 4n + 1. It is an odd square precisely when 4n + 1 = (2t + 1)² for a positive integer t, giving n = t(t + 1). The condition n ≤ 100 gives t = 1, …, 9, since 9 × 10 = 90 but 10 × 11 = 110. Thus nine terms qualify."
+    },
+    {
+      "id": "cont-seq-16",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "For n = 1, 2, …, 100, define aₙ = ⌊100/n⌋. How many distinct values occur among these 100 terms?",
+      "options": [
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "answer": 1,
+      "explanation": "For n = 1 through 10 the values are strictly decreasing and at least 10: 100, 50, 33, 25, 20, 16, 14, 12, 11 and 10. For n ≥ 11 the values are at most 9. Every value k = 1, …, 9 does occur: take n = ⌊100/k⌋, for which ⌊100/n⌋ = k. Hence there are 10 + 9 = 19 distinct values."
+    },
+    {
+      "id": "cont-seq-17",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Three distinct positive integers in increasing arithmetic progression have product 120. What is the sum of all possible values of their middle term?",
+      "options": [
+        "17",
+        "18",
+        "19",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "Write the terms as b − d, b, b + d, where 0 < d < b and both are integers. Then b divides 120 and d² = b² − 120/b. Since b³ > 120, b ≥ 5. For b ≥ 10, 0 < 120/b < 2b − 1, so (b − 1)² < d² < b², impossible for integer d. The divisors of 120 from 5 through 9 are 5, 6 and 8; they give d² = 1, 16 and 49, respectively. All work, yielding middle terms 5, 6 and 8 and sum 19."
+    },
+    {
+      "id": "cont-seq-18",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "For n = 1, 2, …, 100, let aₙ = ⌊√n⌋. What is the sum of these 100 terms?",
+      "options": [
+        "615",
+        "620",
+        "625",
+        "630"
+      ],
+      "answer": 2,
+      "explanation": "For k = 1, …, 9, the value k occurs for k² ≤ n ≤ (k + 1)² − 1, exactly 2k + 1 times. The value 10 occurs once, at n = 100. Thus the sum is Σ from k = 1 to 9 of k(2k + 1), plus 10. Using Σk = 45 and Σk² = 285 gives 2 × 285 + 45 + 10 = 625."
+    },
+    {
+      "id": "cont-seq-19",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Write the positive integers consecutively as 1234567891011121314…, with no spaces or separators. What is the 300th digit in this string?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "The one-digit integers contribute 9 digits, and the two-digit integers contribute 90 × 2 = 180, for a total of 189. The 300th digit is the 111th digit in the three-digit block. Since 111 = 37 × 3, it is the last digit of the 37th three-digit integer, namely 136. The requested digit is 6.",
+      "reviewStatus": "rejected",
+      "reviewReason": "Local ind19-sa-18 asks the identical concatenated-integers nth digit problem with a different n."
+    },
+    {
+      "id": "cont-seq-20",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "For k = 1, 2, …, 8, let aₖ = log₂(1 + 1/[k(k + 2)]). What is a₁ + a₂ + ⋯ + a₈?",
+      "options": [
+        "log₂(4/3)",
+        "log₂(3/2)",
+        "log₂(9/5)",
+        "log₂(2)"
+      ],
+      "answer": 2,
+      "explanation": "The argument of the kth logarithm is (k + 1)²/[k(k + 2)] = [(k + 1)/k]·[(k + 1)/(k + 2)]. Therefore the product of the eight arguments is 9 × (2/10) = 9/5. Every argument is positive, so the sum of the logarithms is log₂(9/5).",
+      "reviewStatus": "rejected",
+      "reviewReason": "Logarithm product telescopes by the same ratio as cont-seq-10, inverted and shifted; retain at most one form."
+    },
+    {
+      "id": "cont-seq-21",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "What is the remainder when 1·1! + 2·2! + 3·3! + ⋯ + 10·10! is divided by 7?",
+      "options": [
+        "0",
+        "1",
+        "5",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "For every positive integer k, k·k! = (k + 1)! − k!. The sum therefore telescopes to 11! − 1!. Since 11! is divisible by 7, the remainder is −1 modulo 7, namely 6."
+    },
+    {
+      "id": "cont-seq-22",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "A sequence of positive numbers satisfies a₁ = 2 and aₙ₊₁ = aₙ/(1 + aₙ). If the sum of the reciprocals of its first N terms is 72, what is N?",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "answer": 2,
+      "explanation": "Taking reciprocals gives 1/aₙ₊₁ = 1/aₙ + 1. Thus the reciprocals form an AP with first term 1/2 and common difference 1. Their first N terms sum to N[1 + (N − 1)]/2 = N²/2. Since N is a positive integer and N²/2 = 72, N = 12. All terms stay positive, so the reciprocals are defined."
+    },
+    {
+      "id": "cont-seq-23",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "A sequence of integers is defined by a₁ = 1 and aₙ₊₁ = 3aₙ + 2ⁿ for every n ≥ 1. What is gcd(a₁₀, 3¹⁰ + 2¹⁰)?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "Induction gives aₙ = 3ⁿ − 2ⁿ: it holds at n = 1, and the recurrence preserves it. Let g be the gcd of 3¹⁰ − 2¹⁰ and 3¹⁰ + 2¹⁰. Both numbers are odd, and g divides their sum 2·3¹⁰ and their difference 2·2¹⁰. These two latter numbers have gcd 2, so the odd divisor g must be 1."
+    },
+    {
+      "id": "cont-seq-24",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Evaluate the sum of 1/(1 + 2ᵏ) over all integers k from −10 through 10.",
+      "options": [
+        "10",
+        "21/2",
+        "11",
+        "23/2"
+      ],
+      "answer": 1,
+      "explanation": "For every positive k, 1/(1 + 2ᵏ) + 1/(1 + 2⁻ᵏ) = 1. There are ten such pairs. The remaining term, k = 0, is 1/2. Hence the sum is 10 + 1/2 = 21/2."
+    }
+  ]
+}

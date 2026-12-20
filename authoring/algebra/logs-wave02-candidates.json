@@ -1,0 +1,301 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "logs-wave02-01",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "For positive x, suppose log₂x = log₄(16/x). What is x³?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "64"
+      ],
+      "answer": 1,
+      "explanation": "Let t = log₂x. The right side is (4 − t)/2, so 2t = 4 − t and t = 4/3. Hence x³ = 2^(3t) = 16. The logarithm arguments are positive."
+    },
+    {
+      "id": "logs-wave02-02",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the sum of all real solutions of 3·2ˣ + 4·4⁻ˣ = 7?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "Put t = 2ˣ > 0. Multiplying by t² gives 3t³ − 7t² + 4 = (t − 1)(t − 2)(3t + 2) = 0. The positive roots are t = 1 and 2, corresponding to x = 0 and 1. The negative root is impossible, so the sum is 1."
+    },
+    {
+      "id": "logs-wave02-03",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the sum of all real solutions of √(2x + 3) = √(x − 1) + 2?",
+      "options": [
+        "8",
+        "12",
+        "16",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "The domain requires x ≥ 1. Squaring gives x = 4√(x − 1). Both sides are nonnegative in the domain, so squaring again yields x² − 16x + 16 = 0, with roots 8 ± 4√3. Both exceed 1 and satisfy x = 4√(x − 1), hence the original equation. Their sum is 16."
+    },
+    {
+      "id": "logs-wave02-04",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "How many positive integers n satisfy ⌊log₃ n⌋ − ⌊log₉ n⌋ = 2?",
+      "options": [
+        "108",
+        "162",
+        "216",
+        "243"
+      ],
+      "answer": 2,
+      "explanation": "Let a = ⌊log₃ n⌋. Then ⌊log₉ n⌋ = ⌊a/2⌋, including at powers of 3. The difference a − ⌊a/2⌋ is 2 exactly for a = 3 or 4. Therefore 3³ ≤ n < 3⁵, giving 243 − 27 = 216 integers."
+    },
+    {
+      "id": "logs-wave02-05",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the domain of the real-valued expression log₂(log₃(4 − x²))?",
+      "options": [
+        "(−√3, √3)",
+        "[−√3, √3]",
+        "(−2, 2)",
+        "(−√5, √5)"
+      ],
+      "answer": 0,
+      "explanation": "The outer logarithm requires log₃(4 − x²) > 0. Because base 3 is greater than 1, this is equivalent to 4 − x² > 1, which already ensures the inner argument is positive. Thus −√3 < x < √3."
+    },
+    {
+      "id": "logs-wave02-06",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the complete real solution set of √(x + 5) ≥ √(2x − 1)?",
+      "options": [
+        "[1/2, 6]",
+        "(1/2, 6]",
+        "[1/2, 6)",
+        "[−5, 6]"
+      ],
+      "answer": 0,
+      "explanation": "Both radicands must be nonnegative; together this requires x ≥ 1/2. On that domain squaring preserves the inequality and gives x + 5 ≥ 2x − 1, or x ≤ 6. The endpoints are valid."
+    },
+    {
+      "id": "logs-wave02-07",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "How many integers x satisfy both log₂(x² − 4x + 5) ≤ 2 and log₂(x − 1) ≥ 0?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "The first argument is always positive, and the first inequality is (x − 2)² ≤ 3. The second logarithm requires x − 1 ≥ 1, or x ≥ 2. The integers meeting both conditions are 2 and 3."
+    },
+    {
+      "id": "logs-wave02-08",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "For positive x, (log₂x)² − 5 log₂x + 6 = 0. What is the product of all possible values of x?",
+      "options": [
+        "16",
+        "24",
+        "32",
+        "64"
+      ],
+      "answer": 2,
+      "explanation": "Let t = log₂x. Then (t − 2)(t − 3) = 0, so x is 4 or 8. Their product is 32."
+    },
+    {
+      "id": "logs-wave02-09",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "Positive real x and y satisfy log₂x + log₂y = 5 and log base x of y = 4. What is x + y?",
+      "options": [
+        "10",
+        "16",
+        "18",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "The logarithm base x must be positive and not 1. The second equation gives y = x⁴, and the first gives xy = 32. Hence x⁵ = 32 and, by positivity, x = 2 and y = 16. Both are valid and the sum is 18."
+    },
+    {
+      "id": "logs-wave02-10",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the product of all positive real solutions of x^(log₂x) = 8x?",
+      "options": [
+        "1/2",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Let t = log₂x, so x = 2ᵗ. Taking base-2 logarithms gives t² = t + 3. The two real roots have sum 1 by Vieta, and both produce positive x. Therefore the product of the two x values is 2^(t₁+t₂) = 2."
+    },
+    {
+      "id": "logs-wave02-11",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "Nonnegative integers m and n satisfy m ≤ n and 2ᵐ + 2ⁿ = 80. What is m + n?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 2,
+      "explanation": "If m = n, the left side is a power of 2, unlike 80. Thus n > m and 80 = 2ᵐ(1 + 2ⁿ⁻ᵐ), with the factor in parentheses odd. Since 80 = 2⁴·5, m = 4 and 1 + 2ⁿ⁻ᵐ = 5, giving n = 6. The sum is 10."
+    },
+    {
+      "id": "logs-wave02-12",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "How many integers x satisfy √(x + 4)·√(9 − x) ≥ 6?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "The domain is −4 ≤ x ≤ 9. Both sides are nonnegative, so squaring gives (x + 4)(9 − x) ≥ 36, equivalent to x(5 − x) ≥ 0. The solution is [0, 5], containing six integers."
+    },
+    {
+      "id": "logs-wave02-13",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the product of all real solutions of log₃(x − 1) · log₉(x − 1) = 2?",
+      "options": [
+        "10",
+        "100/9",
+        "12",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "The domain is x > 1. Let t = log₃(x − 1), so log₉(x − 1) = t/2. Then t²/2 = 2 and t = 2 or −2. Consequently x = 10 or 10/9; their product is 100/9."
+    },
+    {
+      "id": "logs-wave02-14",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the complete real solution set of √(x + 2) − √(x − 1) ≥ 1?",
+      "options": [
+        "[1, 2]",
+        "(1, 2]",
+        "[1, 3]",
+        "[2, ∞)"
+      ],
+      "answer": 0,
+      "explanation": "The domain is x ≥ 1. Write u = √(x + 2), v = √(x − 1); then u² − v² = 3 and u + v > 0. Thus u − v ≥ 1 exactly when u + v ≤ 3. The sum is strictly increasing on the domain and equals 3 at x = 2, so the solution set is [1, 2]."
+    },
+    {
+      "id": "logs-wave02-15",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the real solution of log base x of (3x − 2) = 2?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "The base requires x > 0 and x ≠ 1, and the argument 3x − 2 must be positive. The equation is equivalent on this domain to 3x − 2 = x², or (x − 1)(x − 2) = 0. The root 1 is an invalid logarithm base; x = 2 is valid."
+    },
+    {
+      "id": "logs-wave02-16",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "sa",
+      "prompt": "Find the sum of all integers x satisfying both log₂(x − 1) ≥ 0 and log₂(10 − x) ≥ 2.",
+      "answerText": "20",
+      "explanation": "Because base 2 is increasing, the inequalities are equivalent to x − 1 ≥ 1 and 10 − x ≥ 4. These conditions include the logarithm domains. Thus x = 2, 3, 4, 5, 6, whose sum is 20."
+    },
+    {
+      "id": "logs-wave02-17",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "If a = log₂3 and b = log₃5, which expression equals log₆15?",
+      "options": [
+        "a(1 + b)/(1 + a)",
+        "(1 + ab)/(1 + a)",
+        "a(1 + b)/(1 + b)",
+        "(a + b)/(1 + ab)"
+      ],
+      "answer": 0,
+      "explanation": "Use base-2 logarithms. Since log₂3 = a and log₂5 = (log₂3)(log₃5) = ab, log₂15 = a + ab = a(1 + b), while log₂6 = 1 + a. The change-of-base formula gives log₆15 = a(1 + b)/(1 + a)."
+    },
+    {
+      "id": "logs-wave02-18",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the real solution of log₂(x − 1) + log₄(x − 1) = log₂(x + 3)?",
+      "explanation": "The domain is x > 1. Multiplying by 2 and combining logs gives (x − 1)³ = (x + 3)². Put u = √(x − 1) > 0. Then u³ = u² + 4, and u³ − u² − 4 = (u − 2)(u² + u + 2). The quadratic factor is positive, so u = 2 and x = 5. This value satisfies the original equation.",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "logs-wave02-19",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the real solution of log base (x − 1) of (x² − 4x + 4) = 2?",
+      "explanation": "Put t = x − 1. The base requires t > 0 and t ≠ 1, and the argument is (t − 1)² > 0. On this domain the equation means (t − 1)² = t², giving t = 1/2. It meets all domain conditions and gives x = 3/2.",
+      "options": [
+        "1",
+        "3/2",
+        "2",
+        "3"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "logs-wave02-20",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "Nonnegative integers a, b and c satisfy a ≤ b ≤ c and 2ᵃ + 2ᵇ + 2ᶜ = 36. Sum a + b + c over all such triples.",
+      "explanation": "If a < b, factoring 2ᵃ leaves an odd factor, so a = 2. Then 2ᵇ + 2ᶜ = 32, which forces b = c = 4. If a = b = c, then 3·2ᵃ = 36, impossible. If a = b < c, the equation is 2^(a + 1) + 2ᶜ = 36. The case c = a + 1 would make the left side 2^(a + 2), not 36; otherwise comparison of factors of 2 gives a + 1 = 2 and c = 5. The triples are (2, 4, 4) and (1, 1, 5), whose exponent sums total 10 + 7 = 17.",
+      "options": [
+        "14",
+        "15",
+        "17",
+        "19"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "logs-wave02-21",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "mcq",
+      "prompt": "What is the complete real solution set of √(x + 5) − √(2x − 1) ≥ 1?",
+      "explanation": "The domain requires x ≥ 1/2. Squaring √(x + 5) ≥ 1 + √(2x − 1) gives 5 − x ≥ 2√(2x − 1), so x ≤ 5. On [1/2, 5], both sides are nonnegative and squaring is reversible: x² − 18x + 29 ≥ 0. Its roots are 9 ± 2√13. Only the interval [1/2, 9 − 2√13] remains after intersection with x ≤ 5.",
+      "options": [
+        "[1/2, 9 − 2√13]",
+        "(1/2, 9 − 2√13]",
+        "[1/2, 9 + 2√13]",
+        "[9 − 2√13, 5]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "logs-wave02-22",
+      "topic": "Logs, Surds & Indices",
+      "qtype": "sa",
+      "prompt": "Find the positive integer n for which both log₂(n + 1) and log₂(n + 3) are integers.",
+      "answerText": "1",
+      "explanation": "Write n + 1 = 2ᵃ and n + 3 = 2ᵇ, where integers b > a ≥ 1. Subtracting gives 2ᵃ(2ᵇ⁻ᵃ − 1) = 2. The second factor is odd, so a = 1 and 2ᵇ⁻ᵃ − 1 = 1. Thus b = 2 and n = 1. It satisfies both logarithmic conditions."
+    }
+  ]
+}

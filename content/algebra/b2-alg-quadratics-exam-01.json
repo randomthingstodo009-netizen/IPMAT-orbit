@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-alg-quadratics-exam-01",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Algebra",
+    "subtopic": "Quadratics & Polynomials",
+    "exam": "IIM Indore level practice",
+    "title": "Quadratics & Polynomials | Indore Practice 01",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 45 minutes",
+    "note": "Original practice, not an official paper. One shared 45-minute timer. MCQ: +4, −1; short answer: +4, no negative marking.",
+    "durationMin": 45,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Quadratics and polynomials: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 30,
+        "questionIds": [
+          "b2-alg-quadratics-exam-01-q01",
+          "b2-alg-quadratics-exam-01-q02",
+          "b2-alg-quadratics-exam-01-q03",
+          "b2-alg-quadratics-exam-01-q04",
+          "b2-alg-quadratics-exam-01-q05",
+          "b2-alg-quadratics-exam-01-q06",
+          "b2-alg-quadratics-exam-01-q07",
+          "b2-alg-quadratics-exam-01-q08",
+          "b2-alg-quadratics-exam-01-q09",
+          "b2-alg-quadratics-exam-01-q10",
+          "b2-alg-quadratics-exam-01-q11",
+          "b2-alg-quadratics-exam-01-q12",
+          "b2-alg-quadratics-exam-01-q13",
+          "b2-alg-quadratics-exam-01-q14",
+          "b2-alg-quadratics-exam-01-q15",
+          "b2-alg-quadratics-exam-01-q16",
+          "b2-alg-quadratics-exam-01-q17",
+          "b2-alg-quadratics-exam-01-q18",
+          "b2-alg-quadratics-exam-01-q19",
+          "b2-alg-quadratics-exam-01-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Quadratics and polynomials: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-alg-quadratics-exam-01-q21",
+          "b2-alg-quadratics-exam-01-q22",
+          "b2-alg-quadratics-exam-01-q23",
+          "b2-alg-quadratics-exam-01-q24",
+          "b2-alg-quadratics-exam-01-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-alg-quadratics-exam-01-q01": {
+      "id": "b2-alg-quadratics-exam-01-q01",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "For how many integers m from −20 through 20 does 16(x − 1)(x − 2)(x − 3)(x − 4) = m have four distinct real solutions?",
+      "explanation": "Put t = (x − 5/2)² ≥ 0. The equation becomes (t − 1/4)(t − 9/4) = m/16. Its two roots in t are 5/4 ± √(1 + m/16). Four distinct real x values arise exactly when these t roots are distinct and both strictly positive: −16 < m < 9. At either boundary roots merge in x. Thus m = −15, −14, …, 8, giving 24 integers.",
+      "options": [
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "answer": 2
+    },
+    "b2-alg-quadratics-exam-01-q02": {
+      "id": "b2-alg-quadratics-exam-01-q02",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "For how many integer values of k does x² − (k + 1)x + k + 6 = 0 have two distinct positive integer roots?",
+      "explanation": "Let the roots be r and s. Evaluating the monic polynomial at 1 gives (r − 1)(s − 1) = 6. Since r and s are positive integers, neither equals 1 and both r − 1 and s − 1 are positive. The unordered factor pairs of 6 give roots {2, 7} or {3, 4}; both are distinct. Their sums are 9 and 7, so k is 8 or 6.",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2
+    },
+    "b2-alg-quadratics-exam-01-q03": {
+      "id": "b2-alg-quadratics-exam-01-q03",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "A polynomial P(x) leaves remainder 2x + 3 when divided by x² + 1. What is the remainder when P(x)P(−x) is divided by x² + 1?",
+      "explanation": "Write P(x) = (x² + 1)Q(x) + 2x + 3. Replacing x by −x shows that P(−x) has remainder −2x + 3 modulo x² + 1. The product is congruent to (2x + 3)(−2x + 3) = 9 − 4x², which is congruent to 13 because x² ≡ −1. The constant 13 has degree less than 2 and is the unique remainder.",
+      "options": [
+        "5",
+        "9",
+        "13",
+        "17"
+      ],
+      "answer": 2
+    },
+    "b2-alg-quadratics-exam-01-q04": {
+      "id": "b2-alg-quadratics-exam-01-q04",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "The equation x² − kx + 4 = 0 has real roots r and s with r⁴ + s⁴ = 68. What is the product of all possible real values of k?",
+      "explanation": "Since r + s = k and rs = 4, r² + s² = k² − 8 and r⁴ + s⁴ = (k² − 8)² − 32. The condition gives (k² − 8)² = 100, so k² = 18 or −2. Only k² = 18 is real. Both k = ±3√2 give discriminant k² − 16 = 2 > 0 and thus satisfy the real-root condition. Their product is −18.",
+      "options": [
+        "−18",
+        "−16",
+        "16",
+        "18"
+      ],
+      "answer": 0
+    },
+    "b2-alg-quadratics-exam-01-q05": {
+      "id": "b2-alg-quadratics-exam-01-q05",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "For how many integers k in [−10, 15] is x² − 2kx + k + 6 strictly negative for every real x in [1, 3]?",
+      "explanation": "The quadratic is convex, so throughout the interval its value is at most the larger of its two endpoint values. The endpoint values are 7 − k and 15 − 5k. Both are strictly negative exactly when k > 7. The allowed integers are 8 through 15, giving eight values.",
+      "options": [
+        "10",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2
+    },
+    "b2-alg-quadratics-exam-01-q06": {
+      "id": "b2-alg-quadratics-exam-01-q06",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "The distinct positive roots r and s of x² − 12x + k = 0 satisfy r³ = s². What is k?",
+      "explanation": "Set t = s/r > 0. From r³ = s², it follows that r = t² and s = t³. Vieta gives t² + t³ = 12. The left side is strictly increasing for t > 0 and t = 2 works, so r = 4, s = 8. Therefore k = rs = 32; the roots are distinct and positive.",
+      "options": [
+        "30",
+        "32",
+        "36",
+        "24"
+      ],
+      "answer": 1
+    },
+    "b2-alg-quadratics-exam-01-q07": {
+      "id": "b2-alg-quadratics-exam-01-q07",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "A monic polynomial P(x) = x⁴ + ax³ + bx² + cx + 6 has four distinct integer roots, including 1 and −1. How many ordered triples (a, b, c) are possible?",
+      "explanation": "Factor out x² − 1. The remaining monic quadratic has constant term −6, so its two integer roots have product −6. The unordered possibilities are {1, −6}, {−1, 6}, {2, −3}, {−2, 3}. The first two repeat a specified root, leaving two valid root sets. Distinct monic polynomials have distinct coefficient triples, so the count is two.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1
+    },
+    "b2-alg-quadratics-exam-01-q08": {
+      "id": "b2-alg-quadratics-exam-01-q08",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "A monic polynomial P with integer coefficients has degree 4 and has both √2 and 1 + √2 as roots. What is the coefficient of x² in P(x)?",
+      "explanation": "Because P has rational coefficients, √2 being a root forces −√2 to be a root as well. Likewise, 1 + √2 forces 1 − √2. These four roots are distinct and exhaust the degree, so P(x) = (x² − 2)(x² − 2x − 1) = x⁴ − 2x³ − 3x² + 4x + 2. The required coefficient is −3. The conjugate-root fact follows by collecting the rational and √2 parts of P(√2), and similarly for P(1 + √2).",
+      "options": [
+        "−3",
+        "−2",
+        "2",
+        "3"
+      ],
+      "answer": 0
+    },
+    "b2-alg-quadratics-exam-01-q09": {
+      "id": "b2-alg-quadratics-exam-01-q09",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "What is the sum of all real solutions of x⁴ − 5x³ + 6x² − 5x + 1 = 0?",
+      "explanation": "The constant term shows x ≠ 0. Divide by x² and put t = x + 1/x to get t² − 5t + 4 = 0, so t = 1 or 4. For real nonzero x, t = 1 is impossible because x² − x + 1 = 0 has negative discriminant. The other case gives x² − 4x + 1 = 0, whose two distinct real roots have sum 4.",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 3
+    },
+    "b2-alg-quadratics-exam-01-q10": {
+      "id": "b2-alg-quadratics-exam-01-q10",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "Both roots of x² + bx − 2 = 0 lie in the closed interval [−1, 3]. What is the smallest possible value of b?",
+      "explanation": "The roots have opposite signs. Write the positive root as s and the negative root as −2/s. The interval restrictions imply 2 ≤ s ≤ 3. The sum of the roots is s − 2/s, which is strictly increasing for positive s; hence its maximum is 3 − 2/3 = 7/3. Since b is minus the root sum, its smallest value is −7/3. It is attained by roots −2/3 and 3.",
+      "options": [
+        "−7/3",
+        "−2",
+        "−1",
+        "−3"
+      ],
+      "answer": 0
+    },
+    "b2-alg-quadratics-exam-01-q11": {
+      "id": "b2-alg-quadratics-exam-01-q11",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "A polynomial P leaves remainder x + 2 on division by x² − 1, and remainder 2x + 1 on division by x² − 4. If R is the remainder on division by (x² − 1)(x² − 4), what is R(0)?",
+      "explanation": "Write R(x) = ax³ + bx² + cx + d. At x = 1 and −1 it agrees with x + 2; averaging gives b + d = 2. At x = 2 and −2 it agrees with 2x + 1; averaging gives 4b + d = 1. Solving yields b = −1/3 and d = 7/3. Since R(0) = d, the answer is 7/3. The four interpolation values are consistent and determine a unique cubic-or-lower remainder.",
+      "options": [
+        "7/3",
+        "3",
+        "5/3",
+        "2"
+      ],
+      "answer": 0
+    },
+    "b2-alg-quadratics-exam-01-q12": {
+      "id": "b2-alg-quadratics-exam-01-q12",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "The real roots r and s of x² + bx − 5 = 0 satisfy |r| + |s| = 6. What is the product of all possible values of b?",
+      "explanation": "Since rs = −5, the roots have opposite signs. Thus (|r| + |s|)² = (r + s)² − 4rs = b² + 20. The condition gives b² = 16, so b = 4 or −4. Both choices yield real roots with product −5 and the required absolute-value sum; their product is −16.",
+      "options": [
+        "8",
+        "16",
+        "−16",
+        "−8"
+      ],
+      "answer": 2
+    },
+    "b2-alg-quadratics-exam-01-q13": {
+      "id": "b2-alg-quadratics-exam-01-q13",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "For each positive integer m from 1 through 20, consider the equation |x² − 4x + 3| = x/m. For how many of these m does it have exactly four distinct real solutions?",
+      "explanation": "The right side is nonnegative, so any solution has x ≥ 0. Put k = 1/m. For k > 0, the equation outside [1, 3] is x² − (4 + k)x + 3 = 0; it has one root in (0, 1) and one greater than 3. Inside [1, 3], the equation is x² − (4 − k)x + 3 = 0. It has two distinct roots in (1, 3) exactly when 0 < k < 4 − 2√3; at equality the two merge. Since 1/(4 − 2√3) = 1 + √3/2 is between 1 and 2, exactly m = 2, …, 20 work: 19 values.",
+      "options": [
+        "20",
+        "None",
+        "18",
+        "19"
+      ],
+      "answer": 3
+    },
+    "b2-alg-quadratics-exam-01-q14": {
+      "id": "b2-alg-quadratics-exam-01-q14",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "A monic polynomial P with integer coefficients satisfies P(1) = 4 and P(4) = 1. Across all such polynomials, what is the sum of the distinct integers that can occur as a root of P?",
+      "explanation": "If integer k is a root, P(x) = (x − k)Q(x) with integer-coefficient Q. Thus 1 − k divides 4 and 4 − k divides 1, forcing k = 3 or 5; both meet the first divisibility condition. Both actually occur: (x − 3)² is monic with P(1) = 4 and P(4) = 1, and so is (x − 5)[(x − 1)(x − 4) − 1]. Therefore the sum of the possible integer roots is 3 + 5 = 8.",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "6"
+      ],
+      "answer": 1
+    },
+    "b2-alg-quadratics-exam-01-q15": {
+      "id": "b2-alg-quadratics-exam-01-q15",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "For how many integers k does x² − (k + 3)x + 2k = 0 have both real roots in the closed interval [0, 4]?",
+      "explanation": "The discriminant is (k − 1)² + 8, which is always positive. If both roots are in [0, 4], their product 2k is nonnegative and the product (4 − r₁)(4 − r₂) = 4 − 2k is also nonnegative. Thus 0 ≤ k ≤ 2. Conversely each of k = 0, 1, 2 works: the roots are {0, 3}, {2 − √2, 2 + √2}, and {1, 4}, respectively. Hence there are three values.",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ],
+      "answer": 0
+    },
+    "b2-alg-quadratics-exam-01-q16": {
+      "id": "b2-alg-quadratics-exam-01-q16",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "A monic quartic P(x) has real coefficients and satisfies x⁴P(1/x) = P(x) for every nonzero x. If 2 and 3 are roots of P, what is P(−1)?",
+      "explanation": "The identity implies that the reciprocal of every nonzero root is also a root. Hence 2, 3, 1/2 and 1/3 are four distinct roots and exhaust the degree. Monicity gives P(x) = (x − 2)(x − 3)(x − 1/2)(x − 1/3), so P(−1) = (−3)(−4)(−3/2)(−4/3) = 24. This polynomial does satisfy the reciprocal identity.",
+      "options": [
+        "36",
+        "12",
+        "18",
+        "24"
+      ],
+      "answer": 3
+    },
+    "b2-alg-quadratics-exam-01-q17": {
+      "id": "b2-alg-quadratics-exam-01-q17",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "A cubic P(x) = x³ − 6x² + px − q has real coefficients, P(1) = 0, and at least two equal roots. What is the sum of all possible values of p + q?",
+      "explanation": "Either 1 is a repeated root, or it is the remaining simple root. In the first case the root sum 6 gives roots 1, 1, 4, so p = 9, q = 4 and p + q = 13. In the second case the two equal roots are each 5/2, giving p = 45/4, q = 25/4 and p + q = 35/2. Both cubics satisfy the conditions. The sum of the two distinct possibilities is 13 + 35/2 = 61/2.",
+      "options": [
+        "59/2",
+        "61/2",
+        "32",
+        "27"
+      ],
+      "answer": 1
+    },
+    "b2-alg-quadratics-exam-01-q18": {
+      "id": "b2-alg-quadratics-exam-01-q18",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "For how many integers k does x³ − 3x = k have three distinct real solutions?",
+      "explanation": "The cubic is strictly increasing on (−∞, −1] and [1, ∞), and strictly decreasing on [−1, 1]. For example, f(y) − f(x) = (y − x)(x² + xy + y² − 3) establishes these directions on the three intervals. Its local maximum is 2 at x = −1 and its local minimum is −2 at x = 1. A horizontal line meets all three pieces at distinct points exactly when −2 < k < 2. The eligible integers are −1, 0 and 1. At k = ±2 two intersections coincide.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "answer": 1
+    },
+    "b2-alg-quadratics-exam-01-q19": {
+      "id": "b2-alg-quadratics-exam-01-q19",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "A quadratic polynomial P satisfies P(0) = 5 and P(1) = P(4) = −3. If its roots are r and s, what is 1/(r − 1) + 1/(s − 1)?",
+      "explanation": "Because P(1) = P(4) = −3, write P(x) = a(x − 1)(x − 4) − 3. At x = 0, 4a − 3 = 5, so a = 2. By Vieta, r + s = 5; also (1 − r)(1 − s) = P(1)/2 = −3/2. Therefore 1/(r − 1) + 1/(s − 1) = (r + s − 2)/[(r − 1)(s − 1)] = 3/(−3/2) = −2. The denominators are nonzero because P(1) ≠ 0.",
+      "options": [
+        "−1",
+        "1",
+        "2",
+        "−2"
+      ],
+      "answer": 3
+    },
+    "b2-alg-quadratics-exam-01-q20": {
+      "id": "b2-alg-quadratics-exam-01-q20",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "A nonzero real number x satisfies x² + 1/x² = 7. What is the product of all possible values of x³ + 1/x³?",
+      "explanation": "Let t = x + 1/x. Then t² = 9, so t = 3 or −3. Using x³ + 1/x³ = t³ − 3t gives 18 or −18. Both t values are attainable by real nonzero x because |t| ≥ 2. The product of the two distinct possible outputs is −324.",
+      "options": [
+        "−36",
+        "36",
+        "324",
+        "−324"
+      ],
+      "answer": 3
+    },
+    "b2-alg-quadratics-exam-01-q21": {
+      "id": "b2-alg-quadratics-exam-01-q21",
+      "qtype": "sa",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "For how many integers k does x² − 2kx + k² − k − 2 < 0 hold for exactly five integer values of x?",
+      "explanation": "Complete the square to obtain (x − k)² < k + 2. Because k is an integer, the integer offsets x − k are symmetric about zero. Exactly five offsets, namely −2, −1, 0, 1, 2, occur precisely when 4 < k + 2 ≤ 9; equality at 9 excludes offsets ±3 because the inequality is strict. Thus k = 3, 4, 5, 6, 7.",
+      "answerText": "5"
+    },
+    "b2-alg-quadratics-exam-01-q22": {
+      "id": "b2-alg-quadratics-exam-01-q22",
+      "qtype": "sa",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "For how many integers x is x² − 7x + 12 a perfect square? Count zero as a perfect square.",
+      "explanation": "The expression is (x − 3)(x − 4), a product of consecutive integers. If x is at most 2 or at least 5, it is a positive product of consecutive positive integers, which lies strictly between two consecutive squares. At x = 3 or 4 it is zero. These are the only integers remaining, so the count is two.",
+      "answerText": "2"
+    },
+    "b2-alg-quadratics-exam-01-q23": {
+      "id": "b2-alg-quadratics-exam-01-q23",
+      "qtype": "sa",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "For how many integers k does x² − 2kx + k + 6 = 0 have two integer roots? Repeated roots are allowed.",
+      "explanation": "The roots are k ± t, where t² = k² − k − 6. If the roots are integers, t is a nonnegative integer. Rearranging gives (2k − 1 − 2t)(2k − 1 + 2t) = 25. The two factors are odd integers of the same sign; with the first at most the second, their possibilities are (1, 25), (5, 5), (−25, −1), and (−5, −5). They give k = 7, 3, −6, and −2, respectively. All four work, including the two repeated-root cases.",
+      "answerText": "4"
+    },
+    "b2-alg-quadratics-exam-01-q24": {
+      "id": "b2-alg-quadratics-exam-01-q24",
+      "qtype": "sa",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "A monic cubic P(x) = x³ − 10x² + ax + b has roots r, r + 1 and r + 3. Find a + b.",
+      "explanation": "The root sum gives 3r + 4 = 10, so r = 2 and the roots are 2, 3 and 5. Vieta gives a = 2·3 + 3·5 + 5·2 = 31 and b = −2·3·5 = −30. Therefore a + b = 1.",
+      "answerText": "1"
+    },
+    "b2-alg-quadratics-exam-01-q25": {
+      "id": "b2-alg-quadratics-exam-01-q25",
+      "qtype": "sa",
+      "topic": "Algebra — Quadratics & Polynomials",
+      "prompt": "For how many prime numbers m at most 30 do the two roots of x² − (m + 2)x + 2m = 0 differ by a prime number?",
+      "explanation": "The polynomial factors as (x − m)(x − 2), so the difference of the roots is |m − 2|. For m = 2 this is zero. The odd primes m at most 30 are 3, 5, 7, 11, 13, 17, 19, 23 and 29; among these, m − 2 is prime only for m = 5, 7, 13 and 19. Thus the count is four.",
+      "answerText": "4"
+    }
+  }
+}

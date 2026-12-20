@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-alg-sequences-exam-02",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Algebra",
+    "subtopic": "Sequences & Series",
+    "exam": "IIM Indore level practice",
+    "title": "Sequences & Series | Indore Practice 02",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 45 minutes",
+    "note": "Original practice, not an official paper. One shared 45-minute timer. MCQ: +4, −1; short answer: +4, no negative marking.",
+    "durationMin": 45,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Sequences and series: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 30,
+        "questionIds": [
+          "b2-alg-sequences-exam-02-q01",
+          "b2-alg-sequences-exam-02-q02",
+          "b2-alg-sequences-exam-02-q03",
+          "b2-alg-sequences-exam-02-q04",
+          "b2-alg-sequences-exam-02-q05",
+          "b2-alg-sequences-exam-02-q06",
+          "b2-alg-sequences-exam-02-q07",
+          "b2-alg-sequences-exam-02-q08",
+          "b2-alg-sequences-exam-02-q09",
+          "b2-alg-sequences-exam-02-q10",
+          "b2-alg-sequences-exam-02-q11",
+          "b2-alg-sequences-exam-02-q12",
+          "b2-alg-sequences-exam-02-q13",
+          "b2-alg-sequences-exam-02-q14",
+          "b2-alg-sequences-exam-02-q15",
+          "b2-alg-sequences-exam-02-q16",
+          "b2-alg-sequences-exam-02-q17",
+          "b2-alg-sequences-exam-02-q18",
+          "b2-alg-sequences-exam-02-q19",
+          "b2-alg-sequences-exam-02-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Sequences and series: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-alg-sequences-exam-02-q21",
+          "b2-alg-sequences-exam-02-q22",
+          "b2-alg-sequences-exam-02-q23",
+          "b2-alg-sequences-exam-02-q24",
+          "b2-alg-sequences-exam-02-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-alg-sequences-exam-02-q01": {
+      "id": "b2-alg-sequences-exam-02-q01",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "Ten real numbers in increasing arithmetic progression have sum 100 and sum of squares 1330. What is the sum of the first, third, fifth, seventh and ninth numbers?",
+      "explanation": "The mean is 10. If the positive common difference is d, the squared deviations from the mean sum to d²·10(10² − 1)/12 = 165d²/2. This equals 1330 − 10·10² = 330, so d = 2. The progression is 1, 3, …, 19. The requested five terms are 1, 5, 9, 13 and 17, with sum 45.",
+      "options": [
+        "45",
+        "50",
+        "55",
+        "40"
+      ],
+      "answer": 0
+    },
+    "b2-alg-sequences-exam-02-q02": {
+      "id": "b2-alg-sequences-exam-02-q02",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "A ball is dropped from a fixed height. After each ground contact it rises to the same fraction r of its previous maximum height, where 0 < r < 1. The total distance travelled through its second ground contact is 128 m, and through its third is 160 m. What is the total distance travelled through its fourth ground contact?",
+      "explanation": "Let the initial height be h. The first contact follows a downward trip of h, and each subsequent rebound contributes an upward and downward trip. Thus h(1 + 2r) = 128 and h(1 + 2r + 2r²) = 160. Subtracting gives hr² = 16. Substitution into the first equation yields 8r² − 2r − 1 = 0, whose only root in (0, 1) is r = 1/2. Hence h = 64, and the additional distance to the fourth contact is 2hr³ = 16 m. The required total is 176 m.",
+      "options": [
+        "184 m",
+        "168 m",
+        "172 m",
+        "176 m"
+      ],
+      "answer": 3
+    },
+    "b2-alg-sequences-exam-02-q03": {
+      "id": "b2-alg-sequences-exam-02-q03",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "Let Sₙ = Σ from k = 1 to n of k/2ᵏ. What is the smallest positive integer n for which Sₙ > 15/8?",
+      "explanation": "Subtracting half the sum from the sum gives Sₙ/2 = 1/2 + 1/4 + ⋯ + 1/2ⁿ − n/2ⁿ⁺¹. Hence Sₙ = 2 − (n + 2)/2ⁿ. In particular S₆ = 15/8. Every term added is positive, so Sₙ is strictly increasing and S₇ > 15/8. The smallest possible n is 7.",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2
+    },
+    "b2-alg-sequences-exam-02-q04": {
+      "id": "b2-alg-sequences-exam-02-q04",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "Distinct real numbers a, 2 and c form an arithmetic progression in that order. Their squares a², 4 and c² form a geometric progression in that order. What is ac?",
+      "explanation": "The arithmetic progression gives a + c = 4. The geometric-progression condition gives (ac)² = 16, so ac is 4 or −4. If ac = 4, the numbers a and c are both roots of t² − 4t + 4 = 0, hence a = c = 2, contrary to distinctness. Thus ac = −4. It is attainable: a = 2 − 2√2 and c = 2 + 2√2 satisfy all the conditions.",
+      "options": [
+        "−4",
+        "0",
+        "4",
+        "−8"
+      ],
+      "answer": 0
+    },
+    "b2-alg-sequences-exam-02-q05": {
+      "id": "b2-alg-sequences-exam-02-q05",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "For each positive integer n, let Sₙ = Σ from k = 1 to n of ⌊(k + 1)/2⌋. For which n is Sₙ = 420?",
+      "explanation": "The terms are 1, 1, 2, 2, 3, 3, and so on. Thus S₂ₘ = m(m + 1), while S₂ₘ₊₁ = (m + 1)². Since 420 = 20·21, the even case gives m = 20 and n = 40. The odd case would require 420 to be a perfect square, which it is not. Hence n = 40 uniquely.",
+      "options": [
+        "42",
+        "39",
+        "40",
+        "41"
+      ],
+      "answer": 2
+    },
+    "b2-alg-sequences-exam-02-q06": {
+      "id": "b2-alg-sequences-exam-02-q06",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "For a positive integer n, let P = 3·3²·3³·⋯·3ⁿ. If P has exactly 19 positive divisors that are perfect squares, what is n?",
+      "explanation": "The product is 3ᴱ where E = n(n + 1)/2. A divisor is a perfect square exactly when its exponent of 3 is even, so the count is ⌊E/2⌋ + 1. Setting this to 19 gives E = 36 or 37. The strictly increasing triangular exponents are 1, 3, 6, …; E = 36 occurs at n = 8 and 37 is not triangular. Thus n = 8.",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2
+    },
+    "b2-alg-sequences-exam-02-q07": {
+      "id": "b2-alg-sequences-exam-02-q07",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "For positive integers n, let Pₙ be the product from k = 1 to n of k(k + 3)/[(k + 1)(k + 2)]. What is the smallest n for which Pₙ < 2/5?",
+      "explanation": "Separate the factors: Pₙ = [Π k/(k + 1)]·[Π (k + 3)/(k + 2)] = (1/(n + 1))·((n + 3)/3). Thus Pₙ = (n + 3)/[3(n + 1)]. Since the denominator is positive, Pₙ < 2/5 is equivalent to 5n + 15 < 6n + 6, or n > 9. The least positive integer is 10.",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "8"
+      ],
+      "answer": 1
+    },
+    "b2-alg-sequences-exam-02-q08": {
+      "id": "b2-alg-sequences-exam-02-q08",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "For n ≥ 1 let aₙ = 1! + 2! + ⋯ + n!. How many of the first 100 terms have units digit 3?",
+      "explanation": "The first four terms are 1, 3, 9 and 33. Every factorial k! with k ≥ 5 is divisible by 10, so every term from a₄ onward has units digit 3. Among n = 1 to 100, the valid indices are n = 2 and n = 4, 5, …, 100. Their count is 1 + 97 = 98.",
+      "options": [
+        "97",
+        "98",
+        "99",
+        "96"
+      ],
+      "answer": 1
+    },
+    "b2-alg-sequences-exam-02-q09": {
+      "id": "b2-alg-sequences-exam-02-q09",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "Positive real numbers a, b and c form a geometric progression in that order. If a + b + c = 21 and 1/a + 1/b + 1/c = 7/12, what is abc?",
+      "explanation": "For a geometric progression ac = b², so abc = b³ and ab + bc + ca = b(a + b + c) = 21b. Consequently 1/a + 1/b + 1/c = 21/b² = 7/12, giving b = 6 because b > 0. Thus abc = 216. Such a progression exists: (3, 6, 12) satisfies both stated sums.",
+      "options": [
+        "216",
+        "288",
+        "144",
+        "180"
+      ],
+      "answer": 0
+    },
+    "b2-alg-sequences-exam-02-q10": {
+      "id": "b2-alg-sequences-exam-02-q10",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "For each integer n from 1 through 100, let aₙ be the least integer power of 2 that is at least n. What is a₁ + a₂ + ⋯ + a₁₀₀?",
+      "explanation": "The value is 1 for n = 1, and for j ≥ 1 it is 2ʲ when 2ʲ⁻¹ < n ≤ 2ʲ. The complete blocks through 64 contribute 1 + 2·1 + 4·2 + 8·4 + 16·8 + 32·16 + 64·32 = 2731. For n = 65 through 100, all 36 terms equal 128 and contribute 4608. The total is 2731 + 4608 = 7339.",
+      "options": [
+        "7275",
+        "7339",
+        "7403",
+        "7467"
+      ],
+      "answer": 1
+    },
+    "b2-alg-sequences-exam-02-q11": {
+      "id": "b2-alg-sequences-exam-02-q11",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "Evaluate −1·2 + 2·3 − 3·4 + 4·5 − ⋯ − 39·40 + 40·41.",
+      "explanation": "Pair the consecutive terms with indices 2j − 1 and 2j. Their sum is −(2j − 1)(2j) + (2j)(2j + 1) = 4j. The 20 pairs therefore sum to 4(1 + 2 + ⋯ + 20) = 4·210 = 840.",
+      "options": [
+        "860",
+        "800",
+        "820",
+        "840"
+      ],
+      "answer": 3
+    },
+    "b2-alg-sequences-exam-02-q12": {
+      "id": "b2-alg-sequences-exam-02-q12",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "Positive real numbers a, 8 and c are in increasing order, and their reciprocals 1/a, 1/8 and 1/c form an arithmetic progression in that order. If c − a = 6, what is a + c?",
+      "explanation": "The reciprocal AP gives 1/a + 1/c = 1/4, or ac = 4(a + c). Put c = a + 6; then a² − 2a − 24 = 0, so a is 6 or −4. Positivity selects a = 6 and c = 12, which satisfy 6 < 8 < 12. Hence a + c = 18.",
+      "options": [
+        "18",
+        "20",
+        "22",
+        "16"
+      ],
+      "answer": 0
+    },
+    "b2-alg-sequences-exam-02-q13": {
+      "id": "b2-alg-sequences-exam-02-q13",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "A sequence of integers satisfies a₁ = 4 and aₙ₊₁ = aₙ + 2n + 1 for n ≥ 1. How many of its first 100 terms are divisible by 7?",
+      "explanation": "Since (n + 1)² − n² = 2n + 1, induction gives aₙ = n² + 3. Divisibility by 7 is equivalent to n² ≡ 4 (mod 7), which holds precisely for n ≡ 2 or 5 (mod 7). There are 15 integers congruent to 2 and 14 congruent to 5 among 1 through 100, giving 29 terms.",
+      "options": [
+        "30",
+        "27",
+        "28",
+        "29"
+      ],
+      "answer": 3
+    },
+    "b2-alg-sequences-exam-02-q14": {
+      "id": "b2-alg-sequences-exam-02-q14",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "A coin is tossed independently until its first head appears. Its probability of heads on each toss is p, where 0 < p ≤ 1. If the probability that the first head appears on an odd-numbered toss is 3/5, what is the probability that it appears on the third toss?",
+      "explanation": "Put q = 1 − p. The probability of a first head on an odd toss is p + pq² + pq⁴ + ⋯ = p/(1 − q²) = 1/(2 − p). Equating this to 3/5 gives p = 1/3 and q = 2/3. The probability of two tails followed by a head is q²p = 4/27.",
+      "options": [
+        "4/27",
+        "1/6",
+        "2/9",
+        "2/27"
+      ],
+      "answer": 0
+    },
+    "b2-alg-sequences-exam-02-q15": {
+      "id": "b2-alg-sequences-exam-02-q15",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "For k ≥ 1, let Sₖ be the sum of the first k terms of the arithmetic progression 3, 7, 11, …. What is S₁ + S₂ + ⋯ + S₁₀?",
+      "explanation": "The first k terms sum to Sₖ = k[6 + 4(k − 1)]/2 = 2k² + k. Therefore the requested total is 2Σk² + Σk for k = 1, …, 10. Using Σk = 55 and Σk² = 385 gives 2·385 + 55 = 825.",
+      "options": [
+        "770",
+        "805",
+        "825",
+        "840"
+      ],
+      "answer": 2
+    },
+    "b2-alg-sequences-exam-02-q16": {
+      "id": "b2-alg-sequences-exam-02-q16",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "The geometric progression 1, −2, 4, −8, … has sum Sₙ through its first n terms. What is the smallest positive n for which Sₙ > 1000?",
+      "explanation": "The sum is Sₙ = [1 − (−2)ⁿ]/3. If n is even the sum is negative, so n must be odd. For odd n the inequality becomes (1 + 2ⁿ)/3 > 1000, or 2ⁿ > 2999. The smallest odd n satisfying this is 13: 2¹¹ = 2048 is too small and 2¹³ = 8192 works.",
+      "options": [
+        "14",
+        "11",
+        "12",
+        "13"
+      ],
+      "answer": 3
+    },
+    "b2-alg-sequences-exam-02-q17": {
+      "id": "b2-alg-sequences-exam-02-q17",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "A sequence is defined by a₁ = 0 and aₙ₊₁ = (3aₙ + 2)/(aₙ + 2) for n ≥ 1. What is (a₆ − 2)/(a₆ + 1)?",
+      "explanation": "Every term is nonnegative, so the denominators are nonzero. Direct substitution gives (aₙ₊₁ − 2)/(aₙ₊₁ + 1) = (aₙ − 2)/[4(aₙ + 1)]. Thus these transformed values form a geometric progression with ratio 1/4. The first is −2, so the sixth is −2/4⁵ = −1/512.",
+      "options": [
+        "1/512",
+        "−1/128",
+        "−1/256",
+        "−1/512"
+      ],
+      "answer": 3
+    },
+    "b2-alg-sequences-exam-02-q18": {
+      "id": "b2-alg-sequences-exam-02-q18",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "Let Sₙ be the sum of the first n terms of the arithmetic progression 6, 8, 10, …. If S₃ₙ = 6Sₙ for a positive integer n, what is Sₙ?",
+      "explanation": "The sum is Sₙ = n[12 + 2(n − 1)]/2 = n(n + 5). Hence S₃ₙ = 3n(3n + 5). Equating this with 6n(n + 5) and dividing by the positive number 3n gives 3n + 5 = 2n + 10, so n = 5. Therefore Sₙ = 5·10 = 50.",
+      "options": [
+        "40",
+        "50",
+        "60",
+        "30"
+      ],
+      "answer": 1
+    },
+    "b2-alg-sequences-exam-02-q19": {
+      "id": "b2-alg-sequences-exam-02-q19",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "Let a and b be nonzero decimal digits. The recurring decimal 0.ababab… is equal to (a + b)/11. What is the two-digit number 10a + b?",
+      "explanation": "The repeating block gives 0.ababab… = (10a + b)/99 by summing a geometric series. Equating this to (a + b)/11 yields 10a + b = 9a + 9b, so a = 8b. The only nonzero decimal digits satisfying this are a = 8 and b = 1. The required number is 81, and 0.818181… = 9/11 verifies the result.",
+      "options": [
+        "99",
+        "72",
+        "81",
+        "90"
+      ],
+      "answer": 2
+    },
+    "b2-alg-sequences-exam-02-q20": {
+      "id": "b2-alg-sequences-exam-02-q20",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "For how many positive integers n at most 100 is the sum 1 + 3 + 5 + ⋯ + (2n − 1) divisible by both 12 and 75?",
+      "explanation": "The sum of the first n positive odd integers is n². Divisibility by both 12 and 75 is equivalent to divisibility by lcm(12, 75) = 300 = 2²·3·5². Thus n must be divisible by 2, 3 and 5, hence by 30. The valid integers up to 100 are 30, 60 and 90, so the answer is three.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answer": 1
+    },
+    "b2-alg-sequences-exam-02-q21": {
+      "id": "b2-alg-sequences-exam-02-q21",
+      "qtype": "sa",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "The progressions 7, 12, 17, … and 2, 4, 8, 16, … continue indefinitely. Find the sum of their common terms that are less than 1000.",
+      "explanation": "Every term of the first progression is congruent to 2 modulo 5 and at least 7. Powers of 2 modulo 5 cycle as 2, 4, 3, 1, so 2ⁿ ≡ 2 (mod 5) exactly when n ≡ 1 (mod 4). The powers below 1000 have 1 ≤ n ≤ 9, giving n = 1, 5, 9. The value 2 is below the start of the first progression and is excluded; 32 and 512 are valid common terms. Their sum is 544.",
+      "answerText": "544"
+    },
+    "b2-alg-sequences-exam-02-q22": {
+      "id": "b2-alg-sequences-exam-02-q22",
+      "qtype": "sa",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "For n = 1, 2, …, 100 define aₙ = ⌊(n + 1)/3⌋ − ⌊n/3⌋. Find Σ from n = 1 to 100 of n aₙ.",
+      "explanation": "The difference of floors is 1 exactly when n leaves remainder 2 modulo 3, and is otherwise 0. The nonzero contributions are 2, 5, …, 98. There are 33 such terms and their sum is 33(2 + 98)/2 = 1650.",
+      "answerText": "1650"
+    },
+    "b2-alg-sequences-exam-02-q23": {
+      "id": "b2-alg-sequences-exam-02-q23",
+      "qtype": "sa",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "Three distinct primes in increasing arithmetic progression have sum 33. Find the sum of all possible common differences.",
+      "explanation": "The middle prime is 33/3 = 11. If one endpoint were 2, the other would be 20, which is not prime. Otherwise both endpoints are odd, so the positive common difference is even and at most 8. Checking d = 2, 4, 6, 8 gives (9, 13), (7, 15), (5, 17), (3, 19) for the endpoint pairs. Only d = 6 and 8 give primes at both ends. Their sum is 14.",
+      "answerText": "14"
+    },
+    "b2-alg-sequences-exam-02-q24": {
+      "id": "b2-alg-sequences-exam-02-q24",
+      "qtype": "sa",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "For positive integers n, aₙ is the remainder when 7n + 4 is divided by 11. Find a₁ + a₂ + ⋯ + a₁₀₀.",
+      "explanation": "Because 7 is coprime to 11, over any 11 consecutive indices the remainders 0, 1, …, 10 each occur once; their sum is 55. The first 99 terms consist of nine such blocks and sum to 495. Since 100 ≡ 1 (mod 11), a₁₀₀ is the remainder of 7 + 4, namely 0. The total is 495.",
+      "answerText": "495"
+    },
+    "b2-alg-sequences-exam-02-q25": {
+      "id": "b2-alg-sequences-exam-02-q25",
+      "qtype": "sa",
+      "topic": "Algebra — Sequences & Series",
+      "prompt": "Let Sₙ be the sum of the first n terms of the arithmetic progression 2, 5, 8, …. How many positive integers n at most 100 have Sₙ divisible by n + 2?",
+      "explanation": "The sum is Sₙ = n(3n + 1)/2. If n + 2 divides Sₙ, it must divide 2Sₙ = n(3n + 1), which is congruent to (−2)(−5) = 10 modulo n + 2. Since n + 2 ≥ 3, it must be 5 or 10. These give n = 3 or 8. Both really work: S₃ = 15 is divisible by 5 and S₈ = 100 is divisible by 10. There are two values.",
+      "answerText": "2"
+    }
+  }
+}

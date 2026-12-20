@@ -1,0 +1,371 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "linear-wave02-01",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "A function f defined on all real numbers satisfies f(x) + f(x + 1) = 2x + 1 for every real x. If f(0) = 3, what is f(101)?",
+      "options": [
+        "98",
+        "100",
+        "101",
+        "104"
+      ],
+      "answer": 0,
+      "explanation": "Subtract the relation at x from that at x + 1 to obtain f(x + 2) − f(x) = 2. At x = 0, f(1) = 1 − 3 = −2. Repeatedly applying the two-step relation gives f(101) = f(1) + 50·2 = 98. The conditions are consistent, for example f(x) = x + 3 cos(πx) satisfies them."
+    },
+    {
+      "id": "linear-wave02-02",
+      "topic": "Linear Equations & Systems",
+      "qtype": "sa",
+      "prompt": "A three-digit integer N has three distinct digits and equals 27 times the sum of its digits. Find the sum of all possible values of N.",
+      "answerText": "729",
+      "explanation": "Write N = 100a + 10b + c, where 1 ≤ a ≤ 9 and b, c are digits. The condition becomes 73a = 17b + 26c. The right side is at most 387, so a ≤ 5. Reducing modulo 17 gives 9c ≡ 5a, or c ≡ 10a (mod 17). For a = 1, 2, 3, 4, 5, the only residues that are digits occur at a = 2, c = 3 and a = 4, c = 6. Substitution gives b = 4 and b = 8 respectively. Both triples have distinct digits, giving N = 243 and 486; their sum is 729.",
+      "reviewStatus": "rejected"
+    },
+    {
+      "id": "linear-wave02-03",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "For how many integers t from 0 to 12 inclusive does the system x + y = t, |x − 2y| = 3, x ≥ 0 and y ≥ 0 produce exactly two distinct values of xy?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 2,
+      "explanation": "The two branches have (x, y) = ((2t + 3)/3, (t − 3)/3) and ((2t − 3)/3, (t + 3)/3). Both are nonnegative exactly when t ≥ 3. Their products differ by 2t/3, so for every t ≥ 3 they are distinct. For 0 ≤ t < 3 at most one branch is feasible. Thus t = 3, 4, …, 12 works, giving ten values."
+    },
+    {
+      "id": "linear-wave02-04",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "A real linear function f(x) = ax + b satisfies f(f(x)) = 4x + 9 for every real x. What is the sum of all possible values of f(0)?",
+      "options": [
+        "−6",
+        "−3",
+        "3",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "Composition gives a²x + b(a + 1) = 4x + 9. Hence a is 2 or −2. For a = 2, b = 3; for a = −2, b = −9. Both functions satisfy the identity, and the sum of their values at 0 is 3 − 9 = −6."
+    },
+    {
+      "id": "linear-wave02-05",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "For how many positive integers n at most 100 is ⌊n/3⌋ + ⌊n/5⌋ = ⌊8n/15⌋?",
+      "options": [
+        "71",
+        "72",
+        "73",
+        "74"
+      ],
+      "answer": 2,
+      "explanation": "Write n = 15q + r with 0 ≤ r < 15. The 8q terms cancel, so the condition depends only on r: ⌊r/3⌋ + ⌊r/5⌋ = ⌊8r/15⌋. Checking r = 0, 1, …, 14 gives the eleven residues 0, 1, 3, 5, 6, 7, 9, 10, 11, 12 and 13. From 1 through 90 six complete residue blocks contribute 66. From 91 through 100, the valid residues are 1, 3, 5, 6, 7, 9 and 10, giving 7 more. The answer is 73."
+    },
+    {
+      "id": "linear-wave02-06",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Positive real numbers x, y and z satisfy x + y + z = 12 and 1/x + 1/y = 1/z. What is the largest possible value of z?",
+      "options": [
+        "2",
+        "12/5",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "The reciprocal equation gives xy = z(x + y) = z(12 − z). Since x, y > 0, AM–GM gives xy ≤ (x + y)²/4 = (12 − z)²/4. Because 12 − z > 0, it follows that 4z ≤ 12 − z, or z ≤ 12/5. Equality is attained at x = y = 24/5 and z = 12/5, so this is the maximum."
+    },
+    {
+      "id": "linear-wave02-07",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Real x, y and z satisfy x + y + z = 12. What is the minimum possible value of max{2x + y, 3y + z, 4z + x}?",
+      "options": [
+        "12",
+        "14",
+        "15",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "Let M be the maximum. The weighted sum 2(2x + y) + (3y + z) + (4z + x) equals 5(x + y + z) = 60, and is at most 4M. Thus M ≥ 15. Equality is attained when x = 27/5, y = 21/5 and z = 12/5: the sum is 12 and each of the three expressions is 15. Therefore the minimum is 15."
+    },
+    {
+      "id": "linear-wave02-08",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Integers x < y < z satisfy x + y + z = 0 and xy + yz + zx = −7. How many such triples exist?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "Squaring the sum gives x² + y² + z² = 14. The only way to write 14 as a sum of three integer squares is 9 + 4 + 1, so the absolute values are 3, 2 and 1. The zero-sum condition allows only (−3, 1, 2) and (−2, −1, 3) after arranging in increasing order. Both satisfy the second equation, so there are two triples."
+    },
+    {
+      "id": "linear-wave02-09",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "A test has 20 MCQs and 5 short-answer questions. All questions are attempted. A correct answer earns 4 points, an incorrect MCQ loses 1 point, and an incorrect short answer earns 0. A student scores 55. What is the sum of all possible numbers of correct answers?",
+      "options": [
+        "30",
+        "31",
+        "32",
+        "33"
+      ],
+      "answer": 1,
+      "explanation": "Let m and s be the numbers of correct MCQs and short answers. The score equation is 4m − (20 − m) + 4s = 55, or 5m + 4s = 75. With integer 0 ≤ s ≤ 5, reduction modulo 5 forces s = 0 or 5. These give m = 15 or 11, both within 0 to 20. The corresponding total numbers correct are 15 and 16, whose sum is 31."
+    },
+    {
+      "id": "linear-wave02-10",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "For how many integers t from −5 through 5 do the graphs y = |2x − 1| and y = tx + 1 have exactly one real intersection?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "On x ≤ 1/2, the equation is (t + 2)x = 0. When t ≠ −2 this gives x = 0; when t = −2 the entire left branch coincides with the line, so there are infinitely many intersections. On x ≥ 1/2, for t ≠ 2 the candidate is x = 2/(2 − t), which belongs to that branch exactly when −2 ≤ t < 2. At t = 2 there is no right-branch intersection. Thus exactly one intersection occurs for t < −2 or t ≥ 2. In the stated range these are −5, −4, −3, 2, 3, 4 and 5: seven values."
+    },
+    {
+      "id": "linear-wave02-11",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "In a group of 60 students, each student takes exactly two or all three of subjects A, B and C. The numbers taking A, B and C are 42, 40 and 45 respectively. How many students take A and B but not C?",
+      "options": [
+        "12",
+        "15",
+        "18",
+        "22"
+      ],
+      "answer": 1,
+      "explanation": "Counting enrolments gives 42 + 40 + 45 = 127. If everyone took exactly two there would be 120 enrolments, so exactly 7 students take all three. Let u be the number taking A and B but not C. The expression A + B − C counts each such student twice, each all-three student once, and every other allowed type zero times. Hence 42 + 40 − 45 = 2u + 7, so u = 15. The other counts are nonnegative, so the configuration is feasible."
+    },
+    {
+      "id": "linear-wave02-12",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Sequences (aₙ) and (bₙ) satisfy a₁ = 2, b₁ = 1 and aₙ₊₁ = aₙ + bₙ, bₙ₊₁ = aₙ − bₙ for every positive integer n. What is a₉ + b₉?",
+      "options": [
+        "24",
+        "32",
+        "48",
+        "64"
+      ],
+      "answer": 2,
+      "explanation": "Applying the transformation twice sends (a, b) to (2a, 2b). From index 1 to index 9 there are four such two-step transformations, so (a₉, b₉) = 2⁴(2, 1) = (32, 16). Their sum is 48."
+    },
+    {
+      "id": "linear-wave02-13",
+      "topic": "Linear Equations & Systems",
+      "qtype": "sa",
+      "prompt": "A four-digit integer N has a nonzero units digit, and 4N is the four-digit integer obtained by reversing the digits of N. Find the sum of the digits of N.",
+      "answerText": "18",
+      "explanation": "Write the digits as a, b, c, d. Since 4N is four-digit, a is 1 or 2. The leading reversed digit d is between 4a and 4a + 3, while the last-digit condition gives 4d ≡ a (mod 10). No d works for a = 1; for a = 2 the only possibility is d = 8. Substituting into 4(1000a + 100b + 10c + d) = 1000d + 100c + 10b + a gives 1 + 13b = 2c. The only digits satisfying this are b = 1, c = 7. Thus N = 2178, which checks since 4·2178 = 8712, and the digit sum is 18."
+    },
+    {
+      "id": "linear-wave02-14",
+      "topic": "Linear Equations & Systems",
+      "qtype": "sa",
+      "prompt": "How many ordered pairs of nonnegative integers (x, y) satisfy x + 2y ≤ 12 and 2x + y ≤ 12?",
+      "answerText": "33",
+      "explanation": "The inequalities require 0 ≤ y ≤ 6. For fixed y, the allowed x range is 0 through min(12 − 2y, ⌊(12 − y)/2⌋). The counts for y = 0, 1, 2, 3, 4, 5, 6 are respectively 7, 6, 6, 5, 5, 3 and 1. Summing them gives 33."
+    },
+    {
+      "id": "linear-wave02-15",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Three distinct nonparallel lines f(x) = ax + p, g(x) = bx + q and h(x) = cx + r have their pairwise intersections f = g, g = h and f = h at x = 1, 2 and 3 respectively. Which relation must hold?",
+      "options": [
+        "2a = b + c",
+        "2b = a + c",
+        "2c = a + b",
+        "a + b + c = 0"
+      ],
+      "answer": 0,
+      "explanation": "The three intersection conditions give p − q = b − a, q − r = 2(c − b), and p − r = 3(c − a). Adding the first two and comparing with the third gives 2a = b + c. For example slopes (a, b, c) = (1, 2, 0) with intercepts (p, q, r) = (1, 0, 4) realize the specified intersections and do not satisfy any of the other three displayed relations."
+    },
+    {
+      "id": "linear-wave02-16",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Four positive integers a < b < c < d obey 2(b − a) = 3(c − b) = 6(d − c) and a + b + c + d = 50. What is the sum of all possible values of d − a?",
+      "options": [
+        "18",
+        "24",
+        "30",
+        "36"
+      ],
+      "answer": 1,
+      "explanation": "Let t = d − c, a positive integer. The common value is 6t, so b − a = 3t and c − b = 2t. The four integers are a, a + 3t, a + 5t and a + 6t, whence 4a + 14t = 50 or 2a + 7t = 25. Positivity and integrality give t = 1 or 3, yielding ranges 6 and 18. Both satisfy all the conditions, so their sum is 24."
+    },
+    {
+      "id": "linear-wave02-17",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "An operation P simultaneously replaces (x, y) by (x + y, x + 2y), and Q simultaneously replaces it by (2x + y, x + y). Starting with (1, 2), one operation of each type is applied, in either order. What is the product of the two possible final values of x + y?",
+      "options": [
+        "306",
+        "323",
+        "342",
+        "361"
+      ],
+      "answer": 1,
+      "explanation": "P followed by Q gives (1, 2) → (3, 5) → (11, 8), with final sum 19. Q followed by P gives (1, 2) → (4, 3) → (7, 10), with final sum 17. Each coordinate in a replacement uses the old pair. The required product is 19·17 = 323."
+    },
+    {
+      "id": "linear-wave02-18",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "For which real values of p does the system x + y = 5 and x + py = 1 have a solution with x ≥ 0, y ≥ 0 and xy ≥ 4?",
+      "options": [
+        "[−3, 0]",
+        "[−4, 0]",
+        "[−3, 1]",
+        "[−1, 3]"
+      ],
+      "answer": 0,
+      "explanation": "With x = 5 − y, the product condition is y(5 − y) ≥ 4, or 1 ≤ y ≤ 4. This interval already guarantees x, y ≥ 0 and y > 0. The second equation then gives p = 1 − 4/y. As y runs through [1, 4], this continuous increasing expression takes exactly [−3, 0], including both endpoints. Conversely, each such y gives a valid solution."
+    },
+    {
+      "id": "linear-wave02-19",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "A line through (2, 3) meets the positive coordinate axes at A and B. If OA + OB = 12, where O is the origin, what is the sum of the distinct possible areas of triangle OAB?",
+      "options": [
+        "27",
+        "29",
+        "59/2",
+        "30"
+      ],
+      "answer": 2,
+      "explanation": "Let OA = a and OB = b. The intercept form gives 2/a + 3/b = 1, with a + b = 12 and a, b > 0. Thus 2b + 3a = ab, or a² − 11a + 24 = 0 after b = 12 − a. The two possibilities are (a, b) = (3, 9) and (8, 4), both valid. The triangle areas are 27/2 and 16, so their sum is 59/2."
+    },
+    {
+      "id": "linear-wave02-20",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Real numbers x and y satisfy x − 2y = 3 and x² + y² = 13. What is the product of the distinct possible values of x + y?",
+      "options": [
+        "−99/5",
+        "−81/5",
+        "81/5",
+        "99/5"
+      ],
+      "answer": 0,
+      "explanation": "Substituting x = 2y + 3 gives 5y² + 12y − 4 = 0, whose discriminant is 224 > 0. If its roots are y₁ and y₂, then y₁ + y₂ = −12/5 and y₁y₂ = −4/5. The corresponding x + y values are 3 + 3y₁ and 3 + 3y₂, and their product is 9 + 9(y₁ + y₂) + 9y₁y₂ = −99/5. The two values are distinct."
+    },
+    {
+      "id": "linear-wave02-21",
+      "topic": "Linear Equations & Systems",
+      "qtype": "sa",
+      "prompt": "Real linear functions f(x) = ax + b and g(x) = cx + d satisfy f(0) = 1, f(g(x)) = 6x + 7 and g(f(x)) = 6x + 12 for every real x. Find g(2).",
+      "answerText": "18",
+      "explanation": "The condition f(0) = 1 gives b = 1. Comparing coefficients in the compositions gives ac = 6, ad + 1 = 7 and c + d = 12. Thus a is nonzero and a(c − d) = 0, so c = d = 6. It follows that a = 1. These values satisfy all the conditions, and g(2) = 6·2 + 6 = 18."
+    },
+    {
+      "id": "linear-wave02-22",
+      "topic": "Linear Equations & Systems",
+      "qtype": "sa",
+      "prompt": "How many ordered pairs of positive integers (x, y) satisfy 5x + 7y = 1080 and gcd(x, y) = 6?",
+      "answerText": "2",
+      "explanation": "Write x = 6a and y = 6b, with positive coprime integers a and b. Then 5a + 7b = 180. Modulo 5, b is a positive multiple of 5, and positivity allows b = 5, 10, 15, 20 or 25. The corresponding a values are 29, 22, 15, 8 and 1. Only (29, 5) and (1, 25) are coprime. Each gives a distinct valid original pair, so the answer is 2."
+    },
+    {
+      "id": "linear-wave02-23",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Four distinct integers from 1 through 9 fill a 2 by 2 grid. The first and second row sums are 10 and 12, and both column sums are 11. How many such grids have a prime sum on the diagonal from upper left to lower right?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "Let the upper-left entry be x. The other entries are 10 − x, 11 − x and 1 + x, with x an integer from 2 to 8. The diagonal sum is 2x + 1. It is prime for x = 2, 3, 5, 6 and 8, but x = 5 repeats entries, contrary to the distinctness condition. The remaining four grids satisfy every condition."
+    },
+    {
+      "id": "linear-wave02-24",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Positive real numbers x, y and z satisfy x + y + z = 12, 2x + 3y + 4z = 40, and x ≥ 2y. What is the complete set of possible values of y?",
+      "options": [
+        "(0, 8/5]",
+        "[0, 8/5]",
+        "(0, 8/5)",
+        "(0, 8]"
+      ],
+      "answer": 0,
+      "explanation": "Subtracting twice the first equation from the second gives y + 2z = 16. Hence z = 8 − y/2 and x = 4 − y/2. The condition x ≥ 2y is equivalent to y ≤ 8/5, while positivity requires y > 0. Every y in (0, 8/5] produces positive x and z and satisfies all three original conditions, so both the lower exclusion and upper inclusion are necessary."
+    },
+    {
+      "id": "linear-wave02-25",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Real numbers x and y satisfy x + y = 2 and x³ + y³ = 26. What is x⁴ + y⁴?",
+      "options": [
+        "74",
+        "80",
+        "82",
+        "100"
+      ],
+      "answer": 2,
+      "explanation": "The identity x³ + y³ = (x + y)³ − 3xy(x + y) gives 26 = 8 − 6xy, so xy = −3. Therefore x² + y² = (x + y)² − 2xy = 10, and x⁴ + y⁴ = (x² + y²)² − 2x²y² = 100 − 18 = 82. The conditions are consistent, for example x = 3 and y = −1.",
+      "reviewStatus": "rejected"
+    },
+    {
+      "id": "linear-wave02-26",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "For how many integers p from −10 through 10 does the system px + 2y = 1, 2x + py = 1 have a unique solution in integers x and y?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "The determinant is p² − 4. At p = 2 the equations coincide and there is no unique solution; at p = −2 they are inconsistent. For every other p the solution is unique. Subtracting the equations gives (p − 2)(x − y) = 0, so x = y = 1/(p + 2). This is an integer exactly when p + 2 is 1 or −1, giving p = −1 or −3. Both lie in the stated range, so the count is two."
+    },
+    {
+      "id": "linear-wave02-27",
+      "topic": "Linear Equations & Systems",
+      "qtype": "sa",
+      "prompt": "Real numbers a₁, a₂, …, a₂₅ satisfy aₙ + aₙ₊₁ = n for n = 1, 2, …, 24. If the sum of the odd-indexed terms is 182, find the sum of all 25 terms.",
+      "answerText": "164",
+      "explanation": "Subtracting successive equations gives aₙ₊₂ = aₙ + 1. The thirteen odd-indexed terms therefore form the arithmetic progression a₁, a₁ + 1, …, a₁ + 12. Their sum is 13a₁ + 78 = 182, so a₁ = 8 and a₂₅ = 20. Also (a₁ + a₂) + (a₃ + a₄) + ⋯ + (a₂₃ + a₂₄) = 1 + 3 + ⋯ + 23 = 144. The sum of all 25 terms is 144 + 20 = 164."
+    },
+    {
+      "id": "linear-wave02-28",
+      "topic": "Linear Equations & Systems",
+      "qtype": "sa",
+      "prompt": "Integers k and m each lie from 1 through 10. For how many ordered pairs (k, m) are the three points (2, 3), (4, k) and (m, 7) collinear?",
+      "answerText": "3",
+      "explanation": "The determinant or slope condition is (k − 3)(m − 2) = 8. Here k − 3 lies from −2 to 7 and m − 2 lies from −1 to 8. Two negative factors in these ranges have product at most 2, so both factors must be positive. Of the ordered positive factor pairs (1, 8), (2, 4), (4, 2) and (8, 1), the last makes k = 11 and is outside the range. The remaining three give (k, m) = (4, 10), (5, 6), (7, 4), and all are collinear."
+    },
+    {
+      "id": "linear-wave02-29",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "For how many integers n from 1 to 100 does there exist a pair of positive integers (x, y) satisfying x + y = n and (n + 1)x + (n − 1)y = n² − 1?",
+      "options": [
+        "48",
+        "49",
+        "50",
+        "51"
+      ],
+      "answer": 1,
+      "explanation": "Using x + y = n, the left side of the second equation is n(x + y) + x − y = n² + x − y. Thus x − y = −1. Solving together gives x = (n − 1)/2 and y = (n + 1)/2. These are positive integers exactly when n is odd and n ≥ 3. The allowed values are 3, 5, …, 99, a total of 49."
+    }
+  ]
+}

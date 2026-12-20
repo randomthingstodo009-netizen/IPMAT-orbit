@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-alg-functions-exam-01",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Algebra",
+    "subtopic": "Functions & Extrema",
+    "exam": "IIM Indore level practice",
+    "title": "Functions & Extrema | Indore Practice 01",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 45 minutes",
+    "note": "Original practice, not an official paper. One shared 45-minute timer. MCQ: +4, −1; short answer: +4, no negative marking.",
+    "durationMin": 45,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Functions and extrema: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 30,
+        "questionIds": [
+          "b2-alg-functions-exam-01-q01",
+          "b2-alg-functions-exam-01-q02",
+          "b2-alg-functions-exam-01-q03",
+          "b2-alg-functions-exam-01-q04",
+          "b2-alg-functions-exam-01-q05",
+          "b2-alg-functions-exam-01-q06",
+          "b2-alg-functions-exam-01-q07",
+          "b2-alg-functions-exam-01-q08",
+          "b2-alg-functions-exam-01-q09",
+          "b2-alg-functions-exam-01-q10",
+          "b2-alg-functions-exam-01-q11",
+          "b2-alg-functions-exam-01-q12",
+          "b2-alg-functions-exam-01-q13",
+          "b2-alg-functions-exam-01-q14",
+          "b2-alg-functions-exam-01-q15",
+          "b2-alg-functions-exam-01-q16",
+          "b2-alg-functions-exam-01-q17",
+          "b2-alg-functions-exam-01-q18",
+          "b2-alg-functions-exam-01-q19",
+          "b2-alg-functions-exam-01-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Functions and extrema: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-alg-functions-exam-01-q21",
+          "b2-alg-functions-exam-01-q22",
+          "b2-alg-functions-exam-01-q23",
+          "b2-alg-functions-exam-01-q24",
+          "b2-alg-functions-exam-01-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-alg-functions-exam-01-q01": {
+      "id": "b2-alg-functions-exam-01-q01",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "What is the maximum value of f(x) = (x² + 1)/(x² + 2x + 2) over all real x?",
+      "explanation": "The denominator is (x + 1)² + 1 > 0. For a proposed value t, rearrangement gives (t − 1)x² + 2tx + 2t − 1 = 0. When t ≠ 1, this has a real solution exactly when its discriminant 4(−t² + 3t − 1) is nonnegative. Thus t lies between (3 − √5)/2 and (3 + √5)/2. The case t = 1 also occurs, at x = −1/2. At the upper endpoint the quadratic has a real repeated root, so the maximum is attained and equals (3 + √5)/2.",
+      "options": [
+        "(3 + √5)/2",
+        "3",
+        "(3 − √5)/2",
+        "(1 + √5)/2"
+      ],
+      "answer": 0
+    },
+    "b2-alg-functions-exam-01-q02": {
+      "id": "b2-alg-functions-exam-01-q02",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Let f(x) = |x − 1| + |x − 4| + |x − 7|. For how many integers k in [0, 10] does f(x) = x + k have exactly two distinct real solutions?",
+      "explanation": "Put h(x) = f(x) − x. On (−∞, 1], [1, 4], [4, 7], [7, ∞), respectively, h(x) equals 12 − 4x, 10 − 2x, 2, 2x − 12. Thus its minimum is 2 on the entire interval [4, 7]. For k > 2, h(x) = k has one solution on either side of this interval; k = 2 has infinitely many solutions, and k < 2 has none. Therefore k = 3, …, 10 gives eight values.",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "6"
+      ],
+      "answer": 1
+    },
+    "b2-alg-functions-exam-01-q03": {
+      "id": "b2-alg-functions-exam-01-q03",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "How many functions f from {1, 2, 3, 4, 5} to itself satisfy f(f(x)) = f(x) for every x and have exactly two distinct values in their image?",
+      "explanation": "Every value in the image must be a fixed point, because if y = f(x), then f(y) = f(f(x)) = f(x) = y. Choose the two image values in C(5, 2) = 10 ways; each of these must map to itself. Each of the remaining three inputs can map independently to either selected fixed point, giving 2³ choices. All resulting functions satisfy the condition, giving 10·8 = 80.",
+      "options": [
+        "60",
+        "80",
+        "100",
+        "40"
+      ],
+      "answer": 1
+    },
+    "b2-alg-functions-exam-01-q04": {
+      "id": "b2-alg-functions-exam-01-q04",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "A function is defined by f(x) = x² − 6x + 5 with domain [0, 5]. What is the domain of f(f(x))?",
+      "explanation": "The input x must lie in [0, 5], and f(x) must also lie in [0, 5]. Since f(x) = (x − 3)² − 4, this requires 4 ≤ (x − 3)² ≤ 9. Its intersection with [0, 5] is [0, 1] ∪ {5}. In particular x = 5 is allowed because f(5) = 0.",
+      "options": [
+        "[0, 5]",
+        "[0, 1)",
+        "[0, 1] ∪ {5}",
+        "[0, 1] ∪ [5, 6]"
+      ],
+      "answer": 2
+    },
+    "b2-alg-functions-exam-01-q05": {
+      "id": "b2-alg-functions-exam-01-q05",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Let f(x) = (2x − 3)/(x + 2) for x in [−5, 3] with x ≠ −2. What is the range of f?",
+      "explanation": "Rewrite f(x) = 2 − 7/(x + 2). On [−5, −2), the denominator runs from −3 toward 0 through negative values, giving the range [13/3, ∞). On (−2, 3], it runs from 0 through positive values to 5, giving (−∞, 3/5]. Both endpoint values are attained, so the range is their union.",
+      "options": [
+        "(−∞, 3/5] ∪ [13/3, ∞)",
+        "(−∞, 3/5) ∪ (13/3, ∞)",
+        "[3/5, 13/3]",
+        "(−∞, 2) ∪ (2, ∞)"
+      ],
+      "answer": 0
+    },
+    "b2-alg-functions-exam-01-q06": {
+      "id": "b2-alg-functions-exam-01-q06",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "For real t, let {t} = t − ⌊t⌋. How many real numbers x in [0, 1) satisfy {4x} + {6x} = 1?",
+      "explanation": "The equation is 10x = 1 + ⌊4x⌋ + ⌊6x⌋, so 10x is an integer. Within [0, 1), the candidates are x = k/10 for k = 0, 1, …, 9. For k = 1, 2, …, 9, the numbers 4k/10 and 6k/10 sum to the integer k, so their fractional parts sum to 1 unless both are integers, in which case they sum to 0. Both are integers exactly for k = 5 in this range. The candidate k = 0 also gives sum 0. Thus the other eight values work.",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2
+    },
+    "b2-alg-functions-exam-01-q07": {
+      "id": "b2-alg-functions-exam-01-q07",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Define f(x) = |x² − 4| on the real line. How many distinct real solutions does f(f(x)) = 4 have?",
+      "explanation": "Let y = f(x) ≥ 0. The outer equation |y² − 4| = 4 gives y = 0 or y = 2√2. The first case |x² − 4| = 0 gives x = ±2. In the second case x² = 4 + 2√2 or x² = 4 − 2√2; both right sides are distinct and positive, so each gives two real x values. The six solutions are distinct.",
+      "options": [
+        "8",
+        "2",
+        "4",
+        "6"
+      ],
+      "answer": 3
+    },
+    "b2-alg-functions-exam-01-q08": {
+      "id": "b2-alg-functions-exam-01-q08",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Define f(x) = max{x, 2 − x} and g(x) = min{x, 4 − x} on the real line. Which is the full solution set of f(x) = g(x)?",
+      "explanation": "For x < 1 the equation is 2 − x = x, which has only the boundary solution x = 1. For 1 ≤ x ≤ 2, both functions equal x, so the entire interval works. For x > 2 the equation is x = 4 − x, giving only x = 2. The complete set is [1, 2].",
+      "options": [
+        "(1, 2)",
+        "[0, 2]",
+        "{1, 2}",
+        "[1, 2]"
+      ],
+      "answer": 3
+    },
+    "b2-alg-functions-exam-01-q09": {
+      "id": "b2-alg-functions-exam-01-q09",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Let f(x) = 1/(1 + |x|) on the real line. What is the real solution of f(f(x)) = x?",
+      "explanation": "The left side is positive, so x > 0. Then f(f(x)) = 1/[1 + 1/(1 + x)] = (1 + x)/(2 + x). The equality becomes x² + x − 1 = 0. Its only positive root is (√5 − 1)/2, which indeed satisfies the original equation.",
+      "options": [
+        "(√5 + 1)/2",
+        "√2 − 1",
+        "1/2",
+        "(√5 − 1)/2"
+      ],
+      "answer": 3
+    },
+    "b2-alg-functions-exam-01-q10": {
+      "id": "b2-alg-functions-exam-01-q10",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "For 0 ≤ x < 10, let f(x) = ⌊x⌋ + ⌊2x⌋. How many distinct values of f(x) are divisible by 4?",
+      "explanation": "Write x = n + t with n in {0, …, 9} and 0 ≤ t < 1. The only possible outputs are 3n and 3n + 1, and these are all distinct. The first is divisible by 4 when n is 0, 4 or 8; the second when n is 1, 5 or 9. That gives six outputs.",
+      "options": [
+        "7",
+        "10",
+        "5",
+        "6"
+      ],
+      "answer": 3
+    },
+    "b2-alg-functions-exam-01-q11": {
+      "id": "b2-alg-functions-exam-01-q11",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "How many functions f from {1, 2, 3, 4, 5} to itself satisfy f(f(x)) = x for every x and have exactly one fixed point?",
+      "explanation": "The condition f(f(x)) = x makes f a permutation whose cycles have length one or two. Choose the single fixed point in 5 ways. The remaining four elements must form two unordered pairs, which can be paired in 3 ways. Every such arrangement gives a function satisfying the condition, so there are 5·3 = 15.",
+      "options": [
+        "30",
+        "12",
+        "15",
+        "20"
+      ],
+      "answer": 2
+    },
+    "b2-alg-functions-exam-01-q12": {
+      "id": "b2-alg-functions-exam-01-q12",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Let f(x) = x² − 2x. How many ordered pairs of distinct integers (x, y), each in [−1, 4], satisfy f(x) = f(y)?",
+      "explanation": "The equality factors as (x − y)(x + y − 2) = 0. Since x ≠ y, one needs x + y = 2. Within the given integer range the distinct ordered pairs are (−1, 3), (0, 2), (2, 0) and (3, −1), giving four pairs.",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ],
+      "answer": 1
+    },
+    "b2-alg-functions-exam-01-q13": {
+      "id": "b2-alg-functions-exam-01-q13",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Let f(x) = ⌊x⌋ and g(x) = 2x − 3 on the real line. For how many integers k from 1 through 40 does f(g(k/4)) = g(f(k/4))?",
+      "explanation": "Write x = n + r, with integer n and 0 ≤ r < 1. Then f(g(x)) = 2n − 3 + ⌊2r⌋ while g(f(x)) = 2n − 3. Equality holds exactly when r < 1/2. For x = k/4, this means k is congruent to 0 or 1 modulo 4. Each block of four integers contributes two, so 1 through 40 contributes 20.",
+      "options": [
+        "19",
+        "20",
+        "21",
+        "10"
+      ],
+      "answer": 1
+    },
+    "b2-alg-functions-exam-01-q14": {
+      "id": "b2-alg-functions-exam-01-q14",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Let f(t) = t + 1/t for t > 0. What is the sum of all real x for which both f(x) and f(4 − x) are defined and equal?",
+      "explanation": "The domain requires 0 < x < 4. For positive u and v, f(u) = f(v) is equivalent to (u − v)(uv − 1) = 0. With u = x and v = 4 − x, either x = 2 or x(4 − x) = 1, giving x = 2 ± √3. All three are distinct and in the domain; their sum is 6.",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answer": 2
+    },
+    "b2-alg-functions-exam-01-q15": {
+      "id": "b2-alg-functions-exam-01-q15",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "For an integer n in [−10, 10], let f(n) = (n² + 5n + 12)/(n + 3), whenever this is defined. For how many such n is f(n) the square of an integer?",
+      "explanation": "Put d = n + 3, so d is a nonzero integer and f(n) = d − 1 + 6/d. If f(n) is an integer, d must divide 6. All eight signed divisors of 6 lie in the given range for d. For negative d, both d − 1 and 6/d are negative, so f(n) cannot be a square. For d = 1, 2, 3, 6, the values are respectively 6, 4, 4, 6. Thus d = 2 or 3, giving n = −1 or 0: two values.",
+      "options": [
+        "3",
+        "4",
+        "1",
+        "2"
+      ],
+      "answer": 3
+    },
+    "b2-alg-functions-exam-01-q16": {
+      "id": "b2-alg-functions-exam-01-q16",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "What is the sum of all real solutions in [−4, 4] of ⌊x⌋ = 3(x − ⌊x⌋) − 1?",
+      "explanation": "Put n = ⌊x⌋ and t = x − n, so n is an integer and 0 ≤ t < 1. The equation becomes n = 3t − 1, forcing −1 ≤ n < 2. Thus n = −1, 0, 1 and the corresponding t values are 0, 1/3, 2/3. The solutions −1, 1/3 and 5/3 are all in the stated interval and sum to 1.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 0
+    },
+    "b2-alg-functions-exam-01-q17": {
+      "id": "b2-alg-functions-exam-01-q17",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Let f(x) = x² − 4x + 5 for real x. How many integers x satisfy f(x) + f(6 − x) ≤ 22 and make f(x) divisible by 5?",
+      "explanation": "Completing the square gives f(x) + f(6 − x) = 2(x − 3)² + 4. The inequality therefore restricts integer x to 0 through 6. Modulo 5, f(x) ≡ x(x − 4), so f(x) is divisible by 5 exactly when x ≡ 0 or 4 (mod 5). The permitted values are 0, 4 and 5, making three.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1
+    },
+    "b2-alg-functions-exam-01-q18": {
+      "id": "b2-alg-functions-exam-01-q18",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "For positive integers n define f(n) = gcd(n, 12) and g(n) = gcd(n, 18). How many n from 1 through 72 satisfy f(n) = g(n)?",
+      "explanation": "Comparing powers of 2 in the two gcds shows that equality requires n not divisible by 4; comparing powers of 3 shows that n must not be divisible by 9. These two conditions are also sufficient. By inclusion–exclusion, the count is 72 − ⌊72/4⌋ − ⌊72/9⌋ + ⌊72/36⌋ = 72 − 18 − 8 + 2 = 48.",
+      "options": [
+        "42",
+        "44",
+        "48",
+        "54"
+      ],
+      "answer": 2
+    },
+    "b2-alg-functions-exam-01-q19": {
+      "id": "b2-alg-functions-exam-01-q19",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "What is the range of f(x) = √x + √(9 − x) on its real domain?",
+      "explanation": "The domain is [0, 9]. Since f(x)² = 9 + 2√(x(9 − x)) and 0 ≤ x(9 − x) ≤ 81/4, we have 3 ≤ f(x) ≤ 3√2. The lower bound is attained at x = 0 or 9, and the upper bound at x = 9/2. The function is continuous on the interval, so it takes every value between these bounds.",
+      "options": [
+        "[3, 3√2]",
+        "(3, 3√2]",
+        "[0, 3√2]",
+        "[3, 6]"
+      ],
+      "answer": 0
+    },
+    "b2-alg-functions-exam-01-q20": {
+      "id": "b2-alg-functions-exam-01-q20",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "For positive integers n let f(n) = ⌊n/2⌋ − ⌊n/3⌋. How many n from 1 through 100 make f(n) even?",
+      "explanation": "Since f(n + 12) = f(n) + 2, its parity has period 12. For n = 1, …, 12 the values are 0, 1, 0, 1, 1, 1, 1, 2, 1, 2, 2, 2; six are even. One hundred contains eight full blocks of 12, followed by residues 1, 2, 3 and 4, of which two give even values. The count is 8·6 + 2 = 50.",
+      "options": [
+        "50",
+        "51",
+        "48",
+        "49"
+      ],
+      "answer": 0
+    },
+    "b2-alg-functions-exam-01-q21": {
+      "id": "b2-alg-functions-exam-01-q21",
+      "qtype": "sa",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "For x > 2 define f(x) = (x² − 4x + 7)/(x − 2). How many integer x satisfy f(x) ≤ 4?",
+      "explanation": "Put t = x − 2 > 0. Then f(x) = t + 3/t. Multiplication by positive t gives t² − 4t + 3 ≤ 0, or 1 ≤ t ≤ 3. Hence 3 ≤ x ≤ 5, and there are three integer values.",
+      "answerText": "3"
+    },
+    "b2-alg-functions-exam-01-q22": {
+      "id": "b2-alg-functions-exam-01-q22",
+      "qtype": "sa",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Let f(x) = ||x| − 1| for every real x. Let f⁵ denote five successive applications of f. Find the sum of the squares of all real solutions of f⁵(x) = 0.",
+      "explanation": "Work backwards from 0. The one-step preimage sets for 0, after one through five steps, are respectively {−1, 1}, {−2, 0, 2}, {−3, −1, 1, 3}, {−4, −2, 0, 2, 4}, and {−5, −3, −1, 1, 3, 5}. Each set follows by solving ||x| − 1| = t only for the nonnegative targets t in the preceding set. The required sum is 2(1² + 3² + 5²) = 70.",
+      "answerText": "70"
+    },
+    "b2-alg-functions-exam-01-q23": {
+      "id": "b2-alg-functions-exam-01-q23",
+      "qtype": "sa",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Define f(x) = (x − 1)/(x + 1) on the real numbers where it is defined. For how many integers x in [−10, 10] is the fourfold composition f(f(f(f(x)))) undefined?",
+      "explanation": "Direct simplification gives f²(x) = −1/x, valid when x ≠ −1, 0. The third iterate also requires f²(x) ≠ −1, excluding x = 1. For all other real x, f³(x) = −(x + 1)/(x − 1), which is never −1, so the fourth iterate is defined. The excluded integers are −1, 0 and 1.",
+      "answerText": "3"
+    },
+    "b2-alg-functions-exam-01-q24": {
+      "id": "b2-alg-functions-exam-01-q24",
+      "qtype": "sa",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "A real-valued function f is defined for every real x and satisfies f(x + 1) = f(x) + 2x + 1. If f(0) = 3, find f(0) + f(1) + ⋯ + f(5).",
+      "explanation": "For each nonnegative integer k, repeated use of the relation gives f(k) = f(0) + 1 + 3 + ⋯ + (2k − 1) = k² + 3. Hence the required sum is (0² + 1² + ⋯ + 5²) + 6·3 = 55 + 18 = 73. The conditions are consistent, for example with f(x) = x² + 3.",
+      "answerText": "73"
+    },
+    "b2-alg-functions-exam-01-q25": {
+      "id": "b2-alg-functions-exam-01-q25",
+      "qtype": "sa",
+      "topic": "Algebra — Functions & Extrema",
+      "prompt": "Let f(x) = √(9 − x²), with its real domain. The solutions to f(f(x)) = x form an interval. What is its length?",
+      "explanation": "The real domain of f is [−3, 3], and its values are in [0, 3], so the second application is always defined there. For x in the domain, f(f(x)) = √(x²) = |x|. Equality with x therefore holds exactly on [0, 3], whose length is 3.",
+      "answerText": "3"
+    }
+  }
+}

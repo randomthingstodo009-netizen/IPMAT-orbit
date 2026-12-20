@@ -1,0 +1,68 @@
+29 selected drafts (of 234) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
+linear-wave02-01: 0.758 local match ind9-mcq-21 — manual review required
+linear-wave02-06: 0.732 local match ind7-mcq-09 — manual review required
+linear-wave02-14: 0.868 local match sec-qa-m12-q23 — manual review required
+linear-wave02-20: 0.750 local match sec-qa-m12-q01 — manual review required
+linear-wave02-22: 0.908 local match nsx-lcm-m1-q12 — manual review required
+linear-wave02-25: 0.885 local match alg-lin-m3-q10 — manual review required
+linear-wave02-01 vs function-wave-06: 0.762 — manual review required
+linear-wave02-01 vs lin-draft-15: 0.794 — manual review required
+linear-wave02-01 vs linear-review-05: 0.865 — manual review required
+linear-wave02-03 vs linear-review-02: 0.702 — manual review required
+linear-wave02-06 vs depth-ineq-01: 0.825 — manual review required
+linear-wave02-06 vs ineq-cand-05: 0.708 — manual review required
+linear-wave02-06 vs ineq-wave-01: 0.874 — manual review required
+linear-wave02-06 vs ineq-wave-02: 0.810 — manual review required
+linear-wave02-06 vs ineq-wave-08: 0.846 — manual review required
+linear-wave02-06 vs ineq-wave-12: 0.798 — manual review required
+linear-wave02-06 vs ineq-wave-18: 0.804 — manual review required
+linear-wave02-06 vs linear-advanced-09: 0.780 — manual review required
+linear-wave02-07 vs ineq-wave-08: 0.812 — manual review required
+linear-wave02-07 vs ineq-wave-18: 0.751 — manual review required
+linear-wave02-07 vs linear-advanced-09: 0.728 — manual review required
+linear-wave02-14 vs ineq-wave-11: 0.847 — manual review required
+linear-wave02-14 vs lin-draft-02: 0.900 — manual review required
+linear-wave02-14 vs lin-draft-08: 0.741 — manual review required
+linear-wave02-18 vs lin-draft-04: 0.719 — manual review required
+linear-wave02-18 vs linear-review-03: 0.765 — manual review required
+linear-wave02-20 vs cont-linear-01: 0.747 — manual review required
+linear-wave02-20 vs depth-ineq-01: 0.725 — manual review required
+linear-wave02-20 vs ineq-wave-01: 0.830 — manual review required
+linear-wave02-20 vs ineq-wave-02: 0.714 — manual review required
+linear-wave02-20 vs ineq-wave-08: 0.746 — manual review required
+linear-wave02-20 vs ineq-wave-12: 0.751 — manual review required
+linear-wave02-20 vs ineq-wave-18: 0.747 — manual review required
+linear-wave02-20 vs linear-advanced-09: 0.806 — manual review required
+linear-wave02-20 vs linear-wave02-06: 0.763 — manual review required
+linear-wave02-22 vs ineq-wave-11: 0.841 — manual review required
+linear-wave02-22 vs lin-draft-02: 0.908 — manual review required
+linear-wave02-22 vs lin-draft-08: 0.735 — manual review required
+linear-wave02-22 vs linear-wave02-14: 0.902 — manual review required
+linear-wave02-24 vs depth-ineq-01: 0.776 — manual review required
+linear-wave02-24 vs ineq-wave-01: 0.821 — manual review required
+linear-wave02-24 vs ineq-wave-02: 0.769 — manual review required
+linear-wave02-24 vs ineq-wave-08: 0.805 — manual review required
+linear-wave02-24 vs ineq-wave-12: 0.766 — manual review required
+linear-wave02-24 vs ineq-wave-18: 0.762 — manual review required
+linear-wave02-24 vs linear-advanced-09: 0.761 — manual review required
+linear-wave02-24 vs linear-wave02-06: 0.831 — manual review required
+linear-wave02-24 vs linear-wave02-20: 0.736 — manual review required
+linear-wave02-25 vs alg-draft-indices-01: 0.707 — manual review required
+linear-wave02-25 vs ineq-wave-01: 0.724 — manual review required
+linear-wave02-25 vs ineq-wave-12: 0.766 — manual review required
+linear-wave02-25 vs linear-advanced-05: 0.848 — manual review required
+linear-wave02-25 vs linear-advanced-09: 0.732 — manual review required
+linear-wave02-25 vs linear-review-04: 0.745 — manual review required
+linear-wave02-25 vs linear-wave02-20: 0.700 — manual review required
+linear-wave02-26 vs linear-review-03: 0.785 — manual review required
+logs-wave-03 vs linear-wave02-05: 0.768 — manual review required
+logs-wave-04 vs linear-wave02-25: 0.947 — manual review required
+logs-wave-11 vs linear-wave02-05: 0.875 — manual review required
+logs-wave-12 vs linear-wave02-05: 0.825 — manual review required
+logs-wave-16 vs linear-wave02-25: 0.774 — manual review required
+logs-wave-18 vs linear-wave02-05: 0.758 — manual review required
+next-ineq-01 vs linear-wave02-06: 0.802 — manual review required
+next-ineq-01 vs linear-wave02-20: 0.734 — manual review required
+next-ineq-01 vs linear-wave02-24: 0.730 — manual review required
+wave-poly-04 vs linear-wave02-20: 0.751 — manual review required
+wave-poly-09 vs linear-wave02-26: 0.701 — manual review required

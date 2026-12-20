@@ -1,0 +1,126 @@
+LOCAL text-word shortlist. Must review actual mathematical structure; not a novelty certificate.
+
+sequences-wave02-03: Ten real numbers in increasing arithmetic progression have sum 100 and sum of squares 1330. What is the sum of the first, third, fifth, seventh and ninth numbers?
+  0.608 roh19-qa-20: The sum of third and ninth term of an A.P is 8. Find the sum of the first 11 terms of the progression.
+  0.582 ind8-mcq-10: In an arithmetic progression the third term is 10 and the seventh term is 26. What is the sum of the first ten terms of the progression?
+  0.478 sec-qa-m11-q04: In an arithmetic progression the sum of the first three terms is 18 and the fifth term is 15. What is the sum of the first twelve terms?
+
+sequences-wave02-18: A ball is dropped from a fixed height. After each ground contact it rises to the same fraction r of its previous maximum height, where 0 < r < 1. The total distance travelled through its second ground contact is 128 m, and through its third is 160 m. What is the total distance travelled through its fourth ground contact?
+  0.230 ind9-mcq-04: A ball is dropped from rest at a height of 8 m and bounces without limit. Each bounce carries it to exactly 60% of the height from which it last fell, and it never stops. Answer two things: the total distance the ball travels, and how many complete rebounds reach a height of at least 1 m, where the first rebound is the one that follows the initial drop.
+  0.222 geo-trig-m2-q04: A fire crew's ladder is 17 m long and has to reach a window sill 15 m above the ground. The appliance has to be parked at the right distance, so the ground crew needs the foot's distance from the wall before it is positioned. Find that distance.
+  0.222 geo-trig-m1-q04: A fire crew's ladder is 13 m long and has to reach a window sill 12 m above the ground. The appliance has to be parked at the right distance, so the ground crew needs the foot's distance from the wall before it is positioned. Find that distance.
+
+sequences-wave02-02: Let Sₙ = Σ from k = 1 to n of k/2ᵏ. What is the smallest positive integer n for which Sₙ > 15/8?
+  0.461 nsx-lcm-m1-q20: What is the smallest positive integer divisible by every integer from 1 to 8?
+  0.450 roh3-qa-36: N is the smallest positive integer with exactly 12 divisors. What is N?
+  0.450 nsx-pri-m1-s02: What is the smallest positive integer with exactly 8 divisors?
+
+sequences-wave02-26: Distinct real numbers a, 2 and c form an arithmetic progression in that order. Their squares a², 4 and c² form a geometric progression in that order. What is ac?
+  0.634 ind22-sa-11: The 3rd, 14th and 69th terms of an arithmetic progression form three distinct and consecutive terms of a geometric progression. If the next term of the geometric progression is the nth term of the arithmetic progression, then n equals ____.
+  0.537 sa-p5-q06: The 2nd, 6th and 24th terms of an arithmetic progression are three distinct consecutive terms of a geometric progression. The next term of that geometric progression equals some term of the arithmetic progression. Which term number?
+  0.537 sa-p4-q04: The 2nd, 6th and 18th terms of an arithmetic progression are three distinct consecutive terms of a geometric progression. The next term of that geometric progression equals some term of the arithmetic progression. Which term number?
+
+sequences-wave02-09: For each positive integer n, let Sₙ = Σ from k = 1 to n of ⌊(k + 1)/2⌋. For which n is Sₙ = 420?
+  0.599 jip21-qa-29: ABC is a right angled triangle at C. Let BC = a, CA = b and AB = c, and let p be the length of the perpendicular from C on AB. Then cp is equal to
+  0.553 ind21-mc-13: Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?
+  0.531 sec-qa-m11-q08: For real x let f(x) = x² − 4x + 7. How many distinct real solutions does f(f(x)) = 7 have?
+
+sequences-wave02-16: For a positive integer n, let P = 3·3²·3³·⋯·3ⁿ. If P has exactly 19 positive divisors that are perfect squares, what is n?
+  0.834 sa-p6-q01: How many divisors of 2^7 × 3^6 × 11^2 are perfect squares?
+  0.834 sa-p4-q02: How many divisors of 3^6 × 2^4 × 5^4 are perfect squares?
+  0.834 sa-p3-q03: How many divisors of 2^5 × 5^5 × 11^2 are perfect squares?
+
+sequences-wave02-04: For positive integers n, let Pₙ be the product from k = 1 to n of k(k + 3)/[(k + 1)(k + 2)]. What is the smallest n for which Pₙ < 2/5?
+  0.532 mmx-hyb-m1-q09: The average of 5 consecutive integers is 12. What is the product of the smallest and largest?
+  0.398 sec-qa-m2-q14: The product of the roots of 2x² − 7x + 3 = 0 is:
+  0.387 roh3-qa-35: The number 2310 is the product of five consecutive primes. What is the smallest prime not dividing it?
+
+sequences-wave02-11: For n ≥ 1 let aₙ = 1! + 2! + ⋯ + n!. How many of the first 100 terms have units digit 3?
+  0.637 ind21-mc-13: Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?
+  0.443 ind20-sa-07: In a four-digit number, the product of the thousands digit and the units digit is zero while their difference is 7. Product of the middle digits is 18. The thousands digit is as much more than the units digit as the hundreds digit is more than the tens digit. The four-digit number is ____.
+  0.429 sec-qa-m12-q04: An arithmetic progression has first term 3. The sum of its first 10 terms is 4 times the sum of its first 5 terms. What are its 8th term and the sum of its first 8 terms, respectively?
+
+sequences-wave02-08: Positive real numbers a, b and c form a geometric progression in that order. If a + b + c = 21 and 1/a + 1/b + 1/c = 7/12, what is abc?
+  0.500 ind22-sa-11: The 3rd, 14th and 69th terms of an arithmetic progression form three distinct and consecutive terms of a geometric progression. If the next term of the geometric progression is the nth term of the arithmetic progression, then n equals ____.
+  0.429 ind10-sa-08: An arithmetic progression starts at 7 and rises by 6, and a geometric progression starts at 3 and doubles. How many terms of the geometric progression are smaller than the 20th term of the arithmetic one?
+  0.420 sa-p5-q06: The 2nd, 6th and 24th terms of an arithmetic progression are three distinct consecutive terms of a geometric progression. The next term of that geometric progression equals some term of the arithmetic progression. Which term number?
+
+sequences-wave02-17: For each integer n from 1 through 100, let aₙ be the least integer power of 2 that is at least n. What is a₁ + a₂ + ⋯ + a₁₀₀?
+  0.369 ind23-sa-06: If f(n) = 1 + 2 + 3 + ⋯ + (n + 1) and g(n) = Σ 1/f(k) for k = 1 to n, then the least value of n for which g(n) exceeds the value 99/100 is ____.
+  0.314 di-iimb-6-2: What percentage scored at least 60?
+  0.311 jip25-qa-30: Let x be the least number which when divided by 8, 12, 20, 28 and 35 leaves a remainder of 5 in each case. Then the sum of digits of x is
+
+sequences-wave02-06: Evaluate −1·2 + 2·3 − 3·4 + 4·5 − ⋯ − 39·40 + 40·41.
+  0.229 iimb2-va-12: Evaluate the argument:
+'Companies with diverse executive boards report 15% higher median profit margins. Therefore, mandating demographic quotas on boards will directly enhance corporate profitability.'
+Which of the following is a necessary ASSUMPTION of the argument?
+
+cont-seq-14: Positive real numbers a, 8 and c are in increasing order, and their reciprocals 1/a, 1/8 and 1/c form an arithmetic progression in that order. If c − a = 6, what is a + c?
+  0.372 ind22-sa-13: The numbers -16, 2ˣ⁺³ - 2²ˣ⁻¹ - 16, 2²ˣ⁻¹ + 16 are in an arithmetic progression. Then x equals ____.
+  0.360 ind22-sa-11: The 3rd, 14th and 69th terms of an arithmetic progression form three distinct and consecutive terms of a geometric progression. If the next term of the geometric progression is the nth term of the arithmetic progression, then n equals ____.
+  0.305 sa-p5-q05: List the positive integers that are divisible by neither 3 nor 7, in increasing order. What is the 150th number in this list?
+
+sequences-wave02-07: A sequence of integers satisfies a₁ = 4 and aₙ₊₁ = aₙ + 2n + 1 for n ≥ 1. How many of its first 100 terms are divisible by 7?
+  0.582 jip22-qa-09: The sum of n terms of the sequence 1/(1×2) + 1/(2×3) + 1/(3×4) + … is
+  0.571 mmx-fun-m1-q05: The sum of the first 20 terms of the arithmetic sequence 3, 7, 11, … is:
+  0.532 mmx-fun-m1-q14: The number of terms in the arithmetic sequence 5, 9, 13, …, 101 is:
+
+sequences-wave02-27: A coin is tossed independently until its first head appears. Its probability of heads on each toss is p, where 0 < p ≤ 1. If the probability that the first head appears on an odd-numbered toss is 3/5, what is the probability that it appears on the third toss?
+  0.535 mmx-prob-m1-q11: A fair coin is tossed until the first head appears. What is the probability that it takes more than 3 tosses?
+  0.355 sec-qa-m6-q28: A fair coin is tossed 3 times. The probability of getting at least one head is:
+  0.314 ind23-mc-25: The minimum number of times a fair coin must be tossed so that the probability of getting at least one head exceeds 0.8 is
+
+sequences-wave02-13: For k ≥ 1, let Sₖ be the sum of the first k terms of the arithmetic progression 3, 7, 11, …. What is S₁ + S₂ + ⋯ + S₁₀?
+  0.665 sa-p8-q01: In an arithmetic progression the sum of the first 10 terms is 155 and the sum of the first 20 terms is 610. The 15th term of this progression is ____.
+  0.568 ind21-mc-13: Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?
+  0.563 ind25-mc-33: The sum of the first 5 terms of a geometric progression is the same as the sum of the first 7 terms of the same progression. If the sum of the first 9 terms is 24, then the 4th term of the progression is
+
+sequences-wave02-14: The geometric progression 1, −2, 4, −8, … has sum Sₙ through its first n terms. What is the smallest positive n for which Sₙ > 1000?
+  0.713 ind25-mc-33: The sum of the first 5 terms of a geometric progression is the same as the sum of the first 7 terms of the same progression. If the sum of the first 9 terms is 24, then the 4th term of the progression is
+  0.636 sec-qa-m11-q05: A positive geometric progression has common ratio greater than 1. Its first three terms sum to 21, and its next three terms sum to 168. What is the sum of its first five terms?
+  0.635 ind24-mc-21: The sum of a given infinite geometric progression is 80 and the sum of its first two terms is 35. Then the value of n for which the sum of its first n terms is closest to 100 is
+
+sequences-wave02-22: A sequence is defined by a₁ = 0 and aₙ₊₁ = (3aₙ + 2)/(aₙ + 2) for n ≥ 1. What is (a₆ − 2)/(a₆ + 1)?
+  0.802 sa-p8-q13: A sequence is defined by a₁ = 2 and a(n + 1) = 2a(n) + 3 for every n at least 1. The value of a₅ is ____.
+  0.720 ind24-mc-36: The number of values of x for which C(17 - x, 3x + 1) is defined as an integer is
+  0.540 sec-qa-m3-q14: The 10th term of the sequence 2, 6, 10, 14, ... is:
+
+sequences-wave02-23: Let Sₙ be the sum of the first n terms of the arithmetic progression 6, 8, 10, …. If S₃ₙ = 6Sₙ for a positive integer n, what is Sₙ?
+  0.665 sa-p8-q01: In an arithmetic progression the sum of the first 10 terms is 155 and the sum of the first 20 terms is 610. The 15th term of this progression is ____.
+  0.568 ind21-mc-13: Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?
+  0.563 ind25-mc-33: The sum of the first 5 terms of a geometric progression is the same as the sum of the first 7 terms of the same progression. If the sum of the first 9 terms is 24, then the 4th term of the progression is
+
+sequences-wave02-24: Let a and b be nonzero decimal digits. The recurring decimal 0.ababab… is equal to (a + b)/11. What is the two-digit number 10a + b?
+  0.381 roh19-qa-27: What decimal of an hour is a second?
+  0.285 ind3-sa-13: How many integers from 1 to 499, both included, contain the digit 4 at least once when written in decimal?
+  0.285 ind1-sa-12: How many integers from 1 to 999, both included, contain the digit 3 at least once when written in decimal?
+
+sequences-wave02-25: For how many positive integers n at most 100 is the sum 1 + 3 + 5 + ⋯ + (2n − 1) divisible by both 12 and 75?
+  0.788 sec-qa-m1-q06: How many integers from 1 to 1000 are divisible by both 6 and 8?
+  0.788 nsx-lcm-m1-s02: How many integers from 1 to 500 are divisible by both 4 and 6?
+  0.788 nsx-lcm-m1-q03: How many integers from 1 to 1000 are divisible by both 6 and 8?
+
+sequences-wave02-20: The progressions 7, 12, 17, … and 2, 4, 8, 16, … continue indefinitely. Find the sum of their common terms that are less than 1000.
+  0.548 ind19-mc-43: The number of terms common to both the arithmetic progressions 2, 5, 8, 11, …, 179 and 3, 5, 7, 9, …, 101 is
+  0.330 sec-qa-m11-q05: A positive geometric progression has common ratio greater than 1. Its first three terms sum to 21, and its next three terms sum to 168. What is the sum of its first five terms?
+  0.326 ind22-mc-24: The sum of the first 15 terms in an arithmetic progression is 200, while the sum of the next 15 terms is 350. Then the common difference is
+
+sequences-wave02-05: For n = 1, 2, …, 100 define aₙ = ⌊(n + 1)/3⌋ − ⌊n/3⌋. Find Σ from n = 1 to 100 of n aₙ.
+  0.448 nsx-set-m1-s03: If |A| = 25, |B| = 20 and |A ∩ B| = 6, find |A ∪ B|.
+  0.420 ind19-sa-14: Let P = {2, 3, 4, …, 25}. For each k ∈ P define Q(k) = {x ∈ P such that x > k and k divides x}. Then the number of elements in the set P - union of Q(k) for k = 2 to 25 is ____.
+  0.301 ind23-sa-10: In the xy-plane let A = (-2, 0), B = (2, 0). Define the set S as the collection of all points C on the circle x² + y² = 4 such that the area of the triangle ABC is an integer. The number of points in the set S is ____.
+
+sequences-wave02-10: Three distinct primes in increasing arithmetic progression have sum 33. Find the sum of all possible common differences.
+  0.463 nsx-pri-m1-q03: What is the sum of the first 10 primes?
+  0.397 ind22-mc-24: The sum of the first 15 terms in an arithmetic progression is 200, while the sum of the next 15 terms is 350. Then the common difference is
+  0.378 sec-qa-m4-q14: The first term of an arithmetic progression is 7 and the common difference is 5. What is the sum of the first 21 terms?
+
+sequences-wave02-19: For positive integers n, aₙ is the remainder when 7n + 4 is divided by 11. Find a₁ + a₂ + ⋯ + a₁₀₀.
+  0.729 sa-p5-q03: Find the remainder when 4^101 + 9^101 is divided by 17.
+  0.729 sa-p1-q02: Find the remainder when 2^100 + 3^100 is divided by 7.
+  0.668 nsx-lcm-m1-q07: Find the smallest positive integer that leaves remainder 2 when divided by 3, remainder 3 when divided by 4, and remainder 4 when divided by 5.
+
+sequences-wave02-12: Let Sₙ be the sum of the first n terms of the arithmetic progression 2, 5, 8, …. How many positive integers n at most 100 have Sₙ divisible by n + 2?
+  0.717 sa-p8-q01: In an arithmetic progression the sum of the first 10 terms is 155 and the sum of the first 20 terms is 610. The 15th term of this progression is ____.
+  0.612 ind21-mc-13: Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?
+  0.607 ind25-mc-33: The sum of the first 5 terms of a geometric progression is the same as the sum of the first 7 terms of the same progression. If the sum of the first 9 terms is 24, then the 4th term of the progression is

@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "paper": {
+    "id": "b2-alg-linear-exam-01",
+    "kind": "practice",
+    "subject": "QA",
+    "area": "Algebra",
+    "subtopic": "Linear Equations & Systems",
+    "exam": "IIM Indore level practice",
+    "title": "Linear Equations & Systems | Indore Practice 01",
+    "subtitle": "25 original questions · 20 MCQs + 5 short answer · 45 minutes",
+    "note": "Original practice, not an official paper. One shared 45-minute timer. MCQ: +4, −1; short answer: +4, no negative marking.",
+    "durationMin": 45,
+    "questionCount": 25,
+    "sections": [
+      {
+        "key": "mcq",
+        "short": "MCQ",
+        "label": "Linear equations: multiple choice",
+        "qtype": "mcq",
+        "count": 20,
+        "durationMin": 30,
+        "questionIds": [
+          "b2-alg-linear-exam-01-q01",
+          "b2-alg-linear-exam-01-q02",
+          "b2-alg-linear-exam-01-q03",
+          "b2-alg-linear-exam-01-q04",
+          "b2-alg-linear-exam-01-q05",
+          "b2-alg-linear-exam-01-q06",
+          "b2-alg-linear-exam-01-q07",
+          "b2-alg-linear-exam-01-q08",
+          "b2-alg-linear-exam-01-q09",
+          "b2-alg-linear-exam-01-q10",
+          "b2-alg-linear-exam-01-q11",
+          "b2-alg-linear-exam-01-q12",
+          "b2-alg-linear-exam-01-q13",
+          "b2-alg-linear-exam-01-q14",
+          "b2-alg-linear-exam-01-q15",
+          "b2-alg-linear-exam-01-q16",
+          "b2-alg-linear-exam-01-q17",
+          "b2-alg-linear-exam-01-q18",
+          "b2-alg-linear-exam-01-q19",
+          "b2-alg-linear-exam-01-q20"
+        ]
+      },
+      {
+        "key": "sa",
+        "short": "SA",
+        "label": "Linear equations: short answer",
+        "qtype": "sa",
+        "count": 5,
+        "durationMin": 15,
+        "questionIds": [
+          "b2-alg-linear-exam-01-q21",
+          "b2-alg-linear-exam-01-q22",
+          "b2-alg-linear-exam-01-q23",
+          "b2-alg-linear-exam-01-q24",
+          "b2-alg-linear-exam-01-q25"
+        ]
+      }
+    ]
+  },
+  "bank": {
+    "b2-alg-linear-exam-01-q01": {
+      "id": "b2-alg-linear-exam-01-q01",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "Two positive real numbers g and b satisfy 3g + 5b = 150 and b ≤ g ≤ 2b. How many distinct integer values can g + 5b take?",
+      "explanation": "Write g = (150 − 5b)/3. The inequalities give 150/11 ≤ b ≤ 75/4. The requested expression is 50 + 10b/3, so it can be any real number in [1050/11, 225/2]. Its integer values are 96 through 112, inclusive: 17 values. Every value in this interval is attained because the expression varies continuously with b.",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q02": {
+      "id": "b2-alg-linear-exam-01-q02",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "Courier A charges ₹4 per parcel holding up to 3 items; courier B charges ₹5 per parcel holding up to 4 items. Each courier uses the fewest parcels possible, and a consignment uses only one courier. For how many integer consignment sizes n from 1 to 24 inclusive are the two total charges equal?",
+      "explanation": "Equality is 4⌈n/3⌉ = 5⌈n/4⌉. Coprimality forces the two parcel counts to be 5t and 4t. The upper bound n ≤ 24 makes t = 1 the only positive possibility. The two ceiling conditions are 13 ≤ n ≤ 15 and 13 ≤ n ≤ 16 respectively, so n = 13, 14, 15.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1
+    },
+    "b2-alg-linear-exam-01-q03": {
+      "id": "b2-alg-linear-exam-01-q03",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "For how many integers a in [−5, 10] does the system ax + 3y = 10 and 2x + ay = 10 have a solution with x > 0 and y > 0?",
+      "explanation": "For integer a the determinant a² − 6 is nonzero. The solution is x = 10(a − 3)/(a² − 6) and y = 10(a − 2)/(a² − 6). Both are positive exactly when −√6 < a < 2 or a > 3. Within the specified integer interval these are −2, −1, 0, 1 and 4, 5, …, 10, making eleven values. Endpoints a = 2 and 3 are excluded because one variable is zero.",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q04": {
+      "id": "b2-alg-linear-exam-01-q04",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "A lab buys positive integer quantities x, y and z of three grades of sample. It buys 30 samples in total. Their prices are ₹1, ₹2 and ₹3 respectively, and the total price is ₹68. If x < y < z, how many triples (x, y, z) are possible?",
+      "explanation": "Subtracting the total count from the total cost gives y + 2z = 38, while x = z − 8 and y = 38 − 2z. The inequalities 0 < x < y < z imply 38/3 < z < 46/3. Thus z = 13, 14 or 15, giving three triples.",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "answer": 1
+    },
+    "b2-alg-linear-exam-01-q05": {
+      "id": "b2-alg-linear-exam-01-q05",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "Let f(x) = max{2x + 1, 10 − x} and g(x) = max{x + 4, 7 − 2x}. What is the sum of all real solutions to f(x) = g(x)?",
+      "explanation": "The switch points are x = 3 for f and x = 1 for g. For x ≤ 1 the equation is 10 − x = 7 − 2x, giving x = −3. For 1 ≤ x ≤ 3 it is 10 − x = x + 4, giving x = 3. For x ≥ 3 it is 2x + 1 = x + 4, giving the same boundary point x = 3, not an additional solution. Thus the sum is −3 + 3 = 0.",
+      "options": [
+        "0",
+        "3",
+        "6",
+        "9"
+      ],
+      "answer": 0
+    },
+    "b2-alg-linear-exam-01-q06": {
+      "id": "b2-alg-linear-exam-01-q06",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "Three positive lengths x, y and z satisfy x + y = 10, y + z = 12 and z + x = k. For how many integer values of k can x, y and z form a non-degenerate triangle?",
+      "explanation": "Solving the linear system gives x = (k − 2)/2, y = (22 − k)/2, z = (k + 2)/2. The three strict triangle inequalities reduce to k < 18, k < 26 and k > 22/3. Together they give 22/3 < k < 18; in this interval all three lengths are positive. Thus k = 8, …, 17, ten values.",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q07": {
+      "id": "b2-alg-linear-exam-01-q07",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "Positive real x and y satisfy log₂x + log₄y = 5 and log₂y + log₄x = 4. Find xy.",
+      "explanation": "Set u = log₂x and v = log₂y. The equations are 2u + v = 10 and u + 2v = 8, giving u = 4 and v = 2. Thus xy = 2^(u+v) = 64.",
+      "options": [
+        "16",
+        "32",
+        "64",
+        "128"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q08": {
+      "id": "b2-alg-linear-exam-01-q08",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "Non-negative real numbers u and v satisfy 2u + 3v = 30. How many distinct integer values can ⌊u⌋ + ⌊v⌋ take?",
+      "explanation": "Since u = (30 − 3v)/2 and 0 ≤ v ≤ 10, the sum u + v ranges from 10 to 15. Thus ⌊u⌋ + ⌊v⌋ lies between 9 and 15. All seven values occur: 15 at v = 0; for v = 1/2, 5/2, 9/2, 13/2 and 17/2 the values are 14, 13, 12, 11 and 10 respectively; at v = 19/2 the value is 9. In each case u is determined by the equation and is non-negative.",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q09": {
+      "id": "b2-alg-linear-exam-01-q09",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "For which real values of k does the system x + y = 5, (k − 1)x + 2y = 10, and 3x + (k − 2)y = 15 have at least one real solution?",
+      "explanation": "Subtract twice the first equation from the second and three times it from the third. This gives (k − 3)x = 0 and (k − 5)y = 0. Since x + y = 5, x and y cannot both be zero, so k must be 3 or 5. At k = 3, (x, y) = (5, 0); at k = 5, (x, y) = (0, 5). Both satisfy all three equations.",
+      "options": [
+        "3 only",
+        "5 only",
+        "3 and 5",
+        "Every real k"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q10": {
+      "id": "b2-alg-linear-exam-01-q10",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "Positive integers a, b and c satisfy 2a + 3b + 4c = 105 and 5a + 4b + 3c = 105. How many distinct values can c take?",
+      "explanation": "Adding gives a + b + c = 30; subtracting gives c = 3a + b. Thus 2a + b = 15, with a, b positive integers. The possible a values are 1 through 7, and c = a + 15 takes the seven distinct values 16 through 22.",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q11": {
+      "id": "b2-alg-linear-exam-01-q11",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "Nonzero real numbers x, y and z satisfy x + y + z = 0, 2x + 3y + 5z = 0 and 1/x + 1/y + 1/z = 7/60. What is xyz?",
+      "explanation": "The two linear equations imply x = 2z and y = −3z. Substituting these into the reciprocal condition gives (1/2 − 1/3 + 1)/z = 7/(6z) = 7/60, hence z = 10, x = 20 and y = −30. These are all nonzero and their product is −6000.",
+      "options": [
+        "−6000",
+        "−3000",
+        "3000",
+        "6000"
+      ],
+      "answer": 0
+    },
+    "b2-alg-linear-exam-01-q12": {
+      "id": "b2-alg-linear-exam-01-q12",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "For a positive integer number n of items, shop A charges ₹(2n + 17), but deducts ₹4 if n is divisible by 3. Shop B charges ₹(3n + 5) with no deduction. For how many integers n from 1 to 20 inclusive is A's final charge strictly less than B's?",
+      "explanation": "If 3 does not divide n, A is cheaper exactly when n > 12: the eligible values are 13, 14, 16, 17, 19, 20. If 3 divides n, the deduction changes the inequality to n > 8: the eligible values are 9, 12, 15, 18. The two disjoint lists contain 10 values.",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q13": {
+      "id": "b2-alg-linear-exam-01-q13",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "Real numbers x and y satisfy x ≥ 0, y ≥ 0, x + y ≤ 10 and 2x + y ≤ 14. What is the maximum possible value of 3x + 2y?",
+      "explanation": "Add the last two constraints to obtain 3x + 2y ≤ 24. Equality is attained where x + y = 10 and 2x + y = 14, namely at (4, 6), which is feasible. Therefore the bound is the maximum, 24.",
+      "options": [
+        "20",
+        "21",
+        "24",
+        "28"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q14": {
+      "id": "b2-alg-linear-exam-01-q14",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "For an integer k with 1 ≤ k ≤ 30, the equations x + y = k + 4 and 2x + 5y = 3k + 22 have a solution in positive integers with x < y. For how many values of k is this true?",
+      "explanation": "Elimination yields y = (k + 14)/3 and x = (2k − 2)/3. The integrality condition is k ≡ 1 (mod 3). Positivity requires k > 1, and x < y requires k < 16. In the stated range the four valid values are 4, 7, 10 and 13.",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1
+    },
+    "b2-alg-linear-exam-01-q15": {
+      "id": "b2-alg-linear-exam-01-q15",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "For how many integers k in [−8, 8] does the system |x| + |y| = 5 and x + y = k have exactly two distinct real ordered-pair solutions (x, y)?",
+      "explanation": "The triangle inequality requires |k| ≤ 5. For |k| > 5 there are no solutions. At k = 5 all non-negative pairs with x + y = 5 work; at k = −5 all non-positive pairs with that sum work, so there are infinitely many. For −5 < k < 5, x and y must have opposite signs, giving exactly the two solutions ((k + 5)/2, (k − 5)/2) and ((k − 5)/2, (k + 5)/2). The permitted integers are −4 through 4, nine values.",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q16": {
+      "id": "b2-alg-linear-exam-01-q16",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "The equations (k − 1)x + 2y = 1 and 2x + (k − 1)y = k have either no solution or infinitely many solutions. What is the sum of all possible real values of k?",
+      "explanation": "The determinant (k − 1)² − 4 is zero exactly at k = −1 and k = 3. At k = −1 the second equation is the negative of the first, so there are infinitely many solutions. At k = 3 the left sides coincide but the right sides differ, so there is no solution. The required sum is −1 + 3 = 2.",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q17": {
+      "id": "b2-alg-linear-exam-01-q17",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "A dispatch uses three types of crates. There are x small crates, y medium crates and z large crates, where x, y and z are positive integers and z = x + y. Each small, medium and large crate costs ₹5, ₹7 and ₹4 respectively to process. If the total cost is ₹221 and x ≠ y, how many ordered triples (x, y, z) are possible?",
+      "explanation": "Substituting z = x + y gives 9x + 11y = 221. Modulo 9, 2y ≡ 5, so y ≡ 7 (mod 9). Positive y is at most 19, so y = 7 or 16. These give (x, y, z) = (16, 7, 23) and (5, 16, 21), both allowed.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1
+    },
+    "b2-alg-linear-exam-01-q18": {
+      "id": "b2-alg-linear-exam-01-q18",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "The system x + y + z = 12, 2x + 3y + 5z = 36, and 4x + 5y + kz = t has infinitely many real solutions. What is k + t?",
+      "explanation": "The first two independent equations define a line of solutions. For infinitely many points of this line to satisfy the third equation, its left side and constant must be the same linear combination of the first two. Matching the x- and y-coefficients uniquely gives twice the first equation plus the second, so k = 7 and t = 60. These values indeed leave the original line intact, giving k + t = 67.",
+      "options": [
+        "60",
+        "65",
+        "67",
+        "72"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q19": {
+      "id": "b2-alg-linear-exam-01-q19",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "Positive integers x and y satisfy x² − y² = 80. How many distinct values can x + y take?",
+      "explanation": "Let s = x + y and d = x − y. The equation gives sd = 80; s and d are positive integers of the same parity, and s > d because y > 0. The factor pairs with s > d are (80, 1), (40, 2), (20, 4), (16, 5), and (10, 8), written as (s, d). The same-parity condition retains (40, 2), (20, 4), and (10, 8), each giving positive integral x = (s + d)/2 and y = (s − d)/2. Hence there are three possible sums.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1
+    },
+    "b2-alg-linear-exam-01-q20": {
+      "id": "b2-alg-linear-exam-01-q20",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "How many ordered pairs of integers (x, y) satisfy 5x + 3y = 31 and |x| + |y| ≤ 12?",
+      "explanation": "All integer solutions are x = 2 + 3t and y = 7 − 5t for integer t. For t ≤ −1 the sum |x| + |y| is at least 13, and for t ≥ 3 it is at least 19. The three values t = 0, 1, 2 give (2, 7), (5, 2), (8, −3), all within the bound.",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": 2
+    },
+    "b2-alg-linear-exam-01-q21": {
+      "id": "b2-alg-linear-exam-01-q21",
+      "qtype": "sa",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "A basket contains exactly 20 fruits, each weighing either 8 units or 5 units. Both weights occur. How many different total weights divisible by 7 are possible?",
+      "explanation": "If x fruits weigh 8 units, the total is 8x + 5(20 − x) = 100 + 3x, with 1 ≤ x ≤ 19. Divisibility by 7 gives 3x ≡ 5 (mod 7), or x ≡ 4 (mod 7). Thus x = 4, 11 or 18. These give three distinct weights.",
+      "answerText": "3"
+    },
+    "b2-alg-linear-exam-01-q22": {
+      "id": "b2-alg-linear-exam-01-q22",
+      "qtype": "sa",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "For a real constant k the system (k − 3)x + 2y = 6 and 2x + (k − 3)y = 6 has a real solution satisfying x + y = 3. Find k.",
+      "explanation": "Adding the two equations yields (k − 1)(x + y) = 12. The stated sum therefore forces k − 1 = 4, giving k = 5. At k = 5 both equations reduce to 2x + 2y = 6, so solutions exist.",
+      "answerText": "5"
+    },
+    "b2-alg-linear-exam-01-q23": {
+      "id": "b2-alg-linear-exam-01-q23",
+      "qtype": "sa",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "A four-digit integer has the form abab, where a and b are digits and a is nonzero. How many such integers are divisible by 36?",
+      "explanation": "Divisibility by 36 requires divisibility by both 4 and 9. The digit sum is 2(a+b), so a+b is a multiple of 9; since 1 ≤ a+b ≤ 18, it is 9 or 18. When the sum is 18 the only possibility is (9,9), which fails divisibility by 4. For a+b=9, the last two digits equal 9a+9 and must be divisible by 4. Thus a ≡ 3 (mod 4), giving a=3 or 7. The two integers are 3636 and 7272.",
+      "answerText": "2"
+    },
+    "b2-alg-linear-exam-01-q24": {
+      "id": "b2-alg-linear-exam-01-q24",
+      "qtype": "sa",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "A function f is defined for every real number and satisfies f(x) + 2f(1 − x) = 3x + 9 for every real x. Find f(−1).",
+      "explanation": "At x=2 and x=−1 the relation gives f(2)+2f(−1)=15 and 2f(2)+f(−1)=6. Eliminating f(2) yields 3f(−1)=24, so f(−1)=8. These equations have a unique solution; the original relation is consistent, for example with f(x)=−3x+5.",
+      "answerText": "8"
+    },
+    "b2-alg-linear-exam-01-q25": {
+      "id": "b2-alg-linear-exam-01-q25",
+      "qtype": "sa",
+      "topic": "Algebra — Linear Equations & Systems",
+      "prompt": "A real-valued function f is defined for every real x and obeys f(3x + 2) = 2f(x) + x for every real x. Given f(2) = 4, find f(−1) + f(0).",
+      "explanation": "The transformation x ↦ 3x + 2 fixes x = −1. Substituting gives f(−1) = 2f(−1) − 1, so f(−1) = 1. Substituting x = 0 gives f(2) = 2f(0), so f(0) = 2. Their sum is 3. The conditions are consistent: f(x) = x + 2 is one function satisfying them.",
+      "answerText": "3"
+    }
+  }
+}

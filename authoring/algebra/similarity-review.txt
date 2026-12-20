@@ -1,0 +1,48 @@
+77 draft prompts compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
+alg-draft-mod-01: 0.696 local match sec-qa-m11-q07 — manual review required
+depth-ineq-01: 0.765 local match ind7-mcq-09 — manual review required
+func-adv-02: 0.698 local match sec-qa-m11-q08 — manual review required
+func-adv-03: 0.756 local match koz-qa-03 — manual review required
+ineq-cand-01: 0.768 local match sec-qa-m11-q07 — manual review required
+ineq-cand-02: 0.768 local match sec-qa-m11-q07 — manual review required
+ineq-cand-03: 0.741 local match ind1-mcq-05 — manual review required
+weave-logs-01: 0.683 local match sec-qa-m7-q15 — manual review required
+linear-advanced-01: 0.706 local match ind7-mcq-09 — manual review required
+linear-advanced-04: 0.689 local match ind7-mcq-09 — manual review required
+linear-advanced-05: 0.827 local match alg-lin-m3-q10 — manual review required
+linear-advanced-09: 0.706 local match sec-qa-m12-q07 — manual review required
+lin-draft-02: 0.850 local match alg-lin-m3-q07 — manual review required
+lin-draft-04: 0.713 local match alg-lin-m3-q02 — manual review required
+lin-draft-09: 0.719 local match ind7-mcq-09 — manual review required
+lin-draft-15: 0.708 local match ind9-mcq-21 — manual review required
+logs-cand-02: 0.823 local match sec-qa-m12-q02 — manual review required
+logs-cand-03: 0.825 local match sec-qa-m11-q07 — manual review required
+logs-cand-05: 0.864 local match sec-qa-m12-q02 — manual review required
+quad-cand-01: 0.722 local match ind26-sa-07 — manual review required
+seq-cand-03: 0.776 local match ind12-mcq-03 — manual review required
+func-cand-02 vs alg-draft-func-01: 0.778 — manual review required
+ineq-cand-01 vs alg-draft-mod-01: 0.780 — manual review required
+ineq-cand-02 vs alg-draft-mod-01: 0.780 — manual review required
+ineq-cand-02 vs ineq-cand-01: 1.000 — manual review required
+ineq-cand-03 vs alg-draft-mod-01: 0.759 — manual review required
+ineq-cand-03 vs ineq-cand-01: 0.978 — manual review required
+ineq-cand-03 vs ineq-cand-02: 0.978 — manual review required
+weave-seq-01 vs depth-seq-01: 0.798 — manual review required
+linear-advanced-04 vs linear-advanced-01: 0.755 — manual review required
+linear-advanced-06 vs func-adv-01: 0.833 — manual review required
+linear-advanced-09 vs depth-ineq-01: 0.720 — manual review required
+linear-advanced-09 vs linear-advanced-05: 0.705 — manual review required
+lin-draft-02 vs ineq-cand-03: 0.704 — manual review required
+lin-draft-08 vs lin-draft-02: 0.813 — manual review required
+lin-draft-09 vs depth-ineq-01: 0.706 — manual review required
+logs-cand-01 vs ineq-cand-01: 0.755 — manual review required
+logs-cand-01 vs ineq-cand-02: 0.755 — manual review required
+logs-cand-01 vs ineq-cand-03: 0.750 — manual review required
+logs-cand-03 vs ineq-cand-01: 0.774 — manual review required
+logs-cand-03 vs ineq-cand-02: 0.774 — manual review required
+logs-cand-03 vs ineq-cand-03: 0.712 — manual review required
+logs-cand-05 vs logs-cand-02: 0.831 — manual review required
+quad-cand-01 vs linear-advanced-10: 0.716 — manual review required
+quad-cand-03 vs ineq-cand-04: 0.854 — manual review required
+seq-cand-03 vs alg-draft-seq-01: 0.700 — manual review required
+seq-cand-03 vs depth-seq-02: 0.738 — manual review required

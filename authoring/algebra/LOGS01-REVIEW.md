@@ -1,0 +1,18 @@
+# Logs, Surds & Indices — Practice 01 review
+
+Provisional original practice, not an official paper: 20 MCQ and 5 SA. Source mapping: `logs01-provisional-map.json`. Proposed asset: `content/algebra/b2-alg-logs-exam-01.json`, SHA-256 `5257b273ec352c14560df338adc48bf3239e75374c8b0ab3b736066b1d1bb702`. The local builder balances correct-option positions and cannot publish.
+
+## Review and limitations
+
+- Candidate checks include exact finite enumeration, prime factorization arguments and numerical substitution (`check_logs_wave.py`, `check_logs_candidates.py`, `check_continuation.py`, `check_novelty_candidates.py` and `check_interwoven_candidates.py`). Domain restrictions and completeness arguments are in the explanations; finite scans are not substitutes for those arguments. The double-radical equation and logarithmic product equation require squaring/domain checks; the variable-base logarithmic inequality changes direction below base 1.
+- `cont-logs-01` and unselected `depth-logs-01` both split a variable-base logarithmic inequality around base 1; the selected question additionally has a disjoint argument domain, but the two are too close in core method to place together. `logs-wave-10` was excluded because its symmetric radical sum has a close relationship to the published Functions 01 range question; `logs-wave-08` and `logs-wave-05` were omitted as comparatively direct. `logs-wave-18` is not selected alongside `logs-wave-20` because both count powers under logarithmic integrality/rationality constraints. Rejected `logs-cand-05` remains excluded.
+- The perfect-square count `logs-wave-23` imposes a triangular exponent constraint, unlike the local fixed-divisor rectangular exponent counts. The two selected difference-of-powers items use different arguments: a cross-base Diophantine proof with an even-exponent case versus exact prime valuations in two coupled equations. There is nevertheless thematic clustering around integer exponents; additional independent editorial assessment of variety and difficulty would be valuable.
+- Digit-masked and word-based local screens are recorded in `logs-wave-similarity-review.txt` and `logs01-word-shortlist.txt`. Existing five Algebra assets were inspected for overlapping log, radical and exponent prompts. The 15 earlier live B2 responses were checked for related log/root/power prompts; the search is targeted, not an exhaustive semantic comparison. No screen proves novelty across all existing or external content.
+- Earlier Notion and Indore/CAT paper analyses informed calibration. A text-based rigor heuristic gives median 5 and 1/25 at >=10. That score is not a difficulty proof, but the set has not received independent examiner certification and some questions are relatively direct. Do not treat this report as a guarantee that every item meets the requested exam standard.
+- The exact provisional bytes passed `test_logs_ui.cjs`, a mocked 25-question, 100-point sitting. Shared practice/loader probes also passed. This is not a real signed-in production sitting.
+
+Publication is not implied by this file; record live publication and verification below if completed.
+
+## Publication and verification
+
+Published and registered as `b2-alg-logs-exam-01`, asset `site-assets/sha256-5257b273ec352c14560df338adc48bf3239e75374c8b0ab3b736066b1d1bb702.json`. Trusted publishing returned HTTP 200 for 19,288 bytes. The registered public proxy returned HTTP 200 with matching SHA-256 and 25 questions (20 MCQ, 5 SA). Anonymous REST catalog discovery returned HTTP 200 and exactly one matching entry. The exact bytes passed a mocked full sitting; a real signed-in production sitting remains untested.

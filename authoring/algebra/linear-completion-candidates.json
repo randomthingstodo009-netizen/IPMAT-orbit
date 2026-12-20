@@ -1,0 +1,41 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "linear-comp-01",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Let f(x) = max{2x + 1, 10 − x} and g(x) = max{x + 4, 7 − 2x}. What is the sum of all real solutions to f(x) = g(x)?",
+      "options": [
+        "0",
+        "3",
+        "6",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "The switch points are x = 3 for f and x = 1 for g. For x ≤ 1 the equation is 10 − x = 7 − 2x, giving x = −3. For 1 ≤ x ≤ 3 it is 10 − x = x + 4, giving x = 3. For x ≥ 3 it is 2x + 1 = x + 4, giving the same boundary point x = 3, not an additional solution. Thus the sum is −3 + 3 = 0."
+    },
+    {
+      "id": "linear-comp-02",
+      "topic": "Linear Equations & Systems",
+      "qtype": "sa",
+      "prompt": "A real-valued function f is defined for every real x and obeys f(3x + 2) = 2f(x) + x for every real x. Given f(2) = 4, find f(−1) + f(0).",
+      "answerText": "3",
+      "explanation": "The transformation x ↦ 3x + 2 fixes x = −1. Substituting gives f(−1) = 2f(−1) − 1, so f(−1) = 1. Substituting x = 0 gives f(2) = 2f(0), so f(0) = 2. Their sum is 3. The conditions are consistent: f(x) = x + 2 is one function satisfying them."
+    },
+    {
+      "id": "linear-comp-03",
+      "topic": "Linear Equations & Systems",
+      "qtype": "mcq",
+      "prompt": "Positive integers x and y satisfy x² − y² = 80. How many distinct values can x + y take?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Let s = x + y and d = x − y. The equation gives sd = 80; s and d are positive integers of the same parity, and s > d because y > 0. The factor pairs with s > d are (80, 1), (40, 2), (20, 4), (16, 5), and (10, 8), written as (s, d). The same-parity condition retains (40, 2), (20, 4), and (10, 8), each giving positive integral x = (s + d)/2 and y = (s − d)/2. Hence there are three possible sums."
+    }
+  ]
+}

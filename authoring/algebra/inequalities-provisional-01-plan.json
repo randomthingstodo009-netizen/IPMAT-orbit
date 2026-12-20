@@ -1,0 +1,32 @@
+{
+  "status": "provisional-do-not-publish",
+  "mcq": [
+    "ineq-wave-07",
+    "alg-draft-mod-01",
+    "ineq-wave-02",
+    "ineq-wave-09",
+    "depth-ineq-01",
+    "ineq-wave-13",
+    "ineq-wave-01",
+    "ineq-wave-16",
+    "ineq-wave-06",
+    "ineq-wave-15",
+    "ineq-wave-03",
+    "next-ineq-01",
+    "ineq-wave-08",
+    "ineq-wave-14",
+    "ineq-wave-05",
+    "ineq-wave-17",
+    "ineq-wave-12",
+    "ineq-wave-10",
+    "ineq-wave-18",
+    "ineq-wave-04"
+  ],
+  "sa": [
+    "ineq-cand-01",
+    "ineq-cand-03",
+    "depth-ineq-02",
+    "ineq-wave-19",
+    "ineq-cand-04"
+  ]
+}
