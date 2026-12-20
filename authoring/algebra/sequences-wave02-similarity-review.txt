@@ -1,7 +1,10 @@
-16 selected drafts (of 250) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
+27 selected drafts (of 261) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
 sequences-wave02-02: 0.692 local match nsx-fac-m1-q04 — manual review required
 sequences-wave02-06: 0.779 local match jip21-qa-11 — manual review required
 sequences-wave02-13: 0.717 local match mmx-fun-m1-q05 — manual review required
+sequences-wave02-19: 0.700 local match nsx-rem-m1-q17 — manual review required
+sequences-wave02-22: 0.706 local match sa-p8-q13 — manual review required
+sequences-wave02-25: 0.698 local match nsx-lcm-m1-q03 — manual review required
 sequences-wave02-06 vs cont-seq-11: 0.769 — manual review required
 sequences-wave02-07 vs depth-seq-01: 0.930 — manual review required
 sequences-wave02-07 vs further-seq-01: 0.846 — manual review required
@@ -10,3 +13,11 @@ sequences-wave02-08 vs cont-seq-07: 0.880 — manual review required
 sequences-wave02-09 vs cont-seq-08: 0.703 — manual review required
 sequences-wave02-10 vs cont-seq-17: 0.736 — manual review required
 sequences-wave02-13 vs sequences-wave02-12: 0.719 — manual review required
+sequences-wave02-20 vs sequences-wave02-01: 0.991 — manual review required
+sequences-wave02-22 vs cont-seq-06: 0.903 — manual review required
+sequences-wave02-22 vs cont-seq-23: 0.813 — manual review required
+sequences-wave02-23 vs sequences-wave02-12: 0.810 — manual review required
+sequences-wave02-23 vs sequences-wave02-13: 0.777 — manual review required
+sequences-wave02-25 vs linear-wave02-05: 0.757 — manual review required
+sequences-wave02-25 vs logs-wave-11: 0.838 — manual review required
+sequences-wave02-26 vs cont-seq-07: 0.702 — manual review required

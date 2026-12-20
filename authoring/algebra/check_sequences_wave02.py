@@ -33,3 +33,22 @@ assert [n for n in range(1,20) if sum((-2)**k for k in range(n))>1000][0]==13 an
 assert [n for n in range(1,20) if sum(3*k*(k+1) for k in range(1,n+1))==504]==[7] and ans('sequences-wave02-15')=='7'
 assert [n for n in range(1,25) if (n*(n+1)//2)//2+1==19]==[8] and ans('sequences-wave02-16')=='8'
 print('Sixteen Sequence 02 draft keys screened; qualitative review remains open.')
+assert sum(2**((n-1).bit_length()) for n in range(1,101))==7339 and ans('sequences-wave02-17')=='7339'
+r=F(1,2);h=64
+assert h*(1+2*r)==128 and h*(1+2*r+2*r*r)==160 and h*(1+2*r+2*r*r+2*r**3)==176 and ans('sequences-wave02-18')=='176 m'
+assert sum((7*n+4)%11 for n in range(1,101))==495 and ans('sequences-wave02-19')=='495'
+powers=[2**n for n in range(1,10) if 2**n>=7 and (2**n-7)%5==0]
+assert powers==[32,512] and ans('sequences-wave02-20')=='544'
+print('Twenty Sequence 02 draft keys screened; qualitative review remains open.')
+triples=[(a,b,42-a-b) for a in range(1,42) for b in range(1,42-a) if len({a,b,42-a-b})==3 and b*b==a*(42-a-b)]
+assert triples==[(2,8,32),(6,12,24),(24,12,6),(32,8,2)] and ans('sequences-wave02-21')=='4'
+a=F(0)
+for _ in range(5):a=(3*a+2)/(a+2)
+assert (a-2)/(a+1)==F(-1,512) and ans('sequences-wave02-22')=='−1/512'
+assert [n for n in range(1,100) if 3*n*(3*n+5)==6*n*(n+5)]==[5] and ans('sequences-wave02-23')=='50'
+assert [(a,b) for a in range(1,10) for b in range(1,10) if 10*a+b==9*(a+b)]==[(8,1)] and ans('sequences-wave02-24')=='81'
+assert sum(n*n%12==0 and n*n%75==0 for n in range(1,101))==3 and ans('sequences-wave02-25')=='3'
+print('Twenty-five Sequence 02 draft keys screened; qualitative review remains open.')
+assert (2-2*(2**.5))*(2+2*(2**.5)) < -3.999999 and ans('sequences-wave02-26')=='−4'
+assert F(1,2-F(1,3))==F(3,5) and (F(2,3)**2)*F(1,3)==F(4,27) and ans('sequences-wave02-27')=='4/27'
+print('Twenty-seven Sequence 02 draft keys screened; qualitative review remains open.')
