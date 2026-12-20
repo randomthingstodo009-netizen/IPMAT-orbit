@@ -259872,15 +259872,32 @@ window.ORBIT_B2_LEARNING = (function () {
       if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error('invalid');
       const body = el('div', 'site-resource-content');
       if (typeof data.body === 'string') body.append(el('p', '', data.body.slice(0, 50000)));
+      const figures = new Map();
+      if (Array.isArray(data.figures)) data.figures.slice(0, 12).forEach(f => {
+        if (!f || typeof f.id !== 'string' || !/^[a-z0-9-]{1,48}$/.test(f.id) || typeof f.src !== 'string' ||
+            !/^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(f.src) || f.src.length > 700000 ||
+            typeof f.alt !== 'string' || !f.alt.trim() || f.alt.length > 500 ||
+            (f.caption != null && (typeof f.caption !== 'string' || f.caption.length > 500))) return;
+        figures.set(f.id, f);
+      });
       if (Array.isArray(data.questions)) data.questions.slice(0, 100).forEach((q, i) => {
         if (!q || typeof q.question !== 'string') return;
         const item = el('div', 'site-resource-question');
-        item.append(el('strong', '', (i + 1) + '. ' + q.question.slice(0, 5000)));
+        item.append(el('strong', '', (i + 1) + '. ' + q.question.slice(0, 12000)));
         if (Array.isArray(q.options)) {
           const options = el('ol', 'site-resource-options'); options.type = 'A';
           q.options.slice(0, 8).forEach(option => { if (typeof option === 'string') options.append(el('li', '', option.slice(0, 2000))); });
           item.append(options);
         }
+        if (Array.isArray(q.figures)) q.figures.slice(0, 4).forEach(id => {
+          const f = figures.get(id);
+          if (!f) return;
+          const figure = el('figure', 'orbit-figure');
+          const img = el('img', 'orbit-b2-figure-image'); img.src = f.src; img.alt = f.alt;
+          figure.append(img);
+          if (typeof f.caption === 'string' && f.caption) figure.append(el('figcaption', 'orbit-figure-caption', f.caption));
+          item.append(figure);
+        });
         if (typeof q.explanation === 'string') {
           const details = el('details'); details.append(el('summary', '', 'Explanation'), el('p', '', q.explanation.slice(0, 10000))); item.append(details);
         }
