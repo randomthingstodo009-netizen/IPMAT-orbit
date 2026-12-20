@@ -1191,19 +1191,23 @@ const overlayButton = (re) => {
   await wait(30);
   click(buttonByText(body(), /^Previous Year Papers/));
   await wait(30);
-  const catUnavailableRows = [...body().querySelectorAll('#cat-source-papers-heading ~ .mx-menu .mx-source-unavailable')];
-  check('CAT gaps are disclosed as unavailable, not represented by external links or fake mocks',
-    catUnavailableRows.length === 8 &&
-      catUnavailableRows.some((row) => row.textContent.includes('CAT 2018 Slot 1') && row.textContent.includes('12-question QA TITA extract')) &&
-      catUnavailableRows.some((row) => row.textContent.includes('CAT 2018 Slot 2') && row.textContent.includes('11-question QA TITA extract')) &&
-      catUnavailableRows.some((row) => row.textContent.includes('CAT 2019 Slot 1') && row.textContent.includes('11-question QA TITA extract')) &&
-      catUnavailableRows.some((row) => row.textContent.includes('CAT 2019 Slot 2') && row.textContent.includes('11-question QA TITA extract')) &&
-      [1, 2, 3].every((slot) => catUnavailableRows.some((row) => row.textContent.includes(`CAT 2022 Slot ${slot}`) && row.textContent.includes('not yet transcribed'))) &&
-      catUnavailableRows.some((row) => row.textContent.includes('CAT 2026') && row.textContent.includes('No public complete paper')) &&
+  const catCoverageRows = [...body().querySelectorAll('#cat-source-papers-heading ~ .mx-menu .mx-source-status')];
+  check('CAT coverage inventory separates full-length records from partial and unverified papers',
+    catCoverageRows.length === 23 &&
+      catCoverageRows.some((row) => /CAT 2021 Slot 1 · Full-length record in Orbit/.test(row.textContent) && /64 scored, 2 unscored/.test(row.textContent)) &&
+      catCoverageRows.some((row) => /CAT 2023 Slot 1 · Full-length record in Orbit/.test(row.textContent) && /64 scored, 2 void\/unscored/.test(row.textContent)) &&
+      catCoverageRows.some((row) => /CAT 2024 Slot 1 · Full-length record in Orbit/.test(row.textContent) && /68 questions are in Orbit and scored/.test(row.textContent)) &&
+      [2, 3].every((slot) => catCoverageRows.some((row) => row.textContent.includes(`CAT 2021 Slot ${slot}`) && row.textContent.includes('Apti4all lists a 66-question slot'))) &&
+      [2, 3].every((slot) => catCoverageRows.some((row) => row.textContent.includes(`CAT 2023 Slot ${slot}`) && row.textContent.includes('imported into Orbit'))) &&
+      [2, 3].every((slot) => catCoverageRows.some((row) => row.textContent.includes(`CAT 2024 Slot ${slot}`) && row.textContent.includes('memory-based reconstruction'))) &&
+      [1, 2, 3].every((slot) => catCoverageRows.some((row) => row.textContent.includes(`CAT 2022 Slot ${slot}`) && row.textContent.includes('imported into Orbit'))) &&
+      [1, 2, 3].every((slot) => catCoverageRows.some((row) => row.textContent.includes(`CAT 2025 Slot ${slot} · Partial extract only`) && row.textContent.includes('all unscored') && row.textContent.includes('memory-based reconstruction'))) &&
+      [1, 2, 3].every((slot) => catCoverageRows.some((row) => row.textContent.includes(`CAT 2026 Slot ${slot}`) && row.textContent.includes('not been independently verified'))) &&
+      catCoverageRows.some((row) => row.textContent.includes('CAT 2018 Slot 1 · Partial extract only') && row.textContent.includes('12-question QA TITA extract')) &&
       !body().querySelector('#cat-source-papers-heading ~ .mx-menu a'),
-    `${catUnavailableRows.length} unavailable paper rows`);
-  check('CAT missing-paper notice rejects invented questions and keys',
-    /will not invent missing questions or answer keys/i.test(text(body())));
+    `${catCoverageRows.length} CAT coverage rows`);
+  check('CAT coverage notice rejects invented questions/keys and distinguishes secondary sources',
+    /CAT coverage status/i.test(text(body())) && /secondary-source transcription is not official IIM verification/i.test(text(body())) && /will not invent missing questions or answer keys/i.test(text(body())));
   click(buttonByText(body(), /Full Length Papers/));
   await wait(40);
   const catGroup = body().querySelector('#prev-group-cat');
@@ -1212,6 +1216,16 @@ const overlayButton = (re) => {
   check('all imported CAT PYQ cards are in that group',
     !!catCards && [...catCards.querySelectorAll('.mx-card h3')].length === catPyqs.length,
     catCards ? text(catCards) : 'cards missing');
+  const catCardNodes = catCards ? [...catCards.querySelectorAll('.mx-card')] : [];
+  check('CAT checked-in record years are visible without implying slot completeness',
+    [2020, 2021, 2023, 2024].every((year) => catCardNodes.some((card) =>
+      new RegExp(`CAT ${year}`).test(text(card)))) &&
+      !catCardNodes.some((card) => /CAT 2022/.test(text(card))),
+    catCardNodes.map((card) => text(card).slice(0, 100)).join(' | '));
+  check('2025 CAT extracts stay labelled partial and unscored',
+    [1, 2, 3].every((slot) => catCardNodes.some((card) =>
+      new RegExp(`CAT 2025 Slot ${slot}`).test(text(card)) && /partial|unscored/i.test(text(card)))),
+    catCardNodes.filter((card) => /CAT 2025/.test(text(card))).map((card) => text(card).slice(0, 120)).join(' | '));
   const cat2018PartialCard = catCards && [...catCards.querySelectorAll('.mx-card')]
     .find((card) => /CAT 2018 Slot 1 QA — TITA extract/.test(text(card)));
   check('CAT 2018 Slot 1 sourced extract appears as an explicitly partial interactive paper',
