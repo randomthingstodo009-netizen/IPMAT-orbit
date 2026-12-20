@@ -37,7 +37,6 @@ Run:  python3 tools/topic_mocks.py           # write
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 import re
 import subprocess
@@ -1220,28 +1219,24 @@ CAT_SELECTED_DI = [(2024, 1, 4), (2024, 15, 18)]
 
 
 def load_cat_records():
-    """Load CAT papers from the canonical builders without copying question data."""
-    builder_path = ROOT / "tools" / "build_cat_pyq.py"
-    spec = importlib.util.spec_from_file_location("orbit_build_cat_pyq", builder_path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    papers, bank = module.build()
+    """Load the checked-in CAT records exactly as the built app does.
 
-    # CAT 2018/2019 are supplied as explicit partial TITA exports in small JS
-    # modules. Evaluate those same modules with an empty mock-data host so the
-    # topic shelf cannot drift from the records the app actually loads.
+    The original text exports live outside Git, so CI cannot rebuild the CAT
+    bank from those private inputs. `cat-pyq-data.js` is the canonical generated
+    record set committed for the app; the 2018/2019 extracts register alongside
+    it through their small source modules.
+    """
     loader = (
         "global.window={ORBIT_MOCK_DATA:{sources:[],papers:[],bank:{}}};"
+        "require('./src/cat-pyq-data.js');"
         "require('./src/cat-pyq-partial-2018.js');"
         "require('./src/cat-pyq-partial-2019.js');"
         "process.stdout.write(JSON.stringify(window.ORBIT_MOCK_DATA));"
     )
     result = subprocess.run(["node", "-e", loader], cwd=ROOT, check=True,
                             capture_output=True, text=True)
-    partial = json.loads(result.stdout)
-    papers.extend(partial.get("papers", []))
-    bank.update(partial.get("bank", {}))
-    return papers, bank
+    data = json.loads(result.stdout)
+    return data.get("papers", []), data.get("bank", {})
 
 
 CAT_QA_TOPIC_OVERRIDES = {
