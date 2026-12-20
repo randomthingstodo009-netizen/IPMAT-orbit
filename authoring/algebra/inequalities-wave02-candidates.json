@@ -1,0 +1,409 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "inequalities-wave02-01",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real x and y satisfy x + 2y = 8. What is the minimum possible value of 1/x + 1/y?",
+      "options": [
+        "(3 + 2√2)/8",
+        "1/2",
+        "(3 + √2)/8",
+        "3/4"
+      ],
+      "answer": 0,
+      "explanation": "Cauchy–Schwarz gives (1/x + 1/y)(x + 2y) ≥ (1 + √2)². Equality holds when x = √2·y; this is compatible with x + 2y = 8. Thus the attained minimum is (3 + 2√2)/8."
+    },
+    {
+      "id": "inequalities-wave02-02",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "For 0 < x < 3, what is the maximum possible value of x(3 − x)²?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "The three positive numbers x, (3 − x)/2 and (3 − x)/2 have sum 3. AM–GM gives x((3 − x)/2)² ≤ 1, hence x(3 − x)² ≤ 4. Equality holds at x = 1."
+    },
+    {
+      "id": "inequalities-wave02-03",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "How many integers x satisfy x² − 6x + 5 ≤ |x − 3|?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "Set t = |x − 3|. Then t ≥ 0 and x² − 6x + 5 = t² − 4. The inequality t² − t − 4 ≤ 0 gives 0 ≤ t ≤ (1 + √17)/2, which lies strictly between 2 and 3. Thus x − 3 is one of −2, −1, 0, 1, 2, giving five integers."
+    },
+    {
+      "id": "inequalities-wave02-04",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "What is the complete real solution set of 1/2 < x/(x + 1) < 2?",
+      "options": [
+        "(−∞, −2) ∪ (1, ∞)",
+        "(−2, −1) ∪ (1, ∞)",
+        "(−∞, −1) ∪ (2, ∞)",
+        "(−∞, −2] ∪ [1, ∞)"
+      ],
+      "answer": 0,
+      "explanation": "The denominator requires x ≠ −1. The first strict inequality becomes (x − 1)/(x + 1) > 0, or x < −1 or x > 1. The second becomes (x + 2)/(x + 1) > 0, or x < −2 or x > −1. Intersecting gives (−∞, −2) ∪ (1, ∞)."
+    },
+    {
+      "id": "inequalities-wave02-05",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Nonnegative real numbers x and y satisfy x² + y² = 25 and x − y ≥ 1. What is the greatest possible value of x + y?",
+      "options": [
+        "6",
+        "7",
+        "5√2",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "The identity (x + y)² + (x − y)² = 50 and x − y ≥ 1 imply (x + y)² ≤ 49. Since x + y ≥ 0, it is at most 7. The pair (4, 3) meets both conditions and attains 7."
+    },
+    {
+      "id": "inequalities-wave02-06",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "How many integers x satisfy ||x − 2| − 3| ≤ 1?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "The inequality is equivalent to 2 ≤ |x − 2| ≤ 4. Hence x belongs to [−2, 0] ∪ [4, 6]. Each interval contains three integers, for a total of six."
+    },
+    {
+      "id": "inequalities-wave02-07",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real x and y satisfy xy = 1. What is the minimum value of x² + y² + 1/(x + y)?",
+      "options": [
+        "2",
+        "5/2",
+        "3",
+        "7/2"
+      ],
+      "answer": 1,
+      "explanation": "Put s = x + y ≥ 2 by AM–GM. The expression is s² − 2 + 1/s. Relative to its value 5/2 at s = 2, the difference is (s − 2)(s + 2 − 1/(2s)), which is nonnegative for s ≥ 2. Equality occurs at x = y = 1."
+    },
+    {
+      "id": "inequalities-wave02-08",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real x and y satisfy x + y = 10 and xy ≥ 16. What is the maximum value of x/y?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "With y = 10 − x, the product condition gives x(10 − x) ≥ 16, equivalent to 2 ≤ x ≤ 8. The ratio x/(10 − x) is strictly increasing in this interval. It is therefore at most 8/2 = 4, attained at (8, 2)."
+    },
+    {
+      "id": "inequalities-wave02-09",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "What is the complete real solution set of √(x + 1) ≥ x − 1?",
+      "options": [
+        "[−1, 3]",
+        "[−1, 3)",
+        "[0, 3]",
+        "(−1, 3]"
+      ],
+      "answer": 0,
+      "explanation": "The domain requires x ≥ −1. For −1 ≤ x ≤ 1 the right side is nonpositive, so every point works. For x > 1 both sides are nonnegative; squaring yields x + 1 ≥ (x − 1)², or x(x − 3) ≤ 0. In this case 1 < x ≤ 3. The union is [−1, 3]."
+    },
+    {
+      "id": "inequalities-wave02-10",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "What is the range over all real x of |x − 1| − |x − 4|?",
+      "options": [
+        "[−3, 3]",
+        "(−3, 3)",
+        "[−3, ∞)",
+        "(−∞, 3]"
+      ],
+      "answer": 0,
+      "explanation": "The reverse triangle inequality bounds the absolute value of the difference by 3. For x ≤ 1 the expression is −3; for x ≥ 4 it is 3; on [1, 4] it is 2x − 5 and takes every intermediate value. The range is [−3, 3]."
+    },
+    {
+      "id": "inequalities-wave02-11",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real numbers satisfy 0 < x < y < z and x + y + z = 12. Which statement about xy is correct?",
+      "options": [
+        "Its maximum is 16",
+        "Its supremum is 16 but it has no maximum",
+        "Its maximum is 18",
+        "It is unbounded"
+      ],
+      "answer": 1,
+      "explanation": "Since z > y, x + 2y < 12, and x < y. If y ≤ 4 then xy < y² ≤ 16. If y > 4 then xy < y(12 − 2y) < 16. Taking x = 4 − 2ε, y = 4 − ε, z = 4 + 3ε for small positive ε approaches xy = 16 while preserving all strict inequalities. Thus 16 is the unattained supremum."
+    },
+    {
+      "id": "inequalities-wave02-12",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "For x > 0, the inequalities x + 9/x ≤ 10 and x + 4/x ≥ 5 hold simultaneously. What is the total length of their solution set?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "Multiplication by positive x gives (x − 1)(x − 9) ≤ 0 and (x − 1)(x − 4) ≥ 0. Their intersection is {1} ∪ [4, 9]. The isolated point contributes no length, so the total length is 5."
+    },
+    {
+      "id": "inequalities-wave02-13",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "For real x satisfying |x − 1| ≤ 2 and |x + 2| ≤ 3, what is the maximum of x² − 2x?",
+      "options": [
+        "−1",
+        "0",
+        "3",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "The first interval is [−1, 3] and the second [−5, 1], so x ∈ [−1, 1]. The expression is (x − 1)² − 1, largest at x = −1 and equal to 3."
+    },
+    {
+      "id": "inequalities-wave02-14",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real x and y satisfy xy = 9. What is the maximum possible value of min{x, 2y}?",
+      "options": [
+        "3",
+        "3√2",
+        "6",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "For positive x and 2y, min{x, 2y} ≤ √(2xy) = 3√2. Equality is attainable when x = 2y, namely x = 3√2 and y = 3/√2."
+    },
+    {
+      "id": "inequalities-wave02-15",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real x, y and z have x + y + z = 6. What is the minimum of x²/(y + z) + y²/(z + x) + z²/(x + y)?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "By Cauchy–Schwarz in Engel form, the sum is at least (x + y + z)²/[2(x + y + z)] = 3. Equality occurs at x = y = z = 2, so 3 is attained."
+    },
+    {
+      "id": "inequalities-wave02-16",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "What is the total length of the real solution set of x² + 2x − 3 < 0 and 1/(x + 1) > 0?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "The first inequality factors as (x + 3)(x − 1) < 0, giving −3 < x < 1. The second requires x > −1. The intersection is (−1, 1), whose length is 2."
+    },
+    {
+      "id": "inequalities-wave02-17",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "What is the complete real solution set of 2/(x − 1) > 1/(x − 2)?",
+      "options": [
+        "(1, 2) ∪ (3, ∞)",
+        "(−∞, 1) ∪ (2, 3)",
+        "(1, 3)",
+        "(−∞, 1) ∪ (3, ∞)"
+      ],
+      "answer": 0,
+      "explanation": "After combining the fractions, (x − 3)/[(x − 1)(x − 2)] > 0, with x ≠ 1, 2. A sign chart at 1, 2 and 3 gives (1, 2) ∪ (3, ∞)."
+    },
+    {
+      "id": "inequalities-wave02-18",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "For how many integer values of k from 0 through 10 does x² − 4x + 5 ≤ k have exactly three integer solutions x?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Rewrite as (x − 2)² + 1 ≤ k. Exactly three integers x occur when 1 ≤ k − 1 < 4: these are x = 1, 2 and 3. The integer k values are 2, 3 and 4, so there are three."
+    },
+    {
+      "id": "inequalities-wave02-19",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real x and y satisfy x + y ≤ 4 and 2x + y ≤ 6. Which statement about x − 2y is correct?",
+      "options": [
+        "Its maximum is 3",
+        "Its supremum is 3 but it has no maximum",
+        "Its maximum is 4",
+        "It is unbounded above"
+      ],
+      "answer": 1,
+      "explanation": "From 2x + y ≤ 6, x − 2y ≤ 3 − (5/2)y < 3 because y > 0. For y = ε and x = (6 − ε)/2, both constraints hold for sufficiently small positive ε, and x − 2y approaches 3. Therefore 3 is the supremum, not an attained maximum."
+    },
+    {
+      "id": "inequalities-wave02-20",
+      "topic": "Inequalities & Modulus",
+      "qtype": "sa",
+      "prompt": "How many ordered pairs of positive integers (x, y) satisfy x + y ≤ 10 and x − y ≥ 2?",
+      "answerText": "16",
+      "explanation": "For a fixed positive integer y, x must satisfy y + 2 ≤ x ≤ 10 − y. This is possible only for y = 1, 2, 3, 4. The respective counts are 7, 5, 3 and 1, for a total of 16."
+    },
+    {
+      "id": "inequalities-wave02-21",
+      "topic": "Inequalities & Modulus",
+      "qtype": "sa",
+      "prompt": "How many positive integers n satisfy 1/n + 1/(n + 1) > 1/4?",
+      "answerText": "7",
+      "explanation": "Multiplying by the positive denominator 4n(n + 1) gives n² − 7n − 4 < 0. Its roots are (7 ± √65)/2, and the upper root lies strictly between 7 and 8. Therefore the positive integer solutions are n = 1, 2, …, 7, so there are seven."
+    },
+    {
+      "id": "inequalities-wave02-22",
+      "topic": "Inequalities & Modulus",
+      "qtype": "sa",
+      "prompt": "How many integers n satisfy √(n + 1) > n − 3?",
+      "answerText": "7",
+      "explanation": "The domain is n ≥ −1. For n ≤ 3 the right side is nonpositive, so n = −1, 0, 1, 2, 3 all work. For n > 3, squaring gives n + 1 > (n − 3)², equivalently n² − 7n + 8 < 0. Its roots are (7 ± √17)/2, so the only integers above 3 in that interval are 4 and 5. There are seven in total."
+    },
+    {
+      "id": "inequalities-wave02-23",
+      "topic": "Inequalities & Modulus",
+      "qtype": "sa",
+      "prompt": "How many integers k from −10 through 10 make (k − 1)x² + 2(k − 1)x + 3k − 7 ≥ 0 for every real x?",
+      "answerText": "8",
+      "explanation": "Complete the square: the expression equals (k − 1)(x + 1)² + 2k − 6. If k < 1 it tends to −∞ as |x| grows; for k = 1 it equals −4. If k > 1, its minimum is 2k − 6 at x = −1. The required condition is therefore k ≥ 3. The integers 3 through 10 give eight values."
+    },
+    {
+      "id": "inequalities-wave02-24",
+      "topic": "Inequalities & Modulus",
+      "qtype": "sa",
+      "prompt": "How many integers n satisfy 2ⁿ + 2⁻ⁿ ≤ 17/4?",
+      "answerText": "5",
+      "explanation": "Put t = 2ⁿ > 0. Multiplying by 4t gives 4t² − 17t + 4 ≤ 0, or (4t − 1)(t − 4) ≤ 0. Thus 1/4 ≤ 2ⁿ ≤ 4, which is equivalent to −2 ≤ n ≤ 2. There are five integers."
+    },
+    {
+      "id": "inequalities-wave02-25",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "How many integers n satisfy both n² − 5n + 4 ≥ 0 and n² − 5n − 14 < 0?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "The first inequality is (n − 1)(n − 4) ≥ 0, so n ≤ 1 or n ≥ 4. The second is (n − 7)(n + 2) < 0, so −2 < n < 7. Intersecting and taking integers gives −1, 0, 1, 4, 5 and 6: six values."
+    },
+    {
+      "id": "inequalities-wave02-26",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "How many ordered pairs of positive integers (a, b) satisfy |a − b| ≤ 3 and 20 ≤ ab ≤ 30?",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "If a ≤ 3, then b ≤ a + 3 ≤ 6, so ab ≤ 18. If a ≥ 8, then b ≥ a − 3 ≥ 5, so ab ≥ 40. Thus 4 ≤ a ≤ 7. For a = 4 the admissible b are 5, 6, 7; for a = 5 they are 4, 5, 6; for a = 6 they are 4, 5; and for a = 7 it is 4. There are 3 + 3 + 2 + 1 = 9 ordered pairs."
+    },
+    {
+      "id": "inequalities-wave02-27",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real x and y satisfy x + y = 10 and xy ≥ 16. What is the maximum possible value of (x + 2y)/(2x + y)?",
+      "options": [
+        "4/3",
+        "3/2",
+        "5/3",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "Putting y = 10 − x, the product condition is (x − 2)(x − 8) ≤ 0, so x ∈ [2, 8]. The ratio equals (20 − x)/(x + 10), which decreases on this interval: for x₁ < x₂ their difference has the sign of 30(x₂ − x₁). Its maximum occurs at x = 2, y = 8, and equals 18/12 = 3/2."
+    },
+    {
+      "id": "inequalities-wave02-28",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "For real x ≥ 2, what is the maximum value of min{x² − 4x + 5, −x² + 8x − 7}?",
+      "options": [
+        "7",
+        "8",
+        "5 + 2√3",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "Write A = (x − 2)² + 1 and B = 9 − (x − 4)². Their intersections satisfy x² − 6x + 6 = 0; the only intersection in x ≥ 2 is x₀ = 3 + √3. On [2, x₀], A is increasing, so min(A, B) ≤ A ≤ A(x₀). On [x₀, ∞), B is decreasing because x₀ > 4, so min(A, B) ≤ B ≤ B(x₀). At x₀ the two are equal to 5 + 2√3, which is therefore the attained maximum."
+    },
+    {
+      "id": "inequalities-wave02-29",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "Positive real x, y and z satisfy x + y + z = 6 and x ≥ 3. What is the maximum value of xyz?",
+      "options": [
+        "6",
+        "27/4",
+        "7",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "For fixed x, AM–GM gives yz ≤ ((6 − x)/2)². Put t = x − 3, so 0 ≤ t < 3. Then x(6 − x)² = (3 + t)(3 − t)² = 27 − 9t − t²(3 − t) ≤ 27. Equality occurs at t = 0, x = 3, y = z = 3/2. Hence the maximum of xyz is 27/4."
+    },
+    {
+      "id": "inequalities-wave02-30",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "For x in [0, 4], what is the total length of the solution set of |x² − 4x + 3| ≥ |x − 2|?",
+      "options": [
+        "1",
+        "2",
+        "√5",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Put t = |x − 2|, so 0 ≤ t ≤ 2. The condition becomes |t² − 1| ≥ t. For 0 ≤ t ≤ 1 it is t ≤ (√5 − 1)/2; for 1 ≤ t ≤ 2 it is t ≥ (√5 + 1)/2. Each positive t occurs at two symmetric x values. The total length is 2[(√5 − 1)/2 + 2 − (√5 + 1)/2] = 2."
+    },
+    {
+      "id": "inequalities-wave02-31",
+      "topic": "Inequalities & Modulus",
+      "qtype": "mcq",
+      "prompt": "What is the complete real solution set of x/(x − 1) ≥ |x|?",
+      "options": [
+        "{0} ∪ (1, 2]",
+        "(−∞, 0] ∪ (1, 2]",
+        "[0, 1) ∪ [2, ∞)",
+        "(1, 2]"
+      ],
+      "answer": 0,
+      "explanation": "The denominator requires x ≠ 1. For x < 0 the condition becomes x/(x − 1) + x ≥ 0, or x²/(x − 1) ≥ 0, which is impossible. For x ≥ 0 it becomes x(2 − x)/(x − 1) ≥ 0. A sign chart gives x = 0 or 1 < x ≤ 2. Thus the solution set is {0} ∪ (1, 2]."
+    }
+  ]
+}
