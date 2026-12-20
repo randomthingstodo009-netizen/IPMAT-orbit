@@ -316,3 +316,9 @@ The B2 assets were uploaded through the Supabase `site-publish` function and reg
 | CAT 2025 Slot 3 — Partial source extract | 53 | 1 | `site-assets/sha256-27b652de540db70ed3acece59feee23d7564e6c063c76cf60db30c757db945f5.json` |
 
 All three catalogued assets were fetched back through `site-content` and returned HTTP 200; their question counts and embedded exhibit counts match the archive summary, and validation confirmed every answer key is absent and the unscored disclosure is present. `src/site-resources.js` now renders the validated embedded PNG exhibits in the resource reader. This is an archival B2 publication only; Orbit's 2025 paper records remain partial and unscored, with no new keys and no claim of official IIM provenance.
+
+## CAT records in Topic Wise (2026-12-18)
+
+The CAT Topic Wise shelf now includes every CAT record that is actually present in Orbit for 2018–2025: **481 records** total. CAT 2018–19 remain partial QA-only extracts; CAT 2020, 2021 Slot 1, 2023 Slot 1 and 2024 Slot 1 contribute their checked-in full-length question records; all 160 CAT 2025 records are also reachable by topic but are clearly marked unscored and cannot affect a score. Available RC passages and DILR caselets remain grouped together, and each question retains its source paper/year badge. The CAT 2025 QAs that have no recoverable stem appear in a clearly named “Unclassified Source Gaps” topic rather than being assigned a fabricated topic. The shelf discloses secondary-source limitations and does not present partial extracts as complete papers.
+
+CAT 2022 and CAT 2026 records are not in the checked-in CAT bank, so they are not represented as questions. No missing question, answer key, passage, or figure was created to fill those gaps.

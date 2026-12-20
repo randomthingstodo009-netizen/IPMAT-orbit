@@ -114,12 +114,29 @@ const catSets = Object.values(shelves).flatMap(byExam => byExam.cat || []);
 check(catSets.length > 0, 'CAT topic sets are reachable in the topic shelves');
 const catRc = catSets.filter(set => set.subtopicGroup === 'Reading Comprehension');
 const catDi = catSets.filter(set => set.subtopicGroup === 'Data Interpretation');
-check(catRc.length === 2, 'CAT has exactly two full Reading Comprehension sets', String(catRc.length));
-check(catDi.length === 2, 'CAT has exactly two Data Interpretation sets', String(catDi.length));
+check(catRc.length >= 16, 'CAT topic shelf includes RC passages across available full papers', String(catRc.length));
+check(catDi.length >= 2, 'CAT Data Interpretation sets are present', String(catDi.length));
+const catShelfIds = catSets.flatMap(set => set.sections.flatMap(sec => sec.questionIds));
+const expectedCatIds = [...questionInst.entries()].filter(([, inst]) => inst === 'cat').map(([qid]) => qid);
+check(catShelfIds.length === new Set(catShelfIds).size
+  && expectedCatIds.length === catShelfIds.length
+  && expectedCatIds.every(qid => catShelfIds.includes(qid)),
+  'every CAT source record held (2018–2025) appears once in Topic Wise',
+  catShelfIds.length + ' on shelf vs ' + expectedCatIds.length + ' held');
+const cat2025Ids = expectedCatIds.filter(qid => /^cat-pyq-2025-/.test(qid));
+const cat2025InShelf = catShelfIds.filter(qid => /^cat-pyq-2025-/.test(qid));
+check(cat2025Ids.length === 160 && cat2025InShelf.length === cat2025Ids.length
+  && cat2025Ids.every(qid => DATA.bank[qid]?.void && !('answer' in DATA.bank[qid]) && !('answerText' in DATA.bank[qid])),
+  'all 160 CAT 2025 records are visible but remain unscored and keyless',
+  cat2025InShelf.length + ' of ' + cat2025Ids.length);
+check(catRc.some(set => set.sections.some(sec => sec.questionIds.some(qid => /^cat-pyq-2025-/.test(qid)))),
+  'available 2025 RC groups are topic-visible without being presented as full papers');
+check(catSets.every(set => Number(set.unscoredCount || 0) === set.sections
+  .flatMap(sec => sec.questionIds).filter(qid => DATA.bank[qid]?.void).length),
+  'CAT topic cards carry exact unscored counts');
 check(catSets.every(set => /secondary/.test(set.note || '')
-  && /not official IIM response sheets/i.test(set.note || '')
-  && /void\/unscored/i.test(set.note || '')),
-  'CAT cards disclose secondary provenance and unresolved-item limitations');
+  && /not official IIM response sheets/i.test(set.note || '')),
+  'CAT cards disclose secondary provenance and non-official status');
 // Exactly one home: the practice shelf must not carry a second copy.
 const dup = [];
 for (const entry of DATA.practice || []) {
@@ -207,7 +224,7 @@ for (const [secId, order] of Object.entries({
     }
     // And every topic on the shelf is in the order list, so a new topic cannot
     // sit outside it by accident.
-    const catOnlyTopics = ['Para Summary', 'Odd Sentence Out'];
+    const catOnlyTopics = ['Para Summary', 'Odd Sentence Out', 'Unclassified Source Gaps'];
     const unknown = seen.filter(t => !order.includes(t)
       && !(inst === 'cat' && catOnlyTopics.includes(t)));
     check(unknown.length === 0,
@@ -319,10 +336,9 @@ const undeclared = crossRepeats.filter(([, , qid]) => !declared.has(qid));
 check(undeclared.length === 0, 'every repeated question is declared as cross-listed',
   String(undeclared.length));
 
-// Every in-scope previous-year question from the IPMAT/JIPMAT banks must be
-// reachable from a shelf. CAT uses a deliberate selected-topic scope (exactly
-// two full RC and two DI sets); its accepted coverage is checked by the CAT
-// builder's deterministic verification rather than by this legacy all-question rule.
+// Every in-scope IPMAT/JIPMAT question and every CAT source record held in Orbit
+// must be reachable from a shelf. CAT's partial/unscored records are included as
+// records, not upgraded into complete or scored papers.
 //
 // An earlier version of this check re-implemented the topic matcher with a
 // regex, and it was wrong twice: the bare word "ratio" matched "mensuRATIOn"
@@ -406,7 +422,8 @@ for (const sets of Object.values(shelves)) {
           const t = String(q.topic || '').toLowerCase();
           const needsPassage = ['Reading Comprehension', 'Data Interpretation'].includes(set.subtopicGroup)
             || /conversation/.test(t);
-          if (needsPassage && !q.passage) {
+          const disclosed2025Gap = qid.startsWith('cat-pyq-2025-') && q.void;
+          if (needsPassage && !q.passage && !disclosed2025Gap) {
             noPassage.push(qid + ' (' + q.topic + ')');
           }
         }
@@ -724,6 +741,31 @@ if (catCards.length) {
     'a CAT topic question opens with its paper and year', catBadge && catBadge.textContent);
   check(!!document.querySelector('.mx-sa-input, .mx-option'),
     'the CAT topic question is answerable');
+}
+
+// The partial 2025 extracts are exposed as clearly unscored source reviews,
+// never as ordinary scored topic mocks.
+window.__orbitMocks.openCatalogue('previous');
+const topicAgain = [...body.querySelectorAll('.mx-menu-row')]
+  .find(r => /Topic Wise/.test(r.textContent));
+if (topicAgain) topicAgain.click();
+const varcSection = [...body.querySelectorAll('.mx-menu-row')]
+  .find(r => r.dataset.section === 'varc');
+if (varcSection) varcSection.click();
+const catVarc = [...body.querySelectorAll('.mx-menu-row')]
+  .find(r => r.dataset.institute === 'cat');
+if (catVarc) catVarc.click();
+const archiveCard = [...body.querySelectorAll('.mx-card')]
+  .find(c => /CAT 2025/.test(c.textContent) && /unscored source extract/i.test(c.textContent));
+check(!!archiveCard, 'CAT 2025 is visible on the topic shelf as an unscored source extract');
+if (archiveCard) {
+  check(/No score · source keys unavailable/.test(archiveCard.textContent)
+    && /Review unscored records/.test(archiveCard.textContent),
+    'the 2025 card does not advertise a scored mock', archiveCard.textContent.slice(0, 180));
+  archiveCard.querySelector('.solid-button')?.click();
+  check(/all explicitly unscored/i.test(body.textContent)
+    && /secondary-source extracts/i.test(body.textContent),
+    'the 2025 topic review explains its limits before opening');
 }
 
 check(pageErrors.length === 0, 'the page threw no errors', pageErrors[0]);

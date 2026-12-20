@@ -290,6 +290,8 @@ window.initOrbitMocks = function (deps) {
     if (!ids.length) return null;
     const qtype = (set.sections || []).some(sec => sec.qtype === 'sa') ? 'sa'
       : (set.sections || []).some(sec => sec.qtype === 'pj') ? 'pj' : 'mcq';
+    const unscoredCount = Math.max(0, Math.min(ids.length, Number(set.unscoredCount || 0)));
+    const allUnscored = ids.length > 0 && unscoredCount === ids.length;
     const dur = set.durationMin || Math.max(5, Math.round(ids.length * 1.5));
     // A set that declares more than one section has a real internal structure --
     // the DI sectionals are six typed answers followed by six options on a
@@ -321,7 +323,7 @@ window.initOrbitMocks = function (deps) {
       practiceId: set.id,
       subject: set.stream || 'QA',
       kind: 'practice',
-      exam: 'Topic practice',
+      exam: allUnscored ? 'Source archive · unscored' : 'Topic practice',
       title: set.title,
       // Topic mocks are previous-year questions, and a student is entitled to
       // know which paper each one came from WHILE solving it, not only from the
@@ -333,11 +335,16 @@ window.initOrbitMocks = function (deps) {
       durationMin: dur,
       questionCount: ids.length,
       sections,
-      notes: [
-        `${ids.length} questions · +4 per correct answer, −1 per wrong answer; short answers carry no penalty.`,
-        'Mark for review, clear a response, and jump to any question from the palette.',
-        'Your result opens the same analysis screen as a full mock.',
-      ],
+      notes: allUnscored
+        ? [`${ids.length} partial-source records, all explicitly unscored. Missing text and keys are not reconstructed.`,
+           'This source review has no score. CAT wording and figures are from secondary-source extracts, not official IIM response sheets.',
+           'Use the palette to browse the available records; the source remains incomplete.']
+        : [
+          `${ids.length} questions · +4 per correct answer, −1 per wrong answer; short answers carry no penalty.`,
+          unscoredCount ? `${unscoredCount} question record(s) are void and excluded from the score.` : '',
+          'Mark for review, clear a response, and jump to any question from the palette.',
+          'Your result opens the same analysis screen as a full mock.',
+        ].filter(Boolean),
       sourceIds: []
     };
   }
@@ -831,7 +838,12 @@ window.initOrbitMocks = function (deps) {
       'Para Summary': 'Comprehension',
       'Odd Sentence Out': 'Comprehension',
       'Vocabulary': 'Words',
+      'Synonyms & Antonyms': 'Words',
       'Idioms & Phrases': 'Words',
+      'Parts of Speech': 'Grammar',
+      'Active & Passive': 'Grammar',
+      'Direct & Indirect': 'Grammar',
+      'Grammatical Error': 'Grammar',
       'Sentence Correction': 'Grammar',
       'Grammar & Usage': 'Grammar',
       'Sentence Completion': 'Grammar',
@@ -959,11 +971,11 @@ window.initOrbitMocks = function (deps) {
     const sets = setsFor(section, institute);
     const totalQs = sets.reduce((n, x) => n + x.questionCount, 0);
     const catCoverageNote = institute === 'cat'
-      ? ' CAT topic coverage is incomplete: records in Orbit are CAT 2020 (74/76 scored), CAT 2021 Slot 1 (64/66), CAT 2023 Slot 1 (64/66), and CAT 2024 Slot 1 (68/68); the 2021/2023 voids remain unscored. Wording/figure fidelity is secondary-source checked, not official IIM verified. CAT 2018–19 are partial QA extracts; 2022 is not imported; 2025 is partial/unscored secondary-source content; 2026 is unverified/not imported. RC and DI topic shelves currently contain only two complete sets each.'
+      ? ' CAT topic shelf now includes every record held in Orbit: partial QA extracts for 2018–19; full-length question records for 2020, 2021 Slot 1, 2023 Slot 1 and 2024 Slot 1; plus 160 partial, secondary-source CAT 2025 records in explicitly unscored sets. Void items never count toward a score. These are not official IIM response sheets. CAT 2022 and CAT 2026 records are not in Orbit, and missing questions/keys are not invented. The 2025 extracts remain incomplete and unscored.'
       : '';
     setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
       (INSTITUTE_NAME[institute] || institute) + ' — ' + sectionLabel,
-      totalQs + ' real previous-year questions in ' + sets.length +
+      totalQs + ' question records in ' + sets.length +
       ' topic sets. The paper and year are printed on every question.' + catCoverageNote);
     body.replaceChildren();
     const backRow = h('div', 'mx-row');
@@ -996,22 +1008,34 @@ window.initOrbitMocks = function (deps) {
       }
       const card = h('article', 'mx-card');
       const top = h('div', 'mx-card-top');
-      top.append(h('span', 'mx-badge', INSTITUTE_NAME[institute] + ' · previous year'));
+      const allUnscored = Number(set.unscoredCount || 0) === set.questionCount;
+      top.append(h('span', 'mx-badge', allUnscored
+        ? INSTITUTE_NAME[institute] + ' · unscored source extract'
+        : INSTITUTE_NAME[institute] + ' · previous year'));
       const best = bestFor(paper.id);
       if (best) top.append(h('span', 'mx-best', 'Best ' + fmtScore(best.score) + '/' + fmtScore(best.maxScore)));
       card.append(top);
       card.append(h('h3', '', set.title));
       card.append(h('p', 'mx-difficulty', set.difficulty || 'Previous year · as asked'));
       const meta = h('div', 'mx-meta');
-      meta.append(h('span', '', set.questionCount + ' questions'));
-      meta.append(h('span', '', set.durationMin + ' min'));
+      meta.append(h('span', '', allUnscored
+        ? set.questionCount + ' unscored records'
+        : set.questionCount + ' questions'));
+      if (!allUnscored) meta.append(h('span', '', set.durationMin + ' min'));
       // Verbal and logical sets are all multiple choice on the real paper and
       // carry its penalty; the quantitative sets mix typed short answers, which
       // carry none. The set already knows which, so the card prints that rather
       // than assuming every topic mock is unpenalised.
-      meta.append(h('span', '', (set.negative || 0) > 0
-        ? '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative)
-        : '+' + fmtScore(set.correct || 4) + ' · no negative'));
+      if (allUnscored) {
+        meta.append(h('span', 'mx-meta-void', 'No score · source keys unavailable'));
+      } else {
+        const scoredCount = Math.max(0, set.questionCount - Number(set.unscoredCount || 0));
+        meta.append(h('span', '', (set.negative || 0) > 0
+          ? '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative)
+          : '+' + fmtScore(set.correct || 4) + ' · no negative'));
+        if (set.unscoredCount) meta.append(h('span', 'mx-meta-void',
+          scoredCount + ' scored · ' + set.unscoredCount + ' unscored'));
+      }
       card.append(meta);
       if (set.sources) card.append(h('p', 'mx-pc-sources', set.sources));
       const shared = Object.keys(set.crossTopic || {}).length;
@@ -1023,7 +1047,7 @@ window.initOrbitMocks = function (deps) {
       const actions = h('div', 'mx-row');
       const openSession = loadSession();
       const savedNow = openSession && openSession.paperId === paper.id && !openSession.finished;
-      actions.append(btn(savedNow ? 'Resume attempt' : 'Start paper', 'solid-button',
+      actions.append(btn(savedNow ? 'Resume attempt' : allUnscored ? 'Review unscored records' : 'Start paper', 'solid-button',
         () => savedNow ? resumeSession(openSession) : renderInstructions(paper)));
       const last = getAttempts().find(a => a.paperId === paper.id);
       if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
