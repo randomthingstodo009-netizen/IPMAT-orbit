@@ -11,3 +11,7 @@ Original practice, not an official paper: 20 MCQs and 5 short answers. Selected 
 - The exact provisional bytes passed `test_sequences02_ui.cjs`, a mocked catalog discovery and 25-question 100-point sitting. Shared B2 practice and loader probes also passed. An actual signed-in production sitting has not been performed; the separate Linear Challenge Q03 correction is still awaiting production deployment.
 
 Publication is not implied by this review; record live publication and verification separately if completed.
+
+## Publication and verification
+
+Published and registered as `b2-alg-sequences-exam-02`, asset `site-assets/sha256-466604f781d6762426274371ec8b7ded0a85f791d993d697d2b9ffc42940b4a3.json`. Trusted publishing returned HTTP 200 for 19,665 bytes. The registered public proxy returned HTTP 200 with the matching SHA-256 and 25 questions (20 MCQ, 5 SA). Anonymous REST discovery returned HTTP 200 and exactly one matching entry. Exact bytes passed a mocked full sitting; no real signed-in production sitting was performed.
