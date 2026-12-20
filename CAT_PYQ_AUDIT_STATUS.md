@@ -302,3 +302,17 @@ A concrete QA version conflict remains unresolved: 2IIM's mixture item describes
 ### Disposition
 
 This source pass improves the list of inspectable comparison leads but does not close the evidence gap. It does **not** provide a reconciled 68-question set, verified answer keys, or complete exhibit crosswalks for any 2025 slot. I made no question/key imports, did not modify CAT 2025 data or B2, and did not deploy. Preserve the current 52/55/53 partial, void/unscored Orbit records. To reconsider import, obtain a readable consistent paper version (preferably candidate response-sheet export) and reconcile all 68 stems, options, passages/exhibits, and keys against another source at item level; keep all secondary reconstructions identified as such.
+
+## CAT 2025 partial extracts archived in B2 (2026-12-18)
+
+At the user's direction, the three existing CAT 2025 partial extracts were added to the public, read-only B2 resource catalog as archival reading resources—not as full or scored interactive mocks. They contain the Orbit-held 52/55/53 question records respectively, preserve the available source figures (2/1/1), and disclose that they are secondary-source OCR extracts, incomplete, and unscored. No answer or answerText fields are present. Slot 1's mixture-question version conflict is explicitly noted in its resource body; missing questions, keys, or figures were not reconstructed.
+
+The B2 assets were uploaded through the Supabase `site-publish` function and registered as `kind=resource`:
+
+| Catalog title | Questions | Figures | Immutable asset |
+|---|---:|---:|---|
+| CAT 2025 Slot 1 — Partial source extract | 52 | 2 | `site-assets/sha256-17d5a936c0f19e88662d6bfc3478e45e9daa5274a6b6d6444eff1e4b66635880.json` |
+| CAT 2025 Slot 2 — Partial source extract | 55 | 1 | `site-assets/sha256-8dfd4351229c4bb6686c10fed8613a3d44e15022fa457de7e9385f8b20631ef9.json` |
+| CAT 2025 Slot 3 — Partial source extract | 53 | 1 | `site-assets/sha256-27b652de540db70ed3acece59feee23d7564e6c063c76cf60db30c757db945f5.json` |
+
+All three catalogued assets were fetched back through `site-content` and returned HTTP 200; their question counts and embedded exhibit counts match the archive summary, and validation confirmed every answer key is absent and the unscored disclosure is present. `src/site-resources.js` now renders the validated embedded PNG exhibits in the resource reader. This is an archival B2 publication only; Orbit's 2025 paper records remain partial and unscored, with no new keys and no claim of official IIM provenance.
