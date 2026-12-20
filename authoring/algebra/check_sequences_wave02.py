@@ -19,3 +19,17 @@ assert sum(n*((n+1)//3-n//3) for n in range(1,101))==1650 and ans('sequences-wav
 assert sum((-1)**k*k*(k+1) for k in range(1,41))==840 and ans('sequences-wave02-06')=='840'
 assert sum((n*n+3)%7==0 for n in range(1,101))==29 and ans('sequences-wave02-07')=='29'
 print('Seven Sequence 02 draft keys screened; novelty, quality and live-bank comparisons remain open.')
+from math import factorial
+assert ans('sequences-wave02-08')=='216' and F(1,3)+F(1,6)+F(1,12)==F(7,12)
+assert [n for n in range(1,100) if sum((k+1)//2 for k in range(1,n+1))==420]==[40] and ans('sequences-wave02-09')=='40'
+def prime(n):return n>=2 and all(n%d for d in range(2,int(n**.5)+1))
+ds=[d for d in range(1,11) if prime(11-d) and prime(11+d)]
+assert ds==[6,8] and int(ans('sequences-wave02-10'))==sum(ds)
+assert sum(sum(factorial(k) for k in range(1,n+1))%10==3 for n in range(1,101))==98 and ans('sequences-wave02-11')=='98'
+assert [n for n in range(1,101) if (n*(3*n+1)//2)%(n+2)==0]==[3,8] and ans('sequences-wave02-12')=='2'
+print('Twelve Sequence 02 draft keys screened; qualitative review remains open.')
+assert sum(sum(3+4*i for i in range(k)) for k in range(1,11))==825 and ans('sequences-wave02-13')=='825'
+assert [n for n in range(1,20) if sum((-2)**k for k in range(n))>1000][0]==13 and ans('sequences-wave02-14')=='13'
+assert [n for n in range(1,20) if sum(3*k*(k+1) for k in range(1,n+1))==504]==[7] and ans('sequences-wave02-15')=='7'
+assert [n for n in range(1,25) if (n*(n+1)//2)//2+1==19]==[8] and ans('sequences-wave02-16')=='8'
+print('Sixteen Sequence 02 draft keys screened; qualitative review remains open.')

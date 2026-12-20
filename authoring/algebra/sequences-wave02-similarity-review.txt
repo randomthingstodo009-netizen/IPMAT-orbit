@@ -1,7 +1,12 @@
-7 selected drafts (of 241) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
+16 selected drafts (of 250) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
 sequences-wave02-02: 0.692 local match nsx-fac-m1-q04 — manual review required
 sequences-wave02-06: 0.779 local match jip21-qa-11 — manual review required
+sequences-wave02-13: 0.717 local match mmx-fun-m1-q05 — manual review required
 sequences-wave02-06 vs cont-seq-11: 0.769 — manual review required
 sequences-wave02-07 vs depth-seq-01: 0.930 — manual review required
 sequences-wave02-07 vs further-seq-01: 0.846 — manual review required
 sequences-wave02-07 vs weave-seq-01: 0.749 — manual review required
+sequences-wave02-08 vs cont-seq-07: 0.880 — manual review required
+sequences-wave02-09 vs cont-seq-08: 0.703 — manual review required
+sequences-wave02-10 vs cont-seq-17: 0.736 — manual review required
+sequences-wave02-13 vs sequences-wave02-12: 0.719 — manual review required
