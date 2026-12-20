@@ -93,3 +93,7 @@ The unpublished candidate shelf now has 27 screened items. A provisional 20-MCQ/
 ## Logs 02 publication
 
 `LOGS02-REVIEW.md` records the selection, checks, material difficulty-calibration limitation, and verified B2 publication. Eleven of twelve Algebra sets are published; Functions 02 remains outstanding.
+
+## Functions 02 publication and final Algebra catalog check
+
+`FUNCTIONS02-REVIEW.md` records its selection, checks, material difficulty-calibration limitation, and verified B2 publication. An `anon` role catalog query found all twelve requested Algebra practice papers exactly once; each catalog row specifies 25 questions, comprising 20 MCQs and 5 short answers. The four newly published Practice 02 assets were individually fetched through the public proxy and their SHA-256 hashes matched the reviewed Git assets. The individual reviews record the limited novelty comparisons, low text-rigor proxy scores, mocked UI checks and absence of an independent examiner or actual signed-in production sitting. The Linear Challenge Q03 correction also remains unconfirmed in production.

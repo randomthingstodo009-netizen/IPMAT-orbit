@@ -11,3 +11,7 @@ Twenty MCQs and five short answers, original practice and not an official paper.
 - The exact asset passed `test_functions02_ui.cjs` with 25 supplied keys and a 100-point mocked sitting; shared B2 practice, loader, and Linear Challenge regressions also passed. Mocking does not establish independent answer correctness or actual signed-in production operation.
 
 Publication and live verification, if completed, are recorded separately below.
+
+## Publication and verification
+
+Published and registered as `b2-alg-functions-exam-02`, asset `site-assets/sha256-ce79e659f48c47ed628036ca3405d15d05985cfeed0f6a9100a5a65ea6931f39.json`. Trusted publishing returned HTTP 200 for 16,730 bytes; the public proxy returned HTTP 200 with the matching SHA-256 and 25 questions (20 MCQ, 5 SA). An `anon` role database query returned one matching catalog entry; this was not a separate anonymous REST/browser test. The exact asset passed a mocked full sitting, not a real signed-in production sitting.
