@@ -1,0 +1,57 @@
+23 selected drafts (of 368) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
+functions-wave02-01: 0.727 local match mmx-stat-m1-s04 — manual review required
+functions-wave02-10: 0.735 local match mmx-fun-m1-q19 — manual review required
+functions-wave02-17: 0.762 local match sec-qa-m11-q08 — manual review required
+functions-wave02-20: 0.816 local match sa-p1-q02 — manual review required
+functions-wave02-23: 0.758 local match mmx-fun-m1-q19 — manual review required
+functions-wave02-01 vs function-wave-07: 0.772 — manual review required
+functions-wave02-01 vs function-wave-17: 0.725 — manual review required
+functions-wave02-02 vs function-wave-09: 0.730 — manual review required
+functions-wave02-02 vs func-cand-04: 0.702 — manual review required
+functions-wave02-04 vs function-wave-11: 0.707 — manual review required
+functions-wave02-04 vs function-wave-16: 0.791 — manual review required
+functions-wave02-05 vs function-wave-09: 0.772 — manual review required
+functions-wave02-09 vs functions-wave02-04: 0.776 — manual review required
+functions-wave02-10 vs function-wave-07: 0.776 — manual review required
+functions-wave02-10 vs function-wave-17: 0.818 — manual review required
+functions-wave02-10 vs functions-wave02-01: 0.938 — manual review required
+functions-wave02-12 vs cont-seq-16: 0.719 — manual review required
+functions-wave02-13 vs function-wave-09: 0.795 — manual review required
+functions-wave02-13 vs func-cand-04: 0.747 — manual review required
+functions-wave02-13 vs functions-wave02-02: 0.889 — manual review required
+functions-wave02-13 vs functions-wave02-06: 0.774 — manual review required
+functions-wave02-14 vs functions-wave02-04: 0.892 — manual review required
+functions-wave02-14 vs functions-wave02-09: 0.836 — manual review required
+functions-wave02-15 vs function-wave-10: 0.819 — manual review required
+functions-wave02-15 vs function-wave-17: 0.758 — manual review required
+functions-wave02-15 vs functions-wave02-01: 0.818 — manual review required
+functions-wave02-15 vs functions-wave02-10: 0.706 — manual review required
+functions-wave02-16 vs function-wave-08: 0.706 — manual review required
+functions-wave02-16 vs function-wave-09: 0.800 — manual review required
+functions-wave02-16 vs functions-wave02-05: 0.797 — manual review required
+functions-wave02-17 vs func-adv-02: 0.736 — manual review required
+functions-wave02-17 vs functions-wave02-12: 0.765 — manual review required
+functions-wave02-19 vs functions-wave02-07: 0.731 — manual review required
+functions-wave02-20 vs cont-seq-21: 0.719 — manual review required
+functions-wave02-23 vs function-wave-07: 0.750 — manual review required
+functions-wave02-23 vs function-wave-17: 0.814 — manual review required
+functions-wave02-23 vs functions-wave02-01: 0.911 — manual review required
+functions-wave02-23 vs functions-wave02-10: 0.974 — manual review required
+functions-wave02-23 vs functions-wave02-15: 0.723 — manual review required
+inequalities-wave02-10 vs functions-wave02-10: 0.723 — manual review required
+inequalities-wave02-10 vs functions-wave02-15: 0.733 — manual review required
+inequalities-wave02-10 vs functions-wave02-23: 0.741 — manual review required
+lin-draft-14 vs functions-wave02-18: 1.000 — manual review required
+linear-comp-01 vs functions-wave02-02: 0.824 — manual review required
+linear-comp-01 vs functions-wave02-06: 0.715 — manual review required
+linear-comp-01 vs functions-wave02-13: 0.757 — manual review required
+linear-wave02-01 vs functions-wave02-08: 0.731 — manual review required
+logs-wave-09 vs functions-wave02-01: 0.714 — manual review required
+quadratics-wave02-02 vs functions-wave02-20: 0.727 — manual review required
+quadratics-wave02-06 vs functions-wave02-02: 0.715 — manual review required
+quadratics-wave02-06 vs functions-wave02-06: 0.704 — manual review required
+quadratics-wave02-06 vs functions-wave02-13: 0.763 — manual review required
+quadratics-wave02-07 vs functions-wave02-02: 0.711 — manual review required
+quadratics-wave02-07 vs functions-wave02-13: 0.771 — manual review required
+quadratics-wave02-20 vs functions-wave02-15: 0.717 — manual review required
+quadratics-wave02-24 vs functions-wave02-20: 0.750 — manual review required
