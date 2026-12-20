@@ -199,7 +199,447 @@ CAT2023_VISA_PROOF = (
     "at 2:05 pm. "
 )
 
+CAT2024_ELECTION_CASE = (
+    "CAT 2024 Slot 1 DILR — shared election caselet reconstructed in normalized form from the supplied CAT PYQ text export; "
+    "the source text was present but detached by the parser. Secondary Apti4all cross-check; not official IIM verification.\n\n"
+    "Two students, Amiya and Ramya, are the only candidates for class representative. Students vote "
+    "based on the intensity and type of campaigns. A staid campaign has level 1; a vigorous campaign "
+    "has level 2. Campaigns either focus on issues or attack the other candidate.\n\n"
+    "If both campaigns focus on issues, turnout is 20 times the sum of their campaign levels, as a "
+    "percentage. For example, two vigorous campaigns produce 20×(2+2)=80% turnout. Among voters, "
+    "vote shares are proportional to the campaign levels: if Amiya is staid and Ramya vigorous, their "
+    "shares are 1/3 and 2/3.\n\n"
+    "If Amiya attacks while Ramya focuses on issues, 10% of the students who would otherwise vote for "
+    "Amiya switch to Ramya and another 10% of Amiya's would-be voters abstain. If Ramya attacks while "
+    "Amiya focuses on issues, 20% of Ramya's would-be voters switch to Amiya and another 5% abstain. "
+    "If both attack, 10% of the students who would otherwise vote for each candidate if both campaigns focused on issues do not vote at all."
+)
+
+CAT2024_QUIET_CASE = (
+    "CAT 2024 Slot 1 DILR — shared QUIET tournament caselet reconstructed in normalized form from the supplied CAT PYQ text export; "
+    "the source text was present but detached by the parser. Secondary Apti4all cross-check; not official IIM verification.\n\n"
+    "The game of QUIET is played between two teams. Six teams, numbered 1–6, play in a tournament and "
+    "are divided equally into two groups. Each team plays every other team in its group once and each "
+    "team in the other group exactly twice. The tournament has several rounds, each consisting of a few "
+    "games; every team plays exactly one game in each round.\n\n"
+    "Additional schedule facts: (1) Each team plays a team from the other group in Round 8. (2) The "
+    "match-ups in Rounds 4 and 7 are identical, and those in Rounds 5 and 8 are identical. (3) Team 4 "
+    "plays Team 6 in both Rounds 1 and 2. (4) Team 1 plays Team 5 only once, in Round 2. (5) Team 3 "
+    "plays Team 4 in Round 3; Team 1 plays Team 6 in Round 6. (6) In Round 8, Team 3 plays Team 6 "
+    "and Team 2 plays Team 5."
+)
+
+# Explicit question ranges for source passages/caselets. Text extraction can
+# attach an exhibit appendix only to the first question or drop later items'
+# shared passage, so propagate the first complete passage throughout the set.
+SHARED_PASSAGE_RANGES = {
+    (2020, "varc"): [(1, 5, 1), (6, 9, 6), (10, 13, 10), (14, 18, 14)],
+    (2020, "dilr"): [(1, 4, 1), (5, 10, 5), (11, 16, 11), (17, 20, 17), (21, 24, 21)],
+    (2021, "varc"): [(1, 4, 1), (5, 8, 5), (9, 12, 9), (13, 16, 13)],
+    (2021, "dilr"): [(1, 4, 1), (5, 10, 5), (11, 14, 11), (15, 20, 15)],
+    (2023, "varc"): [(1, 4, 1), (5, 8, 5), (9, 12, 9), (13, 16, 13)],
+    (2023, "dilr"): [(1, 5, 1), (6, 10, 6), (11, 15, 11), (16, 20, 16)],
+    (2024, "varc"): [(1, 4, 1), (6, 9, 6), (14, 17, 14), (18, 21, 18)],
+    (2024, "dilr"): [(1, 4, 1), (5, 9, 5), (10, 14, 10), (15, 18, 15), (19, 22, 19)],
+}
+
 EXPLANATION_OVERRIDES = {
+    "cat-pyq-2020-qa-01": {
+        "prompt_contains": "product of their digits is more than 2 but less than 7",
+        "expected_answer_text": "21",
+        "explanation": (
+            "The digit product must be 3, 4, 5, or 6. The unordered digit multisets are "
+            "(1,1,3), (1,1,4), (1,2,2), (1,1,5), (1,1,6), and (1,2,3), giving "
+            "3+3+3+3+3+6=21 permutations. All digits are nonzero, so each permutation is a three-digit number."
+        ),
+    },
+    "cat-pyq-2020-qa-02": {
+        "prompt_contains": "f(5 + x) = f(5 - x)",
+        "expected_answer": 3,
+        "explanation": (
+            "The identity makes f symmetric about x=5: whenever r is a root, 10−r is also a root. "
+            "The four distinct roots therefore form two reflected pairs, each summing to 10. Their total is 20 (choice D)."
+        ),
+    },
+    "cat-pyq-2020-qa-03": {
+        "prompt_contains": "Veeru invested Rs 10000 at 5% simple annual interest",
+        "expected_answer_text": "12",
+        "explanation": (
+            "After t years, Veeru has 10000+500t. For t≥2, Joy has 8000[1+0.10(t−2)]. "
+            "Equating gives 10000+500t=6400+800t, so t=12 years. At that point both balances are Rs.16,000."
+        ),
+    },
+    "cat-pyq-2020-qa-04": {
+        "prompt_contains": "train travelled at one-thirds of its usual speed",
+        "expected_answer": 1,
+        "explanation": (
+            "If the scheduled one-way time at usual speed is T, travelling at one-third speed takes 3T. "
+            "The 30-minute delay means 2T=30, so T=15 minutes. On the return, 5 minutes of usual speed "
+            "covers one-third of the route; after the 4-minute stop, the remaining two-thirds must be covered "
+            "in 6 minutes. That requires 5/3 of usual speed, a 66.7% increase, nearest 67% (choice B)."
+        ),
+    },
+    "cat-pyq-2020-qa-05": {
+        "prompt_contains": "log₄ 5 = (log₄ y)(log₆ √5)",
+        "expected_answer_text": "36",
+        "explanation": (
+            "Since log₆√5=(1/2)log₆5, the equation gives log₄y=2(log₄5)/(log₆5). "
+            "The ratio (log₄5)/(log₆5)=log₄6, so log₄y=2log₄6=log₄36 and y=36."
+        ),
+    },
+    "cat-pyq-2020-qa-07": {
+        "prompt_contains": "After meeting each other, they take 45 minutes and 20 minutes",
+        "expected_answer": 0,
+        "explanation": (
+            "Let the speeds be u=60 and v, and let the distances they travelled before meeting be d₁,d₂. "
+            "Equal departure times give d₁/d₂=u/v. Their post-meeting times are d₂/u=45 and d₁/v=20 minutes, "
+            "so 45/20=(v/u)². Thus v/u=3/2 and v=90 km/h (choice A)."
+        ),
+    },
+    "cat-pyq-2020-qa-08": {
+        "prompt_contains": "sum of A and the mean of B and C is 5",
+        "expected_answer": 0,
+        "explanation": (
+            "The two conditions become 2A+B+C=10 and A+2B+C=14. Subtracting gives B−A=4. "
+            "Substitute B=A+4 into the first equation: 3A+C=6. Since A and C are positive integers, "
+            "A=1, C=3, and B=5. Therefore A+B=6 (choice A)."
+        ),
+    },
+    "cat-pyq-2020-qa-12": {
+        "prompt_contains": "spent Rs 50000 to purchase a desktop computer",
+        "expected_answer_text": "20000",
+        "explanation": (
+            "The overall profit is 2% of Rs.50,000, or Rs.1,000. If the desktop cost x, the laptop cost "
+            "50,000−x, and net profit is 0.20x−0.10(50,000−x). Setting this equal to 1,000 gives "
+            "0.30x=6,000, so the desktop cost Rs.20,000."
+        ),
+    },
+    "cat-pyq-2020-qa-13": {
+        "prompt_contains": "Among 100 students",
+        "expected_answer": 3,
+        "explanation": (
+            "There are 12 months, so by the pigeonhole principle some month must have at least "
+            "ceil(100/12)=9 birthdays. This bound is attainable by putting 9 birthdays in four months "
+            "and 8 in each of the other eight months (36+64=100). The minimum possible maximum is 9 (choice D)."
+        ),
+    },
+    "cat-pyq-2020-qa-14": {
+        "prompt_contains": "train came from behind them and crossed them in 90 and 100 seconds",
+        "expected_answer": 1,
+        "explanation": (
+            "Let the train length be L metres. Its relative speeds against the 2 km/h and 4 km/h walkers "
+            "are L/90 and L/100 m/s; their difference is 2 km/h=5/9 m/s. Hence L(1/90−1/100)=5/9, "
+            "so L=500 m. The train speed is 500/90+2 km/h=22 km/h=55/9 m/s, and crossing a post takes "
+            "500÷(55/9)=81.82 seconds, nearest 82 (choice B)."
+        ),
+    },
+    "cat-pyq-2020-qa-16": {
+        "prompt_contains": "area of the region satisfying the inequalities",
+        "expected_answer_text": "3",
+        "explanation": (
+            "The inequality |x|−y≤1 is y≥|x|−1. For each 0≤y≤1, this gives "
+            "−(y+1)≤x≤y+1, a horizontal width 2(y+1). The area is ∫₀¹2(y+1)dy=3 square units."
+        ),
+    },
+    "cat-pyq-2020-qa-17": {
+        "prompt_contains": "cone of height 27 cm is cut into 2 pieces",
+        "expected_answer": 2,
+        "explanation": (
+            "The cutting plane is 18 cm above the base, so the smaller top cone has height 9 cm. "
+            "By similarity its volume is (9/27)³=1/27 of the original; the frustum is 26/27. "
+            "Their difference is 25/27 of the original volume, so (25/27)V=225 and V=243 cc (choice C)."
+        ),
+    },
+    "cat-pyq-2020-qa-18": {
+        "prompt_contains": "circle is inscribed in a rhombus with diagonals 12 cm and 16 cm",
+        "expected_answer": 1,
+        "explanation": (
+            "The rhombus area is (12×16)/2=96. Its side is √(6²+8²)=10, so its semiperimeter is 20. "
+            "For an incircle, area=r×semiperimeter, giving r=96/20=24/5. The area ratio is "
+            "π(24/5)²/96=6π/25 (choice B)."
+        ),
+    },
+    "cat-pyq-2020-qa-19": {
+        "prompt_contains": "Leaving home at the same time, Amal reaches office at 10:15 am",
+        "expected_answer": 0,
+        "explanation": (
+            "The 8 km/h journey takes 35 minutes longer than the 15 km/h journey: "
+            "d/8−d/15=35/60=7/12 hours, so d=10 km. From 9:10 to 10:00 is 5/6 hour; "
+            "the required speed is 10÷(5/6)=12 km/h (choice A)."
+        ),
+    },
+    "cat-pyq-2020-qa-20": {
+        "prompt_contains": "ab = 432, bc = 96 and c < 9",
+        "expected_answer": 2,
+        "explanation": (
+            "Since a=432/b and c=96/b are integers, b divides gcd(432,96)=48. The condition c<9 "
+            "requires b>96/9; the possible divisors are 12, 16, 24, and 48. They give (a,b,c) "
+            "respectively (36,12,8), (27,16,6), (18,24,4), and (9,48,2), with sums 56, 49, 46, and 59. "
+            "The minimum is 46 (choice C)."
+        ),
+    },
+    "cat-pyq-2020-qa-23": {
+        "prompt_contains": "28% of the members are young",
+        "expected_answer": 2,
+        "explanation": (
+            "Out of 100 members, 65 are literate; 25% of them, or 16.25, are young. Since 28 are young "
+            "in total, 11.75 young members are illiterate. There are 35 illiterates, so old illiterates are "
+            "35−11.75=23.25. Their share is 23.25/35×100≈66.43%, nearest 66% (choice C)."
+        ),
+    },
+    "cat-pyq-2020-qa-24": {
+        "prompt_contains": "alloy is prepared by mixing metals A, B, C in the proportion 3 : 4 : 7",
+        "expected_answer": 0,
+        "explanation": (
+            "For equal reference volumes, the mass contributions are 3×5, 4×2, and 7×6, i.e. "
+            "15:8:42. Metal C is 42/65 of the total mass, so in 130 kg it weighs "
+            "130×42/65=84 kg (choice A)."
+        ),
+    },
+    "cat-pyq-2020-qa-25": {
+        "prompt_contains": "gives half of his total stock of toffees and one extra",
+        "expected_answer_text": "62",
+        "explanation": (
+            "If S toffees remain before a child, the child receives S/2+1 and the remainder is S/2−1. "
+            "Working backwards from zero after the fifth child gives 2, 6, 14, 30, then 62 before the first. "
+            "Thus the initial stock was 62 toffees."
+        ),
+    },
+    "cat-pyq-2020-qa-26": {
+        "prompt_contains": "one-fourths of this diluted solution is taken out",
+        "expected_answer_text": "8",
+        "explanation": (
+            "Initially there are 16 L dye and 24 L water. To reach dye:water=2:5 with 16 L dye, "
+            "water must be 40 L, so 16 L is added and the diluted volume is 56 L. Removing one-quarter "
+            "removes 4 L dye and 10 L water, leaving 12 L dye and 30 L water. To restore 2:3, dye must "
+            "become 20 L, so add 8 L."
+        ),
+    },
+    "cat-pyq-2020-varc-01": {
+        "prompt_contains": "similarity between American individualist anarchists and free-market liberals",
+        "expected_answer": 1,
+        "explanation": (
+            "The last paragraph says both traditions value individual autonomy, but the American individualist "
+            "anarchists also stress mutualism and distrust American capitalism. Choice B captures the shared "
+            "priority and the distinction; the other options misstate one or both sides."
+        ),
+    },
+    "cat-pyq-2020-varc-02": {
+        "prompt_contains": "The author makes all of the following arguments in the passage, EXCEPT",
+        "expected_answer": 1,
+        "explanation": (
+            "The passage discusses anarchism's opposition to state authority, the French Revolution's aftermath, "
+            "and individualist traditions, but it never claims that a popular image of anarchism as lawless "
+            "violence arose from mistrust of collectivism. That unsupported statement is the EXCEPT choice (B)."
+        ),
+    },
+    "cat-pyq-2020-varc-03": {
+        "prompt_contains": "one idea that is common to all forms of anarchism",
+        "expected_answer": 3,
+        "explanation": (
+            "The passage identifies opposition to centralized authority as the shared principle: anarchist "
+            "communism rejects central authority, while the state itself is described as the enemy of anarchists. "
+            "Choice D states this common idea."
+        ),
+    },
+    "cat-pyq-2020-varc-04": {
+        "prompt_contains": "likeliest explanation of that betrayal",
+        "expected_answer": 0,
+        "explanation": (
+            "Workers and peasants made the revolution against exploitation, but the new politicians restored "
+            "centralized state power and used force to protect privilege. The option saying they rose on workers' "
+            "anger and then oppressed those workers best explains the betrayal (A)."
+        ),
+    },
+    "cat-pyq-2020-varc-05": {
+        "prompt_contains": "set that is conceptually closest to the concerns of the passage",
+        "expected_answer": 3,
+        "explanation": (
+            "The passage centres on anarchism's opposition to the state and its arguments about individual "
+            "autonomy and freedom. Of the sets, only D captures those linked concerns without replacing them "
+            "with a tangential idea such as strikes or betrayal."
+        ),
+    },
+    "cat-pyq-2020-varc-06": {
+        "prompt_contains": "conditions, if true, could have ensured that male northern elephant seal dialects did not disappear",
+        "expected_answer": 3,
+        "explanation": (
+            "The dialects faded as immigrants from the founder colony pulled each site's average call tempo back "
+            "toward the founder-colony mean. If immigrant males instead adapted their individual call tempo to "
+            "the host colony's resident mean, that influx would not erase the local dialect (choice D)."
+        ),
+    },
+    "cat-pyq-2020-varc-07": {
+        "prompt_contains": "All of the following can be inferred from Le Boeuf’s study",
+        "expected_answer": 1,
+        "explanation": (
+            "The study says immigrants caused local averages to move back toward the founder colony's pulse rate, "
+            "not beyond it. The claim that Año Nuevo would soon exceed Isla Guadalupe is therefore not supported "
+            "and is the EXCEPT answer (B). The passage separately says individual signatures stayed stable."
+        ),
+    },
+    "cat-pyq-2020-varc-08": {
+        "prompt_contains": "best sums up the overall history of transformation of male northern elephant seal calls",
+        "expected_answer": 3,
+        "explanation": (
+            "Earlier colonies differed geographically in pulse tempo, while individual calls were relatively "
+            "simple. Modern calls are more complex and males show greater individual diversity, as geographic "
+            "dialects have faded. Choice D gives this before-and-after contrast."
+        ),
+    },
+    "cat-pyq-2020-varc-09": {
+        "prompt_contains": "pulse rate of male northern elephant seals in the southern rookeries was faster",
+        "expected_answer": 1,
+        "explanation": (
+            "Le Boeuf and Petrinovich proposed that early settlers could establish a local tempo by chance. "
+            "At faster-rate sites, seals with faster calls may simply have arrived first; this is the inference "
+            "in choice B, not a claim that later migration or call complexity caused the original difference."
+        ),
+    },
+    "cat-pyq-2020-varc-10": {
+        "prompt_contains": "inferred with regard to the use of currency during the Tang era",
+        "expected_answer": 0,
+        "explanation": (
+            "The passage describes several media used for different purposes: coins for smaller transactions, "
+            "textiles for large payments, and grain in taxes and salary accounting. The author explicitly says "
+            "today's system has similarities, so the inference in choice A is supported."
+        ),
+    },
+    "cat-pyq-2020-varc-11": {
+        "prompt_contains": "modern currency system shares all the following features with that of the Tang",
+        "expected_answer": 3,
+        "explanation": (
+            "Both systems use multiple media and match them to different kinds of transactions. The passage "
+            "contrasts the Tang arrangement with the modern shift toward electronic banking and online payment; "
+            "ongoing transformation is the feature not shared (choice D)."
+        ),
+    },
+    "cat-pyq-2020-varc-12": {
+        "prompt_contains": "author uses the words “steady” and “stable”",
+        "expected_answer": 3,
+        "explanation": (
+            "The passage links 'steady' to the standard dimensions of a silk bolt and 'stable' to textile value; "
+            "it also describes widespread production and fewer supply problems. It discusses transport weight, "
+            "not reliability of transportation, making that the EXCEPT choice (D)."
+        ),
+    },
+    "cat-pyq-2020-varc-14": {
+        "prompt_contains": "best captures the main concern of the passage",
+        "expected_answer": 3,
+        "explanation": (
+            "The author argues that grammar organizes words into coherent sentences and that poor grammar "
+            "produces poor sentences. The quote in choice D states this central concern directly; the other "
+            "quotes are supporting details or qualifications."
+        ),
+    },
+    "cat-pyq-2020-varc-15": {
+        "prompt_contains": "if false, could be seen as supporting the arguments in the passage",
+        "expected_answer": 1,
+        "explanation": (
+            "The passage insists that a sentence needs a noun (subject) and a verb (predicate). Choice B says "
+            "the opposite; if that statement were false, it would affirm the passage's claim and so support it."
+        ),
+    },
+    "cat-pyq-2020-varc-16": {
+        "prompt_contains": "All of the following statements can be inferred from the passage EXCEPT",
+        "expected_answer": 1,
+        "explanation": (
+            "The author calls simple noun-verb sentences a useful safety net, not grammar's primary purpose; "
+            "indeed, the passage also recognizes flexible, more complex writing. The other statements follow "
+            "from its definitions, its allowance for fragments, and its playful 'Grammar Police' metaphor. "
+            "Thus choice B is the unsupported inference."
+        ),
+    },
+    "cat-pyq-2020-varc-17": {
+        "prompt_contains": "None of the following statements can be seen as similar EXCEPT",
+        "expected_answer": 3,
+        "explanation": (
+            "The example pairs an input (a noun) with an action (a verb) to produce a new complete unit (a sentence). "
+            "Choice D similarly combines a vegetable with an action involving spices to produce a dish; the other "
+            "choices merely group or rearrange items without the same input-action-result structure."
+        ),
+    },
+    "cat-pyq-2020-varc-18": {
+        "prompt_contains": "author could be most supportive of which one of the following practices",
+        "expected_answer": 3,
+        "explanation": (
+            "The author values grammar as a practical aid that helps writers judge and organize their sentences, "
+            "while allowing skilled writers some flexibility. Language software that standardizes grammar as an "
+            "aid directly serves that purpose (choice D); the other options reject or sidestep grammar."
+        ),
+    },
+    "cat-pyq-2020-varc-19": {
+        "prompt_contains": "Tensions and sometimes conflict remain an issue in and between the 11 states",
+        "expected_answer_text": "CABD",
+        "explanation": (
+            "C opens with the period and broad changes since the 1990s. A gives a continuing regional condition; "
+            "B introduces the specific new security concern (China's rise and claims); D's 'These concerns' "
+            "refers back to B. The order is C-A-B-D, keyed as CABD."
+        ),
+    },
+    "cat-pyq-2020-varc-20": {
+        "prompt_contains": "Biologists ask if speaking of a single entity called “intelligence” is coherent",
+        "expected_answer": 0,
+        "explanation": (
+            "The passage reports two linked criticisms: whether intelligence is a coherent single entity and "
+            "whether human heritability estimates are valid. Choice A includes both. The other summaries either "
+            "overstate immutability, omit the measurement issue, or misdescribe the criticism as about how a trait is inherited."
+        ),
+    },
+    "cat-pyq-2020-varc-21": {
+        "prompt_contains": "Relying on narrative structure alone, indigenous significances",
+        "expected_answer_text": "ADCB",
+        "explanation": (
+            "A introduces the difficulty of interpreting San folktales from narrative alone. D offers the method "
+            "for eliciting meaning; C then states what selected tales reveal about spiritual and social conflict; "
+            "B specifies the shamans' role in that conflict. The coherent order is A-D-C-B (ADCB)."
+        ),
+    },
+    "cat-pyq-2020-varc-22": {
+        "prompt_contains": "paint an unrealistic picture of the “science of voices.",
+        "expected_answer": 3,
+        "explanation": (
+            "The passage criticizes dramatic screen portrayals that make forensic voice analysis seem precise "
+            "and reliable, creating unrealistic expectations in real cases. Choice D captures this 'CSI effect'; "
+            "the alternatives either reverse the point or omit the media-driven misconception."
+        ),
+    },
+    "cat-pyq-2020-varc-23": {
+        "prompt_contains": "As Soviet power declined, the world became to some extent multipolar",
+        "expected_answer": 3,
+        "explanation": (
+            "The passage's focus is Europe's recent response to a more multipolar order: a common currency and "
+            "formal political structure intended to reduce economic and political divisions. Choice D captures "
+            "that current adjustment, rather than only recounting Europe's long history of change."
+        ),
+    },
+    "cat-pyq-2020-varc-24": {
+        "prompt_contains": "Man has used poisons for assassination purposes",
+        "expected_answer_text": "ACBD",
+        "explanation": (
+            "A gives the long history of poison use. C narrows the topic to biological weapons and explains the "
+            "new capability microbiology created. B then refers to the resulting dangers and the treaties, while "
+            "D evaluates those treaties' lack of enforcement. The order is A-C-B-D (ACBD)."
+        ),
+    },
+    "cat-pyq-2020-varc-25": {
+        "prompt_contains": "The documentation of this realization was one of the earliest tasks",
+        "expected_answer_text": "3",
+        "explanation": (
+            "A introduces feminist inquiry into reading; E specifies the androcentric canon and its harm to women. "
+            "D's 'this realization' refers to E, and B gives Showalter's work as an example. C makes a separate "
+            "claim about how readers experience androcentric literature and does not continue that chain, so 3 is odd."
+        ),
+    },
+    "cat-pyq-2020-varc-26": {
+        "prompt_contains": "Talk was the most common way for enslaved men and women",
+        "expected_answer_text": "3",
+        "explanation": (
+            "D frames how slavery depended on dialogue despite white control of speech. E elaborates slave-owners' "
+            "fear of talk, A describes it as a means of resistance, and B generalizes its persistence under oppression. "
+            "C shifts to the origins and spiritual practices of enslaved people rather than continuing this chain about talk, so 3 is odd."
+        ),
+    },
     "cat-pyq-2021-qa-01": {
         "prompt_contains": "f(x) = (x² + 2x − 15)",
         "expected_answer": 0,
@@ -382,6 +822,312 @@ EXPLANATION_OVERRIDES = {
         "explanation": (
             "The recurrence begins 1,2,3,2,1,1,2,3,2,1,…; from index 5 the five-term cycle is 1,2,3,2,1. "
             "Since (2021−5) mod 5=1, x₂₀₂₁ equals the second term of that cycle, 2 (choice D)."
+        ),
+    },
+    "cat-pyq-2021-varc-02": {
+        "prompt_contains": "tea is unlike other \"morality\" products because it",
+        "expected_answer": 1,
+        "explanation": (
+            "Rappaport's distinctive claim is not merely that tea was marketed as virtuous: the review says tea "
+            "also arguably advanced civilization, community, and human dialogue. Choice B captures that actual "
+            "social benefit; the other choices misstate its reach or the groups behind it."
+        ),
+    },
+    "cat-pyq-2021-varc-03": {
+        "prompt_contains": "tea drinking was promoted in Britain by all of the following EXCEPT",
+        "expected_answer": 1,
+        "explanation": (
+            "The passage names temperance advocates, industrialists, factory owners, and missionaries as promoters "
+            "of tea. It gives no example of tea drinkers lobbying for product variety, so that is the EXCEPT choice (B)."
+        ),
+    },
+    "cat-pyq-2021-varc-04": {
+        "prompt_contains": "conflat[ing] consumption with virtue",
+        "expected_answer": 0,
+        "explanation": (
+            "The passage says contemporary morality marketing is applied to food, fair-trade apparel, and eco-tourism. "
+            "Sustainably farmed food combines a consumable product with an ethical claim, matching choice A."
+        ),
+    },
+    "cat-pyq-2021-varc-05": {
+        "prompt_contains": "invalidate the purpose of the iPhone example",
+        "expected_answer": 0,
+        "explanation": (
+            "The iPhone example asks whether an object gains personhood from its usefulness or connection to a human; "
+            "the passage says the Maya answer was no. If personhood actually depended on usefulness to humans, the "
+            "example would no longer illustrate the Maya distinction, as choice A proposes."
+        ),
+    },
+    "cat-pyq-2021-varc-06": {
+        "prompt_contains": "would not undermine the democratising potential",
+        "expected_answer": 3,
+        "explanation": (
+            "The Maya account allows categories to overlap: a nonhuman thing can retain its own nature while also "
+            "being a person. Depicting human healers with plant attributes extends that porous human/plant relation "
+            "rather than ranking humans above other persons (choice D)."
+        ),
+    },
+    "cat-pyq-2021-varc-07": {
+        "prompt_contains": "worldviews can be inferred to be closest to that of the Classic Maya",
+        "expected_answer": 2,
+        "explanation": (
+            "Maya personhood is activated by bodily needs and community participation, not by usefulness to humans "
+            "or resemblance to humans. A plant community whose members need nutrition and form an ecosystem reflects "
+            "both dimensions, so choice C is the closest analogy. The supplied Careers360 key selected the "
+            "hunting-weapons option, but the passage and Apti4all solution support the plants option; no official "
+            "response sheet was available."
+        ),
+    },
+    "cat-pyq-2021-varc-08": {
+        "prompt_contains": "additional complexity",
+        "expected_answer": 3,
+        "explanation": (
+            "The burner is not only an object and a person; the ceiba-tree appliques also let it be categorized as a tree. "
+            "That third category participates in the same overlapping, nonbinary relation, which is choice D."
+        ),
+    },
+    "cat-pyq-2021-varc-09": {
+        "prompt_contains": "characteristic of a utopian society",
+        "expected_answer": 1,
+        "explanation": (
+            "The first paragraph says Utopia secures order through relentless transparency and curtailed privacy. "
+            "Institutional surveillance in the name of security is therefore a fitting characteristic (choice B); "
+            "the passage does not portray competitive diversity or unchecked public power as the model."
+        ),
+    },
+    "cat-pyq-2021-varc-10": {
+        "prompt_contains": "best captures the narrative of the passage",
+        "expected_answer": 3,
+        "explanation": (
+            "The passage moves from More's Utopia and its promise of security, through later emphasis on order and "
+            "homogeneity, to consensual intentional communities as a contrast. Choice D preserves these central stages."
+        ),
+    },
+    "cat-pyq-2021-varc-12": {
+        "prompt_contains": "arguments are made in the passage EXCEPT",
+        "expected_answer": 0,
+        "explanation": (
+            "The passage says that in More's time, the offered plenty and security made the restrictions seem less "
+            "unreasonable; it does not argue that people therefore needed no restraints. That reverses or overstates "
+            "the passage and is the EXCEPT choice (A)."
+        ),
+    },
+    "cat-pyq-2021-varc-13": {
+        "prompt_contains": "point of difference between the \"original\" and \"modified\" versions",
+        "expected_answer": 0,
+        "explanation": (
+            "The original child study linked waiting with later success, but the cuttlefish experiment only tested "
+            "delayed food choice; it did not establish a link to survival advantages. Thus the statement in choice A "
+            "is not a supported point of difference, matching the EXCEPT question."
+        ),
+    },
+    "cat-pyq-2021-varc-14": {
+        "prompt_contains": "best complement the passage's findings",
+        "expected_answer": 1,
+        "explanation": (
+            "The experiment found self-control in a normally solitary species, challenging the usual association "
+            "between self-control and social life. If cuttlefish also lived in sociable groups, that would make their "
+            "result consistent with the broader pattern described, so B complements the finding."
+        ),
+    },
+    "cat-pyq-2021-varc-15": {
+        "prompt_contains": "behaviour demonstrate self-control",
+        "expected_answer": 0,
+        "explanation": (
+            "The cuttlefish prefer live grass shrimp to raw prawn and strongly dislike Asian shore crab. Choice A "
+            "offers less-preferred immediate food while the preferred shrimp is delayed behind the triangle cue; "
+            "waiting for it demonstrates resisting the immediate reward."
+        ),
+    },
+    "cat-pyq-2021-varc-16": {
+        "prompt_contains": "cannot be inferred from Alexandra Schnell's experiment",
+        "expected_answer": 0,
+        "explanation": (
+            "The experiment shows that solitary cuttlefish can wait for a preferred reward, so self-control is not "
+            "confined to social species. It cannot support the absolute claim that intelligence is impossible without "
+            "sociability (choice A)."
+        ),
+    },
+    "cat-pyq-2021-varc-17": {
+        "prompt_contains": "McGurk effect",
+        "expected_answer": 3,
+        "explanation": (
+            "The example shows incongruent visual speech changing the consonant perceived from otherwise clear audio. "
+            "Choice D captures the mismatch, the resulting different percept, and the name of the illusion."
+        ),
+    },
+    "cat-pyq-2021-varc-18": {
+        "prompt_contains": "legal status of resources mined in space remains ambiguous",
+        "expected_answer_text": "4",
+        "explanation": (
+            "Sentences 5, 2, 1, and 3 form a chain about commercial activity in space, outdated space law, asteroid "
+            "resources, and initial national legislation. Sentence 4 shifts to a diplomatic dispute over the US's "
+            "authority and is the odd sentence."
+        ),
+    },
+    "cat-pyq-2021-varc-19": {
+        "prompt_contains": "two poles, which we might call the artistic and the aesthetic",
+        "expected_answer_text": "4312",
+        "explanation": (
+            "Sentence 4 introduces the artistic and aesthetic poles; 3 begins 'From this polarity' and must follow it. "
+            "Sentence 1 explains how text comes alive through a reader's realization, and 2 restates their convergence "
+            "as the literary work. The order is 4-3-1-2, or 4312."
+        ),
+    },
+    "cat-pyq-2021-varc-20": {
+        "prompt_contains": "A popular response is the exhortation to plant more trees",
+        "expected_answer_text": "2143",
+        "explanation": (
+            "Sentence 2 introduces the warming problem. Sentence 1 gives the popular response (plant trees); 4 explains "
+            "that trees absorb carbon dioxide, and 3's 'Burning them' refers back to those trees. The sequence is 2-1-4-3."
+        ),
+    },
+    "cat-pyq-2021-varc-21": {
+        "prompt_contains": "uniquely rapid form of regeneration",
+        "expected_answer_text": "2341",
+        "explanation": (
+            "Sentence 2 introduces the zebrafish discovery. 'They' in 3 refers to the biologists and specifies the cells "
+            "studied; 4's 'their ability' refers to those cells. Sentence 1 then contrasts the result with other species. "
+            "The sequence is 2-3-4-1."
+        ),
+    },
+    "cat-pyq-2021-varc-22": {
+        "prompt_contains": "predatory journals",
+        "expected_answer_text": "5",
+        "explanation": (
+            "Sentences 1, 4, 3, and 2 describe predatory journals: they are introduced, their credibility claims are "
+            "listed, their appearance is compared with reputable journals, and the pay-to-publish reality is exposed. "
+            "Sentence 5 shifts to a broader publishing scam and is the odd one out."
+        ),
+    },
+    "cat-pyq-2021-varc-23": {
+        "prompt_contains": "Developing countries are becoming hotbeds of business innovation",
+        "expected_answer": 2,
+        "explanation": (
+            "The passage connects emerging economies' competitive pressure to new business models, movement up the "
+            "value chain, and global expansion. Choice C includes that causal arc; the alternatives omit or distort "
+            "one of those central points."
+        ),
+    },
+    "cat-pyq-2021-varc-24": {
+        "prompt_contains": "Foreign peacekeepers often exist in a bubble",
+        "expected_answer": 2,
+        "explanation": (
+            "The paragraph acknowledges why foreign peacekeepers remain aloof and describes local resentment, then "
+            "offers closer community work as the remedy. Choice C preserves both the qualification and proposed solution."
+        ),
+    },
+    "cat-pyq-2020-dilr-05": {
+        "prompt_contains": "years were there two or more contracts",
+        "expected_answer": 3,
+        "explanation": (
+            "The constraints force the overlapping X contracts A/X (2010–12) and D/X (2012–15), and the Z contracts "
+            "B/Z (2010–16) and C/Z (2017–19). Thus 2015 has both D/X and B/Z; among the listed years, it is the "
+            "one with two or more contracts (choice D)."
+        ),
+    },
+    "cat-pyq-2020-dilr-06": {
+        "prompt_contains": "Which of the following is true?",
+        "expected_answer": 3,
+        "explanation": (
+            "The schedule places Y with B in 2010 and with D in 2019. The other listed claims conflict with the "
+            "deduced intervals: X is with D in 2012–15, and Z is with B in 2010–16 then C in 2017–19. "
+            "Therefore only 'D had a contract with Y in 2019' is true (choice D)."
+        ),
+    },
+    "cat-pyq-2020-dilr-07": {
+        "prompt_contains": "years during this period was there only one contract",
+        "expected_answer": 0,
+        "explanation": (
+            "Counting the reconstructed schedule by year, only B/Z occurs in 2016, only C/Z in 2017, and only C/Z "
+            "in 2018. Other years have at least two contracts, so the count is 3 (choice A)."
+        ),
+    },
+    "cat-pyq-2020-dilr-08": {
+        "prompt_contains": "number of contracts in 2010",
+        "expected_answer": 0,
+        "explanation": (
+            "In 2010 the forced contracts are A/X, B/Z, and B/Y. The 2012 W contracts, D/X interval, and C/Z "
+            "interval do not add another 2010 contract. Hence exactly three contracts were in force/entered for 2010 (choice A)."
+        ),
+    },
+    "cat-pyq-2020-dilr-09": {
+        "prompt_contains": "institutes had multiple contracts during the same year",
+        "expected_answer": 3,
+        "explanation": (
+            "A has X and W in 2012, and B has Z and Y in 2010. C and D each have multiple contracts across the "
+            "decade but not in the same year. Thus the institutes with a same-year overlap are A and B (choice D)."
+        ),
+    },
+    "cat-pyq-2020-dilr-10": {
+        "prompt_contains": "institutes and vendors had more than one contracts in any year",
+        "expected_answer": 2,
+        "explanation": (
+            "Same-year overlap occurs for institutes A (X and W in 2012) and B (Z and Y in 2010), and for vendors "
+            "W (two 2012 contracts) and X (A and D in 2012). The union is A, B, W, and X (choice C)."
+        ),
+    },
+    "cat-pyq-2020-dilr-17": {
+        "prompt_contains": "DEFINITELY an expert in tabla but not in either mridangam or ghatam",
+        "expected_answer": 2,
+        "explanation": (
+            "I cannot play tabla or mridangam and everyone plays at least one instrument, so I is G-only. Exactly one "
+            "of H and I plays ghatam; therefore H is not G. H is also not M, so H must be T-only. Thus H is definitely "
+            "in the tabla-only group (choice C)."
+        ),
+    },
+    "cat-pyq-2020-dilr-19": {
+        "prompt_contains": "pairs CANNOT have any musician who is an expert in both tabla and mridangam",
+        "expected_answer": 2,
+        "explanation": (
+            "The region counts and clues force I=G-only, H=T-only, J=M-only, and D=TG. A/B split between M-only and "
+            "TM-only; F/G split between T-only and TM-only; C/E split between T-only and M-only. Consequently C and E "
+            "can never be in the tabla-and-mridangam-only region, whereas each other listed pair includes a member who can be. (choice C)"
+        ),
+    },
+    "cat-pyq-2020-dilr-20": {
+        "prompt_contains": "If C is an expert in mridangam and F is not",
+        "expected_answer": 0,
+        "explanation": (
+            "C and E must split between T-only and M-only; if C is M-only, E is T-only. F/G split between T-only and "
+            "TM-only; since F is not M, F is T-only and G is TM-only. H is already forced T-only. Therefore the three "
+            "T-only musicians are E, F, and H (choice A)."
+        ),
+    },
+    "cat-pyq-2020-dilr-21": {
+        "prompt_contains": "How many patients were treated with medicine type B",
+        "expected_answer_text": "340",
+        "explanation": (
+            "Exactly-one counts give B-only=75−25−20−10=20. A's total gives ABD-only=30; the exactly-three "
+            "total then gives BCD-only=10, and C's total gives BC-only=20. Adding all other specified/derived "
+            "Venn cells except BD-only gives 350 patients. The 500 treatment-group patients are partitioned by "
+            "these regions, so BD-only=150. Type B therefore covers 20+20+20+150+40+30+10+50=340 patients."
+        ),
+    },
+    "cat-pyq-2020-dilr-22": {
+        "prompt_contains": "treated with medicine types B, C and D, but not type A",
+        "expected_answer_text": "10",
+        "explanation": (
+            "Exactly 100 treatment patients received three medicines. The known triple-only regions are ABC=40, "
+            "ACD=20, and ABD=30 (the latter follows from the 250-patient A total). The remaining triple region, "
+            "BCD-only, is 100−40−20−30=10."
+        ),
+    },
+    "cat-pyq-2020-dilr-23": {
+        "prompt_contains": "medicine types B and D only",
+        "expected_answer_text": "150",
+        "explanation": (
+            "From A's 250 total, ABD-only is 30. From the 100 patients on exactly three types, BCD-only is 10; "
+            "C's total 210 then gives BC-only=20. Subtracting B-only 20, AB-only 20, BC-only 20, ABC-only 40, "
+            "ABD-only 30, BCD-only 10, and all-four 50 from B's 340 leaves BD-only=150."
+        ),
+    },
+    "cat-pyq-2020-dilr-24": {
+        "prompt_contains": "number of patients who were treated with medicine type D",
+        "expected_answer_text": "325",
+        "explanation": (
+            "The D regions are D-only 10, AD-only 35, CD-only 20, BD-only 150, ABD-only 30, ACD-only 20, "
+            "BCD-only 10, and ABCD 50. Their sum is 325 patients."
         ),
     },
     "cat-pyq-2023-qa-01": {
@@ -881,10 +1627,10 @@ EXPLANATION_OVERRIDES = {
     },
     "cat-pyq-2024-qa-02": {
         "prompt_contains": "sum of all real values of k",
-        "expected_answer": 1,
+        "expected_answer": 3,
         "explanation": (
             "Write 1/8=2⁻³ and 1/32768=2⁻¹⁵. Equating powers gives −3k−5=−3−15/k, "
-            "or 3k²+2k−15=0. The sum of the two real roots is −2/3 (choice B)."
+            "or 3k²+2k−15=0. The sum of the two real roots is −2/3. The supplied answer table keys choice D; the source's flattened final option is restored as −2/3."
         ),
     },
     "cat-pyq-2024-qa-03": {
@@ -933,11 +1679,11 @@ EXPLANATION_OVERRIDES = {
     },
     "cat-pyq-2024-qa-10": {
         "prompt_contains": "4(x² + y² + z²) = a",
-        "expected_answer": 0,
+        "expected_answer": 1,
         "explanation": (
             "By Cauchy, x−y−z≤√(3(x²+y²+z²))=√(3a/4), so a+3=4(x−y−z)≤2√(3a). "
             "Squaring yields (a−3)²≤0, hence a=3; equality is attained at "
-            "(x,y,z)=(1/2,−1/2,−1/2). (choice A)"
+            "(x,y,z)=(1/2,−1/2,−1/2). The supplied answer table keys choice B; the A/B order is preserved from the source."
         ),
     },
     "cat-pyq-2024-qa-11": {
@@ -1053,6 +1799,562 @@ EXPLANATION_OVERRIDES = {
             "(b,n) are (1,20) and (2,5), giving a+b+n values 18 and 4. The maximum is "
             "18 (choice D). The secondary answer agrees, although its written derivation "
             "is malformed; this result is independently derived here."
+        ),
+    },
+    # CAT 2023 VARC: explanation overrides for the remaining scored items.
+    # Answer indices/text are guarded against the established content crosswalk.
+    "cat-pyq-2023-varc-02": {
+        "prompt_contains": "would weaken the passage's claim about the relationship",
+        "expected_answer": 1,
+        "explanation": (
+            "The passage says mainstream English fiction has privileged Christian, white, male travel "
+            "experiences and metropolitan settings, unlike the Indian Ocean novels. Option B affirms that "
+            "contrast, so it does not weaken the claim and is the EXCEPT answer. The other choices suggest "
+            "Orientalist or nostalgic portrayals of Indian Ocean Africa, or deny the described mainstream focus."
+        ),
+    },
+    "cat-pyq-2023-varc-04": {
+        "prompt_contains": "claims contribute to the \"remapping\" discussed by the passage",
+        "expected_answer": 1,
+        "explanation": (
+            "The passage locates early global connections in the Indian Ocean and describes movement and "
+            "exchange across the southern world. It does not say cosmopolitanism originated in the West and "
+            "travelled east; that reverses the passage's framing. The other options support the remapping "
+            "through a global-south origin, regional histories beyond the nation, and non-European trade."
+        ),
+    },
+    "cat-pyq-2023-varc-06": {
+        "prompt_contains": "All of the following can be inferred from the passage EXCEPT",
+        "expected_answer": 3,
+        "explanation": (
+            "The passage supports the historical racist use of some scholarship, colonial-era changes to "
+            "Australian agriculture, and the limited role of individual contingency in the Inuit clothing "
+            "example. It does not claim that most human phenomena are cultural/individual rather than "
+            "geographic; the opening explicitly says both geographic and non-geographic factors matter."
+        ),
+    },
+    "cat-pyq-2023-varc-08": {
+        "prompt_contains": "scholars who are not geographers for all of the following reasons EXCEPT",
+        "expected_answer": 1,
+        "explanation": (
+            "The passage criticises non-geographers' reflex rejection of geographic explanations, historians' "
+            "habit of stressing contingency, and lack of technical geographic training. It does not accuse "
+            "them of outdated interpretations of cultural and historical phenomena; that is the exception."
+        ),
+    },
+    "cat-pyq-2023-varc-09": {
+        "prompt_contains": "Sahlins's main goal in writing his essay",
+        "expected_answer": 0,
+        "explanation": (
+            "The essay's empirical examples serve a philosophical and political project: challenging "
+            "acquisitive capitalist life and making alternative, non-materialist ways of living imaginable. "
+            "The first option captures that purpose; the passage does not claim that foragers were ignorant "
+            "of alternatives or that material progress began with egalitarianism."
+        ),
+    },
+    "cat-pyq-2023-varc-11": {
+        "prompt_contains": "The author of the passage mentions Galbraith's",
+        "expected_answer": 2,
+        "explanation": (
+            "The essay's title deliberately echoes Galbraith's skeptical account of American affluence and "
+            "inequality. Sahlins uses foraging societies to challenge the same consumerist assumptions, so "
+            "the reference highlights a shared critique of contemporary consumerism and inequality."
+        ),
+    },
+    "cat-pyq-2023-varc-12": {
+        "prompt_contains": "The author mentions Tanzania's Hadza community",
+        "expected_answer": 2,
+        "explanation": (
+            "The Hadza lived near farmers and knew about that alternative, yet chose not to adopt it. Sahlins "
+            "uses this to show that foraging was not simply ignorance or victimhood: societies can make "
+            "deliberate choices about how they live."
+        ),
+    },
+    "cat-pyq-2023-varc-13": {
+        "prompt_contains": "Which one of the following has NOT contributed to the growing wolf population",
+        "expected_answer": 2,
+        "explanation": (
+            "The passage attributes recovery to rural depopulation, forest expansion, fewer hunters, legal "
+            "protection and monitoring. The royal Luparii were historic wolf-catchers whose office was "
+            "created to eradicate wolves; its closure is not given as a recent cause of today's population growth."
+        ),
+    },
+    "cat-pyq-2023-varc-15": {
+        "prompt_contains": "Which one of the following statements, if true, would weaken the author's claims",
+        "expected_answer": 3,
+        "explanation": (
+            "The author argues wolf parks and wolf-related tourism can bring income and jobs to rural areas, "
+            "partly offsetting farmers' losses. Evidence that wolves are attacking tourists would undermine "
+            "that benefit by discouraging visits and damaging the tourism case."
+        ),
+    },
+    "cat-pyq-2023-varc-16": {
+        "prompt_contains": "possible economic solution to an existing issue facing Lozère",
+        "expected_answer": 3,
+        "explanation": (
+            "The passage recognises farmers' real livestock losses while also noting environmentalists' view "
+            "that wolves indicate ecological health, and proposes tourism as another source of rural income. "
+            "The competing interests at the centre are farmers and environmentalists."
+        ),
+    },
+    "cat-pyq-2023-varc-17": {
+        "prompt_contains": "This philosophical cut at one's core beliefs",
+        "expected_answer": 3,
+        "explanation": (
+            "Place the sentence at blank (2). The preceding sentence says familiar beliefs can become "
+            "implausible and require replacement; ‘this philosophical cut’ refers back to that rupture. "
+            "The following ‘What's worse’ then escalates from that already difficult disruption to the "
+            "distress of remaining without a defensible replacement. The answer text is Option 2."
+        ),
+    },
+    "cat-pyq-2023-varc-18": {
+        "prompt_contains": "The discovery helps to explain archeological similarities",
+        "expected_answer": 0,
+        "explanation": (
+            "The sentence belongs at blank (3). It first refers back to the preceding discovery that an "
+            "ancestral source contributed to the Japanese gene pool; the next sentence's ‘They’ then names "
+            "the archaeological parallels—similar projectile points. Blank (3) creates the discovery-to-"
+            "evidence link, before the closing sentence generalises the genetic and cultural connection."
+        ),
+    },
+    "cat-pyq-2023-varc-19": {
+        "prompt_contains": "Five jumbled up sentences (labelled 1, 2, 3, 4 and 5)",
+        "expected_answer_text": "3",
+        "explanation": (
+            "Sentences 5, 1, 4 and 3 form the paragraph: 5 introduces the capacity to infer others' mental "
+            "states; 1 names it as theory of mind; 4 traces its development from infancy to adulthood; and "
+            "3 comments on its evolutionary origin. Sentence 2 shifts to the label ‘theory of mind’ and "
+            "cognitive ability in a way that does not advance this sequence, so it is the odd sentence."
+        ),
+    },
+    "cat-pyq-2023-varc-20": {
+        "prompt_contains": "Five jumbled up sentences (labelled 1, 2, 3, 4 and 5)",
+        "expected_answer_text": "2",
+        "explanation": (
+            "Sentences 1, 5, 4 and 2 stay on the irregular naming patterns for English numbers: the missing "
+            "‘one-teen’ example, the general lack of rules, the teens, and the separate tens pattern. Sentence "
+            "3 instead shifts to how long children take to learn the words; that developmental point is not "
+            "continued by the other sentences and is the odd one out."
+        ),
+    },
+    "cat-pyq-2023-varc-21": {
+        "prompt_contains": "four sentences (labelled 1, 2, 3 and 4) given below, when properly sequenced",
+        "expected_answer_text": "4123",
+        "explanation": (
+            "Sentence 4 opens with the broad question about why some crimes remain under scrutiny. Sentence "
+            "1 narrows it to the ‘unusual elements’; 2 supplies examples (depravity or mystery); and 3 "
+            "concludes that unsolved cases offer something ordinary murder does not. The order is 4-1-2-3."
+        ),
+    },
+    "cat-pyq-2023-varc-22": {
+        "prompt_contains": "four sentences (labelled 1, 2, 3 and 4) given below, when properly sequenced",
+        "expected_answer_text": "4123",
+        "explanation": (
+            "Sentence 4 establishes the contrast between localised human bias and the wider reach of AI. "
+            "Sentence 1 explains the scale effect; 2 clarifies that the bias is carried by training data "
+            "rather than created by algorithms; and 3 concludes that AI bias is easier to identify and fix "
+            "than entrenched human bias. The sequence is 4-1-2-3."
+        ),
+    },
+    "cat-pyq-2023-varc-23": {
+        "prompt_contains": "Manipulating information was a feature of history",
+        "expected_answer": 3,
+        "explanation": (
+            "The passage's main point is that information manipulation is old, but modern technology and "
+            "social networks have made its fabrication and amplification unprecedentedly easy and broad. "
+            "The fourth summary captures both the historical continuity (Octavian) and the new technological "
+            "scale; the other choices omit that central modern development or add advice not in the passage."
+        ),
+    },
+    # CAT 2024 VARC: independent passage-based explanations for every remaining
+    # scored item; the source page and Orbit use different question orders.
+    "cat-pyq-2024-varc-01": {
+        "prompt_contains": "Which one of the following statements provides a gist of this passage",
+        "expected_answer": 2,
+        "explanation": (
+            "The passage traces the western barred bandicoot from long survival in the outback, through "
+            "near-extinction after invasive animals arrived, to a mainland recovery effort using survivors "
+            "from two predator-free islands. Option C preserves that problem-and-rescue arc. The species "
+            "survived on the islands, so the options claiming extinction or blaming the nickname are wrong."
+        ),
+    },
+    "cat-pyq-2024-varc-02": {
+        "prompt_contains": "The text uses the word 'exclosures'",
+        "expected_answer": 2,
+        "explanation": (
+            "The passage defines these as fenced areas cleared of invasive rabbits and feral cats. An "
+            "exclosure keeps unwanted animals out, so the measure is to bar invasive species from the "
+            "bandicoots; it is not an island enclosure or a project to remove bilbies."
+        ),
+    },
+    "cat-pyq-2024-varc-03": {
+        "prompt_contains": "does NOT represent the characteristics of the western barred bandicoot",
+        "expected_answer": 1,
+        "explanation": (
+            "The passage calls it the smallest bandicoot, not the smallest marsupial. The remaining details—"
+            "a long/slender snout, striped rump, pouch and digging—are supported. Option B therefore overstates "
+            "the source by changing the comparison class from bandicoots to all marsupials."
+        ),
+    },
+    "cat-pyq-2024-varc-04": {
+        "prompt_contains": "western barred bandicoots now have a flattering name",
+        "expected_answer": 0,
+        "explanation": (
+            "The final paragraph explains that digging traps moisture and helps seeds germinate, allowing "
+            "the cattle-damaged desert to recover. ‘Ecosystem engineers’ refers to this landscape effect, "
+            "not population growth or rainfall."
+        ),
+    },
+    "cat-pyq-2024-varc-06": {
+        "prompt_contains": "The author critiques Schiller's approach to behavioural economics",
+        "expected_answer": 1,
+        "explanation": (
+            "The passage says Shiller links perceptions, behaviour and social outcomes, but removes the "
+            "institutions that historically mediated that process—political parties, lobby groups and media. "
+            "The criticism is omission of social-political mediation, not denigration of institutions or "
+            "rejection of storytelling."
+        ),
+    },
+    "cat-pyq-2024-varc-07": {
+        "prompt_contains": "Times have changed for the once almighty discipline",
+        "expected_answer": 1,
+        "explanation": (
+            "‘Once almighty’ is wryly ironic: the formerly imperial discipline is now being challenged and "
+            "some economists are borrowing from psychology and history. The author presents this new openness "
+            "as a change in economics, not as a failure to predict markets or a reason to reject collaboration."
+        ),
+    },
+    "cat-pyq-2024-varc-08": {
+        "prompt_contains": "term \"homo economicus\" refers to someone",
+        "expected_answer": 2,
+        "explanation": (
+            "The passage describes the standard economic model as a person whose preferences precede action "
+            "and are revealed by choices—choosing which need to satisfy when resources are scarce. Thus the "
+            "term means a rational, preference-driven decision-maker; it is not defined by interdisciplinary "
+            "work or by immunity to others' influence."
+        ),
+    },
+    "cat-pyq-2024-varc-09": {
+        "prompt_contains": "In the first paragraph the author is making the point that economists like Becker",
+        "expected_answer": 0,
+        "explanation": (
+            "Becker carried market methods into topics such as crime and domestic life, yet did not let "
+            "anthropology or history reshape economics. The author criticises this one-way disciplinary "
+            "‘imperialism’; option A captures both the outward application and lack of reciprocal borrowing."
+        ),
+    },
+    "cat-pyq-2024-varc-10": {
+        "prompt_contains": "The brain isn't organized the way you might set up your home office",
+        "expected_answer": 2,
+        "explanation": (
+            "The sentence belongs at blank (1). The next line—‘You can't just put things anywhere you want to’—"
+            "depends on the just-introduced comparison with arranging an office or medicine cabinet. The rest "
+            "explains that evolution produces a patchwork of systems rather than a deliberately organised design."
+        ),
+    },
+    "cat-pyq-2024-varc-11": {
+        "prompt_contains": "Scientific research shows that many animals are very intelligent",
+        "expected_answer": 1,
+        "explanation": (
+            "The paragraph lists animal abilities and emotions, then explains the shared emotions through "
+            "common limbic brain structures. Option B preserves that explicit explanatory link. The sensory "
+            "abilities are examples, not the cause of emotion, and the passage does not claim animals are "
+            "generally more intelligent than humans."
+        ),
+    },
+    "cat-pyq-2024-varc-12": {
+        "prompt_contains": "Peter Singer's Animal Liberation text in 1975",
+        "expected_answer_text": "1",
+        "explanation": (
+            "Sentences 4-2-3-5 form the paragraph: 4 introduces Singer's book, 2 identifies his direct "
+            "utilitarian account, 3 gives animals' significant interests as its basis, and 5 draws the "
+            "conclusion about equal consideration and direct duties. Sentence 1 repeats the general moral "
+            "conclusion without advancing that chain, so it is the odd sentence."
+        ),
+    },
+    "cat-pyq-2024-varc-13": {
+        "prompt_contains": "Certain codes may, of course, be so widely distributed",
+        "expected_answer": 2,
+        "explanation": (
+            "The passage argues that codes are constructed, but some become so widespread and deeply learned "
+            "that they appear natural. This apparent naturalness conceals the coding practices still at work. "
+            "Option C captures both naturalisation and concealment without claiming that all signs are innate "
+            "or that ideology deliberately creates them."
+        ),
+    },
+    "cat-pyq-2024-varc-14": {
+        "prompt_contains": "best invalidate the main argument of the passage",
+        "expected_answer": 0,
+        "explanation": (
+            "The passage's central concern is insecure, contingent access to films across platforms and media. "
+            "A binding promise of perpetual, platform-independent access to the original content people paid "
+            "for would directly remove that vulnerability. VPNs address only geo-blocking, while storage and "
+            "disc durability address only particular failure modes."
+        ),
+    },
+    "cat-pyq-2024-varc-15": {
+        "prompt_contains": "Netflix had begun editing old episodes of Stranger Things",
+        "expected_answer": 1,
+        "explanation": (
+            "The example follows the removal of shows from HBO Max and is presented as further vindication "
+            "for people wary of streaming platforms as cultural custodians: they may not only restrict access "
+            "but alter works after release. The text notes the report was denied, so it is an example of the "
+            "fear, not proof that every platform routinely edits its catalogue."
+        ),
+    },
+    "cat-pyq-2024-varc-16": {
+        "prompt_contains": "Which one of the following statements about art best captures",
+        "expected_answer": 0,
+        "explanation": (
+            "Across the passage, access is threatened by platform removals, territorial rights, DRM lock-in, "
+            "format changes, data decay and studio decisions. Option A's statement about digital art becoming "
+            "harder to access through technological churn and host-platform control synthesises those examples; "
+            "the other choices add a moral demand or focus on a single detail."
+        ),
+    },
+    "cat-pyq-2024-varc-17": {
+        "prompt_contains": "Back then, at least, cinema was defined by its ephemerality",
+        "expected_answer": 3,
+        "explanation": (
+            "‘Back then, at least’ sets up a contrast: films once seemed gone after their cinema run, whereas "
+            "today studios advertise extensive catalogues and audiences expect ongoing access. Option D "
+            "expresses that modern expectation. The passage does not say preservation technology solved the "
+            "problem; much of it argues the opposite."
+        ),
+    },
+    "cat-pyq-2024-varc-18": {
+        "prompt_contains": "medieval crafts guilds resembled mass production",
+        "expected_answer": 2,
+        "explanation": (
+            "Mass production standardises work around efficiency, while medieval guilds could suppress "
+            "innovation through monopolies, entry barriers and long hierarchies. The shared inference is that "
+            "neither arrangement necessarily nurtures creativity; the passage does not establish a shared "
+            "quality focus or egalitarian process."
+        ),
+    },
+    "cat-pyq-2024-varc-19": {
+        "prompt_contains": "NOT inconsistent with the views stated in the passage",
+        "expected_answer": 2,
+        "explanation": (
+            "‘Not inconsistent’ asks for the claim that agrees with the author. The closing argument says "
+            "craft workers can thrive only if they do not become too organised, because guild hierarchy and "
+            "entry barriers can extinguish innovation. Option C restates that risk; the other choices reverse "
+            "the passage's account of guilds, agile work or creativity."
+        ),
+    },
+    "cat-pyq-2024-varc-20": {
+        "prompt_contains": "questions the ability of crafts to create substantial employment",
+        "expected_answer": 1,
+        "explanation": (
+            "The author asks whether automated workers can be retrained, then notes that regulatory hurdles "
+            "usually favour large companies. That makes small craft businesses less able to compete and scale; "
+            "the passage does not claim that workers are unwilling to retrain or that guilds bar modern entrants."
+        ),
+    },
+    "cat-pyq-2024-varc-21": {
+        "prompt_contains": "most recent revival in interest in the crafts",
+        "expected_answer": 2,
+        "explanation": (
+            "The current revival is linked to environmental concern, premium demand for quality, and support "
+            "for local makers/repair. A general preference for individual work over mass production belongs to "
+            "earlier Arts and Crafts and ‘small is beautiful’ movements, not the specific causes of the latest revival."
+        ),
+    },
+    "cat-pyq-2024-varc-23": {
+        "prompt_contains": "Cartographers design and create maps to communicate information",
+        "expected_answer": 1,
+        "explanation": (
+            "The passage contrasts mapmakers' former assumption that they knew how to make maps with today's "
+            "interest in testing whether maps are efficient, effective and appreciated, a change driven by "
+            "social and technological developments. Option B captures that usability shift; the other choices "
+            "invent map-design experiments or a different reason for demanding readers."
+        ),
+    },
+    "cat-pyq-2024-varc-24": {
+        "prompt_contains": "Urbanites also have more and better options for getting around",
+        "expected_answer_text": "2",
+        "explanation": (
+            "Sentences 5-3-4-1 form a coherent sequence: 5 introduces declining transit use, 3 gives the "
+            "commonly blamed causes, and 4 offers the structural explanation that people need to travel less; "
+            "1 adds new mobility alternatives. Sentence 2 says ridership growth usually improves service and "
+            "does not fit that decline-and-explanations chain, so it is the odd sentence."
+        ),
+    },
+    # CAT 2024 DILR: explanations for the remaining scored questions, matched
+    # by content to the secondary source. The missing shared election/QUIET
+    # caselets are reconstructed and provenance-labelled above.
+    "cat-pyq-2024-dilr-01": {
+        "prompt_contains": "Daily Share Price Variability (SPV) is defined",
+        "expected_answer": 2,
+        "explanation": (
+            "Using the source chart: A has range 1200 and mean open/close 2000 (SPV .60); C has 600/1000 (.60); "
+            "D has 900/750 (1.20); F has 800/1700 (about .47). D therefore has the largest SPV."
+        ),
+    },
+    "cat-pyq-2024-dilr-02": {
+        "prompt_contains": "How many shares had an SPV greater than 0.5",
+        "expected_answer_text": "4",
+        "explanation": (
+            "Compute (high−low)/mean(open,close) for each chart row: A=.60, B≈.32, C=.60, D=1.20, E=.25, "
+            "F≈.47 and G≈.62. A, C, D and G exceed .5, so the count is four."
+        ),
+    },
+    "cat-pyq-2024-dilr-04": {
+        "prompt_contains": "percentage wealth gain for a trader",
+        "expected_answer": 1,
+        "explanation": (
+            "The bullish shares are C, D and G. Buying one of each costs 800+500+1200=2500; selling each at its "
+            "high yields 1400+1200+1900=4500. The gain is 2000/2500=80%; equal quantities require dividing by "
+            "total cost, not averaging individual percentage gains."
+        ),
+    },
+    "cat-pyq-2024-dilr-05": {
+        "prompt_contains": "both of them run staid campaigns attacking the other",
+        "expected_answer": 3,
+        "explanation": (
+            "With issue campaigns at levels a and r, each candidate would receive 20a% and 20r% of all students. "
+            "When both attack, 10% of each would-be vote abstains, leaving 18a+18r percent turnout. For a=r=1, "
+            "turnout is 36%."
+        ),
+    },
+    "cat-pyq-2024-dilr-06": {
+        "prompt_contains": "minimum percentage of students who will vote",
+        "expected_answer": 0,
+        "explanation": (
+            "Let a,r∈{1,2} be campaign levels. Turnout is 20(a+r) if both focus on issues; 18a+20r if Amiya attacks; "
+            "20a+19r if Ramya attacks; and 18(a+r) if both attack. Each is increasing in a,r, so check a=r=1: "
+            "40%, 38%, 39% and 36%. The minimum is 36%."
+        ),
+    },
+    "cat-pyq-2024-dilr-07": {
+        "prompt_contains": "If Amiya runs a campaign focusing on issues",
+        "expected_answer": 2,
+        "explanation": (
+            "Amiya's issue campaign gives her 20a% of all students when Ramya also focuses on issues. If Ramya attacks, "
+            "20% of Ramya's would-be voters transfer to Amiya, giving Amiya 20a+4r%. This is maximised at a=r=2: "
+            "40+8=48%, above the issue-only maximum of 40%."
+        ),
+    },
+    "cat-pyq-2024-dilr-08": {
+        "prompt_contains": "If Ramya runs a campaign attacking Amiya",
+        "expected_answer": 0,
+        "explanation": (
+            "If Ramya attacks while Amiya focuses on issues, 25% of Ramya's issue-based votes are lost: she keeps "
+            "15r% of all students. If both attack she keeps 18r%. Across either Amiya strategy and either intensity, "
+            "the smallest guaranteed value is 15% (r=1, Amiya focuses on issues)."
+        ),
+    },
+    "cat-pyq-2024-dilr-10": {
+        "prompt_contains": "How many rounds were there in the tournament",
+        "expected_answer_text": "8",
+        "explanation": (
+            "Each team has two same-group opponents, played once each, and three cross-group opponents, played twice "
+            "each: 2+2×3=8 games per team. Since every team plays exactly once per round, the tournament has eight rounds."
+        ),
+    },
+    "cat-pyq-2024-dilr-11": {
+        "prompt_contains": "played Team 1 in Round 5",
+        "expected_answer_text": "4",
+        "explanation": (
+            "Round 5 repeats Round 8. Round 8 contains 3–6 and 2–5; the remaining match must be 1–4, so Team 4 "
+            "played Team 1 in Round 5 as well."
+        ),
+    },
+    "cat-pyq-2024-dilr-12": {
+        "prompt_contains": "Which team among the teams numbered 2, 3, 4, and 5",
+        "expected_answer": 3,
+        "explanation": (
+            "The constraints place teams {1,5,6} in one group and {2,3,4} in the other: 4 and 6 are opposite, "
+            "1 and 5 are together, and the Round 8 cross-pairings fix the remaining placement. Thus 2, 3 and 4 "
+            "share a group; team 5 is the outsider."
+        ),
+    },
+    "cat-pyq-2024-dilr-13": {
+        "prompt_contains": "played Team 1 in Round 7",
+        "expected_answer_text": "3",
+        "explanation": (
+            "Round 4 and Round 7 have identical match-ups. Completing the schedule under the group and repeat-play "
+            "constraints gives Round 4/7 as 1–3, 4–5 and 2–6. Therefore Team 3 played Team 1 in Round 7."
+        ),
+    },
+    "cat-pyq-2024-dilr-14": {
+        "prompt_contains": "played Team 6 in Round 3",
+        "expected_answer_text": "5",
+        "explanation": (
+            "The shared tournament constraints force groups {1,5,6} and {2,3,4}. In Round 3, 3–4 is fixed; the "
+            "remaining legal pairings are 1–2 and 5–6, since 2–5 has already been played in Round 8 and 1–5 must "
+            "occur only once, in Round 2. Thus Team 5 played Team 6."
+        ),
+    },
+    "cat-pyq-2024-dilr-15": {
+        "prompt_contains": "total number of stars received by D",
+        "expected_answer_text": "45",
+        "explanation": (
+            "Six surfers distribute 6×30=180 stars and all four bloggers receive equal totals, so each gets 180/4=45. "
+            "The A/B chart rows each total 45, consistent with the common total; therefore D also receives 45 stars."
+        ),
+    },
+    "cat-pyq-2024-dilr-16": {
+        "prompt_contains": "number of stars received by D from Y",
+        "expected_answer": 1,
+        "explanation": (
+            "From the chart, Y gives 5 stars to A and 20 to B, leaving 5 for C and D. The condition says D received "
+            "more than C from Y, so the only multiple-of-five split is D=5 and C=0."
+        ),
+    },
+    "cat-pyq-2024-dilr-17": {
+        "prompt_contains": "distributed their stars among exactly 2 bloggers",
+        "expected_answer_text": "2",
+        "explanation": (
+            "The chart and equal totals force M to split among A,C,D; N among A,D; P among A,B; and Y among A,B,D. "
+            "O and X each give all 30 stars to one blogger. Thus exactly N and P split among two bloggers: 2 surfers."
+        ),
+    },
+    "cat-pyq-2024-dilr-18": {
+        "prompt_contains": "Which of the following can be determined with certainty",
+        "expected_answer": 0,
+        "explanation": (
+            "The remaining stars for C and D are M=20, N=5, O=30, X=30 and Y=5. The distinct-M condition plus "
+            "equal blogger totals forces C to receive 15 from M, so statement I is fixed. O and X each give all 30 "
+            "to one blogger, but which of them gives to D can swap, so D's amount from O is not fixed. Only I follows."
+        ),
+    },
+    "cat-pyq-2024-dilr-19": {
+        "prompt_contains": "countries in Asia were visited by at least one",
+        "expected_answer_text": "3",
+        "explanation": (
+            "Samantha has no Asian visits and Nitesh's sole Asian country is China, which is shared with Dheeraj. "
+            "The chart gives Dheeraj three Asian countries; China is one, and his other two are not shared (the only "
+            "D–N Asian overlap is China). The union in Asia is therefore 3."
+        ),
+    },
+    "cat-pyq-2024-dilr-20": {
+        "prompt_contains": "countries in Europe were visited only by Nitesh",
+        "expected_answer_text": "2",
+        "explanation": (
+            "The chart gives Nitesh six European visits. France is the sole Dheeraj–Samantha overlap outside Asia, "
+            "while their only Dheeraj–Nitesh overlap is China and USA; thus Nitesh shares no European country with "
+            "Dheeraj. Four European countries are shared with Samantha, leaving 6−4=2 visited only by Nitesh."
+        ),
+    },
+    "cat-pyq-2024-dilr-21": {
+        "prompt_contains": "countries in the ROW were visited by both Nitesh and Samantha",
+        "expected_answer_text": "4",
+        "explanation": (
+            "Let x be the Europe countries and y the non-USA ROW countries shared by Samantha and Nitesh. Their "
+            "shared-country total is 1+x+y including USA, and half are European, so x=(1+x+y)/2, or x=y+1. "
+            "Across the chart there are 43 visits; subtracting overlaps and restoring the triple USA gives union "
+            "39−x−y=32, so x+y=7. Hence y=3 and the ROW overlap is USA plus those three: 4."
+        ),
+    },
+    "cat-pyq-2024-dilr-22": {
+        "prompt_contains": "countries in Europe were visited by exactly one",
+        "expected_answer": 1,
+        "explanation": (
+            "The chart and overlap clues give 4 European countries shared by Samantha and Nitesh; France is the one "
+            "shared by Dheeraj and Samantha. Dheeraj has 7 European visits, so 6 are D-only; Samantha has 9, so "
+            "4 are S-only after subtracting France and the four shared with Nitesh; Nitesh has 6, so 2 are N-only. "
+            "Exactly-one total = 6+4+2=12 (choice B)."
         ),
     },
 }
@@ -1438,6 +2740,7 @@ VERIFIED_KEY_OVERRIDES = {
             "order; Orbit's reordered list has ‘Option 4’ at index 2, so key by the choice text, not the letter."
         ),
     },
+
 }
 
 
@@ -1800,7 +3103,7 @@ def context_after_block(raw: str, inline_key: bool) -> str:
         r"Comprehension:|DIRECTIONS for questions|The following information|"
         r"The following facts|The chart below|The table below|A journal plans|"
         r"A visa processing office|A company |A group of |A round table|"
-        r"Six web surfers|Five countries|A set of |The data below|"
+        r"Six web surfers|Five restaurants, coded|Five countries|A set of |The data below|"
         r"The information below|A factory |A tournament |A research journal)"
     )
     hits = list(cues.finditer(raw))
@@ -1809,6 +3112,28 @@ def context_after_block(raw: str, inline_key: bool) -> str:
 
 def parse_section(year: int, key: str, label: str, raw_section: str, key_map: dict | None) -> list[dict]:
     blocks = split_q_blocks(year, raw_section, answer_at_end=year in (2023, 2024))
+    cat2024_streaming_passage = ""
+    if year == 2024 and key == "varc":
+        # The source PDF export places the streaming-media RC passage after
+        # Q13's summary and before the Q14 heading. Generic context carryover
+        # mistakenly assigned Q11's animal-summary text to Q12–Q15 and lost
+        # the shared RC passage for Q16–Q17. Bind the passage by its source
+        # heading and explicit question boundary instead.
+        q13 = next((block for block in blocks if block["number"] == 13), None)
+        q14 = next((block for block in blocks if block["number"] == 14), None)
+        passage_heading = re.compile(
+            r"The passage below is accompanied by four questions\.\s+"
+            r"Based on the passage, choose the best\s+answer for each question\.", re.I
+        )
+        if not q13 or not q14:
+            raise ValueError("CAT 2024 VARC: missing Q13/Q14 boundary for streaming passage")
+        between = raw_section[q13["start"]:q14["start"]]
+        heading = passage_heading.search(between)
+        if not heading:
+            raise ValueError("CAT 2024 VARC: streaming passage heading not found before Q14")
+        cat2024_streaming_passage = clean_context(between[heading.start():]).strip()
+        if "HBO MAX" not in cat2024_streaming_passage or "digital rights management" not in cat2024_streaming_passage.casefold():
+            raise ValueError("CAT 2024 VARC: extracted streaming passage is incomplete")
     out = []
     active_passage = ""
     remaining = 0
@@ -1822,12 +3147,25 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
             context_candidate = clean_context(raw_section[:block["start"]])
         else:
             context_candidate = clean_context(context_after_block(previous_raw, inline_source))
+        if inline_source and key == "varc":
+            # Careers360's inline-key text layer sometimes appends the previous
+            # RC's final line before the next passage heading. Start the new
+            # shared passage at its own heading rather than carrying that tail.
+            passage_cues = list(re.finditer(
+                r"(?i)(?:The passage below is accompanied by a set of questions|"
+                r"The passage below is accompanied by four questions|"
+                r"The passage given below is followed by four alternate summaries)",
+                context_candidate,
+            ))
+            if passage_cues:
+                context_candidate = context_candidate[passage_cues[-1].start():]
         if remaining <= 0 and len(context_candidate) > 180 and re.search(
             r"(?i)(passage|following information|following table|following chart|following figure|"
             r"the chart|the table|additional facts|following facts|following data|read the information|"
             r"comprehension|set of questions|question below|directions for questions|a journal|"
             r"visa processing office|round table|web surfers|countries engage|train travels|"
-            r"horizontal bars|aggregate sales|schematic diagram|housing complex)", context_candidate
+            r"horizontal bars|aggregate sales|schematic diagram|housing complex|"
+            r"faculty members in a management school|five restaurants, coded)", context_candidate
         ):
             active_passage = context_candidate
             remaining = set_count_from_context(context_candidate)
@@ -1912,18 +3250,24 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
                 raise ValueError(f"{qid}: source no longer matches the verified option cleanup")
             options = ["6", "2", "4", "8"]
         if qid == "cat-pyq-2024-qa-02":
-            # The PDF extraction reverses stacked numerator/denominator glyphs;
-            # restore the options and answer from the independently rendered
-            # 2IIM question (the equation gives a sum of roots of -2/3).
+            # The PDF text extraction flattens the final option's stacked
+            # fraction. Keep the supplied A–D order and restore its D key using
+            # the independently solved equation and source answer table.
             if "sum of all real values of k" not in prompt.casefold():
                 raise ValueError(f"{qid}: source no longer matches the verified fraction repair")
-            options = ["2/3", "−2/3", "4/3", "−4/3"]
-            qtype, answer, answer_text, void = "mcq", 1, None, False
+            if options != ["3/4", "-3/2", "3/2", "-3"]:
+                raise ValueError(f"{qid}: source no longer matches the flattened fraction choices")
+            # Preserve the supplied source's A–D sequence and its answer-table
+            # key D. The last flattened choice is the reconstructed -2/3.
+            options = ["3/4", "-3/2", "3/2", "−2/3"]
+            qtype, answer, answer_text, void = "mcq", 3, None, False
         if qid == "cat-pyq-2024-qa-10":
             if "real numbers satisfying" not in prompt or options != ["1", "3", "4/1", "13"]:
-                raise ValueError(f"{qid}: source no longer matches the verified option repair")
-            options = ["3", "1 1/3", "1", "4"]
-            qtype, answer, answer_text, void = "mcq", 0, None, False
+                raise ValueError(f"{qid}: source no longer matches the flattened fraction choices")
+            # The source key is B. Reconstruct the vertically flattened C/D
+            # fractions without moving the correctly ordered A/B choices.
+            options = ["1", "3", "1/4", "1/3"]
+            qtype, answer, answer_text, void = "mcq", 1, None, False
         extraction_warning = bool(
             re.search(r"(?i)(?:See Explanation|Download Now|CAT 20\d\d.*Question Paper)", prompt)
             or any(re.search(r"(?i)(?:See Explanation|Download Now|DIRECTIONS for questions?|"
@@ -1943,6 +3287,51 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
         }
         if passage:
             item["passage"] = passage
+        if year == 2021 and key == "varc" and 18 <= block["number"] <= 21:
+            # Q17 is a self-contained summary; the following VA questions must
+            # not inherit its text as an RC passage.
+            item.pop("passage", None)
+        if year == 2023 and key == "varc" and block["number"] == 24:
+            # Q24's summary text is in its prompt; it is not a shared RC passage.
+            item.pop("passage", None)
+        if year == 2024 and key == "varc" and block["number"] == 24:
+            # The odd-sentence item is self-contained, not attached to Q23's summary.
+            item.pop("passage", None)
+        if year == 2024 and key == "varc":
+            if block["number"] in (12, 13):
+                # Q12's odd-sentence item and Q13's summary are self-contained;
+                # neither inherits Q11's animal summary as a shared passage.
+                item.pop("passage", None)
+            elif 14 <= block["number"] <= 17:
+                item["passage"] = cat2024_streaming_passage
+        if year == 2024 and key == "dilr":
+            if 5 <= block["number"] <= 9:
+                item["passage"] = CAT2024_ELECTION_CASE
+            elif 10 <= block["number"] <= 14:
+                item["passage"] = CAT2024_QUIET_CASE
+            if block["number"] == 14:
+                # The supplied Careers360 extraction accidentally appended the
+                # next stars caselet to this final QUIET item. Restore its exact
+                # source-backed question stem rather than treating that caselet
+                # as part of the prompt.
+                marker = "Six web surfers M, N, O, P, X, and Y"
+                if marker not in item["prompt"] or not item["prompt"].startswith(
+                    "What is the number of the team that played Team 6 in Round 3?"
+                ):
+                    raise ValueError("CAT 2024 DILR Q14: unexpected source contamination; review the stem")
+                item["prompt"] = item["prompt"].split(marker, 1)[0].strip()
+        for first_question, last_question, source_question in SHARED_PASSAGE_RANGES.get((year, key), []):
+            if first_question <= block["number"] <= last_question:
+                if block["number"] == source_question:
+                    if not item.get("passage"):
+                        raise ValueError(f"{qid}: shared-passage anchor has no extracted caselet")
+                else:
+                    source_item = next((question for question in out if question["id"] ==
+                                        f"cat-pyq-{year}-{key}-{source_question:02d}"), None)
+                    if not source_item or not source_item.get("passage"):
+                        raise ValueError(f"{qid}: shared-passage anchor Q{source_question} is missing")
+                    item["passage"] = source_item["passage"]
+                break
         figure_asset = None
         if year == 2021 and key == "dilr" and 1 <= block["number"] <= 4:
             figure_asset = "cat2021-sales"
@@ -2059,7 +3448,11 @@ def parse_section(year: int, key: str, label: str, raw_section: str, key_map: di
             "topic": f"CAT {year} {label}",
             "difficulty": "CAT previous-year question", "qtype": "mcq",
             "prompt": prompt,
-            "explanation": "Answer key transcribed from the supplied CAT PYQ source. A worked solution was not included in that export.",
+            "explanation": (
+                "The clear audio alone is heard as 'ba', but pairing it with incongruent visual speech "
+                "changes the perceived sound to 'da'. This demonstrates multisensory integration: visual "
+                "and auditory inputs combine into a single percept. Choice D captures the mismatch and its effect."
+            ),
             "options": options, "answer": answer,
         }
         insert_at = next((i for i, q in enumerate(out)

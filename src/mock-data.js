@@ -138929,7 +138929,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Reading Comprehension"
       ],
-      "options":       [
+      "options": [
         "an indicator is useful only when interpreted in relation to the purpose it is meant to serve.",
         "measures should be abandoned whenever they influence behaviour.",
         "library events are less valuable than quiet study.",
@@ -138969,7 +138969,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Reading Comprehension"
       ],
-      "options":       [
+      "options": [
         "accurate records that may nevertheless reflect the behaviour encouraged by the target.",
         "necessarily falsified by the staff who report them.",
         "useless unless every visitor is interviewed.",
@@ -139029,7 +139029,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Reading Comprehension"
       ],
-      "options":       [
+      "options": [
         "It can conceal the distinction between historic fabric and recent repair.",
         "It prevents the building from being used by visitors.",
         "It makes future repairs necessarily irreversible.",
@@ -139049,7 +139049,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Reading Comprehension"
       ],
-      "options":       [
+      "options": [
         "To show that a future worker should be able to remove new work without harming older material.",
         "To argue that every repair should be temporary.",
         "To claim that original materials can always be recovered.",
@@ -139089,7 +139089,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Reading Comprehension"
       ],
-      "options":       [
+      "options": [
         "should display estimates and their limits so users can interpret and test it.",
         "is unreliable because it includes estimates between sensors.",
         "becomes accurate once every block is assigned a colour.",
@@ -139129,7 +139129,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Reading Comprehension"
       ],
-      "options":       [
+      "options": [
         "be discarded because local perception is subjective.",
         "force the whole map to be rejected immediately.",
         "be averaged into the nearest sensor reading without review.",
@@ -139149,7 +139149,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Reading Comprehension"
       ],
-      "options":       [
+      "options": [
         "A model is trustworthy when it never shows uncertainty.",
         "Only direct observation can produce any useful knowledge.",
         "The most detailed display is necessarily the most accurate.",
@@ -139229,7 +139229,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Reading Comprehension"
       ],
-      "options":       [
+      "options": [
         "an admission that research has failed.",
         "a substitute for gathering further evidence.",
         "a reason to disregard expert judgement.",
@@ -139397,7 +139397,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Arrangements"
       ],
-      "options":       [
+      "options": [
         "B",
         "A",
         "E",
@@ -139417,7 +139417,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Arrangements"
       ],
-      "options":       [
+      "options": [
         "A",
         "D",
         "C",
@@ -139472,7 +139472,7 @@ window.ORBIT_MOCK_DATA = {
         "Data Interpretation"
       ],
       "answerText": "321",
-      "figures":       [
+      "figures": [
         {
           "kind": "data-table",
           "origin": "original CAT-style practice data",
@@ -139540,7 +139540,7 @@ window.ORBIT_MOCK_DATA = {
         "60%"
       ],
       "answer": 2,
-      "figures":       [
+      "figures": [
         {
           "kind": "data-table",
           "origin": "original CAT-style practice data",
@@ -139601,14 +139601,14 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Data Interpretation"
       ],
-      "options":       [
+      "options": [
         "26:21",
         "13:10",
         "6:5",
         "7:6"
       ],
       "answer": 0,
-      "figures":       [
+      "figures": [
         {
           "kind": "data-table",
           "origin": "original CAT-style practice data",
@@ -139670,7 +139670,7 @@ window.ORBIT_MOCK_DATA = {
         "Data Interpretation"
       ],
       "answerText": "24",
-      "figures":       [
+      "figures": [
         {
           "kind": "data-table",
           "origin": "original CAT-style practice data",
@@ -139738,7 +139738,7 @@ window.ORBIT_MOCK_DATA = {
         "C and D"
       ],
       "answer": 2,
-      "figures":       [
+      "figures": [
         {
           "kind": "data-table",
           "origin": "original CAT-style practice data",
@@ -139819,7 +139819,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Arrangements"
       ],
-      "options":       [
+      "options": [
         "S",
         "Q",
         "T",
@@ -139873,7 +139873,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Arrangements"
       ],
-      "options":       [
+      "options": [
         "P and R",
         "R and T",
         "U and Q",
@@ -139893,7 +139893,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Arrangements"
       ],
-      "options":       [
+      "options": [
         "P is immediately before R.",
         "U is before P.",
         "T is before Q.",
@@ -139914,7 +139914,7 @@ window.ORBIT_MOCK_DATA = {
         "Data Interpretation"
       ],
       "answerText": "2",
-      "figures":       [
+      "figures": [
         {
           "kind": "data-table",
           "origin": "original CAT-style practice data",
@@ -139969,7 +139969,7 @@ window.ORBIT_MOCK_DATA = {
         "Data Interpretation"
       ],
       "answerText": "14",
-      "figures":       [
+      "figures": [
         {
           "kind": "data-table",
           "origin": "original CAT-style practice data",
@@ -140030,7 +140030,7 @@ window.ORBIT_MOCK_DATA = {
         "5"
       ],
       "answer": 1,
-      "figures":       [
+      "figures": [
         {
           "kind": "data-table",
           "origin": "original CAT-style practice data",
@@ -140091,7 +140091,7 @@ window.ORBIT_MOCK_DATA = {
         "4"
       ],
       "answer": 1,
-      "figures":       [
+      "figures": [
         {
           "kind": "data-table",
           "origin": "original CAT-style practice data",
@@ -140152,7 +140152,7 @@ window.ORBIT_MOCK_DATA = {
         "D"
       ],
       "answer": 1,
-      "figures":       [
+      "figures": [
         {
           "kind": "data-table",
           "origin": "original CAT-style practice data",
@@ -140213,7 +140213,7 @@ window.ORBIT_MOCK_DATA = {
         "B scored equally against all three"
       ],
       "answer": 1,
-      "figures":       [
+      "figures": [
         {
           "kind": "data-table",
           "origin": "original CAT-style practice data",
@@ -140267,7 +140267,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Arithmetic"
       ],
-      "options":       [
+      "options": [
         "₹600",
         "₹580",
         "₹640",
@@ -140286,7 +140286,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Time and Work"
       ],
-      "options":       [
+      "options": [
         "5/12",
         "1/3",
         "7/18",
@@ -140476,7 +140476,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Speed, Time and Distance"
       ],
-      "options":       [
+      "options": [
         "3 h",
         "4.5 h",
         "6 h",
@@ -140495,7 +140495,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Algebra"
       ],
-      "options":       [
+      "options": [
         "12",
         "16",
         "18",
@@ -140514,7 +140514,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Averages"
       ],
-      "options":       [
+      "options": [
         "18",
         "22",
         "24",
@@ -149786,762 +149786,762 @@ window.ORBIT_MOCK_DATA = {
               ],
               "stream": "QA"
             },
-              {
-                "id": "topic-qa-geo-tri-03",
-                "kind": "practice",
-                "title": "Triangles & Similarity — Mock 03",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "Triangles & Similarity",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "Triangles & Similarity — Mock 03",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-tri-m3-q01",
-                      "geo-tri-m3-q02",
-                      "geo-tri-m3-q03",
-                      "geo-tri-m3-q04",
-                      "geo-tri-m3-q05",
-                      "geo-tri-m3-q06",
-                      "geo-tri-m3-q07",
-                      "geo-tri-m3-q08",
-                      "geo-tri-m3-q09",
-                      "geo-tri-m3-q10",
-                      "geo-tri-m3-q11",
-                      "geo-tri-m3-q12",
-                      "geo-tri-m3-q13",
-                      "geo-tri-m3-q14",
-                      "geo-tri-m3-q15",
-                      "geo-tri-m3-q16",
-                      "geo-tri-m3-q17",
-                      "geo-tri-m3-q18",
-                      "geo-tri-m3-q19",
-                      "geo-tri-m3-q20",
-                      "geo-tri-m3-q21",
-                      "geo-tri-m3-q22",
-                      "geo-tri-m3-q23",
-                      "geo-tri-m3-q24",
-                      "geo-tri-m3-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-tri-04",
-                "kind": "practice",
-                "title": "Triangles & Similarity — Mock 04",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "Triangles & Similarity",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "Triangles & Similarity — Mock 04",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-tri-m4-q01",
-                      "geo-tri-m4-q02",
-                      "geo-tri-m4-q03",
-                      "geo-tri-m4-q04",
-                      "geo-tri-m4-q05",
-                      "geo-tri-m4-q06",
-                      "geo-tri-m4-q07",
-                      "geo-tri-m4-q08",
-                      "geo-tri-m4-q09",
-                      "geo-tri-m4-q10",
-                      "geo-tri-m4-q11",
-                      "geo-tri-m4-q12",
-                      "geo-tri-m4-q13",
-                      "geo-tri-m4-q14",
-                      "geo-tri-m4-q15",
-                      "geo-tri-m4-q16",
-                      "geo-tri-m4-q17",
-                      "geo-tri-m4-q18",
-                      "geo-tri-m4-q19",
-                      "geo-tri-m4-q20",
-                      "geo-tri-m4-q21",
-                      "geo-tri-m4-q22",
-                      "geo-tri-m4-q23",
-                      "geo-tri-m4-q24",
-                      "geo-tri-m4-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-cir-03",
-                "kind": "practice",
-                "title": "Circles & Tangency — Mock 03",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "Circles & Tangency",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "Circles & Tangency — Mock 03",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-cir-m3-q01",
-                      "geo-cir-m3-q02",
-                      "geo-cir-m3-q03",
-                      "geo-cir-m3-q04",
-                      "geo-cir-m3-q05",
-                      "geo-cir-m3-q06",
-                      "geo-cir-m3-q07",
-                      "geo-cir-m3-q08",
-                      "geo-cir-m3-q09",
-                      "geo-cir-m3-q10",
-                      "geo-cir-m3-q11",
-                      "geo-cir-m3-q12",
-                      "geo-cir-m3-q13",
-                      "geo-cir-m3-q14",
-                      "geo-cir-m3-q15",
-                      "geo-cir-m3-q16",
-                      "geo-cir-m3-q17",
-                      "geo-cir-m3-q18",
-                      "geo-cir-m3-q19",
-                      "geo-cir-m3-q20",
-                      "geo-cir-m3-q21",
-                      "geo-cir-m3-q22",
-                      "geo-cir-m3-q23",
-                      "geo-cir-m3-q24",
-                      "geo-cir-m3-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-cir-04",
-                "kind": "practice",
-                "title": "Circles & Tangency — Mock 04",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "Circles & Tangency",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "Circles & Tangency — Mock 04",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-cir-m4-q01",
-                      "geo-cir-m4-q02",
-                      "geo-cir-m4-q03",
-                      "geo-cir-m4-q04",
-                      "geo-cir-m4-q05",
-                      "geo-cir-m4-q06",
-                      "geo-cir-m4-q07",
-                      "geo-cir-m4-q08",
-                      "geo-cir-m4-q09",
-                      "geo-cir-m4-q10",
-                      "geo-cir-m4-q11",
-                      "geo-cir-m4-q12",
-                      "geo-cir-m4-q13",
-                      "geo-cir-m4-q14",
-                      "geo-cir-m4-q15",
-                      "geo-cir-m4-q16",
-                      "geo-cir-m4-q17",
-                      "geo-cir-m4-q18",
-                      "geo-cir-m4-q19",
-                      "geo-cir-m4-q20",
-                      "geo-cir-m4-q21",
-                      "geo-cir-m4-q22",
-                      "geo-cir-m4-q23",
-                      "geo-cir-m4-q24",
-                      "geo-cir-m4-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-poly-03",
-                "kind": "practice",
-                "title": "Quadrilaterals & Polygons — Mock 03",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "Quadrilaterals & Polygons",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "Quadrilaterals & Polygons — Mock 03",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-poly-m3-q01",
-                      "geo-poly-m3-q02",
-                      "geo-poly-m3-q03",
-                      "geo-poly-m3-q04",
-                      "geo-poly-m3-q05",
-                      "geo-poly-m3-q06",
-                      "geo-poly-m3-q07",
-                      "geo-poly-m3-q08",
-                      "geo-poly-m3-q09",
-                      "geo-poly-m3-q10",
-                      "geo-poly-m3-q11",
-                      "geo-poly-m3-q12",
-                      "geo-poly-m3-q13",
-                      "geo-poly-m3-q14",
-                      "geo-poly-m3-q15",
-                      "geo-poly-m3-q16",
-                      "geo-poly-m3-q17",
-                      "geo-poly-m3-q18",
-                      "geo-poly-m3-q19",
-                      "geo-poly-m3-q20",
-                      "geo-poly-m3-q21",
-                      "geo-poly-m3-q22",
-                      "geo-poly-m3-q23",
-                      "geo-poly-m3-q24",
-                      "geo-poly-m3-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-poly-04",
-                "kind": "practice",
-                "title": "Quadrilaterals & Polygons — Mock 04",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "Quadrilaterals & Polygons",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "Quadrilaterals & Polygons — Mock 04",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-poly-m4-q01",
-                      "geo-poly-m4-q02",
-                      "geo-poly-m4-q03",
-                      "geo-poly-m4-q04",
-                      "geo-poly-m4-q05",
-                      "geo-poly-m4-q06",
-                      "geo-poly-m4-q07",
-                      "geo-poly-m4-q08",
-                      "geo-poly-m4-q09",
-                      "geo-poly-m4-q10",
-                      "geo-poly-m4-q11",
-                      "geo-poly-m4-q12",
-                      "geo-poly-m4-q13",
-                      "geo-poly-m4-q14",
-                      "geo-poly-m4-q15",
-                      "geo-poly-m4-q16",
-                      "geo-poly-m4-q17",
-                      "geo-poly-m4-q18",
-                      "geo-poly-m4-q19",
-                      "geo-poly-m4-q20",
-                      "geo-poly-m4-q21",
-                      "geo-poly-m4-q22",
-                      "geo-poly-m4-q23",
-                      "geo-poly-m4-q24",
-                      "geo-poly-m4-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-coord-03",
-                "kind": "practice",
-                "title": "Coordinate Geometry — Mock 03",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "Coordinate Geometry",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "Coordinate Geometry — Mock 03",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-coord-m3-q01",
-                      "geo-coord-m3-q02",
-                      "geo-coord-m3-q03",
-                      "geo-coord-m3-q04",
-                      "geo-coord-m3-q05",
-                      "geo-coord-m3-q06",
-                      "geo-coord-m3-q07",
-                      "geo-coord-m3-q08",
-                      "geo-coord-m3-q09",
-                      "geo-coord-m3-q10",
-                      "geo-coord-m3-q11",
-                      "geo-coord-m3-q12",
-                      "geo-coord-m3-q13",
-                      "geo-coord-m3-q14",
-                      "geo-coord-m3-q15",
-                      "geo-coord-m3-q16",
-                      "geo-coord-m3-q17",
-                      "geo-coord-m3-q18",
-                      "geo-coord-m3-q19",
-                      "geo-coord-m3-q20",
-                      "geo-coord-m3-q21",
-                      "geo-coord-m3-q22",
-                      "geo-coord-m3-q23",
-                      "geo-coord-m3-q24",
-                      "geo-coord-m3-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-coord-04",
-                "kind": "practice",
-                "title": "Coordinate Geometry — Mock 04",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "Coordinate Geometry",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "Coordinate Geometry — Mock 04",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-coord-m4-q01",
-                      "geo-coord-m4-q02",
-                      "geo-coord-m4-q03",
-                      "geo-coord-m4-q04",
-                      "geo-coord-m4-q05",
-                      "geo-coord-m4-q06",
-                      "geo-coord-m4-q07",
-                      "geo-coord-m4-q08",
-                      "geo-coord-m4-q09",
-                      "geo-coord-m4-q10",
-                      "geo-coord-m4-q11",
-                      "geo-coord-m4-q12",
-                      "geo-coord-m4-q13",
-                      "geo-coord-m4-q14",
-                      "geo-coord-m4-q15",
-                      "geo-coord-m4-q16",
-                      "geo-coord-m4-q17",
-                      "geo-coord-m4-q18",
-                      "geo-coord-m4-q19",
-                      "geo-coord-m4-q20",
-                      "geo-coord-m4-q21",
-                      "geo-coord-m4-q22",
-                      "geo-coord-m4-q23",
-                      "geo-coord-m4-q24",
-                      "geo-coord-m4-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-m2-03",
-                "kind": "practice",
-                "title": "2D Mensuration — Mock 03",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "2D Mensuration",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "2D Mensuration — Mock 03",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-m2-m3-q01",
-                      "geo-m2-m3-q02",
-                      "geo-m2-m3-q03",
-                      "geo-m2-m3-q04",
-                      "geo-m2-m3-q05",
-                      "geo-m2-m3-q06",
-                      "geo-m2-m3-q07",
-                      "geo-m2-m3-q08",
-                      "geo-m2-m3-q09",
-                      "geo-m2-m3-q10",
-                      "geo-m2-m3-q11",
-                      "geo-m2-m3-q12",
-                      "geo-m2-m3-q13",
-                      "geo-m2-m3-q14",
-                      "geo-m2-m3-q15",
-                      "geo-m2-m3-q16",
-                      "geo-m2-m3-q17",
-                      "geo-m2-m3-q18",
-                      "geo-m2-m3-q19",
-                      "geo-m2-m3-q20",
-                      "geo-m2-m3-q21",
-                      "geo-m2-m3-q22",
-                      "geo-m2-m3-q23",
-                      "geo-m2-m3-q24",
-                      "geo-m2-m3-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-m2-04",
-                "kind": "practice",
-                "title": "2D Mensuration — Mock 04",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "2D Mensuration",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "2D Mensuration — Mock 04",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-m2-m4-q01",
-                      "geo-m2-m4-q02",
-                      "geo-m2-m4-q03",
-                      "geo-m2-m4-q04",
-                      "geo-m2-m4-q05",
-                      "geo-m2-m4-q06",
-                      "geo-m2-m4-q07",
-                      "geo-m2-m4-q08",
-                      "geo-m2-m4-q09",
-                      "geo-m2-m4-q10",
-                      "geo-m2-m4-q11",
-                      "geo-m2-m4-q12",
-                      "geo-m2-m4-q13",
-                      "geo-m2-m4-q14",
-                      "geo-m2-m4-q15",
-                      "geo-m2-m4-q16",
-                      "geo-m2-m4-q17",
-                      "geo-m2-m4-q18",
-                      "geo-m2-m4-q19",
-                      "geo-m2-m4-q20",
-                      "geo-m2-m4-q21",
-                      "geo-m2-m4-q22",
-                      "geo-m2-m4-q23",
-                      "geo-m2-m4-q24",
-                      "geo-m2-m4-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-m3-03",
-                "kind": "practice",
-                "title": "3D Mensuration — Mock 03",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "3D Mensuration",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "3D Mensuration — Mock 03",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-m3-m3-q01",
-                      "geo-m3-m3-q02",
-                      "geo-m3-m3-q03",
-                      "geo-m3-m3-q04",
-                      "geo-m3-m3-q05",
-                      "geo-m3-m3-q06",
-                      "geo-m3-m3-q07",
-                      "geo-m3-m3-q08",
-                      "geo-m3-m3-q09",
-                      "geo-m3-m3-q10",
-                      "geo-m3-m3-q11",
-                      "geo-m3-m3-q12",
-                      "geo-m3-m3-q13",
-                      "geo-m3-m3-q14",
-                      "geo-m3-m3-q15",
-                      "geo-m3-m3-q16",
-                      "geo-m3-m3-q17",
-                      "geo-m3-m3-q18",
-                      "geo-m3-m3-q19",
-                      "geo-m3-m3-q20",
-                      "geo-m3-m3-q21",
-                      "geo-m3-m3-q22",
-                      "geo-m3-m3-q23",
-                      "geo-m3-m3-q24",
-                      "geo-m3-m3-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-m3-04",
-                "kind": "practice",
-                "title": "3D Mensuration — Mock 04",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "3D Mensuration",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "3D Mensuration — Mock 04",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-m3-m4-q01",
-                      "geo-m3-m4-q02",
-                      "geo-m3-m4-q03",
-                      "geo-m3-m4-q04",
-                      "geo-m3-m4-q05",
-                      "geo-m3-m4-q06",
-                      "geo-m3-m4-q07",
-                      "geo-m3-m4-q08",
-                      "geo-m3-m4-q09",
-                      "geo-m3-m4-q10",
-                      "geo-m3-m4-q11",
-                      "geo-m3-m4-q12",
-                      "geo-m3-m4-q13",
-                      "geo-m3-m4-q14",
-                      "geo-m3-m4-q15",
-                      "geo-m3-m4-q16",
-                      "geo-m3-m4-q17",
-                      "geo-m3-m4-q18",
-                      "geo-m3-m4-q19",
-                      "geo-m3-m4-q20",
-                      "geo-m3-m4-q21",
-                      "geo-m3-m4-q22",
-                      "geo-m3-m4-q23",
-                      "geo-m3-m4-q24",
-                      "geo-m3-m4-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-trig-03",
-                "kind": "practice",
-                "title": "Trigonometry & Heights — Mock 03",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "Trigonometry & Heights",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "Trigonometry & Heights — Mock 03",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-trig-m3-q01",
-                      "geo-trig-m3-q02",
-                      "geo-trig-m3-q03",
-                      "geo-trig-m3-q04",
-                      "geo-trig-m3-q05",
-                      "geo-trig-m3-q06",
-                      "geo-trig-m3-q07",
-                      "geo-trig-m3-q08",
-                      "geo-trig-m3-q09",
-                      "geo-trig-m3-q10",
-                      "geo-trig-m3-q11",
-                      "geo-trig-m3-q12",
-                      "geo-trig-m3-q13",
-                      "geo-trig-m3-q14",
-                      "geo-trig-m3-q15",
-                      "geo-trig-m3-q16",
-                      "geo-trig-m3-q17",
-                      "geo-trig-m3-q18",
-                      "geo-trig-m3-q19",
-                      "geo-trig-m3-q20",
-                      "geo-trig-m3-q21",
-                      "geo-trig-m3-q22",
-                      "geo-trig-m3-q23",
-                      "geo-trig-m3-q24",
-                      "geo-trig-m3-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              },
-              {
-                "id": "topic-qa-geo-trig-04",
-                "kind": "practice",
-                "title": "Trigonometry & Heights — Mock 04",
-                "subject": "QA",
-                "category": "QA",
-                "subcategory": "Geometry",
-                "subtopicGroup": "Trigonometry & Heights",
-                "durationMin": 40,
-                "questionCount": 25,
-                "correct": 4,
-                "negative": 1,
-                "negativeSA": 0,
-                "locked": false,
-                "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
-                "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
-                "sections": [
-                  {
-                    "key": "main",
-                    "short": "QA",
-                    "label": "Trigonometry & Heights — Mock 04",
-                    "qtype": "mixed",
-                    "count": 25,
-                    "questionIds": [
-                      "geo-trig-m4-q01",
-                      "geo-trig-m4-q02",
-                      "geo-trig-m4-q03",
-                      "geo-trig-m4-q04",
-                      "geo-trig-m4-q05",
-                      "geo-trig-m4-q06",
-                      "geo-trig-m4-q07",
-                      "geo-trig-m4-q08",
-                      "geo-trig-m4-q09",
-                      "geo-trig-m4-q10",
-                      "geo-trig-m4-q11",
-                      "geo-trig-m4-q12",
-                      "geo-trig-m4-q13",
-                      "geo-trig-m4-q14",
-                      "geo-trig-m4-q15",
-                      "geo-trig-m4-q16",
-                      "geo-trig-m4-q17",
-                      "geo-trig-m4-q18",
-                      "geo-trig-m4-q19",
-                      "geo-trig-m4-q20",
-                      "geo-trig-m4-q21",
-                      "geo-trig-m4-q22",
-                      "geo-trig-m4-q23",
-                      "geo-trig-m4-q24",
-                      "geo-trig-m4-q25"
-                    ]
-                  }
-                ],
-                "stream": "QA"
-              }
+            {
+              "id": "topic-qa-geo-tri-03",
+              "kind": "practice",
+              "title": "Triangles & Similarity — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Triangles & Similarity",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Triangles & Similarity — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-tri-m3-q01",
+                    "geo-tri-m3-q02",
+                    "geo-tri-m3-q03",
+                    "geo-tri-m3-q04",
+                    "geo-tri-m3-q05",
+                    "geo-tri-m3-q06",
+                    "geo-tri-m3-q07",
+                    "geo-tri-m3-q08",
+                    "geo-tri-m3-q09",
+                    "geo-tri-m3-q10",
+                    "geo-tri-m3-q11",
+                    "geo-tri-m3-q12",
+                    "geo-tri-m3-q13",
+                    "geo-tri-m3-q14",
+                    "geo-tri-m3-q15",
+                    "geo-tri-m3-q16",
+                    "geo-tri-m3-q17",
+                    "geo-tri-m3-q18",
+                    "geo-tri-m3-q19",
+                    "geo-tri-m3-q20",
+                    "geo-tri-m3-q21",
+                    "geo-tri-m3-q22",
+                    "geo-tri-m3-q23",
+                    "geo-tri-m3-q24",
+                    "geo-tri-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-tri-04",
+              "kind": "practice",
+              "title": "Triangles & Similarity — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Triangles & Similarity",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Triangles & Similarity — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-tri-m4-q01",
+                    "geo-tri-m4-q02",
+                    "geo-tri-m4-q03",
+                    "geo-tri-m4-q04",
+                    "geo-tri-m4-q05",
+                    "geo-tri-m4-q06",
+                    "geo-tri-m4-q07",
+                    "geo-tri-m4-q08",
+                    "geo-tri-m4-q09",
+                    "geo-tri-m4-q10",
+                    "geo-tri-m4-q11",
+                    "geo-tri-m4-q12",
+                    "geo-tri-m4-q13",
+                    "geo-tri-m4-q14",
+                    "geo-tri-m4-q15",
+                    "geo-tri-m4-q16",
+                    "geo-tri-m4-q17",
+                    "geo-tri-m4-q18",
+                    "geo-tri-m4-q19",
+                    "geo-tri-m4-q20",
+                    "geo-tri-m4-q21",
+                    "geo-tri-m4-q22",
+                    "geo-tri-m4-q23",
+                    "geo-tri-m4-q24",
+                    "geo-tri-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-cir-03",
+              "kind": "practice",
+              "title": "Circles & Tangency — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Circles & Tangency",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Circles & Tangency — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-cir-m3-q01",
+                    "geo-cir-m3-q02",
+                    "geo-cir-m3-q03",
+                    "geo-cir-m3-q04",
+                    "geo-cir-m3-q05",
+                    "geo-cir-m3-q06",
+                    "geo-cir-m3-q07",
+                    "geo-cir-m3-q08",
+                    "geo-cir-m3-q09",
+                    "geo-cir-m3-q10",
+                    "geo-cir-m3-q11",
+                    "geo-cir-m3-q12",
+                    "geo-cir-m3-q13",
+                    "geo-cir-m3-q14",
+                    "geo-cir-m3-q15",
+                    "geo-cir-m3-q16",
+                    "geo-cir-m3-q17",
+                    "geo-cir-m3-q18",
+                    "geo-cir-m3-q19",
+                    "geo-cir-m3-q20",
+                    "geo-cir-m3-q21",
+                    "geo-cir-m3-q22",
+                    "geo-cir-m3-q23",
+                    "geo-cir-m3-q24",
+                    "geo-cir-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-cir-04",
+              "kind": "practice",
+              "title": "Circles & Tangency — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Circles & Tangency",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Circles & Tangency — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-cir-m4-q01",
+                    "geo-cir-m4-q02",
+                    "geo-cir-m4-q03",
+                    "geo-cir-m4-q04",
+                    "geo-cir-m4-q05",
+                    "geo-cir-m4-q06",
+                    "geo-cir-m4-q07",
+                    "geo-cir-m4-q08",
+                    "geo-cir-m4-q09",
+                    "geo-cir-m4-q10",
+                    "geo-cir-m4-q11",
+                    "geo-cir-m4-q12",
+                    "geo-cir-m4-q13",
+                    "geo-cir-m4-q14",
+                    "geo-cir-m4-q15",
+                    "geo-cir-m4-q16",
+                    "geo-cir-m4-q17",
+                    "geo-cir-m4-q18",
+                    "geo-cir-m4-q19",
+                    "geo-cir-m4-q20",
+                    "geo-cir-m4-q21",
+                    "geo-cir-m4-q22",
+                    "geo-cir-m4-q23",
+                    "geo-cir-m4-q24",
+                    "geo-cir-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-poly-03",
+              "kind": "practice",
+              "title": "Quadrilaterals & Polygons — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Quadrilaterals & Polygons",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Quadrilaterals & Polygons — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-poly-m3-q01",
+                    "geo-poly-m3-q02",
+                    "geo-poly-m3-q03",
+                    "geo-poly-m3-q04",
+                    "geo-poly-m3-q05",
+                    "geo-poly-m3-q06",
+                    "geo-poly-m3-q07",
+                    "geo-poly-m3-q08",
+                    "geo-poly-m3-q09",
+                    "geo-poly-m3-q10",
+                    "geo-poly-m3-q11",
+                    "geo-poly-m3-q12",
+                    "geo-poly-m3-q13",
+                    "geo-poly-m3-q14",
+                    "geo-poly-m3-q15",
+                    "geo-poly-m3-q16",
+                    "geo-poly-m3-q17",
+                    "geo-poly-m3-q18",
+                    "geo-poly-m3-q19",
+                    "geo-poly-m3-q20",
+                    "geo-poly-m3-q21",
+                    "geo-poly-m3-q22",
+                    "geo-poly-m3-q23",
+                    "geo-poly-m3-q24",
+                    "geo-poly-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-poly-04",
+              "kind": "practice",
+              "title": "Quadrilaterals & Polygons — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Quadrilaterals & Polygons",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Quadrilaterals & Polygons — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-poly-m4-q01",
+                    "geo-poly-m4-q02",
+                    "geo-poly-m4-q03",
+                    "geo-poly-m4-q04",
+                    "geo-poly-m4-q05",
+                    "geo-poly-m4-q06",
+                    "geo-poly-m4-q07",
+                    "geo-poly-m4-q08",
+                    "geo-poly-m4-q09",
+                    "geo-poly-m4-q10",
+                    "geo-poly-m4-q11",
+                    "geo-poly-m4-q12",
+                    "geo-poly-m4-q13",
+                    "geo-poly-m4-q14",
+                    "geo-poly-m4-q15",
+                    "geo-poly-m4-q16",
+                    "geo-poly-m4-q17",
+                    "geo-poly-m4-q18",
+                    "geo-poly-m4-q19",
+                    "geo-poly-m4-q20",
+                    "geo-poly-m4-q21",
+                    "geo-poly-m4-q22",
+                    "geo-poly-m4-q23",
+                    "geo-poly-m4-q24",
+                    "geo-poly-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-coord-03",
+              "kind": "practice",
+              "title": "Coordinate Geometry — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Coordinate Geometry",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Coordinate Geometry — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-coord-m3-q01",
+                    "geo-coord-m3-q02",
+                    "geo-coord-m3-q03",
+                    "geo-coord-m3-q04",
+                    "geo-coord-m3-q05",
+                    "geo-coord-m3-q06",
+                    "geo-coord-m3-q07",
+                    "geo-coord-m3-q08",
+                    "geo-coord-m3-q09",
+                    "geo-coord-m3-q10",
+                    "geo-coord-m3-q11",
+                    "geo-coord-m3-q12",
+                    "geo-coord-m3-q13",
+                    "geo-coord-m3-q14",
+                    "geo-coord-m3-q15",
+                    "geo-coord-m3-q16",
+                    "geo-coord-m3-q17",
+                    "geo-coord-m3-q18",
+                    "geo-coord-m3-q19",
+                    "geo-coord-m3-q20",
+                    "geo-coord-m3-q21",
+                    "geo-coord-m3-q22",
+                    "geo-coord-m3-q23",
+                    "geo-coord-m3-q24",
+                    "geo-coord-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-coord-04",
+              "kind": "practice",
+              "title": "Coordinate Geometry — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Coordinate Geometry",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Coordinate Geometry — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-coord-m4-q01",
+                    "geo-coord-m4-q02",
+                    "geo-coord-m4-q03",
+                    "geo-coord-m4-q04",
+                    "geo-coord-m4-q05",
+                    "geo-coord-m4-q06",
+                    "geo-coord-m4-q07",
+                    "geo-coord-m4-q08",
+                    "geo-coord-m4-q09",
+                    "geo-coord-m4-q10",
+                    "geo-coord-m4-q11",
+                    "geo-coord-m4-q12",
+                    "geo-coord-m4-q13",
+                    "geo-coord-m4-q14",
+                    "geo-coord-m4-q15",
+                    "geo-coord-m4-q16",
+                    "geo-coord-m4-q17",
+                    "geo-coord-m4-q18",
+                    "geo-coord-m4-q19",
+                    "geo-coord-m4-q20",
+                    "geo-coord-m4-q21",
+                    "geo-coord-m4-q22",
+                    "geo-coord-m4-q23",
+                    "geo-coord-m4-q24",
+                    "geo-coord-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-m2-03",
+              "kind": "practice",
+              "title": "2D Mensuration — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "2D Mensuration",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "2D Mensuration — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-m2-m3-q01",
+                    "geo-m2-m3-q02",
+                    "geo-m2-m3-q03",
+                    "geo-m2-m3-q04",
+                    "geo-m2-m3-q05",
+                    "geo-m2-m3-q06",
+                    "geo-m2-m3-q07",
+                    "geo-m2-m3-q08",
+                    "geo-m2-m3-q09",
+                    "geo-m2-m3-q10",
+                    "geo-m2-m3-q11",
+                    "geo-m2-m3-q12",
+                    "geo-m2-m3-q13",
+                    "geo-m2-m3-q14",
+                    "geo-m2-m3-q15",
+                    "geo-m2-m3-q16",
+                    "geo-m2-m3-q17",
+                    "geo-m2-m3-q18",
+                    "geo-m2-m3-q19",
+                    "geo-m2-m3-q20",
+                    "geo-m2-m3-q21",
+                    "geo-m2-m3-q22",
+                    "geo-m2-m3-q23",
+                    "geo-m2-m3-q24",
+                    "geo-m2-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-m2-04",
+              "kind": "practice",
+              "title": "2D Mensuration — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "2D Mensuration",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "2D Mensuration — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-m2-m4-q01",
+                    "geo-m2-m4-q02",
+                    "geo-m2-m4-q03",
+                    "geo-m2-m4-q04",
+                    "geo-m2-m4-q05",
+                    "geo-m2-m4-q06",
+                    "geo-m2-m4-q07",
+                    "geo-m2-m4-q08",
+                    "geo-m2-m4-q09",
+                    "geo-m2-m4-q10",
+                    "geo-m2-m4-q11",
+                    "geo-m2-m4-q12",
+                    "geo-m2-m4-q13",
+                    "geo-m2-m4-q14",
+                    "geo-m2-m4-q15",
+                    "geo-m2-m4-q16",
+                    "geo-m2-m4-q17",
+                    "geo-m2-m4-q18",
+                    "geo-m2-m4-q19",
+                    "geo-m2-m4-q20",
+                    "geo-m2-m4-q21",
+                    "geo-m2-m4-q22",
+                    "geo-m2-m4-q23",
+                    "geo-m2-m4-q24",
+                    "geo-m2-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-m3-03",
+              "kind": "practice",
+              "title": "3D Mensuration — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "3D Mensuration",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "3D Mensuration — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-m3-m3-q01",
+                    "geo-m3-m3-q02",
+                    "geo-m3-m3-q03",
+                    "geo-m3-m3-q04",
+                    "geo-m3-m3-q05",
+                    "geo-m3-m3-q06",
+                    "geo-m3-m3-q07",
+                    "geo-m3-m3-q08",
+                    "geo-m3-m3-q09",
+                    "geo-m3-m3-q10",
+                    "geo-m3-m3-q11",
+                    "geo-m3-m3-q12",
+                    "geo-m3-m3-q13",
+                    "geo-m3-m3-q14",
+                    "geo-m3-m3-q15",
+                    "geo-m3-m3-q16",
+                    "geo-m3-m3-q17",
+                    "geo-m3-m3-q18",
+                    "geo-m3-m3-q19",
+                    "geo-m3-m3-q20",
+                    "geo-m3-m3-q21",
+                    "geo-m3-m3-q22",
+                    "geo-m3-m3-q23",
+                    "geo-m3-m3-q24",
+                    "geo-m3-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-m3-04",
+              "kind": "practice",
+              "title": "3D Mensuration — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "3D Mensuration",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "3D Mensuration — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-m3-m4-q01",
+                    "geo-m3-m4-q02",
+                    "geo-m3-m4-q03",
+                    "geo-m3-m4-q04",
+                    "geo-m3-m4-q05",
+                    "geo-m3-m4-q06",
+                    "geo-m3-m4-q07",
+                    "geo-m3-m4-q08",
+                    "geo-m3-m4-q09",
+                    "geo-m3-m4-q10",
+                    "geo-m3-m4-q11",
+                    "geo-m3-m4-q12",
+                    "geo-m3-m4-q13",
+                    "geo-m3-m4-q14",
+                    "geo-m3-m4-q15",
+                    "geo-m3-m4-q16",
+                    "geo-m3-m4-q17",
+                    "geo-m3-m4-q18",
+                    "geo-m3-m4-q19",
+                    "geo-m3-m4-q20",
+                    "geo-m3-m4-q21",
+                    "geo-m3-m4-q22",
+                    "geo-m3-m4-q23",
+                    "geo-m3-m4-q24",
+                    "geo-m3-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-trig-03",
+              "kind": "practice",
+              "title": "Trigonometry & Heights — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Trigonometry & Heights",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Trigonometry & Heights — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-trig-m3-q01",
+                    "geo-trig-m3-q02",
+                    "geo-trig-m3-q03",
+                    "geo-trig-m3-q04",
+                    "geo-trig-m3-q05",
+                    "geo-trig-m3-q06",
+                    "geo-trig-m3-q07",
+                    "geo-trig-m3-q08",
+                    "geo-trig-m3-q09",
+                    "geo-trig-m3-q10",
+                    "geo-trig-m3-q11",
+                    "geo-trig-m3-q12",
+                    "geo-trig-m3-q13",
+                    "geo-trig-m3-q14",
+                    "geo-trig-m3-q15",
+                    "geo-trig-m3-q16",
+                    "geo-trig-m3-q17",
+                    "geo-trig-m3-q18",
+                    "geo-trig-m3-q19",
+                    "geo-trig-m3-q20",
+                    "geo-trig-m3-q21",
+                    "geo-trig-m3-q22",
+                    "geo-trig-m3-q23",
+                    "geo-trig-m3-q24",
+                    "geo-trig-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-trig-04",
+              "kind": "practice",
+              "title": "Trigonometry & Heights — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Trigonometry & Heights",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Trigonometry & Heights — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-trig-m4-q01",
+                    "geo-trig-m4-q02",
+                    "geo-trig-m4-q03",
+                    "geo-trig-m4-q04",
+                    "geo-trig-m4-q05",
+                    "geo-trig-m4-q06",
+                    "geo-trig-m4-q07",
+                    "geo-trig-m4-q08",
+                    "geo-trig-m4-q09",
+                    "geo-trig-m4-q10",
+                    "geo-trig-m4-q11",
+                    "geo-trig-m4-q12",
+                    "geo-trig-m4-q13",
+                    "geo-trig-m4-q14",
+                    "geo-trig-m4-q15",
+                    "geo-trig-m4-q16",
+                    "geo-trig-m4-q17",
+                    "geo-trig-m4-q18",
+                    "geo-trig-m4-q19",
+                    "geo-trig-m4-q20",
+                    "geo-trig-m4-q21",
+                    "geo-trig-m4-q22",
+                    "geo-trig-m4-q23",
+                    "geo-trig-m4-q24",
+                    "geo-trig-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            }
           ]
         },
         {
@@ -155137,6 +155137,432 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-arithmetic-cat-simple-compound-interest",
+            "kind": "topicmock",
+            "title": "Simple & Compound Interest — 8 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Simple & Compound Interest",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Simple & Compound Interest"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2018 (2) · CAT 2019 (2) · CAT 2020 (1) · CAT 2021 (1) · CAT 2023 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-03": "CAT 2018",
+              "cat-2018-slot-2-qa-05": "CAT 2018",
+              "cat-2019-slot-1-qa-29": "CAT 2019",
+              "cat-2019-slot-2-qa-32": "CAT 2019",
+              "cat-pyq-2020-qa-03": "CAT 2020",
+              "cat-pyq-2021-qa-10": "CAT 2021",
+              "cat-pyq-2023-qa-16": "CAT 2023",
+              "cat-pyq-2024-qa-14": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Simple & Compound Interest",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-03",
+                  "cat-2018-slot-2-qa-05",
+                  "cat-2019-slot-1-qa-29",
+                  "cat-2019-slot-2-qa-32",
+                  "cat-pyq-2020-qa-03",
+                  "cat-pyq-2021-qa-10",
+                  "cat-pyq-2023-qa-16",
+                  "cat-pyq-2024-qa-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-speed-time-distance",
+            "kind": "topicmock",
+            "title": "Speed, Time & Distance — 14 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Speed, Time & Distance",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Speed, Time & Distance"
+            },
+            "durationMin": 21,
+            "questionCount": 14,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2018 (4) · CAT 2019 (2) · CAT 2020 (4) · CAT 2021 (1) · CAT 2023 (2) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-01": "CAT 2018",
+              "cat-2018-slot-2-qa-01": "CAT 2018",
+              "cat-2018-slot-1-qa-02": "CAT 2018",
+              "cat-2018-slot-2-qa-02": "CAT 2018",
+              "cat-2019-slot-2-qa-14": "CAT 2019",
+              "cat-2019-slot-1-qa-20": "CAT 2019",
+              "cat-pyq-2020-qa-04": "CAT 2020",
+              "cat-pyq-2020-qa-07": "CAT 2020",
+              "cat-pyq-2020-qa-14": "CAT 2020",
+              "cat-pyq-2020-qa-19": "CAT 2020",
+              "cat-pyq-2021-qa-21": "CAT 2021",
+              "cat-pyq-2023-qa-13": "CAT 2023",
+              "cat-pyq-2023-qa-15": "CAT 2023",
+              "cat-pyq-2024-qa-21": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Speed, Time & Distance",
+                "qtype": "mixed",
+                "count": 14,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-01",
+                  "cat-2018-slot-2-qa-01",
+                  "cat-2018-slot-1-qa-02",
+                  "cat-2018-slot-2-qa-02",
+                  "cat-2019-slot-2-qa-14",
+                  "cat-2019-slot-1-qa-20",
+                  "cat-pyq-2020-qa-04",
+                  "cat-pyq-2020-qa-07",
+                  "cat-pyq-2020-qa-14",
+                  "cat-pyq-2020-qa-19",
+                  "cat-pyq-2021-qa-21",
+                  "cat-pyq-2023-qa-13",
+                  "cat-pyq-2023-qa-15",
+                  "cat-pyq-2024-qa-21"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-averages",
+            "kind": "topicmock",
+            "title": "Averages — 9 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Averages",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Averages"
+            },
+            "durationMin": 14,
+            "questionCount": 9,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2018 (2) · CAT 2020 (2) · CAT 2021 (2) · CAT 2023 (2) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-2-qa-03": "CAT 2018",
+              "cat-2018-slot-1-qa-05": "CAT 2018",
+              "cat-pyq-2020-qa-08": "CAT 2020",
+              "cat-pyq-2020-qa-10": "CAT 2020",
+              "cat-pyq-2021-qa-07": "CAT 2021",
+              "cat-pyq-2021-qa-16": "CAT 2021",
+              "cat-pyq-2023-qa-08": "CAT 2023",
+              "cat-pyq-2023-qa-10": "CAT 2023",
+              "cat-pyq-2024-qa-13": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Averages",
+                "qtype": "mixed",
+                "count": 9,
+                "questionIds": [
+                  "cat-2018-slot-2-qa-03",
+                  "cat-2018-slot-1-qa-05",
+                  "cat-pyq-2020-qa-08",
+                  "cat-pyq-2020-qa-10",
+                  "cat-pyq-2021-qa-07",
+                  "cat-pyq-2021-qa-16",
+                  "cat-pyq-2023-qa-08",
+                  "cat-pyq-2023-qa-10",
+                  "cat-pyq-2024-qa-13"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-profit-loss-discount",
+            "kind": "topicmock",
+            "title": "Profit, Loss & Discount — 5 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Profit, Loss & Discount",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Profit, Loss & Discount"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2020 (1) · CAT 2021 (2) · CAT 2023 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2020-qa-12": "CAT 2020",
+              "cat-pyq-2021-qa-03": "CAT 2021",
+              "cat-pyq-2021-qa-09": "CAT 2021",
+              "cat-pyq-2023-qa-12": "CAT 2023",
+              "cat-pyq-2024-qa-12": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Profit, Loss & Discount",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2020-qa-12",
+                  "cat-pyq-2021-qa-03",
+                  "cat-pyq-2021-qa-09",
+                  "cat-pyq-2023-qa-12",
+                  "cat-pyq-2024-qa-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-mixtures-alligation",
+            "kind": "topicmock",
+            "title": "Mixtures & Alligation — 9 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Mixtures & Alligation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mixtures & Alligation"
+            },
+            "durationMin": 14,
+            "questionCount": 9,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2019 (1) · CAT 2020 (3) · CAT 2021 (2) · CAT 2023 (2) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2019-slot-1-qa-15": "CAT 2019",
+              "cat-pyq-2020-qa-15": "CAT 2020",
+              "cat-pyq-2020-qa-24": "CAT 2020",
+              "cat-pyq-2020-qa-26": "CAT 2020",
+              "cat-pyq-2021-qa-05": "CAT 2021",
+              "cat-pyq-2021-qa-11": "CAT 2021",
+              "cat-pyq-2023-qa-05": "CAT 2023",
+              "cat-pyq-2023-qa-11": "CAT 2023",
+              "cat-pyq-2024-qa-20": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mixtures & Alligation",
+                "qtype": "mixed",
+                "count": 9,
+                "questionIds": [
+                  "cat-2019-slot-1-qa-15",
+                  "cat-pyq-2020-qa-15",
+                  "cat-pyq-2020-qa-24",
+                  "cat-pyq-2020-qa-26",
+                  "cat-pyq-2021-qa-05",
+                  "cat-pyq-2021-qa-11",
+                  "cat-pyq-2023-qa-05",
+                  "cat-pyq-2023-qa-11",
+                  "cat-pyq-2024-qa-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-percentages",
+            "kind": "topicmock",
+            "title": "Percentages — 5 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Percentages",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Percentages"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2019 (3) · CAT 2020 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019, CAT 2020, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2019-slot-2-qa-17": "CAT 2019",
+              "cat-2019-slot-1-qa-23": "CAT 2019",
+              "cat-2019-slot-2-qa-34": "CAT 2019",
+              "cat-pyq-2020-qa-23": "CAT 2020",
+              "cat-pyq-2024-qa-18": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Percentages",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-2019-slot-2-qa-17",
+                  "cat-2019-slot-1-qa-23",
+                  "cat-2019-slot-2-qa-34",
+                  "cat-pyq-2020-qa-23",
+                  "cat-pyq-2024-qa-18"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-time-work-pipes",
+            "kind": "topicmock",
+            "title": "Time, Work & Pipes — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Time, Work & Pipes",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Time, Work & Pipes"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2021 (2) · CAT 2023 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2021-qa-12": "CAT 2021",
+              "cat-pyq-2021-qa-19": "CAT 2021",
+              "cat-pyq-2023-qa-14": "CAT 2023",
+              "cat-pyq-2024-qa-04": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Time, Work & Pipes",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2021-qa-12",
+                  "cat-pyq-2021-qa-19",
+                  "cat-pyq-2023-qa-14",
+                  "cat-pyq-2024-qa-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-ratio-proportion-variation",
+            "kind": "topicmock",
+            "title": "Ratio, Proportion & Variation — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Ratio, Proportion & Variation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Ratio, Proportion & Variation"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2021 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2021-qa-17": "CAT 2021",
+              "cat-pyq-2024-qa-15": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Ratio, Proportion & Variation",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "cat-pyq-2021-qa-17",
+                  "cat-pyq-2024-qa-15"
+                ]
+              }
+            ]
+          }
         ]
       },
       "algebra": {
@@ -156305,6 +156731,281 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-algebra-cat-quadratic-equations",
+            "kind": "topicmock",
+            "title": "Quadratic Equations — 16 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Quadratic Equations",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Quadratic Equations"
+            },
+            "durationMin": 24,
+            "questionCount": 16,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2018 (4) · CAT 2019 (3) · CAT 2020 (2) · CAT 2021 (1) · CAT 2023 (4) · CAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-26": "CAT 2018",
+              "cat-2018-slot-2-qa-27": "CAT 2018",
+              "cat-2018-slot-1-qa-30": "CAT 2018",
+              "cat-2018-slot-2-qa-31": "CAT 2018",
+              "cat-2019-slot-2-qa-10": "CAT 2019",
+              "cat-2019-slot-1-qa-19": "CAT 2019",
+              "cat-2019-slot-1-qa-33": "CAT 2019",
+              "cat-pyq-2020-qa-02": "CAT 2020",
+              "cat-pyq-2020-qa-11": "CAT 2020",
+              "cat-pyq-2021-qa-01": "CAT 2021",
+              "cat-pyq-2023-qa-01": "CAT 2023",
+              "cat-pyq-2023-qa-04": "CAT 2023",
+              "cat-pyq-2023-qa-06": "CAT 2023",
+              "cat-pyq-2023-qa-07": "CAT 2023",
+              "cat-pyq-2024-qa-10": "CAT 2024",
+              "cat-pyq-2024-qa-17": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Quadratic Equations",
+                "qtype": "mixed",
+                "count": 16,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-26",
+                  "cat-2018-slot-2-qa-27",
+                  "cat-2018-slot-1-qa-30",
+                  "cat-2018-slot-2-qa-31",
+                  "cat-2019-slot-2-qa-10",
+                  "cat-2019-slot-1-qa-19",
+                  "cat-2019-slot-1-qa-33",
+                  "cat-pyq-2020-qa-02",
+                  "cat-pyq-2020-qa-11",
+                  "cat-pyq-2021-qa-01",
+                  "cat-pyq-2023-qa-01",
+                  "cat-pyq-2023-qa-04",
+                  "cat-pyq-2023-qa-06",
+                  "cat-pyq-2023-qa-07",
+                  "cat-pyq-2024-qa-10",
+                  "cat-pyq-2024-qa-17"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-cat-logarithms",
+            "kind": "topicmock",
+            "title": "Logarithms — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Logarithms",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Logarithms"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2020 (2) · CAT 2021 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020, CAT 2021, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2020-qa-05": "CAT 2020",
+              "cat-pyq-2020-qa-21": "CAT 2020",
+              "cat-pyq-2021-qa-04": "CAT 2021",
+              "cat-pyq-2024-qa-07": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Logarithms",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2020-qa-05",
+                  "cat-pyq-2020-qa-21",
+                  "cat-pyq-2021-qa-04",
+                  "cat-pyq-2024-qa-07"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-cat-indices-surds",
+            "kind": "topicmock",
+            "title": "Indices & Surds — 8 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Indices & Surds",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Indices & Surds"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2019 (2) · CAT 2020 (1) · CAT 2023 (2) · CAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019, CAT 2020, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2019-slot-2-qa-06": "CAT 2019",
+              "cat-2019-slot-2-qa-31": "CAT 2019",
+              "cat-pyq-2020-qa-06": "CAT 2020",
+              "cat-pyq-2023-qa-02": "CAT 2023",
+              "cat-pyq-2023-qa-21": "CAT 2023",
+              "cat-pyq-2024-qa-02": "CAT 2024",
+              "cat-pyq-2024-qa-05": "CAT 2024",
+              "cat-pyq-2024-qa-08": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Indices & Surds",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "cat-2019-slot-2-qa-06",
+                  "cat-2019-slot-2-qa-31",
+                  "cat-pyq-2020-qa-06",
+                  "cat-pyq-2023-qa-02",
+                  "cat-pyq-2023-qa-21",
+                  "cat-pyq-2024-qa-02",
+                  "cat-pyq-2024-qa-05",
+                  "cat-pyq-2024-qa-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-cat-inequalities-modulus",
+            "kind": "topicmock",
+            "title": "Inequalities & Modulus — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Inequalities & Modulus",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Inequalities & Modulus"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2018 (1) · CAT 2021 (2) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2021, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-2-qa-28": "CAT 2018",
+              "cat-pyq-2021-qa-02": "CAT 2021",
+              "cat-pyq-2021-qa-08": "CAT 2021",
+              "cat-pyq-2024-qa-01": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Inequalities & Modulus",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-2018-slot-2-qa-28",
+                  "cat-pyq-2021-qa-02",
+                  "cat-pyq-2021-qa-08",
+                  "cat-pyq-2024-qa-01"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-cat-sequences-series",
+            "kind": "topicmock",
+            "title": "Sequences & Series — 7 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Sequences & Series",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Sequences & Series"
+            },
+            "durationMin": 10,
+            "questionCount": 7,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2018 (1) · CAT 2019 (2) · CAT 2021 (2) · CAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2021, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-2-qa-30": "CAT 2018",
+              "cat-2019-slot-1-qa-12": "CAT 2019",
+              "cat-2019-slot-2-qa-29": "CAT 2019",
+              "cat-pyq-2021-qa-18": "CAT 2021",
+              "cat-pyq-2021-qa-22": "CAT 2021",
+              "cat-pyq-2024-qa-09": "CAT 2024",
+              "cat-pyq-2024-qa-19": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sequences & Series",
+                "qtype": "mixed",
+                "count": 7,
+                "questionIds": [
+                  "cat-2018-slot-2-qa-30",
+                  "cat-2019-slot-1-qa-12",
+                  "cat-2019-slot-2-qa-29",
+                  "cat-pyq-2021-qa-18",
+                  "cat-pyq-2021-qa-22",
+                  "cat-pyq-2024-qa-09",
+                  "cat-pyq-2024-qa-19"
+                ]
+              }
+            ]
+          }
         ]
       },
       "geometry": {
@@ -157083,6 +157784,120 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-geometry-cat-mensuration",
+            "kind": "topicmock",
+            "title": "Mensuration — 5 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Mensuration",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mensuration"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2018 (1) · CAT 2020 (3) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2020, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-20": "CAT 2018",
+              "cat-pyq-2020-qa-16": "CAT 2020",
+              "cat-pyq-2020-qa-17": "CAT 2020",
+              "cat-pyq-2020-qa-22": "CAT 2020",
+              "cat-pyq-2024-qa-06": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mensuration",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-20",
+                  "cat-pyq-2020-qa-16",
+                  "cat-pyq-2020-qa-17",
+                  "cat-pyq-2020-qa-22",
+                  "cat-pyq-2024-qa-06"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-cat-triangles-polygons",
+            "kind": "topicmock",
+            "title": "Triangles & Polygons — 12 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Triangles & Polygons",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Triangles & Polygons"
+            },
+            "durationMin": 18,
+            "questionCount": 12,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2018 (1) · CAT 2019 (3) · CAT 2020 (1) · CAT 2021 (3) · CAT 2023 (3) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-2-qa-20": "CAT 2018",
+              "cat-2019-slot-1-qa-06": "CAT 2019",
+              "cat-2019-slot-1-qa-08": "CAT 2019",
+              "cat-2019-slot-2-qa-11": "CAT 2019",
+              "cat-pyq-2020-qa-18": "CAT 2020",
+              "cat-pyq-2021-qa-06": "CAT 2021",
+              "cat-pyq-2021-qa-14": "CAT 2021",
+              "cat-pyq-2021-qa-15": "CAT 2021",
+              "cat-pyq-2023-qa-17": "CAT 2023",
+              "cat-pyq-2023-qa-18": "CAT 2023",
+              "cat-pyq-2023-qa-19": "CAT 2023",
+              "cat-pyq-2024-qa-16": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Triangles & Polygons",
+                "qtype": "mixed",
+                "count": 12,
+                "questionIds": [
+                  "cat-2018-slot-2-qa-20",
+                  "cat-2019-slot-1-qa-06",
+                  "cat-2019-slot-1-qa-08",
+                  "cat-2019-slot-2-qa-11",
+                  "cat-pyq-2020-qa-18",
+                  "cat-pyq-2021-qa-06",
+                  "cat-pyq-2021-qa-14",
+                  "cat-pyq-2021-qa-15",
+                  "cat-pyq-2023-qa-17",
+                  "cat-pyq-2023-qa-18",
+                  "cat-pyq-2023-qa-19",
+                  "cat-pyq-2024-qa-16"
+                ]
+              }
+            ]
+          }
         ]
       },
       "numbers": {
@@ -157426,6 +158241,96 @@ window.ORBIT_MOCK_DATA = {
                   "jip25-lr-24",
                   "jip26-lr-20",
                   "jip26-lr-22"
+                ]
+              }
+            ]
+          }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-numbers-cat-number-system",
+            "kind": "topicmock",
+            "title": "Number System — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System",
+            "section": "numbers",
+            "subtopicGroup": "Number System",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Number System"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2018 (2) · CAT 2023 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-27": "CAT 2018",
+              "cat-2018-slot-1-qa-28": "CAT 2018",
+              "cat-pyq-2023-qa-03": "CAT 2023",
+              "cat-pyq-2024-qa-22": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Number System",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-27",
+                  "cat-2018-slot-1-qa-28",
+                  "cat-pyq-2023-qa-03",
+                  "cat-pyq-2024-qa-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-numbers-cat-sets-venn-diagrams",
+            "kind": "topicmock",
+            "title": "Sets & Venn Diagrams — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System",
+            "section": "numbers",
+            "subtopicGroup": "Sets & Venn Diagrams",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Sets & Venn Diagrams"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-qa-11": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sets & Venn Diagrams",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "cat-pyq-2024-qa-11"
                 ]
               }
             ]
@@ -157896,6 +158801,83 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-modern-cat-permutation-combination",
+            "kind": "topicmock",
+            "title": "Permutation & Combination — 18 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Modern Maths",
+            "section": "modern",
+            "subtopicGroup": "Permutation & Combination",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Permutation & Combination"
+            },
+            "durationMin": 27,
+            "questionCount": 18,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2018 (5) · CAT 2019 (4) · CAT 2020 (4) · CAT 2021 (2) · CAT 2023 (2) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-04": "CAT 2018",
+              "cat-2018-slot-2-qa-04": "CAT 2018",
+              "cat-2018-slot-2-qa-29": "CAT 2018",
+              "cat-2018-slot-1-qa-29": "CAT 2018",
+              "cat-2018-slot-1-qa-31": "CAT 2018",
+              "cat-2019-slot-1-qa-02": "CAT 2019",
+              "cat-2019-slot-1-qa-16": "CAT 2019",
+              "cat-2019-slot-2-qa-22": "CAT 2019",
+              "cat-2019-slot-2-qa-26": "CAT 2019",
+              "cat-pyq-2020-qa-01": "CAT 2020",
+              "cat-pyq-2020-qa-13": "CAT 2020",
+              "cat-pyq-2020-qa-20": "CAT 2020",
+              "cat-pyq-2020-qa-25": "CAT 2020",
+              "cat-pyq-2021-qa-13": "CAT 2021",
+              "cat-pyq-2021-qa-20": "CAT 2021",
+              "cat-pyq-2023-qa-20": "CAT 2023",
+              "cat-pyq-2023-qa-22": "CAT 2023",
+              "cat-pyq-2024-qa-03": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Permutation & Combination",
+                "qtype": "mixed",
+                "count": 18,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-04",
+                  "cat-2018-slot-2-qa-04",
+                  "cat-2018-slot-2-qa-29",
+                  "cat-2018-slot-1-qa-29",
+                  "cat-2018-slot-1-qa-31",
+                  "cat-2019-slot-1-qa-02",
+                  "cat-2019-slot-1-qa-16",
+                  "cat-2019-slot-2-qa-22",
+                  "cat-2019-slot-2-qa-26",
+                  "cat-pyq-2020-qa-01",
+                  "cat-pyq-2020-qa-13",
+                  "cat-pyq-2020-qa-20",
+                  "cat-pyq-2020-qa-25",
+                  "cat-pyq-2021-qa-13",
+                  "cat-pyq-2021-qa-20",
+                  "cat-pyq-2023-qa-20",
+                  "cat-pyq-2023-qa-22",
+                  "cat-pyq-2024-qa-03"
+                ]
+              }
+            ]
+          }
         ]
       },
       "varc": {
@@ -157960,7 +158942,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 30,
@@ -158059,7 +159041,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 30,
@@ -158157,7 +159139,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 29,
@@ -158252,7 +159234,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Paragraph Completion",
                 "qtype": "mixed",
                 "count": 27,
@@ -158348,7 +159330,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Para Jumbles",
                 "qtype": "mixed",
                 "count": 30,
@@ -158421,7 +159403,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Para Jumbles",
                 "qtype": "mixed",
                 "count": 4,
@@ -158494,7 +159476,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Sentence Correction",
                 "qtype": "mixed",
                 "count": 30,
@@ -158569,7 +159551,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Sentence Correction",
                 "qtype": "mixed",
                 "count": 6,
@@ -158615,7 +159597,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Grammar & Usage",
                 "qtype": "mixed",
                 "count": 1,
@@ -158668,7 +159650,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Sentence Completion",
                 "qtype": "mixed",
                 "count": 13,
@@ -158750,7 +159732,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Vocabulary",
                 "qtype": "mixed",
                 "count": 30,
@@ -158849,7 +159831,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Vocabulary",
                 "qtype": "mixed",
                 "count": 30,
@@ -158945,7 +159927,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Vocabulary",
                 "qtype": "mixed",
                 "count": 27,
@@ -159041,7 +160023,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Idioms & Phrases",
                 "qtype": "mixed",
                 "count": 30,
@@ -159118,7 +160100,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Idioms & Phrases",
                 "qtype": "mixed",
                 "count": 8,
@@ -159185,7 +160167,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 18,
@@ -159247,7 +160229,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Para Jumbles",
                 "qtype": "mixed",
                 "count": 5,
@@ -159303,7 +160285,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Grammar & Usage",
                 "qtype": "mixed",
                 "count": 12,
@@ -159357,7 +160339,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Sentence Completion",
                 "qtype": "mixed",
                 "count": 3,
@@ -159412,7 +160394,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Vocabulary",
                 "qtype": "mixed",
                 "count": 13,
@@ -159466,7 +160448,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Idioms & Phrases",
                 "qtype": "mixed",
                 "count": 2,
@@ -159510,7 +160492,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Critical Reasoning",
                 "qtype": "mixed",
                 "count": 3,
@@ -159584,7 +160566,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 30,
@@ -159656,7 +160638,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 3,
@@ -159714,7 +160696,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Para Jumbles",
                 "qtype": "mixed",
                 "count": 16,
@@ -159787,7 +160769,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Grammar & Usage",
                 "qtype": "mixed",
                 "count": 18,
@@ -159845,7 +160827,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Sentence Completion",
                 "qtype": "mixed",
                 "count": 1,
@@ -159901,7 +160883,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Vocabulary",
                 "qtype": "mixed",
                 "count": 16,
@@ -159979,7 +160961,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Synonyms & Antonyms",
                 "qtype": "mixed",
                 "count": 23,
@@ -160063,7 +161045,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Idioms & Phrases",
                 "qtype": "mixed",
                 "count": 22,
@@ -160141,7 +161123,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Parts of Speech",
                 "qtype": "mixed",
                 "count": 17,
@@ -160208,7 +161190,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Active & Passive",
                 "qtype": "mixed",
                 "count": 11,
@@ -160267,7 +161249,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Direct & Indirect",
                 "qtype": "mixed",
                 "count": 9,
@@ -160345,7 +161327,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Grammatical Error",
                 "qtype": "mixed",
                 "count": 30,
@@ -160418,7 +161400,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Grammatical Error",
                 "qtype": "mixed",
                 "count": 4,
@@ -160427,6 +161409,322 @@ window.ORBIT_MOCK_DATA = {
                   "jip26-va-14",
                   "jip26-va-16",
                   "jip26-va-27"
+                ]
+              }
+            ]
+          }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-varc-cat-para-jumbles",
+            "kind": "topicmock",
+            "title": "Para Jumbles — 8 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Para Jumbles",
+            "negative": 0,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Para Jumbles"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2020 (3) · CAT 2021 (3) · CAT 2023 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020, CAT 2021, CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2020-varc-19": "CAT 2020",
+              "cat-pyq-2020-varc-21": "CAT 2020",
+              "cat-pyq-2020-varc-24": "CAT 2020",
+              "cat-pyq-2021-varc-19": "CAT 2021",
+              "cat-pyq-2021-varc-20": "CAT 2021",
+              "cat-pyq-2021-varc-21": "CAT 2021",
+              "cat-pyq-2023-varc-21": "CAT 2023",
+              "cat-pyq-2023-varc-22": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Para Jumbles",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "cat-pyq-2020-varc-19",
+                  "cat-pyq-2020-varc-21",
+                  "cat-pyq-2020-varc-24",
+                  "cat-pyq-2021-varc-19",
+                  "cat-pyq-2021-varc-20",
+                  "cat-pyq-2021-varc-21",
+                  "cat-pyq-2023-varc-21",
+                  "cat-pyq-2023-varc-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-para-summary",
+            "kind": "topicmock",
+            "title": "Para Summary — 11 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Para Summary",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Para Summary"
+            },
+            "durationMin": 16,
+            "questionCount": 11,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2020 (3) · CAT 2021 (3) · CAT 2023 (2) · CAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2020-varc-20": "CAT 2020",
+              "cat-pyq-2020-varc-22": "CAT 2020",
+              "cat-pyq-2020-varc-23": "CAT 2020",
+              "cat-pyq-2021-varc-17": "CAT 2021",
+              "cat-pyq-2021-varc-23": "CAT 2021",
+              "cat-pyq-2021-varc-24": "CAT 2021",
+              "cat-pyq-2023-varc-23": "CAT 2023",
+              "cat-pyq-2023-varc-24": "CAT 2023",
+              "cat-pyq-2024-varc-11": "CAT 2024",
+              "cat-pyq-2024-varc-13": "CAT 2024",
+              "cat-pyq-2024-varc-23": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Para Summary",
+                "qtype": "mixed",
+                "count": 11,
+                "questionIds": [
+                  "cat-pyq-2020-varc-20",
+                  "cat-pyq-2020-varc-22",
+                  "cat-pyq-2020-varc-23",
+                  "cat-pyq-2021-varc-17",
+                  "cat-pyq-2021-varc-23",
+                  "cat-pyq-2021-varc-24",
+                  "cat-pyq-2023-varc-23",
+                  "cat-pyq-2023-varc-24",
+                  "cat-pyq-2024-varc-11",
+                  "cat-pyq-2024-varc-13",
+                  "cat-pyq-2024-varc-23"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-odd-sentence-out",
+            "kind": "topicmock",
+            "title": "Odd Sentence Out — 8 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Odd Sentence Out",
+            "negative": 0,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Odd Sentence Out"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2020 (2) · CAT 2021 (2) · CAT 2023 (2) · CAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2020-varc-25": "CAT 2020",
+              "cat-pyq-2020-varc-26": "CAT 2020",
+              "cat-pyq-2021-varc-18": "CAT 2021",
+              "cat-pyq-2021-varc-22": "CAT 2021",
+              "cat-pyq-2023-varc-19": "CAT 2023",
+              "cat-pyq-2023-varc-20": "CAT 2023",
+              "cat-pyq-2024-varc-12": "CAT 2024",
+              "cat-pyq-2024-varc-24": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Odd Sentence Out",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "cat-pyq-2020-varc-25",
+                  "cat-pyq-2020-varc-26",
+                  "cat-pyq-2021-varc-18",
+                  "cat-pyq-2021-varc-22",
+                  "cat-pyq-2023-varc-19",
+                  "cat-pyq-2023-varc-20",
+                  "cat-pyq-2024-varc-12",
+                  "cat-pyq-2024-varc-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-paragraph-completion",
+            "kind": "topicmock",
+            "title": "Paragraph Completion — 5 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Paragraph Completion",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Paragraph Completion"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2023 (2) · CAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2023-varc-17": "CAT 2023",
+              "cat-pyq-2023-varc-18": "CAT 2023",
+              "cat-pyq-2024-varc-05": "CAT 2024",
+              "cat-pyq-2024-varc-10": "CAT 2024",
+              "cat-pyq-2024-varc-22": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Paragraph Completion",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2023-varc-17",
+                  "cat-pyq-2023-varc-18",
+                  "cat-pyq-2024-varc-05",
+                  "cat-pyq-2024-varc-10",
+                  "cat-pyq-2024-varc-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-1",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 1 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 2,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-varc-14": "CAT 2024",
+              "cat-pyq-2024-varc-15": "CAT 2024",
+              "cat-pyq-2024-varc-16": "CAT 2024",
+              "cat-pyq-2024-varc-17": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-varc-14",
+                  "cat-pyq-2024-varc-15",
+                  "cat-pyq-2024-varc-16",
+                  "cat-pyq-2024-varc-17"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-2",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 2 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-varc-18": "CAT 2024",
+              "cat-pyq-2024-varc-19": "CAT 2024",
+              "cat-pyq-2024-varc-20": "CAT 2024",
+              "cat-pyq-2024-varc-21": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-varc-18",
+                  "cat-pyq-2024-varc-19",
+                  "cat-pyq-2024-varc-20",
+                  "cat-pyq-2024-varc-21"
                 ]
               }
             ]
@@ -160470,7 +161768,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Logical Reasoning",
                 "qtype": "mixed",
                 "count": 5,
@@ -160521,7 +161819,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Series & Sequences",
                 "qtype": "mixed",
                 "count": 5,
@@ -160572,7 +161870,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Analogy",
                 "qtype": "mixed",
                 "count": 7,
@@ -160622,7 +161920,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Coding & Decoding",
                 "qtype": "mixed",
                 "count": 4,
@@ -160668,7 +161966,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Blood Relations",
                 "qtype": "mixed",
                 "count": 3,
@@ -160714,7 +162012,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Ranking & Directions",
                 "qtype": "mixed",
                 "count": 4,
@@ -160766,7 +162064,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Arrangements",
                 "qtype": "mixed",
                 "count": 9,
@@ -160823,7 +162121,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Statement & Conclusion",
                 "qtype": "mixed",
                 "count": 9,
@@ -160873,7 +162171,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Syllogism",
                 "qtype": "mixed",
                 "count": 2,
@@ -160917,7 +162215,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Data Sufficiency",
                 "qtype": "mixed",
                 "count": 3,
@@ -160962,7 +162260,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Input & Output",
                 "qtype": "mixed",
                 "count": 3,
@@ -161005,7 +162303,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Dice & Cubes",
                 "qtype": "mixed",
                 "count": 1,
@@ -161047,7 +162345,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Mixed Reasoning",
                 "qtype": "mixed",
                 "count": 2,
@@ -161119,7 +162417,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Series & Sequences",
                 "qtype": "mixed",
                 "count": 29,
@@ -161204,7 +162502,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Analogy",
                 "qtype": "mixed",
                 "count": 17,
@@ -161276,7 +162574,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Coding & Decoding",
                 "qtype": "mixed",
                 "count": 16,
@@ -161349,7 +162647,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Puzzles",
                 "qtype": "mixed",
                 "count": 18,
@@ -161416,7 +162714,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Blood Relations",
                 "qtype": "mixed",
                 "count": 10,
@@ -161477,7 +162775,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Ranking & Directions",
                 "qtype": "mixed",
                 "count": 12,
@@ -161537,7 +162835,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Arrangements",
                 "qtype": "mixed",
                 "count": 9,
@@ -161594,7 +162892,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Classification",
                 "qtype": "mixed",
                 "count": 9,
@@ -161646,7 +162944,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Statement & Conclusion",
                 "qtype": "mixed",
                 "count": 4,
@@ -161695,7 +162993,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Syllogism",
                 "qtype": "mixed",
                 "count": 6,
@@ -161741,7 +163039,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Data Sufficiency",
                 "qtype": "mixed",
                 "count": 1,
@@ -161787,7 +163085,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Dice & Cubes",
                 "qtype": "mixed",
                 "count": 6,
@@ -161798,6 +163096,788 @@ window.ORBIT_MOCK_DATA = {
                   "jip25-lr-21",
                   "jip26-lr-08",
                   "jip26-lr-09"
+                ]
+              }
+            ]
+          }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-1",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 1 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-01": "CAT 2020",
+              "cat-pyq-2020-dilr-02": "CAT 2020",
+              "cat-pyq-2020-dilr-03": "CAT 2020",
+              "cat-pyq-2020-dilr-04": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-01",
+                  "cat-pyq-2020-dilr-02",
+                  "cat-pyq-2020-dilr-03",
+                  "cat-pyq-2020-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-2",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 2 — 6 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2020 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-05": "CAT 2020",
+              "cat-pyq-2020-dilr-06": "CAT 2020",
+              "cat-pyq-2020-dilr-07": "CAT 2020",
+              "cat-pyq-2020-dilr-08": "CAT 2020",
+              "cat-pyq-2020-dilr-09": "CAT 2020",
+              "cat-pyq-2020-dilr-10": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-05",
+                  "cat-pyq-2020-dilr-06",
+                  "cat-pyq-2020-dilr-07",
+                  "cat-pyq-2020-dilr-08",
+                  "cat-pyq-2020-dilr-09",
+                  "cat-pyq-2020-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-3",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 3 — 6 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 3,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2020 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-11": "CAT 2020",
+              "cat-pyq-2020-dilr-12": "CAT 2020",
+              "cat-pyq-2020-dilr-13": "CAT 2020",
+              "cat-pyq-2020-dilr-14": "CAT 2020",
+              "cat-pyq-2020-dilr-15": "CAT 2020",
+              "cat-pyq-2020-dilr-16": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-11",
+                  "cat-pyq-2020-dilr-12",
+                  "cat-pyq-2020-dilr-13",
+                  "cat-pyq-2020-dilr-14",
+                  "cat-pyq-2020-dilr-15",
+                  "cat-pyq-2020-dilr-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-4",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 4 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 4,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-17": "CAT 2020",
+              "cat-pyq-2020-dilr-18": "CAT 2020",
+              "cat-pyq-2020-dilr-19": "CAT 2020",
+              "cat-pyq-2020-dilr-20": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-17",
+                  "cat-pyq-2020-dilr-18",
+                  "cat-pyq-2020-dilr-19",
+                  "cat-pyq-2020-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-5",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 5 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 0,
+            "topicMock": {
+              "institute": "cat",
+              "part": 5,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-21": "CAT 2020",
+              "cat-pyq-2020-dilr-22": "CAT 2020",
+              "cat-pyq-2020-dilr-23": "CAT 2020",
+              "cat-pyq-2020-dilr-24": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-21",
+                  "cat-pyq-2020-dilr-22",
+                  "cat-pyq-2020-dilr-23",
+                  "cat-pyq-2020-dilr-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-6",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 6 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 6,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-dilr-01": "CAT 2021",
+              "cat-pyq-2021-dilr-02": "CAT 2021",
+              "cat-pyq-2021-dilr-03": "CAT 2021",
+              "cat-pyq-2021-dilr-04": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2021-dilr-01",
+                  "cat-pyq-2021-dilr-02",
+                  "cat-pyq-2021-dilr-03",
+                  "cat-pyq-2021-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-7",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 7 — 6 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 7,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2021 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-dilr-05": "CAT 2021",
+              "cat-pyq-2021-dilr-06": "CAT 2021",
+              "cat-pyq-2021-dilr-07": "CAT 2021",
+              "cat-pyq-2021-dilr-08": "CAT 2021",
+              "cat-pyq-2021-dilr-09": "CAT 2021",
+              "cat-pyq-2021-dilr-10": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-pyq-2021-dilr-05",
+                  "cat-pyq-2021-dilr-06",
+                  "cat-pyq-2021-dilr-07",
+                  "cat-pyq-2021-dilr-08",
+                  "cat-pyq-2021-dilr-09",
+                  "cat-pyq-2021-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-8",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 8 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 8,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-dilr-11": "CAT 2021",
+              "cat-pyq-2021-dilr-12": "CAT 2021",
+              "cat-pyq-2021-dilr-13": "CAT 2021",
+              "cat-pyq-2021-dilr-14": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2021-dilr-11",
+                  "cat-pyq-2021-dilr-12",
+                  "cat-pyq-2021-dilr-13",
+                  "cat-pyq-2021-dilr-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-9",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 9 — 6 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 9,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2021 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-dilr-15": "CAT 2021",
+              "cat-pyq-2021-dilr-16": "CAT 2021",
+              "cat-pyq-2021-dilr-17": "CAT 2021",
+              "cat-pyq-2021-dilr-18": "CAT 2021",
+              "cat-pyq-2021-dilr-19": "CAT 2021",
+              "cat-pyq-2021-dilr-20": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-pyq-2021-dilr-15",
+                  "cat-pyq-2021-dilr-16",
+                  "cat-pyq-2021-dilr-17",
+                  "cat-pyq-2021-dilr-18",
+                  "cat-pyq-2021-dilr-19",
+                  "cat-pyq-2021-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-10",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 10 — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 10,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-dilr-01": "CAT 2023",
+              "cat-pyq-2023-dilr-02": "CAT 2023",
+              "cat-pyq-2023-dilr-03": "CAT 2023",
+              "cat-pyq-2023-dilr-04": "CAT 2023",
+              "cat-pyq-2023-dilr-05": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2023-dilr-01",
+                  "cat-pyq-2023-dilr-02",
+                  "cat-pyq-2023-dilr-03",
+                  "cat-pyq-2023-dilr-04",
+                  "cat-pyq-2023-dilr-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-11",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 11 — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 11,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-dilr-06": "CAT 2023",
+              "cat-pyq-2023-dilr-07": "CAT 2023",
+              "cat-pyq-2023-dilr-08": "CAT 2023",
+              "cat-pyq-2023-dilr-09": "CAT 2023",
+              "cat-pyq-2023-dilr-10": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2023-dilr-06",
+                  "cat-pyq-2023-dilr-07",
+                  "cat-pyq-2023-dilr-08",
+                  "cat-pyq-2023-dilr-09",
+                  "cat-pyq-2023-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-12",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 12 — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 12,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-dilr-11": "CAT 2023",
+              "cat-pyq-2023-dilr-12": "CAT 2023",
+              "cat-pyq-2023-dilr-13": "CAT 2023",
+              "cat-pyq-2023-dilr-14": "CAT 2023",
+              "cat-pyq-2023-dilr-15": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2023-dilr-11",
+                  "cat-pyq-2023-dilr-12",
+                  "cat-pyq-2023-dilr-13",
+                  "cat-pyq-2023-dilr-14",
+                  "cat-pyq-2023-dilr-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-13",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 13 — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 13,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-dilr-16": "CAT 2023",
+              "cat-pyq-2023-dilr-17": "CAT 2023",
+              "cat-pyq-2023-dilr-18": "CAT 2023",
+              "cat-pyq-2023-dilr-19": "CAT 2023",
+              "cat-pyq-2023-dilr-20": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2023-dilr-16",
+                  "cat-pyq-2023-dilr-17",
+                  "cat-pyq-2023-dilr-18",
+                  "cat-pyq-2023-dilr-19",
+                  "cat-pyq-2023-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-14",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 14 — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 14,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-dilr-05": "CAT 2024",
+              "cat-pyq-2024-dilr-06": "CAT 2024",
+              "cat-pyq-2024-dilr-07": "CAT 2024",
+              "cat-pyq-2024-dilr-08": "CAT 2024",
+              "cat-pyq-2024-dilr-09": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2024-dilr-05",
+                  "cat-pyq-2024-dilr-06",
+                  "cat-pyq-2024-dilr-07",
+                  "cat-pyq-2024-dilr-08",
+                  "cat-pyq-2024-dilr-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-15",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 15 — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 15,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-dilr-10": "CAT 2024",
+              "cat-pyq-2024-dilr-11": "CAT 2024",
+              "cat-pyq-2024-dilr-12": "CAT 2024",
+              "cat-pyq-2024-dilr-13": "CAT 2024",
+              "cat-pyq-2024-dilr-14": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2024-dilr-10",
+                  "cat-pyq-2024-dilr-11",
+                  "cat-pyq-2024-dilr-12",
+                  "cat-pyq-2024-dilr-13",
+                  "cat-pyq-2024-dilr-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-16",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 16 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 16,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-dilr-19": "CAT 2024",
+              "cat-pyq-2024-dilr-20": "CAT 2024",
+              "cat-pyq-2024-dilr-21": "CAT 2024",
+              "cat-pyq-2024-dilr-22": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-dilr-19",
+                  "cat-pyq-2024-dilr-20",
+                  "cat-pyq-2024-dilr-21",
+                  "cat-pyq-2024-dilr-22"
                 ]
               }
             ]
@@ -162136,6 +164216,102 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-1",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 1 — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 2,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-dilr-01": "CAT 2024",
+              "cat-pyq-2024-dilr-02": "CAT 2024",
+              "cat-pyq-2024-dilr-03": "CAT 2024",
+              "cat-pyq-2024-dilr-04": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-dilr-01",
+                  "cat-pyq-2024-dilr-02",
+                  "cat-pyq-2024-dilr-03",
+                  "cat-pyq-2024-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-2",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 2 — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. Ambiguous items remain void/unscored. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-dilr-15": "CAT 2024",
+              "cat-pyq-2024-dilr-16": "CAT 2024",
+              "cat-pyq-2024-dilr-17": "CAT 2024",
+              "cat-pyq-2024-dilr-18": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-dilr-15",
+                  "cat-pyq-2024-dilr-16",
+                  "cat-pyq-2024-dilr-17",
+                  "cat-pyq-2024-dilr-18"
+                ]
+              }
+            ]
+          }
         ]
       }
     },
@@ -162181,6 +164357,6 @@ window.ORBIT_MOCK_DATA = {
         "group": "Data Interpretation"
       }
     ],
-    "note": "Every genuine previous-year question this bank holds on one topic, with the paper and year printed against each question. Indore, Rohtak and JIPMAT are kept apart because they are different exams; a topic with more than 30 questions is split into numbered sets. A question that genuinely needs two topics appears in both. No IIM Bangalore or IIM Kozhikode previous-year papers are held here, so none are claimed."
+    "note": "Every genuine previous-year question this bank holds on one topic, with the paper and year printed against each question. CAT is kept separate from the IIM/JIPMAT shelves: available scored QA and VA items are topicized, DILR caselets remain intact, and the CAT topic records come from supplied text exports with secondary cross-checks, not official IIM response sheets; ambiguous records remain void/unscored. shelf intentionally includes only two complete RC sets and two complete DI sets. Other RC questions remain on their full-paper cards; incomplete/unscored CAT 2025 extracts remain unscored and are not turned into topic tests. A topic set never exceeds 30 items. Questions from Indore, Rohtak, JIPMAT and CAT are not mixed."
   }
 };

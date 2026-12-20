@@ -789,9 +789,9 @@ window.initOrbitMocks = function (deps) {
   // own exam rather than an IIM shelf: it is set and run separately and its
   // questions should never sit under an Indore card. Leaving it out of this list
   // meant its sixteen data questions were stored, reachable by no row at all.
-  const INSTITUTE_ORDER = ['indore', 'rohtak', 'jipmat'];
+  const INSTITUTE_ORDER = ['indore', 'rohtak', 'jipmat', 'cat'];
   const INSTITUTE_NAME = { indore: 'IIM Indore', rohtak: 'IIM Rohtak',
-                           jipmat: 'JIPMAT' };
+                           jipmat: 'JIPMAT', cat: 'CAT' };
 
   // A shelf this large reads better in groups. The keys are the topic names the
   // generator writes, and every topic on a grouped shelf appears here -- a probe
@@ -802,6 +802,8 @@ window.initOrbitMocks = function (deps) {
       'Reading Comprehension': 'Comprehension',
       'Paragraph Completion': 'Comprehension',
       'Para Jumbles': 'Comprehension',
+      'Para Summary': 'Comprehension',
+      'Odd Sentence Out': 'Comprehension',
       'Vocabulary': 'Words',
       'Idioms & Phrases': 'Words',
       'Sentence Correction': 'Grammar',

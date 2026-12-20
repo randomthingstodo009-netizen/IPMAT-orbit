@@ -37,8 +37,10 @@ Run:  python3 tools/topic_mocks.py           # write
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
+import subprocess
 import sys
 from collections import OrderedDict, defaultdict
 from pathlib import Path
@@ -892,6 +894,14 @@ def load():
     return json.loads(raw[raw.index("{"):raw.rstrip().rindex("}") + 1])
 
 
+def with_cat_records(data, cat_papers, cat_bank):
+    """Validation view that resolves CAT ids without copying them into mock-data.js."""
+    combined = dict(data)
+    combined["papers"] = list(data.get("papers", [])) + list(cat_papers)
+    combined["bank"] = {**data.get("bank", {}), **cat_bank}
+    return combined
+
+
 def flush(data):
     """Write the file back EXACTLY as the JS module it is.
 
@@ -932,15 +942,10 @@ def year_of(paper):
 
 
 def exam_short(paper):
-    """'IPMAT Indore' / 'IPMAT Rohtak' -- the institution, not the year.
-
-    Two paper titles in this bank carry a qualifier after the year
-    ("IPMAT Rohtak 2019 (partial)"), so trimming a year off the END of the
-    string is not enough -- it produced "IPMAT Rohtak 2019 (partial) 2019" in
-    the first run. The year is removed wherever it sits, and a trailing
-    qualifier with it.
-    """
+    """The exam name without the year, suitable for a question badge."""
     label = paper_label(paper)
+    if re.search(r"\bCAT\b", label, re.I):
+        return "CAT"
     label = re.sub(r"\((?:partial|adapted|reconstructed)\)", "", label, flags=re.I)
     label = re.sub(r"(19|20)\d{2}", "", label)
     return " ".join(label.split()).strip(" -\u2013\u2014")
@@ -962,7 +967,9 @@ def collect(data):
     bank = data["bank"]
     by_topic = defaultdict(list)
     for paper in data["papers"]:
-        if not is_previous_year(paper):
+        if not is_previous_year(paper) or institute_of(paper) == "cat":
+            # CAT questions are slotted by the explicit CAT mapping below:
+            # section-wide topic labels cannot safely classify them.
             continue
         year = year_of(paper) or 0
         order = 0
@@ -991,16 +998,10 @@ SET_SIZE = 30
 
 
 def institute_of(paper):
-    """'indore', 'rohtak' or 'jipmat'. The three are never pooled in one set.
-
-    JIPMAT is a different exam from IPMAT, not an IIM you can group with the
-    others: it is set and run separately, it publishes its own papers, and a
-    student preparing for it is not sitting an Indore paper. It used to fall
-    through to 'other' and be shelved under "Other IIMs" beside certificate
-    exams the bank holds nothing from, so every JIPMAT question ever collected
-    was advertised under an institute that did not set it.
-    """
+    """Keep distinct exams in distinct previous-year topic shelves."""
     name = exam_short(paper).lower()
+    if name == "cat":
+        return "cat"
     if "jipmat" in name:
         return "jipmat"
     if "rohtak" in name:
@@ -1093,7 +1094,7 @@ def build_sets(data, institute=None, section="arithmetic"):
 
 
 INSTITUTE_LABEL = {"indore": "IIM Indore", "rohtak": "IIM Rohtak",
-                   "jipmat": "JIPMAT", "other": "Other IIMs"}
+                   "jipmat": "JIPMAT", "cat": "CAT", "other": "Other IIMs"}
 
 # The stream a section belongs to, so a verbal set is filed as VARC in the
 # runner and its palette and analysis screens say VARC rather than QA.
@@ -1150,7 +1151,10 @@ def make_item(set_spec):
         "correct": 4,
         "negativeSA": 0,
         "locked": False,
-        "note": f"Real previous-year questions only. By paper: {tally}.",
+        "note": (("CAT questions transcribed from supplied text exports; any cross-checks are secondary, "
+                  "not official IIM response sheets. Ambiguous items remain void/unscored. "
+                  if inst == "cat" else "Real previous-year questions only. ")
+                 + f"By paper: {tally}."),
         "difficulty": "Previous year · as asked",
         # A one-line "which papers" summary for the card face. Kept short: the
         # full per-paper tally lives in `note`, which the dialog shows on open.
@@ -1169,7 +1173,7 @@ def make_item(set_spec):
         },
         "sections": [{
             "key": "main",
-            "short": "QA",
+            "short": SUBJECT_OF.get(section, "QA"),
             "label": topic,
             "qtype": "mixed",
             "count": n,
@@ -1196,6 +1200,239 @@ def build_shelves(data):
     return shelves
 
 
+CAT_DILR_GROUPS = {
+    2020: [(1, 4), (5, 10), (11, 16), (17, 20), (21, 24)],
+    2021: [(1, 4), (5, 10), (11, 14), (15, 20)],
+    2023: [(1, 5), (6, 10), (11, 15), (16, 20)],
+    2024: [(1, 4), (5, 9), (10, 14), (15, 18), (19, 22)],
+}
+CAT_RC_GROUPS = {
+    2020: [(1, 5), (6, 9), (10, 13), (14, 18)],
+    2021: [(1, 4), (5, 8), (9, 12), (13, 16)],
+    2023: [(1, 4), (5, 8), (9, 12), (13, 16)],
+    2024: [(1, 4), (6, 9), (14, 17), (18, 21)],
+}
+# Two complete RC passages and two chart-driven DI caselets, as requested. Other
+# RC passages stay on their full-paper cards; all other DILR caselets appear as
+# full Logical Reasoning sets, preserving each caselet boundary.
+CAT_SELECTED_RC = [(2024, 14, 17), (2024, 18, 21)]
+CAT_SELECTED_DI = [(2024, 1, 4), (2024, 15, 18)]
+
+
+def load_cat_records():
+    """Load CAT papers from the canonical builders without copying question data."""
+    builder_path = ROOT / "tools" / "build_cat_pyq.py"
+    spec = importlib.util.spec_from_file_location("orbit_build_cat_pyq", builder_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    papers, bank = module.build()
+
+    # CAT 2018/2019 are supplied as explicit partial TITA exports in small JS
+    # modules. Evaluate those same modules with an empty mock-data host so the
+    # topic shelf cannot drift from the records the app actually loads.
+    loader = (
+        "global.window={ORBIT_MOCK_DATA:{sources:[],papers:[],bank:{}}};"
+        "require('./src/cat-pyq-partial-2018.js');"
+        "require('./src/cat-pyq-partial-2019.js');"
+        "process.stdout.write(JSON.stringify(window.ORBIT_MOCK_DATA));"
+    )
+    result = subprocess.run(["node", "-e", loader], cwd=ROOT, check=True,
+                            capture_output=True, text=True)
+    partial = json.loads(result.stdout)
+    papers.extend(partial.get("papers", []))
+    bank.update(partial.get("bank", {}))
+    return papers, bank
+
+
+CAT_QA_TOPIC_OVERRIDES = {
+    "cat-pyq-2021-qa-22": ("algebra", "Sequences & Series"),
+    "cat-2018-slot-1-qa-28": ("numbers", "Number System"),
+    "cat-2018-slot-2-qa-28": ("algebra", "Inequalities & Modulus"),
+    "cat-2018-slot-2-qa-30": ("algebra", "Sequences & Series"),
+    "cat-2019-slot-1-qa-12": ("algebra", "Sequences & Series"),
+    "cat-2019-slot-2-qa-29": ("algebra", "Sequences & Series"),
+}
+
+
+def cat_qa_topic(qid, prompt):
+    """Return the subject shelf and topic for a CAT QA item; fail closed."""
+    if qid in CAT_QA_TOPIC_OVERRIDES:
+        return CAT_QA_TOPIC_OVERRIDES[qid]
+    p = str(prompt or "").casefold()
+    # Named exceptional forms make these decisions explicit instead of relying
+    # on broad words such as "number" or "group".
+    if re.search(r"birthday|groups? of three or more|non-repeating digits|distinct digits|onto function|permutations?|number of all natural numbers up to", p):
+        return "modern", "Permutation & Combination"
+    if "set" in p and ("function" in p or "venn" in p or "members" in p):
+        return "numbers", "Sets & Venn Diagrams"
+    if re.search(r"circle|triangle|hexagon|polygon|quadrilateral|rhombus|cone|sphere|rectangle|area of the region|area, in square units|square units|incircle|tangent|altitude", p):
+        return "geometry", "Mensuration" if re.search(r"volume|sphere|cone|sheet|area of the region", p) else "Triangles & Polygons"
+    if re.search(r"log\b|log₁₀|log₄|log₃|log₂", p):
+        return "algebra", "Logarithms"
+    if re.search(r"square root|√|surds?|indices|ᵏ|⁽|\b2[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+|powers?", p):
+        return "algebra", "Indices & Surds"
+    if re.search(r"arithmetic progression|sequence|recurrence|groups as|first customer|second customer|third customer|divided by|remainder|divisib|prime|factor", p):
+        if any(word in p for word in ("progression", "sequence", "recurrence", "groups as", "customer")):
+            return "algebra", "Sequences & Series"
+        return "numbers", "Number System"
+    if re.search(r"interest|invest(?:ed|s|ment)|deposit(?:ed)? in bank|maturity", p):
+        return "arithmetic", "Simple & Compound Interest"
+    if re.search(r"train|speed|km/?h|kmph|travell?ed|travels? from|cross(?:es|ed)? (?:each other|them)|journey|race|reaches? (?:office|the destination)|railway track", p):
+        return "arithmetic", "Speed, Time & Distance"
+    if re.search(r"work(?:ing)? together|complete the (?:project|task|job)|job that|work alone|days needed to complete the work", p):
+        return "arithmetic", "Time, Work & Pipes"
+    if re.search(r"mixture|alloy|solution|milk|water|coffee|cocoa|dye|basket of|replace(?:ment|d)?", p):
+        return "arithmetic", "Mixtures & Alligation"
+    if re.search(r"average|mean|median", p):
+        return "arithmetic", "Averages"
+    if re.search(r"profit|loss|selling price|sold (?:the|these|at)|cost of|purchase price", p):
+        return "arithmetic", "Profit, Loss & Discount"
+    if re.search(r"percent|percentage|%", p):
+        return "arithmetic", "Percentages"
+    if re.search(r"ratio|proportion|proportional", p):
+        return "arithmetic", "Ratio, Proportion & Variation"
+    if re.search(r"integer solutions|real roots|roots of|equation|inequalit|function|\bf\(|x[²³]", p):
+        return "algebra", "Inequalities & Modulus" if "inequalit" in p or "|" in p else "Quadratic Equations"
+    if re.search(r"number of|how many|smallest possible|distinct numbers|digits", p):
+        return "modern", "Permutation & Combination"
+    raise ValueError(f"{qid}: CAT QA topic classification needs a manual decision: {prompt[:140]}")
+
+
+def cat_varc_topic(prompt):
+    p = str(prompt or "").casefold()
+    if "alternate summaries" in p or "summary" in p:
+        return "Para Summary"
+    if "missing in the paragraph" in p or "sentence is missing" in p:
+        return "Paragraph Completion"
+    if "jumbled up sentences" in p or "odd sentence" in p:
+        return "Odd Sentence Out"
+    if "properly sequenced" in p or "sequence of the sentences" in p:
+        return "Para Jumbles"
+    if "paragraph" in p and ("complete" in p or "sentence" in p):
+        return "Paragraph Completion"
+    return "Critical Reasoning"
+
+
+def cat_source_index(papers):
+    """Question id -> (paper, question order) for the imported CAT papers."""
+    out = {}
+    for paper in papers:
+        year = year_of(paper) or 0
+        if not 2018 <= year <= 2024:
+            continue
+        order = 0
+        for sec in paper.get("sections") or []:
+            for qid in sec.get("questionIds") or []:
+                order += 1
+                out[qid] = (paper, order)
+    return out
+
+
+def cat_set_spec(topic, section, ids, sources, bank, part=1, parts=1):
+    return {
+        "topic": topic, "spec": {}, "section": section, "institute": "cat",
+        "part": part, "parts": parts, "ids": ids,
+        "qtypes": [(bank.get(qid) or {}).get("qtype") for qid in ids],
+        "sources": [(sources[qid][0], qid) for qid in ids],
+    }
+
+
+def build_cat_topic_items(papers, bank):
+    """Build scored CAT topics plus exactly two full RC and two full DI sets."""
+    source = cat_source_index(papers)
+    grouped = defaultdict(list)
+    included = set()
+
+    # Quant questions, including the explicitly partial but scored 2018/2019
+    # TITA extracts. Void/unscored records and partial 2025 extracts stay only
+    # on their paper cards.
+    for qid, (paper, order) in source.items():
+        q = bank.get(qid) or {}
+        year = year_of(paper) or 0
+        if q.get("section") != "QA" or q.get("void"):
+            continue
+        sec, topic = cat_qa_topic(qid, q.get("prompt"))
+        grouped[(sec, topic)].append((year, order, qid))
+        included.add(qid)
+
+    # All standalone CAT verbal items are topicized, but RC is deliberately
+    # capped at the two complete, boundary-checked 2024 passages below.
+    selected_rc_ids = set()
+    for year, first, last in CAT_SELECTED_RC:
+        ids = [f"cat-pyq-{year}-varc-{n:02d}" for n in range(first, last + 1)]
+        if any(qid not in bank or not (bank[qid].get("passage") or "").strip() for qid in ids):
+            raise ValueError(f"CAT {year} VARC Q{first}–Q{last}: incomplete RC passage group")
+        selected_rc_ids.update(ids)
+    rc_sets = []
+    for part, (year, first, last) in enumerate(CAT_SELECTED_RC, start=1):
+        ids = [f"cat-pyq-{year}-varc-{n:02d}" for n in range(first, last + 1)]
+        rc_sets.append(cat_set_spec("Reading Comprehension", "varc", ids, source, bank,
+                                    part=part, parts=len(CAT_SELECTED_RC)))
+        included.update(ids)
+
+    rc_ids_all = set()
+    for year, groups in CAT_RC_GROUPS.items():
+        for first, last in groups:
+            rc_ids_all.update(f"cat-pyq-{year}-varc-{n:02d}" for n in range(first, last + 1))
+    for qid, (paper, order) in source.items():
+        q = bank.get(qid) or {}
+        if q.get("section") != "VARC" or q.get("void") or qid in rc_ids_all:
+            continue
+        sec, topic = "varc", cat_varc_topic(q.get("prompt"))
+        grouped[(sec, topic)].append((year_of(paper) or 0, order, qid))
+        included.add(qid)
+
+    # Preserve every DILR caselet as one card. Two chart-heavy 2024 caselets are
+    # filed under Data Interpretation; the remaining complete caselets sit on
+    # Logical Reasoning. A void item remains in its original caselet and keeps
+    # its own unscored state rather than being silently removed.
+    selected_di = set()
+    di_sets = []
+    for part, (year, first, last) in enumerate(CAT_SELECTED_DI, start=1):
+        ids = [f"cat-pyq-{year}-dilr-{n:02d}" for n in range(first, last + 1)]
+        if any(qid not in bank or not bank[qid].get("passage") for qid in ids):
+            raise ValueError(f"CAT {year} DILR Q{first}–Q{last}: incomplete DI caselet")
+        selected_di.update(ids)
+        included.update(ids)
+        di_sets.append(cat_set_spec("Data Interpretation", "data", ids, source, bank,
+                                    part=part, parts=len(CAT_SELECTED_DI)))
+
+    lr_groups = []
+    for year, groups in CAT_DILR_GROUPS.items():
+        for first, last in groups:
+            ids = [f"cat-pyq-{year}-dilr-{n:02d}" for n in range(first, last + 1)]
+            if any(qid not in bank or qid not in source for qid in ids):
+                raise ValueError(f"CAT {year} DILR Q{first}–Q{last}: incomplete set")
+            if set(ids) & selected_di:
+                continue
+            lr_groups.append((year, first, last, ids))
+            included.update(ids)
+    for part, (year, first, last, ids) in enumerate(lr_groups, start=1):
+        grouped[("lrdi", "Logical Reasoning")].append(
+            (year, part, (ids, part, len(lr_groups))))
+
+    items = []
+    # QA and non-RC VARC topic tests can contain multiple papers; chunk each
+    # topic at 30 max, in stable year/question order.
+    for (section, topic), rows in grouped.items():
+        if section == "lrdi":
+            continue
+        rows.sort(key=lambda r: (r[0], r[1]))
+        chunks = [rows[i:i + SET_SIZE] for i in range(0, len(rows), SET_SIZE)]
+        for part, chunk in enumerate(chunks, start=1):
+            ids = [row[2] for row in chunk]
+            items.append(make_item(cat_set_spec(topic, section, ids, source, bank,
+                                                part=part, parts=len(chunks))))
+    items.extend(make_item(spec) for spec in rc_sets)
+    items.extend(make_item(spec) for spec in di_sets)
+    for _year, _part, payload in grouped[("lrdi", "Logical Reasoning")]:
+        ids, part, parts = payload
+        items.append(make_item(cat_set_spec("Logical Reasoning", "lrdi", ids, source,
+                                            bank, part=part, parts=parts)))
+
+    return items, included
+
+
 def qa_entry(data):
     for entry in data["practice"]:
         if entry.get("stream") == "QA":
@@ -1205,27 +1442,36 @@ def qa_entry(data):
     return entry
 
 
-def apply(data):
+def apply(data, cat_papers=None, cat_bank=None):
     """Write the shelves into the data, and remove the old practice-shelf group.
 
-    These sets now live under Mock -> Previous Year -> Topic Wise, which is
-    where the user looked for them. Leaving a second copy on the practice shelf
-    would mean the same question could be started from two places and scored
-    into two attempt records.
+    CAT questions are stored in their own generated bank but are loaded by the
+    app before topic sets are rendered. Their topic sets are built here with
+    explicit topic/caselet assignments and remain on a distinct CAT shelf.
     """
     shelves = build_shelves(data)
+    cat_papers = cat_papers or []
+    cat_bank = cat_bank or {}
+    if cat_papers and cat_bank:
+        cat_items, _included = build_cat_topic_items(cat_papers, cat_bank)
+        for item in cat_items:
+            shelves.setdefault(item["section"], OrderedDict()).setdefault("cat", []).append(item)
     data["topicMocks"] = {
         "shelves": shelves,
         "sections": [{"id": k, "label": v["label"], "group": v.get("group", "")}
                      for k, v in SECTIONS.items()],
         "note": (
             "Every genuine previous-year question this bank holds on one topic, "
-            "with the paper and year printed against each question. Indore, "
-            "Rohtak and JIPMAT are kept apart because they are different exams; "
-            "a topic with more than 30 questions is split into numbered sets. A "
-            "question that genuinely needs two topics appears in both. No IIM "
-            "Bangalore or IIM Kozhikode previous-year papers are held here, so "
-            "none are claimed."
+            "with the paper and year printed against each question. CAT is kept "
+            "separate from the IIM/JIPMAT shelves: available scored QA and VA "
+            "items are topicized, DILR caselets remain intact, and the CAT topic "
+            "records come from supplied text exports with secondary cross-checks, "
+            "not official IIM response sheets; ambiguous records remain void/unscored. "
+            "shelf intentionally includes only two complete RC sets and two "
+            "complete DI sets. Other RC questions remain on their full-paper "
+            "cards; incomplete/unscored CAT 2025 extracts remain unscored and "
+            "are not turned into topic tests. A topic set never exceeds 30 items. "
+            "Questions from Indore, Rohtak, JIPMAT and CAT are not mixed."
         ),
     }
     groups = qa_entry(data)["groups"]
@@ -1442,7 +1688,7 @@ def verify(data):
             continue
         got = set()
         for inst, set_obj in all_sets(data):
-            if (set_obj.get("topicMock") or {}).get("topic") == topic:
+            if inst != "cat" and (set_obj.get("topicMock") or {}).get("topic") == topic:
                 got.update(qid for sec in set_obj["sections"]
                            for qid in sec["questionIds"])
         if not got:
@@ -1472,6 +1718,42 @@ def verify(data):
             problems.append(
                 f"{topic}: holds {len(extra)} question(s) from another topic "
                 f"that were not declared in CROSS_TOPIC: {sorted(extra)[:4]}")
+
+    # CAT has its own explicit classification because its source records carry
+    # section-level labels rather than the detailed topic labels used by the
+    # IPMAT bank. Validate complete coverage of the intended scored items,
+    # exact RC/DI caps, and preservation of full caselet boundaries.
+    cat_papers = [p for p in py_papers if institute_of(p) == "cat"]
+    if cat_papers:
+        expected_items, expected_ids = build_cat_topic_items(cat_papers, bank)
+        cat_items = [set_obj for inst, set_obj in all_sets(data) if inst == "cat"]
+        actual_ids = {qid for item in cat_items for sec in item["sections"]
+                      for qid in sec["questionIds"]}
+        if actual_ids != expected_ids:
+            problems.append(
+                "CAT topic coverage differs from its selected scoreable QA/VA and "
+                f"complete DILR sets (missing {sorted(expected_ids - actual_ids)[:5]}, "
+                f"unexpected {sorted(actual_ids - expected_ids)[:5]})")
+        rc = [item for item in cat_items
+              if (item.get("topicMock") or {}).get("topic") == "Reading Comprehension"]
+        di = [item for item in cat_items
+              if (item.get("topicMock") or {}).get("topic") == "Data Interpretation"]
+        if len(rc) != 2:
+            problems.append(f"CAT Reading Comprehension has {len(rc)} sets; expected exactly 2")
+        if len(di) != 2:
+            problems.append(f"CAT Data Interpretation has {len(di)} sets; expected exactly 2")
+        for label, items in (("RC", rc), ("DI", di)):
+            for item in items:
+                ids = [qid for sec in item["sections"] for qid in sec["questionIds"]]
+                passages = {(bank[qid].get("passage") or "").strip() for qid in ids}
+                if len(ids) > SET_SIZE or len(passages) != 1 or not next(iter(passages), ""):
+                    problems.append(f"{item['id']}: CAT {label} set is not one complete shared-passage set")
+        expected_set_keys = {(x["id"], tuple(x["sections"][0]["questionIds"]))
+                             for x in expected_items}
+        actual_set_keys = {(x["id"], tuple(x["sections"][0]["questionIds"]))
+                           for x in cat_items}
+        if expected_set_keys != actual_set_keys:
+            problems.append("CAT topic sets differ from the deterministic CAT topic builder")
     return problems
 
 
@@ -1542,17 +1824,19 @@ def main() -> int:
     args = ap.parse_args()
 
     data = load()
+    cat_papers, cat_bank = load_cat_records()
+    combined = with_cat_records(data, cat_papers, cat_bank)
     if args.check:
-        problems = verify(data)
+        problems = verify(combined)
         for p in problems[:40]:
             print("  " + p)
         if problems:
             print(f"\n{len(problems)} problems")
             return 1
-        sets = all_sets(data)
+        sets = all_sets(combined)
         n = sum(s["questionCount"] for _, s in sets)
         bits = []
-        for section, inst, items in all_shelves(data):
+        for section, inst, items in all_shelves(combined):
             bits.append(f"{SECTIONS[section]['label']}/{INSTITUTE_LABEL.get(inst, inst)} "
                         f"{len(items)}")
         print(f"topic mocks clean: {len(sets)} sets ({', '.join(bits)}), {n} "
@@ -1560,9 +1844,9 @@ def main() -> int:
               f"under the right institute and in the right section")
         return 0
 
-    n = apply(data)
+    n = apply(data, cat_papers, cat_bank)
     report(data)
-    problems = verify(data)
+    problems = verify(with_cat_records(data, cat_papers, cat_bank))
     if problems:
         for p in problems[:20]:
             print("  " + p)
