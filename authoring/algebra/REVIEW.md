@@ -85,3 +85,7 @@ The unpublished candidate shelf now has 27 screened items. A provisional 20-MCQ/
 ## Quadratics 02 publication
 
 `QUADRATICS02-REVIEW.md` records the revised selection, scoped comparison and verified B2 publication. Nine of twelve Algebra sets are published; Inequalities 02, Logs 02 and Functions 02 remain outstanding.
+
+## Inequalities 02 publication
+
+`INEQUALITIES02-REVIEW.md` records the selection, checks, limitations and verified B2 publication. Ten of twelve Algebra sets are published; Logs 02 and Functions 02 remain outstanding.

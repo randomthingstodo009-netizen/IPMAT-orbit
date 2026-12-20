@@ -11,3 +11,7 @@ Twenty MCQs and five short answers; original practice, not an official paper. Th
 - `test_inequalities02_ui.cjs` passed a mocked catalog/full sitting with all 25 supplied keys and 100-point scoring. The shared B2 UI/loader probes were run during Quadratics 02 review. A mocked sitting tests integration, not independent answer correctness, and no real signed-in production sitting has been performed.
 
 Publication and live verification, if completed, are recorded separately below.
+
+## Publication and verification
+
+Published and registered as `b2-alg-inequalities-exam-02`, asset `site-assets/sha256-90368716baad2beb011bfdd072a0ad71a64c589fcf7ade077d0f3867ba086f5c.json`. Trusted publishing returned HTTP 200 for 17,564 bytes; the public proxy returned HTTP 200 with the matching SHA-256 and 25 questions (20 MCQ, 5 SA). An `anon` role database query returned one matching catalog entry; this was not a separate anonymous REST/browser test. The exact asset passed a mocked full sitting, not a real signed-in production sitting.
