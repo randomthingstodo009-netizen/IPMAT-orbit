@@ -1,0 +1,66 @@
+{
+  "status": "unpublished-candidates",
+  "items": [
+    {
+      "id": "sequences-wave02-01",
+      "topic": "Sequences & Series",
+      "qtype": "sa",
+      "prompt": "The progressions 7, 12, 17, … and 9, 16, 23, … continue indefinitely. Find the sum of their common terms that are less than 500.",
+      "answerText": "3703",
+      "explanation": "A common term is 2 modulo 5 and 2 modulo 7, hence 2 modulo 35. Since both progressions start above 2, their common terms are 37, 72, …, 492. There are (492 − 37)/35 + 1 = 14 terms. Their sum is 14(37 + 492)/2 = 3703."
+    },
+    {
+      "id": "sequences-wave02-02",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Let Sₙ = Σ from k = 1 to n of k/2ᵏ. What is the smallest positive integer n for which Sₙ > 15/8?",
+      "options": ["5", "6", "7", "8"],
+      "answer": 2,
+      "explanation": "Subtracting half the sum from the sum gives Sₙ/2 = 1/2 + 1/4 + ⋯ + 1/2ⁿ − n/2ⁿ⁺¹. Hence Sₙ = 2 − (n + 2)/2ⁿ. In particular S₆ = 15/8. Every term added is positive, so Sₙ is strictly increasing and S₇ > 15/8. The smallest possible n is 7."
+    },
+    {
+      "id": "sequences-wave02-03",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Ten real numbers in increasing arithmetic progression have sum 100 and sum of squares 1330. What is the sum of the first, third, fifth, seventh and ninth numbers?",
+      "options": ["40", "45", "50", "55"],
+      "answer": 1,
+      "explanation": "The mean is 10. If the positive common difference is d, the squared deviations from the mean sum to d²·10(10² − 1)/12 = 165d²/2. This equals 1330 − 10·10² = 330, so d = 2. The progression is 1, 3, …, 19. The requested five terms are 1, 5, 9, 13 and 17, with sum 45."
+    },
+    {
+      "id": "sequences-wave02-04",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "For positive integers n, let Pₙ be the product from k = 1 to n of k(k + 3)/[(k + 1)(k + 2)]. What is the smallest n for which Pₙ < 2/5?",
+      "options": ["8", "9", "10", "11"],
+      "answer": 2,
+      "explanation": "Separate the factors: Pₙ = [Π k/(k + 1)]·[Π (k + 3)/(k + 2)] = (1/(n + 1))·((n + 3)/3). Thus Pₙ = (n + 3)/[3(n + 1)]. Since the denominator is positive, Pₙ < 2/5 is equivalent to 5n + 15 < 6n + 6, or n > 9. The least positive integer is 10."
+    },
+    {
+      "id": "sequences-wave02-05",
+      "topic": "Sequences & Series",
+      "qtype": "sa",
+      "prompt": "For n = 1, 2, …, 100 define aₙ = ⌊(n + 1)/3⌋ − ⌊n/3⌋. Find Σ from n = 1 to 100 of n aₙ.",
+      "answerText": "1650",
+      "explanation": "The difference of floors is 1 exactly when n leaves remainder 2 modulo 3, and is otherwise 0. The nonzero contributions are 2, 5, …, 98. There are 33 such terms and their sum is 33(2 + 98)/2 = 1650."
+    },
+    {
+      "id": "sequences-wave02-06",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "Evaluate −1·2 + 2·3 − 3·4 + 4·5 − ⋯ − 39·40 + 40·41.",
+      "options": ["800", "820", "840", "860"],
+      "answer": 2,
+      "explanation": "Pair the consecutive terms with indices 2j − 1 and 2j. Their sum is −(2j − 1)(2j) + (2j)(2j + 1) = 4j. The 20 pairs therefore sum to 4(1 + 2 + ⋯ + 20) = 4·210 = 840."
+    },
+    {
+      "id": "sequences-wave02-07",
+      "topic": "Sequences & Series",
+      "qtype": "mcq",
+      "prompt": "A sequence of integers satisfies a₁ = 4 and aₙ₊₁ = aₙ + 2n + 1 for n ≥ 1. How many of its first 100 terms are divisible by 7?",
+      "options": ["27", "28", "29", "30"],
+      "answer": 2,
+      "explanation": "Since (n + 1)² − n² = 2n + 1, induction gives aₙ = n² + 3. Divisibility by 7 is equivalent to n² ≡ 4 (mod 7), which holds precisely for n ≡ 2 or 5 (mod 7). There are 15 integers congruent to 2 and 14 congruent to 5 among 1 through 100, giving 29 terms."
+    }
+  ]
+}

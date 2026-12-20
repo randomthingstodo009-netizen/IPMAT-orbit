@@ -63,3 +63,7 @@ See `SEQUENCES01-REVIEW.md` for its mathematical and scoped novelty checks, diff
 ## Linear 02 publication
 
 `LINEAR02-REVIEW.md` records its calculation, scoped novelty comparisons, rigor proxy caveats and verified publication. Seven of the twelve Algebra sets are now published. Practice 02 is still outstanding for Quadratics, Inequalities, Logs, Sequences and Functions. The live catalogue now includes 18 CAT QA assets that were not present during the earlier six set reviews; future novelty reviews must include them.
+
+## Sequences 02 — draft work only
+
+Seven additional candidates are in `sequences-wave02-candidates.json`; computational screens pass in `check_sequences_wave02.py`, but none is approved or published. The digit-masked screen is `sequences-wave02-similarity-review.txt`. The alternating-product sum and the older alternating-square draft both use pairing, so avoid treating them as automatically distinct. The quadratic recurrence/divisibility draft must be compared with the first Sequences paper's recurrence/modular items and with the CAT QA assets. More MCQs and SA items, scoped structural novelty reviews, calibration, assembly and publication remain necessary.
