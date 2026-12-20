@@ -76,3 +76,13 @@ for b in (-3,3):
  assert P(2)==P(-1) and P(P(0))==9
 assert (6-3)*(6+3)==27 and ans('quadratics-wave02-27')=='27'
 print('Twenty-seven Quadratics 02 drafts screened; novelty, quality and live-bank review remain open.')
+# New drafts: direct substitution, exhaustive integer-factor enumeration, and symmetric sums.
+for k, common in [(-1,-1),(2,2)]:
+ assert common**2-(k+2)*common+2*k==0 and common**2-(2*k+1)*common+2*k+2==0
+assert ans('quadratics-wave02-28')=='2'
+assert all(2*(x-1)*(x-5)==2*(x-3)**2-8 for x in range(-10,11)) and ans('quadratics-wave02-29')=='(−8, 10)'
+pairs=[(a,36//a) for a in range(1,37) if 36%a==0 and a<=36//a and (1-a)*(1-36//a)>0 and (5-a)*(5-36//a)<0]
+assert pairs==[(2,18),(3,12),(4,9)] and sum((1-a)*(1-b) for a,b in pairs)==63 and ans('quadratics-wave02-30')=='63'
+r=(5+math.sqrt(5))/2;s=(5-math.sqrt(5))/2
+assert abs((r/(1+s*s)+s/(1+r*r))-55/41)<1e-12 and ans('quadratics-wave02-31')=='55/41'
+print('Thirty-one Quadratics 02 drafts screened; novelty and quality review remain open.')

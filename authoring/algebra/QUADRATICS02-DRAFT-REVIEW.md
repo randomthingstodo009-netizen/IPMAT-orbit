@@ -12,3 +12,7 @@
 ## Open before publication
 
 Review every question, distractor, real-domain condition and explanation independently; complete live B2/CAT and local semantic comparisons; replace overly similar or weak items; calibrate to the requested standard; rebuild and repeat tests. In particular, drafts 07, 23 and 27 all use polynomial composition, drafts 02 and 24 use polynomial remainder reduction, and 06 should be compared with the previous set's reciprocal items. Draft 05's reflection symmetry and draft 09's circle-counting fit also deserve editorial judgment. The text similarity report is only a review queue. No independent examiner has certified the set. Nothing in this file authorizes B2 publication.
+
+## Revised selection
+
+Replaced the four selected drafts identified above (06, 07, 23 and 24) with 28–31, reran screens and the mocked UI tests, and recorded the revised scoped review in `QUADRATICS02-REVIEW.md`. This historical file describes the earlier provisional selection; consult that newer review for the revised one and its limitations.

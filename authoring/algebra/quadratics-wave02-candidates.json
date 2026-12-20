@@ -336,6 +336,62 @@
       "prompt": "A monic quadratic polynomial P with real coefficients satisfies P(2) = P(−1) and P(P(0)) = 9. Find the product of all possible values of P(3).",
       "answerText": "27",
       "explanation": "Write P(x) = x² + ax + b. From P(2) = P(−1), 4 + 2a + b = 1 − a + b, hence a = −1. Now P(0) = b and P(P(0)) = P(b) = b², so b = 3 or −3. Both are valid, and P(3) = 6 + b is respectively 9 or 3. Their product is 27."
+    },
+    {
+      "id": "quadratics-wave02-28",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "For how many real values of k do the equations x² − (k + 2)x + 2k = 0 and x² − (2k + 1)x + 2k + 2 = 0 have at least one common real root?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "The first polynomial factors as (x − 2)(x − k). If 2 is a root of the second, substitution gives 4 − 2k = 0, so k = 2. If k is a root of the second, substitution gives −k² + k + 2 = 0, so k = −1 or 2. Both values work: for k = −1 the common root is −1, and for k = 2 the common root is 2. Counting distinct k gives 2."
+    },
+    {
+      "id": "quadratics-wave02-29",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "A quadratic P has zeros 1 and 5 and P(0) = 10. For which values of the real number k does the horizontal line y = k meet its graph at exactly two distinct points, both with x-coordinate strictly between 0 and 6?",
+      "options": [
+        "(−8, 10)",
+        "[−8, 10)",
+        "(−8, 10]",
+        "(−∞, 10)"
+      ],
+      "answer": 0,
+      "explanation": "The conditions give P(x) = 2(x − 1)(x − 5) = 2(x − 3)² − 8. A horizontal line has two distinct intersections precisely when k > −8. Their x-coordinates are 3 ± √((k + 8)/2); both lie strictly in (0, 6) exactly when √((k + 8)/2) < 3, i.e. k < 10. Thus −8 < k < 10; neither endpoint is included."
+    },
+    {
+      "id": "quadratics-wave02-30",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "Consider every monic quadratic polynomial P with integer roots, P(0) = 36, P(1) > 0 and P(5) < 0. What is the sum of P(1) over all such polynomials?",
+      "options": [
+        "53",
+        "58",
+        "63",
+        "68"
+      ],
+      "answer": 2,
+      "explanation": "Write P(x) = (x − r)(x − s), with integer r and s. The product rs = 36 is positive. Since P(5) < 0, 5 lies strictly between the roots, so both roots are positive and the smaller root is at most 4. The possible unordered pairs are (1, 36), (2, 18), (3, 12), (4, 9). The pair (1, 36) is excluded by P(1) > 0. The remaining P(1) values are 17, 22 and 24, with sum 63."
+    },
+    {
+      "id": "quadratics-wave02-31",
+      "topic": "Quadratics & Polynomials",
+      "qtype": "mcq",
+      "prompt": "The roots of x² − 5x + 5 = 0 are r and s. What is r/(1 + s²) + s/(1 + r²)?",
+      "options": [
+        "45/41",
+        "50/41",
+        "55/41",
+        "60/41"
+      ],
+      "answer": 2,
+      "explanation": "Vieta gives r + s = 5 and rs = 5. The common denominator is (1 + r²)(1 + s²) = 1 + (r + s)² − 2rs + (rs)² = 41. The numerator is r(1 + r²) + s(1 + s²) = (r + s) + (r + s)³ − 3rs(r + s) = 55. Both denominators are positive, so the result is 55/41."
     }
   ]
 }
