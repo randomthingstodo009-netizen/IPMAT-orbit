@@ -73,3 +73,7 @@ The Sequences 02 wave was expanded to sixteen drafts and independently screened.
 ## Sequences 02 publication
 
 `SEQUENCES02-REVIEW.md` records its calculation and scoped novelty checks, rigor-heuristic limitations, and verified B2 publication. Eight of twelve Algebra sets are published. Practice 02 remains outstanding for Quadratics, Inequalities, Logs and Functions.
+
+## Quadratics 02 — initial draft work only
+
+`quadratics-wave02-candidates.json` contains seven newly screened, unpublished candidates; `check_quadratics_wave02.py` and `quadratics-wave02-similarity-review.txt` are preliminary screens only. These are not an approved paper and no new Quadratics set has been published. In particular, compare the reciprocal polynomial equation (`quadratics-wave02-06`) with the first Quadratics paper's reciprocal-quartic and reciprocal-expression questions, and the composition question (`quadratics-wave02-07`) with existing Functions/Extrema compositions. Check the reflected-quartic question against the first paper's reciprocal symmetry before selecting. Additional original MCQs and short-answer problems, live B2/CAT checks, calibration, assembly and publication remain necessary.

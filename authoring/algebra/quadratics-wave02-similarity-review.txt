@@ -1,0 +1,27 @@
+7 selected drafts (of 268) compared with 6004 local bank prompts. Digit-masked text only; review matches and live B2 content separately.
+quadratics-wave02-02: 0.904 local match nsx-rem-m1-q16 — manual review required
+quadratics-wave02-03: 0.702 local match nsx-rem-m1-q13 — manual review required
+quadratics-wave02-02 vs cont-seq-21: 0.839 — manual review required
+quadratics-wave02-03 vs function-wave-13: 0.765 — manual review required
+quadratics-wave02-03 vs further-surds-01: 0.724 — manual review required
+quadratics-wave02-03 vs ineq-wave-16: 0.710 — manual review required
+quadratics-wave02-03 vs logs-wave-02: 0.796 — manual review required
+quadratics-wave02-03 vs logs-wave-06: 0.775 — manual review required
+quadratics-wave02-03 vs logs-wave-08: 0.786 — manual review required
+quadratics-wave02-03 vs logs-wave-09: 0.740 — manual review required
+quadratics-wave02-03 vs logs-wave-15: 0.800 — manual review required
+quadratics-wave02-03 vs logs-wave-22: 0.756 — manual review required
+quadratics-wave02-05 vs quadratics-wave02-01: 0.825 — manual review required
+quadratics-wave02-06 vs function-wave-13: 0.708 — manual review required
+quadratics-wave02-06 vs linear-comp-01: 0.724 — manual review required
+quadratics-wave02-06 vs logs-wave-02: 0.748 — manual review required
+quadratics-wave02-06 vs logs-wave-08: 0.727 — manual review required
+quadratics-wave02-06 vs logs-wave-15: 0.768 — manual review required
+quadratics-wave02-06 vs quadratics-wave02-03: 0.702 — manual review required
+quadratics-wave02-07 vs function-wave-13: 0.702 — manual review required
+quadratics-wave02-07 vs linear-comp-01: 0.720 — manual review required
+quadratics-wave02-07 vs logs-wave-02: 0.726 — manual review required
+quadratics-wave02-07 vs logs-wave-15: 0.730 — manual review required
+quadratics-wave02-07 vs quadratics-wave02-06: 0.884 — manual review required
+wave-poly-16 vs quadratics-wave02-03: 0.814 — manual review required
+wave-poly-16 vs quadratics-wave02-06: 0.719 — manual review required
