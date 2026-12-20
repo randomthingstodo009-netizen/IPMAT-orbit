@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mm_mini_sets as generator
+sys.path.insert(0, str(ROOT / "tools" / "di_tables"))
+import extract
 
 DATA_PATH = ROOT / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
@@ -90,8 +92,33 @@ def verify_stored(data, drills):
             problems.append(f"{expected['id']}: question order/section shape differs")
         for q in items:
             stored = data["bank"].get(q["id"])
-            if stored != q:
+            if stored is None:
+                problems.append(f"{q['id']}: question missing from the bank")
+                continue
+            # The table pipeline moves a pipe-grid out of the passage and into
+            # a drawn figure. Compare the authoring fields exactly, then compare
+            # the transformed passage and drawn cells against that source grid.
+            stable = set(q) | set(stored)
+            stable -= {"passage", "figures"}
+            if any(stored.get(key) != q.get(key) for key in stable):
                 problems.append(f"{q['id']}: stored question differs from the builder")
+                continue
+            source_passage = q.get("passage")
+            if source_passage:
+                parsed = extract.read_passage(source_passage)
+                table = parsed.get("table")
+                if table:
+                    expected_passage = extract.passage_without_grid(
+                        source_passage, table["columns"], table["rows"])
+                    if stored.get("passage") != expected_passage:
+                        problems.append(f"{q['id']}: stored passage differs from the drawn-table source")
+                    figures = stored.get("figures")
+                    figures = figures if isinstance(figures, list) else [figures]
+                    matches = [f for f in figures if f and f.get("origin") == extract.DRAWN
+                               and f.get("spec", {}).get("columns") == table["columns"]
+                               and f.get("spec", {}).get("rows") == table["rows"]]
+                    if not matches:
+                        problems.append(f"{q['id']}: drawn table differs from the source passage")
     return problems
 
 

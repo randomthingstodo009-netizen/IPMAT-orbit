@@ -33,6 +33,8 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--paper", action="append", default=[], metavar="PAPER_ID",
                     help="limit table updates to this paper ID; may be repeated")
+    ap.add_argument("--question", action="append", default=[], metavar="QUESTION_ID",
+                    help="limit table updates to a question ID; may be repeated")
     args = ap.parse_args()
 
     raw = extract.DATA.read_text(encoding="utf-8")
@@ -45,10 +47,14 @@ def main() -> int:
     unknown_papers = sorted(set(args.paper) - set(known_papers))
     if unknown_papers:
         raise SystemExit("unknown paper ID(s): " + ", ".join(unknown_papers))
+    unknown_questions = sorted(set(args.question) - set(data["bank"]))
+    if unknown_questions:
+        raise SystemExit("unknown question ID(s): " + ", ".join(unknown_questions))
     target_qids = ({qid for paper_id in args.paper
                     for section in known_papers[paper_id].get("sections", [])
                     for qid in section.get("questionIds", [])}
-                   if args.paper else None)
+                    | set(args.question)
+                   if args.paper or args.question else None)
     figures, skipped, undrawable, groups = extract.build(data)
 
     def in_scope(qids):

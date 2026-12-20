@@ -823,7 +823,8 @@ CASELET_PAPERS = (7, 8, 9, 10, 11, 12)
 SECTIONAL_GROUP = {
     "group": "Sectional Mocks",
     "blurb": "Twelve full-length sectionals: 30 MCQs, 40 minutes each, "
-             "IIM Indore level, +4 / −1. Papers 07 to 12 carry the "
+             "IIM Indore pattern and topic mix, calibrated modestly tougher "
+             "than recent MCQ papers, +4 / −1. Papers 07 to 12 carry the "
              "five-question data-interpretation caselet the real paper's MCQ "
              "block closes with.",
     "subtopicGroup": "Full QA Sectionals",

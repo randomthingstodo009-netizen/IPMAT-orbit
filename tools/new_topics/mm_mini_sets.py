@@ -261,10 +261,10 @@ def build():
     table = (
         "An institute tracks applications, shortlisted candidates, and final "
         "admissions across three years.\n\n"
-        "| Year | Applications | Shortlisted | Admitted |\n"
-        "| 2022 | 1,200 | 360 | 72 |\n"
-        "| 2023 | 1,500 | 450 | 90 |\n"
-        "| 2024 | 1,800 | 540 | 135 |"
+        "Year | Applications | Shortlisted | Admitted\n"
+        "2022 | 1,200 | 360 | 72\n"
+        "2023 | 1,500 | 450 | 90\n"
+        "2024 | 1,800 | 540 | 135"
     )
     items = [
         _mcq(f"{p}-q01",

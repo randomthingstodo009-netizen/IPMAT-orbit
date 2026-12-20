@@ -87,9 +87,10 @@ answers.append(str(len(arr)))
 # 21: enumerate all 216 ordered rolls, condition and count.
 rolls=[r for r in product(range(1,7),repeat=3) if sum(r)%2==0 and 6 in r]
 answers.append(f'{F(sum(len(set(r))==2 for r in rolls),len(rolls))} and {F(sum(r.count(6)==2 for r in rolls),len(rolls))}')
-# 22: direct Venn exclusive regions.
+# 22: condition on the union, then count the complement in the full group.
 overlap=40//2
-answers.append(f'{40+35-2*overlap} and {80-(40+35-overlap)}')
+union=40+35-overlap
+answers.append(f'{F(40+35-2*overlap,union)} and {80-union}')
 # 23: enumerate all bounded triples.
 answers.append(str(sum(x+y+z==10 for x in range(2,11) for y in range(4) for z in range(11))))
 # 24: derive the second moment and update it.
