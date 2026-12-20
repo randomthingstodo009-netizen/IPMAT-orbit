@@ -172756,7 +172756,7 @@ window.ORBIT_CONFIG = {
         "group": "Data Interpretation"
       }
     ],
-    "note": "Every genuine previous-year question this bank holds on one topic, with the paper and year printed against each question. CAT is kept separate from the IIM/JIPMAT shelves: available scored QA and VA items are topicized, DILR caselets remain intact, and the CAT topic records come from supplied text exports with secondary cross-checks, not official IIM response sheets; ambiguous records remain void/unscored. shelf intentionally includes only two complete RC sets and two complete DI sets. Other RC questions remain on their full-paper cards; incomplete/unscored CAT 2025 extracts remain unscored and are not turned into topic tests. A topic set never exceeds 30 items. Questions from Indore, Rohtak, JIPMAT and CAT are not mixed."
+    "note": "Every genuine previous-year question this bank holds on one topic, with the paper and year printed against each question. CAT is kept separate from the IIM/JIPMAT shelves: available scored QA and VA items are topicized, DILR caselets remain intact, and the CAT topic records come from supplied text exports with secondary cross-checks, not official IIM response sheets; ambiguous records remain void/unscored. shelf intentionally includes only two complete RC sets and two complete DI sets. Other RC questions remain on their full-paper cards; the imported full CAT papers are 2020, 2021, 2023 and 2024, 2018/2019 are partial QA extracts, 2025 extracts remain unscored, and 2022/2026 are not yet represented. A topic set never exceeds 30 items. Questions from Indore, Rohtak, JIPMAT and CAT are not mixed."
   }
 };
 </script>
@@ -251099,19 +251099,42 @@ window.initOrbitMocks = function (deps) {
       note: 'Past questions grouped by topic, with each exam kept separate' },
   ];
 
-  // Never show third-party source links as a substitute for the interactive
-  // CAT PYQ papers the student expects here. These years remain explicitly
-  // unavailable until complete, verifiable question data can be imported.
-  const CAT_UNAVAILABLE_PAPERS = [
-    { year: 2018, slot: 1, detail: 'A 12-question QA TITA extract is available in the CAT group; the complete three-section paper is not transcribed.' },
-    { year: 2018, slot: 2, detail: 'An 11-question QA TITA extract is available in the CAT group; the complete three-section paper is not transcribed.' },
-    { year: 2019, slot: 1, detail: 'An 11-question QA TITA extract is available in the CAT group; the complete three-section paper is not transcribed.' },
-    { year: 2019, slot: 2, detail: 'An 11-question QA TITA extract is available in the CAT group; the complete three-section paper is not transcribed.' },
-    ...[1, 2, 3].map(slot => ({
-      year: 2022, slot,
-      detail: 'This slot is not yet transcribed into an interactive Orbit paper; questions and answer keys still need checking.',
+  // Present a status inventory rather than calling every incomplete or
+  // unverified record simply "unavailable". A complete question-count record
+  // can still contain void/unscored items and secondary-source caveats.
+  const CAT_COVERAGE_STATUS = [
+    { year: 2018, slot: 1, state: 'partial', detail: 'Only a 12-question QA TITA extract is in Orbit; the other sections and questions are missing.' },
+    { year: 2018, slot: 2, state: 'partial', detail: 'Only an 11-question QA TITA extract is in Orbit; the other sections and questions are missing.' },
+    { year: 2019, slot: 1, state: 'partial', detail: 'Only an 11-question QA TITA extract is in Orbit; the other sections and questions are missing.' },
+    { year: 2019, slot: 2, state: 'partial', detail: 'Only an 11-question QA TITA extract is in Orbit; the other sections and questions are missing.' },
+    { year: 2020, state: 'record', detail: 'A 76-question record is in Orbit: 74 scored, 2 void/unscored. Secondary-source transcription; not official IIM verification.' },
+    { year: 2021, slot: 1, state: 'record', detail: 'All 66 question records are in Orbit: 64 scored, 2 unscored because secondary answer sources conflict.' },
+    ...[2, 3].map(slot => ({
+      year: 2021, slot, state: 'unverified',
+      detail: 'Apti4all lists a 66-question slot with keys/solutions; the source has not been fully checked or imported into Orbit.',
     })),
-    { year: 2026, detail: 'No public complete paper has been verified for an interactive mock.' },
+    ...[1, 2, 3].map(slot => ({
+      year: 2022, slot, state: 'unverified',
+      detail: 'Apti4all lists a 66-question slot with keys/solutions; the source has not been fully checked or imported into Orbit.',
+    })),
+    { year: 2023, slot: 1, state: 'record', detail: 'All 66 question records are in Orbit: 64 scored, 2 void/unscored because the available evidence is ambiguous.' },
+    ...[2, 3].map(slot => ({
+      year: 2023, slot, state: 'unverified',
+      detail: 'Third-party sources advertise a 66-question paper; no full slot has been independently audited or imported into Orbit.',
+    })),
+    { year: 2024, slot: 1, state: 'record', detail: 'All 68 questions are in Orbit and scored; wording/figure fidelity is secondary-source checked, not official IIM verified.' },
+    ...[2, 3].map(slot => ({
+      year: 2024, slot, state: 'unverified',
+      detail: 'Thinkoraa advertises a complete 68-question memory-based reconstruction with key/solutions; it is not official and has not been independently checked or imported into Orbit.',
+    })),
+    ...[1, 2, 3].map((slot, index) => ({
+      year: 2025, slot, state: 'partial',
+      detail: `Only ${[52, 55, 53][index]} secondary-source questions are in Orbit, all unscored. Thinkoraa advertises a separate 68-question memory-based reconstruction; it is not official and has not been independently verified or imported.`,
+    })),
+    ...[1, 2, 3].map(slot => ({
+      year: 2026, slot, state: 'unverified',
+      detail: 'Third-party slot pages exist, but question completeness and answer-key reliability have not been independently verified; no full paper is imported in Orbit.',
+    })),
   ];
 
   function mockLanding() {
@@ -251166,22 +251189,25 @@ window.initOrbitMocks = function (deps) {
     });
     body.append(list);
 
-    const sourceHeading = h('h3', 'mx-source-heading', 'CAT papers not yet in Orbit · 2018–2026');
+    const sourceHeading = h('h3', 'mx-source-heading', 'CAT coverage status · 2018–2026');
     sourceHeading.id = 'cat-source-papers-heading';
     body.append(sourceHeading);
     body.append(h('p', 'mx-source-note',
-      'These are not mocks or source links. Orbit will list a paper here only after its questions are transcribed and checked; we will not invent missing questions or answer keys. Interactive CAT papers already available are grouped above.'));
-    const unavailableList = h('div', 'mx-menu');
-    CAT_UNAVAILABLE_PAPERS.forEach(paper => {
-      const row = h('div', 'mx-menu-row mx-source-unavailable');
+      'This is an Orbit coverage inventory, not a list of external source links. A full-length question record may still contain void or unscored items; secondary-source transcription is not official IIM verification. Partial extracts and missing keys are labelled; we will not invent missing questions or answer keys.'));
+    const statusList = h('div', 'mx-menu');
+    CAT_COVERAGE_STATUS.forEach(paper => {
+      const row = h('div', 'mx-menu-row mx-source-status');
       const copy = h('span', 'mx-menu-copy');
       const sitting = paper.slot ? ` Slot ${paper.slot}` : '';
-      copy.append(h('strong', '', `CAT ${paper.year}${sitting} · Not yet an interactive mock`));
+      const statusLabel = paper.state === 'record' ? 'Full-length record in Orbit'
+        : paper.state === 'partial' ? 'Partial extract only'
+          : 'Not independently verified / not imported';
+      copy.append(h('strong', '', `CAT ${paper.year}${sitting} · ${statusLabel}`));
       copy.append(h('span', '', paper.detail));
       row.append(copy);
-      unavailableList.append(row);
+      statusList.append(row);
     });
-    body.append(unavailableList);
+    body.append(statusList);
     open();
   }
 
@@ -251320,7 +251346,7 @@ window.initOrbitMocks = function (deps) {
     if (!institute || !setsFor(section, institute).length) {
       setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
         sectionLabel + ' — pick an exam',
-        'Indore, Rohtak and JIPMAT are different exams, so they are kept apart.');
+        'Indore, Rohtak, JIPMAT and CAT are separate exams, so their questions are kept apart.');
       menu(available.map(key => {
         const sets = setsFor(section, key);
         return {
@@ -251340,10 +251366,13 @@ window.initOrbitMocks = function (deps) {
     // Step 3: the topic sets themselves.
     const sets = setsFor(section, institute);
     const totalQs = sets.reduce((n, x) => n + x.questionCount, 0);
+    const catCoverageNote = institute === 'cat'
+      ? ' CAT topic coverage is incomplete: records in Orbit are CAT 2020 (74/76 scored), CAT 2021 Slot 1 (64/66), CAT 2023 Slot 1 (64/66), and CAT 2024 Slot 1 (68/68); the 2021/2023 voids remain unscored. Wording/figure fidelity is secondary-source checked, not official IIM verified. CAT 2018–19 are partial QA extracts; 2022 is not imported; 2025 is partial/unscored secondary-source content; 2026 is unverified/not imported. RC and DI topic shelves currently contain only two complete sets each.'
+      : '';
     setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
       (INSTITUTE_NAME[institute] || institute) + ' — ' + sectionLabel,
       totalQs + ' real previous-year questions in ' + sets.length +
-      ' topic sets. The paper and year are printed on every question.');
+      ' topic sets. The paper and year are printed on every question.' + catCoverageNote);
     body.replaceChildren();
     const backRow = h('div', 'mx-row');
     backRow.append(btn('‹ Topic Wise', 'mx-link', () => renderPreviousTopicWise(null, null)));

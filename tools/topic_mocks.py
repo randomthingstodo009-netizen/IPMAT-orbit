@@ -1464,8 +1464,13 @@ def apply(data, cat_papers=None, cat_bank=None):
             "not official IIM response sheets; ambiguous records remain void/unscored. "
             "shelf intentionally includes only two complete RC sets and two "
             "complete DI sets. Other RC questions remain on their full-paper "
-            "cards; incomplete/unscored CAT 2025 extracts remain unscored and "
-            "are not turned into topic tests. A topic set never exceeds 30 items. "
+            "cards; the full-length CAT records currently in Orbit are CAT 2020 "
+            "(74/76 scored), CAT 2021 Slot 1 (64/66), CAT 2023 Slot 1 (64/66), "
+            "and CAT 2024 Slot 1 (68/68). Secondary-source wording/figure fidelity "
+            "is not official IIM verification. CAT 2018/2019 are partial QA "
+            "extracts; 2022 is not imported; 2025 partial secondary-source records "
+            "are unscored and not official IIM papers; 2026 is not verified or "
+            "represented as a full paper. A topic set never exceeds 30 items. "
             "Questions from Indore, Rohtak, JIPMAT and CAT are not mixed."
         ),
     }
