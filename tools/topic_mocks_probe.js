@@ -117,23 +117,22 @@ const catDi = catSets.filter(set => set.subtopicGroup === 'Data Interpretation')
 check(catRc.length >= 16, 'CAT topic shelf includes RC passages across available full papers', String(catRc.length));
 check(catDi.length >= 2, 'CAT Data Interpretation sets are present', String(catDi.length));
 const catShelfIds = catSets.flatMap(set => set.sections.flatMap(sec => sec.questionIds));
-const expectedCatIds = [...questionInst.entries()].filter(([, inst]) => inst === 'cat').map(([qid]) => qid);
+const expectedCatIds = [...questionInst.entries()].filter(([qid, inst]) => inst === 'cat'
+  && DATA.bank[qid] && !DATA.bank[qid].void).map(([qid]) => qid);
 check(catShelfIds.length === new Set(catShelfIds).size
   && expectedCatIds.length === catShelfIds.length
   && expectedCatIds.every(qid => catShelfIds.includes(qid)),
-  'every CAT source record held (2018–2025) appears once in Topic Wise',
+  'every scoreable CAT source record held (2018–2025) appears once in Topic Wise',
   catShelfIds.length + ' on shelf vs ' + expectedCatIds.length + ' held');
-const cat2025Ids = expectedCatIds.filter(qid => /^cat-pyq-2025-/.test(qid));
+const allCat2025Ids = [...questionInst.keys()].filter(qid => /^cat-pyq-2025-/.test(qid));
 const cat2025InShelf = catShelfIds.filter(qid => /^cat-pyq-2025-/.test(qid));
-check(cat2025Ids.length === 160 && cat2025InShelf.length === cat2025Ids.length
-  && cat2025Ids.every(qid => DATA.bank[qid]?.void && !('answer' in DATA.bank[qid]) && !('answerText' in DATA.bank[qid])),
-  'all 160 CAT 2025 records are visible but remain unscored and keyless',
-  cat2025InShelf.length + ' of ' + cat2025Ids.length);
-check(catRc.some(set => set.sections.some(sec => sec.questionIds.some(qid => /^cat-pyq-2025-/.test(qid)))),
-  'available 2025 RC groups are topic-visible without being presented as full papers');
-check(catSets.every(set => Number(set.unscoredCount || 0) === set.sections
-  .flatMap(sec => sec.questionIds).filter(qid => DATA.bank[qid]?.void).length),
-  'CAT topic cards carry exact unscored counts');
+check(allCat2025Ids.length === 160 && cat2025InShelf.length === 0
+  && allCat2025Ids.every(qid => DATA.bank[qid]?.void),
+  'CAT 2025 void/unscored source records are excluded from topic practice',
+  cat2025InShelf.length + ' shown from ' + allCat2025Ids.length + ' excluded records');
+check(catSets.every(set => !Number(set.unscoredCount || 0)
+  && set.sections.flatMap(sec => sec.questionIds).every(qid => !DATA.bank[qid]?.void)),
+  'CAT topic shelves contain scoreable records only');
 check(catSets.every(set => /secondary/.test(set.note || '')
   && /not official IIM response sheets/i.test(set.note || '')),
   'CAT cards disclose secondary provenance and non-official status');
@@ -336,9 +335,9 @@ const undeclared = crossRepeats.filter(([, , qid]) => !declared.has(qid));
 check(undeclared.length === 0, 'every repeated question is declared as cross-listed',
   String(undeclared.length));
 
-// Every in-scope IPMAT/JIPMAT question and every CAT source record held in Orbit
-// must be reachable from a shelf. CAT's partial/unscored records are included as
-// records, not upgraded into complete or scored papers.
+// Every in-scope IPMAT/JIPMAT question and every scoreable CAT source record
+// held in Orbit must be reachable from a shelf. Void/unscored CAT records are
+// intentionally omitted rather than exposed as practice.
 //
 // An earlier version of this check re-implemented the topic matcher with a
 // regex, and it was wrong twice: the bare word "ratio" matched "mensuRATIOn"
@@ -743,30 +742,9 @@ if (catCards.length) {
     'the CAT topic question is answerable');
 }
 
-// The partial 2025 extracts are exposed as clearly unscored source reviews,
-// never as ordinary scored topic mocks.
-window.__orbitMocks.openCatalogue('previous');
-const topicAgain = [...body.querySelectorAll('.mx-menu-row')]
-  .find(r => /Topic Wise/.test(r.textContent));
-if (topicAgain) topicAgain.click();
-const varcSection = [...body.querySelectorAll('.mx-menu-row')]
-  .find(r => r.dataset.section === 'varc');
-if (varcSection) varcSection.click();
-const catVarc = [...body.querySelectorAll('.mx-menu-row')]
-  .find(r => r.dataset.institute === 'cat');
-if (catVarc) catVarc.click();
-const archiveCard = [...body.querySelectorAll('.mx-card')]
-  .find(c => /CAT 2025/.test(c.textContent) && /unscored source extract/i.test(c.textContent));
-check(!!archiveCard, 'CAT 2025 is visible on the topic shelf as an unscored source extract');
-if (archiveCard) {
-  check(/No score · source keys unavailable/.test(archiveCard.textContent)
-    && /Review unscored records/.test(archiveCard.textContent),
-    'the 2025 card does not advertise a scored mock', archiveCard.textContent.slice(0, 180));
-  archiveCard.querySelector('.solid-button')?.click();
-  check(/all explicitly unscored/i.test(body.textContent)
-    && /secondary-source extracts/i.test(body.textContent),
-    'the 2025 topic review explains its limits before opening');
-}
+check(!document.getElementById('site-resources')
+  && !/New resources/.test(HTML),
+  'the prominent New resources section is removed from the page');
 
 check(pageErrors.length === 0, 'the page threw no errors', pageErrors[0]);
 
