@@ -77,3 +77,7 @@ The Sequences 02 wave was expanded to sixteen drafts and independently screened.
 ## Quadratics 02 — initial draft work only
 
 `quadratics-wave02-candidates.json` contains seven newly screened, unpublished candidates; `check_quadratics_wave02.py` and `quadratics-wave02-similarity-review.txt` are preliminary screens only. These are not an approved paper and no new Quadratics set has been published. In particular, compare the reciprocal polynomial equation (`quadratics-wave02-06`) with the first Quadratics paper's reciprocal-quartic and reciprocal-expression questions, and the composition question (`quadratics-wave02-07`) with existing Functions/Extrema compositions. Check the reflected-quartic question against the first paper's reciprocal symmetry before selecting. Additional original MCQs and short-answer problems, live B2/CAT checks, calibration, assembly and publication remain necessary.
+
+## Quadratics 02 — expanded draft and provisional assembly
+
+The unpublished candidate shelf now has 27 screened items. A provisional 20-MCQ/5-SA selection and mocked runner test exist; see `QUADRATICS02-DRAFT-REVIEW.md` for its open originality, variety, difficulty and independent-key-review concerns. It is not approved, has not been uploaded, and must not be represented as a finished set. Inequalities 02, Logs 02 and Functions 02 also remain outstanding.
