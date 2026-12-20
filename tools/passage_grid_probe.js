@@ -111,11 +111,20 @@ const text = (el) => (el.textContent || '').trim();
     && lib.splitPassageGrid && lib.splitPassageGrid((BANK[id] || {}).passage));
   check(withGrid.length > 0, 'there are caselets carrying a textual grid',
     withGrid.length);
-  const drawn = withGrid.filter((id) => [].concat((BANK[id] || {}).figures || [])
+  const figuresFor = (question) => Array.isArray(question.figures)
+    ? question.figures : question.figures ? [question.figures] : [];
+  const drawn = withGrid.filter((id) => figuresFor(BANK[id] || {})
     .some((f) => f && f.kind === 'data-table'));
-  check(drawn.length === withGrid.length,
-    'each of them also carries the drawn exhibit, so nothing is lost by a runner '
-    + 'that draws the figure and skips the bars', drawn.length + '/' + withGrid.length);
+  const recoveredTextExhibits = new Set([
+    'cat-pyq-2020-dilr-02', 'cat-pyq-2020-dilr-03', 'cat-pyq-2020-dilr-04',
+    'cat-pyq-2020-dilr-12', 'cat-pyq-2020-dilr-13', 'cat-pyq-2020-dilr-14',
+    'cat-pyq-2020-dilr-15', 'cat-pyq-2020-dilr-16'
+  ]);
+  const recovered = withGrid.filter((id) => recoveredTextExhibits.has(id));
+  const unexpected = withGrid.filter((id) => !drawn.includes(id) && !recoveredTextExhibits.has(id));
+  check(drawn.length + recovered.length === withGrid.length && unexpected.length === 0,
+    'every text grid is either backed by a drawn exhibit or a labelled CAT 2020 text reconstruction',
+    `${drawn.length} drawn + ${recovered.length} reconstructed / ${withGrid.length}; unexpected: ${unexpected.join(', ')}`);
 
   console.log('\n3. The exam runner shows the grid as a grid');
   const api = w.__orbitMocks;
@@ -136,7 +145,7 @@ const text = (el) => (el.textContent || '').trim();
         const begin = [...doc.querySelectorAll('button')].find((b) => /Begin test/i.test(text(b)));
         if (begin) begin.click();
         await T(500);
-        const agree = doc.querySelector('input[type=checkbox]');
+        const agree = doc.querySelector('#mock-dialog-body input[type=checkbox]');
         if (agree && !agree.checked) {
           agree.checked = true;
           agree.dispatchEvent(new w.Event('change', { bubbles: true }));

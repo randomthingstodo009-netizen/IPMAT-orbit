@@ -64,17 +64,24 @@ setTimeout(() => {
     if (node) {
       const svg = node.querySelector('svg');
       const table = node.querySelector('table');
-      const drawing = ['pie-chart', 'bar-chart', 'number-ring', 'circle-construction',
-                       'venn-sets', 'polynomial-graph', 'region-diagram',
-                       'flow-steps', 'dice-views', 'circle-pair'].includes(f.kind);
-      check(drawing ? !!svg : !!table,
-        qid + ': a ' + f.kind + (drawing ? ' is drawn as SVG' : ' is a real table'));
-      if (svg) {
-        check(Number(svg.getAttribute('width')) > 100,
-          qid + ': the drawing has a real size', svg.getAttribute('width'));
-        check(String(svg.getAttribute('role')) === 'img' && !!svg.getAttribute('aria-label'),
-          qid + ': the drawing describes itself to a screen reader',
-          svg.getAttribute('aria-label'));
+      if (f.kind === 'cat-pyq-embedded-image') {
+        const image = node.querySelector('img');
+        check(!!image && image.src.startsWith('data:image/') && image.alt.length > 20,
+          qid + ': the embedded CAT figure has a local image and useful alt text',
+          image ? image.src.slice(0, 30) : 'image missing');
+      } else {
+        const drawing = ['pie-chart', 'bar-chart', 'number-ring', 'circle-construction',
+                         'venn-sets', 'polynomial-graph', 'region-diagram',
+                         'flow-steps', 'dice-views', 'circle-pair'].includes(f.kind);
+        check(drawing ? !!svg : !!table,
+          qid + ': a ' + f.kind + (drawing ? ' is drawn as SVG' : ' is a real table'));
+        if (svg) {
+          check(Number(svg.getAttribute('width')) > 100,
+            qid + ': the drawing has a real size', svg.getAttribute('width'));
+          check(String(svg.getAttribute('role')) === 'img' && !!svg.getAttribute('aria-label'),
+            qid + ': the drawing describes itself to a screen reader',
+            svg.getAttribute('aria-label'));
+        }
       }
     }
   });

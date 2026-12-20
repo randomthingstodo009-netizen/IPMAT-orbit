@@ -38,6 +38,26 @@ sys.path.insert(0, str(ROOT / 'tools'))
 SUPABASE_URL_PLACEHOLDER = '__SUPABASE_URL__'
 SUPABASE_KEY_PLACEHOLDER = '__SUPABASE_PUBLISHABLE_KEY__'
 PUBLIC_CONFIG = ROOT / 'supabase' / 'config.json'
+CAT_PYQ_FIGURE_ASSETS = {
+    'cat2021-sales': ('src/assets/cat-2021-slot1-dilr-sales.png', 'image/png',
+                      'CAT 2021 Slot 1: 2020 sales bars with 2019 sales markers across product subcategories.'),
+    'cat2023-houses': ('src/assets/cat-2023-slot1-dilr-houses.jpg', 'image/jpeg',
+                       'CAT 2023 Slot 1: twelve-house layout, blocks, columns, rows and roads.'),
+    'cat2024-candlesticks': ('src/assets/cat-2024-slot1-dilr-candlesticks.png', 'image/png',
+                             'CAT 2024 Slot 1: candlestick chart of daily prices for shares A to G.'),
+    'cat2024-stars': ('src/assets/cat-2024-slot1-dilr-stars.png', 'image/png',
+                      'CAT 2024 Slot 1: numbers of stars received by bloggers A and B from six surfers.'),
+    'cat2024-countries': ('src/assets/cat-2024-slot1-dilr-countries.png', 'image/png',
+                          'CAT 2024 Slot 1: country counts by region and visitor combination.'),
+    'cat2025-tariffs': ('src/assets/cat-2025-slot1-dilr-tariffs.png', 'image/png',
+                        'CAT 2025 Slot 1: import tariff amount bar chart by exporter and importer.'),
+    'cat2025-tariff-radar': ('src/assets/cat-2025-slot1-dilr-tariff-radar.png', 'image/png',
+                             'CAT 2025 Slot 1: import tariff percentage radar chart.'),
+    'cat2025-research': ('src/assets/cat-2025-slot2-dilr-research.png', 'image/png',
+                         'CAT 2025 Slot 2: research paper counts by author and number of co-authors.'),
+    'cat2025-puzzle-progress': ('src/assets/cat-2025-slot3-dilr-puzzle-progress.png', 'image/png',
+                                'CAT 2025 Slot 3: all-puzzles and visual-puzzles progress charts.'),
+}
 
 # The official address of the site, read from src/config.js so there is one
 # place to change it. Everything below is derived from it: the canonical link,
@@ -73,7 +93,7 @@ def canonical_tags():
             "stroke='%23306450' stroke-width='2'/%3E%3Ccircle cx='24' cy='24' "
             "r='3' fill='%23306450'/%3E%3Cellipse cx='11' cy='24' rx='3' ry='6' "
             "fill='none' stroke='%23dc987b' stroke-width='2'/%3E%3C/svg%3E")
-    title = 'Orbit — Your IPMAT, in orbit'
+    title = 'IPMAT Orbit — Free IPMAT Preparation'
     # The counts are read, never typed. This sentence used to say "14
     # full-length mocks" long after the library held 35, which was the one
     # claim a stranger saw before visiting. shelf_counts derives them from the
@@ -83,21 +103,24 @@ def canonical_tags():
     # No article before a number: "a 8,262-question bank" is wrong and will be
     # wrong in the other direction the moment the bank crosses a round number.
     description = (
-        'Your IPMAT, in orbit. Plan your preparation, practise on '
-        f"{shelf['questions']:,} questions, sit {shelf['full_length']} full-length "
-        f"mocks or {shelf['sectionals']} sectionals. Free, and stays free.")
+        'Free IPMAT preparation from Orbit: practise on '
+        f"{shelf['questions']:,} questions, sit {shelf['pattern']} original full-length "
+        f"mocks, browse {shelf['previous_year']} real previous-year papers, and take "
+        f"{shelf['sectionals']} sectionals. Free, and stays free.")
     # Structured data lets Google show the site name rather than the raw URL.
     structured = json.dumps({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        'name': 'Orbit',
+        'name': 'IPMAT Orbit',
         'url': url,
     }, ensure_ascii=False)
     lines = [
         f'<link rel="canonical" href="{url}">',
         '<meta property="og:type" content="website">',
         f'<meta property="og:url" content="{url}">',
-        '<meta property="og:site_name" content="Orbit">',
+        '<title>IPMAT Orbit — Free IPMAT Preparation</title>',
+        f'<meta name="description" content="{description}">',
+        '<meta property="og:site_name" content="IPMAT Orbit">',
         f'<meta property="og:title" content="{title}">',
         f'<meta property="og:description" content="{description}">',
         f'<meta property="og:image" content="{origin}/og-image.png">',
@@ -111,24 +134,25 @@ def canonical_tags():
 
 
 def crawler_files(pages=()):
-    """robots.txt and sitemap.xml for the canonical host.
+    """Publish crawler guidance, an AI-readable site overview and sitemap.
 
-    The app itself is one indexable page: everything behind sign-in is built in
-    the browser and cannot be crawled, so the sitemap names the homepage only
-    rather than advertising hundreds of URLs that do not exist.
+    The public feedback route is server-rendered by the feedback Edge Function
+    through Vercel, so crawlers receive note text in the initial HTML response
+    instead of needing to execute the app's client-side wall loader.
     """
     url = canonical_url()
     origin = url.rstrip('/')
     robots = (
-        '# Orbit has a homepage plus one page per content area.\n'
-        '# Mocks and questions behind sign-in are rendered in the browser, so the\n'
-        '# pages below are what a crawler can read.\n'
+        '# Public Orbit pages are open to search and AI crawlers.\n'
+        '# User-agent * applies to any crawler not listed separately.\n'
         'User-agent: *\n'
         'Allow: /\n'
         f'\nSitemap: {origin}/sitemap.xml\n'
     )
     entries = [f'  <url><loc>{url}</loc><changefreq>weekly</changefreq>'
-               '<priority>1.0</priority></url>']
+               '<priority>1.0</priority></url>',
+               f'  <url><loc>{origin}/feedback</loc><changefreq>daily</changefreq>'
+               '<priority>0.7</priority></url>']
     for slug, _title, _size in pages:
         entries.append(
             f'  <url><loc>{url}{slug}</loc><changefreq>monthly</changefreq>'
@@ -136,7 +160,32 @@ def crawler_files(pages=()):
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + '\n'.join(entries) + '\n</urlset>\n')
-    return {'robots.txt': robots, 'sitemap.xml': sitemap}
+
+    llms_lines = [
+        '# IPMAT Orbit',
+        '',
+        '> Free online preparation resources for the Integrated Programme in Management Aptitude Test (IPMAT).',
+        '',
+        '## Public pages',
+        f'- [Home]({url}): overview of Orbit and its study tools.',
+        f'- [Public feedback]({origin}/feedback): public community notes; readable without an account.',
+        f'- [Sitemap]({origin}/sitemap.xml): the canonical list of crawlable site pages.',
+        '',
+        '## Study resources',
+    ]
+    for slug, title, _size in pages:
+        llms_lines.append(f'- [{title}]({url}{slug}): public overview and sample content.')
+    llms_lines.extend([
+        '',
+        '## Access and accuracy',
+        '- Public content pages and feedback can be read without signing in.',
+        '- Accounts are used for saved study progress and interactive study sessions.',
+        '- Feedback is user-submitted and should not be treated as independently verified claims.',
+        '- Orbit is an independent preparation resource; confirm exam rules and dates with the relevant official institution.',
+        '',
+    ])
+    llms = '\n'.join(llms_lines)
+    return {'robots.txt': robots, 'sitemap.xml': sitemap, 'llms.txt': llms}
 
 
 def data_uri(path, mime):
@@ -268,6 +317,9 @@ def build():
         '/*__CONFIG__*/': 'src/config.js',
         '/*__AUTH__*/': 'src/auth.js',
         '/*__MOCK_DATA__*/': 'src/mock-data.js',
+        '/*__CAT_PYQ_DATA__*/': 'src/cat-pyq-data.js',
+        '/*__CAT_PYQ_PARTIAL_DATA__*/': 'src/cat-pyq-partial-2018.js',
+        '/*__CAT_PYQ_2019_PARTIAL_DATA__*/': 'src/cat-pyq-partial-2019.js',
         '/*__ALGEBRA_LINEAR_CHALLENGE__*/': 'src/algebra-linear-challenge.js',
         '/*__VARC_SECTIONAL__*/': 'src/varc-sectionals.js',
         '/*__VARC_SECTIONAL_LATEST__*/': 'src/varc-sectionals-latest.js',
@@ -301,8 +353,8 @@ def build():
         '/*__APP__*/': 'src/app.js',
         '/*__ACCOUNTS__*/': 'src/accounts.js',
         '/*__PRIVATE_FILES__*/': 'src/private-files.js',
-        '/*__SITE_RESOURCES__*/': 'src/site-resources.js',
         '/*__TUTOR__*/': 'src/tutor.js',
+        '/*__PUBLIC_FEEDBACK__*/': 'src/public-feedback.js',
         # KaTeX renders the maths. The formula key needs real fraction bars and
         # radicals, not ASCII approximations. Vendored and inlined, so the page
         # still fetches nothing at runtime.
@@ -318,6 +370,11 @@ def build():
         if marker not in html:
             raise SystemExit(f'index.template.html is missing the {marker} slot')
         html = html.replace(marker, (ROOT / path).read_text())
+    figure_map = {
+        name: {'src': data_uri(path, mime), 'alt': alt}
+        for name, (path, mime, alt) in CAT_PYQ_FIGURE_ASSETS.items()
+    }
+    html = html.replace('/*__CAT_PYQ_FIGURES_DATA__*/', json.dumps(figure_map))
 
     # The spoken cues go in once, as a small key -> data-URI map. Writing them
     # inline at every reference would add tens of megabytes for no benefit.
@@ -345,7 +402,7 @@ def build():
     mode = 'accounts enabled' if injected else 'local only (no Supabase credentials)'
     print(f'Built index.html ({len(html.encode()):,} bytes), fully self-contained — {mode}.')
     print(f'Canonical URL: {canonical_url()}')
-    print(f'Content pages: {len(pages)} (robots.txt and sitemap.xml written)')
+    print(f'Content pages: {len(pages)} (robots.txt, sitemap.xml and llms.txt written)')
     if injected:
         print(f'  credentials from {source}')
 

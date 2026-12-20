@@ -14,8 +14,8 @@
 (() => {
   'use strict';
 
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const $ = (sel, root = typeof document !== 'undefined' ? document : null) => root ? root.querySelector(sel) : null;
+  const $$ = (sel, root = typeof document !== 'undefined' ? document : null) => root ? [...root.querySelectorAll(sel)] : [];
   const auth = window.ORBIT_AUTH;
   const config = window.ORBIT_CONFIG || {};
 
@@ -338,7 +338,6 @@
 
     if (!res.ok) {
       const message = res.error || 'Something went wrong. Please try again.';
-      if (res.raw) lastRawSignInError = res.raw;
       const rejectedPassword = res.raw && /invalid_credentials|invalid.*password|user not found/i.test(String(res.raw));
       if (rejectedPassword) {
         offerReset();
@@ -641,6 +640,10 @@
     const avatar = $('#account-avatar');
     const label = $('#account-label');
     const button = $('#account-button');
+    // Async auth notifications can resolve after a test harness (or host page)
+    // has torn down this UI. Ignore stale paints rather than dereferencing a
+    // detached/missing account header.
+    if (!avatar || !label || !button) return;
 
     if (signedIn) {
       const name = auth.displayName(snap.session, snap.profile);
@@ -720,10 +723,14 @@
   }
 
   function promptGuestOnLoad() {
-    if (!shouldPromptOnLoad()) return;
-    $('#auth-title').textContent = 'Sign in to Orbit';
-    $('#auth-sub').textContent = 'Signing in saves your progress, keeps your streak, and lets you carry on from any device. You can look around first if you like — some things need an account before they start.';
-    openDialog($('#auth-dialog'));
+    const title = $('#auth-title');
+    const sub = $('#auth-sub');
+    const dialog = $('#auth-dialog');
+    // Auth readiness can resolve after the host document has been torn down.
+    if (!title || !sub || !dialog || !shouldPromptOnLoad()) return;
+    title.textContent = 'Sign in to Orbit';
+    sub.textContent = 'Signing in saves your progress, keeps your streak, and lets you carry on from any device. You can look around first if you like — some things need an account before they start.';
+    openDialog(dialog);
   }
 
   auth.subscribe(paint);
@@ -1009,7 +1016,7 @@
       title: 'Terms of Use',
       sections: [
         ['Who we are', `${legal.productName || 'Orbit'} is a free study companion for IPMAT preparation. It is an independent project and is not affiliated with, endorsed by, or connected to any Indian Institute of Management or to the official IPMAT conducting body.`],
-        ['Accounts and guest access', 'You may browse the whole site without an account. Starting a mock paper, a practice set or a daily track requires an account, because a score that cannot be saved is worse than no score. Accounts are free.'],
+        ['Accounts, guest access and feedback', 'You may browse the whole site and read public feedback without an account. Starting a mock paper, a practice set or a daily track requires an account, because a score that cannot be saved is worse than no score. Accounts are free. Posting feedback requires an Orbit account and is limited to two notes per account. Orbit automatically uses your Orbit account display name; that name and your message will appear publicly as soon as you submit. Your email address is not displayed. Do not include private information. Orbit may remove abusive or unlawful submissions.'],
         ['Using the site', 'You may use Orbit for your own personal exam preparation. Please do not attempt to copy the question bank for commercial use, scrape the site at volume, interfere with other students’ accounts, or try to access data that is not yours.'],
         ['Your account', 'You are responsible for the sign-in method you choose (Google, GitHub, or an email and password) and for keeping access to that account secure. You may stop using the service and ask for your account to be deleted at any time.'],
         ['The AI tutor', 'The tutor is an AI, not a teacher. It can be wrong, and it may occasionally give an answer that looks confident and is not. Check anything important against your material and your teachers. Do not rely on it for exam-day decisions, and do not paste personal information about yourself or anyone else into it. Each student has a daily question allowance so the service stays available to everyone.'],
@@ -1022,19 +1029,19 @@
       title: 'Privacy Policy',
       short: 'What we store, where it lives, and how to get it removed.',
       sections: [
-        ['The short version', 'Orbit stores your study progress, the minimum needed to sign you in, and any files you choose to upload. There are no advertising trackers, no analytics scripts, no third-party cookies, and your data is never sold. Everything below is the detail behind that sentence.'],
-        ['What is stored', 'Your account holds: the email address and account identifier your sign-in method provides, a display name and avatar link if your provider shares them, which sign-in methods you have linked (email, Google, GitHub), and when you last signed in. Your study records are the paper or practice set attempted, your score, how many were correct, the time taken, and when you finished. Daily VARC keeps a small record of the day you are on and your score in each track.'],
+        ['The short version', 'Orbit stores your study progress, the minimum needed to sign you in, files you choose to upload, and any public feedback you choose to post. Feedback names and messages are visible to everyone. There are no advertising trackers, no analytics scripts, no third-party cookies, and your data is never sold. Everything below is the detail behind that sentence.'],
+        ['What is stored', 'Your account holds: the email address and account identifier your sign-in method provides, a display name and avatar link if your provider shares them, which sign-in methods you have linked (email, Google, GitHub), and when you last signed in. Your study records are the paper or practice set attempted, your score, how many were correct, the time taken, and when you finished. Daily VARC keeps a small record of the day you are on and your score in each track. If you post feedback, Orbit stores your account identifier privately to enforce the two-note limit, along with your message, your Orbit account display name at the time of posting, and the posting time. A salted hash of your network address is retained for rate-limiting; expired hashes are cleaned when new feedback is submitted. Orbit does not store the raw address in the rate-limit record.'],
         ['What is never asked for', 'No phone number, home address, date of birth, payment or card details, and no exam registration number or government identity number. Orbit has no advertising, no profiling, and no data resale. Your answers are not used to train models.'],
         ['The optional thank-you', 'Orbit is free. The \u201csay thanks\u201d option is voluntary: it shows a UPI QR code drawn inside the page, and the payment happens entirely in your own UPI app between you and your bank. Orbit never handles, sees or stores the payment, and no record is kept of whether you opened that option or sent anything \u2014 there is no field for it anywhere. Choosing not to is not noticed, and nothing on the site depends on it.'],
         ['Why it is stored', 'For one purpose: to show you your own progress and to carry it to another device when you sign in. Scores are used to draw your own history and nothing else.'],
-        ['Who can read it', 'A signed-in student can access only their own records and files. Database Row Level Security and the private-file function enforce those boundaries. Site operators and infrastructure providers may have technical access to stored data while operating the service.'],
-        ['Guest mode', 'You can use Orbit without an account. As a guest you may read everything on the site — lessons, topic lists, study sheets and charts — but starting a mock, a practice set or a daily track needs a free account, so no attempt is ever recorded for a guest. Nothing is stored on your device for a guest except your own preferences, such as your exam date. If you later sign in, everything you do from then on is saved to the account.'],
+        ['Who can read it', 'A signed-in student can access only their own account records and files. Public feedback is an exception: its display name, message and date are visible to everyone, including people who are not signed in. Database Row Level Security and the feedback function keep private account data separate from that public wall. Site operators and infrastructure providers may have technical access to stored data while operating the service.'],
+        ['Guest mode', 'You can use Orbit without an account. As a guest you may read everything on the site — lessons, topic lists, study sheets, charts and public feedback. Posting feedback requires signing in and is limited to two notes per Orbit account. Starting a mock, a practice set or a daily track needs a free account, so no attempt is recorded for a guest. Nothing else is stored on your device except preferences such as your exam date. If you later sign in, everything you do from then on is saved to the account.'],
         ['Passwords', 'If you sign in with email and password, your password is handled by Supabase Auth and stored only as a bcrypt hash — never in readable form, and never in this page. If you sign in with Google or GitHub, Orbit never sees the password for that account at all.'],
         ['Cookies and local storage', 'No advertising or analytics cookies are set. Browser storage is used for three things: keeping you signed in, remembering small preferences such as your exam date, and holding guest progress. Clearing site data signs you out and erases guest progress, but not anything saved to an account.'],
         ['The AI tutor', "When you ask the tutor a question, that question and the recent conversation around it are sent to Google's Gemini API so a reply can be generated. The AI key never reaches your browser — it is held in a server-side function. Your questions and the tutor's replies are saved to your account so you can return to them, and you can ask for them to be deleted at any time. Orbit does not use them for advertising or to train anything. Google's handling of a request is governed by Google's own terms for the Gemini API."],
         ['Private files', 'If you choose to upload files, their names, contents, sizes and upload times are stored in a private Backblaze B2 bucket. Access is checked against your signed-in account. You can download or delete your files from your account panel. Do not upload sensitive identification or financial documents.'],
-        ['Where the data lives', 'Account, progress and tutor-conversation data is stored in Supabase infrastructure in the Mumbai region (ap-south-1). Optional uploaded files are stored with Backblaze B2, in the region chosen by the site operator. Sign-in through Google or GitHub also involves those providers processing your authentication in their own systems under their own privacy policies.'],
-        ['How long it is kept', 'Account records are kept until you ask for deletion. You can delete uploaded files from your account panel; you can also ask for them to be deleted with your account.'],
+        ['Where the data lives', 'Account, progress, tutor-conversation and public-feedback data is stored in Supabase infrastructure in the Mumbai region (ap-south-1). Optional uploaded files are stored with Backblaze B2, in the region chosen by the site operator. Sign-in through Google or GitHub also involves those providers processing your authentication in their own systems under their own privacy policies.'],
+        ['How long it is kept', 'Account records are kept until you ask for deletion. Public feedback remains visible until you ask for its removal by writing to the contact address below. Expired salted hashes used for spam prevention are cleaned when new feedback is submitted; no raw network address is retained. You can delete uploaded files from your account panel; you can also ask for them to be deleted with your account.'],
         ['Your rights', `You can ask for a copy of everything held about you, ask for corrections, or ask for your account and all its records to be deleted. Write to ${legal.contactEmail || 'the address in the footer'} and say which. A deletion request includes your profile, attempts, daily progress, tutor conversations and uploaded files; it is not reversible.`],
         ['Children', 'Orbit is intended for students preparing for an entrance examination after Class 12. If you are under 18, please use it with a parent or guardian’s awareness.'],
         ['Changes to this policy', 'If what is stored or why changes materially, this page will say so before the change takes effect. The date at the foot of the page shows when it was last revised.']
@@ -1072,93 +1079,6 @@
       if ($('#auth-dialog').open) $('#auth-dialog').close();
       showLegal(btn.dataset.legal);
     });
-  });
-
-  /* ---------------------------------------------------------------------
-     Troubleshoot sign-in.
-
-     A student cannot open a console, and "it does not work" is not something
-     anyone can act on. This prints the few facts that decide whether sign-in
-     can possibly work — which backend the page is pointed at, whether the
-     account is already signed in, and the RAW error code behind any friendly
-     message — into a box that can be copied in one tap.
-     --------------------------------------------------------------------- */
-
-  let lastRawSignInError = '';
-
-  function diagLines() {
-    const snap = auth.snapshot();
-    const session = snap.session || null;
-    const lines = [];
-    lines.push('WHERE  ' + location.host + location.pathname);
-    lines.push('BUILD  ' + (document.querySelector('meta[name="orbit-build"]')?.content || 'see repo commit'));
-    lines.push('BACKEND ' + (snap.configured ? (window.ORBIT_CONFIG && window.ORBIT_CONFIG.supabaseUrl) || 'configured' : 'NOT CONFIGURED (local only build)'));
-    lines.push('SESSION ' + (session ? 'signed in as ' + (session.user.email || session.user.id) : 'signed out'));
-    if (session) {
-      const providers = auth.accountProviders();
-      lines.push('METHODS ' + (providers.length ? providers.join(', ') : 'unknown'));
-    }
-    lines.push('LAST SIGN-IN ERROR ' + (lastRawSignInError || 'none'));
-    const returned = auth.takeOAuthError ? auth.takeOAuthError() : '';
-    if (returned) lines.push('OAUTH RETURN ' + returned);
-    lines.push('ONLINE  ' + (navigator.onLine === false ? 'no' : 'yes'));
-    return lines.join('\n');
-  }
-
-  function paintDiag(text) {
-    const box = $('#auth-diag-out');
-    if (box) box.textContent = text;
-  }
-
-  function openDiag() {
-    $('#auth-diag').hidden = false;
-    paintDiag(diagLines());
-  }
-
-  $('#auth-diag-toggle').addEventListener('click', () => {
-    const panel = $('#auth-diag');
-    if (panel.hidden) openDiag();
-    else panel.hidden = true;
-  });
-
-  $('#auth-diag-close').addEventListener('click', () => { $('#auth-diag').hidden = true; });
-
-  $('#auth-diag-copy').addEventListener('click', async () => {
-    const text = $('#auth-diag-out').textContent || '';
-    try {
-      await navigator.clipboard.writeText(text);
-      toast('Diagnostics copied.');
-    } catch {
-      // Clipboard access is often blocked; select the text so it can be copied
-      // by hand rather than silently doing nothing.
-      const box = $('#auth-diag-out');
-      const range = document.createRange();
-      range.selectNodeContents(box);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      toast('Select-all is done — copy it now.');
-    }
-  });
-
-  /* Actually attempt a password sign-in with whatever is typed, and report the
-     untouched result. This is the only way to see the server's own answer
-     without a console. */
-  $('#auth-diag-test').addEventListener('click', async () => {
-    const email = ($('#auth-email').value || '').trim();
-    const password = $('#auth-password').value || '';
-    if (!email || !password) {
-      paintDiag(diagLines() + '\n\nTEST  type your email and password in the sign-in form first, then press this again.');
-      return;
-    }
-    paintDiag('Testing…');
-    const res = await auth.signInWithPassword(email, password);
-    if (res.ok) {
-      paintDiag(diagLines() + '\n\nTEST  SUCCESS — the server accepted these credentials.');
-      return;
-    }
-    lastRawSignInError = res.raw || res.error || 'unknown';
-    paintDiag(diagLines() + '\n\nTEST  FAILED');
   });
 
   /* ---------------------------------------------------------------------

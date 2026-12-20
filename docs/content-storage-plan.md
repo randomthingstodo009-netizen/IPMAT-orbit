@@ -48,6 +48,32 @@ Vault secrets. It validates file formats and bucket separation but also requires
 catalog registration. It supports files up to 20 MiB, while the deployed
 `site-publish` function has the lower 3 MiB limit.
 
+## CAT Topic Wise sets
+
+The CAT Topic Wise shelf is published as **55 separate B2 mock assets containing
+315 scoreable questions**, plus five image assets used by its CAT 2021, 2023 and
+2024 exhibits. The existing CAT 2025 partial/unscored resource rows are
+unrelated and must not be re-uploaded. The question-bank exports retain their
+secondary-source caveats and per-question paper provenance; void/unscored
+records are excluded.
+
+`node tools/export_cat_topic_b2.cjs /tmp/cat-topic-wise` recreates the
+content-addressed JSON and image assets and a `publish-manifest.json` from the
+checked-in bank. It intentionally writes staging output outside the repository.
+`node tools/cat_b2_payload_probe.cjs /tmp/cat-topic-wise` validates the whole
+payload against the lazy B2 loader, including scoring, provenance, source
+caveats and exhibits. The B2 loader accepts the `cat` previous-topic shelf and
+replaces the corresponding local CAT card only after its catalog row is read;
+if the catalog is unavailable, the local shelf remains as fallback. All B2
+question IDs are unique per topic set, including deliberately cross-listed
+questions.
+
+Register each mock JSON row with its `previous-topic` metadata and each figure
+row as a `resource`, so the read-only `site-content` function can serve the
+embedded exhibits. Do not publish the transient staging bundle or transfer
+link; remove them after importing. Keep the import credential in Supabase
+Vault, not in a browser, source file or Git.
+
 ## Publishing interactive papers and practice sets
 
 A generic resource JSON does not automatically become an interactive mock. Use

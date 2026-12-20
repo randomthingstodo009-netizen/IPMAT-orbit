@@ -165,7 +165,8 @@ def counts(data: dict | None = None) -> dict:
 def share_line(mark=' · ') -> str:
     """The one-line claim on the social card, from the same numbers."""
     c = counts()
-    return (f"Plan{mark}practise{mark}{c['full_length']} full mocks"
+    return (f"Plan{mark}practise{mark}{c['pattern']} pattern mocks"
+            f"{mark}{c['previous_year']} previous-year papers"
             f"{mark}{c['sectionals']} sectionals{mark}{c['questions']:,}+ questions")
 
 

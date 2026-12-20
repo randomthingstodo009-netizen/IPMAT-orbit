@@ -46,6 +46,11 @@ window.ORBIT_MOCK_DATA = {
       "id": "kozhikode",
       "label": "IIM Kozhikode BMS Aptitude Test Format",
       "url": "https://iimk.ac.in/academic-programmes/BMS/bms-aptitude-test-format"
+    },
+    {
+      "id": "cat-format",
+      "label": "CAT official website (confirm current notifications and test rules)",
+      "url": "https://iimcat.ac.in/"
     }
   ],
   "patterns": {
@@ -344,6 +349,55 @@ window.ORBIT_MOCK_DATA = {
         "15 short answers · 60 marks · 45 minutes.",
         "+4 correct, no negative marking — the same scoring as the real SA block.",
         "Answers are positive integers entered on the exam keypad."
+      ]
+    },
+    "cat": {
+      "key": "cat",
+      "label": "CAT recent-pattern model · original practice",
+      "durationMin": 120,
+      "correct": 3,
+      "negative": 1,
+      "negativeSA": 0,
+      "locked": true,
+      "sections": [
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 24,
+          "durationMin": 40,
+          "typedNoPenalty": true
+        },
+        {
+          "key": "dilr",
+          "short": "DILR",
+          "label": "Data Interpretation & Logical Reasoning",
+          "qtype": "mixed",
+          "count": 22,
+          "durationMin": 40,
+          "typedNoPenalty": true
+        },
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mixed",
+          "count": 22,
+          "durationMin": 40,
+          "typedNoPenalty": true
+        }
+      ],
+      "notes": [
+        "Recent-pattern practice model: 68 questions in 120 minutes, with three locked 40-minute sections.",
+        "+3 for a correct answer; −1 for a wrong MCQ; no penalty for a wrong TITA answer.",
+        "The paper is entirely original practice. It is not an official CAT paper, a previous-year paper, or a prediction of a future slot."
+      ],
+      "routes": [
+        "CAT practice"
+      ],
+      "sourceIds": [
+        "cat-format"
       ]
     }
   },
@@ -133683,6 +133737,6894 @@ window.ORBIT_MOCK_DATA = {
         },
         "caption": "Five independent pumps each run at the stated constant gross flow rate for the stated number of hours in a day. The indicated percentage of the water pumped is lost before delivery; the rest is delivered. Loss percentages apply to the gross quantity. There are no other losses."
       }
+    },
+    "geo-tri-m3-q01": {
+      "id": "geo-tri-m3-q01",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular courtyard has side lengths 13 m, 14 m and 15 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(13+14+15)/2=21; K²=21×8×7×6=7056, so K=84.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
+      "qtype": "mcq",
+      "options": [
+        "168 m²",
+        "86 m²",
+        "84 m²",
+        "42 m²"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m3-q02": {
+      "id": "geo-tri-m3-q02",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:3. A side of the smaller panel is 8 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 3; the matching side is 8×3=24 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
+      "qtype": "mcq",
+      "options": [
+        "12 cm",
+        "26 cm",
+        "48 cm",
+        "24 cm"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m3-q03": {
+      "id": "geo-tri-m3-q03",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=9×4=36; hence h=6 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
+      "qtype": "mcq",
+      "options": [
+        "8 cm",
+        "3 cm",
+        "6 cm",
+        "12 cm"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m3-q04": {
+      "id": "geo-tri-m3-q04",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=3:5 and BC=32 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 3:5; BD=32×3/(3+5)=12 cm.\nShortcut: Allocate the whole side in 3:5 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
+      "qtype": "mcq",
+      "options": [
+        "24 cm",
+        "14 cm",
+        "12 cm",
+        "6 cm"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m3-q05": {
+      "id": "geo-tri-m3-q05",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangular plot has legs 5 cm and 12 cm and hypotenuse 13 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=5×12/2=30 and s=(5+12+13)/2=15; r=K/s=2 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
+      "qtype": "mcq",
+      "options": [
+        "5 cm",
+        "1 cm",
+        "2 cm",
+        "4 cm"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m3-q06": {
+      "id": "geo-tri-m3-q06",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The median from a triangle’s vertex to the opposite side is 18 cm. Find the distance from the vertex to the centroid. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The centroid lies two-thirds of the way from each vertex along its median.\nStep-by-Step Solution: The centroid divides each median 2:1 from the vertex; vertex-to-centroid distance=18×2/3=12 cm.\nShortcut: Use the 2-part segment, not the 1-part segment.\nExam Trap: The centroid-to-side distance is only one-third of the median.",
+      "qtype": "mcq",
+      "options": [
+        "12 cm",
+        "24 cm",
+        "6 cm",
+        "14 cm"
+      ],
+      "answer": 0
+    },
+    "geo-tri-m3-q07": {
+      "id": "geo-tri-m3-q07",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangle has side lengths 5, 12 and 13 cm. Find its inradius without first calculating its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For a right triangle with legs a,b and hypotenuse c, the inradius is (a+b−c)/2.\nStep-by-Step Solution: For a right triangle, r=(a+b−c)/2=(5+12−13)/2=2 cm.\nShortcut: Check which two lengths are the legs before substituting.\nExam Trap: Subtracting the hypotenuse from only one leg is not the formula.",
+      "qtype": "mcq",
+      "options": [
+        "5 cm",
+        "4 cm",
+        "1 cm",
+        "2 cm"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m3-q08": {
+      "id": "geo-tri-m3-q08",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular logo is enlarged with every side multiplied by 3. Its original area is 16 cm². What is the enlarged area? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Similar figures’ areas scale as the square of the corresponding-side factor.\nStep-by-Step Solution: Area scales by the square of the side factor: 16×3²=144 cm².\nShortcut: Square the linear scale factor before multiplying the area.\nExam Trap: Multiplying area by 3, rather than 3², is the perimeter trap.",
+      "qtype": "mcq",
+      "options": [
+        "72 cm²",
+        "144 cm²",
+        "288 cm²",
+        "146 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-tri-m3-q09": {
+      "id": "geo-tri-m3-q09",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular sign has base 18 cm and perpendicular height 14 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Triangle area is half the product of a chosen base and its perpendicular height.\nStep-by-Step Solution: K=½×base×height=½×18×14=126 cm².\nShortcut: The height must be perpendicular to the chosen base.\nExam Trap: Do not use the sloping side as the height.",
+      "qtype": "mcq",
+      "options": [
+        "63 cm²",
+        "128 cm²",
+        "126 cm²",
+        "252 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m3-q10": {
+      "id": "geo-tri-m3-q10",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangular brace has perpendicular legs 9 cm and 12 cm. Find the length of its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Pythagoras relates the two perpendicular legs to the hypotenuse.\nStep-by-Step Solution: By Pythagoras, c²=9²+12²=225; c=15 cm.\nShortcut: Square each leg, add, then take the positive square root.\nExam Trap: Adding the side lengths without squaring is not Pythagoras.",
+      "qtype": "mcq",
+      "options": [
+        "7 cm",
+        "30 cm",
+        "15 cm",
+        "17 cm"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m3-q11": {
+      "id": "geo-tri-m3-q11",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular courtyard has side lengths 10 m, 17 m and 21 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(10+17+21)/2=24; K²=24×14×7×3=7056, so K=84.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
+      "qtype": "mcq",
+      "options": [
+        "84 m²",
+        "168 m²",
+        "86 m²",
+        "42 m²"
+      ],
+      "answer": 0
+    },
+    "geo-tri-m3-q12": {
+      "id": "geo-tri-m3-q12",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 12 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 2; the matching side is 12×2=24 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
+      "qtype": "mcq",
+      "options": [
+        "12 cm",
+        "48 cm",
+        "24 cm",
+        "26 cm"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m3-q13": {
+      "id": "geo-tri-m3-q13",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 16 cm and 9 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=16×9=144; hence h=12 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
+      "qtype": "mcq",
+      "options": [
+        "24 cm",
+        "6 cm",
+        "12 cm",
+        "14 cm"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m3-q14": {
+      "id": "geo-tri-m3-q14",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=4:7 and BC=33 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 4:7; BD=33×4/(4+7)=12 cm.\nShortcut: Allocate the whole side in 4:7 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
+      "qtype": "mcq",
+      "options": [
+        "6 cm",
+        "12 cm",
+        "14 cm",
+        "24 cm"
+      ],
+      "answer": 1
+    },
+    "geo-tri-m3-q15": {
+      "id": "geo-tri-m3-q15",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangular plot has legs 8 cm and 15 cm and hypotenuse 17 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=8×15/2=60 and s=(8+15+17)/2=20; r=K/s=3 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
+      "qtype": "mcq",
+      "options": [
+        "6 cm",
+        "1 cm",
+        "5 cm",
+        "3 cm"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m3-q16": {
+      "id": "geo-tri-m3-q16",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The median from a triangle’s vertex to the opposite side is 21 cm. Find the distance from the vertex to the centroid. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The centroid lies two-thirds of the way from each vertex along its median.\nStep-by-Step Solution: The centroid divides each median 2:1 from the vertex; vertex-to-centroid distance=21×2/3=14 cm.\nShortcut: Use the 2-part segment, not the 1-part segment.\nExam Trap: The centroid-to-side distance is only one-third of the median.",
+      "qtype": "mcq",
+      "options": [
+        "14 cm",
+        "28 cm",
+        "16 cm",
+        "7 cm"
+      ],
+      "answer": 0
+    },
+    "geo-tri-m3-q17": {
+      "id": "geo-tri-m3-q17",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangle has side lengths 8, 15 and 17 cm. Find its inradius without first calculating its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For a right triangle with legs a,b and hypotenuse c, the inradius is (a+b−c)/2.\nStep-by-Step Solution: For a right triangle, r=(a+b−c)/2=(8+15−17)/2=3 cm.\nShortcut: Check which two lengths are the legs before substituting.\nExam Trap: Subtracting the hypotenuse from only one leg is not the formula.",
+      "qtype": "mcq",
+      "options": [
+        "1 cm",
+        "6 cm",
+        "3 cm",
+        "5 cm"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m3-q18": {
+      "id": "geo-tri-m3-q18",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular logo is enlarged with every side multiplied by 2. Its original area is 36 cm². What is the enlarged area? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Similar figures’ areas scale as the square of the corresponding-side factor.\nStep-by-Step Solution: Area scales by the square of the side factor: 36×2²=144 cm².\nShortcut: Square the linear scale factor before multiplying the area.\nExam Trap: Multiplying area by 2, rather than 2², is the perimeter trap.",
+      "qtype": "mcq",
+      "options": [
+        "144 cm²",
+        "288 cm²",
+        "72 cm²",
+        "146 cm²"
+      ],
+      "answer": 0
+    },
+    "geo-tri-m3-q19": {
+      "id": "geo-tri-m3-q19",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular sign has base 24 cm and perpendicular height 15 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Triangle area is half the product of a chosen base and its perpendicular height.\nStep-by-Step Solution: K=½×base×height=½×24×15=180 cm².\nShortcut: The height must be perpendicular to the chosen base.\nExam Trap: Do not use the sloping side as the height.",
+      "qtype": "mcq",
+      "options": [
+        "182 cm²",
+        "90 cm²",
+        "360 cm²",
+        "180 cm²"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m3-q20": {
+      "id": "geo-tri-m3-q20",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangular brace has perpendicular legs 12 cm and 16 cm. Find the length of its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Pythagoras relates the two perpendicular legs to the hypotenuse.\nStep-by-Step Solution: By Pythagoras, c²=12²+16²=400; c=20 cm.\nShortcut: Square each leg, add, then take the positive square root.\nExam Trap: Adding the side lengths without squaring is not Pythagoras.",
+      "qtype": "mcq",
+      "options": [
+        "22 cm",
+        "10 cm",
+        "20 cm",
+        "40 cm"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m3-q21": {
+      "id": "geo-tri-m3-q21",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular courtyard has side lengths 13 m, 20 m and 21 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(13+20+21)/2=27; K²=27×14×7×6=15876, so K=126.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
+      "qtype": "sa",
+      "answerText": "126"
+    },
+    "geo-tri-m3-q22": {
+      "id": "geo-tri-m3-q22",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 18 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 2; the matching side is 18×2=36 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
+      "qtype": "sa",
+      "answerText": "36"
+    },
+    "geo-tri-m3-q23": {
+      "id": "geo-tri-m3-q23",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 25 cm and 4 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=25×4=100; hence h=10 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
+      "qtype": "sa",
+      "answerText": "10"
+    },
+    "geo-tri-m3-q24": {
+      "id": "geo-tri-m3-q24",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=2:5 and BC=35 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 2:5; BD=35×2/(2+5)=10 cm.\nShortcut: Allocate the whole side in 2:5 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
+      "qtype": "sa",
+      "answerText": "10"
+    },
+    "geo-tri-m3-q25": {
+      "id": "geo-tri-m3-q25",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangular plot has legs 7 cm and 24 cm and hypotenuse 25 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=7×24/2=84 and s=(7+24+25)/2=28; r=K/s=3 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
+      "qtype": "sa",
+      "answerText": "3"
+    },
+    "geo-tri-m4-q01": {
+      "id": "geo-tri-m4-q01",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular courtyard has side lengths 13 m, 20 m and 21 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(13+20+21)/2=27; K²=27×14×7×6=15876, so K=126.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
+      "qtype": "mcq",
+      "options": [
+        "126 m²",
+        "63 m²",
+        "128 m²",
+        "252 m²"
+      ],
+      "answer": 0
+    },
+    "geo-tri-m4-q02": {
+      "id": "geo-tri-m4-q02",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:3. A side of the smaller panel is 14 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 3; the matching side is 14×3=42 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
+      "qtype": "mcq",
+      "options": [
+        "42 cm",
+        "44 cm",
+        "21 cm",
+        "84 cm"
+      ],
+      "answer": 0
+    },
+    "geo-tri-m4-q03": {
+      "id": "geo-tri-m4-q03",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 25 cm and 4 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=25×4=100; hence h=10 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
+      "qtype": "mcq",
+      "options": [
+        "10 cm",
+        "20 cm",
+        "12 cm",
+        "5 cm"
+      ],
+      "answer": 0
+    },
+    "geo-tri-m4-q04": {
+      "id": "geo-tri-m4-q04",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=5:7 and BC=36 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 5:7; BD=36×5/(5+7)=15 cm.\nShortcut: Allocate the whole side in 5:7 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
+      "qtype": "mcq",
+      "options": [
+        "30 cm",
+        "7 cm",
+        "17 cm",
+        "15 cm"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m4-q05": {
+      "id": "geo-tri-m4-q05",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangular plot has legs 7 cm and 24 cm and hypotenuse 25 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=7×24/2=84 and s=(7+24+25)/2=28; r=K/s=3 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
+      "qtype": "mcq",
+      "options": [
+        "1 cm",
+        "3 cm",
+        "5 cm",
+        "6 cm"
+      ],
+      "answer": 1
+    },
+    "geo-tri-m4-q06": {
+      "id": "geo-tri-m4-q06",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The median from a triangle’s vertex to the opposite side is 24 cm. Find the distance from the vertex to the centroid. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The centroid lies two-thirds of the way from each vertex along its median.\nStep-by-Step Solution: The centroid divides each median 2:1 from the vertex; vertex-to-centroid distance=24×2/3=16 cm.\nShortcut: Use the 2-part segment, not the 1-part segment.\nExam Trap: The centroid-to-side distance is only one-third of the median.",
+      "qtype": "mcq",
+      "options": [
+        "18 cm",
+        "8 cm",
+        "16 cm",
+        "32 cm"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m4-q07": {
+      "id": "geo-tri-m4-q07",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangle has side lengths 7, 24 and 25 cm. Find its inradius without first calculating its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For a right triangle with legs a,b and hypotenuse c, the inradius is (a+b−c)/2.\nStep-by-Step Solution: For a right triangle, r=(a+b−c)/2=(7+24−25)/2=3 cm.\nShortcut: Check which two lengths are the legs before substituting.\nExam Trap: Subtracting the hypotenuse from only one leg is not the formula.",
+      "qtype": "mcq",
+      "options": [
+        "1 cm",
+        "6 cm",
+        "5 cm",
+        "3 cm"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m4-q08": {
+      "id": "geo-tri-m4-q08",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular logo is enlarged with every side multiplied by 3. Its original area is 64 cm². What is the enlarged area? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Similar figures’ areas scale as the square of the corresponding-side factor.\nStep-by-Step Solution: Area scales by the square of the side factor: 64×3²=576 cm².\nShortcut: Square the linear scale factor before multiplying the area.\nExam Trap: Multiplying area by 3, rather than 3², is the perimeter trap.",
+      "qtype": "mcq",
+      "options": [
+        "578 cm²",
+        "1152 cm²",
+        "288 cm²",
+        "576 cm²"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m4-q09": {
+      "id": "geo-tri-m4-q09",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular sign has base 28 cm and perpendicular height 12 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Triangle area is half the product of a chosen base and its perpendicular height.\nStep-by-Step Solution: K=½×base×height=½×28×12=168 cm².\nShortcut: The height must be perpendicular to the chosen base.\nExam Trap: Do not use the sloping side as the height.",
+      "qtype": "mcq",
+      "options": [
+        "84 cm²",
+        "336 cm²",
+        "170 cm²",
+        "168 cm²"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m4-q10": {
+      "id": "geo-tri-m4-q10",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangular brace has perpendicular legs 15 cm and 20 cm. Find the length of its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Pythagoras relates the two perpendicular legs to the hypotenuse.\nStep-by-Step Solution: By Pythagoras, c²=15²+20²=625; c=25 cm.\nShortcut: Square each leg, add, then take the positive square root.\nExam Trap: Adding the side lengths without squaring is not Pythagoras.",
+      "qtype": "mcq",
+      "options": [
+        "12 cm",
+        "50 cm",
+        "27 cm",
+        "25 cm"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m4-q11": {
+      "id": "geo-tri-m4-q11",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular courtyard has side lengths 15 m, 20 m and 25 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(15+20+25)/2=30; K²=30×15×10×5=22500, so K=150.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
+      "qtype": "mcq",
+      "options": [
+        "152 m²",
+        "75 m²",
+        "300 m²",
+        "150 m²"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m4-q12": {
+      "id": "geo-tri-m4-q12",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 18 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 2; the matching side is 18×2=36 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
+      "qtype": "mcq",
+      "options": [
+        "38 cm",
+        "72 cm",
+        "18 cm",
+        "36 cm"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m4-q13": {
+      "id": "geo-tri-m4-q13",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 36 cm and 9 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=36×9=324; hence h=18 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
+      "qtype": "mcq",
+      "options": [
+        "20 cm",
+        "36 cm",
+        "9 cm",
+        "18 cm"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m4-q14": {
+      "id": "geo-tri-m4-q14",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=2:5 and BC=35 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 2:5; BD=35×2/(2+5)=10 cm.\nShortcut: Allocate the whole side in 2:5 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
+      "qtype": "mcq",
+      "options": [
+        "5 cm",
+        "12 cm",
+        "20 cm",
+        "10 cm"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m4-q15": {
+      "id": "geo-tri-m4-q15",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangular plot has legs 9 cm and 12 cm and hypotenuse 15 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=9×12/2=54 and s=(9+12+15)/2=18; r=K/s=3 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
+      "qtype": "mcq",
+      "options": [
+        "1 cm",
+        "3 cm",
+        "5 cm",
+        "6 cm"
+      ],
+      "answer": 1
+    },
+    "geo-tri-m4-q16": {
+      "id": "geo-tri-m4-q16",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The median from a triangle’s vertex to the opposite side is 27 cm. Find the distance from the vertex to the centroid. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The centroid lies two-thirds of the way from each vertex along its median.\nStep-by-Step Solution: The centroid divides each median 2:1 from the vertex; vertex-to-centroid distance=27×2/3=18 cm.\nShortcut: Use the 2-part segment, not the 1-part segment.\nExam Trap: The centroid-to-side distance is only one-third of the median.",
+      "qtype": "mcq",
+      "options": [
+        "36 cm",
+        "18 cm",
+        "9 cm",
+        "20 cm"
+      ],
+      "answer": 1
+    },
+    "geo-tri-m4-q17": {
+      "id": "geo-tri-m4-q17",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangle has side lengths 9, 12 and 15 cm. Find its inradius without first calculating its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For a right triangle with legs a,b and hypotenuse c, the inradius is (a+b−c)/2.\nStep-by-Step Solution: For a right triangle, r=(a+b−c)/2=(9+12−15)/2=3 cm.\nShortcut: Check which two lengths are the legs before substituting.\nExam Trap: Subtracting the hypotenuse from only one leg is not the formula.",
+      "qtype": "mcq",
+      "options": [
+        "5 cm",
+        "1 cm",
+        "3 cm",
+        "6 cm"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m4-q18": {
+      "id": "geo-tri-m4-q18",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular logo is enlarged with every side multiplied by 2. Its original area is 100 cm². What is the enlarged area? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Similar figures’ areas scale as the square of the corresponding-side factor.\nStep-by-Step Solution: Area scales by the square of the side factor: 100×2²=400 cm².\nShortcut: Square the linear scale factor before multiplying the area.\nExam Trap: Multiplying area by 2, rather than 2², is the perimeter trap.",
+      "qtype": "mcq",
+      "options": [
+        "800 cm²",
+        "200 cm²",
+        "402 cm²",
+        "400 cm²"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m4-q19": {
+      "id": "geo-tri-m4-q19",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular sign has base 32 cm and perpendicular height 9 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Triangle area is half the product of a chosen base and its perpendicular height.\nStep-by-Step Solution: K=½×base×height=½×32×9=144 cm².\nShortcut: The height must be perpendicular to the chosen base.\nExam Trap: Do not use the sloping side as the height.",
+      "qtype": "mcq",
+      "options": [
+        "288 cm²",
+        "146 cm²",
+        "144 cm²",
+        "72 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-tri-m4-q20": {
+      "id": "geo-tri-m4-q20",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangular brace has perpendicular legs 8 cm and 15 cm. Find the length of its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Pythagoras relates the two perpendicular legs to the hypotenuse.\nStep-by-Step Solution: By Pythagoras, c²=8²+15²=289; c=17 cm.\nShortcut: Square each leg, add, then take the positive square root.\nExam Trap: Adding the side lengths without squaring is not Pythagoras.",
+      "qtype": "mcq",
+      "options": [
+        "8 cm",
+        "34 cm",
+        "19 cm",
+        "17 cm"
+      ],
+      "answer": 3
+    },
+    "geo-tri-m4-q21": {
+      "id": "geo-tri-m4-q21",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular courtyard has side lengths 13 m, 14 m and 15 m. What is its exact area in square metres? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Heron’s formula uses the semi-perimeter, not the full perimeter.\nStep-by-Step Solution: s=(13+14+15)/2=21; K²=21×8×7×6=7056, so K=84.\nShortcut: Take the square root only after multiplying the four Heron factors.\nExam Trap: Using the perimeter instead of the semi-perimeter changes every factor.",
+      "qtype": "sa",
+      "answerText": "84"
+    },
+    "geo-tri-m4-q22": {
+      "id": "geo-tri-m4-q22",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two similar triangular roof panels have corresponding sides in the ratio 1:2. A side of the smaller panel is 12 cm. Find the corresponding side of the larger panel. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Corresponding lengths in similar triangles share one linear scale factor.\nStep-by-Step Solution: The corresponding-side scale factor is 2; the matching side is 12×2=24 cm.\nShortcut: Write the ratio as a multiplier before applying it.\nExam Trap: Do not apply the area scale factor to a length.",
+      "qtype": "sa",
+      "answerText": "24"
+    },
+    "geo-tri-m4-q23": {
+      "id": "geo-tri-m4-q23",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the altitude. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The altitude to the hypotenuse is the geometric mean of the two segments.\nStep-by-Step Solution: For the altitude to the hypotenuse, h²=9×4=36; hence h=6 cm.\nShortcut: Use the product of the two segments, then take a square root.\nExam Trap: The arithmetic mean is not the altitude.",
+      "qtype": "sa",
+      "answerText": "6"
+    },
+    "geo-tri-m4-q24": {
+      "id": "geo-tri-m4-q24",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In triangle ABC, AD bisects angle A and meets BC at D. If AB:AC=4:7 and BC=33 cm, find BD. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An internal angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: The angle-bisector theorem gives the split in ratio 4:7; BD=33×4/(4+7)=12 cm.\nShortcut: Allocate the whole side in 4:7 parts; BD is the part adjacent to AB.\nExam Trap: Using the inverse ratio gives DC, not BD.",
+      "qtype": "sa",
+      "answerText": "12"
+    },
+    "geo-tri-m4-q25": {
+      "id": "geo-tri-m4-q25",
+      "section": "QA",
+      "topic": "Geometry — Triangles & Similarity",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangular plot has legs 5 cm and 12 cm and hypotenuse 13 cm. Find the radius of its inscribed circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The inradius of any triangle is area divided by semi-perimeter.\nStep-by-Step Solution: The triangle is right-angled, so K=5×12/2=30 and s=(5+12+13)/2=15; r=K/s=2 cm.\nShortcut: Find K and s separately, then divide K by s.\nExam Trap: Dividing by the full perimeter halves the radius.",
+      "qtype": "sa",
+      "answerText": "2"
+    },
+    "geo-cir-m3-q01": {
+      "id": "geo-cir-m3-q01",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From an external point P, a secant has external segment 4 cm and whole length 25 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=4×25=100; PT=10 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
+      "qtype": "mcq",
+      "options": [
+        "10 cm",
+        "5 cm",
+        "12 cm",
+        "20 cm"
+      ],
+      "answer": 0
+    },
+    "geo-cir-m3-q02": {
+      "id": "geo-cir-m3-q02",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 3 cm and 16 cm; the other has segments 6 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 3×16=6×x, so x=48/6=8 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
+      "qtype": "mcq",
+      "options": [
+        "4 cm",
+        "8 cm",
+        "16 cm",
+        "10 cm"
+      ],
+      "answer": 1
+    },
+    "geo-cir-m3-q03": {
+      "id": "geo-cir-m3-q03",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An inscribed angle subtending an arc is 32°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×32°=64°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
+      "qtype": "mcq",
+      "options": [
+        "64°",
+        "128°",
+        "66°",
+        "32°"
+      ],
+      "answer": 0
+    },
+    "geo-cir-m3-q04": {
+      "id": "geo-cir-m3-q04",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cyclic quadrilateral has opposite angles 60° and 2x°. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 60°+2x=180°, so x=60°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
+      "qtype": "mcq",
+      "options": [
+        "62°",
+        "30°",
+        "120°",
+        "60°"
+      ],
+      "answer": 3
+    },
+    "geo-cir-m3-q05": {
+      "id": "geo-cir-m3-q05",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular track has radius 14 cm. Find the arc length for a central angle of 90°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(90/360)×2×22/7×14=11 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
+      "qtype": "mcq",
+      "options": [
+        "11 cm",
+        "5 cm",
+        "22 cm",
+        "13 cm"
+      ],
+      "answer": 0
+    },
+    "geo-cir-m3-q06": {
+      "id": "geo-cir-m3-q06",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A sector has radius 14 cm and central angle 90°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A sector’s area is the same fraction of a circle’s area as its central angle is of 360°.\nStep-by-Step Solution: Sector area=(90/360)×πr²=(90/360)×22/7×14²=154 cm².\nShortcut: Square the radius; the arc formula uses only one power of r.\nExam Trap: Using θ/180 doubles the sector.",
+      "qtype": "mcq",
+      "options": [
+        "77 cm²",
+        "154 cm²",
+        "308 cm²",
+        "156 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-cir-m3-q07": {
+      "id": "geo-cir-m3-q07",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A chord lies 5 cm from the centre of a circle of radius 13 cm. Find the chord’s full length. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The perpendicular from a circle’s centre to a chord bisects the chord.\nStep-by-Step Solution: The perpendicular from the centre bisects the chord. Half-chord=√(13²−5²)=12; chord=24 cm.\nShortcut: Use Pythagoras for the half-chord, then double it.\nExam Trap: Reporting the half-chord gives half the requested length.",
+      "qtype": "mcq",
+      "options": [
+        "26 cm",
+        "48 cm",
+        "24 cm",
+        "12 cm"
+      ],
+      "answer": 2
+    },
+    "geo-cir-m3-q08": {
+      "id": "geo-cir-m3-q08",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A point is 13 cm from the centre of a circle of radius 5 cm. Find the length of a tangent from the point to the circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A radius to the point of tangency is perpendicular to the tangent.\nStep-by-Step Solution: The radius meets the tangent at 90°, so tangent length=√(13²−5²)=12 cm.\nShortcut: The centre-to-point distance is the hypotenuse of the right triangle.\nExam Trap: Subtract the radius squared from the hypotenuse squared.",
+      "qtype": "mcq",
+      "options": [
+        "12 cm",
+        "6 cm",
+        "14 cm",
+        "24 cm"
+      ],
+      "answer": 0
+    },
+    "geo-cir-m3-q09": {
+      "id": "geo-cir-m3-q09",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A washer has outer radius 14 cm and inner radius 7 cm. Find the area of the material, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of an annulus is the outer-circle area minus the inner-circle area.\nStep-by-Step Solution: Ring area=π(R²−r²)=22/7×(14²−7²)=462 cm².\nShortcut: Factor as π(R²−r²) to reduce arithmetic.\nExam Trap: Subtract radii before squaring is not valid.",
+      "qtype": "mcq",
+      "options": [
+        "924 cm²",
+        "231 cm²",
+        "462 cm²",
+        "464 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-cir-m3-q10": {
+      "id": "geo-cir-m3-q10",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 5 cm and whole length 20 cm. What is the common power of the point? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The power of an external point equals external part × whole secant for either secant.\nStep-by-Step Solution: For two secants from the same external point, power=external×whole=5×20=100 cm².\nShortcut: Use the whole secant length, not only the inside segment.\nExam Trap: The product has square-length units.",
+      "qtype": "mcq",
+      "options": [
+        "100 cm²",
+        "200 cm²",
+        "50 cm²",
+        "102 cm²"
+      ],
+      "answer": 0
+    },
+    "geo-cir-m3-q11": {
+      "id": "geo-cir-m3-q11",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From an external point P, a secant has external segment 9 cm and whole length 16 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=9×16=144; PT=12 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
+      "qtype": "mcq",
+      "options": [
+        "14 cm",
+        "6 cm",
+        "24 cm",
+        "12 cm"
+      ],
+      "answer": 3
+    },
+    "geo-cir-m3-q12": {
+      "id": "geo-cir-m3-q12",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 4 cm and 12 cm; the other has segments 6 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 4×12=6×x, so x=48/6=8 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
+      "qtype": "mcq",
+      "options": [
+        "10 cm",
+        "4 cm",
+        "8 cm",
+        "16 cm"
+      ],
+      "answer": 2
+    },
+    "geo-cir-m3-q13": {
+      "id": "geo-cir-m3-q13",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An inscribed angle subtending an arc is 27°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×27°=54°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
+      "qtype": "mcq",
+      "options": [
+        "56°",
+        "27°",
+        "54°",
+        "108°"
+      ],
+      "answer": 2
+    },
+    "geo-cir-m3-q14": {
+      "id": "geo-cir-m3-q14",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cyclic quadrilateral has opposite angles 45° and 3x°. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 45°+3x=180°, so x=45°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
+      "qtype": "mcq",
+      "options": [
+        "47°",
+        "22°",
+        "45°",
+        "90°"
+      ],
+      "answer": 2
+    },
+    "geo-cir-m3-q15": {
+      "id": "geo-cir-m3-q15",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular track has radius 21 cm. Find the arc length for a central angle of 120°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(120/360)×2×22/7×21=22 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
+      "qtype": "mcq",
+      "options": [
+        "24 cm",
+        "11 cm",
+        "44 cm",
+        "22 cm"
+      ],
+      "answer": 3
+    },
+    "geo-cir-m3-q16": {
+      "id": "geo-cir-m3-q16",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A sector has radius 21 cm and central angle 120°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A sector’s area is the same fraction of a circle’s area as its central angle is of 360°.\nStep-by-Step Solution: Sector area=(120/360)×πr²=(120/360)×22/7×21²=462 cm².\nShortcut: Square the radius; the arc formula uses only one power of r.\nExam Trap: Using θ/180 doubles the sector.",
+      "qtype": "mcq",
+      "options": [
+        "462 cm²",
+        "231 cm²",
+        "924 cm²",
+        "464 cm²"
+      ],
+      "answer": 0
+    },
+    "geo-cir-m3-q17": {
+      "id": "geo-cir-m3-q17",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A chord lies 8 cm from the centre of a circle of radius 17 cm. Find the chord’s full length. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The perpendicular from a circle’s centre to a chord bisects the chord.\nStep-by-Step Solution: The perpendicular from the centre bisects the chord. Half-chord=√(17²−8²)=15; chord=30 cm.\nShortcut: Use Pythagoras for the half-chord, then double it.\nExam Trap: Reporting the half-chord gives half the requested length.",
+      "qtype": "mcq",
+      "options": [
+        "60 cm",
+        "32 cm",
+        "30 cm",
+        "15 cm"
+      ],
+      "answer": 2
+    },
+    "geo-cir-m3-q18": {
+      "id": "geo-cir-m3-q18",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A point is 17 cm from the centre of a circle of radius 8 cm. Find the length of a tangent from the point to the circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A radius to the point of tangency is perpendicular to the tangent.\nStep-by-Step Solution: The radius meets the tangent at 90°, so tangent length=√(17²−8²)=15 cm.\nShortcut: The centre-to-point distance is the hypotenuse of the right triangle.\nExam Trap: Subtract the radius squared from the hypotenuse squared.",
+      "qtype": "mcq",
+      "options": [
+        "15 cm",
+        "17 cm",
+        "7 cm",
+        "30 cm"
+      ],
+      "answer": 0
+    },
+    "geo-cir-m3-q19": {
+      "id": "geo-cir-m3-q19",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A washer has outer radius 21 cm and inner radius 14 cm. Find the area of the material, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of an annulus is the outer-circle area minus the inner-circle area.\nStep-by-Step Solution: Ring area=π(R²−r²)=22/7×(21²−14²)=770 cm².\nShortcut: Factor as π(R²−r²) to reduce arithmetic.\nExam Trap: Subtract radii before squaring is not valid.",
+      "qtype": "mcq",
+      "options": [
+        "772 cm²",
+        "1540 cm²",
+        "770 cm²",
+        "385 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-cir-m3-q20": {
+      "id": "geo-cir-m3-q20",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 7 cm and whole length 18 cm. What is the common power of the point? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The power of an external point equals external part × whole secant for either secant.\nStep-by-Step Solution: For two secants from the same external point, power=external×whole=7×18=126 cm².\nShortcut: Use the whole secant length, not only the inside segment.\nExam Trap: The product has square-length units.",
+      "qtype": "mcq",
+      "options": [
+        "126 cm²",
+        "63 cm²",
+        "128 cm²",
+        "252 cm²"
+      ],
+      "answer": 0
+    },
+    "geo-cir-m3-q21": {
+      "id": "geo-cir-m3-q21",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From an external point P, a secant has external segment 5 cm and whole length 20 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=5×20=100; PT=10 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
+      "qtype": "sa",
+      "answerText": "10"
+    },
+    "geo-cir-m3-q22": {
+      "id": "geo-cir-m3-q22",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 6 cm and 14 cm; the other has segments 7 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 6×14=7×x, so x=84/7=12 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
+      "qtype": "sa",
+      "answerText": "12"
+    },
+    "geo-cir-m3-q23": {
+      "id": "geo-cir-m3-q23",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An inscribed angle subtending an arc is 38°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×38°=76°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
+      "qtype": "sa",
+      "answerText": "76"
+    },
+    "geo-cir-m3-q24": {
+      "id": "geo-cir-m3-q24",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cyclic quadrilateral has opposite angles 120° and 5x°. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 120°+5x=180°, so x=12°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
+      "qtype": "sa",
+      "answerText": "12"
+    },
+    "geo-cir-m3-q25": {
+      "id": "geo-cir-m3-q25",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular track has radius 28 cm. Find the arc length for a central angle of 45°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(45/360)×2×22/7×28=11 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
+      "qtype": "sa",
+      "answerText": "11"
+    },
+    "geo-cir-m4-q01": {
+      "id": "geo-cir-m4-q01",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From an external point P, a secant has external segment 5 cm and whole length 20 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=5×20=100; PT=10 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
+      "qtype": "mcq",
+      "options": [
+        "12 cm",
+        "20 cm",
+        "5 cm",
+        "10 cm"
+      ],
+      "answer": 3
+    },
+    "geo-cir-m4-q02": {
+      "id": "geo-cir-m4-q02",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 5 cm and 18 cm; the other has segments 9 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 5×18=9×x, so x=90/9=10 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
+      "qtype": "mcq",
+      "options": [
+        "12 cm",
+        "10 cm",
+        "20 cm",
+        "5 cm"
+      ],
+      "answer": 1
+    },
+    "geo-cir-m4-q03": {
+      "id": "geo-cir-m4-q03",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An inscribed angle subtending an arc is 38°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×38°=76°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
+      "qtype": "mcq",
+      "options": [
+        "38°",
+        "76°",
+        "78°",
+        "152°"
+      ],
+      "answer": 1
+    },
+    "geo-cir-m4-q04": {
+      "id": "geo-cir-m4-q04",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cyclic quadrilateral has opposite angles 100° and 4x°. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 100°+4x=180°, so x=20°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
+      "qtype": "mcq",
+      "options": [
+        "20°",
+        "40°",
+        "10°",
+        "22°"
+      ],
+      "answer": 0
+    },
+    "geo-cir-m4-q05": {
+      "id": "geo-cir-m4-q05",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular track has radius 28 cm. Find the arc length for a central angle of 45°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(45/360)×2×22/7×28=11 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
+      "qtype": "mcq",
+      "options": [
+        "13 cm",
+        "5 cm",
+        "22 cm",
+        "11 cm"
+      ],
+      "answer": 3
+    },
+    "geo-cir-m4-q06": {
+      "id": "geo-cir-m4-q06",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A sector has radius 7 cm and central angle 180°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A sector’s area is the same fraction of a circle’s area as its central angle is of 360°.\nStep-by-Step Solution: Sector area=(180/360)×πr²=(180/360)×22/7×7²=77 cm².\nShortcut: Square the radius; the arc formula uses only one power of r.\nExam Trap: Using θ/180 doubles the sector.",
+      "qtype": "mcq",
+      "options": [
+        "154 cm²",
+        "77 cm²",
+        "38 cm²",
+        "79 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-cir-m4-q07": {
+      "id": "geo-cir-m4-q07",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A chord lies 7 cm from the centre of a circle of radius 25 cm. Find the chord’s full length. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The perpendicular from a circle’s centre to a chord bisects the chord.\nStep-by-Step Solution: The perpendicular from the centre bisects the chord. Half-chord=√(25²−7²)=24; chord=48 cm.\nShortcut: Use Pythagoras for the half-chord, then double it.\nExam Trap: Reporting the half-chord gives half the requested length.",
+      "qtype": "mcq",
+      "options": [
+        "96 cm",
+        "50 cm",
+        "24 cm",
+        "48 cm"
+      ],
+      "answer": 3
+    },
+    "geo-cir-m4-q08": {
+      "id": "geo-cir-m4-q08",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A point is 25 cm from the centre of a circle of radius 7 cm. Find the length of a tangent from the point to the circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A radius to the point of tangency is perpendicular to the tangent.\nStep-by-Step Solution: The radius meets the tangent at 90°, so tangent length=√(25²−7²)=24 cm.\nShortcut: The centre-to-point distance is the hypotenuse of the right triangle.\nExam Trap: Subtract the radius squared from the hypotenuse squared.",
+      "qtype": "mcq",
+      "options": [
+        "12 cm",
+        "24 cm",
+        "26 cm",
+        "48 cm"
+      ],
+      "answer": 1
+    },
+    "geo-cir-m4-q09": {
+      "id": "geo-cir-m4-q09",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A washer has outer radius 28 cm and inner radius 21 cm. Find the area of the material, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of an annulus is the outer-circle area minus the inner-circle area.\nStep-by-Step Solution: Ring area=π(R²−r²)=22/7×(28²−21²)=1078 cm².\nShortcut: Factor as π(R²−r²) to reduce arithmetic.\nExam Trap: Subtract radii before squaring is not valid.",
+      "qtype": "mcq",
+      "options": [
+        "539 cm²",
+        "2156 cm²",
+        "1080 cm²",
+        "1078 cm²"
+      ],
+      "answer": 3
+    },
+    "geo-cir-m4-q10": {
+      "id": "geo-cir-m4-q10",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 9 cm and whole length 25 cm. What is the common power of the point? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The power of an external point equals external part × whole secant for either secant.\nStep-by-Step Solution: For two secants from the same external point, power=external×whole=9×25=225 cm².\nShortcut: Use the whole secant length, not only the inside segment.\nExam Trap: The product has square-length units.",
+      "qtype": "mcq",
+      "options": [
+        "227 cm²",
+        "112 cm²",
+        "450 cm²",
+        "225 cm²"
+      ],
+      "answer": 3
+    },
+    "geo-cir-m4-q11": {
+      "id": "geo-cir-m4-q11",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From an external point P, a secant has external segment 8 cm and whole length 18 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=8×18=144; PT=12 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
+      "qtype": "mcq",
+      "options": [
+        "6 cm",
+        "12 cm",
+        "24 cm",
+        "14 cm"
+      ],
+      "answer": 1
+    },
+    "geo-cir-m4-q12": {
+      "id": "geo-cir-m4-q12",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 6 cm and 14 cm; the other has segments 7 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 6×14=7×x, so x=84/7=12 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
+      "qtype": "mcq",
+      "options": [
+        "6 cm",
+        "24 cm",
+        "12 cm",
+        "14 cm"
+      ],
+      "answer": 2
+    },
+    "geo-cir-m4-q13": {
+      "id": "geo-cir-m4-q13",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An inscribed angle subtending an arc is 41°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×41°=82°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
+      "qtype": "mcq",
+      "options": [
+        "164°",
+        "84°",
+        "82°",
+        "41°"
+      ],
+      "answer": 2
+    },
+    "geo-cir-m4-q14": {
+      "id": "geo-cir-m4-q14",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cyclic quadrilateral has opposite angles 120° and 5x°. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 120°+5x=180°, so x=12°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
+      "qtype": "mcq",
+      "options": [
+        "14°",
+        "6°",
+        "24°",
+        "12°"
+      ],
+      "answer": 3
+    },
+    "geo-cir-m4-q15": {
+      "id": "geo-cir-m4-q15",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular track has radius 35 cm. Find the arc length for a central angle of 72°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(72/360)×2×22/7×35=22 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
+      "qtype": "mcq",
+      "options": [
+        "11 cm",
+        "22 cm",
+        "24 cm",
+        "44 cm"
+      ],
+      "answer": 1
+    },
+    "geo-cir-m4-q16": {
+      "id": "geo-cir-m4-q16",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A sector has radius 28 cm and central angle 45°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A sector’s area is the same fraction of a circle’s area as its central angle is of 360°.\nStep-by-Step Solution: Sector area=(45/360)×πr²=(45/360)×22/7×28²=308 cm².\nShortcut: Square the radius; the arc formula uses only one power of r.\nExam Trap: Using θ/180 doubles the sector.",
+      "qtype": "mcq",
+      "options": [
+        "154 cm²",
+        "310 cm²",
+        "308 cm²",
+        "616 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-cir-m4-q17": {
+      "id": "geo-cir-m4-q17",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A chord lies 6 cm from the centre of a circle of radius 10 cm. Find the chord’s full length. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The perpendicular from a circle’s centre to a chord bisects the chord.\nStep-by-Step Solution: The perpendicular from the centre bisects the chord. Half-chord=√(10²−6²)=8; chord=16 cm.\nShortcut: Use Pythagoras for the half-chord, then double it.\nExam Trap: Reporting the half-chord gives half the requested length.",
+      "qtype": "mcq",
+      "options": [
+        "18 cm",
+        "32 cm",
+        "8 cm",
+        "16 cm"
+      ],
+      "answer": 3
+    },
+    "geo-cir-m4-q18": {
+      "id": "geo-cir-m4-q18",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A point is 10 cm from the centre of a circle of radius 6 cm. Find the length of a tangent from the point to the circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A radius to the point of tangency is perpendicular to the tangent.\nStep-by-Step Solution: The radius meets the tangent at 90°, so tangent length=√(10²−6²)=8 cm.\nShortcut: The centre-to-point distance is the hypotenuse of the right triangle.\nExam Trap: Subtract the radius squared from the hypotenuse squared.",
+      "qtype": "mcq",
+      "options": [
+        "10 cm",
+        "8 cm",
+        "4 cm",
+        "16 cm"
+      ],
+      "answer": 1
+    },
+    "geo-cir-m4-q19": {
+      "id": "geo-cir-m4-q19",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A washer has outer radius 35 cm and inner radius 28 cm. Find the area of the material, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of an annulus is the outer-circle area minus the inner-circle area.\nStep-by-Step Solution: Ring area=π(R²−r²)=22/7×(35²−28²)=1386 cm².\nShortcut: Factor as π(R²−r²) to reduce arithmetic.\nExam Trap: Subtract radii before squaring is not valid.",
+      "qtype": "mcq",
+      "options": [
+        "693 cm²",
+        "1386 cm²",
+        "2772 cm²",
+        "1388 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-cir-m4-q20": {
+      "id": "geo-cir-m4-q20",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two secants are drawn from the same point outside a circle. One has external part 4 cm and whole length 36 cm. What is the common power of the point? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The power of an external point equals external part × whole secant for either secant.\nStep-by-Step Solution: For two secants from the same external point, power=external×whole=4×36=144 cm².\nShortcut: Use the whole secant length, not only the inside segment.\nExam Trap: The product has square-length units.",
+      "qtype": "mcq",
+      "options": [
+        "288 cm²",
+        "146 cm²",
+        "144 cm²",
+        "72 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-cir-m4-q21": {
+      "id": "geo-cir-m4-q21",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From an external point P, a secant has external segment 4 cm and whole length 25 cm. Find the length of a tangent from P to the circle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The tangent-secant theorem gives tangent² = external secant part × whole secant.\nStep-by-Step Solution: By the tangent-secant theorem, PT²=4×25=100; PT=10 cm.\nShortcut: The whole secant is measured from P to the far intersection.\nExam Trap: Using only the external segment gives too small a product.",
+      "qtype": "sa",
+      "answerText": "10"
+    },
+    "geo-cir-m4-q22": {
+      "id": "geo-cir-m4-q22",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two chords intersect inside a circle. One chord has segments 4 cm and 12 cm; the other has segments 6 cm and x cm. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For intersecting chords, the products of the two segments are equal.\nStep-by-Step Solution: Intersecting chords give 4×12=6×x, so x=48/6=8 cm.\nShortcut: Multiply the two known parts on one chord, then divide by the other known part.\nExam Trap: Adding segment lengths does not use the intersecting-chords theorem.",
+      "qtype": "sa",
+      "answerText": "8"
+    },
+    "geo-cir-m4-q23": {
+      "id": "geo-cir-m4-q23",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An inscribed angle subtending an arc is 32°. Find the central angle subtending that same arc. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An angle at the centre is twice an angle at the circumference standing on the same arc.\nStep-by-Step Solution: The central angle is twice the inscribed angle subtending the same arc: 2×32°=64°.\nShortcut: Keep the arc the same in both angle measurements.\nExam Trap: The factor of two goes from inscribed angle to central angle.",
+      "qtype": "sa",
+      "answerText": "64"
+    },
+    "geo-cir-m4-q24": {
+      "id": "geo-cir-m4-q24",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cyclic quadrilateral has opposite angles 45° and 3x°. Find x. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°: 45°+3x=180°, so x=45°.\nShortcut: Set the two opposite angles equal to 180°, then solve.\nExam Trap: Adjacent angles, not opposite angles, are not guaranteed to sum to 180°.",
+      "qtype": "sa",
+      "answerText": "45"
+    },
+    "geo-cir-m4-q25": {
+      "id": "geo-cir-m4-q25",
+      "section": "QA",
+      "topic": "Geometry — Circles & Tangency",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular track has radius 14 cm. Find the arc length for a central angle of 90°, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: An arc is the same fraction of a circumference as its central angle is of 360°.\nStep-by-Step Solution: Arc length=(θ/360)×2πr=(90/360)×2×22/7×14=11 cm.\nShortcut: Compute the angle fraction before multiplying by the circumference.\nExam Trap: Do not use the sector-area formula for an arc.",
+      "qtype": "sa",
+      "answerText": "11"
+    },
+    "geo-poly-m3-q01": {
+      "id": "geo-poly-m3-q01",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the interior angles of a 9-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(9−2)×180°=1260°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
+      "qtype": "mcq",
+      "options": [
+        "2520°",
+        "1260°",
+        "1262°",
+        "630°"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m3-q02": {
+      "id": "geo-poly-m3-q02",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Each exterior angle of a regular polygon is 24°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/24°=15.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
+      "qtype": "mcq",
+      "options": [
+        "7 sides",
+        "15 sides",
+        "30 sides",
+        "17 sides"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m3-q03": {
+      "id": "geo-poly-m3-q03",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "How many diagonals does a convex 12-gon have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=12×(12−3)/2=54.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
+      "qtype": "mcq",
+      "options": [
+        "56 diagonals",
+        "54 diagonals",
+        "27 diagonals",
+        "108 diagonals"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m3-q04": {
+      "id": "geo-poly-m3-q04",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A trapezoidal field has parallel sides 18 m and 32 m, separated by a perpendicular distance of 10 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(18+32)×10=250 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
+      "qtype": "mcq",
+      "options": [
+        "500 m²",
+        "250 m²",
+        "252 m²",
+        "125 m²"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m3-q05": {
+      "id": "geo-poly-m3-q05",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The diagonals of a rhombus are 16 cm and 30 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×16×30=240 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "242 cm²",
+        "240 cm²",
+        "480 cm²",
+        "120 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m3-q06": {
+      "id": "geo-poly-m3-q06",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A rectangular screen measures 9 cm by 12 cm. Find the length of its diagonal. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A rectangle’s diagonal and two side lengths form a right triangle.\nStep-by-Step Solution: The rectangle diagonal is √(9²+12²)=√225=15 cm.\nShortcut: Use Pythagoras on the perpendicular sides.\nExam Trap: The diagonal is not the sum of the side lengths.",
+      "qtype": "mcq",
+      "options": [
+        "30 cm",
+        "17 cm",
+        "7 cm",
+        "15 cm"
+      ],
+      "answer": 3
+    },
+    "geo-poly-m3-q07": {
+      "id": "geo-poly-m3-q07",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "One interior angle of a parallelogram is 68°. Find an adjacent interior angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Adjacent angles in a parallelogram sum to 180°.\nStep-by-Step Solution: Adjacent angles of a parallelogram are supplementary, so the other angle=180°−68°=112°.\nShortcut: Opposite angles are equal; adjacent ones are supplementary.\nExam Trap: Do not report the opposite angle.",
+      "qtype": "mcq",
+      "options": [
+        "114°",
+        "224°",
+        "112°",
+        "56°"
+      ],
+      "answer": 2
+    },
+    "geo-poly-m3-q08": {
+      "id": "geo-poly-m3-q08",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cyclic quadrilateral has one angle of 71°. Find its opposite angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°; the missing angle is 180°−71°=109°.\nShortcut: Use the fact that all four vertices lie on one circle.\nExam Trap: Adjacent angles are not the pair specified.",
+      "qtype": "mcq",
+      "options": [
+        "218°",
+        "54°",
+        "109°",
+        "111°"
+      ],
+      "answer": 2
+    },
+    "geo-poly-m3-q09": {
+      "id": "geo-poly-m3-q09",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A square has area 81 cm². Find its perimeter. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Recover the side from the square root of area, then multiply by four.\nStep-by-Step Solution: Side=√81=9 cm; perimeter=4×9=36 cm.\nShortcut: Take the square root before using the perimeter formula.\nExam Trap: Area is not the side length.",
+      "qtype": "mcq",
+      "options": [
+        "36 cm",
+        "72 cm",
+        "38 cm",
+        "18 cm"
+      ],
+      "answer": 0
+    },
+    "geo-poly-m3-q10": {
+      "id": "geo-poly-m3-q10",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find each interior angle of a regular 12-gon. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A regular polygon divides its interior-angle sum equally among its vertices.\nStep-by-Step Solution: Each interior angle=(12−2)×180°/12=150°.\nShortcut: Compute the sum first, then divide by n.\nExam Trap: 360°/n is the exterior angle, not the interior angle.",
+      "qtype": "mcq",
+      "options": [
+        "152°",
+        "300°",
+        "150°",
+        "75°"
+      ],
+      "answer": 2
+    },
+    "geo-poly-m3-q11": {
+      "id": "geo-poly-m3-q11",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the interior angles of a 11-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(11−2)×180°=1620°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
+      "qtype": "mcq",
+      "options": [
+        "1622°",
+        "3240°",
+        "1620°",
+        "810°"
+      ],
+      "answer": 2
+    },
+    "geo-poly-m3-q12": {
+      "id": "geo-poly-m3-q12",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Each exterior angle of a regular polygon is 20°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/20°=18.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
+      "qtype": "mcq",
+      "options": [
+        "18 sides",
+        "20 sides",
+        "9 sides",
+        "36 sides"
+      ],
+      "answer": 0
+    },
+    "geo-poly-m3-q13": {
+      "id": "geo-poly-m3-q13",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "How many diagonals does a convex 14-gon have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=14×(14−3)/2=77.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
+      "qtype": "mcq",
+      "options": [
+        "79 diagonals",
+        "154 diagonals",
+        "38 diagonals",
+        "77 diagonals"
+      ],
+      "answer": 3
+    },
+    "geo-poly-m3-q14": {
+      "id": "geo-poly-m3-q14",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A trapezoidal field has parallel sides 24 m and 40 m, separated by a perpendicular distance of 12 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(24+40)×12=384 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
+      "qtype": "mcq",
+      "options": [
+        "192 m²",
+        "386 m²",
+        "768 m²",
+        "384 m²"
+      ],
+      "answer": 3
+    },
+    "geo-poly-m3-q15": {
+      "id": "geo-poly-m3-q15",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The diagonals of a rhombus are 18 cm and 24 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×18×24=216 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "108 cm²",
+        "216 cm²",
+        "218 cm²",
+        "432 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m3-q16": {
+      "id": "geo-poly-m3-q16",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A rectangular screen measures 12 cm by 16 cm. Find the length of its diagonal. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A rectangle’s diagonal and two side lengths form a right triangle.\nStep-by-Step Solution: The rectangle diagonal is √(12²+16²)=√400=20 cm.\nShortcut: Use Pythagoras on the perpendicular sides.\nExam Trap: The diagonal is not the sum of the side lengths.",
+      "qtype": "mcq",
+      "options": [
+        "20 cm",
+        "22 cm",
+        "10 cm",
+        "40 cm"
+      ],
+      "answer": 0
+    },
+    "geo-poly-m3-q17": {
+      "id": "geo-poly-m3-q17",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "One interior angle of a parallelogram is 73°. Find an adjacent interior angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Adjacent angles in a parallelogram sum to 180°.\nStep-by-Step Solution: Adjacent angles of a parallelogram are supplementary, so the other angle=180°−73°=107°.\nShortcut: Opposite angles are equal; adjacent ones are supplementary.\nExam Trap: Do not report the opposite angle.",
+      "qtype": "mcq",
+      "options": [
+        "107°",
+        "214°",
+        "109°",
+        "53°"
+      ],
+      "answer": 0
+    },
+    "geo-poly-m3-q18": {
+      "id": "geo-poly-m3-q18",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cyclic quadrilateral has one angle of 83°. Find its opposite angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°; the missing angle is 180°−83°=97°.\nShortcut: Use the fact that all four vertices lie on one circle.\nExam Trap: Adjacent angles are not the pair specified.",
+      "qtype": "mcq",
+      "options": [
+        "48°",
+        "99°",
+        "194°",
+        "97°"
+      ],
+      "answer": 3
+    },
+    "geo-poly-m3-q19": {
+      "id": "geo-poly-m3-q19",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A square has area 121 cm². Find its perimeter. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Recover the side from the square root of area, then multiply by four.\nStep-by-Step Solution: Side=√121=11 cm; perimeter=4×11=44 cm.\nShortcut: Take the square root before using the perimeter formula.\nExam Trap: Area is not the side length.",
+      "qtype": "mcq",
+      "options": [
+        "88 cm",
+        "44 cm",
+        "22 cm",
+        "46 cm"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m3-q20": {
+      "id": "geo-poly-m3-q20",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find each interior angle of a regular 15-gon. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A regular polygon divides its interior-angle sum equally among its vertices.\nStep-by-Step Solution: Each interior angle=(15−2)×180°/15=156°.\nShortcut: Compute the sum first, then divide by n.\nExam Trap: 360°/n is the exterior angle, not the interior angle.",
+      "qtype": "mcq",
+      "options": [
+        "156°",
+        "158°",
+        "312°",
+        "78°"
+      ],
+      "answer": 0
+    },
+    "geo-poly-m3-q21": {
+      "id": "geo-poly-m3-q21",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the interior angles of a 13-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(13−2)×180°=1980°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
+      "qtype": "sa",
+      "answerText": "1980"
+    },
+    "geo-poly-m3-q22": {
+      "id": "geo-poly-m3-q22",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Each exterior angle of a regular polygon is 15°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/15°=24.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
+      "qtype": "sa",
+      "answerText": "24"
+    },
+    "geo-poly-m3-q23": {
+      "id": "geo-poly-m3-q23",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "How many diagonals does a convex 16-gon have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=16×(16−3)/2=104.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
+      "qtype": "sa",
+      "answerText": "104"
+    },
+    "geo-poly-m3-q24": {
+      "id": "geo-poly-m3-q24",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A trapezoidal field has parallel sides 28 m and 44 m, separated by a perpendicular distance of 8 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(28+44)×8=288 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
+      "qtype": "sa",
+      "answerText": "288"
+    },
+    "geo-poly-m3-q25": {
+      "id": "geo-poly-m3-q25",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The diagonals of a rhombus are 20 cm and 24 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×20×24=240 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
+      "qtype": "sa",
+      "answerText": "240"
+    },
+    "geo-poly-m4-q01": {
+      "id": "geo-poly-m4-q01",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the interior angles of a 13-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(13−2)×180°=1980°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
+      "qtype": "mcq",
+      "options": [
+        "1982°",
+        "1980°",
+        "990°",
+        "3960°"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m4-q02": {
+      "id": "geo-poly-m4-q02",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Each exterior angle of a regular polygon is 18°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/18°=20.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
+      "qtype": "mcq",
+      "options": [
+        "40 sides",
+        "22 sides",
+        "20 sides",
+        "10 sides"
+      ],
+      "answer": 2
+    },
+    "geo-poly-m4-q03": {
+      "id": "geo-poly-m4-q03",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "How many diagonals does a convex 16-gon have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=16×(16−3)/2=104.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
+      "qtype": "mcq",
+      "options": [
+        "208 diagonals",
+        "104 diagonals",
+        "52 diagonals",
+        "106 diagonals"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m4-q04": {
+      "id": "geo-poly-m4-q04",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A trapezoidal field has parallel sides 15 m and 33 m, separated by a perpendicular distance of 9 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(15+33)×9=216 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
+      "qtype": "mcq",
+      "options": [
+        "216 m²",
+        "432 m²",
+        "218 m²",
+        "108 m²"
+      ],
+      "answer": 0
+    },
+    "geo-poly-m4-q05": {
+      "id": "geo-poly-m4-q05",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The diagonals of a rhombus are 20 cm and 24 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×20×24=240 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "242 cm²",
+        "240 cm²",
+        "120 cm²",
+        "480 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m4-q06": {
+      "id": "geo-poly-m4-q06",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A rectangular screen measures 7 cm by 24 cm. Find the length of its diagonal. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A rectangle’s diagonal and two side lengths form a right triangle.\nStep-by-Step Solution: The rectangle diagonal is √(7²+24²)=√625=25 cm.\nShortcut: Use Pythagoras on the perpendicular sides.\nExam Trap: The diagonal is not the sum of the side lengths.",
+      "qtype": "mcq",
+      "options": [
+        "12 cm",
+        "27 cm",
+        "25 cm",
+        "50 cm"
+      ],
+      "answer": 2
+    },
+    "geo-poly-m4-q07": {
+      "id": "geo-poly-m4-q07",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "One interior angle of a parallelogram is 58°. Find an adjacent interior angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Adjacent angles in a parallelogram sum to 180°.\nStep-by-Step Solution: Adjacent angles of a parallelogram are supplementary, so the other angle=180°−58°=122°.\nShortcut: Opposite angles are equal; adjacent ones are supplementary.\nExam Trap: Do not report the opposite angle.",
+      "qtype": "mcq",
+      "options": [
+        "122°",
+        "244°",
+        "61°",
+        "124°"
+      ],
+      "answer": 0
+    },
+    "geo-poly-m4-q08": {
+      "id": "geo-poly-m4-q08",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cyclic quadrilateral has one angle of 96°. Find its opposite angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°; the missing angle is 180°−96°=84°.\nShortcut: Use the fact that all four vertices lie on one circle.\nExam Trap: Adjacent angles are not the pair specified.",
+      "qtype": "mcq",
+      "options": [
+        "168°",
+        "84°",
+        "86°",
+        "42°"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m4-q09": {
+      "id": "geo-poly-m4-q09",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A square has area 169 cm². Find its perimeter. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Recover the side from the square root of area, then multiply by four.\nStep-by-Step Solution: Side=√169=13 cm; perimeter=4×13=52 cm.\nShortcut: Take the square root before using the perimeter formula.\nExam Trap: Area is not the side length.",
+      "qtype": "mcq",
+      "options": [
+        "26 cm",
+        "54 cm",
+        "104 cm",
+        "52 cm"
+      ],
+      "answer": 3
+    },
+    "geo-poly-m4-q10": {
+      "id": "geo-poly-m4-q10",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find each interior angle of a regular 18-gon. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A regular polygon divides its interior-angle sum equally among its vertices.\nStep-by-Step Solution: Each interior angle=(18−2)×180°/18=160°.\nShortcut: Compute the sum first, then divide by n.\nExam Trap: 360°/n is the exterior angle, not the interior angle.",
+      "qtype": "mcq",
+      "options": [
+        "160°",
+        "80°",
+        "320°",
+        "162°"
+      ],
+      "answer": 0
+    },
+    "geo-poly-m4-q11": {
+      "id": "geo-poly-m4-q11",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the interior angles of a 15-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(15−2)×180°=2340°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
+      "qtype": "mcq",
+      "options": [
+        "4680°",
+        "1170°",
+        "2340°",
+        "2342°"
+      ],
+      "answer": 2
+    },
+    "geo-poly-m4-q12": {
+      "id": "geo-poly-m4-q12",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Each exterior angle of a regular polygon is 15°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/15°=24.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
+      "qtype": "mcq",
+      "options": [
+        "12 sides",
+        "26 sides",
+        "24 sides",
+        "48 sides"
+      ],
+      "answer": 2
+    },
+    "geo-poly-m4-q13": {
+      "id": "geo-poly-m4-q13",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "How many diagonals does a convex 18-gon have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=18×(18−3)/2=135.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
+      "qtype": "mcq",
+      "options": [
+        "67 diagonals",
+        "137 diagonals",
+        "135 diagonals",
+        "270 diagonals"
+      ],
+      "answer": 2
+    },
+    "geo-poly-m4-q14": {
+      "id": "geo-poly-m4-q14",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A trapezoidal field has parallel sides 28 m and 44 m, separated by a perpendicular distance of 8 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(28+44)×8=288 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
+      "qtype": "mcq",
+      "options": [
+        "290 m²",
+        "144 m²",
+        "288 m²",
+        "576 m²"
+      ],
+      "answer": 2
+    },
+    "geo-poly-m4-q15": {
+      "id": "geo-poly-m4-q15",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The diagonals of a rhombus are 14 cm and 48 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×14×48=336 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "338 cm²",
+        "336 cm²",
+        "168 cm²",
+        "672 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m4-q16": {
+      "id": "geo-poly-m4-q16",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A rectangular screen measures 15 cm by 20 cm. Find the length of its diagonal. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A rectangle’s diagonal and two side lengths form a right triangle.\nStep-by-Step Solution: The rectangle diagonal is √(15²+20²)=√625=25 cm.\nShortcut: Use Pythagoras on the perpendicular sides.\nExam Trap: The diagonal is not the sum of the side lengths.",
+      "qtype": "mcq",
+      "options": [
+        "50 cm",
+        "27 cm",
+        "12 cm",
+        "25 cm"
+      ],
+      "answer": 3
+    },
+    "geo-poly-m4-q17": {
+      "id": "geo-poly-m4-q17",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "One interior angle of a parallelogram is 41°. Find an adjacent interior angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Adjacent angles in a parallelogram sum to 180°.\nStep-by-Step Solution: Adjacent angles of a parallelogram are supplementary, so the other angle=180°−41°=139°.\nShortcut: Opposite angles are equal; adjacent ones are supplementary.\nExam Trap: Do not report the opposite angle.",
+      "qtype": "mcq",
+      "options": [
+        "69°",
+        "278°",
+        "141°",
+        "139°"
+      ],
+      "answer": 3
+    },
+    "geo-poly-m4-q18": {
+      "id": "geo-poly-m4-q18",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cyclic quadrilateral has one angle of 108°. Find its opposite angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Opposite angles of a cyclic quadrilateral sum to 180°; the missing angle is 180°−108°=72°.\nShortcut: Use the fact that all four vertices lie on one circle.\nExam Trap: Adjacent angles are not the pair specified.",
+      "qtype": "mcq",
+      "options": [
+        "36°",
+        "72°",
+        "74°",
+        "144°"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m4-q19": {
+      "id": "geo-poly-m4-q19",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A square has area 225 cm². Find its perimeter. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Recover the side from the square root of area, then multiply by four.\nStep-by-Step Solution: Side=√225=15 cm; perimeter=4×15=60 cm.\nShortcut: Take the square root before using the perimeter formula.\nExam Trap: Area is not the side length.",
+      "qtype": "mcq",
+      "options": [
+        "62 cm",
+        "60 cm",
+        "30 cm",
+        "120 cm"
+      ],
+      "answer": 1
+    },
+    "geo-poly-m4-q20": {
+      "id": "geo-poly-m4-q20",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find each interior angle of a regular 20-gon. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A regular polygon divides its interior-angle sum equally among its vertices.\nStep-by-Step Solution: Each interior angle=(20−2)×180°/20=162°.\nShortcut: Compute the sum first, then divide by n.\nExam Trap: 360°/n is the exterior angle, not the interior angle.",
+      "qtype": "mcq",
+      "options": [
+        "81°",
+        "164°",
+        "162°",
+        "324°"
+      ],
+      "answer": 2
+    },
+    "geo-poly-m4-q21": {
+      "id": "geo-poly-m4-q21",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the interior angles of a 9-sided convex polygon. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A convex n-gon can be divided from one vertex into n−2 triangles.\nStep-by-Step Solution: Interior-angle sum=(n−2)×180°=(9−2)×180°=1260°.\nShortcut: Count triangles first, then multiply by 180°.\nExam Trap: The formula is not n×180°.",
+      "qtype": "sa",
+      "answerText": "1260"
+    },
+    "geo-poly-m4-q22": {
+      "id": "geo-poly-m4-q22",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Each exterior angle of a regular polygon is 20°. How many sides does it have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360°.\nStep-by-Step Solution: The exterior angles sum to 360°; n=360°/20°=18.\nShortcut: For a regular polygon, divide 360° by one exterior angle.\nExam Trap: Do not use the interior angle in this division.",
+      "qtype": "sa",
+      "answerText": "18"
+    },
+    "geo-poly-m4-q23": {
+      "id": "geo-poly-m4-q23",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "How many diagonals does a convex 12-gon have? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Each vertex joins to n−3 non-adjacent vertices; divide by two to avoid double-counting.\nStep-by-Step Solution: Diagonals=n(n−3)/2=12×(12−3)/2=54.\nShortcut: Exclude the vertex itself and its two neighbours.\nExam Trap: Counting each diagonal from both endpoints requires division by two.",
+      "qtype": "sa",
+      "answerText": "54"
+    },
+    "geo-poly-m4-q24": {
+      "id": "geo-poly-m4-q24",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A trapezoidal field has parallel sides 24 m and 40 m, separated by a perpendicular distance of 12 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A trapezoid’s area is half the sum of its parallel sides times its height.\nStep-by-Step Solution: Trapezoid area=½(sum of parallel sides)×height=½(24+40)×12=384 cm².\nShortcut: The perpendicular separation, not a sloping side, is the height.\nExam Trap: Do not add the non-parallel sides.",
+      "qtype": "sa",
+      "answerText": "384"
+    },
+    "geo-poly-m4-q25": {
+      "id": "geo-poly-m4-q25",
+      "section": "QA",
+      "topic": "Geometry — Quadrilaterals & Polygons",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The diagonals of a rhombus are 16 cm and 30 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The diagonals of a rhombus bisect at right angles, giving area d₁d₂/2.\nStep-by-Step Solution: Rhombus area=½d₁d₂=½×16×30=240 cm².\nShortcut: Multiply the diagonals and take half.\nExam Trap: The product alone is twice the area.",
+      "qtype": "sa",
+      "answerText": "240"
+    },
+    "geo-coord-m3-q01": {
+      "id": "geo-coord-m3-q01",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the distance between P(2, −3) and Q(11, 9). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((9)²+(12)²)=√225=15.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
+      "qtype": "mcq",
+      "options": [
+        "30 units",
+        "7 units",
+        "15 units",
+        "17 units"
+      ],
+      "answer": 2
+    },
+    "geo-coord-m3-q02": {
+      "id": "geo-coord-m3-q02",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(2,4) and B(10,12). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((2+10)/2,(4+12)/2); coordinate sum=14.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
+      "qtype": "mcq",
+      "options": [
+        "7",
+        "14",
+        "16",
+        "28"
+      ],
+      "answer": 1
+    },
+    "geo-coord-m3-q03": {
+      "id": "geo-coord-m3-q03",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Point P divides A(2,2) and B(12,8) internally in the ratio AP:PB=2:3. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(3x_A+2x_B)/(2+3)=(3×2+2×12)/5=6.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
+      "qtype": "mcq",
+      "options": [
+        "6",
+        "12",
+        "8",
+        "3"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m3-q04": {
+      "id": "geo-coord-m3-q04",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the slope of the line through (1,2) and (4,8). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=6/3=2.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
+      "qtype": "mcq",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": 1
+    },
+    "geo-coord-m3-q05": {
+      "id": "geo-coord-m3-q05",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The line y=3x+(-4) passes through a point with x-coordinate 6. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=6: y=3×6+(-4)=14.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
+      "qtype": "mcq",
+      "options": [
+        "28",
+        "14",
+        "7",
+        "16"
+      ],
+      "answer": 1
+    },
+    "geo-coord-m3-q06": {
+      "id": "geo-coord-m3-q06",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the area of the triangle with vertices (0,0), (6,0) and (0,8). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The coordinate axes make the two legs perpendicular, so the triangle is right-angled.\nStep-by-Step Solution: Area=½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|=½×6×8=24.\nShortcut: Use half the product of the perpendicular intercept lengths.\nExam Trap: The determinant gives twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "12 square units",
+        "26 square units",
+        "48 square units",
+        "24 square units"
+      ],
+      "answer": 3
+    },
+    "geo-coord-m3-q07": {
+      "id": "geo-coord-m3-q07",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (3,6), (9,12) and (15,3). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The centroid coordinates are the arithmetic means of the three x- and y-coordinates.\nStep-by-Step Solution: The centroid is ((3+9+15)/3,(6+12+3)/3); the sum of its coordinates is 16.\nShortcut: Average each coordinate column separately.\nExam Trap: Do not divide the sum of all six coordinates by three.",
+      "qtype": "mcq",
+      "options": [
+        "8",
+        "18",
+        "16",
+        "32"
+      ],
+      "answer": 2
+    },
+    "geo-coord-m3-q08": {
+      "id": "geo-coord-m3-q08",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A line parallel to y=2x+7 passes through (3,7). Find its y-intercept. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Parallel lines share a slope; one point then determines the intercept.\nStep-by-Step Solution: A parallel line has slope 2; its y-intercept is b=y−mx=7−2×3=1.\nShortcut: Substitute the point into y=mx+b and solve for b.\nExam Trap: The given line’s intercept 7 is not automatically the new line’s intercept.",
+      "qtype": "mcq",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m3-q09": {
+      "id": "geo-coord-m3-q09",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the perpendicular distance from P(3,4) to the line 3x+4y+(-10)=0. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Point-to-line distance is |ax₀+by₀+c|/√(a²+b²).\nStep-by-Step Solution: Distance=|3(3)+4(4)−10|/√(3²+4²)=15/5=3.\nShortcut: Evaluate the absolute numerator and simplify the denominator.\nExam Trap: The perpendicular distance is not the distance to the origin.",
+      "qtype": "mcq",
+      "options": [
+        "1 units",
+        "6 units",
+        "3 units",
+        "5 units"
+      ],
+      "answer": 2
+    },
+    "geo-coord-m3-q10": {
+      "id": "geo-coord-m3-q10",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circle has equation x²+y²−6x+8y−144=0. Find its radius. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Complete squares; the radius squared is (D/2)²+(E/2)²−F.\nStep-by-Step Solution: Complete squares: (x−(3))²+(y−(-4))²=13², so the radius is 13.\nShortcut: The coefficient of x and y must be halved before squaring.\nExam Trap: The centre coordinates are negative half-coefficients; the radius is positive.",
+      "qtype": "mcq",
+      "options": [
+        "6 units",
+        "13 units",
+        "26 units",
+        "15 units"
+      ],
+      "answer": 1
+    },
+    "geo-coord-m3-q11": {
+      "id": "geo-coord-m3-q11",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the distance between P(2, −3) and Q(14, 13). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((12)²+(16)²)=√400=20.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
+      "qtype": "mcq",
+      "options": [
+        "22 units",
+        "20 units",
+        "10 units",
+        "40 units"
+      ],
+      "answer": 1
+    },
+    "geo-coord-m3-q12": {
+      "id": "geo-coord-m3-q12",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(-3,5) and B(9,13). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((-3+9)/2,(5+13)/2); coordinate sum=12.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
+      "qtype": "mcq",
+      "options": [
+        "12",
+        "14",
+        "6",
+        "24"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m3-q13": {
+      "id": "geo-coord-m3-q13",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Point P divides A(-2,2) and B(8,8) internally in the ratio AP:PB=3:2. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(2x_A+3x_B)/(3+2)=(2×-2+3×8)/5=4.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
+      "qtype": "mcq",
+      "options": [
+        "8",
+        "2",
+        "4",
+        "6"
+      ],
+      "answer": 2
+    },
+    "geo-coord-m3-q14": {
+      "id": "geo-coord-m3-q14",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the slope of the line through (1,2) and (6,17). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=15/5=3.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
+      "qtype": "mcq",
+      "options": [
+        "1",
+        "3",
+        "6",
+        "5"
+      ],
+      "answer": 1
+    },
+    "geo-coord-m3-q15": {
+      "id": "geo-coord-m3-q15",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The line y=2x+(5) passes through a point with x-coordinate 7. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=7: y=2×7+(5)=19.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
+      "qtype": "mcq",
+      "options": [
+        "19",
+        "9",
+        "21",
+        "38"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m3-q16": {
+      "id": "geo-coord-m3-q16",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the area of the triangle with vertices (0,0), (9,0) and (0,12). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The coordinate axes make the two legs perpendicular, so the triangle is right-angled.\nStep-by-Step Solution: Area=½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|=½×9×12=54.\nShortcut: Use half the product of the perpendicular intercept lengths.\nExam Trap: The determinant gives twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "56 square units",
+        "27 square units",
+        "108 square units",
+        "54 square units"
+      ],
+      "answer": 3
+    },
+    "geo-coord-m3-q17": {
+      "id": "geo-coord-m3-q17",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (2,4), (8,10) and (14,7). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The centroid coordinates are the arithmetic means of the three x- and y-coordinates.\nStep-by-Step Solution: The centroid is ((2+8+14)/3,(4+10+7)/3); the sum of its coordinates is 15.\nShortcut: Average each coordinate column separately.\nExam Trap: Do not divide the sum of all six coordinates by three.",
+      "qtype": "mcq",
+      "options": [
+        "15",
+        "30",
+        "7",
+        "17"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m3-q18": {
+      "id": "geo-coord-m3-q18",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A line parallel to y=3x+7 passes through (4,14). Find its y-intercept. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Parallel lines share a slope; one point then determines the intercept.\nStep-by-Step Solution: A parallel line has slope 3; its y-intercept is b=y−mx=14−3×4=2.\nShortcut: Substitute the point into y=mx+b and solve for b.\nExam Trap: The given line’s intercept 7 is not automatically the new line’s intercept.",
+      "qtype": "mcq",
+      "options": [
+        "5",
+        "2",
+        "1",
+        "4"
+      ],
+      "answer": 1
+    },
+    "geo-coord-m3-q19": {
+      "id": "geo-coord-m3-q19",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the perpendicular distance from P(5,6) to the line 5x+12y+(-84)=0. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Point-to-line distance is |ax₀+by₀+c|/√(a²+b²).\nStep-by-Step Solution: Distance=|5(5)+12(6)−84|/√(5²+12²)=13/13=1.\nShortcut: Evaluate the absolute numerator and simplify the denominator.\nExam Trap: The perpendicular distance is not the distance to the origin.",
+      "qtype": "mcq",
+      "options": [
+        "1 units",
+        "4 units",
+        "2 units",
+        "3 units"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m3-q20": {
+      "id": "geo-coord-m3-q20",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circle has equation x²+y²+4x−10y−71=0. Find its radius. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Complete squares; the radius squared is (D/2)²+(E/2)²−F.\nStep-by-Step Solution: Complete squares: (x−(-2))²+(y−(5))²=10², so the radius is 10.\nShortcut: The coefficient of x and y must be halved before squaring.\nExam Trap: The centre coordinates are negative half-coefficients; the radius is positive.",
+      "qtype": "mcq",
+      "options": [
+        "10 units",
+        "5 units",
+        "12 units",
+        "20 units"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m3-q21": {
+      "id": "geo-coord-m3-q21",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the distance between P(2, −3) and Q(17, 17). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((15)²+(20)²)=√625=25.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
+      "qtype": "sa",
+      "answerText": "25"
+    },
+    "geo-coord-m3-q22": {
+      "id": "geo-coord-m3-q22",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(1,7) and B(15,11). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((1+15)/2,(7+11)/2); coordinate sum=17.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
+      "qtype": "sa",
+      "answerText": "17"
+    },
+    "geo-coord-m3-q23": {
+      "id": "geo-coord-m3-q23",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Point P divides A(4,2) and B(19,8) internally in the ratio AP:PB=1:2. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(2x_A+1x_B)/(1+2)=(2×4+1×19)/3=9.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
+      "qtype": "sa",
+      "answerText": "9"
+    },
+    "geo-coord-m3-q24": {
+      "id": "geo-coord-m3-q24",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the slope of the line through (1,2) and (5,22). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=20/4=5.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
+      "qtype": "sa",
+      "answerText": "5"
+    },
+    "geo-coord-m3-q25": {
+      "id": "geo-coord-m3-q25",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The line y=4x+(-3) passes through a point with x-coordinate 5. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=5: y=4×5+(-3)=17.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
+      "qtype": "sa",
+      "answerText": "17"
+    },
+    "geo-coord-m4-q01": {
+      "id": "geo-coord-m4-q01",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the distance between P(2, −3) and Q(17, 17). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((15)²+(20)²)=√625=25.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
+      "qtype": "mcq",
+      "options": [
+        "25 units",
+        "50 units",
+        "27 units",
+        "12 units"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m4-q02": {
+      "id": "geo-coord-m4-q02",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(4,-2) and B(12,10). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((4+12)/2,(-2+10)/2); coordinate sum=12.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
+      "qtype": "mcq",
+      "options": [
+        "6",
+        "12",
+        "14",
+        "24"
+      ],
+      "answer": 1
+    },
+    "geo-coord-m4-q03": {
+      "id": "geo-coord-m4-q03",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Point P divides A(4,2) and B(19,8) internally in the ratio AP:PB=1:2. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(2x_A+1x_B)/(1+2)=(2×4+1×19)/3=9.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
+      "qtype": "mcq",
+      "options": [
+        "11",
+        "4",
+        "18",
+        "9"
+      ],
+      "answer": 3
+    },
+    "geo-coord-m4-q04": {
+      "id": "geo-coord-m4-q04",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the slope of the line through (1,2) and (8,30). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=28/7=4.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
+      "qtype": "mcq",
+      "options": [
+        "4",
+        "8",
+        "2",
+        "6"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m4-q05": {
+      "id": "geo-coord-m4-q05",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The line y=4x+(-3) passes through a point with x-coordinate 5. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=5: y=4×5+(-3)=17.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
+      "qtype": "mcq",
+      "options": [
+        "19",
+        "34",
+        "17",
+        "8"
+      ],
+      "answer": 2
+    },
+    "geo-coord-m4-q06": {
+      "id": "geo-coord-m4-q06",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the area of the triangle with vertices (0,0), (5,0) and (0,12). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The coordinate axes make the two legs perpendicular, so the triangle is right-angled.\nStep-by-Step Solution: Area=½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|=½×5×12=30.\nShortcut: Use half the product of the perpendicular intercept lengths.\nExam Trap: The determinant gives twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "30 square units",
+        "32 square units",
+        "15 square units",
+        "60 square units"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m4-q07": {
+      "id": "geo-coord-m4-q07",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (1,5), (7,11) and (13,2). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The centroid coordinates are the arithmetic means of the three x- and y-coordinates.\nStep-by-Step Solution: The centroid is ((1+7+13)/3,(5+11+2)/3); the sum of its coordinates is 13.\nShortcut: Average each coordinate column separately.\nExam Trap: Do not divide the sum of all six coordinates by three.",
+      "qtype": "mcq",
+      "options": [
+        "26",
+        "13",
+        "15",
+        "6"
+      ],
+      "answer": 1
+    },
+    "geo-coord-m4-q08": {
+      "id": "geo-coord-m4-q08",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A line parallel to y=4x+7 passes through (2,13). Find its y-intercept. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Parallel lines share a slope; one point then determines the intercept.\nStep-by-Step Solution: A parallel line has slope 4; its y-intercept is b=y−mx=13−4×2=5.\nShortcut: Substitute the point into y=mx+b and solve for b.\nExam Trap: The given line’s intercept 7 is not automatically the new line’s intercept.",
+      "qtype": "mcq",
+      "options": [
+        "2",
+        "10",
+        "7",
+        "5"
+      ],
+      "answer": 3
+    },
+    "geo-coord-m4-q09": {
+      "id": "geo-coord-m4-q09",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the perpendicular distance from P(4,5) to the line 8x+15y+(-90)=0. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Point-to-line distance is |ax₀+by₀+c|/√(a²+b²).\nStep-by-Step Solution: Distance=|8(4)+15(5)−90|/√(8²+15²)=17/17=1.\nShortcut: Evaluate the absolute numerator and simplify the denominator.\nExam Trap: The perpendicular distance is not the distance to the origin.",
+      "qtype": "mcq",
+      "options": [
+        "3 units",
+        "4 units",
+        "2 units",
+        "1 units"
+      ],
+      "answer": 3
+    },
+    "geo-coord-m4-q10": {
+      "id": "geo-coord-m4-q10",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circle has equation x²+y²−8x−2y−272=0. Find its radius. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Complete squares; the radius squared is (D/2)²+(E/2)²−F.\nStep-by-Step Solution: Complete squares: (x−(4))²+(y−(1))²=17², so the radius is 17.\nShortcut: The coefficient of x and y must be halved before squaring.\nExam Trap: The centre coordinates are negative half-coefficients; the radius is positive.",
+      "qtype": "mcq",
+      "options": [
+        "34 units",
+        "19 units",
+        "17 units",
+        "8 units"
+      ],
+      "answer": 2
+    },
+    "geo-coord-m4-q11": {
+      "id": "geo-coord-m4-q11",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the distance between P(2, −3) and Q(10, 12). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((8)²+(15)²)=√289=17.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
+      "qtype": "mcq",
+      "options": [
+        "17 units",
+        "19 units",
+        "34 units",
+        "8 units"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m4-q12": {
+      "id": "geo-coord-m4-q12",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(1,7) and B(15,11). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((1+15)/2,(7+11)/2); coordinate sum=17.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
+      "qtype": "mcq",
+      "options": [
+        "17",
+        "8",
+        "19",
+        "34"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m4-q13": {
+      "id": "geo-coord-m4-q13",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Point P divides A(-5,2) and B(10,8) internally in the ratio AP:PB=2:3. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(3x_A+2x_B)/(2+3)=(3×-5+2×10)/5=1.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
+      "qtype": "mcq",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m4-q14": {
+      "id": "geo-coord-m4-q14",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the slope of the line through (1,2) and (5,22). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=20/4=5.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
+      "qtype": "mcq",
+      "options": [
+        "7",
+        "5",
+        "10",
+        "2"
+      ],
+      "answer": 1
+    },
+    "geo-coord-m4-q15": {
+      "id": "geo-coord-m4-q15",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The line y=5x+(2) passes through a point with x-coordinate 4. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=4: y=5×4+(2)=22.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
+      "qtype": "mcq",
+      "options": [
+        "11",
+        "24",
+        "44",
+        "22"
+      ],
+      "answer": 3
+    },
+    "geo-coord-m4-q16": {
+      "id": "geo-coord-m4-q16",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the area of the triangle with vertices (0,0), (8,0) and (0,15). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The coordinate axes make the two legs perpendicular, so the triangle is right-angled.\nStep-by-Step Solution: Area=½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|=½×8×15=60.\nShortcut: Use half the product of the perpendicular intercept lengths.\nExam Trap: The determinant gives twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "60 square units",
+        "62 square units",
+        "120 square units",
+        "30 square units"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m4-q17": {
+      "id": "geo-coord-m4-q17",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (4,2), (10,8) and (16,5). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The centroid coordinates are the arithmetic means of the three x- and y-coordinates.\nStep-by-Step Solution: The centroid is ((4+10+16)/3,(2+8+5)/3); the sum of its coordinates is 15.\nShortcut: Average each coordinate column separately.\nExam Trap: Do not divide the sum of all six coordinates by three.",
+      "qtype": "mcq",
+      "options": [
+        "15",
+        "7",
+        "30",
+        "17"
+      ],
+      "answer": 0
+    },
+    "geo-coord-m4-q18": {
+      "id": "geo-coord-m4-q18",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A line parallel to y=5x+7 passes through (6,33). Find its y-intercept. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Parallel lines share a slope; one point then determines the intercept.\nStep-by-Step Solution: A parallel line has slope 5; its y-intercept is b=y−mx=33−5×6=3.\nShortcut: Substitute the point into y=mx+b and solve for b.\nExam Trap: The given line’s intercept 7 is not automatically the new line’s intercept.",
+      "qtype": "mcq",
+      "options": [
+        "5",
+        "6",
+        "1",
+        "3"
+      ],
+      "answer": 3
+    },
+    "geo-coord-m4-q19": {
+      "id": "geo-coord-m4-q19",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the perpendicular distance from P(6,5) to the line 7x+24y+(-187)=0. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Point-to-line distance is |ax₀+by₀+c|/√(a²+b²).\nStep-by-Step Solution: Distance=|7(6)+24(5)−187|/√(7²+24²)=25/25=1.\nShortcut: Evaluate the absolute numerator and simplify the denominator.\nExam Trap: The perpendicular distance is not the distance to the origin.",
+      "qtype": "mcq",
+      "options": [
+        "3 units",
+        "1 units",
+        "4 units",
+        "2 units"
+      ],
+      "answer": 1
+    },
+    "geo-coord-m4-q20": {
+      "id": "geo-coord-m4-q20",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circle has equation x²+y²+10x+6y−135=0. Find its radius. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Complete squares; the radius squared is (D/2)²+(E/2)²−F.\nStep-by-Step Solution: Complete squares: (x−(-5))²+(y−(-3))²=13², so the radius is 13.\nShortcut: The coefficient of x and y must be halved before squaring.\nExam Trap: The centre coordinates are negative half-coefficients; the radius is positive.",
+      "qtype": "mcq",
+      "options": [
+        "6 units",
+        "26 units",
+        "13 units",
+        "15 units"
+      ],
+      "answer": 2
+    },
+    "geo-coord-m4-q21": {
+      "id": "geo-coord-m4-q21",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the distance between P(2, −3) and Q(11, 9). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Distance is the square root of the sum of squared coordinate differences.\nStep-by-Step Solution: Distance=√((9)²+(12)²)=√225=15.\nShortcut: Subtract coordinates before squaring.\nExam Trap: Do not add absolute coordinate values.",
+      "qtype": "sa",
+      "answerText": "15"
+    },
+    "geo-coord-m4-q22": {
+      "id": "geo-coord-m4-q22",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the sum of the coordinates of the midpoint of A(-3,5) and B(9,13). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The midpoint is found by averaging x-coordinates and y-coordinates separately.\nStep-by-Step Solution: Midpoint=((-3+9)/2,(5+13)/2); coordinate sum=12.\nShortcut: Average the two x-values and the two y-values, then add.\nExam Trap: Do not average all four coordinates together.",
+      "qtype": "sa",
+      "answerText": "12"
+    },
+    "geo-coord-m4-q23": {
+      "id": "geo-coord-m4-q23",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Point P divides A(2,2) and B(12,8) internally in the ratio AP:PB=2:3. Find the x-coordinate of P. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The internal section formula weights each endpoint by the opposite segment ratio.\nStep-by-Step Solution: For AP:PB=m:n, x_P=(3x_A+2x_B)/(2+3)=(3×2+2×12)/5=6.\nShortcut: The coefficient of A is n and that of B is m.\nExam Trap: Reversing the weights gives the external-looking wrong point.",
+      "qtype": "sa",
+      "answerText": "6"
+    },
+    "geo-coord-m4-q24": {
+      "id": "geo-coord-m4-q24",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the slope of the line through (1,2) and (6,17). Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Slope is rise divided by run.\nStep-by-Step Solution: Slope=(y₂−y₁)/(x₂−x₁)=15/5=3.\nShortcut: Subtract the coordinates in the same order in numerator and denominator.\nExam Trap: Reversing rise and run gives the reciprocal.",
+      "qtype": "sa",
+      "answerText": "3"
+    },
+    "geo-coord-m4-q25": {
+      "id": "geo-coord-m4-q25",
+      "section": "QA",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "The line y=3x+(-4) passes through a point with x-coordinate 6. Find that point’s y-coordinate. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A point on a line satisfies its equation.\nStep-by-Step Solution: Substitute x=6: y=3×6+(-4)=14.\nShortcut: Substitute the x-coordinate, keeping the sign of the intercept.\nExam Trap: Do not multiply the intercept by x.",
+      "qtype": "sa",
+      "answerText": "14"
+    },
+    "geo-m2-m3-q01": {
+      "id": "geo-m2-m3-q01",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A sector of a circular garden has radius 14 m and angle 90°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(90/360)×2×22/7×14=22 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
+      "qtype": "mcq",
+      "options": [
+        "24 m",
+        "22 m",
+        "44 m",
+        "11 m"
+      ],
+      "answer": 1
+    },
+    "geo-m2-m3-q02": {
+      "id": "geo-m2-m3-q02",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular lawn sector has radius 14 m and central angle 90°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(90/360)×22/7×14²=154 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
+      "qtype": "mcq",
+      "options": [
+        "154 m²",
+        "77 m²",
+        "308 m²",
+        "156 m²"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m3-q03": {
+      "id": "geo-m2-m3-q03",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular path lies between radii 7 m and 14 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(14²−7²)=462 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
+      "qtype": "mcq",
+      "options": [
+        "462 m²",
+        "924 m²",
+        "231 m²",
+        "464 m²"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m3-q04": {
+      "id": "geo-m2-m3-q04",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A uniform path of width 2 m runs outside a rectangular garden measuring 50 m by 30 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(50+2×2)×(30+2×2); path area=54×34−50×30=336 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
+      "qtype": "mcq",
+      "options": [
+        "336 m²",
+        "672 m²",
+        "338 m²",
+        "168 m²"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m3-q05": {
+      "id": "geo-m2-m3-q05",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular plot has base 24 m and perpendicular height 15 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×24×15=180 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
+      "qtype": "mcq",
+      "options": [
+        "360 m²",
+        "90 m²",
+        "182 m²",
+        "180 m²"
+      ],
+      "answer": 3
+    },
+    "geo-m2-m3-q06": {
+      "id": "geo-m2-m3-q06",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A trapezoidal field has parallel sides 18 m and 32 m and perpendicular height 10 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A trapezoid’s area is the average of its parallel sides multiplied by height.\nStep-by-Step Solution: Area=½(18+32)×10=250 m².\nShortcut: Average the parallel sides before multiplying by the height.\nExam Trap: The other two sides are not the bases.",
+      "qtype": "mcq",
+      "options": [
+        "250 m²",
+        "125 m²",
+        "500 m²",
+        "252 m²"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m3-q07": {
+      "id": "geo-m2-m3-q07",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A semicircular window has radius 14 cm. Find its full perimeter, including the straight diameter, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The perimeter of a semicircle includes half the circumference and the diameter.\nStep-by-Step Solution: Perimeter=semicircle arc + diameter=πr+2r=22/7×14+28=72 cm.\nShortcut: Use πr for the curved half and add 2r.\nExam Trap: Using 2πr counts the full circle.",
+      "qtype": "mcq",
+      "options": [
+        "72 cm",
+        "74 cm",
+        "36 cm",
+        "144 cm"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m3-q08": {
+      "id": "geo-m2-m3-q08",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A similar tiled design is enlarged so every length is multiplied by 3/2. The original area is 64 cm². Find the new area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Area changes by the square of the linear scale factor.\nStep-by-Step Solution: The side scale factor is 3/2; area scales by its square, so new area=64×(3/2)²=144.\nShortcut: Square the scale factor before applying it to area.\nExam Trap: Using the length factor once underestimates the area.",
+      "qtype": "mcq",
+      "options": [
+        "146 cm²",
+        "144 cm²",
+        "288 cm²",
+        "72 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-m2-m3-q09": {
+      "id": "geo-m2-m3-q09",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A display uses a square board of side 14 cm and a separate circular panel of radius 7 cm, with no overlap. Find the total area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For non-overlapping joined shapes, add their areas.\nStep-by-Step Solution: Composite area=square + circle=14²+22/7×7²=350 cm².\nShortcut: The shared boundary has zero area and does not change the sum.\nExam Trap: Do not subtract the circle when the panels do not overlap.",
+      "qtype": "mcq",
+      "options": [
+        "352 cm²",
+        "700 cm²",
+        "350 cm²",
+        "175 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-m2-m3-q10": {
+      "id": "geo-m2-m3-q10",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A rhombus-shaped tile has diagonals 16 cm and 30 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of a rhombus is half the product of its diagonals.\nStep-by-Step Solution: Rhombus area=½×16×30=240 cm².\nShortcut: Use both diagonals, not the side length.\nExam Trap: The product without halving is twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "240 cm²",
+        "480 cm²",
+        "120 cm²",
+        "242 cm²"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m3-q11": {
+      "id": "geo-m2-m3-q11",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A sector of a circular garden has radius 21 m and angle 120°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(120/360)×2×22/7×21=44 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
+      "qtype": "mcq",
+      "options": [
+        "22 m",
+        "88 m",
+        "46 m",
+        "44 m"
+      ],
+      "answer": 3
+    },
+    "geo-m2-m3-q12": {
+      "id": "geo-m2-m3-q12",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular lawn sector has radius 21 m and central angle 120°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(120/360)×22/7×21²=462 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
+      "qtype": "mcq",
+      "options": [
+        "231 m²",
+        "924 m²",
+        "464 m²",
+        "462 m²"
+      ],
+      "answer": 3
+    },
+    "geo-m2-m3-q13": {
+      "id": "geo-m2-m3-q13",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular path lies between radii 14 m and 21 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(21²−14²)=770 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
+      "qtype": "mcq",
+      "options": [
+        "770 m²",
+        "1540 m²",
+        "385 m²",
+        "772 m²"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m3-q14": {
+      "id": "geo-m2-m3-q14",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 60 m by 40 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(60+2×3)×(40+2×3); path area=66×46−60×40=636 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
+      "qtype": "mcq",
+      "options": [
+        "1272 m²",
+        "636 m²",
+        "638 m²",
+        "318 m²"
+      ],
+      "answer": 1
+    },
+    "geo-m2-m3-q15": {
+      "id": "geo-m2-m3-q15",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular plot has base 30 m and perpendicular height 16 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×30×16=240 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
+      "qtype": "mcq",
+      "options": [
+        "120 m²",
+        "240 m²",
+        "480 m²",
+        "242 m²"
+      ],
+      "answer": 1
+    },
+    "geo-m2-m3-q16": {
+      "id": "geo-m2-m3-q16",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A trapezoidal field has parallel sides 24 m and 40 m and perpendicular height 12 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A trapezoid’s area is the average of its parallel sides multiplied by height.\nStep-by-Step Solution: Area=½(24+40)×12=384 m².\nShortcut: Average the parallel sides before multiplying by the height.\nExam Trap: The other two sides are not the bases.",
+      "qtype": "mcq",
+      "options": [
+        "386 m²",
+        "192 m²",
+        "768 m²",
+        "384 m²"
+      ],
+      "answer": 3
+    },
+    "geo-m2-m3-q17": {
+      "id": "geo-m2-m3-q17",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A semicircular window has radius 21 cm. Find its full perimeter, including the straight diameter, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The perimeter of a semicircle includes half the circumference and the diameter.\nStep-by-Step Solution: Perimeter=semicircle arc + diameter=πr+2r=22/7×21+42=108 cm.\nShortcut: Use πr for the curved half and add 2r.\nExam Trap: Using 2πr counts the full circle.",
+      "qtype": "mcq",
+      "options": [
+        "216 cm",
+        "54 cm",
+        "108 cm",
+        "110 cm"
+      ],
+      "answer": 2
+    },
+    "geo-m2-m3-q18": {
+      "id": "geo-m2-m3-q18",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A similar tiled design is enlarged so every length is multiplied by 4/3. The original area is 81 cm². Find the new area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Area changes by the square of the linear scale factor.\nStep-by-Step Solution: The side scale factor is 4/3; area scales by its square, so new area=81×(4/3)²=144.\nShortcut: Square the scale factor before applying it to area.\nExam Trap: Using the length factor once underestimates the area.",
+      "qtype": "mcq",
+      "options": [
+        "146 cm²",
+        "144 cm²",
+        "72 cm²",
+        "288 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-m2-m3-q19": {
+      "id": "geo-m2-m3-q19",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A display uses a square board of side 21 cm and a separate circular panel of radius 7 cm, with no overlap. Find the total area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For non-overlapping joined shapes, add their areas.\nStep-by-Step Solution: Composite area=square + circle=21²+22/7×7²=595 cm².\nShortcut: The shared boundary has zero area and does not change the sum.\nExam Trap: Do not subtract the circle when the panels do not overlap.",
+      "qtype": "mcq",
+      "options": [
+        "595 cm²",
+        "597 cm²",
+        "1190 cm²",
+        "297 cm²"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m3-q20": {
+      "id": "geo-m2-m3-q20",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A rhombus-shaped tile has diagonals 18 cm and 24 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of a rhombus is half the product of its diagonals.\nStep-by-Step Solution: Rhombus area=½×18×24=216 cm².\nShortcut: Use both diagonals, not the side length.\nExam Trap: The product without halving is twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "218 cm²",
+        "432 cm²",
+        "108 cm²",
+        "216 cm²"
+      ],
+      "answer": 3
+    },
+    "geo-m2-m3-q21": {
+      "id": "geo-m2-m3-q21",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A sector of a circular garden has radius 28 m and angle 45°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(45/360)×2×22/7×28=22 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
+      "qtype": "sa",
+      "answerText": "22"
+    },
+    "geo-m2-m3-q22": {
+      "id": "geo-m2-m3-q22",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular lawn sector has radius 28 m and central angle 45°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(45/360)×22/7×28²=308 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
+      "qtype": "sa",
+      "answerText": "308"
+    },
+    "geo-m2-m3-q23": {
+      "id": "geo-m2-m3-q23",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular path lies between radii 21 m and 28 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(28²−21²)=1078 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
+      "qtype": "sa",
+      "answerText": "1078"
+    },
+    "geo-m2-m3-q24": {
+      "id": "geo-m2-m3-q24",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 90 m by 60 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(90+2×3)×(60+2×3); path area=96×66−90×60=936 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
+      "qtype": "sa",
+      "answerText": "936"
+    },
+    "geo-m2-m3-q25": {
+      "id": "geo-m2-m3-q25",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular plot has base 36 m and perpendicular height 14 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×36×14=252 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
+      "qtype": "sa",
+      "answerText": "252"
+    },
+    "geo-m2-m4-q01": {
+      "id": "geo-m2-m4-q01",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A sector of a circular garden has radius 28 m and angle 45°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(45/360)×2×22/7×28=22 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
+      "qtype": "mcq",
+      "options": [
+        "44 m",
+        "24 m",
+        "11 m",
+        "22 m"
+      ],
+      "answer": 3
+    },
+    "geo-m2-m4-q02": {
+      "id": "geo-m2-m4-q02",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular lawn sector has radius 7 m and central angle 180°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(180/360)×22/7×7²=77 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
+      "qtype": "mcq",
+      "options": [
+        "38 m²",
+        "154 m²",
+        "79 m²",
+        "77 m²"
+      ],
+      "answer": 3
+    },
+    "geo-m2-m4-q03": {
+      "id": "geo-m2-m4-q03",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular path lies between radii 21 m and 28 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(28²−21²)=1078 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
+      "qtype": "mcq",
+      "options": [
+        "1080 m²",
+        "539 m²",
+        "2156 m²",
+        "1078 m²"
+      ],
+      "answer": 3
+    },
+    "geo-m2-m4-q04": {
+      "id": "geo-m2-m4-q04",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A uniform path of width 2 m runs outside a rectangular garden measuring 80 m by 50 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(80+2×2)×(50+2×2); path area=84×54−80×50=536 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
+      "qtype": "mcq",
+      "options": [
+        "268 m²",
+        "1072 m²",
+        "536 m²",
+        "538 m²"
+      ],
+      "answer": 2
+    },
+    "geo-m2-m4-q05": {
+      "id": "geo-m2-m4-q05",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular plot has base 36 m and perpendicular height 14 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×36×14=252 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
+      "qtype": "mcq",
+      "options": [
+        "254 m²",
+        "252 m²",
+        "504 m²",
+        "126 m²"
+      ],
+      "answer": 1
+    },
+    "geo-m2-m4-q06": {
+      "id": "geo-m2-m4-q06",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A trapezoidal field has parallel sides 15 m and 33 m and perpendicular height 9 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A trapezoid’s area is the average of its parallel sides multiplied by height.\nStep-by-Step Solution: Area=½(15+33)×9=216 m².\nShortcut: Average the parallel sides before multiplying by the height.\nExam Trap: The other two sides are not the bases.",
+      "qtype": "mcq",
+      "options": [
+        "108 m²",
+        "432 m²",
+        "216 m²",
+        "218 m²"
+      ],
+      "answer": 2
+    },
+    "geo-m2-m4-q07": {
+      "id": "geo-m2-m4-q07",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A semicircular window has radius 28 cm. Find its full perimeter, including the straight diameter, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The perimeter of a semicircle includes half the circumference and the diameter.\nStep-by-Step Solution: Perimeter=semicircle arc + diameter=πr+2r=22/7×28+56=144 cm.\nShortcut: Use πr for the curved half and add 2r.\nExam Trap: Using 2πr counts the full circle.",
+      "qtype": "mcq",
+      "options": [
+        "288 cm",
+        "146 cm",
+        "72 cm",
+        "144 cm"
+      ],
+      "answer": 3
+    },
+    "geo-m2-m4-q08": {
+      "id": "geo-m2-m4-q08",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A similar tiled design is enlarged so every length is multiplied by 5/2. The original area is 100 cm². Find the new area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Area changes by the square of the linear scale factor.\nStep-by-Step Solution: The side scale factor is 5/2; area scales by its square, so new area=100×(5/2)²=625.\nShortcut: Square the scale factor before applying it to area.\nExam Trap: Using the length factor once underestimates the area.",
+      "qtype": "mcq",
+      "options": [
+        "625 cm²",
+        "312 cm²",
+        "1250 cm²",
+        "627 cm²"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m4-q09": {
+      "id": "geo-m2-m4-q09",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A display uses a square board of side 28 cm and a separate circular panel of radius 14 cm, with no overlap. Find the total area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For non-overlapping joined shapes, add their areas.\nStep-by-Step Solution: Composite area=square + circle=28²+22/7×14²=1400 cm².\nShortcut: The shared boundary has zero area and does not change the sum.\nExam Trap: Do not subtract the circle when the panels do not overlap.",
+      "qtype": "mcq",
+      "options": [
+        "1400 cm²",
+        "2800 cm²",
+        "1402 cm²",
+        "700 cm²"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m4-q10": {
+      "id": "geo-m2-m4-q10",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A rhombus-shaped tile has diagonals 20 cm and 24 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of a rhombus is half the product of its diagonals.\nStep-by-Step Solution: Rhombus area=½×20×24=240 cm².\nShortcut: Use both diagonals, not the side length.\nExam Trap: The product without halving is twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "120 cm²",
+        "480 cm²",
+        "240 cm²",
+        "242 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-m2-m4-q11": {
+      "id": "geo-m2-m4-q11",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A sector of a circular garden has radius 35 m and angle 72°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(72/360)×2×22/7×35=44 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
+      "qtype": "mcq",
+      "options": [
+        "44 m",
+        "46 m",
+        "22 m",
+        "88 m"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m4-q12": {
+      "id": "geo-m2-m4-q12",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular lawn sector has radius 28 m and central angle 45°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(45/360)×22/7×28²=308 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
+      "qtype": "mcq",
+      "options": [
+        "308 m²",
+        "154 m²",
+        "310 m²",
+        "616 m²"
+      ],
+      "answer": 0
+    },
+    "geo-m2-m4-q13": {
+      "id": "geo-m2-m4-q13",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular path lies between radii 28 m and 35 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(35²−28²)=1386 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
+      "qtype": "mcq",
+      "options": [
+        "1388 m²",
+        "1386 m²",
+        "2772 m²",
+        "693 m²"
+      ],
+      "answer": 1
+    },
+    "geo-m2-m4-q14": {
+      "id": "geo-m2-m4-q14",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 90 m by 60 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(90+2×3)×(60+2×3); path area=96×66−90×60=936 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
+      "qtype": "mcq",
+      "options": [
+        "468 m²",
+        "938 m²",
+        "1872 m²",
+        "936 m²"
+      ],
+      "answer": 3
+    },
+    "geo-m2-m4-q15": {
+      "id": "geo-m2-m4-q15",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular plot has base 42 m and perpendicular height 12 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×42×12=252 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
+      "qtype": "mcq",
+      "options": [
+        "254 m²",
+        "252 m²",
+        "126 m²",
+        "504 m²"
+      ],
+      "answer": 1
+    },
+    "geo-m2-m4-q16": {
+      "id": "geo-m2-m4-q16",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A trapezoidal field has parallel sides 28 m and 44 m and perpendicular height 8 m. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A trapezoid’s area is the average of its parallel sides multiplied by height.\nStep-by-Step Solution: Area=½(28+44)×8=288 m².\nShortcut: Average the parallel sides before multiplying by the height.\nExam Trap: The other two sides are not the bases.",
+      "qtype": "mcq",
+      "options": [
+        "144 m²",
+        "576 m²",
+        "288 m²",
+        "290 m²"
+      ],
+      "answer": 2
+    },
+    "geo-m2-m4-q17": {
+      "id": "geo-m2-m4-q17",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A semicircular window has radius 35 cm. Find its full perimeter, including the straight diameter, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The perimeter of a semicircle includes half the circumference and the diameter.\nStep-by-Step Solution: Perimeter=semicircle arc + diameter=πr+2r=22/7×35+70=180 cm.\nShortcut: Use πr for the curved half and add 2r.\nExam Trap: Using 2πr counts the full circle.",
+      "qtype": "mcq",
+      "options": [
+        "182 cm",
+        "90 cm",
+        "360 cm",
+        "180 cm"
+      ],
+      "answer": 3
+    },
+    "geo-m2-m4-q18": {
+      "id": "geo-m2-m4-q18",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A similar tiled design is enlarged so every length is multiplied by 5/4. The original area is 144 cm². Find the new area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Area changes by the square of the linear scale factor.\nStep-by-Step Solution: The side scale factor is 5/4; area scales by its square, so new area=144×(5/4)²=225.\nShortcut: Square the scale factor before applying it to area.\nExam Trap: Using the length factor once underestimates the area.",
+      "qtype": "mcq",
+      "options": [
+        "450 cm²",
+        "227 cm²",
+        "225 cm²",
+        "112 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-m2-m4-q19": {
+      "id": "geo-m2-m4-q19",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A display uses a square board of side 35 cm and a separate circular panel of radius 7 cm, with no overlap. Find the total area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For non-overlapping joined shapes, add their areas.\nStep-by-Step Solution: Composite area=square + circle=35²+22/7×7²=1379 cm².\nShortcut: The shared boundary has zero area and does not change the sum.\nExam Trap: Do not subtract the circle when the panels do not overlap.",
+      "qtype": "mcq",
+      "options": [
+        "1381 cm²",
+        "689 cm²",
+        "1379 cm²",
+        "2758 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-m2-m4-q20": {
+      "id": "geo-m2-m4-q20",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A rhombus-shaped tile has diagonals 14 cm and 48 cm. Find its area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of a rhombus is half the product of its diagonals.\nStep-by-Step Solution: Rhombus area=½×14×48=336 cm².\nShortcut: Use both diagonals, not the side length.\nExam Trap: The product without halving is twice the area.",
+      "qtype": "mcq",
+      "options": [
+        "168 cm²",
+        "672 cm²",
+        "336 cm²",
+        "338 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-m2-m4-q21": {
+      "id": "geo-m2-m4-q21",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A sector of a circular garden has radius 14 m and angle 90°. Find the length of its curved boundary, using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Arc length is the angle fraction of the full circumference.\nStep-by-Step Solution: Arc length=(90/360)×2×22/7×14=22 cm.\nShortcut: Only the curved arc is requested, not the two radii.\nExam Trap: Do not square the radius for a length.",
+      "qtype": "sa",
+      "answerText": "22"
+    },
+    "geo-m2-m4-q22": {
+      "id": "geo-m2-m4-q22",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular lawn sector has radius 21 m and central angle 120°. Find its area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sector area is the angle fraction of πr².\nStep-by-Step Solution: Sector area=(120/360)×22/7×21²=462 m².\nShortcut: The angle fraction applies to the full circle, not to its radius.\nExam Trap: Do not confuse an arc length with a sector area.",
+      "qtype": "sa",
+      "answerText": "462"
+    },
+    "geo-m2-m4-q23": {
+      "id": "geo-m2-m4-q23",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A circular path lies between radii 7 m and 14 m. Find the area of the path using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A ring’s area is π times the difference of the squared radii.\nStep-by-Step Solution: Area=22/7×(14²−7²)=462 m².\nShortcut: Subtract the two circle areas, not their radii.\nExam Trap: The inner circle is removed from the outer circle.",
+      "qtype": "sa",
+      "answerText": "462"
+    },
+    "geo-m2-m4-q24": {
+      "id": "geo-m2-m4-q24",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A uniform path of width 3 m runs outside a rectangular garden measuring 60 m by 40 m. Find the path’s area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For an outside border, expand both dimensions by twice the path width, then subtract the original area.\nStep-by-Step Solution: Outer dimensions=(60+2×3)×(40+2×3); path area=66×46−60×40=636 m².\nShortcut: The border adds width on both sides of each dimension.\nExam Trap: Adding only p once misses two strips.",
+      "qtype": "sa",
+      "answerText": "636"
+    },
+    "geo-m2-m4-q25": {
+      "id": "geo-m2-m4-q25",
+      "section": "QA",
+      "topic": "Geometry — 2D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A triangular plot has base 24 m and perpendicular height 15 m. How many square metres does it cover? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The area of a triangle is half base times perpendicular height.\nStep-by-Step Solution: Triangle area=½×24×15=180 m².\nShortcut: Use the perpendicular height, not a side that is merely sloping.\nExam Trap: Forgetting the one-half doubles the area.",
+      "qtype": "sa",
+      "answerText": "180"
+    },
+    "geo-m3-m3-q01": {
+      "id": "geo-m3-m3-q01",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cubical storage box has edge 8 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=8³=512 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
+      "qtype": "mcq",
+      "options": [
+        "512 cm³",
+        "514 cm³",
+        "256 cm³",
+        "1024 cm³"
+      ],
+      "answer": 0
+    },
+    "geo-m3-m3-q02": {
+      "id": "geo-m3-m3-q02",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cuboid measures 6 cm by 8 cm by 24 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(6²+8²+24²)=√676=26 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
+      "qtype": "mcq",
+      "options": [
+        "13 cm",
+        "26 cm",
+        "52 cm",
+        "28 cm"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m3-q03": {
+      "id": "geo-m3-m3-q03",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cylindrical tank has radius 7 cm and height 9 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×7²×9=1386 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
+      "qtype": "mcq",
+      "options": [
+        "693 cm³",
+        "2772 cm³",
+        "1388 cm³",
+        "1386 cm³"
+      ],
+      "answer": 3
+    },
+    "geo-m3-m3-q04": {
+      "id": "geo-m3-m3-q04",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cone-shaped funnel has radius 7 cm and perpendicular height 12 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×7²×12=616 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
+      "qtype": "mcq",
+      "options": [
+        "618 cm³",
+        "308 cm³",
+        "616 cm³",
+        "1232 cm³"
+      ],
+      "answer": 2
+    },
+    "geo-m3-m3-q05": {
+      "id": "geo-m3-m3-q05",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the volume of a sphere of radius 3 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×3³=108 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
+      "qtype": "mcq",
+      "options": [
+        "54 cm³",
+        "108 cm³",
+        "110 cm³",
+        "216 cm³"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m3-q06": {
+      "id": "geo-m3-m3-q06",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cylindrical drum has radius 7 cm and height 10 cm. Find only its curved surface area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The curved surface area of a cylinder is 2πrh.\nStep-by-Step Solution: Curved surface area=2πrh=2×22/7×7×10=440 cm².\nShortcut: The word “only” excludes both circular ends.\nExam Trap: Total surface area adds two bases.",
+      "qtype": "mcq",
+      "options": [
+        "880 cm²",
+        "442 cm²",
+        "440 cm²",
+        "220 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-m3-m3-q07": {
+      "id": "geo-m3-m3-q07",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cube has edge 7 cm. Find its total surface area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cube has six congruent square faces.\nStep-by-Step Solution: Cube total surface area=6a²=6×7²=294 cm².\nShortcut: Area of one face is a²; multiply by six.\nExam Trap: Do not cube the edge for surface area.",
+      "qtype": "mcq",
+      "options": [
+        "147 cm²",
+        "588 cm²",
+        "296 cm²",
+        "294 cm²"
+      ],
+      "answer": 3
+    },
+    "geo-m3-m3-q08": {
+      "id": "geo-m3-m3-q08",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right circular cone has radius 5 cm and vertical height 12 cm. Find its slant height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The radius, vertical height and slant height form a right triangle.\nStep-by-Step Solution: Slant height²=r²+h²=5²+12²=169; l=13 cm.\nShortcut: Use the perpendicular radius and height as the legs.\nExam Trap: The slant height is not the vertical height.",
+      "qtype": "mcq",
+      "options": [
+        "26 cm",
+        "6 cm",
+        "13 cm",
+        "15 cm"
+      ],
+      "answer": 2
+    },
+    "geo-m3-m3-q09": {
+      "id": "geo-m3-m3-q09",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A hemispherical bowl has radius 3 cm. Find the volume of the bowl’s interior, taking π=3. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A hemisphere has half the volume of a sphere with the same radius.\nStep-by-Step Solution: Hemisphere volume=½×(4/3)πr³=2r³=2×3³=54 cm³, with π=3.\nShortcut: The solid is half a sphere, not a quarter.\nExam Trap: Do not include a flat circular base in volume.",
+      "qtype": "mcq",
+      "options": [
+        "54 cm³",
+        "56 cm³",
+        "108 cm³",
+        "27 cm³"
+      ],
+      "answer": 0
+    },
+    "geo-m3-m3-q10": {
+      "id": "geo-m3-m3-q10",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two similar solids have corresponding lengths in the ratio 1:2. By what factor is the larger volume greater? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Volumes of similar solids are in the cube of their linear scale factor.\nStep-by-Step Solution: For similar solids, volume ratio is k³; scale=2, so the larger volume is 2³=8 times the smaller.\nShortcut: Cube the length ratio for volume.\nExam Trap: Squaring the ratio gives an area factor, not a volume factor.",
+      "qtype": "mcq",
+      "options": [
+        "8 times",
+        "10 times",
+        "4 times",
+        "16 times"
+      ],
+      "answer": 0
+    },
+    "geo-m3-m3-q11": {
+      "id": "geo-m3-m3-q11",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cubical storage box has edge 9 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=9³=729 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
+      "qtype": "mcq",
+      "options": [
+        "364 cm³",
+        "1458 cm³",
+        "729 cm³",
+        "731 cm³"
+      ],
+      "answer": 2
+    },
+    "geo-m3-m3-q12": {
+      "id": "geo-m3-m3-q12",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cuboid measures 9 cm by 12 cm by 20 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(9²+12²+20²)=√625=25 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
+      "qtype": "mcq",
+      "options": [
+        "27 cm",
+        "12 cm",
+        "50 cm",
+        "25 cm"
+      ],
+      "answer": 3
+    },
+    "geo-m3-m3-q13": {
+      "id": "geo-m3-m3-q13",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cylindrical tank has radius 14 cm and height 6 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×14²×6=3696 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
+      "qtype": "mcq",
+      "options": [
+        "7392 cm³",
+        "1848 cm³",
+        "3698 cm³",
+        "3696 cm³"
+      ],
+      "answer": 3
+    },
+    "geo-m3-m3-q14": {
+      "id": "geo-m3-m3-q14",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cone-shaped funnel has radius 14 cm and perpendicular height 9 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×14²×9=1848 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
+      "qtype": "mcq",
+      "options": [
+        "3696 cm³",
+        "1848 cm³",
+        "1850 cm³",
+        "924 cm³"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m3-q15": {
+      "id": "geo-m3-m3-q15",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the volume of a sphere of radius 6 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×6³=864 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
+      "qtype": "mcq",
+      "options": [
+        "864 cm³",
+        "432 cm³",
+        "866 cm³",
+        "1728 cm³"
+      ],
+      "answer": 0
+    },
+    "geo-m3-m3-q16": {
+      "id": "geo-m3-m3-q16",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cylindrical drum has radius 14 cm and height 8 cm. Find only its curved surface area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The curved surface area of a cylinder is 2πrh.\nStep-by-Step Solution: Curved surface area=2πrh=2×22/7×14×8=704 cm².\nShortcut: The word “only” excludes both circular ends.\nExam Trap: Total surface area adds two bases.",
+      "qtype": "mcq",
+      "options": [
+        "1408 cm²",
+        "704 cm²",
+        "352 cm²",
+        "706 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m3-q17": {
+      "id": "geo-m3-m3-q17",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cube has edge 9 cm. Find its total surface area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cube has six congruent square faces.\nStep-by-Step Solution: Cube total surface area=6a²=6×9²=486 cm².\nShortcut: Area of one face is a²; multiply by six.\nExam Trap: Do not cube the edge for surface area.",
+      "qtype": "mcq",
+      "options": [
+        "972 cm²",
+        "486 cm²",
+        "243 cm²",
+        "488 cm²"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m3-q18": {
+      "id": "geo-m3-m3-q18",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right circular cone has radius 8 cm and vertical height 15 cm. Find its slant height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The radius, vertical height and slant height form a right triangle.\nStep-by-Step Solution: Slant height²=r²+h²=8²+15²=289; l=17 cm.\nShortcut: Use the perpendicular radius and height as the legs.\nExam Trap: The slant height is not the vertical height.",
+      "qtype": "mcq",
+      "options": [
+        "17 cm",
+        "8 cm",
+        "34 cm",
+        "19 cm"
+      ],
+      "answer": 0
+    },
+    "geo-m3-m3-q19": {
+      "id": "geo-m3-m3-q19",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A hemispherical bowl has radius 6 cm. Find the volume of the bowl’s interior, taking π=3. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A hemisphere has half the volume of a sphere with the same radius.\nStep-by-Step Solution: Hemisphere volume=½×(4/3)πr³=2r³=2×6³=432 cm³, with π=3.\nShortcut: The solid is half a sphere, not a quarter.\nExam Trap: Do not include a flat circular base in volume.",
+      "qtype": "mcq",
+      "options": [
+        "434 cm³",
+        "432 cm³",
+        "864 cm³",
+        "216 cm³"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m3-q20": {
+      "id": "geo-m3-m3-q20",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two similar solids have corresponding lengths in the ratio 1:3. By what factor is the larger volume greater? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Volumes of similar solids are in the cube of their linear scale factor.\nStep-by-Step Solution: For similar solids, volume ratio is k³; scale=3, so the larger volume is 3³=27 times the smaller.\nShortcut: Cube the length ratio for volume.\nExam Trap: Squaring the ratio gives an area factor, not a volume factor.",
+      "qtype": "mcq",
+      "options": [
+        "29 times",
+        "27 times",
+        "54 times",
+        "13 times"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m3-q21": {
+      "id": "geo-m3-m3-q21",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cubical storage box has edge 10 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=10³=1000 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
+      "qtype": "sa",
+      "answerText": "1000"
+    },
+    "geo-m3-m3-q22": {
+      "id": "geo-m3-m3-q22",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cuboid measures 3 cm by 4 cm by 12 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(3²+4²+12²)=√169=13 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
+      "qtype": "sa",
+      "answerText": "13"
+    },
+    "geo-m3-m3-q23": {
+      "id": "geo-m3-m3-q23",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cylindrical tank has radius 21 cm and height 4 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×21²×4=5544 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
+      "qtype": "sa",
+      "answerText": "5544"
+    },
+    "geo-m3-m3-q24": {
+      "id": "geo-m3-m3-q24",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cone-shaped funnel has radius 7 cm and perpendicular height 18 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×7²×18=924 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
+      "qtype": "sa",
+      "answerText": "924"
+    },
+    "geo-m3-m3-q25": {
+      "id": "geo-m3-m3-q25",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the volume of a sphere of radius 9 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×9³=2916 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
+      "qtype": "sa",
+      "answerText": "2916"
+    },
+    "geo-m3-m4-q01": {
+      "id": "geo-m3-m4-q01",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cubical storage box has edge 10 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=10³=1000 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
+      "qtype": "mcq",
+      "options": [
+        "500 cm³",
+        "1002 cm³",
+        "2000 cm³",
+        "1000 cm³"
+      ],
+      "answer": 3
+    },
+    "geo-m3-m4-q02": {
+      "id": "geo-m3-m4-q02",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cuboid measures 12 cm by 16 cm by 21 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(12²+16²+21²)=√841=29 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
+      "qtype": "mcq",
+      "options": [
+        "29 cm",
+        "31 cm",
+        "58 cm",
+        "14 cm"
+      ],
+      "answer": 0
+    },
+    "geo-m3-m4-q03": {
+      "id": "geo-m3-m4-q03",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cylindrical tank has radius 21 cm and height 4 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×21²×4=5544 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
+      "qtype": "mcq",
+      "options": [
+        "11088 cm³",
+        "2772 cm³",
+        "5546 cm³",
+        "5544 cm³"
+      ],
+      "answer": 3
+    },
+    "geo-m3-m4-q04": {
+      "id": "geo-m3-m4-q04",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cone-shaped funnel has radius 21 cm and perpendicular height 6 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×21²×6=2772 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
+      "qtype": "mcq",
+      "options": [
+        "5544 cm³",
+        "1386 cm³",
+        "2774 cm³",
+        "2772 cm³"
+      ],
+      "answer": 3
+    },
+    "geo-m3-m4-q05": {
+      "id": "geo-m3-m4-q05",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the volume of a sphere of radius 9 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×9³=2916 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
+      "qtype": "mcq",
+      "options": [
+        "1458 cm³",
+        "2918 cm³",
+        "5832 cm³",
+        "2916 cm³"
+      ],
+      "answer": 3
+    },
+    "geo-m3-m4-q06": {
+      "id": "geo-m3-m4-q06",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cylindrical drum has radius 21 cm and height 6 cm. Find only its curved surface area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The curved surface area of a cylinder is 2πrh.\nStep-by-Step Solution: Curved surface area=2πrh=2×22/7×21×6=792 cm².\nShortcut: The word “only” excludes both circular ends.\nExam Trap: Total surface area adds two bases.",
+      "qtype": "mcq",
+      "options": [
+        "396 cm²",
+        "794 cm²",
+        "792 cm²",
+        "1584 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-m3-m4-q07": {
+      "id": "geo-m3-m4-q07",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cube has edge 11 cm. Find its total surface area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cube has six congruent square faces.\nStep-by-Step Solution: Cube total surface area=6a²=6×11²=726 cm².\nShortcut: Area of one face is a²; multiply by six.\nExam Trap: Do not cube the edge for surface area.",
+      "qtype": "mcq",
+      "options": [
+        "728 cm²",
+        "1452 cm²",
+        "363 cm²",
+        "726 cm²"
+      ],
+      "answer": 3
+    },
+    "geo-m3-m4-q08": {
+      "id": "geo-m3-m4-q08",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right circular cone has radius 7 cm and vertical height 24 cm. Find its slant height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The radius, vertical height and slant height form a right triangle.\nStep-by-Step Solution: Slant height²=r²+h²=7²+24²=625; l=25 cm.\nShortcut: Use the perpendicular radius and height as the legs.\nExam Trap: The slant height is not the vertical height.",
+      "qtype": "mcq",
+      "options": [
+        "50 cm",
+        "12 cm",
+        "25 cm",
+        "27 cm"
+      ],
+      "answer": 2
+    },
+    "geo-m3-m4-q09": {
+      "id": "geo-m3-m4-q09",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A hemispherical bowl has radius 9 cm. Find the volume of the bowl’s interior, taking π=3. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A hemisphere has half the volume of a sphere with the same radius.\nStep-by-Step Solution: Hemisphere volume=½×(4/3)πr³=2r³=2×9³=1458 cm³, with π=3.\nShortcut: The solid is half a sphere, not a quarter.\nExam Trap: Do not include a flat circular base in volume.",
+      "qtype": "mcq",
+      "options": [
+        "2916 cm³",
+        "1460 cm³",
+        "1458 cm³",
+        "729 cm³"
+      ],
+      "answer": 2
+    },
+    "geo-m3-m4-q10": {
+      "id": "geo-m3-m4-q10",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two similar solids have corresponding lengths in the ratio 1:4. By what factor is the larger volume greater? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Volumes of similar solids are in the cube of their linear scale factor.\nStep-by-Step Solution: For similar solids, volume ratio is k³; scale=4, so the larger volume is 4³=64 times the smaller.\nShortcut: Cube the length ratio for volume.\nExam Trap: Squaring the ratio gives an area factor, not a volume factor.",
+      "qtype": "mcq",
+      "options": [
+        "32 times",
+        "66 times",
+        "64 times",
+        "128 times"
+      ],
+      "answer": 2
+    },
+    "geo-m3-m4-q11": {
+      "id": "geo-m3-m4-q11",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cubical storage box has edge 12 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=12³=1728 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
+      "qtype": "mcq",
+      "options": [
+        "1728 cm³",
+        "1730 cm³",
+        "3456 cm³",
+        "864 cm³"
+      ],
+      "answer": 0
+    },
+    "geo-m3-m4-q12": {
+      "id": "geo-m3-m4-q12",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cuboid measures 3 cm by 4 cm by 12 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(3²+4²+12²)=√169=13 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
+      "qtype": "mcq",
+      "options": [
+        "6 cm",
+        "13 cm",
+        "15 cm",
+        "26 cm"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m4-q13": {
+      "id": "geo-m3-m4-q13",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cylindrical tank has radius 7 cm and height 15 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×7²×15=2310 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
+      "qtype": "mcq",
+      "options": [
+        "2312 cm³",
+        "2310 cm³",
+        "1155 cm³",
+        "4620 cm³"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m4-q14": {
+      "id": "geo-m3-m4-q14",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cone-shaped funnel has radius 7 cm and perpendicular height 18 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×7²×18=924 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
+      "qtype": "mcq",
+      "options": [
+        "462 cm³",
+        "924 cm³",
+        "1848 cm³",
+        "926 cm³"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m4-q15": {
+      "id": "geo-m3-m4-q15",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the volume of a sphere of radius 12 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×12³=6912 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
+      "qtype": "mcq",
+      "options": [
+        "3456 cm³",
+        "6914 cm³",
+        "13824 cm³",
+        "6912 cm³"
+      ],
+      "answer": 3
+    },
+    "geo-m3-m4-q16": {
+      "id": "geo-m3-m4-q16",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cylindrical drum has radius 28 cm and height 5 cm. Find only its curved surface area using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The curved surface area of a cylinder is 2πrh.\nStep-by-Step Solution: Curved surface area=2πrh=2×22/7×28×5=880 cm².\nShortcut: The word “only” excludes both circular ends.\nExam Trap: Total surface area adds two bases.",
+      "qtype": "mcq",
+      "options": [
+        "882 cm²",
+        "1760 cm²",
+        "880 cm²",
+        "440 cm²"
+      ],
+      "answer": 2
+    },
+    "geo-m3-m4-q17": {
+      "id": "geo-m3-m4-q17",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cube has edge 13 cm. Find its total surface area. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cube has six congruent square faces.\nStep-by-Step Solution: Cube total surface area=6a²=6×13²=1014 cm².\nShortcut: Area of one face is a²; multiply by six.\nExam Trap: Do not cube the edge for surface area.",
+      "qtype": "mcq",
+      "options": [
+        "2028 cm²",
+        "1016 cm²",
+        "507 cm²",
+        "1014 cm²"
+      ],
+      "answer": 3
+    },
+    "geo-m3-m4-q18": {
+      "id": "geo-m3-m4-q18",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right circular cone has radius 9 cm and vertical height 12 cm. Find its slant height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The radius, vertical height and slant height form a right triangle.\nStep-by-Step Solution: Slant height²=r²+h²=9²+12²=225; l=15 cm.\nShortcut: Use the perpendicular radius and height as the legs.\nExam Trap: The slant height is not the vertical height.",
+      "qtype": "mcq",
+      "options": [
+        "30 cm",
+        "15 cm",
+        "7 cm",
+        "17 cm"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m4-q19": {
+      "id": "geo-m3-m4-q19",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A hemispherical bowl has radius 12 cm. Find the volume of the bowl’s interior, taking π=3. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A hemisphere has half the volume of a sphere with the same radius.\nStep-by-Step Solution: Hemisphere volume=½×(4/3)πr³=2r³=2×12³=3456 cm³, with π=3.\nShortcut: The solid is half a sphere, not a quarter.\nExam Trap: Do not include a flat circular base in volume.",
+      "qtype": "mcq",
+      "options": [
+        "1728 cm³",
+        "3456 cm³",
+        "6912 cm³",
+        "3458 cm³"
+      ],
+      "answer": 1
+    },
+    "geo-m3-m4-q20": {
+      "id": "geo-m3-m4-q20",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Two similar solids have corresponding lengths in the ratio 1:5. By what factor is the larger volume greater? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Volumes of similar solids are in the cube of their linear scale factor.\nStep-by-Step Solution: For similar solids, volume ratio is k³; scale=5, so the larger volume is 5³=125 times the smaller.\nShortcut: Cube the length ratio for volume.\nExam Trap: Squaring the ratio gives an area factor, not a volume factor.",
+      "qtype": "mcq",
+      "options": [
+        "127 times",
+        "62 times",
+        "125 times",
+        "250 times"
+      ],
+      "answer": 2
+    },
+    "geo-m3-m4-q21": {
+      "id": "geo-m3-m4-q21",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cubical storage box has edge 8 cm. Find its volume. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cube’s volume is the cube of its edge length.\nStep-by-Step Solution: Cube volume=a³=8³=512 cm³.\nShortcut: Volume uses three dimensions.\nExam Trap: Do not confuse a³ with 6a², which is surface area.",
+      "qtype": "sa",
+      "answerText": "512"
+    },
+    "geo-m3-m4-q22": {
+      "id": "geo-m3-m4-q22",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cuboid measures 9 cm by 12 cm by 20 cm. Find its space diagonal. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Apply Pythagoras in three dimensions: d²=l²+b²+h².\nStep-by-Step Solution: Space diagonal=√(9²+12²+20²)=√625=25 cm.\nShortcut: Square all three perpendicular dimensions.\nExam Trap: The space diagonal is longer than every face diagonal.",
+      "qtype": "sa",
+      "answerText": "25"
+    },
+    "geo-m3-m4-q23": {
+      "id": "geo-m3-m4-q23",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cylindrical tank has radius 7 cm and height 9 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cylinder’s volume is the area of its circular base times height.\nStep-by-Step Solution: Cylinder volume=πr²h=22/7×7²×9=1386 cm³.\nShortcut: Square the radius before multiplying by height.\nExam Trap: The circumference formula uses 2πr, not πr².",
+      "qtype": "sa",
+      "answerText": "1386"
+    },
+    "geo-m3-m4-q24": {
+      "id": "geo-m3-m4-q24",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A cone-shaped funnel has radius 14 cm and perpendicular height 9 cm. Find its volume using π=22/7. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: A cone has one-third the volume of a cylinder with the same base and height.\nStep-by-Step Solution: Cone volume=⅓πr²h=⅓×22/7×14²×9=1848 cm³.\nShortcut: Use the perpendicular height, not the slant height.\nExam Trap: Forgetting the factor one-third triples the volume.",
+      "qtype": "sa",
+      "answerText": "1848"
+    },
+    "geo-m3-m4-q25": {
+      "id": "geo-m3-m4-q25",
+      "section": "QA",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Find the volume of a sphere of radius 3 cm, taking π=3. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sphere volume is 4πr³/3.\nStep-by-Step Solution: With π=3, sphere volume=4/3πr³=4r³=4×3³=108 cm³.\nShortcut: Substitute the given π value explicitly.\nExam Trap: Do not use the surface-area formula 4πr².",
+      "qtype": "sa",
+      "answerText": "108"
+    },
+    "geo-trig-m3-q01": {
+      "id": "geo-trig-m3-q01",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangle has perpendicular legs 3 and 4. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(3²+4²)=√25=5.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
+      "qtype": "mcq",
+      "options": [
+        "7 units",
+        "2 units",
+        "10 units",
+        "5 units"
+      ],
+      "answer": 3
+    },
+    "geo-trig-m3-q02": {
+      "id": "geo-trig-m3-q02",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From a point 20 m from a tower’s base, the angle of elevation has tangent 3/4. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=3/4; height=20×3/4=15 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
+      "qtype": "mcq",
+      "options": [
+        "30 m",
+        "15 m",
+        "7 m",
+        "17 m"
+      ],
+      "answer": 1
+    },
+    "geo-trig-m3-q03": {
+      "id": "geo-trig-m3-q03",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A 12-m mast casts a 9-m shadow. For the same sun angle, what height would cast a 18-m shadow? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 12/9; doubling the shadow at the same sun angle doubles height: 2×12=16 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
+      "qtype": "mcq",
+      "options": [
+        "18 m",
+        "32 m",
+        "16 m",
+        "8 m"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m3-q04": {
+      "id": "geo-trig-m3-q04",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the hypotenuse is 5 and the side opposite θ is 3. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(5²−3²)=√16=4.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
+      "qtype": "mcq",
+      "options": [
+        "2 units",
+        "8 units",
+        "4 units",
+        "6 units"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m3-q05": {
+      "id": "geo-trig-m3-q05",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An acute angle in a right triangle is 28°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 28° is 62°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
+      "qtype": "mcq",
+      "options": [
+        "64°",
+        "124°",
+        "62°",
+        "31°"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m3-q06": {
+      "id": "geo-trig-m3-q06",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "For an acute angle θ, sinθ=3/5. If the opposite side is 12 cm, find the hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sine is the ratio of the opposite side to the hypotenuse.\nStep-by-Step Solution: sinθ=3/5=opposite/hypotenuse; hypotenuse=12×5/3=20 cm.\nShortcut: Rearrange sinθ=opposite/hypotenuse for the hypotenuse.\nExam Trap: Multiplying the opposite side by the sine value moves in the wrong direction.",
+      "qtype": "mcq",
+      "options": [
+        "20 cm",
+        "22 cm",
+        "10 cm",
+        "40 cm"
+      ],
+      "answer": 0
+    },
+    "geo-trig-m3-q07": {
+      "id": "geo-trig-m3-q07",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A 13-m ladder rests against a vertical wall with its foot 5 m from the wall. Find the height reached by the top. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The wall and ground are perpendicular, making the ladder the hypotenuse.\nStep-by-Step Solution: The ladder is the hypotenuse; height=√(13²−5²)=√144=12 m.\nShortcut: Use ladder² = height² + distance².\nExam Trap: Subtracting lengths before squaring is invalid.",
+      "qtype": "mcq",
+      "options": [
+        "14 m",
+        "6 m",
+        "12 m",
+        "24 m"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m3-q08": {
+      "id": "geo-trig-m3-q08",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A survey point is 12 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: tan 45°=1, so opposite and adjacent legs are equal.\nStep-by-Step Solution: tanθ=opposite/adjacent=12/12=1, so θ=45° and the height equals the horizontal distance 12 m.\nShortcut: Use the standard value tan45°=1.\nExam Trap: The line of sight is the hypotenuse, not the tower height.",
+      "qtype": "mcq",
+      "options": [
+        "12 m",
+        "24 m",
+        "6 m",
+        "14 m"
+      ],
+      "answer": 0
+    },
+    "geo-trig-m3-q09": {
+      "id": "geo-trig-m3-q09",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 20 m. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: At 45° the horizontal distance equals height; when tangent is 1/2, distance is twice height.\nStep-by-Step Solution: At the nearer point, tanθ=1; at the farther point it is 1/2. Let height=h. Distances are h and 2h, whose difference is h=20 m.\nShortcut: Write each observation’s horizontal distance in terms of the same height.\nExam Trap: Do not treat the two tangent ratios as heights.",
+      "qtype": "mcq",
+      "options": [
+        "10 m",
+        "40 m",
+        "20 m",
+        "22 m"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m3-q10": {
+      "id": "geo-trig-m3-q10",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle the legs relative to θ are 3 and 4. Find the hypotenuse used to normalize sinθ and cosθ. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The identity sin²θ+cos²θ=1 follows by dividing Pythagoras by the hypotenuse squared.\nStep-by-Step Solution: By Pythagoras the hypotenuse is √(3²+4²)=5; hence sin²θ+cos²θ=(3²+4²)/5²=1.\nShortcut: Find the hypotenuse before forming the ratios.\nExam Trap: Adding the legs does not give the hypotenuse.",
+      "qtype": "mcq",
+      "options": [
+        "10 units",
+        "7 units",
+        "2 units",
+        "5 units"
+      ],
+      "answer": 3
+    },
+    "geo-trig-m3-q11": {
+      "id": "geo-trig-m3-q11",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangle has perpendicular legs 5 and 12. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(5²+12²)=√169=13.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
+      "qtype": "mcq",
+      "options": [
+        "13 units",
+        "26 units",
+        "15 units",
+        "6 units"
+      ],
+      "answer": 0
+    },
+    "geo-trig-m3-q12": {
+      "id": "geo-trig-m3-q12",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From a point 24 m from a tower’s base, the angle of elevation has tangent 5/12. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=5/12; height=24×5/12=10 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
+      "qtype": "mcq",
+      "options": [
+        "5 m",
+        "12 m",
+        "10 m",
+        "20 m"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m3-q13": {
+      "id": "geo-trig-m3-q13",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A 20-m mast casts a 15-m shadow. For the same sun angle, what height would cast a 30-m shadow? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 20/15; doubling the shadow at the same sun angle doubles height: 2×20=26 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
+      "qtype": "mcq",
+      "options": [
+        "28 m",
+        "52 m",
+        "26 m",
+        "13 m"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m3-q14": {
+      "id": "geo-trig-m3-q14",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the hypotenuse is 13 and the side opposite θ is 5. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(13²−5²)=√144=12.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
+      "qtype": "mcq",
+      "options": [
+        "6 units",
+        "12 units",
+        "24 units",
+        "14 units"
+      ],
+      "answer": 1
+    },
+    "geo-trig-m3-q15": {
+      "id": "geo-trig-m3-q15",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An acute angle in a right triangle is 37°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 37° is 53°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
+      "qtype": "mcq",
+      "options": [
+        "106°",
+        "26°",
+        "55°",
+        "53°"
+      ],
+      "answer": 3
+    },
+    "geo-trig-m3-q16": {
+      "id": "geo-trig-m3-q16",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "For an acute angle θ, sinθ=5/13. If the opposite side is 10 cm, find the hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sine is the ratio of the opposite side to the hypotenuse.\nStep-by-Step Solution: sinθ=5/13=opposite/hypotenuse; hypotenuse=10×13/5=26 cm.\nShortcut: Rearrange sinθ=opposite/hypotenuse for the hypotenuse.\nExam Trap: Multiplying the opposite side by the sine value moves in the wrong direction.",
+      "qtype": "mcq",
+      "options": [
+        "52 cm",
+        "28 cm",
+        "13 cm",
+        "26 cm"
+      ],
+      "answer": 3
+    },
+    "geo-trig-m3-q17": {
+      "id": "geo-trig-m3-q17",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A 17-m ladder rests against a vertical wall with its foot 8 m from the wall. Find the height reached by the top. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The wall and ground are perpendicular, making the ladder the hypotenuse.\nStep-by-Step Solution: The ladder is the hypotenuse; height=√(17²−8²)=√225=15 m.\nShortcut: Use ladder² = height² + distance².\nExam Trap: Subtracting lengths before squaring is invalid.",
+      "qtype": "mcq",
+      "options": [
+        "15 m",
+        "7 m",
+        "17 m",
+        "30 m"
+      ],
+      "answer": 0
+    },
+    "geo-trig-m3-q18": {
+      "id": "geo-trig-m3-q18",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A survey point is 18 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: tan 45°=1, so opposite and adjacent legs are equal.\nStep-by-Step Solution: tanθ=opposite/adjacent=18/18=1, so θ=45° and the height equals the horizontal distance 18 m.\nShortcut: Use the standard value tan45°=1.\nExam Trap: The line of sight is the hypotenuse, not the tower height.",
+      "qtype": "mcq",
+      "options": [
+        "9 m",
+        "20 m",
+        "18 m",
+        "36 m"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m3-q19": {
+      "id": "geo-trig-m3-q19",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 30 m. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: At 45° the horizontal distance equals height; when tangent is 1/2, distance is twice height.\nStep-by-Step Solution: At the nearer point, tanθ=1; at the farther point it is 1/2. Let height=h. Distances are h and 2h, whose difference is h=30 m.\nShortcut: Write each observation’s horizontal distance in terms of the same height.\nExam Trap: Do not treat the two tangent ratios as heights.",
+      "qtype": "mcq",
+      "options": [
+        "30 m",
+        "32 m",
+        "15 m",
+        "60 m"
+      ],
+      "answer": 0
+    },
+    "geo-trig-m3-q20": {
+      "id": "geo-trig-m3-q20",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle the legs relative to θ are 5 and 12. Find the hypotenuse used to normalize sinθ and cosθ. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The identity sin²θ+cos²θ=1 follows by dividing Pythagoras by the hypotenuse squared.\nStep-by-Step Solution: By Pythagoras the hypotenuse is √(5²+12²)=13; hence sin²θ+cos²θ=(5²+12²)/13²=1.\nShortcut: Find the hypotenuse before forming the ratios.\nExam Trap: Adding the legs does not give the hypotenuse.",
+      "qtype": "mcq",
+      "options": [
+        "15 units",
+        "26 units",
+        "13 units",
+        "6 units"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m3-q21": {
+      "id": "geo-trig-m3-q21",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangle has perpendicular legs 8 and 15. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(8²+15²)=√289=17.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
+      "qtype": "sa",
+      "answerText": "17"
+    },
+    "geo-trig-m3-q22": {
+      "id": "geo-trig-m3-q22",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From a point 30 m from a tower’s base, the angle of elevation has tangent 8/15. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=8/15; height=30×8/15=16 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
+      "qtype": "sa",
+      "answerText": "16"
+    },
+    "geo-trig-m3-q23": {
+      "id": "geo-trig-m3-q23",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A 28-m mast casts a 21-m shadow. For the same sun angle, what height would cast a 42-m shadow? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 28/21; doubling the shadow at the same sun angle doubles height: 2×28=37 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
+      "qtype": "sa",
+      "answerText": "37"
+    },
+    "geo-trig-m3-q24": {
+      "id": "geo-trig-m3-q24",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the hypotenuse is 25 and the side opposite θ is 7. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(25²−7²)=√576=24.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
+      "qtype": "sa",
+      "answerText": "24"
+    },
+    "geo-trig-m3-q25": {
+      "id": "geo-trig-m3-q25",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An acute angle in a right triangle is 52°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 52° is 38°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
+      "qtype": "sa",
+      "answerText": "38"
+    },
+    "geo-trig-m4-q01": {
+      "id": "geo-trig-m4-q01",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangle has perpendicular legs 8 and 15. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(8²+15²)=√289=17.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
+      "qtype": "mcq",
+      "options": [
+        "19 units",
+        "34 units",
+        "17 units",
+        "8 units"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m4-q02": {
+      "id": "geo-trig-m4-q02",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From a point 48 m from a tower’s base, the angle of elevation has tangent 7/24. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=7/24; height=48×7/24=14 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
+      "qtype": "mcq",
+      "options": [
+        "7 m",
+        "14 m",
+        "28 m",
+        "16 m"
+      ],
+      "answer": 1
+    },
+    "geo-trig-m4-q03": {
+      "id": "geo-trig-m4-q03",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A 28-m mast casts a 21-m shadow. For the same sun angle, what height would cast a 42-m shadow? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 28/21; doubling the shadow at the same sun angle doubles height: 2×28=37 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
+      "qtype": "mcq",
+      "options": [
+        "74 m",
+        "39 m",
+        "18 m",
+        "37 m"
+      ],
+      "answer": 3
+    },
+    "geo-trig-m4-q04": {
+      "id": "geo-trig-m4-q04",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the hypotenuse is 17 and the side opposite θ is 8. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(17²−8²)=√225=15.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
+      "qtype": "mcq",
+      "options": [
+        "15 units",
+        "17 units",
+        "7 units",
+        "30 units"
+      ],
+      "answer": 0
+    },
+    "geo-trig-m4-q05": {
+      "id": "geo-trig-m4-q05",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An acute angle in a right triangle is 52°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 52° is 38°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
+      "qtype": "mcq",
+      "options": [
+        "40°",
+        "38°",
+        "76°",
+        "19°"
+      ],
+      "answer": 1
+    },
+    "geo-trig-m4-q06": {
+      "id": "geo-trig-m4-q06",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "For an acute angle θ, sinθ=8/17. If the opposite side is 16 cm, find the hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sine is the ratio of the opposite side to the hypotenuse.\nStep-by-Step Solution: sinθ=8/17=opposite/hypotenuse; hypotenuse=16×17/8=34 cm.\nShortcut: Rearrange sinθ=opposite/hypotenuse for the hypotenuse.\nExam Trap: Multiplying the opposite side by the sine value moves in the wrong direction.",
+      "qtype": "mcq",
+      "options": [
+        "68 cm",
+        "36 cm",
+        "34 cm",
+        "17 cm"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m4-q07": {
+      "id": "geo-trig-m4-q07",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A 25-m ladder rests against a vertical wall with its foot 7 m from the wall. Find the height reached by the top. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The wall and ground are perpendicular, making the ladder the hypotenuse.\nStep-by-Step Solution: The ladder is the hypotenuse; height=√(25²−7²)=√576=24 m.\nShortcut: Use ladder² = height² + distance².\nExam Trap: Subtracting lengths before squaring is invalid.",
+      "qtype": "mcq",
+      "options": [
+        "24 m",
+        "12 m",
+        "48 m",
+        "26 m"
+      ],
+      "answer": 0
+    },
+    "geo-trig-m4-q08": {
+      "id": "geo-trig-m4-q08",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A survey point is 24 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: tan 45°=1, so opposite and adjacent legs are equal.\nStep-by-Step Solution: tanθ=opposite/adjacent=24/24=1, so θ=45° and the height equals the horizontal distance 24 m.\nShortcut: Use the standard value tan45°=1.\nExam Trap: The line of sight is the hypotenuse, not the tower height.",
+      "qtype": "mcq",
+      "options": [
+        "24 m",
+        "12 m",
+        "26 m",
+        "48 m"
+      ],
+      "answer": 0
+    },
+    "geo-trig-m4-q09": {
+      "id": "geo-trig-m4-q09",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 40 m. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: At 45° the horizontal distance equals height; when tangent is 1/2, distance is twice height.\nStep-by-Step Solution: At the nearer point, tanθ=1; at the farther point it is 1/2. Let height=h. Distances are h and 2h, whose difference is h=40 m.\nShortcut: Write each observation’s horizontal distance in terms of the same height.\nExam Trap: Do not treat the two tangent ratios as heights.",
+      "qtype": "mcq",
+      "options": [
+        "80 m",
+        "40 m",
+        "20 m",
+        "42 m"
+      ],
+      "answer": 1
+    },
+    "geo-trig-m4-q10": {
+      "id": "geo-trig-m4-q10",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle the legs relative to θ are 8 and 15. Find the hypotenuse used to normalize sinθ and cosθ. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The identity sin²θ+cos²θ=1 follows by dividing Pythagoras by the hypotenuse squared.\nStep-by-Step Solution: By Pythagoras the hypotenuse is √(8²+15²)=17; hence sin²θ+cos²θ=(8²+15²)/17²=1.\nShortcut: Find the hypotenuse before forming the ratios.\nExam Trap: Adding the legs does not give the hypotenuse.",
+      "qtype": "mcq",
+      "options": [
+        "34 units",
+        "19 units",
+        "8 units",
+        "17 units"
+      ],
+      "answer": 3
+    },
+    "geo-trig-m4-q11": {
+      "id": "geo-trig-m4-q11",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangle has perpendicular legs 7 and 24. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(7²+24²)=√625=25.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
+      "qtype": "mcq",
+      "options": [
+        "25 units",
+        "12 units",
+        "27 units",
+        "50 units"
+      ],
+      "answer": 0
+    },
+    "geo-trig-m4-q12": {
+      "id": "geo-trig-m4-q12",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From a point 30 m from a tower’s base, the angle of elevation has tangent 8/15. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=8/15; height=30×8/15=16 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
+      "qtype": "mcq",
+      "options": [
+        "32 m",
+        "16 m",
+        "18 m",
+        "8 m"
+      ],
+      "answer": 1
+    },
+    "geo-trig-m4-q13": {
+      "id": "geo-trig-m4-q13",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A 36-m mast casts a 27-m shadow. For the same sun angle, what height would cast a 54-m shadow? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 36/27; doubling the shadow at the same sun angle doubles height: 2×36=48 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
+      "qtype": "mcq",
+      "options": [
+        "50 m",
+        "48 m",
+        "96 m",
+        "24 m"
+      ],
+      "answer": 1
+    },
+    "geo-trig-m4-q14": {
+      "id": "geo-trig-m4-q14",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the hypotenuse is 25 and the side opposite θ is 7. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(25²−7²)=√576=24.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
+      "qtype": "mcq",
+      "options": [
+        "26 units",
+        "24 units",
+        "48 units",
+        "12 units"
+      ],
+      "answer": 1
+    },
+    "geo-trig-m4-q15": {
+      "id": "geo-trig-m4-q15",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An acute angle in a right triangle is 61°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 61° is 29°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
+      "qtype": "mcq",
+      "options": [
+        "14°",
+        "31°",
+        "58°",
+        "29°"
+      ],
+      "answer": 3
+    },
+    "geo-trig-m4-q16": {
+      "id": "geo-trig-m4-q16",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "For an acute angle θ, sinθ=7/25. If the opposite side is 14 cm, find the hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sine is the ratio of the opposite side to the hypotenuse.\nStep-by-Step Solution: sinθ=7/25=opposite/hypotenuse; hypotenuse=14×25/7=50 cm.\nShortcut: Rearrange sinθ=opposite/hypotenuse for the hypotenuse.\nExam Trap: Multiplying the opposite side by the sine value moves in the wrong direction.",
+      "qtype": "mcq",
+      "options": [
+        "50 cm",
+        "52 cm",
+        "25 cm",
+        "100 cm"
+      ],
+      "answer": 0
+    },
+    "geo-trig-m4-q17": {
+      "id": "geo-trig-m4-q17",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A 10-m ladder rests against a vertical wall with its foot 6 m from the wall. Find the height reached by the top. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The wall and ground are perpendicular, making the ladder the hypotenuse.\nStep-by-Step Solution: The ladder is the hypotenuse; height=√(10²−6²)=√64=8 m.\nShortcut: Use ladder² = height² + distance².\nExam Trap: Subtracting lengths before squaring is invalid.",
+      "qtype": "mcq",
+      "options": [
+        "16 m",
+        "4 m",
+        "10 m",
+        "8 m"
+      ],
+      "answer": 3
+    },
+    "geo-trig-m4-q18": {
+      "id": "geo-trig-m4-q18",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A survey point is 30 m from a vertical tower. The angle of elevation is 45°. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: tan 45°=1, so opposite and adjacent legs are equal.\nStep-by-Step Solution: tanθ=opposite/adjacent=30/30=1, so θ=45° and the height equals the horizontal distance 30 m.\nShortcut: Use the standard value tan45°=1.\nExam Trap: The line of sight is the hypotenuse, not the tower height.",
+      "qtype": "mcq",
+      "options": [
+        "32 m",
+        "60 m",
+        "30 m",
+        "15 m"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m4-q19": {
+      "id": "geo-trig-m4-q19",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "On level ground, the angle of elevation of a tower is 45° at point A and has tangent 1/2 at point B, farther away on the same line. The distance AB is 50 m. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: At 45° the horizontal distance equals height; when tangent is 1/2, distance is twice height.\nStep-by-Step Solution: At the nearer point, tanθ=1; at the farther point it is 1/2. Let height=h. Distances are h and 2h, whose difference is h=50 m.\nShortcut: Write each observation’s horizontal distance in terms of the same height.\nExam Trap: Do not treat the two tangent ratios as heights.",
+      "qtype": "mcq",
+      "options": [
+        "52 m",
+        "100 m",
+        "50 m",
+        "25 m"
+      ],
+      "answer": 2
+    },
+    "geo-trig-m4-q20": {
+      "id": "geo-trig-m4-q20",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle the legs relative to θ are 7 and 24. Find the hypotenuse used to normalize sinθ and cosθ. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The identity sin²θ+cos²θ=1 follows by dividing Pythagoras by the hypotenuse squared.\nStep-by-Step Solution: By Pythagoras the hypotenuse is √(7²+24²)=25; hence sin²θ+cos²θ=(7²+24²)/25²=1.\nShortcut: Find the hypotenuse before forming the ratios.\nExam Trap: Adding the legs does not give the hypotenuse.",
+      "qtype": "mcq",
+      "options": [
+        "50 units",
+        "27 units",
+        "12 units",
+        "25 units"
+      ],
+      "answer": 3
+    },
+    "geo-trig-m4-q21": {
+      "id": "geo-trig-m4-q21",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A right triangle has perpendicular legs 3 and 4. Find its hypotenuse. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The hypotenuse is opposite the right angle and is found with Pythagoras.\nStep-by-Step Solution: By Pythagoras, c=√(3²+4²)=√25=5.\nShortcut: Identify the angle’s opposite side before using a trig ratio.\nExam Trap: The hypotenuse is not the opposite leg.",
+      "qtype": "sa",
+      "answerText": "5"
+    },
+    "geo-trig-m4-q22": {
+      "id": "geo-trig-m4-q22",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "From a point 24 m from a tower’s base, the angle of elevation has tangent 5/12. Find the tower’s height. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Tangent is opposite over adjacent in the right triangle.\nStep-by-Step Solution: tanθ=height/distance=5/12; height=24×5/12=10 m.\nShortcut: The horizontal ground distance is the adjacent side.\nExam Trap: Do not use the slant line of sight as the adjacent side.",
+      "qtype": "sa",
+      "answerText": "10"
+    },
+    "geo-trig-m4-q23": {
+      "id": "geo-trig-m4-q23",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A 12-m mast casts a 9-m shadow. For the same sun angle, what height would cast a 18-m shadow? Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: For a fixed sun angle, height and shadow length scale in the same ratio.\nStep-by-Step Solution: The height-to-shadow ratio is 12/9; doubling the shadow at the same sun angle doubles height: 2×12=16 m.\nShortcut: Use the constant height-to-shadow ratio.\nExam Trap: A longer shadow at the same sun angle requires a proportionally taller object.",
+      "qtype": "sa",
+      "answerText": "16"
+    },
+    "geo-trig-m4-q24": {
+      "id": "geo-trig-m4-q24",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "In a right triangle, the hypotenuse is 13 and the side opposite θ is 5. Find the side adjacent to θ. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: Sine and the Pythagorean theorem identify the remaining leg.\nStep-by-Step Solution: The adjacent leg=√(13²−5²)=√144=12.\nShortcut: The hypotenuse is the longest side; subtract the opposite leg squared.\nExam Trap: Do not subtract lengths before squaring.",
+      "qtype": "sa",
+      "answerText": "12"
+    },
+    "geo-trig-m4-q25": {
+      "id": "geo-trig-m4-q25",
+      "section": "QA",
+      "topic": "Geometry — Trigonometry & Heights",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "An acute angle in a right triangle is 28°. Find the other acute angle. Use only the given data; all lengths and angle measures are exact.",
+      "explanation": "Key Concept: The acute angles of a right triangle are complementary.\nStep-by-Step Solution: The two acute angles in a right triangle sum to 90°; the complement of 28° is 62°.\nShortcut: Subtract from 90°, not 180°.\nExam Trap: The right angle already uses 90° of the triangle’s total.",
+      "qtype": "sa",
+      "answerText": "62"
+    },
+    "cat-mock01-varc-01": {
+      "id": "cat-mock01-varc-01",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The passage is primarily concerned with the claim that",
+      "explanation": "The author accepts that footfall is useful for some aims but argues that it is not a universal proxy and can distort activity when made a target.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "an indicator is useful only when interpreted in relation to the purpose it is meant to serve.",
+        "measures should be abandoned whenever they influence behaviour.",
+        "library events are less valuable than quiet study.",
+        "repeat use is the only reliable measure of public value."
+      ],
+      "answer": 0,
+      "passage": "A city library may report that a redesign succeeded because daily visits rose. The number is useful, but it does not settle what the redesign was for. A quiet room that lets a student work for three hours can produce one entry in the count; a noisy event can produce hundreds. If the aim is access, counting visits may be informative. If the aim is sustained study, the same count is a poor proxy.\n\nThe problem is not that measurement is futile. It is that a measure can become a target. Once a branch is judged by footfall, staff have reason to schedule activities that bring people through the door, even if those activities crowd out the quieter use that some residents need. The resulting figures are not fabricated; they are partly produced by the incentives attached to them.\n\nA better evaluation would combine several kinds of evidence: visits, repeat use, access by neighbourhood, and whether users can find a place suited to their purpose. No single indicator can represent every public value. The practical task is to keep the indicator answerable to the purpose, rather than allowing the indicator to replace it.\n\nThat also means asking whose activity the count can see. A student who uses a branch for reliable internet access may remain for hours without borrowing a book; someone who finds every seat occupied may leave without appearing in the total at all. A single entry can therefore flatten distinct experiences of access into the same event, while some failures of access generate no entry. Managers cannot solve this by discovering a universally correct number, because quiet study, public events and digital access are not interchangeable outcomes. They can, however, state which purpose an indicator informs and what it leaves out. A group of measures is useful not because it removes judgement, but because it makes the choices behind judgement easier to inspect."
+    },
+    "cat-mock01-varc-02": {
+      "id": "cat-mock01-varc-02",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Why might a long study visit count as only one entry in the library’s daily figures?",
+      "explanation": "The entry system records a visit, not its duration; a prolonged study session therefore contributes only one to the footfall total.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "The library records only the first visit by each resident in a month.",
+        "A long visit is excluded from the count once the user enters a quiet room.",
+        "The measure counts entries rather than the duration or purpose of each visit.",
+        "The author assumes that study visits do not require library access."
+      ],
+      "answer": 2,
+      "passage": "A city library may report that a redesign succeeded because daily visits rose. The number is useful, but it does not settle what the redesign was for. A quiet room that lets a student work for three hours can produce one entry in the count; a noisy event can produce hundreds. If the aim is access, counting visits may be informative. If the aim is sustained study, the same count is a poor proxy.\n\nThe problem is not that measurement is futile. It is that a measure can become a target. Once a branch is judged by footfall, staff have reason to schedule activities that bring people through the door, even if those activities crowd out the quieter use that some residents need. The resulting figures are not fabricated; they are partly produced by the incentives attached to them.\n\nA better evaluation would combine several kinds of evidence: visits, repeat use, access by neighbourhood, and whether users can find a place suited to their purpose. No single indicator can represent every public value. The practical task is to keep the indicator answerable to the purpose, rather than allowing the indicator to replace it.\n\nThat also means asking whose activity the count can see. A student who uses a branch for reliable internet access may remain for hours without borrowing a book; someone who finds every seat occupied may leave without appearing in the total at all. A single entry can therefore flatten distinct experiences of access into the same event, while some failures of access generate no entry. Managers cannot solve this by discovering a universally correct number, because quiet study, public events and digital access are not interchangeable outcomes. They can, however, state which purpose an indicator informs and what it leaves out. A group of measures is useful not because it removes judgement, but because it makes the choices behind judgement easier to inspect."
+    },
+    "cat-mock01-varc-03": {
+      "id": "cat-mock01-varc-03",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The passage suggests that figures produced under an incentive are",
+      "explanation": "The figures can be factually correct while reflecting activity shaped by the incentive; the author distinguishes this from fabrication.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "accurate records that may nevertheless reflect the behaviour encouraged by the target.",
+        "necessarily falsified by the staff who report them.",
+        "useless unless every visitor is interviewed.",
+        "proof that the stated public aim has been achieved."
+      ],
+      "answer": 0,
+      "passage": "A city library may report that a redesign succeeded because daily visits rose. The number is useful, but it does not settle what the redesign was for. A quiet room that lets a student work for three hours can produce one entry in the count; a noisy event can produce hundreds. If the aim is access, counting visits may be informative. If the aim is sustained study, the same count is a poor proxy.\n\nThe problem is not that measurement is futile. It is that a measure can become a target. Once a branch is judged by footfall, staff have reason to schedule activities that bring people through the door, even if those activities crowd out the quieter use that some residents need. The resulting figures are not fabricated; they are partly produced by the incentives attached to them.\n\nA better evaluation would combine several kinds of evidence: visits, repeat use, access by neighbourhood, and whether users can find a place suited to their purpose. No single indicator can represent every public value. The practical task is to keep the indicator answerable to the purpose, rather than allowing the indicator to replace it.\n\nThat also means asking whose activity the count can see. A student who uses a branch for reliable internet access may remain for hours without borrowing a book; someone who finds every seat occupied may leave without appearing in the total at all. A single entry can therefore flatten distinct experiences of access into the same event, while some failures of access generate no entry. Managers cannot solve this by discovering a universally correct number, because quiet study, public events and digital access are not interchangeable outcomes. They can, however, state which purpose an indicator informs and what it leaves out. A group of measures is useful not because it removes judgement, but because it makes the choices behind judgement easier to inspect."
+    },
+    "cat-mock01-varc-04": {
+      "id": "cat-mock01-varc-04",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which evaluation plan best follows the author’s recommendation?",
+      "explanation": "A mix of evidence tied to several stated purposes is recommended; a single target would repeat the problem identified in the passage.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "Rank branches solely by the number of event attendees.",
+        "Replace all numerical measures with staff impressions.",
+        "Use several indicators and explain which public purpose each one is intended to illuminate.",
+        "Reward the branch with the highest number of entries, regardless of its services."
+      ],
+      "answer": 2,
+      "passage": "A city library may report that a redesign succeeded because daily visits rose. The number is useful, but it does not settle what the redesign was for. A quiet room that lets a student work for three hours can produce one entry in the count; a noisy event can produce hundreds. If the aim is access, counting visits may be informative. If the aim is sustained study, the same count is a poor proxy.\n\nThe problem is not that measurement is futile. It is that a measure can become a target. Once a branch is judged by footfall, staff have reason to schedule activities that bring people through the door, even if those activities crowd out the quieter use that some residents need. The resulting figures are not fabricated; they are partly produced by the incentives attached to them.\n\nA better evaluation would combine several kinds of evidence: visits, repeat use, access by neighbourhood, and whether users can find a place suited to their purpose. No single indicator can represent every public value. The practical task is to keep the indicator answerable to the purpose, rather than allowing the indicator to replace it.\n\nThat also means asking whose activity the count can see. A student who uses a branch for reliable internet access may remain for hours without borrowing a book; someone who finds every seat occupied may leave without appearing in the total at all. A single entry can therefore flatten distinct experiences of access into the same event, while some failures of access generate no entry. Managers cannot solve this by discovering a universally correct number, because quiet study, public events and digital access are not interchangeable outcomes. They can, however, state which purpose an indicator informs and what it leaves out. A group of measures is useful not because it removes judgement, but because it makes the choices behind judgement easier to inspect."
+    },
+    "cat-mock01-varc-05": {
+      "id": "cat-mock01-varc-05",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The author’s position on restoration is best described as",
+      "explanation": "The passage rejects both invisible imitation and conspicuous display as universal answers, preferring legible, documented and preferably reversible intervention.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "every new repair should be indistinguishable from the original.",
+        "all modern materials should remain visibly separate from old structures.",
+        "interventions should balance visual coherence with evidence that lets later observers identify and assess them.",
+        "restoration should stop whenever records are incomplete."
+      ],
+      "answer": 2,
+      "passage": "When an old building is repaired, the visible result can suggest that the past has been made whole. Yet restoration is not a return to an untouched original. Materials have aged, records are incomplete, and later repairs may themselves have become part of the building’s history. A restorer must decide which moment to make legible, and that decision is interpretive even when it is guided by evidence.\n\nOne response is to make every new intervention look old. This can produce visual harmony, but it also makes it difficult for a future conservator to tell which material is original and which was added last year. Another response is to make every repair conspicuously modern. That protects the record of intervention, though it can make the building read as a collection of repairs rather than as a place with a continuous life.\n\nThe more defensible approach is often neither invisibility nor spectacle. A repair can respect the building’s visual coherence while remaining identifiable on close inspection and documented for later workers. Reversibility matters too: where possible, a future conservator should be able to remove the new work without damaging what it covers. The goal is not to eliminate judgement, but to leave enough evidence for others to examine it.\n\nThis is why a record of materials and methods belongs beside the finished surface. A repair may be sound in the present and still create a problem if it traps moisture, hides a crack or prevents access to an older joint. Such consequences may not be visible on opening day; they become apparent only after seasons of use. A conservator who records the reason for choosing one treatment over another gives a later worker something more useful than a photograph of the result: a basis for deciding whether the treatment still makes sense. The record does not guarantee that the choice was right. It allows the choice to remain revisable without making every new repair an act of guesswork."
+    },
+    "cat-mock01-varc-06": {
+      "id": "cat-mock01-varc-06",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "What is the chief risk of making every intervention look old?",
+      "explanation": "Visual imitation can obscure which material is original and which was newly introduced, weakening the historical record.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "It can conceal the distinction between historic fabric and recent repair.",
+        "It prevents the building from being used by visitors.",
+        "It makes future repairs necessarily irreversible.",
+        "It requires restorers to ignore all documentary evidence."
+      ],
+      "answer": 0,
+      "passage": "When an old building is repaired, the visible result can suggest that the past has been made whole. Yet restoration is not a return to an untouched original. Materials have aged, records are incomplete, and later repairs may themselves have become part of the building’s history. A restorer must decide which moment to make legible, and that decision is interpretive even when it is guided by evidence.\n\nOne response is to make every new intervention look old. This can produce visual harmony, but it also makes it difficult for a future conservator to tell which material is original and which was added last year. Another response is to make every repair conspicuously modern. That protects the record of intervention, though it can make the building read as a collection of repairs rather than as a place with a continuous life.\n\nThe more defensible approach is often neither invisibility nor spectacle. A repair can respect the building’s visual coherence while remaining identifiable on close inspection and documented for later workers. Reversibility matters too: where possible, a future conservator should be able to remove the new work without damaging what it covers. The goal is not to eliminate judgement, but to leave enough evidence for others to examine it.\n\nThis is why a record of materials and methods belongs beside the finished surface. A repair may be sound in the present and still create a problem if it traps moisture, hides a crack or prevents access to an older joint. Such consequences may not be visible on opening day; they become apparent only after seasons of use. A conservator who records the reason for choosing one treatment over another gives a later worker something more useful than a photograph of the result: a basis for deciding whether the treatment still makes sense. The record does not guarantee that the choice was right. It allows the choice to remain revisable without making every new repair an act of guesswork."
+    },
+    "cat-mock01-varc-07": {
+      "id": "cat-mock01-varc-07",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Why does the author mention reversibility?",
+      "explanation": "Reversibility preserves future options and reduces the risk that a present intervention will damage the material it covers.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "To show that a future worker should be able to remove new work without harming older material.",
+        "To argue that every repair should be temporary.",
+        "To claim that original materials can always be recovered.",
+        "To distinguish visual harmony from structural safety."
+      ],
+      "answer": 0,
+      "passage": "When an old building is repaired, the visible result can suggest that the past has been made whole. Yet restoration is not a return to an untouched original. Materials have aged, records are incomplete, and later repairs may themselves have become part of the building’s history. A restorer must decide which moment to make legible, and that decision is interpretive even when it is guided by evidence.\n\nOne response is to make every new intervention look old. This can produce visual harmony, but it also makes it difficult for a future conservator to tell which material is original and which was added last year. Another response is to make every repair conspicuously modern. That protects the record of intervention, though it can make the building read as a collection of repairs rather than as a place with a continuous life.\n\nThe more defensible approach is often neither invisibility nor spectacle. A repair can respect the building’s visual coherence while remaining identifiable on close inspection and documented for later workers. Reversibility matters too: where possible, a future conservator should be able to remove the new work without damaging what it covers. The goal is not to eliminate judgement, but to leave enough evidence for others to examine it.\n\nThis is why a record of materials and methods belongs beside the finished surface. A repair may be sound in the present and still create a problem if it traps moisture, hides a crack or prevents access to an older joint. Such consequences may not be visible on opening day; they become apparent only after seasons of use. A conservator who records the reason for choosing one treatment over another gives a later worker something more useful than a photograph of the result: a basis for deciding whether the treatment still makes sense. The record does not guarantee that the choice was right. It allows the choice to remain revisable without making every new repair an act of guesswork."
+    },
+    "cat-mock01-varc-08": {
+      "id": "cat-mock01-varc-08",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which assumption underlies the final sentence?",
+      "explanation": "The author assumes that future conservators benefit when present interventions leave evidence and records that permit scrutiny.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "Later conservators will agree with every present decision.",
+        "A building has only one historically meaningful moment.",
+        "Preserving evidence of judgement is more realistic than pretending judgement can be avoided.",
+        "Documentation can replace the need for physical conservation."
+      ],
+      "answer": 2,
+      "passage": "When an old building is repaired, the visible result can suggest that the past has been made whole. Yet restoration is not a return to an untouched original. Materials have aged, records are incomplete, and later repairs may themselves have become part of the building’s history. A restorer must decide which moment to make legible, and that decision is interpretive even when it is guided by evidence.\n\nOne response is to make every new intervention look old. This can produce visual harmony, but it also makes it difficult for a future conservator to tell which material is original and which was added last year. Another response is to make every repair conspicuously modern. That protects the record of intervention, though it can make the building read as a collection of repairs rather than as a place with a continuous life.\n\nThe more defensible approach is often neither invisibility nor spectacle. A repair can respect the building’s visual coherence while remaining identifiable on close inspection and documented for later workers. Reversibility matters too: where possible, a future conservator should be able to remove the new work without damaging what it covers. The goal is not to eliminate judgement, but to leave enough evidence for others to examine it.\n\nThis is why a record of materials and methods belongs beside the finished surface. A repair may be sound in the present and still create a problem if it traps moisture, hides a crack or prevents access to an older joint. Such consequences may not be visible on opening day; they become apparent only after seasons of use. A conservator who records the reason for choosing one treatment over another gives a later worker something more useful than a photograph of the result: a basis for deciding whether the treatment still makes sense. The record does not guarantee that the choice was right. It allows the choice to remain revisable without making every new repair an act of guesswork."
+    },
+    "cat-mock01-varc-09": {
+      "id": "cat-mock01-varc-09",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The central point of the passage is that a model-based map",
+      "explanation": "The author values interpolation but argues for making uncertainty visible and using discrepancies to improve measurement.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "should display estimates and their limits so users can interpret and test it.",
+        "is unreliable because it includes estimates between sensors.",
+        "becomes accurate once every block is assigned a colour.",
+        "should replace residents’ reports with sensor readings."
+      ],
+      "answer": 0,
+      "passage": "A map of city temperatures can look authoritative because it covers every block in a smooth gradient. But the measurements beneath it may come from a handful of sensors, each placed at a particular height and near a particular surface. The blank spaces between sensors are filled by an interpolation rule. The map therefore combines observations with a model of how temperature is expected to vary between them.\n\nThis does not make the map deceptive. Interpolation is often necessary: a city cannot place a sensor on every rooftop, pavement and courtyard. The trouble begins when the smoothness of the display is mistaken for equal certainty everywhere. A shaded lane and a sunlit plaza may be close on the map but differ in ways the sensor network cannot resolve.\n\nThe map is most useful when it shows both the estimated pattern and the limits of the estimate. Those limits can guide the next measurement. If residents report repeated heat in a location the map renders cool, the discrepancy is not merely an annoyance to be smoothed away; it may identify where the network should be changed. A model earns trust not by hiding its gaps but by making them available for testing.\n\nThis distinction matters when maps guide public spending. If a department uses the coloured surface to choose where to plant trees, a location rendered cool may receive less attention even though it has no sensor nearby. The display then influences decisions in precisely the places where its evidence is thinnest. Showing sensor locations, uncertainty ranges or areas of extrapolation would not make the map less useful; it would tell a reader when to treat a pattern as a hypothesis rather than a direct observation. The next measurement can be placed where it is most likely to change a decision. In that sense, uncertainty is not merely a warning printed beside the result. It is information about what the city should learn next."
+    },
+    "cat-mock01-varc-10": {
+      "id": "cat-mock01-varc-10",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The smooth gradient can mislead viewers because they may infer that",
+      "explanation": "Visual continuity can be mistaken for uniform evidentiary support even though sensor coverage is uneven.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "the city has measured every surface directly.",
+        "the interpolation rule was selected by residents.",
+        "all locations are equally certain despite uneven measurements.",
+        "temperature cannot vary within a block."
+      ],
+      "answer": 2,
+      "passage": "A map of city temperatures can look authoritative because it covers every block in a smooth gradient. But the measurements beneath it may come from a handful of sensors, each placed at a particular height and near a particular surface. The blank spaces between sensors are filled by an interpolation rule. The map therefore combines observations with a model of how temperature is expected to vary between them.\n\nThis does not make the map deceptive. Interpolation is often necessary: a city cannot place a sensor on every rooftop, pavement and courtyard. The trouble begins when the smoothness of the display is mistaken for equal certainty everywhere. A shaded lane and a sunlit plaza may be close on the map but differ in ways the sensor network cannot resolve.\n\nThe map is most useful when it shows both the estimated pattern and the limits of the estimate. Those limits can guide the next measurement. If residents report repeated heat in a location the map renders cool, the discrepancy is not merely an annoyance to be smoothed away; it may identify where the network should be changed. A model earns trust not by hiding its gaps but by making them available for testing.\n\nThis distinction matters when maps guide public spending. If a department uses the coloured surface to choose where to plant trees, a location rendered cool may receive less attention even though it has no sensor nearby. The display then influences decisions in precisely the places where its evidence is thinnest. Showing sensor locations, uncertainty ranges or areas of extrapolation would not make the map less useful; it would tell a reader when to treat a pattern as a hypothesis rather than a direct observation. The next measurement can be placed where it is most likely to change a decision. In that sense, uncertainty is not merely a warning printed beside the result. It is information about what the city should learn next."
+    },
+    "cat-mock01-varc-11": {
+      "id": "cat-mock01-varc-11",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A resident report that conflicts with the map should, according to the author,",
+      "explanation": "A discrepancy can reveal where the sensor network or model should be tested and adjusted.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "be discarded because local perception is subjective.",
+        "force the whole map to be rejected immediately.",
+        "be averaged into the nearest sensor reading without review.",
+        "be used as a reason to investigate a gap in the measurement network."
+      ],
+      "answer": 3,
+      "passage": "A map of city temperatures can look authoritative because it covers every block in a smooth gradient. But the measurements beneath it may come from a handful of sensors, each placed at a particular height and near a particular surface. The blank spaces between sensors are filled by an interpolation rule. The map therefore combines observations with a model of how temperature is expected to vary between them.\n\nThis does not make the map deceptive. Interpolation is often necessary: a city cannot place a sensor on every rooftop, pavement and courtyard. The trouble begins when the smoothness of the display is mistaken for equal certainty everywhere. A shaded lane and a sunlit plaza may be close on the map but differ in ways the sensor network cannot resolve.\n\nThe map is most useful when it shows both the estimated pattern and the limits of the estimate. Those limits can guide the next measurement. If residents report repeated heat in a location the map renders cool, the discrepancy is not merely an annoyance to be smoothed away; it may identify where the network should be changed. A model earns trust not by hiding its gaps but by making them available for testing.\n\nThis distinction matters when maps guide public spending. If a department uses the coloured surface to choose where to plant trees, a location rendered cool may receive less attention even though it has no sensor nearby. The display then influences decisions in precisely the places where its evidence is thinnest. Showing sensor locations, uncertainty ranges or areas of extrapolation would not make the map less useful; it would tell a reader when to treat a pattern as a hypothesis rather than a direct observation. The next measurement can be placed where it is most likely to change a decision. In that sense, uncertainty is not merely a warning printed beside the result. It is information about what the city should learn next."
+    },
+    "cat-mock01-varc-12": {
+      "id": "cat-mock01-varc-12",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which is most consistent with the author’s view of trust in models?",
+      "explanation": "Trust grows when limits are disclosed and exposed to testing, not when gaps are concealed.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "A model is trustworthy when it never shows uncertainty.",
+        "Only direct observation can produce any useful knowledge.",
+        "The most detailed display is necessarily the most accurate.",
+        "A model can be useful while remaining open to revision."
+      ],
+      "answer": 3,
+      "passage": "A map of city temperatures can look authoritative because it covers every block in a smooth gradient. But the measurements beneath it may come from a handful of sensors, each placed at a particular height and near a particular surface. The blank spaces between sensors are filled by an interpolation rule. The map therefore combines observations with a model of how temperature is expected to vary between them.\n\nThis does not make the map deceptive. Interpolation is often necessary: a city cannot place a sensor on every rooftop, pavement and courtyard. The trouble begins when the smoothness of the display is mistaken for equal certainty everywhere. A shaded lane and a sunlit plaza may be close on the map but differ in ways the sensor network cannot resolve.\n\nThe map is most useful when it shows both the estimated pattern and the limits of the estimate. Those limits can guide the next measurement. If residents report repeated heat in a location the map renders cool, the discrepancy is not merely an annoyance to be smoothed away; it may identify where the network should be changed. A model earns trust not by hiding its gaps but by making them available for testing.\n\nThis distinction matters when maps guide public spending. If a department uses the coloured surface to choose where to plant trees, a location rendered cool may receive less attention even though it has no sensor nearby. The display then influences decisions in precisely the places where its evidence is thinnest. Showing sensor locations, uncertainty ranges or areas of extrapolation would not make the map less useful; it would tell a reader when to treat a pattern as a hypothesis rather than a direct observation. The next measurement can be placed where it is most likely to change a decision. In that sense, uncertainty is not merely a warning printed beside the result. It is information about what the city should learn next."
+    },
+    "cat-mock01-varc-13": {
+      "id": "cat-mock01-varc-13",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The author argues that scientific consensus is valuable chiefly because",
+      "explanation": "Agreement matters when produced through open challenge, checking and testing, not simply through a head count.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "a majority is always more accurate than a minority.",
+        "it results from methods that expose claims to criticism and evidence.",
+        "it prevents later theories from changing.",
+        "it gives the public a single answer in every situation."
+      ],
+      "answer": 1,
+      "passage": "A scientific consensus is sometimes described as though it were a vote: a large majority of researchers believes a proposition, and the count settles the matter. But consensus is not valuable merely because many people agree. It matters when agreement arises from methods that allow claims to be challenged, evidence to be checked, and explanations to survive attempts at failure.\n\nThat process does not make scientific conclusions permanent. New instruments can expose a pattern that earlier measurements could not detect; a theory that worked within one range may fail outside it. Revisability is therefore not the opposite of reliability. A conclusion can be dependable for the questions it has been tested against while remaining provisional beyond them.\n\nThe public often asks science for a single answer, especially when decisions are urgent. Researchers can sometimes provide one. At other times, the most responsible answer is a range, with an account of what is known, what remains uncertain, and what observation would change the conclusion. This is not an evasion. It is a way of making the boundary between evidence and inference visible enough for others to reason with.\n\nThere is still a communication problem. A range can be quoted as though its midpoint were a hidden prediction, and a caveat can be dropped when a finding moves from a technical report to a headline. Researchers cannot control every later use, but they can say what the range depends on and identify which observations would narrow or shift it. Decision-makers, in turn, must distinguish uncertainty about the size of an effect from uncertainty about whether the effect exists at all. Treating both as the same kind of doubt can make a strong but imprecise finding sound as weak as no evidence. Clear limits do not settle a policy choice; they make the evidence relevant to that choice more honestly."
+    },
+    "cat-mock01-varc-14": {
+      "id": "cat-mock01-varc-14",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "In the passage, revisability is compatible with reliability because",
+      "explanation": "A conclusion may be dependable within the tested range while remaining provisional beyond that range.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "scientific conclusions are never used in decisions.",
+        "a conclusion may be reliable for tested questions without being universal or permanent.",
+        "new instruments usually confirm old theories exactly.",
+        "reliable claims do not need to be tested."
+      ],
+      "answer": 1,
+      "passage": "A scientific consensus is sometimes described as though it were a vote: a large majority of researchers believes a proposition, and the count settles the matter. But consensus is not valuable merely because many people agree. It matters when agreement arises from methods that allow claims to be challenged, evidence to be checked, and explanations to survive attempts at failure.\n\nThat process does not make scientific conclusions permanent. New instruments can expose a pattern that earlier measurements could not detect; a theory that worked within one range may fail outside it. Revisability is therefore not the opposite of reliability. A conclusion can be dependable for the questions it has been tested against while remaining provisional beyond them.\n\nThe public often asks science for a single answer, especially when decisions are urgent. Researchers can sometimes provide one. At other times, the most responsible answer is a range, with an account of what is known, what remains uncertain, and what observation would change the conclusion. This is not an evasion. It is a way of making the boundary between evidence and inference visible enough for others to reason with.\n\nThere is still a communication problem. A range can be quoted as though its midpoint were a hidden prediction, and a caveat can be dropped when a finding moves from a technical report to a headline. Researchers cannot control every later use, but they can say what the range depends on and identify which observations would narrow or shift it. Decision-makers, in turn, must distinguish uncertainty about the size of an effect from uncertainty about whether the effect exists at all. Treating both as the same kind of doubt can make a strong but imprecise finding sound as weak as no evidence. Clear limits do not settle a policy choice; they make the evidence relevant to that choice more honestly."
+    },
+    "cat-mock01-varc-15": {
+      "id": "cat-mock01-varc-15",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Why might a range be more responsible than one answer?",
+      "explanation": "A range can communicate what is established and where uncertainty remains, while identifying what evidence could change the conclusion.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "It avoids making any claim that could be challenged.",
+        "It distinguishes established knowledge from uncertainty and inference.",
+        "It ensures that no decision is made under pressure.",
+        "It transfers scientific responsibility to the public."
+      ],
+      "answer": 1,
+      "passage": "A scientific consensus is sometimes described as though it were a vote: a large majority of researchers believes a proposition, and the count settles the matter. But consensus is not valuable merely because many people agree. It matters when agreement arises from methods that allow claims to be challenged, evidence to be checked, and explanations to survive attempts at failure.\n\nThat process does not make scientific conclusions permanent. New instruments can expose a pattern that earlier measurements could not detect; a theory that worked within one range may fail outside it. Revisability is therefore not the opposite of reliability. A conclusion can be dependable for the questions it has been tested against while remaining provisional beyond them.\n\nThe public often asks science for a single answer, especially when decisions are urgent. Researchers can sometimes provide one. At other times, the most responsible answer is a range, with an account of what is known, what remains uncertain, and what observation would change the conclusion. This is not an evasion. It is a way of making the boundary between evidence and inference visible enough for others to reason with.\n\nThere is still a communication problem. A range can be quoted as though its midpoint were a hidden prediction, and a caveat can be dropped when a finding moves from a technical report to a headline. Researchers cannot control every later use, but they can say what the range depends on and identify which observations would narrow or shift it. Decision-makers, in turn, must distinguish uncertainty about the size of an effect from uncertainty about whether the effect exists at all. Treating both as the same kind of doubt can make a strong but imprecise finding sound as weak as no evidence. Clear limits do not settle a policy choice; they make the evidence relevant to that choice more honestly."
+    },
+    "cat-mock01-varc-16": {
+      "id": "cat-mock01-varc-16",
+      "section": "VARC",
+      "topic": "Reading Comprehension",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The passage treats an uncertainty statement as",
+      "explanation": "The author explicitly says that setting out uncertainty and possible revision is not evasion; it makes evidentiary boundaries usable.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "options": [
+        "an admission that research has failed.",
+        "a substitute for gathering further evidence.",
+        "a reason to disregard expert judgement.",
+        "a transparent account of the limits of current evidence."
+      ],
+      "answer": 3,
+      "passage": "A scientific consensus is sometimes described as though it were a vote: a large majority of researchers believes a proposition, and the count settles the matter. But consensus is not valuable merely because many people agree. It matters when agreement arises from methods that allow claims to be challenged, evidence to be checked, and explanations to survive attempts at failure.\n\nThat process does not make scientific conclusions permanent. New instruments can expose a pattern that earlier measurements could not detect; a theory that worked within one range may fail outside it. Revisability is therefore not the opposite of reliability. A conclusion can be dependable for the questions it has been tested against while remaining provisional beyond them.\n\nThe public often asks science for a single answer, especially when decisions are urgent. Researchers can sometimes provide one. At other times, the most responsible answer is a range, with an account of what is known, what remains uncertain, and what observation would change the conclusion. This is not an evasion. It is a way of making the boundary between evidence and inference visible enough for others to reason with.\n\nThere is still a communication problem. A range can be quoted as though its midpoint were a hidden prediction, and a caveat can be dropped when a finding moves from a technical report to a headline. Researchers cannot control every later use, but they can say what the range depends on and identify which observations would narrow or shift it. Decision-makers, in turn, must distinguish uncertainty about the size of an effect from uncertainty about whether the effect exists at all. Treating both as the same kind of doubt can make a strong but imprecise finding sound as weak as no evidence. Clear limits do not settle a policy choice; they make the evidence relevant to that choice more honestly."
+    },
+    "cat-mock01-varc-17": {
+      "id": "cat-mock01-varc-17",
+      "section": "VARC",
+      "topic": "Para Summary",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Choose the option that best summarises the paragraph. A city replaces diesel buses with electric ones and reports lower emissions at the tailpipe. The change clearly improves local air, but the climate benefit depends on how electricity is generated and how batteries are produced and retired. Comparing only what leaves the vehicle ignores these stages; comparing the full life cycle gives a fairer account without denying the value of cleaner streets.",
+      "explanation": "The paragraph distinguishes local tailpipe benefits from total climate impact and recommends life-cycle comparison rather than a narrow vehicle-only measure.",
+      "tags": [
+        "Para Summary"
+      ],
+      "options": [
+        "Electric buses have no environmental benefit because battery production creates emissions.",
+        "Electric buses can improve local air, while their overall climate advantage must be assessed across production, electricity and disposal.",
+        "Diesel buses should remain in use until every power station is renewable.",
+        "Tailpipe emissions are the only reliable way to compare public transport."
+      ],
+      "answer": 1
+    },
+    "cat-mock01-varc-18": {
+      "id": "cat-mock01-varc-18",
+      "section": "VARC",
+      "topic": "Para Summary",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Choose the option that best summarises the paragraph. A recommendation system learns from the choices people make, then presents similar choices more often. Its apparent popularity can therefore be partly self-confirming: items shown less often receive fewer opportunities to be chosen. The system is not simply reflecting preference; by deciding what is visible, it also helps form the evidence from which future preference is inferred.",
+      "explanation": "The system both responds to recorded choices and shapes later evidence by controlling visibility, creating a feedback loop.",
+      "tags": [
+        "Para Summary"
+      ],
+      "options": [
+        "Recommendations are accurate because users freely choose every item shown to them.",
+        "A system that learns from choices can influence future choices by controlling exposure, so its data are not a neutral record of preference.",
+        "Users should avoid all personalised services because they suppress choice.",
+        "The popularity of an item proves that the recommendation system has no effect."
+      ],
+      "answer": 1
+    },
+    "cat-mock01-varc-19": {
+      "id": "cat-mock01-varc-19",
+      "section": "VARC",
+      "topic": "Odd Sentence Out",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Four sentences discuss the same idea. Identify the sentence that does not fit the paragraph. (1) A good field notebook records not only a measurement but also the conditions under which it was taken. (2) Wind, instrument height and nearby surfaces can alter a reading. (3) A second observer should be able to understand what was done without relying on the first observer’s memory. (4) Many laboratories now store their equipment in cabinets with coded locks.",
+      "explanation": "Sentences 1–3 concern the information needed to interpret and reproduce field measurements. Sentence 4 is about equipment security and does not continue that line.",
+      "tags": [
+        "Odd Sentence Out"
+      ],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 3
+    },
+    "cat-mock01-varc-20": {
+      "id": "cat-mock01-varc-20",
+      "section": "VARC",
+      "topic": "Odd Sentence Out",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Four sentences discuss the same idea. Identify the sentence that does not fit the paragraph. (1) A queue is often treated as wasted time because no visible work is being done. (2) Yet the order of a queue can determine who receives a scarce service first. (3) Designers therefore study waiting patterns as part of how a service allocates access. (4) The earliest mechanical clocks were powered by falling weights.",
+      "explanation": "Sentences 1–3 form a coherent argument about queues and allocation. Sentence 4 changes topic to the history of clocks.",
+      "tags": [
+        "Odd Sentence Out"
+      ],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 3
+    },
+    "cat-mock01-varc-21": {
+      "id": "cat-mock01-varc-21",
+      "section": "VARC",
+      "topic": "Para Jumbles",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "Arrange the four sentences into a coherent paragraph and enter the four-digit sequence of sentence numbers. A. The resulting archive can look complete even when some voices were never captured. B. A platform’s search ranking decides which traces become visible. C. What appears to be a full record is therefore partly a history of selection. D. Those rules can change while the underlying posts remain the same.",
+      "explanation": "B introduces the ranking rules; D refers to those rules; A identifies the less visible consequence of their change; C draws the conclusion. The order is B-D-A-C, or 2413.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "answerText": "2413"
+    },
+    "cat-mock01-varc-22": {
+      "id": "cat-mock01-varc-22",
+      "section": "VARC",
+      "topic": "Para Jumbles",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "Arrange the four sentences into a coherent paragraph and enter the four-digit sequence of sentence numbers. A. Only then can a comparison separate real change from a change in coverage. B. A survey repeated each year may seem to provide a direct trend. C. But the population sampled can shift as new households enter the frame. D. Analysts therefore need to record who was eligible and who actually responded.",
+      "explanation": "B introduces the repeated survey; C qualifies the apparent trend; D gives the needed record; A concludes why that information matters. The order is B-C-D-A, or 2341.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "answerText": "2341"
+    },
+    "cat-mock01-varc-23": {
+      "id": "cat-mock01-varc-23",
+      "section": "VARC",
+      "topic": "Para Jumbles",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "Arrange the four sentences into a coherent paragraph and enter the four-digit sequence of sentence numbers. A. Its failures at the edges can reveal which assumptions carry the prediction. B. A scientific model is often praised for its predictive range. C. The boundary is not a defect to erase but evidence about the conditions under which the rule works. D. That praise is most useful when the assumptions are stated alongside it.",
+      "explanation": "B introduces the model’s range; D qualifies the praise; A turns attention to edge failures; C interprets the boundary. The order is B-D-A-C, or 2413.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "answerText": "2413"
+    },
+    "cat-mock01-varc-24": {
+      "id": "cat-mock01-varc-24",
+      "section": "VARC",
+      "topic": "Para Jumbles",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "Arrange the four sentences into a coherent paragraph and enter the four-digit sequence of sentence numbers. A. A pilot can establish whether a process is workable in one setting. B. It cannot, by itself, show that the process will work everywhere. C. That broader claim requires evidence about how the setting differs from others. D. The distinction matters because scaling is often treated as a larger version of the pilot.",
+      "explanation": "A states what a pilot establishes; B limits that inference; C specifies what the broader inference needs; D explains why the distinction matters. The order is A-B-C-D, or 1234.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "answerText": "1234"
+    },
+    "cat-mock01-dilr-01": {
+      "id": "cat-mock01-dilr-01",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which presentation must be in position 5?",
+      "explanation": "Because B is immediately before E and E is before C, C must occur after E. The four valid orders all end in C.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ],
+      "answer": 3,
+      "passage": "Five presentations A, B, C, D and E are placed in positions 1 through 5. The rules are: A is before C; B is immediately followed by E; D is neither first nor last; and E is before C."
+    },
+    "cat-mock01-dilr-02": {
+      "id": "cat-mock01-dilr-02",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "If D is in position 2, who is in position 3?",
+      "explanation": "With D in position 2, A cannot precede C if placed at 3 while C must be last; B-E must occupy positions 3-4, giving A-D-B-E-C.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "B",
+        "A",
+        "E",
+        "C"
+      ],
+      "answer": 0,
+      "passage": "Five presentations A, B, C, D and E are placed in positions 1 through 5. The rules are: A is before C; B is immediately followed by E; D is neither first nor last; and E is before C."
+    },
+    "cat-mock01-dilr-03": {
+      "id": "cat-mock01-dilr-03",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which presentation could be in position 1?",
+      "explanation": "A occurs first in ABEDC and ADBEC; B occurs first in BEADC and BEDAC. Of the listed choices, only A can be first.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "A",
+        "D",
+        "C",
+        "E"
+      ],
+      "answer": 0,
+      "passage": "Five presentations A, B, C, D and E are placed in positions 1 through 5. The rules are: A is before C; B is immediately followed by E; D is neither first nor last; and E is before C."
+    },
+    "cat-mock01-dilr-04": {
+      "id": "cat-mock01-dilr-04",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "If A is in position 1 and E is in position 4, what must be in position 5?",
+      "explanation": "With E fourth, B must be third; A is first, and D cannot be first or last, so D is second and C must be fifth.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ],
+      "answer": 3,
+      "passage": "Five presentations A, B, C, D and E are placed in positions 1 through 5. The rules are: A is before C; B is immediately followed by E; D is neither first nor last; and E is before C."
+    },
+    "cat-mock01-dilr-05": {
+      "id": "cat-mock01-dilr-05",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "How many complete orders satisfy all four rules?",
+      "explanation": "The valid orders are ABEDC, ADBEC, BEADC and BEDAC, giving four arrangements.",
+      "tags": [
+        "Arrangements"
+      ],
+      "answerText": "4",
+      "passage": "Five presentations A, B, C, D and E are placed in positions 1 through 5. The rules are: A is before C; B is immediately followed by E; D is neither first nor last; and E is before C."
+    },
+    "cat-mock01-dilr-06": {
+      "id": "cat-mock01-dilr-06",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "What were the four branches’ combined sales in 2025?",
+      "explanation": "2025 total = (36+45+42+27) + (42+45+48+36) = 150+171 = ₹321 lakh.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "answerText": "321",
+      "figures": [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Branch sales by half-year (₹ lakh)",
+          "spec": {
+            "columns": [
+              "Branch",
+              "2024 H1",
+              "2024 H2",
+              "2025 H1",
+              "2025 H2"
+            ],
+            "rows": [
+              [
+                "A",
+                "30",
+                "36",
+                "36",
+                "42"
+              ],
+              [
+                "B",
+                "30",
+                "36",
+                "45",
+                "45"
+              ],
+              [
+                "C",
+                "36",
+                "30",
+                "42",
+                "48"
+              ],
+              [
+                "D",
+                "30",
+                "24",
+                "27",
+                "36"
+              ]
+            ],
+            "caption": "Branch sales by half-year (₹ lakh)",
+            "alt": "Table of branch sales in lakh rupees for the first and second half of 2024 and 2025."
+          }
+        }
+      ],
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The table shows each branch’s sales for 2024 H1, 2024 H2, 2025 H1 and 2025 H2."
+    },
+    "cat-mock01-dilr-07": {
+      "id": "cat-mock01-dilr-07",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "By what percentage did branch B’s H1 sales rise from 2024 to 2025?",
+      "explanation": "Branch B rose from 30 to 45, an increase of 15 on a base of 30: 15/30 × 100 = 50%.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "40%",
+        "45%",
+        "50%",
+        "60%"
+      ],
+      "answer": 2,
+      "figures": [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Branch sales by half-year (₹ lakh)",
+          "spec": {
+            "columns": [
+              "Branch",
+              "2024 H1",
+              "2024 H2",
+              "2025 H1",
+              "2025 H2"
+            ],
+            "rows": [
+              [
+                "A",
+                "30",
+                "36",
+                "36",
+                "42"
+              ],
+              [
+                "B",
+                "30",
+                "36",
+                "45",
+                "45"
+              ],
+              [
+                "C",
+                "36",
+                "30",
+                "42",
+                "48"
+              ],
+              [
+                "D",
+                "30",
+                "24",
+                "27",
+                "36"
+              ]
+            ],
+            "caption": "Branch sales by half-year (₹ lakh)",
+            "alt": "Table of branch sales in lakh rupees for the first and second half of 2024 and 2025."
+          }
+        }
+      ],
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The table shows each branch’s sales for 2024 H1, 2024 H2, 2025 H1 and 2025 H2."
+    },
+    "cat-mock01-dilr-08": {
+      "id": "cat-mock01-dilr-08",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "What is the ratio of branch A’s total 2025 sales to branch D’s total 2025 sales?",
+      "explanation": "A totalled 36+42=78; D totalled 27+36=63. Dividing both by 3 gives 26:21.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "26:21",
+        "13:10",
+        "6:5",
+        "7:6"
+      ],
+      "answer": 0,
+      "figures": [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Branch sales by half-year (₹ lakh)",
+          "spec": {
+            "columns": [
+              "Branch",
+              "2024 H1",
+              "2024 H2",
+              "2025 H1",
+              "2025 H2"
+            ],
+            "rows": [
+              [
+                "A",
+                "30",
+                "36",
+                "36",
+                "42"
+              ],
+              [
+                "B",
+                "30",
+                "36",
+                "45",
+                "45"
+              ],
+              [
+                "C",
+                "36",
+                "30",
+                "42",
+                "48"
+              ],
+              [
+                "D",
+                "30",
+                "24",
+                "27",
+                "36"
+              ]
+            ],
+            "caption": "Branch sales by half-year (₹ lakh)",
+            "alt": "Table of branch sales in lakh rupees for the first and second half of 2024 and 2025."
+          }
+        }
+      ],
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The table shows each branch’s sales for 2024 H1, 2024 H2, 2025 H1 and 2025 H2."
+    },
+    "cat-mock01-dilr-09": {
+      "id": "cat-mock01-dilr-09",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "By how many lakh did branch C’s annual sales increase from 2024 to 2025?",
+      "explanation": "C sold 36+30=66 in 2024 and 42+48=90 in 2025; the increase was 24 lakh.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "answerText": "24",
+      "figures": [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Branch sales by half-year (₹ lakh)",
+          "spec": {
+            "columns": [
+              "Branch",
+              "2024 H1",
+              "2024 H2",
+              "2025 H1",
+              "2025 H2"
+            ],
+            "rows": [
+              [
+                "A",
+                "30",
+                "36",
+                "36",
+                "42"
+              ],
+              [
+                "B",
+                "30",
+                "36",
+                "45",
+                "45"
+              ],
+              [
+                "C",
+                "36",
+                "30",
+                "42",
+                "48"
+              ],
+              [
+                "D",
+                "30",
+                "24",
+                "27",
+                "36"
+              ]
+            ],
+            "caption": "Branch sales by half-year (₹ lakh)",
+            "alt": "Table of branch sales in lakh rupees for the first and second half of 2024 and 2025."
+          }
+        }
+      ],
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The table shows each branch’s sales for 2024 H1, 2024 H2, 2025 H1 and 2025 H2."
+    },
+    "cat-mock01-dilr-10": {
+      "id": "cat-mock01-dilr-10",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which pair of branches tied for the greatest percentage increase in annual sales from 2024 to 2025?",
+      "explanation": "B rose from 66 to 90 and C from 66 to 90; each gained 24/66. A rose from 66 to 78 and D from 54 to 63; both percentage gains are smaller than B’s and C’s.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "A and D",
+        "A and B",
+        "B and C",
+        "C and D"
+      ],
+      "answer": 2,
+      "figures": [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Branch sales by half-year (₹ lakh)",
+          "spec": {
+            "columns": [
+              "Branch",
+              "2024 H1",
+              "2024 H2",
+              "2025 H1",
+              "2025 H2"
+            ],
+            "rows": [
+              [
+                "A",
+                "30",
+                "36",
+                "36",
+                "42"
+              ],
+              [
+                "B",
+                "30",
+                "36",
+                "45",
+                "45"
+              ],
+              [
+                "C",
+                "36",
+                "30",
+                "42",
+                "48"
+              ],
+              [
+                "D",
+                "30",
+                "24",
+                "27",
+                "36"
+              ]
+            ],
+            "caption": "Branch sales by half-year (₹ lakh)",
+            "alt": "Table of branch sales in lakh rupees for the first and second half of 2024 and 2025."
+          }
+        }
+      ],
+      "passage": "Four branches reported sales (in ₹ lakh) in four half-years. The table shows each branch’s sales for 2024 H1, 2024 H2, 2025 H1 and 2025 H2."
+    },
+    "cat-mock01-dilr-11": {
+      "id": "cat-mock01-dilr-11",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "How many complete orders satisfy the rules?",
+      "explanation": "Enumerating the constraints gives PRTUQS, PRUTQS, PURTQS and UPRTQS: four orders.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-12": {
+      "id": "cat-mock01-dilr-12",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Who must be in position 6?",
+      "explanation": "Q is immediately followed by S and U is before Q; in every valid order S is last.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "S",
+        "Q",
+        "T",
+        "R"
+      ],
+      "answer": 0,
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-13": {
+      "id": "cat-mock01-dilr-13",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which researcher could be first?",
+      "explanation": "The valid orders begin with P in three cases and U in one. Among the choices, P is the only possible first researcher.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "Q",
+        "T",
+        "P",
+        "S"
+      ],
+      "answer": 2,
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-14": {
+      "id": "cat-mock01-dilr-14",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "If U is in position 1, what is P’s position?",
+      "explanation": "The only valid order beginning with U is UPRTQS, so P is in position 2.",
+      "tags": [
+        "Arrangements"
+      ],
+      "answerText": "2",
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-15": {
+      "id": "cat-mock01-dilr-15",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which pair is always consecutive, with the first named immediately before the second?",
+      "explanation": "The rule itself requires Q immediately before S in every valid order.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "P and R",
+        "R and T",
+        "U and Q",
+        "Q and S"
+      ],
+      "answer": 3,
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-16": {
+      "id": "cat-mock01-dilr-16",
+      "section": "DILR",
+      "topic": "Arrangements",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which relation must hold in every valid order?",
+      "explanation": "R is before T by an explicit rule. The other listed relations are not required in every valid arrangement.",
+      "tags": [
+        "Arrangements"
+      ],
+      "options": [
+        "P is immediately before R.",
+        "U is before P.",
+        "T is before Q.",
+        "R is before T."
+      ],
+      "answer": 3,
+      "passage": "Six researchers P, Q, R, S, T and U are placed in positions 1 through 6. The rules are: P is before R; Q is immediately before S; T is neither first nor last; U is before Q; and R is before T."
+    },
+    "cat-mock01-dilr-17": {
+      "id": "cat-mock01-dilr-17",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "What is team B’s goal difference?",
+      "explanation": "B scored 1+3+2=6 and conceded 2+0+2=4, so its goal difference is +2.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "answerText": "2",
+      "figures": [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
+    },
+    "cat-mock01-dilr-18": {
+      "id": "cat-mock01-dilr-18",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "How many goals were scored across all six matches?",
+      "explanation": "The match totals are 3, 2, 1, 3, 4 and 1; together they sum to 14.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "answerText": "14",
+      "figures": [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
+    },
+    "cat-mock01-dilr-19": {
+      "id": "cat-mock01-dilr-19",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "How many matches had at least three goals in total?",
+      "explanation": "A–B had 3, B–C had 3, and B–D had 4 goals. The other three matches had fewer than 3.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "figures": [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
+    },
+    "cat-mock01-dilr-20": {
+      "id": "cat-mock01-dilr-20",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "How many matches ended in a draw?",
+      "explanation": "A–C (1–1) and B–D (2–2) were the two draws.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "figures": [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
+    },
+    "cat-mock01-dilr-21": {
+      "id": "cat-mock01-dilr-21",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Which team scored the most goals?",
+      "explanation": "B scored 6 goals; A and D scored 3 each, while C scored 2.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 1,
+      "figures": [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
+    },
+    "cat-mock01-dilr-22": {
+      "id": "cat-mock01-dilr-22",
+      "section": "DILR",
+      "topic": "Data Interpretation",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "Against which team did B score its highest number of goals?",
+      "explanation": "B scored 3 against C, compared with 1 against A and 2 against D.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "options": [
+        "A",
+        "C",
+        "D",
+        "B scored equally against all three"
+      ],
+      "answer": 1,
+      "figures": [
+        {
+          "kind": "data-table",
+          "origin": "original CAT-style practice data",
+          "caption": "Round-robin match results",
+          "spec": {
+            "columns": [
+              "Match",
+              "Score"
+            ],
+            "rows": [
+              [
+                "A–B",
+                "2–1"
+              ],
+              [
+                "A–C",
+                "1–1"
+              ],
+              [
+                "A–D",
+                "0–1"
+              ],
+              [
+                "B–C",
+                "3–0"
+              ],
+              [
+                "B–D",
+                "2–2"
+              ],
+              [
+                "C–D",
+                "1–0"
+              ]
+            ],
+            "caption": "Round-robin match results",
+            "alt": "Table listing the scores in all six matches among teams A, B, C and D."
+          }
+        }
+      ],
+      "passage": "Four teams A, B, C and D each play every other team once. Each match result is shown as goals by the first named team – goals by the second named team. A win earns 3 points, a draw 1 point to each team, and a loss 0. The table lists the scores for all six matches."
+    },
+    "cat-mock01-qa-01": {
+      "id": "cat-mock01-qa-01",
+      "section": "QA",
+      "topic": "Arithmetic",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A price is increased by 20% and then reduced by 25%. The final price is ₹540. What was the original price?",
+      "explanation": "The net multiplier is 1.20 × 0.75 = 0.90. Thus 0.9x=540 and x=₹600.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "options": [
+        "₹600",
+        "₹580",
+        "₹640",
+        "₹675"
+      ],
+      "answer": 0
+    },
+    "cat-mock01-qa-02": {
+      "id": "cat-mock01-qa-02",
+      "section": "QA",
+      "topic": "Time and Work",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A can finish a job in 12 days and B in 18 days. What fraction of the job do they complete together in 3 days?",
+      "explanation": "Their daily rate is 1/12+1/18=5/36. In three days they complete 15/36=5/12.",
+      "tags": [
+        "Time and Work"
+      ],
+      "options": [
+        "5/12",
+        "1/3",
+        "7/18",
+        "1/2"
+      ],
+      "answer": 0
+    },
+    "cat-mock01-qa-03": {
+      "id": "cat-mock01-qa-03",
+      "section": "QA",
+      "topic": "Mixtures",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A 30% solution and a 50% solution are mixed to obtain a 38% solution. What is the ratio of the 30% solution to the 50% solution?",
+      "explanation": "Alligation gives (50−38):(38−30)=12:8=3:2.",
+      "tags": [
+        "Mixtures"
+      ],
+      "options": [
+        "2:3",
+        "3:2",
+        "4:3",
+        "5:3"
+      ],
+      "answer": 1
+    },
+    "cat-mock01-qa-04": {
+      "id": "cat-mock01-qa-04",
+      "section": "QA",
+      "topic": "Geometry",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A chord of a circle of radius 13 cm is 10 cm long. What is the perpendicular distance from the centre to the chord?",
+      "explanation": "The perpendicular bisects the chord. Its half is 5 cm, so distance = √(13²−5²)=√144=12 cm.",
+      "tags": [
+        "Geometry"
+      ],
+      "options": [
+        "10 cm",
+        "11 cm",
+        "12 cm",
+        "13 cm"
+      ],
+      "answer": 2
+    },
+    "cat-mock01-qa-05": {
+      "id": "cat-mock01-qa-05",
+      "section": "QA",
+      "topic": "Algebra",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The roots of x²−7x+10=0 are r and s. What is 1/r + 1/s?",
+      "explanation": "r+s=7 and rs=10, so 1/r+1/s=(r+s)/(rs)=7/10.",
+      "tags": [
+        "Algebra"
+      ],
+      "options": [
+        "7/10",
+        "10/7",
+        "3/10",
+        "1"
+      ],
+      "answer": 0
+    },
+    "cat-mock01-qa-06": {
+      "id": "cat-mock01-qa-06",
+      "section": "QA",
+      "topic": "Sequences",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A sequence begins 3, 7, 15, 31, …, with each term twice the previous term plus 1. What is its eighth term?",
+      "explanation": "Adding 1 to each term gives 4, 8, 16, 32, …; the eighth term is 2⁹−1=511.",
+      "tags": [
+        "Sequences"
+      ],
+      "options": [
+        "255",
+        "383",
+        "511",
+        "1023"
+      ],
+      "answer": 2
+    },
+    "cat-mock01-qa-07": {
+      "id": "cat-mock01-qa-07",
+      "section": "QA",
+      "topic": "Combinatorics",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "How many three-letter selections can be made from A, B, C, D, E, F, G, H if no two selected letters are consecutive in the alphabet?",
+      "explanation": "For choosing 3 nonconsecutive positions from 8, transform positions i₁<i₂<i₃ with gaps by subtracting 0,1,2. This is choosing 3 positions from 6: C(6,3)=20.",
+      "tags": [
+        "Combinatorics"
+      ],
+      "options": [
+        "16",
+        "18",
+        "20",
+        "24"
+      ],
+      "answer": 2
+    },
+    "cat-mock01-qa-08": {
+      "id": "cat-mock01-qa-08",
+      "section": "QA",
+      "topic": "Logarithms",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "For x>2, log₂x + log₂(x−2)=3. What is the admissible value of x?",
+      "explanation": "Combine logs: log₂[x(x−2)]=3, so x²−2x−8=0. Roots are 4 and −2; only x=4 satisfies x>2.",
+      "tags": [
+        "Logarithms"
+      ],
+      "options": [
+        "3",
+        "4",
+        "5",
+        "8"
+      ],
+      "answer": 1
+    },
+    "cat-mock01-qa-09": {
+      "id": "cat-mock01-qa-09",
+      "section": "QA",
+      "topic": "Probability",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A bag contains 4 red, 3 blue and 2 green balls. Two balls are drawn without replacement. What is the probability that they have the same colour?",
+      "explanation": "Favourable pairs = C(4,2)+C(3,2)+C(2,2)=10. Total pairs=C(9,2)=36, giving 5/18.",
+      "tags": [
+        "Probability"
+      ],
+      "options": [
+        "1/4",
+        "5/18",
+        "1/3",
+        "7/18"
+      ],
+      "answer": 1
+    },
+    "cat-mock01-qa-10": {
+      "id": "cat-mock01-qa-10",
+      "section": "QA",
+      "topic": "Number System",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "How many integers from 1 to 100 are divisible by exactly one of 6 and 10?",
+      "explanation": "There are 16 multiples of 6, 10 of 10 and 3 of both (multiples of 30). Exactly one =16+10−2×3=20.",
+      "tags": [
+        "Number System"
+      ],
+      "options": [
+        "17",
+        "20",
+        "23",
+        "26"
+      ],
+      "answer": 1
+    },
+    "cat-mock01-qa-11": {
+      "id": "cat-mock01-qa-11",
+      "section": "QA",
+      "topic": "Geometry",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A rectangular plot has perimeter 34 cm and length 5 cm greater than width. What is its area in square centimetres?",
+      "explanation": "L+W=17 and L−W=5, so L=11 and W=6. Area=66 cm².",
+      "tags": [
+        "Geometry"
+      ],
+      "options": [
+        "60 cm²",
+        "63 cm²",
+        "66 cm²",
+        "72 cm²"
+      ],
+      "answer": 2
+    },
+    "cat-mock01-qa-12": {
+      "id": "cat-mock01-qa-12",
+      "section": "QA",
+      "topic": "Speed, Time and Distance",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "A boat travels at 15 km/h in still water while the current flows at 3 km/h. Assuming both speeds remain constant, how many hours does the boat need to travel 72 km downstream?",
+      "explanation": "Downstream speed is 15+3=18 km/h; time=72/18=4 hours.",
+      "tags": [
+        "Speed, Time and Distance"
+      ],
+      "options": [
+        "3 h",
+        "4.5 h",
+        "6 h",
+        "4 h"
+      ],
+      "answer": 3
+    },
+    "cat-mock01-qa-13": {
+      "id": "cat-mock01-qa-13",
+      "section": "QA",
+      "topic": "Algebra",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "If x is a root of x²−4x+1=0, what is x²+1/x²?",
+      "explanation": "Divide by x: x+1/x=4. Squaring gives x²+2+1/x²=16, so the required value is 14.",
+      "tags": [
+        "Algebra"
+      ],
+      "options": [
+        "12",
+        "16",
+        "18",
+        "14"
+      ],
+      "answer": 3
+    },
+    "cat-mock01-qa-14": {
+      "id": "cat-mock01-qa-14",
+      "section": "QA",
+      "topic": "Averages",
+      "difficulty": "CAT-style original practice",
+      "qtype": "mcq",
+      "prompt": "The average of five numbers is 18. If 10 is replaced by x, the average becomes 20. What is x?",
+      "explanation": "The total rises from 90 to 100, so x−10=10 and x=20.",
+      "tags": [
+        "Averages"
+      ],
+      "options": [
+        "18",
+        "22",
+        "24",
+        "20"
+      ],
+      "answer": 3
+    },
+    "cat-mock01-qa-15": {
+      "id": "cat-mock01-qa-15",
+      "section": "QA",
+      "topic": "Number System",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "Three consecutive positive integers have a sum of squares equal to 365. What is the middle integer?",
+      "explanation": "Let them be n−1,n,n+1. Their squares sum to 3n²+2=365, so n²=121 and n=11.",
+      "tags": [
+        "Number System"
+      ],
+      "answerText": "11"
+    },
+    "cat-mock01-qa-16": {
+      "id": "cat-mock01-qa-16",
+      "section": "QA",
+      "topic": "Time and Work",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "A pipe fills a tank in 6 hours while a leak empties a full tank in 9 hours. If both are open, how many hours are needed to fill an empty tank?",
+      "explanation": "Net rate =1/6−1/9=1/18 of the tank per hour, so the time is 18 hours.",
+      "tags": [
+        "Time and Work"
+      ],
+      "answerText": "18"
+    },
+    "cat-mock01-qa-17": {
+      "id": "cat-mock01-qa-17",
+      "section": "QA",
+      "topic": "Sequences",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "An arithmetic progression has first term 3 and common difference 2. How many terms have a sum of 224?",
+      "explanation": "Sₙ=n/2[6+2(n−1)]=n(n+2). Solving n²+2n−224=0 gives n=14 (the other root is negative).",
+      "tags": [
+        "Sequences"
+      ],
+      "answerText": "14"
+    },
+    "cat-mock01-qa-18": {
+      "id": "cat-mock01-qa-18",
+      "section": "QA",
+      "topic": "Coordinate Geometry",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "The vertices of a triangular plot on a coordinate grid are (0,0), (6,0) and (2,5). What is its area in square units?",
+      "explanation": "The base on the x-axis is 6 and the perpendicular height is 5, so area=½×6×5=15 square units.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "answerText": "15"
+    },
+    "cat-mock01-qa-19": {
+      "id": "cat-mock01-qa-19",
+      "section": "QA",
+      "topic": "Time and Work",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "A and B together complete a job in 12 days. A alone completes it in 20 days. How many days would B alone take?",
+      "explanation": "B’s daily rate is 1/12−1/20=(5−3)/60=1/30, so B needs 30 days.",
+      "tags": [
+        "Time and Work"
+      ],
+      "answerText": "30"
+    },
+    "cat-mock01-qa-20": {
+      "id": "cat-mock01-qa-20",
+      "section": "QA",
+      "topic": "Combinatorics",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "How many positive-integer solutions are there to x+y+z=12 with x≥1, y≥2 and z≥3?",
+      "explanation": "Set a=x−1, b=y−2, c=z−3. Then a+b+c=6 in nonnegative integers, giving C(8,2)=28 solutions.",
+      "tags": [
+        "Combinatorics"
+      ],
+      "answerText": "28"
+    },
+    "cat-mock01-qa-21": {
+      "id": "cat-mock01-qa-21",
+      "section": "QA",
+      "topic": "Ratios",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "A and B invest capital in a partnership. A invests ₹40,000 for 12 months and B invests ₹60,000 for 8 months. If the total profit is ₹24,000 and profit is shared in proportion to capital multiplied by time invested, how much does B receive?",
+      "explanation": "Capital-time products are 40,000×12 and 60,000×8, equal at 480,000 each. Profit is split equally, so B receives ₹12,000.",
+      "tags": [
+        "Ratios"
+      ],
+      "answerText": "12000"
+    },
+    "cat-mock01-qa-22": {
+      "id": "cat-mock01-qa-22",
+      "section": "QA",
+      "topic": "Permutations",
+      "difficulty": "CAT-style original practice",
+      "qtype": "sa",
+      "prompt": "How many three-digit positive integers with distinct digits are divisible by 5, in total?",
+      "explanation": "If the units digit is 0, there are 9 choices for hundreds and 8 for tens: 72. If it is 5, there are 8 choices for hundreds (1–9 except 5) and 8 for tens: 64. Total=136.",
+      "tags": [
+        "Permutations"
+      ],
+      "answerText": "136"
     }
   },
   "papers": [
@@ -139370,6 +146312,136 @@ window.ORBIT_MOCK_DATA = {
         "lr": "One eight-person arrangement, blood relations, coding, syllogisms, ranking, series and directions.",
         "varc": "Analogies, vocabulary in context, sentence connection, error spotting, comprehension and one-word substitution."
       }
+    },
+    {
+      "id": "cat-original-01",
+      "kind": "full",
+      "patternKey": "cat",
+      "exam": "CAT-style original practice",
+      "title": "CAT Full-Length Original Mock 01",
+      "subtitle": "68 original questions · CAT-style practice, not an official paper or PYQ.",
+      "durationMin": 120,
+      "questionCount": 68,
+      "difficulty": "Original CAT-style practice · not exam-calibrated",
+      "sections": [
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 24,
+          "durationMin": 40,
+          "typedNoPenalty": true,
+          "questionIds": [
+            "cat-mock01-varc-01",
+            "cat-mock01-varc-02",
+            "cat-mock01-varc-03",
+            "cat-mock01-varc-04",
+            "cat-mock01-varc-05",
+            "cat-mock01-varc-06",
+            "cat-mock01-varc-07",
+            "cat-mock01-varc-08",
+            "cat-mock01-varc-09",
+            "cat-mock01-varc-10",
+            "cat-mock01-varc-11",
+            "cat-mock01-varc-12",
+            "cat-mock01-varc-13",
+            "cat-mock01-varc-14",
+            "cat-mock01-varc-15",
+            "cat-mock01-varc-16",
+            "cat-mock01-varc-17",
+            "cat-mock01-varc-18",
+            "cat-mock01-varc-19",
+            "cat-mock01-varc-20",
+            "cat-mock01-varc-21",
+            "cat-mock01-varc-22",
+            "cat-mock01-varc-23",
+            "cat-mock01-varc-24"
+          ]
+        },
+        {
+          "key": "dilr",
+          "short": "DILR",
+          "label": "Data Interpretation & Logical Reasoning",
+          "qtype": "mixed",
+          "count": 22,
+          "durationMin": 40,
+          "typedNoPenalty": true,
+          "questionIds": [
+            "cat-mock01-dilr-01",
+            "cat-mock01-dilr-02",
+            "cat-mock01-dilr-03",
+            "cat-mock01-dilr-04",
+            "cat-mock01-dilr-05",
+            "cat-mock01-dilr-06",
+            "cat-mock01-dilr-07",
+            "cat-mock01-dilr-08",
+            "cat-mock01-dilr-09",
+            "cat-mock01-dilr-10",
+            "cat-mock01-dilr-11",
+            "cat-mock01-dilr-12",
+            "cat-mock01-dilr-13",
+            "cat-mock01-dilr-14",
+            "cat-mock01-dilr-15",
+            "cat-mock01-dilr-16",
+            "cat-mock01-dilr-17",
+            "cat-mock01-dilr-18",
+            "cat-mock01-dilr-19",
+            "cat-mock01-dilr-20",
+            "cat-mock01-dilr-21",
+            "cat-mock01-dilr-22"
+          ]
+        },
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mixed",
+          "count": 22,
+          "durationMin": 40,
+          "typedNoPenalty": true,
+          "questionIds": [
+            "cat-mock01-qa-01",
+            "cat-mock01-qa-02",
+            "cat-mock01-qa-03",
+            "cat-mock01-qa-04",
+            "cat-mock01-qa-05",
+            "cat-mock01-qa-06",
+            "cat-mock01-qa-07",
+            "cat-mock01-qa-08",
+            "cat-mock01-qa-09",
+            "cat-mock01-qa-10",
+            "cat-mock01-qa-11",
+            "cat-mock01-qa-12",
+            "cat-mock01-qa-13",
+            "cat-mock01-qa-14",
+            "cat-mock01-qa-15",
+            "cat-mock01-qa-16",
+            "cat-mock01-qa-17",
+            "cat-mock01-qa-18",
+            "cat-mock01-qa-19",
+            "cat-mock01-qa-20",
+            "cat-mock01-qa-21",
+            "cat-mock01-qa-22"
+          ]
+        }
+      ],
+      "notes": [
+        "68 questions · 204 maximum marks · 120 minutes. Each section locks after its own 40-minute timer.",
+        "+3 correct, −1 wrong MCQ, 0 wrong TITA or unattempted.",
+        "Original CAT-style practice only. Not an official CAT question paper or previous-year paper; the question mix is illustrative."
+      ],
+      "routes": [
+        "CAT practice"
+      ],
+      "sourceIds": [
+        "cat-format"
+      ],
+      "blueprint": {
+        "varc": "16 original reading-comprehension questions across four passages, plus 8 verbal ability questions.",
+        "dilr": "Four original data/logic sets with 22 questions.",
+        "qa": "22 original quantitative aptitude questions, including TITA items."
+      }
     }
   ],
   "topics": [
@@ -139974,7 +147046,7 @@ window.ORBIT_MOCK_DATA = {
       "dataVersion": 2
     }
   ],
-  "disclaimer": "IPMAT Indore previous year papers (2019 to 2026) are the actual papers, kept under Previous Year Papers with their own sections, timings and marking. The IPMAT Rohtak papers for 2019 and 2020 are also the actual thing; IIM Rohtak has not released its papers since 2020, so there are no later Rohtak papers to offer and the newer Rohtak material here is pattern practice, labelled as such. The other full papers and the sectional papers are curated pattern practice written to each institute's published blueprint, not official papers. Always confirm the latest notification before exam day. The ten-question topic drills live under Practice.",
+  "disclaimer": "IPMAT Indore previous year papers (2019 to 2026) are the actual papers, kept under Previous Year Papers with their own sections, timings and marking. The IPMAT Rohtak papers for 2019 and 2020 are also the actual thing; IIM Rohtak has not released its papers since 2020, so there are no later Rohtak papers to offer and the newer Rohtak material here is pattern practice, labelled as such. The other full papers and the sectional papers are curated pattern practice written to each institute's published blueprint, not official papers. Always confirm the latest notification before exam day. The ten-question topic drills live under Practice. The CAT Full-Length Original Mock is original timed practice, not an official CAT paper or a previous-year question set.",
   "practice": [
     {
       "id": "practice-QA",
@@ -142709,6 +149781,762 @@ window.ORBIT_MOCK_DATA = {
                     "geo-master2-q19",
                     "geo-master2-q20",
                     "geo-master2-s10"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-tri-03",
+              "kind": "practice",
+              "title": "Triangles & Similarity — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Triangles & Similarity",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Triangles & Similarity — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-tri-m3-q01",
+                    "geo-tri-m3-q02",
+                    "geo-tri-m3-q03",
+                    "geo-tri-m3-q04",
+                    "geo-tri-m3-q05",
+                    "geo-tri-m3-q06",
+                    "geo-tri-m3-q07",
+                    "geo-tri-m3-q08",
+                    "geo-tri-m3-q09",
+                    "geo-tri-m3-q10",
+                    "geo-tri-m3-q11",
+                    "geo-tri-m3-q12",
+                    "geo-tri-m3-q13",
+                    "geo-tri-m3-q14",
+                    "geo-tri-m3-q15",
+                    "geo-tri-m3-q16",
+                    "geo-tri-m3-q17",
+                    "geo-tri-m3-q18",
+                    "geo-tri-m3-q19",
+                    "geo-tri-m3-q20",
+                    "geo-tri-m3-q21",
+                    "geo-tri-m3-q22",
+                    "geo-tri-m3-q23",
+                    "geo-tri-m3-q24",
+                    "geo-tri-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-tri-04",
+              "kind": "practice",
+              "title": "Triangles & Similarity — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Triangles & Similarity",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Triangles & Similarity — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-tri-m4-q01",
+                    "geo-tri-m4-q02",
+                    "geo-tri-m4-q03",
+                    "geo-tri-m4-q04",
+                    "geo-tri-m4-q05",
+                    "geo-tri-m4-q06",
+                    "geo-tri-m4-q07",
+                    "geo-tri-m4-q08",
+                    "geo-tri-m4-q09",
+                    "geo-tri-m4-q10",
+                    "geo-tri-m4-q11",
+                    "geo-tri-m4-q12",
+                    "geo-tri-m4-q13",
+                    "geo-tri-m4-q14",
+                    "geo-tri-m4-q15",
+                    "geo-tri-m4-q16",
+                    "geo-tri-m4-q17",
+                    "geo-tri-m4-q18",
+                    "geo-tri-m4-q19",
+                    "geo-tri-m4-q20",
+                    "geo-tri-m4-q21",
+                    "geo-tri-m4-q22",
+                    "geo-tri-m4-q23",
+                    "geo-tri-m4-q24",
+                    "geo-tri-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-cir-03",
+              "kind": "practice",
+              "title": "Circles & Tangency — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Circles & Tangency",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Circles & Tangency — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-cir-m3-q01",
+                    "geo-cir-m3-q02",
+                    "geo-cir-m3-q03",
+                    "geo-cir-m3-q04",
+                    "geo-cir-m3-q05",
+                    "geo-cir-m3-q06",
+                    "geo-cir-m3-q07",
+                    "geo-cir-m3-q08",
+                    "geo-cir-m3-q09",
+                    "geo-cir-m3-q10",
+                    "geo-cir-m3-q11",
+                    "geo-cir-m3-q12",
+                    "geo-cir-m3-q13",
+                    "geo-cir-m3-q14",
+                    "geo-cir-m3-q15",
+                    "geo-cir-m3-q16",
+                    "geo-cir-m3-q17",
+                    "geo-cir-m3-q18",
+                    "geo-cir-m3-q19",
+                    "geo-cir-m3-q20",
+                    "geo-cir-m3-q21",
+                    "geo-cir-m3-q22",
+                    "geo-cir-m3-q23",
+                    "geo-cir-m3-q24",
+                    "geo-cir-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-cir-04",
+              "kind": "practice",
+              "title": "Circles & Tangency — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Circles & Tangency",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Circles & Tangency — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-cir-m4-q01",
+                    "geo-cir-m4-q02",
+                    "geo-cir-m4-q03",
+                    "geo-cir-m4-q04",
+                    "geo-cir-m4-q05",
+                    "geo-cir-m4-q06",
+                    "geo-cir-m4-q07",
+                    "geo-cir-m4-q08",
+                    "geo-cir-m4-q09",
+                    "geo-cir-m4-q10",
+                    "geo-cir-m4-q11",
+                    "geo-cir-m4-q12",
+                    "geo-cir-m4-q13",
+                    "geo-cir-m4-q14",
+                    "geo-cir-m4-q15",
+                    "geo-cir-m4-q16",
+                    "geo-cir-m4-q17",
+                    "geo-cir-m4-q18",
+                    "geo-cir-m4-q19",
+                    "geo-cir-m4-q20",
+                    "geo-cir-m4-q21",
+                    "geo-cir-m4-q22",
+                    "geo-cir-m4-q23",
+                    "geo-cir-m4-q24",
+                    "geo-cir-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-poly-03",
+              "kind": "practice",
+              "title": "Quadrilaterals & Polygons — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Quadrilaterals & Polygons",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Quadrilaterals & Polygons — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-poly-m3-q01",
+                    "geo-poly-m3-q02",
+                    "geo-poly-m3-q03",
+                    "geo-poly-m3-q04",
+                    "geo-poly-m3-q05",
+                    "geo-poly-m3-q06",
+                    "geo-poly-m3-q07",
+                    "geo-poly-m3-q08",
+                    "geo-poly-m3-q09",
+                    "geo-poly-m3-q10",
+                    "geo-poly-m3-q11",
+                    "geo-poly-m3-q12",
+                    "geo-poly-m3-q13",
+                    "geo-poly-m3-q14",
+                    "geo-poly-m3-q15",
+                    "geo-poly-m3-q16",
+                    "geo-poly-m3-q17",
+                    "geo-poly-m3-q18",
+                    "geo-poly-m3-q19",
+                    "geo-poly-m3-q20",
+                    "geo-poly-m3-q21",
+                    "geo-poly-m3-q22",
+                    "geo-poly-m3-q23",
+                    "geo-poly-m3-q24",
+                    "geo-poly-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-poly-04",
+              "kind": "practice",
+              "title": "Quadrilaterals & Polygons — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Quadrilaterals & Polygons",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Quadrilaterals & Polygons — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-poly-m4-q01",
+                    "geo-poly-m4-q02",
+                    "geo-poly-m4-q03",
+                    "geo-poly-m4-q04",
+                    "geo-poly-m4-q05",
+                    "geo-poly-m4-q06",
+                    "geo-poly-m4-q07",
+                    "geo-poly-m4-q08",
+                    "geo-poly-m4-q09",
+                    "geo-poly-m4-q10",
+                    "geo-poly-m4-q11",
+                    "geo-poly-m4-q12",
+                    "geo-poly-m4-q13",
+                    "geo-poly-m4-q14",
+                    "geo-poly-m4-q15",
+                    "geo-poly-m4-q16",
+                    "geo-poly-m4-q17",
+                    "geo-poly-m4-q18",
+                    "geo-poly-m4-q19",
+                    "geo-poly-m4-q20",
+                    "geo-poly-m4-q21",
+                    "geo-poly-m4-q22",
+                    "geo-poly-m4-q23",
+                    "geo-poly-m4-q24",
+                    "geo-poly-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-coord-03",
+              "kind": "practice",
+              "title": "Coordinate Geometry — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Coordinate Geometry",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Coordinate Geometry — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-coord-m3-q01",
+                    "geo-coord-m3-q02",
+                    "geo-coord-m3-q03",
+                    "geo-coord-m3-q04",
+                    "geo-coord-m3-q05",
+                    "geo-coord-m3-q06",
+                    "geo-coord-m3-q07",
+                    "geo-coord-m3-q08",
+                    "geo-coord-m3-q09",
+                    "geo-coord-m3-q10",
+                    "geo-coord-m3-q11",
+                    "geo-coord-m3-q12",
+                    "geo-coord-m3-q13",
+                    "geo-coord-m3-q14",
+                    "geo-coord-m3-q15",
+                    "geo-coord-m3-q16",
+                    "geo-coord-m3-q17",
+                    "geo-coord-m3-q18",
+                    "geo-coord-m3-q19",
+                    "geo-coord-m3-q20",
+                    "geo-coord-m3-q21",
+                    "geo-coord-m3-q22",
+                    "geo-coord-m3-q23",
+                    "geo-coord-m3-q24",
+                    "geo-coord-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-coord-04",
+              "kind": "practice",
+              "title": "Coordinate Geometry — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Coordinate Geometry",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Coordinate Geometry — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-coord-m4-q01",
+                    "geo-coord-m4-q02",
+                    "geo-coord-m4-q03",
+                    "geo-coord-m4-q04",
+                    "geo-coord-m4-q05",
+                    "geo-coord-m4-q06",
+                    "geo-coord-m4-q07",
+                    "geo-coord-m4-q08",
+                    "geo-coord-m4-q09",
+                    "geo-coord-m4-q10",
+                    "geo-coord-m4-q11",
+                    "geo-coord-m4-q12",
+                    "geo-coord-m4-q13",
+                    "geo-coord-m4-q14",
+                    "geo-coord-m4-q15",
+                    "geo-coord-m4-q16",
+                    "geo-coord-m4-q17",
+                    "geo-coord-m4-q18",
+                    "geo-coord-m4-q19",
+                    "geo-coord-m4-q20",
+                    "geo-coord-m4-q21",
+                    "geo-coord-m4-q22",
+                    "geo-coord-m4-q23",
+                    "geo-coord-m4-q24",
+                    "geo-coord-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-m2-03",
+              "kind": "practice",
+              "title": "2D Mensuration — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "2D Mensuration",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "2D Mensuration — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-m2-m3-q01",
+                    "geo-m2-m3-q02",
+                    "geo-m2-m3-q03",
+                    "geo-m2-m3-q04",
+                    "geo-m2-m3-q05",
+                    "geo-m2-m3-q06",
+                    "geo-m2-m3-q07",
+                    "geo-m2-m3-q08",
+                    "geo-m2-m3-q09",
+                    "geo-m2-m3-q10",
+                    "geo-m2-m3-q11",
+                    "geo-m2-m3-q12",
+                    "geo-m2-m3-q13",
+                    "geo-m2-m3-q14",
+                    "geo-m2-m3-q15",
+                    "geo-m2-m3-q16",
+                    "geo-m2-m3-q17",
+                    "geo-m2-m3-q18",
+                    "geo-m2-m3-q19",
+                    "geo-m2-m3-q20",
+                    "geo-m2-m3-q21",
+                    "geo-m2-m3-q22",
+                    "geo-m2-m3-q23",
+                    "geo-m2-m3-q24",
+                    "geo-m2-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-m2-04",
+              "kind": "practice",
+              "title": "2D Mensuration — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "2D Mensuration",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "2D Mensuration — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-m2-m4-q01",
+                    "geo-m2-m4-q02",
+                    "geo-m2-m4-q03",
+                    "geo-m2-m4-q04",
+                    "geo-m2-m4-q05",
+                    "geo-m2-m4-q06",
+                    "geo-m2-m4-q07",
+                    "geo-m2-m4-q08",
+                    "geo-m2-m4-q09",
+                    "geo-m2-m4-q10",
+                    "geo-m2-m4-q11",
+                    "geo-m2-m4-q12",
+                    "geo-m2-m4-q13",
+                    "geo-m2-m4-q14",
+                    "geo-m2-m4-q15",
+                    "geo-m2-m4-q16",
+                    "geo-m2-m4-q17",
+                    "geo-m2-m4-q18",
+                    "geo-m2-m4-q19",
+                    "geo-m2-m4-q20",
+                    "geo-m2-m4-q21",
+                    "geo-m2-m4-q22",
+                    "geo-m2-m4-q23",
+                    "geo-m2-m4-q24",
+                    "geo-m2-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-m3-03",
+              "kind": "practice",
+              "title": "3D Mensuration — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "3D Mensuration",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "3D Mensuration — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-m3-m3-q01",
+                    "geo-m3-m3-q02",
+                    "geo-m3-m3-q03",
+                    "geo-m3-m3-q04",
+                    "geo-m3-m3-q05",
+                    "geo-m3-m3-q06",
+                    "geo-m3-m3-q07",
+                    "geo-m3-m3-q08",
+                    "geo-m3-m3-q09",
+                    "geo-m3-m3-q10",
+                    "geo-m3-m3-q11",
+                    "geo-m3-m3-q12",
+                    "geo-m3-m3-q13",
+                    "geo-m3-m3-q14",
+                    "geo-m3-m3-q15",
+                    "geo-m3-m3-q16",
+                    "geo-m3-m3-q17",
+                    "geo-m3-m3-q18",
+                    "geo-m3-m3-q19",
+                    "geo-m3-m3-q20",
+                    "geo-m3-m3-q21",
+                    "geo-m3-m3-q22",
+                    "geo-m3-m3-q23",
+                    "geo-m3-m3-q24",
+                    "geo-m3-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-m3-04",
+              "kind": "practice",
+              "title": "3D Mensuration — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "3D Mensuration",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "3D Mensuration — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-m3-m4-q01",
+                    "geo-m3-m4-q02",
+                    "geo-m3-m4-q03",
+                    "geo-m3-m4-q04",
+                    "geo-m3-m4-q05",
+                    "geo-m3-m4-q06",
+                    "geo-m3-m4-q07",
+                    "geo-m3-m4-q08",
+                    "geo-m3-m4-q09",
+                    "geo-m3-m4-q10",
+                    "geo-m3-m4-q11",
+                    "geo-m3-m4-q12",
+                    "geo-m3-m4-q13",
+                    "geo-m3-m4-q14",
+                    "geo-m3-m4-q15",
+                    "geo-m3-m4-q16",
+                    "geo-m3-m4-q17",
+                    "geo-m3-m4-q18",
+                    "geo-m3-m4-q19",
+                    "geo-m3-m4-q20",
+                    "geo-m3-m4-q21",
+                    "geo-m3-m4-q22",
+                    "geo-m3-m4-q23",
+                    "geo-m3-m4-q24",
+                    "geo-m3-m4-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-trig-03",
+              "kind": "practice",
+              "title": "Trigonometry & Heights — Mock 03",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Trigonometry & Heights",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Trigonometry & Heights — Mock 03",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-trig-m3-q01",
+                    "geo-trig-m3-q02",
+                    "geo-trig-m3-q03",
+                    "geo-trig-m3-q04",
+                    "geo-trig-m3-q05",
+                    "geo-trig-m3-q06",
+                    "geo-trig-m3-q07",
+                    "geo-trig-m3-q08",
+                    "geo-trig-m3-q09",
+                    "geo-trig-m3-q10",
+                    "geo-trig-m3-q11",
+                    "geo-trig-m3-q12",
+                    "geo-trig-m3-q13",
+                    "geo-trig-m3-q14",
+                    "geo-trig-m3-q15",
+                    "geo-trig-m3-q16",
+                    "geo-trig-m3-q17",
+                    "geo-trig-m3-q18",
+                    "geo-trig-m3-q19",
+                    "geo-trig-m3-q20",
+                    "geo-trig-m3-q21",
+                    "geo-trig-m3-q22",
+                    "geo-trig-m3-q23",
+                    "geo-trig-m3-q24",
+                    "geo-trig-m3-q25"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-geo-trig-04",
+              "kind": "practice",
+              "title": "Trigonometry & Heights — Mock 04",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Geometry",
+              "subtopicGroup": "Trigonometry & Heights",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Original IIM Indore-level Geometry practice. 20 MCQs and 5 short-answer questions; no items are represented as CAT or IPMAT previous-year questions.",
+              "difficulty": "IIM Indore focus · Advanced · Subtopic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Trigonometry & Heights — Mock 04",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "geo-trig-m4-q01",
+                    "geo-trig-m4-q02",
+                    "geo-trig-m4-q03",
+                    "geo-trig-m4-q04",
+                    "geo-trig-m4-q05",
+                    "geo-trig-m4-q06",
+                    "geo-trig-m4-q07",
+                    "geo-trig-m4-q08",
+                    "geo-trig-m4-q09",
+                    "geo-trig-m4-q10",
+                    "geo-trig-m4-q11",
+                    "geo-trig-m4-q12",
+                    "geo-trig-m4-q13",
+                    "geo-trig-m4-q14",
+                    "geo-trig-m4-q15",
+                    "geo-trig-m4-q16",
+                    "geo-trig-m4-q17",
+                    "geo-trig-m4-q18",
+                    "geo-trig-m4-q19",
+                    "geo-trig-m4-q20",
+                    "geo-trig-m4-q21",
+                    "geo-trig-m4-q22",
+                    "geo-trig-m4-q23",
+                    "geo-trig-m4-q24",
+                    "geo-trig-m4-q25"
                   ]
                 }
               ],
@@ -145707,6 +153535,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 6,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -145768,6 +153597,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 26,
             "questionCount": 17,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -145866,6 +153696,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -145917,6 +153748,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -145971,6 +153803,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 7,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146024,6 +153857,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 16,
             "questionCount": 11,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146095,6 +153929,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 5,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146148,6 +153983,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146205,6 +154041,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146252,6 +154089,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146299,6 +154137,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 5,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146348,6 +154187,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146391,6 +154231,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146436,6 +154277,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 14,
             "questionCount": 9,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146493,6 +154335,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146536,6 +154379,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146577,6 +154421,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146618,6 +154463,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146661,6 +154507,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146706,6 +154553,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 22,
             "questionCount": 15,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146775,6 +154623,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 24,
             "questionCount": 16,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146846,6 +154695,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 15,
             "questionCount": 10,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146905,6 +154755,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 7,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -146958,6 +154809,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 7,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147011,6 +154863,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 18,
             "questionCount": 12,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147074,6 +154927,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 12,
             "questionCount": 8,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147129,6 +154983,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147174,6 +155029,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 7,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147227,6 +155083,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 15,
             "questionCount": 10,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147286,6 +155143,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147305,6 +155163,440 @@ window.ORBIT_MOCK_DATA = {
                 "count": 1,
                 "questionIds": [
                   "jip21-lr-09"
+                ]
+              }
+            ]
+          }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-arithmetic-cat-simple-compound-interest",
+            "kind": "topicmock",
+            "title": "Simple & Compound Interest — 8 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Simple & Compound Interest",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Simple & Compound Interest"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2018 (2) · CAT 2019 (2) · CAT 2020 (1) · CAT 2021 (1) · CAT 2023 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-03": "CAT 2018",
+              "cat-2018-slot-2-qa-05": "CAT 2018",
+              "cat-2019-slot-1-qa-29": "CAT 2019",
+              "cat-2019-slot-2-qa-32": "CAT 2019",
+              "cat-pyq-2020-qa-03": "CAT 2020",
+              "cat-pyq-2021-qa-10": "CAT 2021",
+              "cat-pyq-2023-qa-16": "CAT 2023",
+              "cat-pyq-2024-qa-14": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Simple & Compound Interest",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-03",
+                  "cat-2018-slot-2-qa-05",
+                  "cat-2019-slot-1-qa-29",
+                  "cat-2019-slot-2-qa-32",
+                  "cat-pyq-2020-qa-03",
+                  "cat-pyq-2021-qa-10",
+                  "cat-pyq-2023-qa-16",
+                  "cat-pyq-2024-qa-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-speed-time-distance",
+            "kind": "topicmock",
+            "title": "Speed, Time & Distance — 14 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Speed, Time & Distance",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Speed, Time & Distance"
+            },
+            "durationMin": 21,
+            "questionCount": 14,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2018 (4) · CAT 2019 (2) · CAT 2020 (4) · CAT 2021 (1) · CAT 2023 (2) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-01": "CAT 2018",
+              "cat-2018-slot-2-qa-01": "CAT 2018",
+              "cat-2018-slot-1-qa-02": "CAT 2018",
+              "cat-2018-slot-2-qa-02": "CAT 2018",
+              "cat-2019-slot-2-qa-14": "CAT 2019",
+              "cat-2019-slot-1-qa-20": "CAT 2019",
+              "cat-pyq-2020-qa-04": "CAT 2020",
+              "cat-pyq-2020-qa-07": "CAT 2020",
+              "cat-pyq-2020-qa-14": "CAT 2020",
+              "cat-pyq-2020-qa-19": "CAT 2020",
+              "cat-pyq-2021-qa-21": "CAT 2021",
+              "cat-pyq-2023-qa-13": "CAT 2023",
+              "cat-pyq-2023-qa-15": "CAT 2023",
+              "cat-pyq-2024-qa-21": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Speed, Time & Distance",
+                "qtype": "mixed",
+                "count": 14,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-01",
+                  "cat-2018-slot-2-qa-01",
+                  "cat-2018-slot-1-qa-02",
+                  "cat-2018-slot-2-qa-02",
+                  "cat-2019-slot-2-qa-14",
+                  "cat-2019-slot-1-qa-20",
+                  "cat-pyq-2020-qa-04",
+                  "cat-pyq-2020-qa-07",
+                  "cat-pyq-2020-qa-14",
+                  "cat-pyq-2020-qa-19",
+                  "cat-pyq-2021-qa-21",
+                  "cat-pyq-2023-qa-13",
+                  "cat-pyq-2023-qa-15",
+                  "cat-pyq-2024-qa-21"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-averages",
+            "kind": "topicmock",
+            "title": "Averages — 9 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Averages",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Averages"
+            },
+            "durationMin": 14,
+            "questionCount": 9,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2018 (2) · CAT 2020 (2) · CAT 2021 (2) · CAT 2023 (2) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-2-qa-03": "CAT 2018",
+              "cat-2018-slot-1-qa-05": "CAT 2018",
+              "cat-pyq-2020-qa-08": "CAT 2020",
+              "cat-pyq-2020-qa-10": "CAT 2020",
+              "cat-pyq-2021-qa-07": "CAT 2021",
+              "cat-pyq-2021-qa-16": "CAT 2021",
+              "cat-pyq-2023-qa-08": "CAT 2023",
+              "cat-pyq-2023-qa-10": "CAT 2023",
+              "cat-pyq-2024-qa-13": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Averages",
+                "qtype": "mixed",
+                "count": 9,
+                "questionIds": [
+                  "cat-2018-slot-2-qa-03",
+                  "cat-2018-slot-1-qa-05",
+                  "cat-pyq-2020-qa-08",
+                  "cat-pyq-2020-qa-10",
+                  "cat-pyq-2021-qa-07",
+                  "cat-pyq-2021-qa-16",
+                  "cat-pyq-2023-qa-08",
+                  "cat-pyq-2023-qa-10",
+                  "cat-pyq-2024-qa-13"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-profit-loss-discount",
+            "kind": "topicmock",
+            "title": "Profit, Loss & Discount — 5 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Profit, Loss & Discount",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Profit, Loss & Discount"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (1) · CAT 2021 (2) · CAT 2023 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2020-qa-12": "CAT 2020",
+              "cat-pyq-2021-qa-03": "CAT 2021",
+              "cat-pyq-2021-qa-09": "CAT 2021",
+              "cat-pyq-2023-qa-12": "CAT 2023",
+              "cat-pyq-2024-qa-12": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Profit, Loss & Discount",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2020-qa-12",
+                  "cat-pyq-2021-qa-03",
+                  "cat-pyq-2021-qa-09",
+                  "cat-pyq-2023-qa-12",
+                  "cat-pyq-2024-qa-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-mixtures-alligation",
+            "kind": "topicmock",
+            "title": "Mixtures & Alligation — 9 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Mixtures & Alligation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mixtures & Alligation"
+            },
+            "durationMin": 14,
+            "questionCount": 9,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2019 (1) · CAT 2020 (3) · CAT 2021 (2) · CAT 2023 (2) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2019-slot-1-qa-15": "CAT 2019",
+              "cat-pyq-2020-qa-15": "CAT 2020",
+              "cat-pyq-2020-qa-24": "CAT 2020",
+              "cat-pyq-2020-qa-26": "CAT 2020",
+              "cat-pyq-2021-qa-05": "CAT 2021",
+              "cat-pyq-2021-qa-11": "CAT 2021",
+              "cat-pyq-2023-qa-05": "CAT 2023",
+              "cat-pyq-2023-qa-11": "CAT 2023",
+              "cat-pyq-2024-qa-20": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mixtures & Alligation",
+                "qtype": "mixed",
+                "count": 9,
+                "questionIds": [
+                  "cat-2019-slot-1-qa-15",
+                  "cat-pyq-2020-qa-15",
+                  "cat-pyq-2020-qa-24",
+                  "cat-pyq-2020-qa-26",
+                  "cat-pyq-2021-qa-05",
+                  "cat-pyq-2021-qa-11",
+                  "cat-pyq-2023-qa-05",
+                  "cat-pyq-2023-qa-11",
+                  "cat-pyq-2024-qa-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-percentages",
+            "kind": "topicmock",
+            "title": "Percentages — 5 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Percentages",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Percentages"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2019 (3) · CAT 2020 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019, CAT 2020, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2019-slot-2-qa-17": "CAT 2019",
+              "cat-2019-slot-1-qa-23": "CAT 2019",
+              "cat-2019-slot-2-qa-34": "CAT 2019",
+              "cat-pyq-2020-qa-23": "CAT 2020",
+              "cat-pyq-2024-qa-18": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Percentages",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-2019-slot-2-qa-17",
+                  "cat-2019-slot-1-qa-23",
+                  "cat-2019-slot-2-qa-34",
+                  "cat-pyq-2020-qa-23",
+                  "cat-pyq-2024-qa-18"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-time-work-pipes",
+            "kind": "topicmock",
+            "title": "Time, Work & Pipes — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Time, Work & Pipes",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Time, Work & Pipes"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (2) · CAT 2023 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2021-qa-12": "CAT 2021",
+              "cat-pyq-2021-qa-19": "CAT 2021",
+              "cat-pyq-2023-qa-14": "CAT 2023",
+              "cat-pyq-2024-qa-04": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Time, Work & Pipes",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2021-qa-12",
+                  "cat-pyq-2021-qa-19",
+                  "cat-pyq-2023-qa-14",
+                  "cat-pyq-2024-qa-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-ratio-proportion-variation",
+            "kind": "topicmock",
+            "title": "Ratio, Proportion & Variation — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Ratio, Proportion & Variation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Ratio, Proportion & Variation"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2021-qa-17": "CAT 2021",
+              "cat-pyq-2024-qa-15": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Ratio, Proportion & Variation",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "cat-pyq-2021-qa-17",
+                  "cat-pyq-2024-qa-15"
                 ]
               }
             ]
@@ -147331,6 +155623,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147372,6 +155665,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 12,
             "questionCount": 8,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147427,6 +155721,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 15,
             "questionCount": 10,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147490,6 +155785,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 15,
             "questionCount": 10,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147549,6 +155845,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 22,
             "questionCount": 15,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147618,6 +155915,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 32,
             "questionCount": 21,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147703,6 +156001,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 33,
             "questionCount": 22,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147786,6 +156085,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147831,6 +156131,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147874,6 +156175,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147917,6 +156219,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -147962,6 +156265,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148003,6 +156307,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148044,6 +156349,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148089,6 +156395,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148138,6 +156445,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 12,
             "questionCount": 8,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148193,6 +156501,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 15,
             "questionCount": 10,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148252,6 +156561,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148293,6 +156603,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148336,6 +156647,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 16,
             "questionCount": 11,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148397,6 +156709,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148444,6 +156757,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 6,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148477,6 +156791,286 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-algebra-cat-quadratic-equations",
+            "kind": "topicmock",
+            "title": "Quadratic Equations — 16 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Quadratic Equations",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Quadratic Equations"
+            },
+            "durationMin": 24,
+            "questionCount": 16,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2018 (4) · CAT 2019 (3) · CAT 2020 (2) · CAT 2021 (1) · CAT 2023 (4) · CAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-26": "CAT 2018",
+              "cat-2018-slot-2-qa-27": "CAT 2018",
+              "cat-2018-slot-1-qa-30": "CAT 2018",
+              "cat-2018-slot-2-qa-31": "CAT 2018",
+              "cat-2019-slot-2-qa-10": "CAT 2019",
+              "cat-2019-slot-1-qa-19": "CAT 2019",
+              "cat-2019-slot-1-qa-33": "CAT 2019",
+              "cat-pyq-2020-qa-02": "CAT 2020",
+              "cat-pyq-2020-qa-11": "CAT 2020",
+              "cat-pyq-2021-qa-01": "CAT 2021",
+              "cat-pyq-2023-qa-01": "CAT 2023",
+              "cat-pyq-2023-qa-04": "CAT 2023",
+              "cat-pyq-2023-qa-06": "CAT 2023",
+              "cat-pyq-2023-qa-07": "CAT 2023",
+              "cat-pyq-2024-qa-10": "CAT 2024",
+              "cat-pyq-2024-qa-17": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Quadratic Equations",
+                "qtype": "mixed",
+                "count": 16,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-26",
+                  "cat-2018-slot-2-qa-27",
+                  "cat-2018-slot-1-qa-30",
+                  "cat-2018-slot-2-qa-31",
+                  "cat-2019-slot-2-qa-10",
+                  "cat-2019-slot-1-qa-19",
+                  "cat-2019-slot-1-qa-33",
+                  "cat-pyq-2020-qa-02",
+                  "cat-pyq-2020-qa-11",
+                  "cat-pyq-2021-qa-01",
+                  "cat-pyq-2023-qa-01",
+                  "cat-pyq-2023-qa-04",
+                  "cat-pyq-2023-qa-06",
+                  "cat-pyq-2023-qa-07",
+                  "cat-pyq-2024-qa-10",
+                  "cat-pyq-2024-qa-17"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-cat-logarithms",
+            "kind": "topicmock",
+            "title": "Logarithms — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Logarithms",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Logarithms"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (2) · CAT 2021 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020, CAT 2021, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2020-qa-05": "CAT 2020",
+              "cat-pyq-2020-qa-21": "CAT 2020",
+              "cat-pyq-2021-qa-04": "CAT 2021",
+              "cat-pyq-2024-qa-07": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Logarithms",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2020-qa-05",
+                  "cat-pyq-2020-qa-21",
+                  "cat-pyq-2021-qa-04",
+                  "cat-pyq-2024-qa-07"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-cat-indices-surds",
+            "kind": "topicmock",
+            "title": "Indices & Surds — 8 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Indices & Surds",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Indices & Surds"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2019 (2) · CAT 2020 (1) · CAT 2023 (2) · CAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019, CAT 2020, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2019-slot-2-qa-06": "CAT 2019",
+              "cat-2019-slot-2-qa-31": "CAT 2019",
+              "cat-pyq-2020-qa-06": "CAT 2020",
+              "cat-pyq-2023-qa-02": "CAT 2023",
+              "cat-pyq-2023-qa-21": "CAT 2023",
+              "cat-pyq-2024-qa-02": "CAT 2024",
+              "cat-pyq-2024-qa-05": "CAT 2024",
+              "cat-pyq-2024-qa-08": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Indices & Surds",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "cat-2019-slot-2-qa-06",
+                  "cat-2019-slot-2-qa-31",
+                  "cat-pyq-2020-qa-06",
+                  "cat-pyq-2023-qa-02",
+                  "cat-pyq-2023-qa-21",
+                  "cat-pyq-2024-qa-02",
+                  "cat-pyq-2024-qa-05",
+                  "cat-pyq-2024-qa-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-cat-inequalities-modulus",
+            "kind": "topicmock",
+            "title": "Inequalities & Modulus — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Inequalities & Modulus",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Inequalities & Modulus"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2018 (1) · CAT 2021 (2) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2021, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-2-qa-28": "CAT 2018",
+              "cat-pyq-2021-qa-02": "CAT 2021",
+              "cat-pyq-2021-qa-08": "CAT 2021",
+              "cat-pyq-2024-qa-01": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Inequalities & Modulus",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-2018-slot-2-qa-28",
+                  "cat-pyq-2021-qa-02",
+                  "cat-pyq-2021-qa-08",
+                  "cat-pyq-2024-qa-01"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-cat-sequences-series",
+            "kind": "topicmock",
+            "title": "Sequences & Series — 7 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Sequences & Series",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Sequences & Series"
+            },
+            "durationMin": 10,
+            "questionCount": 7,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2018 (1) · CAT 2019 (2) · CAT 2021 (2) · CAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2021, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-2-qa-30": "CAT 2018",
+              "cat-2019-slot-1-qa-12": "CAT 2019",
+              "cat-2019-slot-2-qa-29": "CAT 2019",
+              "cat-pyq-2021-qa-18": "CAT 2021",
+              "cat-pyq-2021-qa-22": "CAT 2021",
+              "cat-pyq-2024-qa-09": "CAT 2024",
+              "cat-pyq-2024-qa-19": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sequences & Series",
+                "qtype": "mixed",
+                "count": 7,
+                "questionIds": [
+                  "cat-2018-slot-2-qa-30",
+                  "cat-2019-slot-1-qa-12",
+                  "cat-2019-slot-2-qa-29",
+                  "cat-pyq-2021-qa-18",
+                  "cat-pyq-2021-qa-22",
+                  "cat-pyq-2024-qa-09",
+                  "cat-pyq-2024-qa-19"
+                ]
+              }
+            ]
+          }
         ]
       },
       "geometry": {
@@ -148499,6 +157093,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 30,
             "questionCount": 20,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148578,6 +157173,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148621,6 +157217,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148668,6 +157265,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 38,
             "questionCount": 25,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148757,6 +157355,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 15,
             "questionCount": 10,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148818,6 +157417,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148863,6 +157463,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148904,6 +157505,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148945,6 +157547,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -148988,6 +157591,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 15,
             "questionCount": 10,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149047,6 +157651,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 7,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149100,6 +157705,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 24,
             "questionCount": 16,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149171,6 +157777,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149214,6 +157821,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 15,
             "questionCount": 10,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149255,6 +157863,122 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-geometry-cat-mensuration",
+            "kind": "topicmock",
+            "title": "Mensuration — 5 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Mensuration",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mensuration"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2018 (1) · CAT 2020 (3) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2020, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-20": "CAT 2018",
+              "cat-pyq-2020-qa-16": "CAT 2020",
+              "cat-pyq-2020-qa-17": "CAT 2020",
+              "cat-pyq-2020-qa-22": "CAT 2020",
+              "cat-pyq-2024-qa-06": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mensuration",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-20",
+                  "cat-pyq-2020-qa-16",
+                  "cat-pyq-2020-qa-17",
+                  "cat-pyq-2020-qa-22",
+                  "cat-pyq-2024-qa-06"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-cat-triangles-polygons",
+            "kind": "topicmock",
+            "title": "Triangles & Polygons — 12 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Triangles & Polygons",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Triangles & Polygons"
+            },
+            "durationMin": 18,
+            "questionCount": 12,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2018 (1) · CAT 2019 (3) · CAT 2020 (1) · CAT 2021 (3) · CAT 2023 (3) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-2-qa-20": "CAT 2018",
+              "cat-2019-slot-1-qa-06": "CAT 2019",
+              "cat-2019-slot-1-qa-08": "CAT 2019",
+              "cat-2019-slot-2-qa-11": "CAT 2019",
+              "cat-pyq-2020-qa-18": "CAT 2020",
+              "cat-pyq-2021-qa-06": "CAT 2021",
+              "cat-pyq-2021-qa-14": "CAT 2021",
+              "cat-pyq-2021-qa-15": "CAT 2021",
+              "cat-pyq-2023-qa-17": "CAT 2023",
+              "cat-pyq-2023-qa-18": "CAT 2023",
+              "cat-pyq-2023-qa-19": "CAT 2023",
+              "cat-pyq-2024-qa-16": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Triangles & Polygons",
+                "qtype": "mixed",
+                "count": 12,
+                "questionIds": [
+                  "cat-2018-slot-2-qa-20",
+                  "cat-2019-slot-1-qa-06",
+                  "cat-2019-slot-1-qa-08",
+                  "cat-2019-slot-2-qa-11",
+                  "cat-pyq-2020-qa-18",
+                  "cat-pyq-2021-qa-06",
+                  "cat-pyq-2021-qa-14",
+                  "cat-pyq-2021-qa-15",
+                  "cat-pyq-2023-qa-17",
+                  "cat-pyq-2023-qa-18",
+                  "cat-pyq-2023-qa-19",
+                  "cat-pyq-2024-qa-16"
+                ]
+              }
+            ]
+          }
         ]
       },
       "numbers": {
@@ -149277,6 +158001,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149376,6 +158101,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149419,6 +158145,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 28,
             "questionCount": 19,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149502,6 +158229,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 16,
             "questionCount": 11,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149563,6 +158291,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 14,
             "questionCount": 9,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149602,6 +158331,98 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-numbers-cat-number-system",
+            "kind": "topicmock",
+            "title": "Number System — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System",
+            "section": "numbers",
+            "subtopicGroup": "Number System",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Number System"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2018 (2) · CAT 2023 (1) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-27": "CAT 2018",
+              "cat-2018-slot-1-qa-28": "CAT 2018",
+              "cat-pyq-2023-qa-03": "CAT 2023",
+              "cat-pyq-2024-qa-22": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Number System",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-27",
+                  "cat-2018-slot-1-qa-28",
+                  "cat-pyq-2023-qa-03",
+                  "cat-pyq-2024-qa-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-numbers-cat-sets-venn-diagrams",
+            "kind": "topicmock",
+            "title": "Sets & Venn Diagrams — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System",
+            "section": "numbers",
+            "subtopicGroup": "Sets & Venn Diagrams",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Sets & Venn Diagrams"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-qa-11": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sets & Venn Diagrams",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "cat-pyq-2024-qa-11"
+                ]
+              }
+            ]
+          }
         ]
       },
       "modern": {
@@ -149624,6 +158445,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 30,
             "questionCount": 20,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149703,6 +158525,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 18,
             "questionCount": 12,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149766,6 +158589,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 22,
             "questionCount": 15,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149835,6 +158659,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 7,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149890,6 +158715,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 7,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149943,6 +158769,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -149986,6 +158813,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150029,6 +158857,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 14,
             "questionCount": 9,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150068,6 +158897,84 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-modern-cat-permutation-combination",
+            "kind": "topicmock",
+            "title": "Permutation & Combination — 18 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Modern Maths",
+            "section": "modern",
+            "subtopicGroup": "Permutation & Combination",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Permutation & Combination"
+            },
+            "durationMin": 27,
+            "questionCount": 18,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2018 (5) · CAT 2019 (4) · CAT 2020 (4) · CAT 2021 (2) · CAT 2023 (2) · CAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-2018-slot-1-qa-04": "CAT 2018",
+              "cat-2018-slot-2-qa-04": "CAT 2018",
+              "cat-2018-slot-2-qa-29": "CAT 2018",
+              "cat-2018-slot-1-qa-29": "CAT 2018",
+              "cat-2018-slot-1-qa-31": "CAT 2018",
+              "cat-2019-slot-1-qa-02": "CAT 2019",
+              "cat-2019-slot-1-qa-16": "CAT 2019",
+              "cat-2019-slot-2-qa-22": "CAT 2019",
+              "cat-2019-slot-2-qa-26": "CAT 2019",
+              "cat-pyq-2020-qa-01": "CAT 2020",
+              "cat-pyq-2020-qa-13": "CAT 2020",
+              "cat-pyq-2020-qa-20": "CAT 2020",
+              "cat-pyq-2020-qa-25": "CAT 2020",
+              "cat-pyq-2021-qa-13": "CAT 2021",
+              "cat-pyq-2021-qa-20": "CAT 2021",
+              "cat-pyq-2023-qa-20": "CAT 2023",
+              "cat-pyq-2023-qa-22": "CAT 2023",
+              "cat-pyq-2024-qa-03": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Permutation & Combination",
+                "qtype": "mixed",
+                "count": 18,
+                "questionIds": [
+                  "cat-2018-slot-1-qa-04",
+                  "cat-2018-slot-2-qa-04",
+                  "cat-2018-slot-2-qa-29",
+                  "cat-2018-slot-1-qa-29",
+                  "cat-2018-slot-1-qa-31",
+                  "cat-2019-slot-1-qa-02",
+                  "cat-2019-slot-1-qa-16",
+                  "cat-2019-slot-2-qa-22",
+                  "cat-2019-slot-2-qa-26",
+                  "cat-pyq-2020-qa-01",
+                  "cat-pyq-2020-qa-13",
+                  "cat-pyq-2020-qa-20",
+                  "cat-pyq-2020-qa-25",
+                  "cat-pyq-2021-qa-13",
+                  "cat-pyq-2021-qa-20",
+                  "cat-pyq-2023-qa-20",
+                  "cat-pyq-2023-qa-22",
+                  "cat-pyq-2024-qa-03"
+                ]
+              }
+            ]
+          }
         ]
       },
       "varc": {
@@ -150090,6 +158997,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150132,7 +159040,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 30,
@@ -150189,6 +159097,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150231,7 +159140,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 30,
@@ -150288,6 +159197,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 44,
             "questionCount": 29,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150329,7 +159239,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 29,
@@ -150385,6 +159295,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 40,
             "questionCount": 27,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150424,7 +159335,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Paragraph Completion",
                 "qtype": "mixed",
                 "count": 27,
@@ -150478,6 +159389,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150520,7 +159432,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Para Jumbles",
                 "qtype": "mixed",
                 "count": 30,
@@ -150577,6 +159489,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150593,7 +159506,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Para Jumbles",
                 "qtype": "mixed",
                 "count": 4,
@@ -150624,6 +159537,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150666,7 +159580,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Sentence Correction",
                 "qtype": "mixed",
                 "count": 30,
@@ -150723,6 +159637,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 6,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150741,7 +159656,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Sentence Correction",
                 "qtype": "mixed",
                 "count": 6,
@@ -150774,6 +159689,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150787,7 +159703,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Grammar & Usage",
                 "qtype": "mixed",
                 "count": 1,
@@ -150815,6 +159731,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 20,
             "questionCount": 13,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150840,7 +159757,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Sentence Completion",
                 "qtype": "mixed",
                 "count": 13,
@@ -150880,6 +159797,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -150922,7 +159840,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Vocabulary",
                 "qtype": "mixed",
                 "count": 30,
@@ -150979,6 +159897,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151021,7 +159940,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Vocabulary",
                 "qtype": "mixed",
                 "count": 30,
@@ -151078,6 +159997,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 40,
             "questionCount": 27,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151117,7 +160037,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Vocabulary",
                 "qtype": "mixed",
                 "count": 27,
@@ -151171,6 +160091,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151213,7 +160134,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Idioms & Phrases",
                 "qtype": "mixed",
                 "count": 30,
@@ -151270,6 +160191,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 12,
             "questionCount": 8,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151290,7 +160212,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Idioms & Phrases",
                 "qtype": "mixed",
                 "count": 8,
@@ -151327,6 +160249,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 27,
             "questionCount": 18,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151357,7 +160280,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 18,
@@ -151402,6 +160325,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 5,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151419,7 +160343,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Para Jumbles",
                 "qtype": "mixed",
                 "count": 5,
@@ -151451,6 +160375,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 18,
             "questionCount": 12,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151475,7 +160400,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Grammar & Usage",
                 "qtype": "mixed",
                 "count": 12,
@@ -151514,6 +160439,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151529,7 +160455,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Sentence Completion",
                 "qtype": "mixed",
                 "count": 3,
@@ -151559,6 +160485,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 20,
             "questionCount": 13,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151584,7 +160511,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Vocabulary",
                 "qtype": "mixed",
                 "count": 13,
@@ -151624,6 +160551,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151638,7 +160566,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Idioms & Phrases",
                 "qtype": "mixed",
                 "count": 2,
@@ -151667,6 +160595,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151682,7 +160611,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Critical Reasoning",
                 "qtype": "mixed",
                 "count": 3,
@@ -151714,6 +160643,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151756,7 +160686,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 30,
@@ -151813,6 +160743,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151828,7 +160759,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
                 "count": 3,
@@ -151858,6 +160789,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 24,
             "questionCount": 16,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151886,7 +160818,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Para Jumbles",
                 "qtype": "mixed",
                 "count": 16,
@@ -151929,6 +160861,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 27,
             "questionCount": 18,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -151959,7 +160892,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Grammar & Usage",
                 "qtype": "mixed",
                 "count": 18,
@@ -152004,6 +160937,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152017,7 +160951,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Sentence Completion",
                 "qtype": "mixed",
                 "count": 1,
@@ -152045,6 +160979,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 24,
             "questionCount": 16,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152073,7 +161008,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Vocabulary",
                 "qtype": "mixed",
                 "count": 16,
@@ -152116,6 +161051,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 34,
             "questionCount": 23,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152151,7 +161087,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Synonyms & Antonyms",
                 "qtype": "mixed",
                 "count": 23,
@@ -152201,6 +161137,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 33,
             "questionCount": 22,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152235,7 +161172,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Idioms & Phrases",
                 "qtype": "mixed",
                 "count": 22,
@@ -152284,6 +161221,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 26,
             "questionCount": 17,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152313,7 +161251,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Parts of Speech",
                 "qtype": "mixed",
                 "count": 17,
@@ -152357,6 +161295,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 16,
             "questionCount": 11,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152380,7 +161319,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Active & Passive",
                 "qtype": "mixed",
                 "count": 11,
@@ -152418,6 +161357,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 14,
             "questionCount": 9,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152439,7 +161379,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Direct & Indirect",
                 "qtype": "mixed",
                 "count": 9,
@@ -152475,6 +161415,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152517,7 +161458,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Grammatical Error",
                 "qtype": "mixed",
                 "count": 30,
@@ -152574,6 +161515,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152590,7 +161532,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "VARC",
                 "label": "Grammatical Error",
                 "qtype": "mixed",
                 "count": 4,
@@ -152599,6 +161541,958 @@ window.ORBIT_MOCK_DATA = {
                   "jip26-va-14",
                   "jip26-va-16",
                   "jip26-va-27"
+                ]
+              }
+            ]
+          }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-varc-cat-para-jumbles",
+            "kind": "topicmock",
+            "title": "Para Jumbles — 16 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Para Jumbles",
+            "negative": 0,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Para Jumbles"
+            },
+            "durationMin": 24,
+            "questionCount": 16,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (5) · CAT 2021 (5) · CAT 2023 (4) · CAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2020-varc-19": "CAT 2020",
+              "cat-pyq-2020-varc-21": "CAT 2020",
+              "cat-pyq-2020-varc-24": "CAT 2020",
+              "cat-pyq-2020-varc-25": "CAT 2020",
+              "cat-pyq-2020-varc-26": "CAT 2020",
+              "cat-pyq-2021-varc-18": "CAT 2021",
+              "cat-pyq-2021-varc-19": "CAT 2021",
+              "cat-pyq-2021-varc-20": "CAT 2021",
+              "cat-pyq-2021-varc-21": "CAT 2021",
+              "cat-pyq-2021-varc-22": "CAT 2021",
+              "cat-pyq-2023-varc-19": "CAT 2023",
+              "cat-pyq-2023-varc-20": "CAT 2023",
+              "cat-pyq-2023-varc-21": "CAT 2023",
+              "cat-pyq-2023-varc-22": "CAT 2023",
+              "cat-pyq-2024-varc-12": "CAT 2024",
+              "cat-pyq-2024-varc-24": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Para Jumbles",
+                "qtype": "mixed",
+                "count": 16,
+                "questionIds": [
+                  "cat-pyq-2020-varc-19",
+                  "cat-pyq-2020-varc-21",
+                  "cat-pyq-2020-varc-24",
+                  "cat-pyq-2020-varc-25",
+                  "cat-pyq-2020-varc-26",
+                  "cat-pyq-2021-varc-18",
+                  "cat-pyq-2021-varc-19",
+                  "cat-pyq-2021-varc-20",
+                  "cat-pyq-2021-varc-21",
+                  "cat-pyq-2021-varc-22",
+                  "cat-pyq-2023-varc-19",
+                  "cat-pyq-2023-varc-20",
+                  "cat-pyq-2023-varc-21",
+                  "cat-pyq-2023-varc-22",
+                  "cat-pyq-2024-varc-12",
+                  "cat-pyq-2024-varc-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-para-summary",
+            "kind": "topicmock",
+            "title": "Para Summary — 11 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Para Summary",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Para Summary"
+            },
+            "durationMin": 16,
+            "questionCount": 11,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (3) · CAT 2021 (3) · CAT 2023 (2) · CAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020, CAT 2021, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2020-varc-20": "CAT 2020",
+              "cat-pyq-2020-varc-22": "CAT 2020",
+              "cat-pyq-2020-varc-23": "CAT 2020",
+              "cat-pyq-2021-varc-17": "CAT 2021",
+              "cat-pyq-2021-varc-23": "CAT 2021",
+              "cat-pyq-2021-varc-24": "CAT 2021",
+              "cat-pyq-2023-varc-23": "CAT 2023",
+              "cat-pyq-2023-varc-24": "CAT 2023",
+              "cat-pyq-2024-varc-11": "CAT 2024",
+              "cat-pyq-2024-varc-13": "CAT 2024",
+              "cat-pyq-2024-varc-23": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Para Summary",
+                "qtype": "mixed",
+                "count": 11,
+                "questionIds": [
+                  "cat-pyq-2020-varc-20",
+                  "cat-pyq-2020-varc-22",
+                  "cat-pyq-2020-varc-23",
+                  "cat-pyq-2021-varc-17",
+                  "cat-pyq-2021-varc-23",
+                  "cat-pyq-2021-varc-24",
+                  "cat-pyq-2023-varc-23",
+                  "cat-pyq-2023-varc-24",
+                  "cat-pyq-2024-varc-11",
+                  "cat-pyq-2024-varc-13",
+                  "cat-pyq-2024-varc-23"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-paragraph-completion",
+            "kind": "topicmock",
+            "title": "Paragraph Completion — 5 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Paragraph Completion",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Paragraph Completion"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2023 (2) · CAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2023-varc-17": "CAT 2023",
+              "cat-pyq-2023-varc-18": "CAT 2023",
+              "cat-pyq-2024-varc-05": "CAT 2024",
+              "cat-pyq-2024-varc-10": "CAT 2024",
+              "cat-pyq-2024-varc-22": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Paragraph Completion",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2023-varc-17",
+                  "cat-pyq-2023-varc-18",
+                  "cat-pyq-2024-varc-05",
+                  "cat-pyq-2024-varc-10",
+                  "cat-pyq-2024-varc-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-1",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 1 — 5 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-varc-01": "CAT 2020",
+              "cat-pyq-2020-varc-02": "CAT 2020",
+              "cat-pyq-2020-varc-03": "CAT 2020",
+              "cat-pyq-2020-varc-04": "CAT 2020",
+              "cat-pyq-2020-varc-05": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2020-varc-01",
+                  "cat-pyq-2020-varc-02",
+                  "cat-pyq-2020-varc-03",
+                  "cat-pyq-2020-varc-04",
+                  "cat-pyq-2020-varc-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-2",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 2 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-varc-06": "CAT 2020",
+              "cat-pyq-2020-varc-07": "CAT 2020",
+              "cat-pyq-2020-varc-08": "CAT 2020",
+              "cat-pyq-2020-varc-09": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2020-varc-06",
+                  "cat-pyq-2020-varc-07",
+                  "cat-pyq-2020-varc-08",
+                  "cat-pyq-2020-varc-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-3",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 3 — 3 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 3,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-varc-10": "CAT 2020",
+              "cat-pyq-2020-varc-11": "CAT 2020",
+              "cat-pyq-2020-varc-12": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "cat-pyq-2020-varc-10",
+                  "cat-pyq-2020-varc-11",
+                  "cat-pyq-2020-varc-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-4",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 4 — 5 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 4,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-varc-14": "CAT 2020",
+              "cat-pyq-2020-varc-15": "CAT 2020",
+              "cat-pyq-2020-varc-16": "CAT 2020",
+              "cat-pyq-2020-varc-17": "CAT 2020",
+              "cat-pyq-2020-varc-18": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2020-varc-14",
+                  "cat-pyq-2020-varc-15",
+                  "cat-pyq-2020-varc-16",
+                  "cat-pyq-2020-varc-17",
+                  "cat-pyq-2020-varc-18"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-5",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 5 — 3 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 5,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-varc-02": "CAT 2021",
+              "cat-pyq-2021-varc-03": "CAT 2021",
+              "cat-pyq-2021-varc-04": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "cat-pyq-2021-varc-02",
+                  "cat-pyq-2021-varc-03",
+                  "cat-pyq-2021-varc-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-6",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 6 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 6,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-varc-05": "CAT 2021",
+              "cat-pyq-2021-varc-06": "CAT 2021",
+              "cat-pyq-2021-varc-07": "CAT 2021",
+              "cat-pyq-2021-varc-08": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2021-varc-05",
+                  "cat-pyq-2021-varc-06",
+                  "cat-pyq-2021-varc-07",
+                  "cat-pyq-2021-varc-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-7",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 7 — 3 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 7,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-varc-09": "CAT 2021",
+              "cat-pyq-2021-varc-10": "CAT 2021",
+              "cat-pyq-2021-varc-12": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "cat-pyq-2021-varc-09",
+                  "cat-pyq-2021-varc-10",
+                  "cat-pyq-2021-varc-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-8",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 8 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 8,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-varc-13": "CAT 2021",
+              "cat-pyq-2021-varc-14": "CAT 2021",
+              "cat-pyq-2021-varc-15": "CAT 2021",
+              "cat-pyq-2021-varc-16": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2021-varc-13",
+                  "cat-pyq-2021-varc-14",
+                  "cat-pyq-2021-varc-15",
+                  "cat-pyq-2021-varc-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-9",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 9 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 9,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-varc-01": "CAT 2023",
+              "cat-pyq-2023-varc-02": "CAT 2023",
+              "cat-pyq-2023-varc-03": "CAT 2023",
+              "cat-pyq-2023-varc-04": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2023-varc-01",
+                  "cat-pyq-2023-varc-02",
+                  "cat-pyq-2023-varc-03",
+                  "cat-pyq-2023-varc-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-10",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 10 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 10,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-varc-05": "CAT 2023",
+              "cat-pyq-2023-varc-06": "CAT 2023",
+              "cat-pyq-2023-varc-07": "CAT 2023",
+              "cat-pyq-2023-varc-08": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2023-varc-05",
+                  "cat-pyq-2023-varc-06",
+                  "cat-pyq-2023-varc-07",
+                  "cat-pyq-2023-varc-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-11",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 11 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 11,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-varc-09": "CAT 2023",
+              "cat-pyq-2023-varc-10": "CAT 2023",
+              "cat-pyq-2023-varc-11": "CAT 2023",
+              "cat-pyq-2023-varc-12": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2023-varc-09",
+                  "cat-pyq-2023-varc-10",
+                  "cat-pyq-2023-varc-11",
+                  "cat-pyq-2023-varc-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-12",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 12 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 12,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-varc-13": "CAT 2023",
+              "cat-pyq-2023-varc-14": "CAT 2023",
+              "cat-pyq-2023-varc-15": "CAT 2023",
+              "cat-pyq-2023-varc-16": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2023-varc-13",
+                  "cat-pyq-2023-varc-14",
+                  "cat-pyq-2023-varc-15",
+                  "cat-pyq-2023-varc-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-13",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 13 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 13,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-varc-01": "CAT 2024",
+              "cat-pyq-2024-varc-02": "CAT 2024",
+              "cat-pyq-2024-varc-03": "CAT 2024",
+              "cat-pyq-2024-varc-04": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-varc-01",
+                  "cat-pyq-2024-varc-02",
+                  "cat-pyq-2024-varc-03",
+                  "cat-pyq-2024-varc-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-14",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 14 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 14,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-varc-06": "CAT 2024",
+              "cat-pyq-2024-varc-07": "CAT 2024",
+              "cat-pyq-2024-varc-08": "CAT 2024",
+              "cat-pyq-2024-varc-09": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-varc-06",
+                  "cat-pyq-2024-varc-07",
+                  "cat-pyq-2024-varc-08",
+                  "cat-pyq-2024-varc-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-15",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 15 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 15,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-varc-14": "CAT 2024",
+              "cat-pyq-2024-varc-15": "CAT 2024",
+              "cat-pyq-2024-varc-16": "CAT 2024",
+              "cat-pyq-2024-varc-17": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-varc-14",
+                  "cat-pyq-2024-varc-15",
+                  "cat-pyq-2024-varc-16",
+                  "cat-pyq-2024-varc-17"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-16",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 16 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 16,
+              "parts": 30,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-varc-18": "CAT 2024",
+              "cat-pyq-2024-varc-19": "CAT 2024",
+              "cat-pyq-2024-varc-20": "CAT 2024",
+              "cat-pyq-2024-varc-21": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-varc-18",
+                  "cat-pyq-2024-varc-19",
+                  "cat-pyq-2024-varc-20",
+                  "cat-pyq-2024-varc-21"
                 ]
               }
             ]
@@ -152625,6 +162519,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 5,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152642,7 +162537,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Logical Reasoning",
                 "qtype": "mixed",
                 "count": 5,
@@ -152676,6 +162571,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 5,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152693,7 +162589,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Series & Sequences",
                 "qtype": "mixed",
                 "count": 5,
@@ -152725,6 +162621,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 7,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152744,7 +162641,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Analogy",
                 "qtype": "mixed",
                 "count": 7,
@@ -152778,6 +162675,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152794,7 +162692,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Coding & Decoding",
                 "qtype": "mixed",
                 "count": 4,
@@ -152825,6 +162723,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152840,7 +162739,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Blood Relations",
                 "qtype": "mixed",
                 "count": 3,
@@ -152870,6 +162769,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152886,7 +162786,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Ranking & Directions",
                 "qtype": "mixed",
                 "count": 4,
@@ -152917,6 +162817,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 14,
             "questionCount": 9,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152938,7 +162839,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Arrangements",
                 "qtype": "mixed",
                 "count": 9,
@@ -152974,6 +162875,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 14,
             "questionCount": 9,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -152995,7 +162897,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Statement & Conclusion",
                 "qtype": "mixed",
                 "count": 9,
@@ -153031,6 +162933,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153045,7 +162948,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Syllogism",
                 "qtype": "mixed",
                 "count": 2,
@@ -153074,6 +162977,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153089,7 +162993,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Data Sufficiency",
                 "qtype": "mixed",
                 "count": 3,
@@ -153119,6 +163023,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 3,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153134,7 +163039,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Input & Output",
                 "qtype": "mixed",
                 "count": 3,
@@ -153164,6 +163069,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153177,7 +163083,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Dice & Cubes",
                 "qtype": "mixed",
                 "count": 1,
@@ -153205,6 +163111,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 2,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153219,7 +163126,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Mixed Reasoning",
                 "qtype": "mixed",
                 "count": 2,
@@ -153250,6 +163157,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 44,
             "questionCount": 29,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153291,7 +163199,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Series & Sequences",
                 "qtype": "mixed",
                 "count": 29,
@@ -153347,6 +163255,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 26,
             "questionCount": 17,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153376,7 +163285,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Analogy",
                 "qtype": "mixed",
                 "count": 17,
@@ -153420,6 +163329,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 24,
             "questionCount": 16,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153448,7 +163358,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Coding & Decoding",
                 "qtype": "mixed",
                 "count": 16,
@@ -153491,6 +163401,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 27,
             "questionCount": 18,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153521,7 +163432,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Puzzles",
                 "qtype": "mixed",
                 "count": 18,
@@ -153566,6 +163477,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 15,
             "questionCount": 10,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153588,7 +163500,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Blood Relations",
                 "qtype": "mixed",
                 "count": 10,
@@ -153625,6 +163537,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 18,
             "questionCount": 12,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153649,7 +163562,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Ranking & Directions",
                 "qtype": "mixed",
                 "count": 12,
@@ -153688,6 +163601,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 14,
             "questionCount": 9,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153709,7 +163623,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Arrangements",
                 "qtype": "mixed",
                 "count": 9,
@@ -153745,6 +163659,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 14,
             "questionCount": 9,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153766,7 +163681,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Classification",
                 "qtype": "mixed",
                 "count": 9,
@@ -153802,6 +163717,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153818,7 +163734,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Statement & Conclusion",
                 "qtype": "mixed",
                 "count": 4,
@@ -153849,6 +163765,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 6,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153867,7 +163784,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Syllogism",
                 "qtype": "mixed",
                 "count": 6,
@@ -153900,6 +163817,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153913,7 +163831,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Data Sufficiency",
                 "qtype": "mixed",
                 "count": 1,
@@ -153941,6 +163859,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 6,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -153959,7 +163878,7 @@ window.ORBIT_MOCK_DATA = {
             "sections": [
               {
                 "key": "main",
-                "short": "QA",
+                "short": "LRDI",
                 "label": "Dice & Cubes",
                 "qtype": "mixed",
                 "count": 6,
@@ -153970,6 +163889,802 @@ window.ORBIT_MOCK_DATA = {
                   "jip25-lr-21",
                   "jip26-lr-08",
                   "jip26-lr-09"
+                ]
+              }
+            ]
+          }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-1",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 1 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-01": "CAT 2020",
+              "cat-pyq-2020-dilr-02": "CAT 2020",
+              "cat-pyq-2020-dilr-03": "CAT 2020",
+              "cat-pyq-2020-dilr-04": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-01",
+                  "cat-pyq-2020-dilr-02",
+                  "cat-pyq-2020-dilr-03",
+                  "cat-pyq-2020-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-2",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 2 — 6 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-05": "CAT 2020",
+              "cat-pyq-2020-dilr-06": "CAT 2020",
+              "cat-pyq-2020-dilr-07": "CAT 2020",
+              "cat-pyq-2020-dilr-08": "CAT 2020",
+              "cat-pyq-2020-dilr-09": "CAT 2020",
+              "cat-pyq-2020-dilr-10": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-05",
+                  "cat-pyq-2020-dilr-06",
+                  "cat-pyq-2020-dilr-07",
+                  "cat-pyq-2020-dilr-08",
+                  "cat-pyq-2020-dilr-09",
+                  "cat-pyq-2020-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-3",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 3 — 6 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 3,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-11": "CAT 2020",
+              "cat-pyq-2020-dilr-12": "CAT 2020",
+              "cat-pyq-2020-dilr-13": "CAT 2020",
+              "cat-pyq-2020-dilr-14": "CAT 2020",
+              "cat-pyq-2020-dilr-15": "CAT 2020",
+              "cat-pyq-2020-dilr-16": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-11",
+                  "cat-pyq-2020-dilr-12",
+                  "cat-pyq-2020-dilr-13",
+                  "cat-pyq-2020-dilr-14",
+                  "cat-pyq-2020-dilr-15",
+                  "cat-pyq-2020-dilr-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-4",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 4 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 4,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-17": "CAT 2020",
+              "cat-pyq-2020-dilr-18": "CAT 2020",
+              "cat-pyq-2020-dilr-19": "CAT 2020",
+              "cat-pyq-2020-dilr-20": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-17",
+                  "cat-pyq-2020-dilr-18",
+                  "cat-pyq-2020-dilr-19",
+                  "cat-pyq-2020-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-5",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 5 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 0,
+            "topicMock": {
+              "institute": "cat",
+              "part": 5,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-21": "CAT 2020",
+              "cat-pyq-2020-dilr-22": "CAT 2020",
+              "cat-pyq-2020-dilr-23": "CAT 2020",
+              "cat-pyq-2020-dilr-24": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-21",
+                  "cat-pyq-2020-dilr-22",
+                  "cat-pyq-2020-dilr-23",
+                  "cat-pyq-2020-dilr-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-6",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 6 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 6,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-dilr-01": "CAT 2021",
+              "cat-pyq-2021-dilr-02": "CAT 2021",
+              "cat-pyq-2021-dilr-03": "CAT 2021",
+              "cat-pyq-2021-dilr-04": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2021-dilr-01",
+                  "cat-pyq-2021-dilr-02",
+                  "cat-pyq-2021-dilr-03",
+                  "cat-pyq-2021-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-7",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 7 — 6 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 7,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-dilr-05": "CAT 2021",
+              "cat-pyq-2021-dilr-06": "CAT 2021",
+              "cat-pyq-2021-dilr-07": "CAT 2021",
+              "cat-pyq-2021-dilr-08": "CAT 2021",
+              "cat-pyq-2021-dilr-09": "CAT 2021",
+              "cat-pyq-2021-dilr-10": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-pyq-2021-dilr-05",
+                  "cat-pyq-2021-dilr-06",
+                  "cat-pyq-2021-dilr-07",
+                  "cat-pyq-2021-dilr-08",
+                  "cat-pyq-2021-dilr-09",
+                  "cat-pyq-2021-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-8",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 8 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 8,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-dilr-11": "CAT 2021",
+              "cat-pyq-2021-dilr-12": "CAT 2021",
+              "cat-pyq-2021-dilr-13": "CAT 2021",
+              "cat-pyq-2021-dilr-14": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2021-dilr-11",
+                  "cat-pyq-2021-dilr-12",
+                  "cat-pyq-2021-dilr-13",
+                  "cat-pyq-2021-dilr-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-9",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 9 — 6 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 9,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-dilr-15": "CAT 2021",
+              "cat-pyq-2021-dilr-16": "CAT 2021",
+              "cat-pyq-2021-dilr-17": "CAT 2021",
+              "cat-pyq-2021-dilr-18": "CAT 2021",
+              "cat-pyq-2021-dilr-19": "CAT 2021",
+              "cat-pyq-2021-dilr-20": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-pyq-2021-dilr-15",
+                  "cat-pyq-2021-dilr-16",
+                  "cat-pyq-2021-dilr-17",
+                  "cat-pyq-2021-dilr-18",
+                  "cat-pyq-2021-dilr-19",
+                  "cat-pyq-2021-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-10",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 10 — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 10,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-dilr-01": "CAT 2023",
+              "cat-pyq-2023-dilr-02": "CAT 2023",
+              "cat-pyq-2023-dilr-03": "CAT 2023",
+              "cat-pyq-2023-dilr-04": "CAT 2023",
+              "cat-pyq-2023-dilr-05": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2023-dilr-01",
+                  "cat-pyq-2023-dilr-02",
+                  "cat-pyq-2023-dilr-03",
+                  "cat-pyq-2023-dilr-04",
+                  "cat-pyq-2023-dilr-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-11",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 11 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 11,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-dilr-06": "CAT 2023",
+              "cat-pyq-2023-dilr-08": "CAT 2023",
+              "cat-pyq-2023-dilr-09": "CAT 2023",
+              "cat-pyq-2023-dilr-10": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2023-dilr-06",
+                  "cat-pyq-2023-dilr-08",
+                  "cat-pyq-2023-dilr-09",
+                  "cat-pyq-2023-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-12",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 12 — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 12,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-dilr-11": "CAT 2023",
+              "cat-pyq-2023-dilr-12": "CAT 2023",
+              "cat-pyq-2023-dilr-13": "CAT 2023",
+              "cat-pyq-2023-dilr-14": "CAT 2023",
+              "cat-pyq-2023-dilr-15": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2023-dilr-11",
+                  "cat-pyq-2023-dilr-12",
+                  "cat-pyq-2023-dilr-13",
+                  "cat-pyq-2023-dilr-14",
+                  "cat-pyq-2023-dilr-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-13",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 13 — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 13,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-dilr-16": "CAT 2023",
+              "cat-pyq-2023-dilr-17": "CAT 2023",
+              "cat-pyq-2023-dilr-18": "CAT 2023",
+              "cat-pyq-2023-dilr-19": "CAT 2023",
+              "cat-pyq-2023-dilr-20": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2023-dilr-16",
+                  "cat-pyq-2023-dilr-17",
+                  "cat-pyq-2023-dilr-18",
+                  "cat-pyq-2023-dilr-19",
+                  "cat-pyq-2023-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-14",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 14 — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 14,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-dilr-05": "CAT 2024",
+              "cat-pyq-2024-dilr-06": "CAT 2024",
+              "cat-pyq-2024-dilr-07": "CAT 2024",
+              "cat-pyq-2024-dilr-08": "CAT 2024",
+              "cat-pyq-2024-dilr-09": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2024-dilr-05",
+                  "cat-pyq-2024-dilr-06",
+                  "cat-pyq-2024-dilr-07",
+                  "cat-pyq-2024-dilr-08",
+                  "cat-pyq-2024-dilr-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-15",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 15 — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 15,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-dilr-10": "CAT 2024",
+              "cat-pyq-2024-dilr-11": "CAT 2024",
+              "cat-pyq-2024-dilr-12": "CAT 2024",
+              "cat-pyq-2024-dilr-13": "CAT 2024",
+              "cat-pyq-2024-dilr-14": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2024-dilr-10",
+                  "cat-pyq-2024-dilr-11",
+                  "cat-pyq-2024-dilr-12",
+                  "cat-pyq-2024-dilr-13",
+                  "cat-pyq-2024-dilr-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-16",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 16 — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 16,
+              "parts": 16,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-dilr-19": "CAT 2024",
+              "cat-pyq-2024-dilr-20": "CAT 2024",
+              "cat-pyq-2024-dilr-21": "CAT 2024",
+              "cat-pyq-2024-dilr-22": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-dilr-19",
+                  "cat-pyq-2024-dilr-20",
+                  "cat-pyq-2024-dilr-21",
+                  "cat-pyq-2024-dilr-22"
                 ]
               }
             ]
@@ -153996,6 +164711,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -154095,6 +164811,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 12,
             "questionCount": 8,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -154152,6 +164869,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 45,
             "questionCount": 30,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -154251,6 +164969,7 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 27,
             "questionCount": 18,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
@@ -154308,6 +165027,104 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "cat": [
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-1",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 1 — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 2,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-dilr-01": "CAT 2024",
+              "cat-pyq-2024-dilr-02": "CAT 2024",
+              "cat-pyq-2024-dilr-03": "CAT 2024",
+              "cat-pyq-2024-dilr-04": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-dilr-01",
+                  "cat-pyq-2024-dilr-02",
+                  "cat-pyq-2024-dilr-03",
+                  "cat-pyq-2024-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-2",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 2 — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-dilr-15": "CAT 2024",
+              "cat-pyq-2024-dilr-16": "CAT 2024",
+              "cat-pyq-2024-dilr-17": "CAT 2024",
+              "cat-pyq-2024-dilr-18": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-dilr-15",
+                  "cat-pyq-2024-dilr-16",
+                  "cat-pyq-2024-dilr-17",
+                  "cat-pyq-2024-dilr-18"
+                ]
+              }
+            ]
+          }
         ]
       }
     },
@@ -154353,6 +165170,6 @@ window.ORBIT_MOCK_DATA = {
         "group": "Data Interpretation"
       }
     ],
-    "note": "Every genuine previous-year question this bank holds on one topic, with the paper and year printed against each question. Indore, Rohtak and JIPMAT are kept apart because they are different exams; a topic with more than 30 questions is split into numbered sets. A question that genuinely needs two topics appears in both. No IIM Bangalore or IIM Kozhikode previous-year papers are held here, so none are claimed."
+    "note": "Question records held in Orbit are grouped by topic, with the paper and year printed against each record. CAT remains separate from IIM Indore, IIM Rohtak and JIPMAT. Every CAT record currently held for 2018–2025 is represented, including partial 2018/2019 QA extracts and the 2025 secondary-source extracts; void items are clearly unscored and excluded from grading. The 2020–2024 RC passage groups and all available DILR caselets remain intact. CAT 2025 is incomplete, secondary-source and wholly unscored—not a full paper or official IIM response sheet. CAT 2022 and CAT 2026 records are not in Orbit, and no gaps or keys are invented. A topic set never exceeds 30 items. Questions from Indore, Rohtak, JIPMAT and CAT are not mixed."
   }
 };

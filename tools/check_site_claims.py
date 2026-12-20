@@ -85,8 +85,10 @@ def main() -> int:
         m = re.search(rf'<meta property="{tag}" content="([^"]*)"', html) \
             or re.search(rf'<meta name="{tag}" content="([^"]*)"', html)
         body = m.group(1) if m else ''
-        ok(f'{tag} states the real number of mocks',
-           str(c['full_length']) in body, body)
+        ok(f'{tag} states the real number of pattern mocks',
+           f"{c['pattern']} original full-length" in body, body)
+        ok(f'{tag} states the real number of previous-year papers',
+           f"{c['previous_year']} real previous-year papers" in body, body)
         ok(f'{tag} states the real number of sectionals',
            str(c['sectionals']) in body, body)
         ok(f'{tag} states the real question count',
@@ -98,8 +100,10 @@ def main() -> int:
        'og-image.txt is missing; run tools/build_og_image.py')
     if sidecar.exists():
         drawn = sidecar.read_text(encoding='utf-8')
-        ok('the card states the real number of mocks',
-           f"{c['full_length']} full-length mocks" in drawn, drawn)
+        ok('the card states the real number of pattern mocks',
+           f"{c['pattern']} pattern mocks" in drawn, drawn)
+        ok('the card states the real number of previous-year papers',
+           f"{c['previous_year']} PYQ papers" in drawn, drawn)
         ok('the card states the real number of sectionals',
            f"{c['sectionals']} sectionals" in drawn, drawn)
         ok('the card states the real question count',
@@ -127,7 +131,7 @@ def main() -> int:
            want in sectional_page, want)
 
     # ---- 4. no stale count anywhere published ---------------------------
-    published = [Path('index.html'), Path('robots.txt'), Path('sitemap.xml')]
+    published = [Path('index.html'), Path('robots.txt'), Path('sitemap.xml'), Path('llms.txt')]
     published += sorted(Path('.').glob('pages/*/index.html'))
     published += sorted(Path('.').glob('papers/*.html'))
     for path in published:

@@ -215,14 +215,15 @@ async function openPaper(d, w, match) {
     if (fullRow) { fullRow.dispatchEvent(new w4.MouseEvent('click', { bubbles: true })); await wait(160); }
     const shelfTitles = all('.mx-card')
       .map((c) => (c.querySelector('h3') || {}).textContent || '').filter(Boolean);
-    ok('the Previous Year tab lists all 16 real papers', shelfTitles.length === 16,
-      String(shelfTitles.length));
+    ok('the Previous Year tab lists all 27 imported PYQ records, including 11 CAT records',
+      shelfTitles.length === 27 && shelfTitles.filter((t) => /^CAT 20/.test(t)).length === 11,
+      String(shelfTitles.length) + ' cards; CAT: ' + shelfTitles.filter((t) => /^CAT 20/.test(t)).length);
     // A shelf holding four exams in one flat list is how four real JIPMAT
     // papers went unread; each exam now gets its own sub-section.
     const groupHeads = all('.mx-shelf-group .mx-topic-group').map((n) => n.textContent.trim());
-    ok('the shelf is split into IIM Indore, IIM Rohtak and JIPMAT',
-      groupHeads.length === 3 && /IIM Indore/.test(groupHeads[0]) &&
-      /IIM Rohtak/.test(groupHeads[1]) && /JIPMAT/.test(groupHeads[2]),
+    ok('the shelf is split into CAT, IIM Indore, IIM Rohtak and JIPMAT',
+      groupHeads.length === 4 && /CAT/.test(groupHeads[0]) && /IIM Indore/.test(groupHeads[1]) &&
+      /IIM Rohtak/.test(groupHeads[2]) && /JIPMAT/.test(groupHeads[3]),
       groupHeads.join(' | '));
     const jipCards = shelfTitles.filter((t) => /JIPMAT/.test(t));
     ok('and every JIPMAT paper sits under the JIPMAT heading',
@@ -246,8 +247,9 @@ async function openPaper(d, w, match) {
     ok('an Indore card still shows its locked sections', /· 40m/.test(indoreLine), indoreLine);
     void body;
   }
-  ok('the Previous Year shelf holds all 16 real papers',
-    DATA4.papers.filter(isPyp).length === 16,
+  ok('the Previous Year shelf holds all 27 imported PYQ records, including 11 CAT records',
+    DATA4.papers.filter(isPyp).length === 27 &&
+      DATA4.papers.filter((p) => isPyp(p) && p.patternKey === 'cat').length === 11,
     String(DATA4.papers.filter(isPyp).length));
   ok('and holds every Rohtak paper that exists',
     DATA4.papers.filter((p) => isPyp(p) && p.patternKey === 'rohtak').length === 2);

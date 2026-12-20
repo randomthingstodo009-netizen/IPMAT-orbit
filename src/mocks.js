@@ -233,6 +233,8 @@ window.initOrbitMocks = function (deps) {
   // title is prose that can be reworded, and a shelf that sorted on it would
   // quietly drop a paper into the wrong group the day somebody renames one.
   const PREVIOUS_EXAMS = [
+    { key: 'cat', name: 'CAT',
+      note: 'actual CAT papers and clearly labelled source extracts, separate from original CAT-pattern practice' },
     { key: 'indore', name: 'IIM Indore',
       note: 'the paper IPMAT Indore set that year' },
     { key: 'rohtak', name: 'IIM Rohtak',
@@ -288,6 +290,8 @@ window.initOrbitMocks = function (deps) {
     if (!ids.length) return null;
     const qtype = (set.sections || []).some(sec => sec.qtype === 'sa') ? 'sa'
       : (set.sections || []).some(sec => sec.qtype === 'pj') ? 'pj' : 'mcq';
+    const unscoredCount = Math.max(0, Math.min(ids.length, Number(set.unscoredCount || 0)));
+    const allUnscored = ids.length > 0 && unscoredCount === ids.length;
     const dur = set.durationMin || Math.max(5, Math.round(ids.length * 1.5));
     // A set that declares more than one section has a real internal structure --
     // the DI sectionals are six typed answers followed by six options on a
@@ -319,7 +323,7 @@ window.initOrbitMocks = function (deps) {
       practiceId: set.id,
       subject: set.stream || 'QA',
       kind: 'practice',
-      exam: 'Topic practice',
+      exam: allUnscored ? 'Source archive · unscored' : 'Topic practice',
       title: set.title,
       // Topic mocks are previous-year questions, and a student is entitled to
       // know which paper each one came from WHILE solving it, not only from the
@@ -331,11 +335,16 @@ window.initOrbitMocks = function (deps) {
       durationMin: dur,
       questionCount: ids.length,
       sections,
-      notes: [
-        `${ids.length} questions · +4 per correct answer, −1 per wrong answer; short answers carry no penalty.`,
-        'Mark for review, clear a response, and jump to any question from the palette.',
-        'Your result opens the same analysis screen as a full mock.',
-      ],
+      notes: allUnscored
+        ? [`${ids.length} partial-source records, all explicitly unscored. Missing text and keys are not reconstructed.`,
+           'This source review has no score. CAT wording and figures are from secondary-source extracts, not official IIM response sheets.',
+           'Use the palette to browse the available records; the source remains incomplete.']
+        : [
+          `${ids.length} questions · +4 per correct answer, −1 per wrong answer; short answers carry no penalty.`,
+          unscoredCount ? `${unscoredCount} question record(s) are void and excluded from the score.` : '',
+          'Mark for review, clear a response, and jump to any question from the palette.',
+          'Your result opens the same analysis screen as a full mock.',
+        ].filter(Boolean),
       sourceIds: []
     };
   }
@@ -376,7 +385,7 @@ window.initOrbitMocks = function (deps) {
       // penalise a quant item that the section might have exempted.
       return true;
     }
-    return String(sec.qtype || '') === 'sa';
+    return String(sec.qtype || '') === 'sa' || sec.typedNoPenalty === true;
   }
   function patternFor(paper) {
     if (paper.practiceId) {
@@ -683,10 +692,10 @@ window.initOrbitMocks = function (deps) {
   // that is how four real JIPMAT papers stayed unread behind this menu.
   const PREVIOUS_ROWS = [
     { key: 'prev-full', title: 'Full Length Papers',
-      note: 'Every past paper, sat whole — IIM Indore, IIM Rohtak and JIPMAT, ' +
-        'each under its own heading' },
+      note: 'Actual past papers plus clearly marked partial source extracts — CAT, IIM Indore, IIM Rohtak and JIPMAT, ' +
+        'each under its own heading; partial extracts are not full mocks' },
     { key: 'prev-topic', title: 'Topic Wise',
-      note: 'Past questions grouped by topic, IIM Indore, IIM Rohtak and JIPMAT kept apart' },
+      note: 'Past questions grouped by topic, with each exam kept separate' },
   ];
 
   function mockLanding() {
@@ -713,7 +722,7 @@ window.initOrbitMocks = function (deps) {
 
   function previousLanding() {
     setHeader('MOCK / PREVIOUS YEAR', 'Previous Year',
-      'The real papers, each with its own sections, timings and marking.');
+      'Actual past papers and clearly labelled source extracts, kept separate from pattern practice; partial extracts are not full mocks.');
     dialog.classList.remove('exam-mode', 'is-wide');
     body.replaceChildren();
     const back = btn('‹ Mock', 'mx-link', () => mockLanding());
@@ -740,6 +749,7 @@ window.initOrbitMocks = function (deps) {
       list.append(b);
     });
     body.append(list);
+
     open();
   }
 
@@ -755,9 +765,9 @@ window.initOrbitMocks = function (deps) {
   // own exam rather than an IIM shelf: it is set and run separately and its
   // questions should never sit under an Indore card. Leaving it out of this list
   // meant its sixteen data questions were stored, reachable by no row at all.
-  const INSTITUTE_ORDER = ['indore', 'rohtak', 'jipmat'];
+  const INSTITUTE_ORDER = ['indore', 'rohtak', 'jipmat', 'cat'];
   const INSTITUTE_NAME = { indore: 'IIM Indore', rohtak: 'IIM Rohtak',
-                           jipmat: 'JIPMAT' };
+                           jipmat: 'JIPMAT', cat: 'CAT' };
 
   // A shelf this large reads better in groups. The keys are the topic names the
   // generator writes, and every topic on a grouped shelf appears here -- a probe
@@ -768,8 +778,15 @@ window.initOrbitMocks = function (deps) {
       'Reading Comprehension': 'Comprehension',
       'Paragraph Completion': 'Comprehension',
       'Para Jumbles': 'Comprehension',
+      'Para Summary': 'Comprehension',
+      'Odd Sentence Out': 'Comprehension',
       'Vocabulary': 'Words',
+      'Synonyms & Antonyms': 'Words',
       'Idioms & Phrases': 'Words',
+      'Parts of Speech': 'Grammar',
+      'Active & Passive': 'Grammar',
+      'Direct & Indirect': 'Grammar',
+      'Grammatical Error': 'Grammar',
       'Sentence Correction': 'Grammar',
       'Grammar & Usage': 'Grammar',
       'Sentence Completion': 'Grammar',
@@ -876,7 +893,7 @@ window.initOrbitMocks = function (deps) {
     if (!institute || !setsFor(section, institute).length) {
       setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
         sectionLabel + ' — pick an exam',
-        'Indore, Rohtak and JIPMAT are different exams, so they are kept apart.');
+        'Indore, Rohtak, JIPMAT and CAT are separate exams, so their questions are kept apart.');
       menu(available.map(key => {
         const sets = setsFor(section, key);
         return {
@@ -896,10 +913,13 @@ window.initOrbitMocks = function (deps) {
     // Step 3: the topic sets themselves.
     const sets = setsFor(section, institute);
     const totalQs = sets.reduce((n, x) => n + x.questionCount, 0);
+    const catCoverageNote = institute === 'cat'
+      ? ' CAT topic practice includes only scoreable questions from the available source records. Partial QA extracts for 2018–19 and checked papers for 2020, 2021 Slot 1, 2023 Slot 1 and 2024 Slot 1 are represented. Void/unscored CAT 2025 source records are excluded. These are secondary-source transcriptions, not official IIM response sheets. CAT 2022 and CAT 2026 records are not currently in Orbit; no missing questions or keys are invented.'
+      : '';
     setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
       (INSTITUTE_NAME[institute] || institute) + ' — ' + sectionLabel,
-      totalQs + ' real previous-year questions in ' + sets.length +
-      ' topic sets. The paper and year are printed on every question.');
+      totalQs + ' question records in ' + sets.length +
+      ' topic sets. The paper and year are printed on every question.' + catCoverageNote);
     body.replaceChildren();
     const backRow = h('div', 'mx-row');
     backRow.append(btn('‹ Topic Wise', 'mx-link', () => renderPreviousTopicWise(null, null)));
@@ -931,22 +951,34 @@ window.initOrbitMocks = function (deps) {
       }
       const card = h('article', 'mx-card');
       const top = h('div', 'mx-card-top');
-      top.append(h('span', 'mx-badge', INSTITUTE_NAME[institute] + ' · previous year'));
+      const allUnscored = Number(set.unscoredCount || 0) === set.questionCount;
+      top.append(h('span', 'mx-badge', allUnscored
+        ? INSTITUTE_NAME[institute] + ' · unscored source extract'
+        : INSTITUTE_NAME[institute] + ' · previous year'));
       const best = bestFor(paper.id);
       if (best) top.append(h('span', 'mx-best', 'Best ' + fmtScore(best.score) + '/' + fmtScore(best.maxScore)));
       card.append(top);
       card.append(h('h3', '', set.title));
       card.append(h('p', 'mx-difficulty', set.difficulty || 'Previous year · as asked'));
       const meta = h('div', 'mx-meta');
-      meta.append(h('span', '', set.questionCount + ' questions'));
-      meta.append(h('span', '', set.durationMin + ' min'));
+      meta.append(h('span', '', allUnscored
+        ? set.questionCount + ' unscored records'
+        : set.questionCount + ' questions'));
+      if (!allUnscored) meta.append(h('span', '', set.durationMin + ' min'));
       // Verbal and logical sets are all multiple choice on the real paper and
       // carry its penalty; the quantitative sets mix typed short answers, which
       // carry none. The set already knows which, so the card prints that rather
       // than assuming every topic mock is unpenalised.
-      meta.append(h('span', '', (set.negative || 0) > 0
-        ? '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative)
-        : '+' + fmtScore(set.correct || 4) + ' · no negative'));
+      if (allUnscored) {
+        meta.append(h('span', 'mx-meta-void', 'No score · source keys unavailable'));
+      } else {
+        const scoredCount = Math.max(0, set.questionCount - Number(set.unscoredCount || 0));
+        meta.append(h('span', '', (set.negative || 0) > 0
+          ? '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative)
+          : '+' + fmtScore(set.correct || 4) + ' · no negative'));
+        if (set.unscoredCount) meta.append(h('span', 'mx-meta-void',
+          scoredCount + ' scored · ' + set.unscoredCount + ' unscored'));
+      }
       card.append(meta);
       if (set.sources) card.append(h('p', 'mx-pc-sources', set.sources));
       const shared = Object.keys(set.crossTopic || {}).length;
@@ -958,7 +990,7 @@ window.initOrbitMocks = function (deps) {
       const actions = h('div', 'mx-row');
       const openSession = loadSession();
       const savedNow = openSession && openSession.paperId === paper.id && !openSession.finished;
-      actions.append(btn(savedNow ? 'Resume attempt' : 'Start paper', 'solid-button',
+      actions.append(btn(savedNow ? 'Resume attempt' : allUnscored ? 'Review unscored records' : 'Start paper', 'solid-button',
         () => savedNow ? resumeSession(openSession) : renderInstructions(paper)));
       const last = getAttempts().find(a => a.paperId === paper.id);
       if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
@@ -1012,9 +1044,11 @@ window.initOrbitMocks = function (deps) {
         : 'ALL IIMS'),
       curCat === 'section' ? 'Sectional papers'
         : curCat === 'previous' ? 'IPMAT previous year papers'
+        : curCat === 'cat' ? 'CAT-style original mocks'
         : 'Full-length mock library',
       curCat === 'section' ? 'One section, one stream, one block — exactly like sitting a real exam section. Pick the section, then the block, then a paper.'
         : curCat === 'previous' ? 'Actual previous-year papers, each with its own sections, timings and marking. Pattern mocks are kept separate.'
+        : curCat === 'cat' ? 'Original CAT-pattern practice papers. These are not official CAT papers or previous-year questions.'
         : 'Pattern mocks written to each exam’s published blueprint, plus the real IPMAT Indore papers under Previous Year. Fixed blueprints, multi-step questions, no random easy-template sampling.');
     body.replaceChildren();
 
@@ -1038,7 +1072,8 @@ window.initOrbitMocks = function (deps) {
     const rohtakCount = mockPapers.filter(p => p.patternKey === 'rohtak').length;
     const jipmatCount = mockPapers.filter(p => p.patternKey === 'jipmat').length;
     const iimbCount = mockPapers.filter(p => p.patternKey === 'iimb-ug').length;
-    const otherCount = mockPapers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug').length;
+    const catCount = mockPapers.filter(p => p.patternKey === 'cat').length;
+    const otherCount = mockPapers.filter(p => !['indore', 'rohtak', 'jipmat', 'iimb-ug', 'cat'].includes(p.patternKey)).length;
     const previousCount = DATA.papers.filter(p => isPreviousYear(p)).length;
     const tabsDef = [
       { id: 'all', label: 'All Mocks (' + mockPapers.length + ')' },
@@ -1052,6 +1087,7 @@ window.initOrbitMocks = function (deps) {
       // These tabs are the practice library, so they say so.
       { id: 'jipmat', label: 'JIPMAT pattern (' + jipmatCount + ' practice)' },
       { id: 'iimb-ug', label: 'IIM Bangalore UG (' + iimbCount + ' Mocks)' },
+      { id: 'cat', label: 'CAT-style originals (' + catCount + ')' },
       { id: 'other', label: 'Other IIMs (' + otherCount + ')' },
       { id: 'section', label: 'Sectional (' + sectionalCount() + ')' }
     ];
@@ -1302,7 +1338,8 @@ window.initOrbitMocks = function (deps) {
       else if (curCat === 'rohtak') items = mockPapers.filter(p => p.patternKey === 'rohtak');
       else if (curCat === 'jipmat') items = mockPapers.filter(p => p.patternKey === 'jipmat');
       else if (curCat === 'iimb-ug') items = mockPapers.filter(p => p.patternKey === 'iimb-ug');
-      else if (curCat === 'other') items = mockPapers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug');
+      else if (curCat === 'cat') items = mockPapers.filter(p => p.patternKey === 'cat');
+      else if (curCat === 'other') items = mockPapers.filter(p => !['indore', 'rohtak', 'jipmat', 'iimb-ug', 'cat'].includes(p.patternKey));
 
       // A shelf holding four exams in one column is one long ribbon of cards,
       // and a student cannot tell where Indore ends and JIPMAT begins -- which
@@ -1343,7 +1380,9 @@ window.initOrbitMocks = function (deps) {
         if (paper.subtitle) card.append(h('p', 'mx-sub', paper.subtitle));
         const meta = h('div', 'mx-meta');
         meta.append(h('span', '', paper.questionCount + ' questions'));
-        meta.append(h('span', '', paper.durationMin + ' min'));
+        meta.append(h('span', '', /Source extract \(partial, unscored\)/i.test(paper.title)
+          ? `${paper.durationMin} min original slot timing · partial extract`
+          : paper.durationMin + ' min'));
         const hasMCQ = paper.sections.some(s => s.qtype === 'mcq' || s.qtype === 'mixed');
         // The typed row asks typedIsFree() rather than reading qtype, so a
         // verbal paper stops advertising an exemption the engine never gives.
@@ -1371,7 +1410,8 @@ window.initOrbitMocks = function (deps) {
         card.append(sectionLine);
         const actions = h('div', 'mx-row');
         const hasSaved = saved && saved.paperId === paper.id && !saved.finished;
-        actions.append(btn(hasSaved ? 'Resume attempt' : 'Start paper', 'solid-button', () => hasSaved ? resumeSession(saved) : renderInstructions(paper)));
+        const partialExtract = /Source extract \(partial, unscored\)/i.test(paper.title);
+        actions.append(btn(hasSaved ? 'Resume attempt' : partialExtract ? 'Open extract' : 'Start paper', 'solid-button', () => hasSaved ? resumeSession(saved) : renderInstructions(paper)));
         const last = getAttempts().find(a => a.paperId === paper.id);
         if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
         card.append(actions);
@@ -1844,7 +1884,8 @@ window.initOrbitMocks = function (deps) {
   // that a student reads before the questions -- rather than as part of the
   // question itself, like a number ring.
   const EXHIBIT_KINDS = { 'b2-image': true, 'pie-chart': true, 'bar-chart': true,
-                          'data-table': true, 'venn-sets': true };
+                          'data-table': true, 'venn-sets': true,
+                          'cat-pyq-embedded-image': true };
   function hasExhibit(figures) {
     if (!figures) return false;
     return (Array.isArray(figures) ? figures : [figures])
@@ -3234,7 +3275,7 @@ window.initOrbitMocks = function (deps) {
       if (item.q.qtype === 'mcq') {
         const optWrap = h('div', 'mx-rev-options');
         item.q.options.forEach((opt, oi) => {
-          const isCorrectOpt = oi === item.q.answer;
+          const isCorrectOpt = !item.q.void && oi === item.q.answer;
           const isUserChoice = result.answers[item.id] === oi;
           let optCls = 'mx-rev-option';
           if (isCorrectOpt) optCls += ' correct';
@@ -3253,8 +3294,10 @@ window.initOrbitMocks = function (deps) {
         // Result banner
         const banner = h('div', 'mx-rev-banner ' + (isOk ? 'correct' : answered ? 'wrong' : 'skipped'));
         const userChoiceLetter = answered ? String.fromCharCode(65 + result.answers[item.id]) : '—';
-        const correctChoiceLetter = String.fromCharCode(65 + item.q.answer);
-        if (isOk) {
+        const correctChoiceLetter = Number.isInteger(item.q.answer) ? String.fromCharCode(65 + item.q.answer) : '';
+        if (item.q.void) {
+          banner.innerHTML = `<span>ⓘ</span> <strong>Answer key unavailable in the supplied source.</strong> This question was not scored.`;
+        } else if (isOk) {
           banner.innerHTML = `<span>✓</span> <strong>Your answer:</strong> ${userChoiceLetter} &nbsp;&nbsp; <strong>Correct:</strong> ${correctChoiceLetter} &nbsp;&nbsp; <span class="score-pill">+${pat.correct}</span>`;
         } else if (answered) {
           banner.innerHTML = `<span>✕</span> <strong>Your answer:</strong> ${userChoiceLetter} &nbsp;&nbsp; <strong>Correct:</strong> ${correctChoiceLetter} &nbsp;&nbsp; <span class="score-pill">−${neg}</span>`;
@@ -3266,8 +3309,10 @@ window.initOrbitMocks = function (deps) {
         // SA
         const banner = h('div', 'mx-rev-banner ' + (isOk ? 'correct' : answered ? 'wrong' : 'skipped'));
         const userTyped = escapeHtml(answered ? (result.typed[item.id] || '—') : '—');
-        const correctTyped = escapeHtml(item.q.answerText);
-        if (isOk) {
+        const correctTyped = escapeHtml(item.q.answerText || '');
+        if (item.q.void) {
+          banner.innerHTML = `<span>ⓘ</span> <strong>Answer key unavailable in the supplied source.</strong> This question was not scored.`;
+        } else if (isOk) {
           banner.innerHTML = `<span>✓</span> <strong>Your answer:</strong> ${userTyped} &nbsp;&nbsp; <strong>Correct:</strong> ${correctTyped} &nbsp;&nbsp; <span class="score-pill">+${pat.correct}</span>`;
         } else if (answered) {
           banner.innerHTML = `<span>✕</span> <strong>Your answer:</strong> ${userTyped} &nbsp;&nbsp; <strong>Correct:</strong> ${correctTyped} &nbsp;&nbsp; <span class="score-pill">0</span>`;

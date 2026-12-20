@@ -410,6 +410,12 @@ jobs:
           robots = pathlib.Path("robots.txt").read_text(encoding="utf-8")
           assert f"Sitemap: {origin}/sitemap.xml" in robots, \
               "robots.txt points at the wrong sitemap"
+          assert "User-agent: *" in robots and "Allow: /" in robots, \
+              "robots.txt must allow all compliant crawlers"
+
+          llms = pathlib.Path("llms.txt").read_text(encoding="utf-8")
+          assert f"# IPMAT Orbit" in llms and f"{origin}/feedback" in llms, \
+              "llms.txt must describe Orbit and link the public feedback route"
 
           sitemap = pathlib.Path("sitemap.xml").read_text(encoding="utf-8")
           assert f"<loc>{url}</loc>" in sitemap, "sitemap does not list the canonical URL"
@@ -434,7 +440,7 @@ jobs:
 
           # Every HTML file the build publishes, plus the crawler files.
           targets = [pathlib.Path("index.html"), pathlib.Path("robots.txt"),
-                     pathlib.Path("sitemap.xml")]
+                     pathlib.Path("sitemap.xml"), pathlib.Path("llms.txt")]
           targets += sorted(pathlib.Path(".").glob("pages/*/index.html"))
           targets += sorted(pathlib.Path(".").glob("papers/*.html"))
 
@@ -652,6 +658,14 @@ jobs:
 
       - name: Topic mocks read correctly in the built page
         run: node tools/topic_mocks_probe.js
+
+      # The CAT full-length practice paper is entirely original, separate from
+      # the Previous Year shelf, and runs with CAT-style section locks/scoring.
+      - name: Original CAT mock data matches its generator
+        run: python3 tools/build_cat_mock01.py --check || { echo '::error title=CAT mock data check failed::Committed CAT paper data does not match the generator.'; exit 1; }
+
+      - name: Original CAT mock is reachable and follows its blueprint
+        run: node tools/cat_mock01_probe.js
 
       # The two IPMAT Rohtak papers carry questions the paper itself dropped.
       # This asserts the cards match the paper, that no note contradicts itself,

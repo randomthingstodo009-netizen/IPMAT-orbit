@@ -39,8 +39,12 @@ __pycache__/
 # Vercel static output (built from index.html, never committed)
 _site/
 
+# Temporary B2 import/export bundles are generated assets, not source.
+b2-staging/
+
 # Downloaded reference material (Drive screenshots, past papers) never ships.
 google_drive/
+dropbox/
 
 # Never commit secrets. The real protection is that provider keys live in
 # Supabase's secret store and are read with Deno.env.get at runtime, so they are
