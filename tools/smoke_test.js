@@ -113,6 +113,40 @@ const overlayButton = (re) => {
     for (const s of p.sections) for (const id of s.questionIds) if (!data.bank[id]) dangling++;
   }
   check('every referenced question resolves', dangling === 0, `${dangling} dangling`);
+  const qaPractice = (data.practice || []).find((p) => p.id === 'practice-QA');
+  const modernGroup = qaPractice && qaPractice.groups.find((g) => g.group === 'Modern Maths');
+  const modernMiniSets = modernGroup ? modernGroup.items.filter((s) => s.id.startsWith('topic-qa-mm-mini-')) : [];
+  const modernMiniValid = modernMiniSets.length === 7 && modernMiniSets.every((set) =>
+    set.questionCount === 3 && set.sections.length === 1 && set.sections[0].questionIds.length === 3 &&
+    set.sections[0].questionIds.every((id) => !!data.bank[id] && !!data.bank[id].explanation));
+  check('seven Modern Maths topic drills each contain three explained questions',
+    modernMiniValid, modernMiniSets.map((set) => `${set.title}: ${set.questionCount}`).join(' | '));
+  const expectedModernFullIds = [
+    'topic-qa-mm-perm', 'topic-qa-mm-perm-02', 'topic-qa-mm-perm-03',
+    'topic-qa-mm-prob', 'topic-qa-mm-prob-02', 'topic-qa-mm-prob-03',
+    'topic-qa-mm-sets-full-01', 'topic-qa-mm-sets-full-02', 'topic-qa-mm-sets-full-03',
+    'topic-qa-mm-stat', 'topic-qa-mm-stat-02', 'topic-qa-mm-stat-03',
+    'topic-qa-mm-mat', 'topic-qa-mm-mat-02', 'topic-qa-mm-mat-03',
+    'topic-qa-mm-di-full-01', 'topic-qa-mm-di-full-02', 'topic-qa-mm-di-full-03',
+    'topic-qa-mm-fun', 'topic-qa-mm-fun-02', 'topic-qa-mm-fun-03'
+  ];
+  const modernFullSets = modernGroup ? modernGroup.items.filter((set) => expectedModernFullIds.includes(set.id)) : [];
+  const modernFullValid = modernFullSets.length === 21 && expectedModernFullIds.every((id) => modernFullSets.some((set) => set.id === id)) &&
+    modernFullSets.every((set) => {
+      const ids = set.sections.flatMap((section) => section.questionIds);
+      const questions = ids.map((id) => data.bank[id]);
+      return set.questionCount === 25 && set.durationMin === 40 && ids.length === 25 &&
+        questions.filter((q) => q && q.qtype === 'mcq').length === 20 &&
+        questions.filter((q) => q && q.qtype === 'sa').length === 5 &&
+        questions.every((q) => q && q.explanation);
+    });
+  check('seven Modern Maths topics each have three full 25-question sets (20 MCQ + 5 SA)',
+    modernFullValid, `${modernFullSets.length} full sets; ${modernFullSets.reduce((n, set) => n + set.questionCount, 0)} questions`);
+  const modernFullPrompts = modernFullSets.flatMap((set) => set.sections.flatMap((section) => section.questionIds))
+    .map((id) => String(data.bank[id]?.prompt || '').trim().replace(/\s+/g, ' ').toLowerCase());
+  check('all 525 Modern Maths full-set question stems are unique across papers',
+    modernFullPrompts.length === 525 && modernFullPrompts.every(Boolean) && new Set(modernFullPrompts).size === 525,
+    `${new Set(modernFullPrompts).size}/${modernFullPrompts.length} unique stems`);
   const catPyqs = data.papers.filter((p) => p.patternKey === 'cat' && /previous year/i.test(p.exam || ''));
   const catOriginals = data.papers.filter((p) => p.patternKey === 'cat' && !/previous year/i.test(p.exam || ''));
   check('all selected CAT PYQs are marked as real previous-year papers',
@@ -1159,6 +1193,10 @@ const overlayButton = (re) => {
   click(toPractice);
   await wait(80);
   // Practice now opens the exam-style catalogue: area chart first.
+  const practiceQaTab = Array.from(document.querySelectorAll('.mx-cat-tab'))
+    .find((tab) => /^QA practice$/.test(text(tab)));
+  click(practiceQaTab);
+  await wait(40);
   const areas = Array.from(document.querySelectorAll('.mx-area-tile'));
   check('practice opens the area chart', areas.length >= 3, String(areas.length) + ' area tiles');
   check('practice chart lives in the mock dialog',
@@ -1183,6 +1221,26 @@ const overlayButton = (re) => {
   const topicCount = Number((text(topicChip).match(/\((\d+)\)/) || [])[1]);
   check('a topic chip narrows the shelf to that topic', topicCards === topicCount && topicCards < allCards,
     topicCards + ' cards for ' + text(topicChip) + ', area had ' + allCards);
+  click(buttonByText(body(), /All QA areas/));
+  await wait(40);
+  const modernTile = Array.from(document.querySelectorAll('.mx-area-tile'))
+    .find((tile) => /Modern Maths/.test(text(tile)));
+  check('Modern Maths is available as a practice area', !!modernTile, modernTile ? text(modernTile).slice(0, 80) : 'tile missing');
+  click(modernTile);
+  await wait(40);
+  const modernChips = Array.from(document.querySelectorAll('.mx-topic-chips .mx-filter'));
+  const diChip = modernChips.find((chip) => /Data Interpretation/.test(text(chip)));
+  check('Modern Maths topic chips include the table caselet drill', !!diChip,
+    modernChips.map(text).join(' | '));
+  click(diChip);
+  await wait(40);
+  check('Data Interpretation drill card is reachable from the Modern Maths shelf',
+    Array.from(document.querySelectorAll('.mx-pc-card h4')).some((title) => /Data Interpretation — 3-Question Caselet/.test(text(title))),
+    Array.from(document.querySelectorAll('.mx-pc-card h4')).map(text).join(' | '));
+  const diFullCards = Array.from(document.querySelectorAll('.mx-pc-card h4'))
+    .filter((title) => /Data Interpretation — Mock 0[123]/.test(text(title)));
+  check('all three full Data Interpretation sets are reachable from the practice shelf',
+    diFullCards.length === 3, diFullCards.map(text).join(' | '));
 
   // ---- CAT previous-year catalogue ------------------------------------ //
   document.querySelector('#mock-dialog').close();

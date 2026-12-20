@@ -282,15 +282,15 @@ section that was soft: six items at rigor 3–4, where the papers have none and
 one. A section can be simultaneously harder than the exam at the top and easier
 than it at the bottom, and only a distribution shows that.
 
-**The backlog this leaves.** Seven shipped papers were built to the retired 40%
-floor and still carry six-easy short-answer sections: `indore-exam-05` (47%),
-`-06` (40%), `-07` (40%), `-08` (53%), `-09` (40%), `-10` (40%) and `-12`
-(40%). `indore_level_gate` lists them in `LEGACY_SA_EASY`, prints each with its
-measurement on every run, and fails if the recorded figure stops matching the
-bank — so the note cannot rot into a cover story for a paper that was quietly
-fixed, or one that got worse. Rebuilding them is a hundred and five items across
-seven papers; it is recorded here as outstanding work rather than folded into
-this one.
+**Backlog closed.** The seven legacy sections (`indore-exam-05` through `-10`,
+plus `-12`) have been revised against the same PYQ analysis. Thirty-one weak,
+one-step short answers were replaced with original multi-step items involving
+successive percentage changes, mean updates, equal-distance motion, symmetric
+roots, compound-interest reversal, linked conditions and geometry. Each section
+now has two Easy items (13%), inside the 0–15% band derived from the 2025–26
+papers. `tools/verify_indore_sa_replacements.py` re-derives all 31 keys, and the
+level gate now checks every mock against the measured section bands instead of
+carrying the old `LEGACY_SA_EASY` exception list.
 
 Two smaller things surfaced only because the rebuild was measured rather than
 eyeballed. The opening linked set reads 10 rather than the 8 its prompts suggest,
@@ -331,7 +331,7 @@ the file now defines each block exactly once.
 
 ```
 cd tools/indore_mocks && python3 build_papers.py --paper 11 --replace
-cd ../.. && python3 tools/di_tables/apply.py
+cd ../.. && python3 tools/di_tables/apply.py --paper indore-exam-13
 python3 build.py
 python3 tools/build_daily_qa.py
 ```

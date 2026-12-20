@@ -14,7 +14,7 @@ and the eight previous-year papers, so all ninety items are new text.
 
 ``` 
 python3 tools/indore_mocks/build_papers.py --paper 9 --replace
-python3 tools/di_tables/apply.py
+python3 tools/di_tables/apply.py --paper indore-exam-11
 python3 build.py
 node tools/mock_varc_audit.js
 ```

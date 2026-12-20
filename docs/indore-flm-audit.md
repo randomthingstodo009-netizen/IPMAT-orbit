@@ -251,13 +251,14 @@ repair agree about what a reference is.
 ## 7. Reproduction
 
 ```
-python3 tools/indore_mocks/build_papers.py --paper N --replace   # N = 1,2,3,6,7,8,9
-python3 tools/di_tables/apply.py                                 # redraw the caselet table
+python3 tools/indore_mocks/build_papers.py --paper N --replace   # N = 1,2,3,6,7,8,9,10,11,12
+python3 tools/di_tables/apply.py --paper indore-exam-XX          # matching paper ID
 node tools/mock_varc_audit.js                                    # the audit, exit 1 on any finding
 ```
 
-`--paper 4` and `--paper 5` raise `KeyError`: no verbal set exists for those
-indices. That is expected and unrelated.
+The builder rejects unsupported indices 4 and 5 with a clear list of supported
+indices. The table step is scoped to the rebuilt paper so an unrelated malformed
+caselet elsewhere in the bank cannot block its exhibits.
 
 Gates that must stay green after a rebuild, all run in CI: `exam_standard`,
 `indore_rigor_gate`, `indore_subtitle_gate`, `paper_standard`, `mock_clone_gate`,

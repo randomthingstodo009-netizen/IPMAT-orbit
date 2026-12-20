@@ -693,6 +693,9 @@ def build_items(paper: int, avoid=None):
     # wording. Both run before balance_positions rotates anything.
     apply_cueing_repairs(varc, paper)
     name_options_instead_of_letters(varc)
+    if paper in (1, 2, 3, 6, 7, 8, 10):
+        import legacy_sa_replacements
+        legacy_sa_replacements.apply(qa, paper)
     items = qa + varc
     for it in items:
         # qa_engine sets its own section labels; varc_engine's are already right.
@@ -1052,11 +1055,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--paper", type=int, default=0,
-                    help="build one paper only (3, 4 or 5)")
+                    help="build one supported paper index (1, 2, 3, 6–12)")
     ap.add_argument("--replace", action="store_true",
                     help="rebuild a paper that is already in the bank, "
                          "removing its old items first")
     args = ap.parse_args()
+
+    if args.paper and args.paper not in PAPERS:
+        raise SystemExit(f"unsupported paper index {args.paper}; supported indexes: "
+                         "1, 2, 3, 6, 7, 8, 9, 10, 11, 12")
 
     data = load()
     bank = data["bank"]

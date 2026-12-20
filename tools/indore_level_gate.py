@@ -32,8 +32,9 @@ papers say otherwise: measured the way `rohtak_standard.rigor` measures, the
 2026 short-answer section is 1 easy, 9 moderate and 4 hard, and 2025 is 0 easy,
 12 moderate and 3 hard -- 7% easy and 0% easy, not 40%. A floor of 40% forced
 every mock written against it to print six easy short answers, and those six
-turned the section into a rehearsal of a section IIM Indore does not set. Mock 10
-and Mock 11 both did that, because both were written to the floor.
+turned the section into a rehearsal of a section IIM Indore does not set. The
+legacy blocks in Mocks 03–08 and 10 have since been rebuilt with multi-step
+questions, leaving two bankable Easy items in each affected section.
 
 The band below is the papers' own 0-7%, widened upward to 15% so a mock may be
 kinder than the paper without being softer than it. The floor had to move
@@ -72,21 +73,6 @@ MOCKS = ("indore-exam-05", "indore-exam-06", "indore-exam-07",
          "indore-exam-12", "indore-exam-13", "indore-exam-14")
 UNBANDED = {"indore-exam-11": "Mock 09, above paper standard by design "
                               "(docs/indore-mock-09.md \u00a72)"}
-
-# Papers written BEFORE the qa-sa easy band was corrected, and still carrying the
-# six-easy short-answer section the old 40% floor demanded. The band is right and
-# these papers are soft; dropping them from MOCKS would hide that, and failing CI
-# forever on papers nobody is editing would just teach the next author to widen
-# the band back. So they are listed, with the measurement, and the gate prints the
-# deviation every run. The fix is a rebuild of each paper's short-answer block to
-# the shape in docs/indore-mock-11.md §5b -- 105 items across seven papers, which
-# is a piece of work in its own right rather than a rider on Mock 11's turn.
-# Mock 11 (indore-exam-13) is NOT in this set: it was rebuilt, and it passes.
-LEGACY_SA_EASY = {
-    "indore-exam-05": 0.47, "indore-exam-06": 0.40, "indore-exam-07": 0.40,
-    "indore-exam-08": 0.53, "indore-exam-09": 0.40, "indore-exam-10": 0.40,
-    "indore-exam-12": 0.40,
-}
 
 # (min hard, max hard, min easy, max easy). The qa-sa easy band is the two real
 # papers' measured easy share (0% and 7%), widened to 15% so a mock can be kinder
@@ -127,21 +113,9 @@ def check(data):
                     f"{pid}/{key}: {hard:.0%} hard, band {lo_h:.0%}-{hi_h:.0%} "
                     f"({LABEL[key]})")
             if not lo_e <= easy <= hi_e:
-                if key == "qa-sa" and pid in LEGACY_SA_EASY:
-                    # Known backlog, listed above with its measurement. What is
-                    # checked instead is that the recorded figure still describes
-                    # the paper, so the list cannot drift away from the bank and
-                    # quietly cover a paper that was fixed -- or one that got
-                    # worse while the note said it was fine.
-                    if abs(easy - LEGACY_SA_EASY[pid]) > 0.005:
-                        problems.append(
-                            f"{pid}/qa-sa: {easy:.0%} easy, but LEGACY_SA_EASY "
-                            f"records {LEGACY_SA_EASY[pid]:.0%} -- update the "
-                            f"backlog note if the paper changed")
-                else:
-                    problems.append(
-                        f"{pid}/{key}: {easy:.0%} easy, band {lo_e:.0%}-{hi_e:.0%} "
-                        f"({LABEL[key]})")
+                problems.append(
+                    f"{pid}/{key}: {easy:.0%} easy, band {lo_e:.0%}-{hi_e:.0%} "
+                    f"({LABEL[key]})")
             unknown = {i.get("difficulty") for i in items} - {"Easy", "Moderate", "Hard"}
             if unknown:
                 problems.append(f"{pid}/{key}: unknown difficulty labels {unknown}")
@@ -172,21 +146,6 @@ def report(data):
             row.append(f"{LABEL[sec['key']]} E{c.get('Easy',0)/n:.0%}"
                        f"/M{c.get('Moderate',0)/n:.0%}/H{c.get('Hard',0)/n:.0%}")
         lines.append("   " + "  ".join(row))
-    # The legacy short-answer backlog, printed on every run. A recorded deviation
-    # that nobody sees is a hidden one.
-    for pid in sorted(LEGACY_SA_EASY):
-        paper = next((p for p in data["papers"] if p["id"] == pid), None)
-        if not paper:
-            continue
-        sec = next((s for s in paper["sections"] if s["key"] == "qa-sa"), None)
-        if not sec:
-            continue
-        items = [bank[q] for q in sec["questionIds"]]
-        c = Counter(i["difficulty"] for i in items)
-        n = len(items)
-        lines.append(
-            f"   {pid}: QA (SA) E{c.get('Easy',0)/n:.0%} "
-            f"(soft — written to the retired 40% floor; rebuild pending)")
     # Print the exempt paper too, marked, so the deviation is on the screen every
     # time the gate runs rather than buried in this file's comments.
     for pid, why in sorted(UNBANDED.items()):

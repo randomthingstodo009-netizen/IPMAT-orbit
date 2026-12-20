@@ -79,17 +79,20 @@ def mcq(bank: dict, qid: str, expected, note: str = "") -> None:
 # --------------------------------------------------------------------------- #
 
 def check_short_answers(bank: dict) -> None:
-    # 1 -- average of the other four, from the total
-    sa(bank, "ind10-sa-01", (5 * 18 - 26) // 4)
+    # 1 -- target total minus the six-number sum
+    sa(bank, "ind10-sa-01", 7 * 20 - 6 * 16)
 
-    # 2 -- 15% of 240
-    sa(bank, "ind10-sa-02", 240 * 15 // 100)
+    # 2 -- reverse the combined 25% increase and 10% reduction
+    sa(bank, "ind10-sa-02", Fraction(900) / (Fraction(5, 4) * Fraction(9, 10)))
 
-    # 3 -- area of the triangle cut off by the axes at 6 and 4
-    sa(bank, "ind10-sa-03", 6 * 4 // 2)
+    # 3 -- intercept reciprocals u+v=3/4 and u+2v=1
+    v = Fraction(1) - Fraction(3, 4)
+    u = Fraction(3, 4) - v
+    a, b = 1 / u, 1 / v
+    sa(bank, "ind10-sa-03", a * b / 2)
 
-    # 4 -- bill before a 1% discount, given the amount paid
-    sa(bank, "ind10-sa-04", Fraction(1485) / Fraction(99, 100))
+    # 4 -- reverse two successive discounts from the final bill
+    sa(bank, "ind10-sa-04", Fraction(2160) / (Fraction(9, 10) * Fraction(8, 10)))
 
     # 5 -- coin tossed twice, both heads, as a percentage
     sa(bank, "ind10-sa-05", Fraction(1, 2) * Fraction(1, 2) * 100)

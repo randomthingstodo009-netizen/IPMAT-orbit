@@ -84,10 +84,12 @@ def check(data):
                        f"{first!r} and {second!r} ({how})")
 
     # ---- short answers ------------------------------------------------- #
-    # 1 1240 less 15%
-    want("ind8-sa-01", 1240 * 85 // 100, "1240 x 0.85")
-    # 2 P x R x T / 100
-    want("ind8-sa-02", 7500 * 8 * 3 / 100, "P x R x T / 100")
+    # 1 two successive discounts, then compare with the marked price
+    paid = 1240 * Fraction(3, 4) * Fraction(4, 5)
+    want("ind8-sa-01", 1240 - paid, "marked price less the compounded-discount price")
+    # 2 reverse the two-year CI-SI difference, P x r^2
+    want("ind8-sa-02", Fraction(48, 1) / Fraction(8, 100) ** 2,
+         "principal from the two-year CI-SI excess")
     # 3 half-chord 8, distance 6: radius is the hypotenuse
     want("ind8-sa-03", math.hypot(16 / 2, 6), "hypot(half chord, distance)")
     # 4 log_4 x + log_8 x = 5, solved numerically over a grid of powers of 2
@@ -95,8 +97,10 @@ def check(data):
     x4 = next(2 ** k for k in range(1, 40)
               if abs(math.log(2 ** k, 4) + math.log(2 ** k, 8) - 5) < 1e-9)
     want("ind8-sa-04", x4, "scanned powers of 2 until the two logs summed to 5")
-    # 5 f(f(2)) for f(x) = 3x + 2, composed as two calls
-    want("ind8-sa-05", (lambda y: 3 * y + 2)(3 * 2 + 2), "two applications of f")
+    # 5 f(g(-3)) + g(f(2)), with f(x)=x^2-2 and g(x)=x+1
+    f = lambda x: x * x - 2
+    g = lambda x: x + 1
+    want("ind8-sa-05", f(g(-3)) + g(f(2)), "two compositions evaluated separately")
     # 6 tenth term of an AP from 8 with difference 3: built term by term
     term = 8
     for _ in range(9):
