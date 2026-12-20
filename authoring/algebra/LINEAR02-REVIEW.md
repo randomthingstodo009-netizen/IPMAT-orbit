@@ -12,3 +12,7 @@ Original practice, not an official paper: 20 MCQs and 5 short-answer items. Sour
 - The exact provisional bytes passed `test_linear02_ui.cjs`, a mocked catalog discovery and 25-question 100-point sitting, and the shared B2 practice and loader probes. A real signed-in production sitting has not been performed. The separate Linear Challenge Q03 fix remains dependent on production deployment.
 
 This report does not itself publish the asset; live verification should be recorded separately.
+
+## Publication and verification
+
+Published and registered as `b2-alg-linear-exam-02`, asset `site-assets/sha256-be9996976873da12b37dc1f13a39803b30dde404539ed0e4a79d3fb5bc731791.json`. Trusted publishing returned HTTP 200 for 20,959 bytes. The registered public proxy returned HTTP 200, matching SHA-256 and 25 items (20 MCQ, 5 SA). Anonymous catalog discovery returned HTTP 200 with exactly one matching entry. The exact bytes passed the mocked 100-point sitting; a real signed-in production sitting remains untested.

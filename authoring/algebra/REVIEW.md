@@ -59,3 +59,7 @@ See `SEQUENCES01-REVIEW.md` for its mathematical and scoped novelty checks, diff
 ## Second Linear set — draft work only
 
 `linear-wave02-candidates.json` contains three new computationally screened drafts, none approved or published. The digit-masked shortlist is `linear-wave02-similarity-review.txt`. Compare `linear-wave02-03` carefully with published Linear 01 Q15 before any selection: both count parameter values for which a modulus-constrained line has two outcomes, although the constraints and requested outcomes differ. Avoid it if the distinction is judged insufficient. The new functional equation uses a shift/period recurrence rather than the reflection equations flagged by the screen; broader local and live semantic checks remain open. The three-digit candidate also requires comparison with the published digit question and source material. More original MCQs and SA items are still needed for every second set.
+
+## Linear 02 publication
+
+`LINEAR02-REVIEW.md` records its calculation, scoped novelty comparisons, rigor proxy caveats and verified publication. Seven of the twelve Algebra sets are now published. Practice 02 is still outstanding for Quadratics, Inequalities, Logs, Sequences and Functions. The live catalogue now includes 18 CAT QA assets that were not present during the earlier six set reviews; future novelty reviews must include them.
