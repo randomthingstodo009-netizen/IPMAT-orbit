@@ -18,10 +18,12 @@ version a single sentence. One of the pairs disagreed on its key as well:
 sec-qa-m2-q13 rounded 108/8 up to 14 days while its own explanation said 13.5,
 so the correct answer was not among the options.
 
-Neither the generator's own `--check` (which reports the clash but is not run
-in CI) nor any gate in `verify.yml` looked at this. The paper library is
-`DATA.papers` plus `DATA.topics` plus the `kind: 'sectional'` entries on the
-practice shelves, and no check compared prompts across those three.
+Neither the generator's own `--check` nor a gate in `verify.yml` compared the
+full bank inventory. The gate now includes `DATA.papers`, `DATA.topics`, whole-
+section practice cards, and full-length 25-question Modern Maths topic mocks.
+Short drills remain practice and are not treated as papers. That distinction
+keeps topic mocks out of the Sectional tab without letting them silently reuse
+questions from a genuine sectional.
 
 What is compared
 ----------------
