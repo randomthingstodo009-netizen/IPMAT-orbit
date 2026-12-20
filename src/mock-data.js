@@ -136064,22 +136064,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m1-q08",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "A machine's three operating speeds are the roots of x^3 - 18x^2 + 105x - 200 = 0, and one speed is already known to be 5. A vibration study needs the sum of the squares of the other two speeds. What is it?",
+      "prompt": "Two gear ratios a and b are the roots of x^2 - 10x + 16 = 0. A machinist needs the ratio of each to the other, added together. What is a/b + b/a?",
       "options": [
-        "40",
-        "18",
-        "89",
-        "324"
+        "16",
+        "68",
+        "68/16",
+        "100/16"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Dividing out the known factor leaves a quadratic whose roots are the other two.\nStep-by-Step Solution: The quotient is x^2 - (5 + 8)x + 40, whose roots are 5 and 8. Their squares sum to 25 + 64 = 89.\nShortcut: Divide the constant by the known factor to get the product of the other two, then use the sum.\nExam Trap: Squaring the sum of the other two roots gives a much larger number, and it is offered.",
+      "explanation": "Key Concept: a/b + b/a = (a^2 + b^2)/ab.\nStep-by-Step Solution: (a^2 + b^2)/ab = (100 - 32)/16 = 68/16.\nShortcut: Reduce to the sum and the product before substituting anything.\nExam Trap: The numerator alone is offered; dividing by ab is the step that gets dropped.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Divide the constant by the known factor to get the product of the other two, then use the sum.",
-      "trap": "Squaring the sum of the other two roots gives a much larger number, and it is offered."
+      "shortcut": "Reduce to the sum and the product before substituting anything.",
+      "trap": "The numerator alone is offered; dividing by ab is the step that gets dropped."
     },
     "sec-qa-m1-q09": {
       "id": "sec-qa-m1-q09",
@@ -136169,64 +136169,64 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m1-q13",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If the roots of x² + kx + 12 = 0 are in the ratio 1 : 3, then k equals:",
+      "prompt": "The sum of the first 15 terms of the series 1 + 3 + 5 + 7 + ... is:",
       "options": [
-        "8",
-        "16",
-        "±8",
-        "±7"
+        "225",
+        "120",
+        "240",
+        "196"
       ],
-      "answer": 2,
-      "explanation": "Let the roots be r and 3r. Their product 3r² = 12, so r² = 4 and r = ±2. The sum is 4r = −k, giving k = −4r = ∓8, so k = ±8.",
+      "answer": 0,
+      "explanation": "The odd numbers 1, 3, 5, ... form an AP with first term 1 and common difference 2, so the sum of the first n is n². For n = 15 the sum is 15² = 225. With the AP formula: 15/2 × (2 × 1 + 14 × 2) = 7.5 × 30 = 225.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Use product first (it is unsigned), then the sum. The ratio fixes everything.",
-      "trap": "Answering 8 drops the negative root case: the ratio 1 : 3 is satisfied by −2 and −6 as well as 2 and 6."
+      "shortcut": "Consecutive odd numbers from 1 always add to a perfect square — no formula needed beyond n².",
+      "trap": "Answering 120 uses n(n + 1)/2, the formula for the first n *natural* numbers, not the odd ones."
     },
     "sec-qa-m1-q14": {
       "id": "sec-qa-m1-q14",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If 2x + 3y = 12 and 3x + 2y = 13, what is x + y?",
+      "prompt": "The sum of the roots of 3x² − 12x + 7 = 0 is:",
       "options": [
-        "25",
-        "5",
         "4",
-        "6"
+        "−4",
+        "12",
+        "7/3"
       ],
-      "answer": 1,
-      "explanation": "Adding the equations gives 5x + 5y = 25, so x + y = 5. No need to solve for either variable.",
+      "answer": 0,
+      "explanation": "For ax² + bx + c = 0 the sum of the roots is −b/a. Here a = 3 and b = −12, so the sum is 12/3 = 4. The leading coefficient divides the answer, so it cannot be left out.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "When both equations have the same coefficients swapped, add them: the sum falls out immediately.",
-      "trap": "Solving fully gives x = 3 and y = 2, which is correct but slower; answering 6 or 4 usually comes from a sign slip in that longer route."
+      "shortcut": "Sum is −b/a. The leading coefficient divides, and the two negatives cancel.",
+      "trap": "Answering 12 forgets to divide by the leading coefficient 3."
     },
     "sec-qa-m1-q15": {
       "id": "sec-qa-m1-q15",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If x² − 5x + 6 = 0, the roots are:",
+      "prompt": "If f(x) = 2x + 1, what is f(f(3))?",
       "options": [
-        "−2 and −3",
-        "1 and 6",
-        "−1 and −6",
-        "2 and 3"
+        "15",
+        "7",
+        "13",
+        "12"
       ],
-      "answer": 3,
-      "explanation": "We need two numbers multiplying to +6 and adding to +5: those are 2 and 3. Factorised, (x − 2)(x − 3) = 0.",
+      "answer": 0,
+      "explanation": "Work inside out: f(3) = 2 × 3 + 1 = 7. Then f(7) = 2 × 7 + 1 = 15.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "For x² − Sx + P = 0, look for factors of P that add to S. Signs follow the coefficients.",
-      "trap": "Choosing −2 and −3 multiplies to +6 but adds to −5, the wrong sign for the middle term."
+      "shortcut": "Substitute the inner expression into the definition as a whole: f(f(x)) = 2(2x + 1) + 1, then put x = 3 once.",
+      "trap": "Answering 7 stops after the first application; f(f(x)) means the function is applied twice."
     },
     "sec-qa-m1-q16": {
       "id": "sec-qa-m1-q16",
@@ -136356,87 +136356,87 @@ window.ORBIT_MOCK_DATA = {
     },
     "sec-qa-m1-q22": {
       "id": "sec-qa-m1-q22",
-      "topic": "Modern Maths",
+      "topic": "Data Interpretation",
       "qtype": "mcq",
-      "prompt": "A group has 235 members. 107, 88 and 77 members take courses A, B and C; pair overlaps AB, AC, BC are 32, 29, 25, and 14 take all three. How many take none?",
+      "prompt": "A tea estate's five-year record. Production and domestic sales are in thousand tonnes; everything produced is either sold domestically or exported, and the estate carries no stock forward.\n\nYear | Produced | Sold domestically | Exported\n2021 | 480 | 340 | 140\n2022 | 520 | 380 | 140\n2023 | 560 | 400 | 160\n2024 | 540 | 370 | 170\n2025 | 600 | 430 | 170\nThe estate pays a fixed levy on everything it exports and nothing on what it sells at home.\n\nProduction in 2024 stands at what percentage of production in 2021?",
       "options": [
-        "35",
-        "34",
-        "36",
-        "70"
+        "125.0%",
+        "88.9%",
+        "112.5%",
+        "12.5%"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Apply three-set inclusion-exclusion to find the union, then take its complement.\nStep-by-Step Solution: Union=107+88+77−32−29−25+14=200; none=235−200=35.\nShortcut: Compute the union before taking the complement.\nExam Trap: The total population is not the union; the neither group is what remains.",
+      "answer": 2,
+      "explanation": "2024 production is 540 and 2021 production is 480, so the level is 540/480 = 1.1250, or 112.5%. A level is the two figures divided; a change is the difference divided by the base.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Compute the union before taking the complement.",
-      "trap": "The total population is not the union; the neither group is what remains."
+      "shortcut": "'540 as a percentage of 480' is the division itself, 112.5%, not the change around it.",
+      "trap": "Answering 12.5% gives the increase, which is the change and not the level — the distinction the question is built on. Answering 125.0% reads the 2025 row instead of the 2024 one. Answering 88.9% inverts the ratio."
     },
     "sec-qa-m1-q23": {
       "id": "sec-qa-m1-q23",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "A panel of 4 is selected from 6 women and 9 men. At least 2 women must be on the panel. How many panels are possible?",
+      "prompt": "The average weight of 10 people is 60 kg. When two people leave, the average of the remaining 8 rises to 62 kg. What is the total weight of the two who left?",
       "options": [
-        "735",
-        "734",
-        "736",
-        "1470"
+        "110",
+        "96",
+        "104",
+        "120"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Split the count by the number of women selected.\nStep-by-Step Solution: Sum C(6,k)C(9,4-k) for k=2 through 4; the terms total 735.\nShortcut: List only feasible group compositions before adding.\nExam Trap: C(15,4) ignores the minimum-women condition.",
+      "answer": 2,
+      "explanation": "Key Concept: Use totals: original total minus remaining total.\nStep-by-Step Solution: Original 600, remaining 8 × 62 = 496, so the two leavers weigh 104 kg.\nShortcut: Leavers' total = old total − new total.\nExam Trap: 110 assumes the mean rose by the full number of leavers. 120 ignores the mean change entirely.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "List only feasible group compositions before adding.",
-      "trap": "C(15,4) ignores the minimum-women condition."
+      "shortcut": "Leavers' total = old total − new total.",
+      "trap": "110 assumes the mean rose by the full number of leavers. 120 ignores the mean change entirely."
     },
     "sec-qa-m1-q24": {
       "id": "sec-qa-m1-q24",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "In a three-club survey, the pairwise intersection counts AB, AC and BC are 20, 18 and 17; 7 students belong to all three clubs. How many belong to exactly two clubs?",
+      "prompt": "In a class of 40 students, 25 take mathematics, 20 take physics and 8 take both. The timetable office has to know how many take neither subject before it can open a third section. How many take neither?",
       "options": [
-        "33",
-        "35",
-        "68",
-        "34"
+        "37",
+        "3",
+        "5",
+        "2"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Each pair intersection includes the triple members, so remove those three times.\nStep-by-Step Solution: Exactly two=(AB+AC+BC)−3(ABC)=20+18+17−3×7=34.\nShortcut: Pair intersections count a triple member in all three pairs.\nExam Trap: Subtracting the triple only once leaves two extra copies of every triple member.",
+      "answer": 1,
+      "explanation": "Key Concept: Inclusion-exclusion counts the overlap twice, so subtract it once.\nStep-by-Step Solution: The union is 25 + 20 - 8 = 37, so 3 study neither.\nShortcut: Add the two sets, subtract the overlap, then subtract from the total.\nExam Trap: 37 is the number who study at least one, which is the complement of what is asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Pair intersections count a triple member in all three pairs.",
-      "trap": "Subtracting the triple only once leaves two extra copies of every triple member."
+      "shortcut": "Add the two sets, subtract the overlap, then subtract from the total.",
+      "trap": "37 is the number who study at least one, which is the complement of what is asked."
     },
     "sec-qa-m1-q25": {
       "id": "sec-qa-m1-q25",
-      "topic": "Modern Maths",
+      "topic": "Logical Reasoning",
       "qtype": "mcq",
-      "prompt": "The mean of 11 observations was calculated as 22. One entry was recorded as 22 but should have been 33. What is the corrected mean?",
+      "prompt": "Exactly two of these four statements about a single integer n are true.\n\nP: n is a multiple of 3.\nQ: n is even.\nR: n is a multiple of 6.\nS: n is greater than 20.\n\nWhich one statement, if it were true, would make it impossible for exactly two of the four to be true?",
       "options": [
-        "24",
-        "47/2",
-        "22",
-        "23"
+        "P",
+        "Q",
+        "S",
+        "R"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Correct the sum by the error in the one entry.\nStep-by-Step Solution: Old total=11×22. Replace the entry: new total=242−22+33. Divide by 11; corrected mean=23.\nShortcut: Adjust the mean by (correct−recorded)/n.\nExam Trap: Changing the mean by the full entry error forgets to spread the change over n observations.",
+      "explanation": "The only implication among the four runs from R: a multiple of 6 is a multiple of 3 and also even, so R true forces P and Q true. Three true statements is then the least the set can have, and 'exactly two' fails whatever S does. None of P, Q or S carries that consequence. Take n = 9: P and S are true and Q, R false, which is exactly two. Take n = 22: Q and S true, which is exactly two again. So P, Q and S can each be true in a world with exactly two truths; only R cannot.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Adjust the mean by (correct−recorded)/n.",
-      "trap": "Changing the mean by the full entry error forgets to spread the change over n observations."
+      "shortcut": "Find the implication before testing numbers. R → P and R → Q are the only links here, and one of them decides the item.",
+      "trap": "Answering P, Q or S picks a statement with no consequence of its own, and each of the three is exhibited above in a setting with exactly two truths. Answering R recognises that a multiple of 6 is already two of the other statements, so its truth alone breaks the count."
     },
     "sec-qa-m1-q26": {
       "id": "sec-qa-m1-q26",
@@ -136463,43 +136463,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m1-q27",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "Find the median of the seven observations 49, 40, 35, 25, 18, 14, 9.",
+      "prompt": "How many 4-digit numbers can be formed from the digits 1, 2, 3, 4, 5, 6 if repetition is allowed?",
       "options": [
-        "26",
-        "24",
-        "50",
-        "25"
+        "15",
+        "1296",
+        "4096",
+        "360"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: For an odd number of observations, the median is the central value after sorting.\nStep-by-Step Solution: In ascending order the fourth value is 25.\nShortcut: Sort first and select position (n+1)/2.\nExam Trap: The middle value in the displayed order is not necessarily the median.",
+      "answer": 1,
+      "explanation": "Key Concept: Each of the four positions is chosen independently from six digits.\nStep-by-Step Solution: 6 × 6 × 6 × 6 = 1296.\nShortcut: Repetition allowed means multiply the same count four times.\nExam Trap: 6 × 5 × 4 × 3 is the without-repetition answer. 4⁶ swaps roles.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Sort first and select position (n+1)/2.",
-      "trap": "The middle value in the displayed order is not necessarily the median."
+      "shortcut": "Repetition allowed means multiply the same count four times.",
+      "trap": "6 × 5 × 4 × 3 is the without-repetition answer. 4⁶ swaps roles."
     },
     "sec-qa-m1-q28": {
       "id": "sec-qa-m1-q28",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "In a class of 40 students, 25 play chess, 20 play carrom and 10 play both. How many play neither?",
+      "prompt": "A bag holds 4 red and 6 blue balls. Two are drawn together. What is the probability that at least one is red?",
       "options": [
-        "45",
-        "5",
-        "10",
-        "15"
+        "2/5",
+        "4/5",
+        "1/3",
+        "2/3"
       ],
-      "answer": 1,
-      "explanation": "By inclusion–exclusion, at least one game is played by 25 + 20 − 10 = 35 students, leaving 40 − 35 = 5 who play neither.",
+      "answer": 3,
+      "explanation": "Go through the complement: both blue has probability 6/10 × 5/9 = 1/3. So at least one red is 1 − 1/3 = 2/3.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Always subtract the overlap once: |A ∪ B| = |A| + |B| − |A ∩ B|.",
-      "trap": "Adding 25 + 20 = 45 and stopping there gives a number larger than the class, which is impossible — the overlap has been counted twice."
+      "shortcut": "For 'at least one', always take 1 minus the all-fail case. It turns a three-case sum into one product.",
+      "trap": "Adding 2/5 twice double-counts the draw where both balls are red, which is why the answer can exceed the truth."
     },
     "sec-qa-m1-q29": {
       "id": "sec-qa-m1-q29",
@@ -139262,22 +139262,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m2-q06",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "How many positive divisors does 360 have?",
+      "prompt": "If |A| = 60, |B| = 50, |C| = 40, |A ∩ B| = 20, |B ∩ C| = 15, |A ∩ C| = 10 and |A ∩ B ∩ C| = 5, what is |A ∪ B ∪ C|?",
       "options": [
-        "36",
-        "24",
-        "18",
-        "20"
+        "100",
+        "110",
+        "115",
+        "105"
       ],
       "answer": 1,
-      "explanation": "360 = 2^3 × 3^2 × 5^1. The count of divisors is the product of one more than each exponent: (3 + 1)(2 + 1)(1 + 1) = 4 × 3 × 2 = 24.",
+      "explanation": "Key Concept: Three-set inclusion–exclusion: add singles, subtract pairs, add the triple.\nStep-by-Step Solution: 60 + 50 + 40 = 150. Subtract 20 + 15 + 10 = 45, giving 105. Add back the triple 5, giving 110.\nShortcut: 150 − 45 + 5 = 110; the triple is subtracted three times and must be restored once.\nExam Trap: 105 forgets to add the triple back. 100 subtracts it a further time.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Number System"
       ],
-      "shortcut": "Factorise first, then multiply the increments. Adding the exponents instead (giving 6) is a different quantity entirely.",
-      "trap": "Forgetting to add 1 to an exponent — usually the zero exponent on a prime that is present — is the commonest way to land one step short."
+      "shortcut": "150 − 45 + 5 = 110; the triple is subtracted three times and must be restored once.",
+      "trap": "105 forgets to add the triple back. 100 subtracts it a further time."
     },
     "sec-qa-m2-q07": {
       "id": "sec-qa-m2-q07",
@@ -139304,15 +139304,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m2-q08",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "Two gear ratios a and b are the roots of x^2 - 10x + 16 = 0. A machinist needs the ratio of each to the other, added together. What is a/b + b/a?",
+      "prompt": "Two gear ratios a and b are the roots of x^2 - 14x + 45 = 0. A machinist needs the ratio of each to the other, added together. What is a/b + b/a?",
       "options": [
-        "16",
-        "68",
-        "68/16",
-        "100/16"
+        "106",
+        "106/45",
+        "45",
+        "196/45"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: a/b + b/a = (a^2 + b^2)/ab.\nStep-by-Step Solution: (a^2 + b^2)/ab = (100 - 32)/16 = 68/16.\nShortcut: Reduce to the sum and the product before substituting anything.\nExam Trap: The numerator alone is offered; dividing by ab is the step that gets dropped.",
+      "answer": 1,
+      "explanation": "Key Concept: a/b + b/a = (a^2 + b^2)/ab.\nStep-by-Step Solution: (a^2 + b^2)/ab = (196 - 90)/45 = 106/45.\nShortcut: Reduce to the sum and the product before substituting anything.\nExam Trap: The numerator alone is offered; dividing by ab is the step that gets dropped.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
@@ -139409,64 +139409,64 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m2-q13",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "How many terms of the AP 3, 7, 11, ... are needed to reach a sum of 300?",
+      "prompt": "If the roots of x² + kx + 12 = 0 are in the ratio 1 : 3, then k equals:",
       "options": [
-        "10",
-        "15",
-        "14",
-        "12"
+        "8",
+        "16",
+        "±8",
+        "±7"
       ],
-      "answer": 3,
-      "explanation": "Sₙ = n/2[2(3) + (n − 1)4] = n/2(4n + 2) = n(2n + 1). Setting n(2n + 1) = 300 gives 2n² + n − 300 = 0, and n = 12 satisfies it: 12 × 25 = 300.",
+      "answer": 2,
+      "explanation": "Let the roots be r and 3r. Their product 3r² = 12, so r² = 4 and r = ±2. The sum is 4r = −k, giving k = −4r = ∓8, so k = ±8.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Build the sum formula first and simplify before substituting the target; the quadratic then factors easily.",
-      "trap": "Trying n = 10 first gives 10 × 21 = 210, so 10 is short — the quadratic is the safe route, not trial and error."
+      "shortcut": "Use product first (it is unsigned), then the sum. The ratio fixes everything.",
+      "trap": "Answering 8 drops the negative root case: the ratio 1 : 3 is satisfied by −2 and −6 as well as 2 and 6."
     },
     "sec-qa-m2-q14": {
       "id": "sec-qa-m2-q14",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "The product of the roots of 2x² − 7x + 3 = 0 is:",
+      "prompt": "If 2x + 3y = 12 and 3x + 2y = 13, what is x + y?",
       "options": [
-        "3/2",
-        "7/2",
-        "−3/2",
-        "3"
+        "25",
+        "5",
+        "4",
+        "6"
       ],
-      "answer": 0,
-      "explanation": "For ax² + bx + c = 0 the product of the roots is c/a. Here a = 2 and c = 3, so the product is 3/2. The sum of the roots is −b/a = 7/2, which is a different question and a different answer.",
+      "answer": 1,
+      "explanation": "Adding the equations gives 5x + 5y = 25, so x + y = 5. No need to solve for either variable.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Product is c/a and sum is −b/a — memorise the pair and note that the leading coefficient matters.",
-      "trap": "Answering 3 uses c alone and ignores the 2 in front of x²."
+      "shortcut": "When both equations have the same coefficients swapped, add them: the sum falls out immediately.",
+      "trap": "Solving fully gives x = 3 and y = 2, which is correct but slower; answering 6 or 4 usually comes from a sign slip in that longer route."
     },
     "sec-qa-m2-q15": {
       "id": "sec-qa-m2-q15",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If x = 2 + √3, then x + 1/x equals:",
+      "prompt": "If x² − 5x + 6 = 0, the roots are:",
       "options": [
-        "2√3",
-        "6",
-        "4",
-        "4√3"
+        "−2 and −3",
+        "1 and 6",
+        "−1 and −6",
+        "2 and 3"
       ],
-      "answer": 2,
-      "explanation": "1/x = 2 − √3 after rationalising, so x + 1/x = (2 + √3) + (2 − √3) = 4.",
+      "answer": 3,
+      "explanation": "We need two numbers multiplying to +6 and adding to +5: those are 2 and 3. Factorised, (x − 2)(x − 3) = 0.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Rationalise the reciprocal — the surd flips sign and cancels in the sum.",
-      "trap": "Answering 2√3 adds only the surd parts and drops the 2s, which survive in both terms."
+      "shortcut": "For x² − Sx + P = 0, look for factors of P that add to S. Signs follow the coefficients.",
+      "trap": "Choosing −2 and −3 multiplies to +6 but adds to −5, the wrong sign for the middle term."
     },
     "sec-qa-m2-q16": {
       "id": "sec-qa-m2-q16",
@@ -139596,45 +139596,45 @@ window.ORBIT_MOCK_DATA = {
     },
     "sec-qa-m2-q22": {
       "id": "sec-qa-m2-q22",
-      "topic": "Statistics",
+      "topic": "Data Interpretation",
       "qtype": "mcq",
-      "prompt": "A bank's credit-card portfolio is recorded by age band rather than by individual age. The midpoint of each band stands in for the ages of the cardholders in it, which is the only record the bank keeps.\n\nAge band | Midpoint (years) | Cardholders\n--- | --- | ---\n18-24 | 22 | 240\n25-34 | 30 | 360\n35-44 | 40 | 240\n45-54 | 49.5 | 120\n55-60 | 57 | 40\n\nWhat is the mean age of a cardholder, to one decimal place?",
+      "prompt": "A tea estate's five-year record. Production and domestic sales are in thousand tonnes; everything produced is either sold domestically or exported, and the estate carries no stock forward.\n\nYear | Produced | Sold domestically | Exported\n2021 | 480 | 340 | 140\n2022 | 520 | 380 | 140\n2023 | 560 | 400 | 160\n2024 | 540 | 370 | 170\n2025 | 600 | 430 | 170\nThe estate pays a fixed levy on everything it exports and nothing on what it sells at home.\n\nIn which year were exports the largest share of that year's production?",
       "options": [
-        "35.3",
-        "33.9",
-        "39.7",
-        "39.5"
+        "2024",
+        "2021",
+        "2023",
+        "2025"
       ],
-      "answer": 1,
-      "explanation": "A grouped mean weights each midpoint by how many cardholders sit in its band: 240 × 22 + 360 × 30 + 240 × 40 + 120 × 49.5 + 40 × 57 = 33900, divided by 1000 cardholders gives 33.9 years. The bands are not equally full — the 25-34 band holds 360 of the 1000 and the 55-60 band holds 40 — so the weights decide the answer.",
+      "answer": 0,
+      "explanation": "Export share is exports ÷ production, year by year: 2021 140/480 = 29.2%, 2022 26.9%, 2023 28.6%, 2024 31.5%, 2025 28.3%. The highest is 2024 at 31.5%.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Weight each midpoint by its band's count before dividing. An unweighted mean of the five midpoints answers a question nobody asked.",
-      "trap": "Answering 39.7 gives every band the same weight, which the fourth column contradicts. Answering 39.5 takes the midpoint of the range, which would be the mean only if the population were symmetric — it is not, it is loaded into the 25-34 band. The third option adds the width of one band to the right answer, which is what a candidate gets by using the upper edge of the largest band instead of its midpoint."
+      "shortcut": "Shares are the only column that is a ratio, so no other column can be read off directly: 2024 is neither the largest production year nor the largest export year.",
+      "trap": "Answering 2025 picks the largest absolute figures — 600 produced and 170 exported are both the table's biggest — but 170/600 = 28.3% is one of the smallest shares. Answering 2021 reads the smallest denominator instead of the largest ratio."
     },
     "sec-qa-m2-q23": {
       "id": "sec-qa-m2-q23",
-      "topic": "Modern Maths",
+      "topic": "Permutation & Combination",
       "qtype": "mcq",
-      "prompt": "A panel of 4 is selected from 6 women and 8 men. At least 2 women must be on the panel. How many panels are possible?",
+      "prompt": "A ticketing system issues five-digit serial numbers by arranging the digits 0, 2, 4, 6 and 8, using each exactly once, and a number may not begin with zero because the printer drops the leading digit. The operator must know how many valid serials the digits will produce before starting the run. How many are there?",
       "options": [
-        "596",
-        "594",
-        "595",
-        "1190"
+        "24",
+        "48",
+        "96",
+        "120"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Split the count by the number of women selected.\nStep-by-Step Solution: Sum C(6,k)C(8,4-k) for k=2 through 4; the terms total 595.\nShortcut: List only feasible group compositions before adding.\nExam Trap: C(14,4) ignores the minimum-women condition.",
+      "explanation": "All 5! = 120 orderings are possible before the rule is applied. The ones that break it start with 0, and with the 0 fixed first the remaining four digits can be arranged in 4! = 24 ways. So the valid serials are 120 − 24 = 96.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "List only feasible group compositions before adding.",
-      "trap": "C(14,4) ignores the minimum-women condition."
+      "shortcut": "Count the complement: total arrangements minus the ones with the forbidden digit in the forbidden place.",
+      "trap": "Answering 120 ignores the leading-zero rule. Answering 24 is the count of *invalid* serials, not valid ones — the subtraction is the whole step."
     },
     "sec-qa-m2-q24": {
       "id": "sec-qa-m2-q24",
@@ -139755,43 +139755,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m2-q27",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "Find the median of the seven observations 49, 45, 41, 26, 20, 19, 15.",
+      "prompt": "If the mean of a, b, c is 10 and the mean of c, d, e is 20, what is the mean of a, b, c, d, e given that c = 15?",
       "options": [
-        "25",
-        "27",
-        "26",
-        "52"
+        "12",
+        "15",
+        "14",
+        "18"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: For an odd number of observations, the median is the central value after sorting.\nStep-by-Step Solution: In ascending order the fourth value is 26.\nShortcut: Sort first and select position (n+1)/2.\nExam Trap: The middle value in the displayed order is not necessarily the median.",
+      "answer": 1,
+      "explanation": "Key Concept: Convert each mean to its total before combining.\nStep-by-Step Solution: a + b + c = 30 so a + b = 15. c + d + e = 60 so d + e = 45. Sum of all five = 15 + 15 + 45 = 75, mean 15.\nShortcut: Total the two sums, subtract the shared c once.\nExam Trap: 18 averages the two means (10 and 20) and ignores the shared element.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Sort first and select position (n+1)/2.",
-      "trap": "The middle value in the displayed order is not necessarily the median."
+      "shortcut": "Total the two sums, subtract the shared c once.",
+      "trap": "18 averages the two means (10 and 20) and ignores the shared element."
     },
     "sec-qa-m2-q28": {
       "id": "sec-qa-m2-q28",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "A bag holds 4 red and 6 blue balls. Two are drawn together. What is the probability that at least one is red?",
+      "prompt": "5 people are to be seated in a row. In how many ways can they be arranged so that a particular pair always sits together?",
       "options": [
-        "2/5",
-        "4/5",
-        "1/3",
-        "2/3"
+        "120",
+        "192",
+        "6",
+        "48"
       ],
       "answer": 3,
-      "explanation": "Go through the complement: both blue has probability 6/10 × 5/9 = 1/3. So at least one red is 1 − 1/3 = 2/3.",
+      "explanation": "Glue the pair into one block. That leaves 4 units to arrange, which is 24 ways, and the two inside the block can swap in 2! = 2 ways. Total 24 × 2 = 48.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "For 'at least one', always take 1 minus the all-fail case. It turns a three-case sum into one product.",
-      "trap": "Adding 2/5 twice double-counts the draw where both balls are red, which is why the answer can exceed the truth."
+      "shortcut": "Treat the pair as a single object, arrange the objects, then multiply by the internal arrangements. Never count the pair as two separate people.",
+      "trap": "120 is the count with no restriction at all; forgetting the × 2 for the pair swapping seats is the usual omission."
     },
     "sec-qa-m2-q29": {
       "id": "sec-qa-m2-q29",
@@ -139816,24 +139816,24 @@ window.ORBIT_MOCK_DATA = {
     },
     "sec-qa-m2-q30": {
       "id": "sec-qa-m2-q30",
-      "topic": "Modern Maths",
+      "topic": "Data Interpretation",
       "qtype": "mcq",
-      "prompt": "How many diagonals does a hexagon have?",
+      "prompt": "A business school's placement record over five years. Applicants are the students who sat for placements; a student counted as placed has accepted an offer by the close of the season. The average package is the mean across the students placed, in rupees lakh.\n\nYear | Applicants | Placed | Average package (Rs lakh)\n2020 | 420 | 311 | 5.2\n2021 | 460 | 359 | 6.8\n2022 | 500 | 410 | 9.4\n2023 | 620 | 465 | 9.6\n2024 | 700 | 505 | 12.4\nThe school stood up a second recruiter-relations team in 2022, and its applicant pool has grown in every year but one.\n\nTake the average package across all students placed over the five years. Compared with the plain mean of the five annual figures, is it higher or lower, and by how much to two decimal places?",
       "options": [
-        "12",
-        "9",
-        "15",
-        "6"
+        "₹0.21 lakh higher",
+        "₹7.61 lakh higher",
+        "₹0.41 lakh higher",
+        "₹0.41 lakh lower"
       ],
-      "answer": 1,
-      "explanation": "A polygon with n sides has n(n − 3)/2 diagonals, because each vertex reaches every other vertex except itself and its two neighbours, and each diagonal is counted twice. For a hexagon, 6 × 3/2 = 9.",
+      "answer": 2,
+      "explanation": "A pooled mean weights each year by how many students were placed that year: (311 × 5.2 + 359 × 6.8 + 410 × 9.4 + 465 × 9.6 + 505 × 12.4) ÷ 2050 = ₹9.0919 lakh. The plain mean gives every year the same weight: 43.4 ÷ 5 = ₹8.68 lakh. The pooled figure is higher by ₹0.4119 lakh because the later, better-paid years carry more students — 505 placed at ₹12.4 lakh against 311 at ₹5.2.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Every vertex joins to n − 3 others, and each diagonal is counted twice.",
-      "trap": "Answering 15 counts every pair of vertices, sides included; 12 comes from n(n − 2), which double counts every diagonal."
+      "shortcut": "Weight by students placed, not by years. A mean of means equals the true mean only when the groups are the same size, and here they are 311 against 482.",
+      "trap": "Answering 'lower' gets the size of the gap right and its direction wrong — the high-package years are also the crowded ones, so pooling pulls the mean up. Halving the gap is the midpoint-of-a-difference error. The last option adds the range of the column to the gap, which is what a candidate gets by trying to 'correct' a weighted mean with an unweighted range."
     },
     "sec-qa-m3-q01": {
       "id": "sec-qa-m3-q01",
@@ -139923,22 +139923,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m3-q05",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "Three pipes fill a tank in 6, 8 and 12 hours. All three together fill it in:",
+      "prompt": "The third proportional to 4 and 12 is:",
       "options": [
-        "3 hours",
-        "4 hours",
-        "2 hours",
-        "2 2/3 hours"
+        "48",
+        "36",
+        "6",
+        "16"
       ],
-      "answer": 3,
-      "explanation": "The rates are 1/6, 1/8 and 1/12, summing to 4/24 + 3/24 + 2/24 = 9/24 = 3/8. The time is 8/3 = 2 2/3 hours.",
+      "answer": 1,
+      "explanation": "The third proportional to a and b is the x with a : b = b : x, so x = b²/a. Here that is 12² ÷ 4 = 144 ÷ 4 = 36. Checking, 4 : 12 and 12 : 36 both reduce to 1 : 3.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "Bring the three fractions to a common denominator, add, then invert.",
-      "trap": "Answering 3 averages 6, 8 and 12 loosely; three pipes together must be faster than the fastest single pipe."
+      "shortcut": "Third proportional means the middle term repeats: a : b = b : x.",
+      "trap": "Answering 48 assumes 4 : 12 = 12 : 48 by adding a constant, but proportion multiplies."
     },
     "sec-qa-m3-q06": {
       "id": "sec-qa-m3-q06",
@@ -139986,22 +139986,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m3-q08",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "Two gear ratios a and b are the roots of x^2 - 14x + 45 = 0. A machinist needs the ratio of each to the other, added together. What is a/b + b/a?",
+      "prompt": "Two resistors a and b, in ohms, are the roots of x^2 - 10x + 9 = 0. A conductance calculation needs the sum of their reciprocals. What is 1/a + 1/b?",
       "options": [
-        "106",
-        "106/45",
-        "45",
-        "196/45"
+        "10",
+        "9/10",
+        "10/9",
+        "9"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: a/b + b/a = (a^2 + b^2)/ab.\nStep-by-Step Solution: (a^2 + b^2)/ab = (196 - 90)/45 = 106/45.\nShortcut: Reduce to the sum and the product before substituting anything.\nExam Trap: The numerator alone is offered; dividing by ab is the step that gets dropped.",
+      "answer": 2,
+      "explanation": "Key Concept: 1/a + 1/b = (a + b)/ab.\nStep-by-Step Solution: (a + b)/ab = 10/9.\nShortcut: Combine the fractions first; neither root is needed.\nExam Trap: Inverting the fraction gives ab/(a + b), a different quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Reduce to the sum and the product before substituting anything.",
-      "trap": "The numerator alone is offered; dividing by ab is the step that gets dropped."
+      "shortcut": "Combine the fractions first; neither root is needed.",
+      "trap": "Inverting the fraction gives ab/(a + b), a different quantity."
     },
     "sec-qa-m3-q09": {
       "id": "sec-qa-m3-q09",
@@ -140091,64 +140091,64 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m3-q13",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If α and β are the roots of 2x² − 8x + 5 = 0, what is the value of 1/α + 1/β?",
+      "prompt": "How many terms of the AP 3, 7, 11, ... are needed to reach a sum of 300?",
       "options": [
-        "8/5",
-        "5/8",
-        "4",
-        "−8/5"
+        "10",
+        "15",
+        "14",
+        "12"
       ],
-      "answer": 0,
-      "explanation": "1/α + 1/β = (α + β)/(αβ). From the coefficients, α + β = 8/2 = 4 and αβ = 5/2, so the sum is 4 ÷ (5/2) = 8/5.",
+      "answer": 3,
+      "explanation": "Sₙ = n/2[2(3) + (n − 1)4] = n/2(4n + 2) = n(2n + 1). Setting n(2n + 1) = 300 gives 2n² + n − 300 = 0, and n = 12 satisfies it: 12 × 25 = 300.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Rewrite the expression in terms of sum and product before touching the roots — the two coefficients give both in one step.",
-      "trap": "Answering 5/8 inverts the fraction; the reciprocal sum is (sum)/(product), not (product)/(sum)."
+      "shortcut": "Build the sum formula first and simplify before substituting the target; the quadratic then factors easily.",
+      "trap": "Trying n = 10 first gives 10 × 21 = 210, so 10 is short — the quadratic is the safe route, not trial and error."
     },
     "sec-qa-m3-q14": {
       "id": "sec-qa-m3-q14",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "The 10th term of the sequence 2, 6, 10, 14, ... is:",
+      "prompt": "The product of the roots of 2x² − 7x + 3 = 0 is:",
       "options": [
-        "40",
-        "38",
-        "42",
-        "36"
+        "3/2",
+        "7/2",
+        "−3/2",
+        "3"
       ],
-      "answer": 1,
-      "explanation": "This is an AP with a = 2 and d = 4, so a₁₀ = 2 + 9 × 4 = 38.",
+      "answer": 0,
+      "explanation": "For ax² + bx + c = 0 the product of the roots is c/a. Here a = 2 and c = 3, so the product is 3/2. The sum of the roots is −b/a = 7/2, which is a different question and a different answer.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Identify a and d first, then use a + (n − 1)d. The ninth gap, not the tenth.",
-      "trap": "Answering 42 uses n = 10 gaps instead of 9, adding one d too many."
+      "shortcut": "Product is c/a and sum is −b/a — memorise the pair and note that the leading coefficient matters.",
+      "trap": "Answering 3 uses c alone and ignores the 2 in front of x²."
     },
     "sec-qa-m3-q15": {
       "id": "sec-qa-m3-q15",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "The domain of 1/√(x − 4) is:",
+      "prompt": "If x = 2 + √3, then x + 1/x equals:",
       "options": [
-        "x > 4",
-        "x ≥ 4",
-        "x < 4",
-        "x ≠ 4"
+        "2√3",
+        "6",
+        "4",
+        "4√3"
       ],
-      "answer": 0,
-      "explanation": "The square root needs x − 4 ≥ 0, but it sits in a denominator, so it cannot be zero: x − 4 > 0, that is x > 4.",
+      "answer": 2,
+      "explanation": "1/x = 2 − √3 after rationalising, so x + 1/x = (2 + √3) + (2 − √3) = 4.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Two conditions at once — non-negative *and* non-zero. The stricter one wins.",
-      "trap": "Answering x ≥ 4 allows x = 4, which makes the denominator zero."
+      "shortcut": "Rationalise the reciprocal — the surd flips sign and cancels in the sum.",
+      "trap": "Answering 2√3 adds only the surd parts and drops the 2s, which survive in both terms."
     },
     "sec-qa-m3-q16": {
       "id": "sec-qa-m3-q16",
@@ -140280,22 +140280,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m3-q22",
       "topic": "Data Interpretation",
       "qtype": "mcq",
-      "prompt": "A tea estate's five-year record. Production and domestic sales are in thousand tonnes; everything produced is either sold domestically or exported, and the estate carries no stock forward.\n\nYear | Produced | Sold domestically | Exported\n2021 | 480 | 340 | 140\n2022 | 520 | 380 | 140\n2023 | 560 | 400 | 160\n2024 | 540 | 370 | 170\n2025 | 600 | 430 | 170\nThe estate pays a fixed levy on everything it exports and nothing on what it sells at home.\n\nProduction in 2024 stands at what percentage of production in 2021?",
+      "prompt": "A tea estate's five-year record. Production and domestic sales are in thousand tonnes; everything produced is either sold domestically or exported, and the estate carries no stock forward.\n\nYear | Produced | Sold domestically | Exported\n2021 | 480 | 340 | 140\n2022 | 520 | 380 | 140\n2023 | 560 | 400 | 160\n2024 | 540 | 370 | 170\n2025 | 600 | 430 | 170\nThe estate pays a fixed levy on everything it exports and nothing on what it sells at home.\n\nBy what percentage did domestic sales rise between 2021 and 2025, to one decimal place?",
       "options": [
-        "125.0%",
-        "88.9%",
-        "112.5%",
-        "12.5%"
+        "20.9%",
+        "25.0%",
+        "13.2%",
+        "26.5%"
       ],
-      "answer": 2,
-      "explanation": "2024 production is 540 and 2021 production is 480, so the level is 540/480 = 1.1250, or 112.5%. A level is the two figures divided; a change is the difference divided by the base.",
+      "answer": 3,
+      "explanation": "Domestic sales go from 340 to 430 thousand tonnes, a rise of 90 on a base of 340: 90/340 = 0.2647, or 26.5%. The base is the earlier year, the one the change starts from.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "'540 as a percentage of 480' is the division itself, 112.5%, not the change around it.",
-      "trap": "Answering 12.5% gives the increase, which is the change and not the level — the distinction the question is built on. Answering 125.0% reads the 2025 row instead of the 2024 one. Answering 88.9% inverts the ratio."
+      "shortcut": "Change on the earlier figure. Dividing 90 by 430 gives 20.9%, which is the same change expressed against the wrong year.",
+      "trap": "Answering 20.9% puts the later year in the denominator — the commonest single error in a percentage-change question. Answering 25.0% measures the Produced column, which is a different series. The last option halves the answer, which is what happens when a candidate reads 'rise' as the change from the midpoint."
     },
     "sec-qa-m3-q23": {
       "id": "sec-qa-m3-q23",
@@ -140385,43 +140385,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m3-q27",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "Find the median of the seven observations 49, 45, 42, 27, 20, 19, 16.",
+      "prompt": "A five-digit number is formed using digits 1, 2, 3, 4, 5 without repetition. What is the probability that it is divisible by 4?",
       "options": [
-        "54",
-        "28",
-        "27",
-        "26"
+        "1/5",
+        "1/4",
+        "2/5",
+        "1/10"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: For an odd number of observations, the median is the central value after sorting.\nStep-by-Step Solution: In ascending order the fourth value is 27.\nShortcut: Sort first and select position (n+1)/2.\nExam Trap: The middle value in the displayed order is not necessarily the median.",
+      "answer": 0,
+      "explanation": "Key Concept: Divisibility by 4 depends only on the last two digits.\nStep-by-Step Solution: The last two digits must form a multiple of 4 from the set: 12, 24, 32, 52 — four valid ordered endings out of 5 × 4 = 20 possible endings. So the probability is 4/20 = 1/5.\nShortcut: Only the final pair matters; the leading three digits are irrelevant.\nExam Trap: 1/4 counts three endings by mistake. 2/5 treats 12 and 21 as both valid.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Sort first and select position (n+1)/2.",
-      "trap": "The middle value in the displayed order is not necessarily the median."
+      "shortcut": "Only the final pair matters; the leading three digits are irrelevant.",
+      "trap": "1/4 counts three endings by mistake. 2/5 treats 12 and 21 as both valid."
     },
     "sec-qa-m3-q28": {
       "id": "sec-qa-m3-q28",
-      "topic": "Modern Maths",
+      "topic": "Probability",
       "qtype": "mcq",
-      "prompt": "5 people are to be seated in a row. In how many ways can they be arranged so that a particular pair always sits together?",
+      "prompt": "Two fair dice are rolled at a charity stall and the prize is paid when the two faces total ten or more. The stallholder must set the stake from the true chance of a win. What is the probability of a win?",
       "options": [
-        "120",
-        "192",
-        "6",
-        "48"
+        "3/36",
+        "3/12",
+        "6/12",
+        "6/36"
       ],
       "answer": 3,
-      "explanation": "Glue the pair into one block. That leaves 4 units to arrange, which is 24 ways, and the two inside the block can swap in 2! = 2 ways. Total 24 × 2 = 48.",
+      "explanation": "List the winning pairs. Totalling ten, eleven or twelve needs 6+4, 5+5, 4+6, 6+5, 5+6 and 6+6, which is six pairs, plus 6+4 read the other way round already counted — the full list is exactly 6 of the 36 equally likely ordered pairs, so the probability is 6/36.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Treat the pair as a single object, arrange the objects, then multiply by the internal arrangements. Never count the pair as two separate people.",
-      "trap": "120 is the count with no restriction at all; forgetting the × 2 for the pair swapping seats is the usual omission."
+      "shortcut": "Enumerate the ordered pairs; there are only 36 and a total condition is easy to list.",
+      "trap": "Answering 3/36 counts only 5+6, 6+5 and 6+6 and stops at eleven. Answering 6/12 gets the numerator right and divides by the twelve outcomes of a single die instead of the 36 ordered pairs. Answering 3/12 makes both mistakes at once."
     },
     "sec-qa-m3-q29": {
       "id": "sec-qa-m3-q29",
@@ -140446,24 +140446,24 @@ window.ORBIT_MOCK_DATA = {
     },
     "sec-qa-m3-q30": {
       "id": "sec-qa-m3-q30",
-      "topic": "Modern Maths",
+      "topic": "Sets",
       "qtype": "mcq",
-      "prompt": "A 4-person delegation is chosen from 6 men and 5 women. It must include at least 2 women and at least 1 man. How many delegations are possible?",
+      "prompt": "A language school teaches English to 60 students, French to 45 and German to 30. Twenty take English and French, 15 take French and German, 12 take English and German, and 8 take all three. How many students take at least one language?",
       "options": [
-        "215",
-        "150",
-        "205",
-        "225"
+        "135",
+        "88",
+        "127",
+        "96"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Split by the number of women; selections are unordered, so use combinations.\nStep-by-Step Solution: With 2 women: C(5,2)C(6,2)=150. With 3: C(5,3)C(6,1)=60. With 4: C(5,4)=5. Total=150+60+5=215.\nShortcut: Enumerate only the allowed composition counts, 2W+2M, 3W+1M, and 4W.\nExam Trap: C(11,4) ignores the composition rule; C(5,4) counts only all-women teams.",
+      "answer": 3,
+      "explanation": "Inclusion-exclusion over three sets: add the singles, subtract the three pairwise overlaps, add back the triple. 135 − 47 + 8 = 96. Adding the triple back is necessary because subtracting all three pairs removes the 8 all-rounders three times after they were added three times, which leaves them removed.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Enumerate only the allowed composition counts, 2W+2M, 3W+1M, and 4W.",
-      "trap": "C(11,4) ignores the composition rule; C(5,4) counts only all-women teams."
+      "shortcut": "Three sets: sum the singles, subtract the pairs, add the triple. Alternate the signs.",
+      "trap": "Answering 135 double counts everyone in an overlap. Answering 88 stops at the pairs and loses the eight students who study all three entirely."
     },
     "sec-qa-m4-q01": {
       "id": "sec-qa-m4-q01",
@@ -140616,15 +140616,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q08",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "Two resistors a and b, in ohms, are the roots of x^2 - 10x + 9 = 0. A conductance calculation needs the sum of their reciprocals. What is 1/a + 1/b?",
+      "prompt": "Two resistors a and b, in ohms, are the roots of x^2 - 10x + 24 = 0. A conductance calculation needs the sum of their reciprocals. What is 1/a + 1/b?",
       "options": [
+        "24/10",
+        "10/24",
         "10",
-        "9/10",
-        "10/9",
-        "9"
+        "24"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: 1/a + 1/b = (a + b)/ab.\nStep-by-Step Solution: (a + b)/ab = 10/9.\nShortcut: Combine the fractions first; neither root is needed.\nExam Trap: Inverting the fraction gives ab/(a + b), a different quantity.",
+      "answer": 1,
+      "explanation": "Key Concept: 1/a + 1/b = (a + b)/ab.\nStep-by-Step Solution: (a + b)/ab = 10/24.\nShortcut: Combine the fractions first; neither root is needed.\nExam Trap: Inverting the fraction gives ab/(a + b), a different quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
@@ -140721,85 +140721,85 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q13",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "The solution of 5x − 7 = 3x + 9 is:",
+      "prompt": "If α and β are the roots of 2x² − 8x + 5 = 0, what is the value of 1/α + 1/β?",
       "options": [
-        "x = 1",
-        "x = 4",
-        "x = −8",
-        "x = 8"
+        "8/5",
+        "5/8",
+        "4",
+        "−8/5"
       ],
-      "answer": 3,
-      "explanation": "Collect the x terms on one side and the numbers on the other: 5x − 3x = 9 + 7, so 2x = 16 and x = 8. Checking in the original, 5(8) − 7 = 33 and 3(8) + 9 = 33.",
+      "answer": 0,
+      "explanation": "1/α + 1/β = (α + β)/(αβ). From the coefficients, α + β = 8/2 = 4 and αβ = 5/2, so the sum is 4 ÷ (5/2) = 8/5.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Collect x on the side where its coefficient stays positive, then divide.",
-      "trap": "Answering x = 1 comes from subtracting 9 and 7 the wrong way, giving 2x = 2."
+      "shortcut": "Rewrite the expression in terms of sum and product before touching the roots — the two coefficients give both in one step.",
+      "trap": "Answering 5/8 inverts the fraction; the reciprocal sum is (sum)/(product), not (product)/(sum)."
     },
     "sec-qa-m4-q14": {
       "id": "sec-qa-m4-q14",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If 2^(x−1) = 8, then x equals:",
+      "prompt": "The 10th term of the sequence 2, 6, 10, 14, ... is:",
       "options": [
-        "5",
-        "4",
-        "9",
-        "3"
+        "40",
+        "38",
+        "42",
+        "36"
       ],
       "answer": 1,
-      "explanation": "Write 8 as 2³ so both sides have base 2: 2^(x − 1) = 2³, hence x − 1 = 3 and x = 4. Checking, 2^(4 − 1) = 2³ = 8.",
+      "explanation": "This is an AP with a = 2 and d = 4, so a₁₀ = 2 + 9 × 4 = 38.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Rewrite the right side on the same base, then equate exponents — do not forget the −1.",
-      "trap": "Answering 3 reads 8 = 2³ and stops, forgetting that the exponent on the left is x − 1, not x."
+      "shortcut": "Identify a and d first, then use a + (n − 1)d. The ninth gap, not the tenth.",
+      "trap": "Answering 42 uses n = 10 gaps instead of 9, adding one d too many."
     },
     "sec-qa-m4-q15": {
       "id": "sec-qa-m4-q15",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "The value of log₂ 32 + log₃ 27 is:",
+      "prompt": "The domain of 1/√(x − 4) is:",
       "options": [
-        "5",
-        "6",
-        "9",
-        "8"
+        "x > 4",
+        "x ≥ 4",
+        "x < 4",
+        "x ≠ 4"
       ],
-      "answer": 3,
-      "explanation": "log₂ 32 = 5 because 2⁵ = 32, and log₃ 27 = 3 because 3³ = 27. Their sum is 8.",
+      "answer": 0,
+      "explanation": "The square root needs x − 4 ≥ 0, but it sits in a denominator, so it cannot be zero: x − 4 > 0, that is x > 4.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Read each logarithm as 'the exponent I need'. Five and three, added.",
-      "trap": "Multiplying 32 and 27, or adding the bases, gives numbers that are not even close to any option."
+      "shortcut": "Two conditions at once — non-negative *and* non-zero. The stricter one wins.",
+      "trap": "Answering x ≥ 4 allows x = 4, which makes the denominator zero."
     },
     "sec-qa-m4-q16": {
       "id": "sec-qa-m4-q16",
-      "topic": "Algebra",
+      "topic": "Algebra — Linear Equations",
       "qtype": "mcq",
-      "prompt": "If x² = 49, then x³ equals:",
+      "prompt": "A ferry's log shows 60 km downstream and 20 km upstream covered in 4 hours, and 30 km downstream with 50 km upstream in 6 hours on the same river. The harbour office needs the ferry's own speed, with the current taken out. What is its speed in still water, in km/h?",
       "options": [
-        "2401",
-        "343 only",
-        "343 or −343",
-        "49 or −49"
+        "30",
+        "20",
+        "10",
+        "40"
       ],
-      "answer": 2,
-      "explanation": "x² = 49 has two roots, x = 7 and x = −7. Cubing keeps the sign, so x³ is 7³ = 343 or (−7)³ = −343, and both belong in the answer.",
+      "answer": 1,
+      "explanation": "Key Concept: Substitute u = 1/D and v = 1/U to turn the distance equations into linear ones in the reciprocals.\nStep-by-Step Solution: 60u + 20v = 4 and 30u + 50v = 6. So D = 30 and U = 10, and still-water speed is (D + U)/2 = 20.\nShortcut: The current cancels in the average of the two speeds over ground.\nExam Trap: Downstream speed is boat plus current and is offered because it is the larger, easier number.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Square roots come in pairs; cube each root separately to get both answers.",
-      "trap": "Answering 343 only takes the positive root and forgets that squaring hid the sign."
+      "shortcut": "The current cancels in the average of the two speeds over ground.",
+      "trap": "Downstream speed is boat plus current and is offered because it is the larger, easier number."
     },
     "sec-qa-m4-q17": {
       "id": "sec-qa-m4-q17",
@@ -140889,43 +140889,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q21",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "The mean of 11 test scores is 52. Four scores are 45, 49, 54 and 58. What is the sum of the remaining 7 scores?",
+      "prompt": "A 4-person delegation is chosen from 6 men and 5 women. It must include at least 2 women and at least 1 man. How many delegations are possible?",
       "options": [
-        "732",
-        "366",
-        "367",
-        "365"
+        "215",
+        "150",
+        "205",
+        "225"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The mean fixes the total; subtract known values only when asking for the unknown total.\nStep-by-Step Solution: The total score is 11×52. The four displayed scores sum to 206; the rest sum to 366.\nShortcut: Use total = count × mean.\nExam Trap: The unknown group average and its sum differ by the number of students.",
+      "answer": 0,
+      "explanation": "Key Concept: Split by the number of women; selections are unordered, so use combinations.\nStep-by-Step Solution: With 2 women: C(5,2)C(6,2)=150. With 3: C(5,3)C(6,1)=60. With 4: C(5,4)=5. Total=150+60+5=215.\nShortcut: Enumerate only the allowed composition counts, 2W+2M, 3W+1M, and 4W.\nExam Trap: C(11,4) ignores the composition rule; C(5,4) counts only all-women teams.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Use total = count × mean.",
-      "trap": "The unknown group average and its sum differ by the number of students."
+      "shortcut": "Enumerate only the allowed composition counts, 2W+2M, 3W+1M, and 4W.",
+      "trap": "C(11,4) ignores the composition rule; C(5,4) counts only all-women teams."
     },
     "sec-qa-m4-q22": {
       "id": "sec-qa-m4-q22",
       "topic": "Data Interpretation",
       "qtype": "mcq",
-      "prompt": "A tea estate's five-year record. Production and domestic sales are in thousand tonnes; everything produced is either sold domestically or exported, and the estate carries no stock forward.\n\nYear | Produced | Sold domestically | Exported\n2021 | 480 | 340 | 140\n2022 | 520 | 380 | 140\n2023 | 560 | 400 | 160\n2024 | 540 | 370 | 170\n2025 | 600 | 430 | 170\nThe estate pays a fixed levy on everything it exports and nothing on what it sells at home.\n\nIn which year were exports the largest share of that year's production?",
+      "prompt": "A state transport corporation's fleet, 2019 to 2023. Buses are the fleet on the register at the close of the year; a bus 'on the road' is one available for service, and the rest sit in the workshops. The diesel bill is the year's total, in rupees crore.\n\nYear | Buses | On the road | Diesel bill (Rs crore)\n2019 | 120 | 84 | 3.2\n2020 | 132 | 88 | 3.4\n2021 | 150 | 96 | 3.7\n2022 | 168 | 112 | 4.1\n2023 | 180 | 150 | 4.4\nThe corporation added a second workshop in 2022 and cut its repair backlog by a third the following year.\n\nIn which year were the most buses off the road, and what percentage of the fleet was off the road that year, to one decimal place?",
       "options": [
-        "2024",
-        "2021",
-        "2023",
-        "2025"
+        "2022, 33.3%",
+        "2021, 36.0%",
+        "2022, 66.7%",
+        "2023, 16.7%"
       ],
       "answer": 0,
-      "explanation": "Export share is exports ÷ production, year by year: 2021 140/480 = 29.2%, 2022 26.9%, 2023 28.6%, 2024 31.5%, 2025 28.3%. The highest is 2024 at 31.5%.",
+      "explanation": "Off the road is total minus on the road: 2019 36, 2020 44, 2021 54, 2022 56, 2023 30. The largest count is 2022 with 56 of 168, which is 33.3%. The largest *proportion* is a different year, 2021 at 36.0%, because a fleet that is growing can carry a big repair backlog and still be a small share of itself.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Shares are the only column that is a ratio, so no other column can be read off directly: 2024 is neither the largest production year nor the largest export year.",
-      "trap": "Answering 2025 picks the largest absolute figures — 600 produced and 170 exported are both the table's biggest — but 170/600 = 28.3% is one of the smallest shares. Answering 2021 reads the smallest denominator instead of the largest ratio."
+      "shortcut": "Subtract the 'on the road' column from 'Buses' and compare counts; only then convert the winning year to a percentage.",
+      "trap": "Answering 2021, 36.0% solves the easier question — the largest share — and the table is built so that answer is a different year. Answering 66.7% reports the share on the road when the question asks for the share off it. Answering 2023 reads the last row, where the second workshop has done its work."
     },
     "sec-qa-m4-q23": {
       "id": "sec-qa-m4-q23",
@@ -140952,22 +140952,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q24",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "The mean of 9 observations was calculated as 12. One entry was recorded as 12 but should have been 21. What is the corrected mean?",
+      "prompt": "In a class of 30 students, the average marks of boys is 60 and of girls is 70. If the overall average is 64, how many boys are there?",
       "options": [
-        "12",
-        "14",
-        "13",
-        "27/2"
+        "15",
+        "18",
+        "20",
+        "12"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Correct the sum by the error in the one entry.\nStep-by-Step Solution: Old total=9×12. Replace the entry: new total=108−12+21. Divide by 9; corrected mean=13.\nShortcut: Adjust the mean by (correct−recorded)/n.\nExam Trap: Changing the mean by the full entry error forgets to spread the change over n observations.",
+      "answer": 1,
+      "explanation": "Key Concept: Set up a weighted-average equation in one unknown.\nStep-by-Step Solution: Let boys be b, girls 30 − b. Then 60b + 70(30 − b) = 64 × 30 = 1920, so 2100 − 10b = 1920 and b = 18.\nShortcut: The gap form: average sits 4 above the boys' mean and 6 below the girls', so boys : girls = 6 : 4 = 3 : 2.\nExam Trap: 12 is the number of girls, not boys — the commonest inversion in mixture problems.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Adjust the mean by (correct−recorded)/n.",
-      "trap": "Changing the mean by the full entry error forgets to spread the change over n observations."
+      "shortcut": "The gap form: average sits 4 above the boys' mean and 6 below the girls', so boys : girls = 6 : 4 = 3 : 2.",
+      "trap": "12 is the number of girls, not boys — the commonest inversion in mixture problems."
     },
     "sec-qa-m4-q25": {
       "id": "sec-qa-m4-q25",
@@ -141015,43 +141015,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q27",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "For the population data 9, 11, 13, 15, 17, 19, 21, what is the population variance?",
+      "prompt": "In how many ways can 3 prizes be distributed among 5 students if each student may win at most one prize and the prizes are identical?",
       "options": [
-        "16",
         "15",
-        "17",
-        "33/2"
+        "10",
+        "125",
+        "60"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Population variance is the mean of squared deviations from the mean.\nStep-by-Step Solution: Mean=15. Squared deviations sum to 112; divide by 7 to get 16.\nShortcut: Use σ²=Σ(x−μ)²/N.\nExam Trap: Sample variance divides by N−1; the question asks for population variance.",
+      "answer": 1,
+      "explanation": "Key Concept: Identical prizes make this a selection, not an arrangement.\nStep-by-Step Solution: Choose 3 of the 5 students: C(5,3) = 10.\nShortcut: Identical prizes remove order entirely; only the set of winners matters.\nExam Trap: 5 × 4 × 3 gives distinct prizes. 5³ allows a student to win multiple prizes, and 15 is C(5,3) doubled.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Use σ²=Σ(x−μ)²/N.",
-      "trap": "Sample variance divides by N−1; the question asks for population variance."
+      "shortcut": "Identical prizes remove order entirely; only the set of winners matters.",
+      "trap": "5 × 4 × 3 gives distinct prizes. 5³ allows a student to win multiple prizes, and 15 is C(5,3) doubled."
     },
     "sec-qa-m4-q28": {
       "id": "sec-qa-m4-q28",
-      "topic": "Probability",
+      "topic": "Permutation & Combination",
       "qtype": "mcq",
-      "prompt": "Two fair dice are rolled at a charity stall and the prize is paid when the two faces total ten or more. The stallholder must set the stake from the true chance of a win. What is the probability of a win?",
+      "prompt": "A panel of five men and four women must send a three-person delegation to a hearing, and the chair has ruled that the delegation must include at least one woman because the case concerns a women's hostel. How many different delegations satisfy the ruling?",
       "options": [
-        "3/36",
-        "3/12",
-        "6/12",
-        "6/36"
+        "74",
+        "10",
+        "84",
+        "4"
       ],
-      "answer": 3,
-      "explanation": "List the winning pairs. Totalling ten, eleven or twelve needs 6+4, 5+5, 4+6, 6+5, 5+6 and 6+6, which is six pairs, plus 6+4 read the other way round already counted — the full list is exactly 6 of the 36 equally likely ordered pairs, so the probability is 6/36.",
+      "answer": 0,
+      "explanation": "Count the complement. Three people can be chosen from all nine in 9C3 = 84 ways, and the delegations with no woman at all are the 3-subsets of the five men, 5C3 = 10. The rest are the ones that satisfy the ruling: 84 − 10 = 74.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Enumerate the ordered pairs; there are only 36 and a total condition is easy to list.",
-      "trap": "Answering 3/36 counts only 5+6, 6+5 and 6+6 and stops at eleven. Answering 6/12 gets the numerator right and divides by the twelve outcomes of a single die instead of the 36 ordered pairs. Answering 3/12 makes both mistakes at once."
+      "shortcut": "For 'at least one', count the complement: all choices minus the choices with none.",
+      "trap": "Answering 10 is the number of delegations that break the ruling, not the number that satisfy it. Answering 4 has counted only the all-women delegations and quietly excluded the mixtures the ruling allows."
     },
     "sec-qa-m4-q29": {
       "id": "sec-qa-m4-q29",
@@ -141076,24 +141076,24 @@ window.ORBIT_MOCK_DATA = {
     },
     "sec-qa-m4-q30": {
       "id": "sec-qa-m4-q30",
-      "topic": "Modern Maths",
+      "topic": "Data Interpretation",
       "qtype": "mcq",
-      "prompt": "Of 150 people, 60 use service A, 52 use B, and 45 use C. The pairwise intersections are 20, 18, and 15, and 8 use all three. How many use at least one service?",
+      "prompt": "A district health office's vaccination drive across four wards. A household is fully vaccinated when every eligible member has both doses, and partially vaccinated when at least one member has only the first.\n\nWard | Households | Fully vaccinated | Partially vaccinated\nNorth | 1200 | 900 | 180\nSouth | 900 | 585 | 195\nEast | 1500 | 1050 | 270\nWest | 600 | 480 | 90\nNo household is both fully and partially vaccinated, and every household in the district belongs to exactly one ward.\n\nIn which ward is the share of households that are neither fully nor partially vaccinated the largest, and what is that share?",
       "options": [
-        "104",
-        "120",
-        "112",
-        "165"
+        "West, 5%",
+        "South, 13%",
+        "East, 12%",
+        "South, 87%"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Three-set inclusion-exclusion adds singles, subtracts pairwise overlaps, then restores the triple intersection.\nStep-by-Step Solution: 60+52+45−20−18−15+8=112.\nShortcut: Write the +,+,+,−,−,−,+ sign pattern before substituting.\nExam Trap: The all-three group was removed three times in the pairwise subtraction, so it must be added back once.",
+      "answer": 1,
+      "explanation": "Uncovered households are the ward total less both vaccinated columns: North 1200 − 900 − 180 = 120, South 900 − 585 − 195 = 120, East 1500 − 1050 − 270 = 180, West 600 − 480 − 90 = 30. As a share of each ward's own households: North 10.0%, South 13.3%, East 12.0%, West 5.0%. The largest share is South at 13%, even though East has the most such households (180 against 120) — a big ward can leave more households uncovered and still leave a smaller fraction.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Write the +,+,+,−,−,−,+ sign pattern before substituting.",
-      "trap": "The all-three group was removed three times in the pairwise subtraction, so it must be added back once."
+      "shortcut": "Subtract both vaccinated columns from the ward total. A share question divides by the ward's own total, never by the district's.",
+      "trap": "Answering East, 12% answers the count question (180 is the largest count) and reports it as a share. Answering 87% reports the share that ARE covered. Answering 5% reads the best-covered ward, which is the one the district is proudest of."
     },
     "sec-qa-m5-q01": {
       "id": "sec-qa-m5-q01",
@@ -141351,64 +141351,64 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m5-q13",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "The solution set of 2x − 5 < 3x + 1 is:",
+      "prompt": "The solution of 5x − 7 = 3x + 9 is:",
       "options": [
-        "x > −6",
-        "x < −6",
-        "x > 6",
-        "x < 6"
+        "x = 1",
+        "x = 4",
+        "x = −8",
+        "x = 8"
       ],
-      "answer": 0,
-      "explanation": "Collect the x terms on the side that keeps the coefficient positive: 2x − 5 < 3x + 1 becomes −5 < x + 1 after subtracting 2x from both sides, and then −6 < x, that is x > −6. Testing x = 0 satisfies the original, which settles the direction of the inequality.",
+      "answer": 3,
+      "explanation": "Collect the x terms on one side and the numbers on the other: 5x − 3x = 9 + 7, so 2x = 16 and x = 8. Checking in the original, 5(8) − 7 = 33 and 3(8) + 9 = 33.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Collect x on the side that keeps its coefficient positive; then there is no sign flip to remember.",
-      "trap": "Moving x the other way forces a sign flip, and forgetting it gives x < −6 — the opposite region."
+      "shortcut": "Collect x on the side where its coefficient stays positive, then divide.",
+      "trap": "Answering x = 1 comes from subtracting 9 and 7 the wrong way, giving 2x = 2."
     },
     "sec-qa-m5-q14": {
       "id": "sec-qa-m5-q14",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If 3^x = 81, then 3^(x+1) equals:",
+      "prompt": "If 2^(x−1) = 8, then x equals:",
       "options": [
-        "243",
-        "82",
-        "27",
-        "324"
+        "5",
+        "4",
+        "9",
+        "3"
       ],
-      "answer": 0,
-      "explanation": "3^x = 81 and 81 = 3⁴, so x = 4. Then 3^(x + 1) = 3^5 = 243. Adding one to the exponent multiplies the value by 3, so the answer is 81 × 3.",
+      "answer": 1,
+      "explanation": "Write 8 as 2³ so both sides have base 2: 2^(x − 1) = 2³, hence x − 1 = 3 and x = 4. Checking, 2^(4 − 1) = 2³ = 8.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Once the exponent is known, add one and read the power — no logarithms needed.",
-      "trap": "Answering 82 adds 1 to 81; the exponent is what increments, not the value."
+      "shortcut": "Rewrite the right side on the same base, then equate exponents — do not forget the −1.",
+      "trap": "Answering 3 reads 8 = 2³ and stops, forgetting that the exponent on the left is x − 1, not x."
     },
     "sec-qa-m5-q15": {
       "id": "sec-qa-m5-q15",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If x − 1/x = 2, then x³ − 1/x³ is:",
+      "prompt": "The value of log₂ 32 + log₃ 27 is:",
       "options": [
+        "5",
         "6",
-        "14",
-        "8",
-        "10"
+        "9",
+        "8"
       ],
-      "answer": 1,
-      "explanation": "Use a³ − b³ = (a − b)³ + 3ab(a − b) with ab = 1: x³ − 1/x³ = 2³ + 3(1)(2) = 8 + 6 = 14.",
+      "answer": 3,
+      "explanation": "log₂ 32 = 5 because 2⁵ = 32, and log₃ 27 = 3 because 3³ = 27. Their sum is 8.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Cube the difference and add three times the product times the difference. Since x · (1/x) = 1, the correction is 3 × 2.",
-      "trap": "Cubing 2 and stopping at 8 omits the cross term, which contributes 6 here."
+      "shortcut": "Read each logarithm as 'the exponent I need'. Five and three, added.",
+      "trap": "Multiplying 32 and 27, or adding the bases, gives numbers that are not even close to any option."
     },
     "sec-qa-m5-q16": {
       "id": "sec-qa-m5-q16",
@@ -141540,43 +141540,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m5-q22",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "The mean of 11 test scores is 63. Four scores are 56, 60, 65 and 69. What is the sum of the remaining 7 scores?",
+      "prompt": "Of 150 people, 60 use service A, 52 use B, and 45 use C. The pairwise intersections are 20, 18, and 15, and 8 use all three. How many use at least one service?",
       "options": [
-        "444",
-        "886",
-        "442",
-        "443"
+        "104",
+        "120",
+        "112",
+        "165"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: The mean fixes the total; subtract known values only when asking for the unknown total.\nStep-by-Step Solution: The total score is 11×63. The four displayed scores sum to 250; the rest sum to 443.\nShortcut: Use total = count × mean.\nExam Trap: The unknown group average and its sum differ by the number of students.",
+      "answer": 2,
+      "explanation": "Key Concept: Three-set inclusion-exclusion adds singles, subtracts pairwise overlaps, then restores the triple intersection.\nStep-by-Step Solution: 60+52+45−20−18−15+8=112.\nShortcut: Write the +,+,+,−,−,−,+ sign pattern before substituting.\nExam Trap: The all-three group was removed three times in the pairwise subtraction, so it must be added back once.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Use total = count × mean.",
-      "trap": "The unknown group average and its sum differ by the number of students."
+      "shortcut": "Write the +,+,+,−,−,−,+ sign pattern before substituting.",
+      "trap": "The all-three group was removed three times in the pairwise subtraction, so it must be added back once."
     },
     "sec-qa-m5-q23": {
       "id": "sec-qa-m5-q23",
       "topic": "Data Interpretation",
       "qtype": "mcq",
-      "prompt": "A tea estate's five-year record. Production and domestic sales are in thousand tonnes; everything produced is either sold domestically or exported, and the estate carries no stock forward.\n\nYear | Produced | Sold domestically | Exported\n2021 | 480 | 340 | 140\n2022 | 520 | 380 | 140\n2023 | 560 | 400 | 160\n2024 | 540 | 370 | 170\n2025 | 600 | 430 | 170\nThe estate pays a fixed levy on everything it exports and nothing on what it sells at home.\n\nBy what percentage did domestic sales rise between 2021 and 2025, to one decimal place?",
+      "prompt": "A state transport corporation's fleet, 2019 to 2023. Buses are the fleet on the register at the close of the year; a bus 'on the road' is one available for service, and the rest sit in the workshops. The diesel bill is the year's total, in rupees crore.\n\nYear | Buses | On the road | Diesel bill (Rs crore)\n2019 | 120 | 84 | 3.2\n2020 | 132 | 88 | 3.4\n2021 | 150 | 96 | 3.7\n2022 | 168 | 112 | 4.1\n2023 | 180 | 150 | 4.4\nThe corporation added a second workshop in 2022 and cut its repair backlog by a third the following year.\n\nDecompose the rise in the diesel bill from 2019 to 2023 into the change in the number of buses on the road and the change in the cost of running one. Which split is right?",
       "options": [
-        "20.9%",
-        "25.0%",
-        "13.2%",
-        "26.5%"
+        "₹2.29 crore from more buses, less ₹2.46 crore from a cheaper bus",
+        "₹2.51 crore from more buses on the road, less ₹1.31 crore from a cheaper bus",
+        "₹2.51 crore from more buses on the road, plus ₹1.31 crore from a dearer bus",
+        "₹1.20 crore entirely from more buses on the road"
       ],
-      "answer": 3,
-      "explanation": "Domestic sales go from 340 to 430 thousand tonnes, a rise of 90 on a base of 340: 90/340 = 0.2647, or 26.5%. The base is the earlier year, the one the change starts from.",
+      "answer": 1,
+      "explanation": "The bill runs ₹3.20 crore to ₹4.40 crore, up ₹1.20 crore. Hold the cost per bus at its 2019 value ₹0.0381 crore and grow the fleet from 84 to 150 on-road buses: that adds (150 − 84) × 0.0381 = ₹2.51 crore. Now hold the fleet at 150 and move the cost per bus to its 2023 value ₹0.0293 crore: that is 150 × (0.0293 − 0.0381) = ₹-1.31 crore, a fall. The two legs rebuild ₹3.20 + ₹2.51 − ₹1.31 = ₹4.40.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Change on the earlier figure. Dividing 90 by 430 gives 20.9%, which is the same change expressed against the wrong year.",
-      "trap": "Answering 20.9% puts the later year in the denominator — the commonest single error in a percentage-change question. Answering 25.0% measures the Produced column, which is a different series. The last option halves the answer, which is what happens when a candidate reads 'rise' as the change from the midpoint."
+      "shortcut": "Split a bill by holding one driver at its old value and moving the other, one at a time. The bill is 150 × ₹0.0293, so both legs must be priced per on-road bus.",
+      "trap": "Answering the second split keeps the sizes right and the sign wrong: ₹0.0293 crore per bus is below ₹0.0381, so the cost leg reduces the bill and cannot add to it. Answering the third attributes the whole rise to the fleet, which would be true only if the cost per bus had not moved. The last split counts all 180 buses instead of the 150 that actually run, and then forces the legs to add to the printed total — the figures ₹2.29 and ₹2.46 do not reconcile the way the option claims, which is the check that catches it."
     },
     "sec-qa-m5-q24": {
       "id": "sec-qa-m5-q24",
@@ -141603,22 +141603,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m5-q25",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "The mean of 9 observations was calculated as 12. One entry was recorded as 12 but should have been 22. What is the corrected mean?",
+      "prompt": "A bag contains 5 red, 4 blue, and 3 green balls. Two balls are drawn without replacement. What is the probability that they have the same colour?",
       "options": [
-        "119/9",
-        "109/9",
-        "118/9",
-        "127/9"
+        "13/33",
+        "1/3",
+        "19/66",
+        "7/22"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Correct the sum by the error in the one entry.\nStep-by-Step Solution: Old total=9×12. Replace the entry: new total=108−12+22. Divide by 9; corrected mean=118/9.\nShortcut: Adjust the mean by (correct−recorded)/n.\nExam Trap: Changing the mean by the full entry error forgets to spread the change over n observations.",
+      "explanation": "Key Concept: For an unordered draw, count same-colour pairs over all 2-ball pairs.\nStep-by-Step Solution: Favourable pairs=C(5,2)+C(4,2)+C(3,2)=10+6+3=19. Total pairs=C(12,2)=66, so the probability is 19/66.\nShortcut: Use combinations so order is never introduced into numerator or denominator.\nExam Trap: Multiplying two independent single-draw probabilities incorrectly assumes replacement.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Adjust the mean by (correct−recorded)/n.",
-      "trap": "Changing the mean by the full entry error forgets to spread the change over n observations."
+      "shortcut": "Use combinations so order is never introduced into numerator or denominator.",
+      "trap": "Multiplying two independent single-draw probabilities incorrectly assumes replacement."
     },
     "sec-qa-m5-q26": {
       "id": "sec-qa-m5-q26",
@@ -141666,43 +141666,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m5-q28",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "The mean of 10 values is 48. One value 53 is removed. What is the mean of the remaining values?",
+      "prompt": "A company's exports rose from ₹4,800 crore to ₹6,000 crore. By what percentage did they rise?",
       "options": [
-        "418/9",
-        "436/9",
-        "428/9",
-        "427/9"
+        "20%",
+        "30%",
+        "24%",
+        "25%"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Remove the value from the total before dividing by the new count.\nStep-by-Step Solution: Original total=10×48. Remaining mean=(10×48−53)/(9)=427/9.\nShortcut: Track the total, not the old mean.\nExam Trap: Subtracting the removed value directly from the mean has the wrong scale.",
-      "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
-      "tags": [
-        "Modern Maths"
-      ],
-      "shortcut": "Track the total, not the old mean.",
-      "trap": "Subtracting the removed value directly from the mean has the wrong scale."
-    },
-    "sec-qa-m5-q29": {
-      "id": "sec-qa-m5-q29",
-      "topic": "Permutation & Combination",
-      "qtype": "mcq",
-      "prompt": "A panel of five men and four women must send a three-person delegation to a hearing, and the chair has ruled that the delegation must include at least one woman because the case concerns a women's hostel. How many different delegations satisfy the ruling?",
-      "options": [
-        "74",
-        "10",
-        "84",
-        "4"
-      ],
-      "answer": 0,
-      "explanation": "Count the complement. Three people can be chosen from all nine in 9C3 = 84 ways, and the delegations with no woman at all are the 3-subsets of the five men, 5C3 = 10. The rest are the ones that satisfy the ruling: 84 − 10 = 74.",
+      "explanation": "The rise is 1,200, and percentages of change are always taken on the *starting* value: 1200/4800 × 100 = 25%.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "For 'at least one', count the complement: all choices minus the choices with none.",
-      "trap": "Answering 10 is the number of delegations that break the ruling, not the number that satisfy it. Answering 4 has counted only the all-women delegations and quietly excluded the mixtures the ruling allows."
+      "shortcut": "Notice 6,000/4,800 = 5/4, so the rise is 1/4 of the base — read it off as a ratio first.",
+      "trap": "Dividing by the new value instead gives 20%. The base for a percentage increase is where you started."
+    },
+    "sec-qa-m5-q29": {
+      "id": "sec-qa-m5-q29",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If the mean of 4, 7, x and 9 is 8, then x is:",
+      "options": [
+        "8",
+        "14",
+        "12",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "The total must be 4 × 8 = 32, and 4 + 7 + 9 = 20, so x = 12.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Convert the mean into a total first: total = mean × count.",
+      "trap": "Answering 8 assumes x equals the mean, which is only true if the other values already average to 8."
     },
     "sec-qa-m5-q30": {
       "id": "sec-qa-m5-q30",
@@ -141958,87 +141958,87 @@ window.ORBIT_MOCK_DATA = {
     },
     "sec-qa-m6-q12": {
       "id": "sec-qa-m6-q12",
-      "topic": "Algebra",
+      "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "The sum of the first 15 terms of the series 1 + 3 + 5 + 7 + ... is:",
+      "prompt": "A machine's operating range is listed as more than 6 units and fewer than 17 units, and the setting can only be a whole number of units. How many settings does that leave?",
       "options": [
-        "225",
-        "120",
-        "240",
-        "196"
+        "6",
+        "12",
+        "11",
+        "10"
       ],
-      "answer": 0,
-      "explanation": "The odd numbers 1, 3, 5, ... form an AP with first term 1 and common difference 2, so the sum of the first n is n². For n = 15 the sum is 15² = 225. With the AP formula: 15/2 × (2 × 1 + 14 × 2) = 7.5 × 30 = 225.",
+      "answer": 3,
+      "explanation": "Key Concept: Two strict bounds of the same kind leave one open interval between them.\nStep-by-Step Solution: The whole numbers strictly between 6 and 17 are 7 to 16, which is 10 settings.\nShortcut: Open at both ends, so the count is one less than the difference minus one.\nExam Trap: 12 counts both limits, but neither is allowed.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Consecutive odd numbers from 1 always add to a perfect square — no formula needed beyond n².",
-      "trap": "Answering 120 uses n(n + 1)/2, the formula for the first n *natural* numbers, not the odd ones."
+      "shortcut": "Open at both ends, so the count is one less than the difference minus one.",
+      "trap": "12 counts both limits, but neither is allowed."
     },
     "sec-qa-m6-q13": {
       "id": "sec-qa-m6-q13",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "The sum of the roots of 3x² − 12x + 7 = 0 is:",
+      "prompt": "The solution set of 2x − 5 < 3x + 1 is:",
       "options": [
-        "4",
-        "−4",
-        "12",
-        "7/3"
+        "x > −6",
+        "x < −6",
+        "x > 6",
+        "x < 6"
       ],
       "answer": 0,
-      "explanation": "For ax² + bx + c = 0 the sum of the roots is −b/a. Here a = 3 and b = −12, so the sum is 12/3 = 4. The leading coefficient divides the answer, so it cannot be left out.",
+      "explanation": "Collect the x terms on the side that keeps the coefficient positive: 2x − 5 < 3x + 1 becomes −5 < x + 1 after subtracting 2x from both sides, and then −6 < x, that is x > −6. Testing x = 0 satisfies the original, which settles the direction of the inequality.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Sum is −b/a. The leading coefficient divides, and the two negatives cancel.",
-      "trap": "Answering 12 forgets to divide by the leading coefficient 3."
+      "shortcut": "Collect x on the side that keeps its coefficient positive; then there is no sign flip to remember.",
+      "trap": "Moving x the other way forces a sign flip, and forgetting it gives x < −6 — the opposite region."
     },
     "sec-qa-m6-q14": {
       "id": "sec-qa-m6-q14",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If f(x) = 2x + 1, what is f(f(3))?",
+      "prompt": "If 3^x = 81, then 3^(x+1) equals:",
       "options": [
-        "15",
-        "7",
-        "13",
-        "12"
+        "243",
+        "82",
+        "27",
+        "324"
       ],
       "answer": 0,
-      "explanation": "Work inside out: f(3) = 2 × 3 + 1 = 7. Then f(7) = 2 × 7 + 1 = 15.",
+      "explanation": "3^x = 81 and 81 = 3⁴, so x = 4. Then 3^(x + 1) = 3^5 = 243. Adding one to the exponent multiplies the value by 3, so the answer is 81 × 3.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "Substitute the inner expression into the definition as a whole: f(f(x)) = 2(2x + 1) + 1, then put x = 3 once.",
-      "trap": "Answering 7 stops after the first application; f(f(x)) means the function is applied twice."
+      "shortcut": "Once the exponent is known, add one and read the power — no logarithms needed.",
+      "trap": "Answering 82 adds 1 to 81; the exponent is what increments, not the value."
     },
     "sec-qa-m6-q15": {
       "id": "sec-qa-m6-q15",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "The minimum value of x² − 6x + 13 is:",
+      "prompt": "If x − 1/x = 2, then x³ − 1/x³ is:",
       "options": [
-        "3",
-        "4",
-        "13",
-        "9"
+        "6",
+        "14",
+        "8",
+        "10"
       ],
       "answer": 1,
-      "explanation": "Complete the square: x² − 6x + 13 = (x − 3)² + 4. The square is never negative, so the minimum is 4, at x = 3.",
+      "explanation": "Use a³ − b³ = (a − b)³ + 3ab(a − b) with ab = 1: x³ − 1/x³ = 2³ + 3(1)(2) = 8 + 6 = 14.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
-      "shortcut": "For x² + bx + c, the minimum is c − b²/4. Here 13 − 36/4 = 4.",
-      "trap": "Answering 13 uses the constant as the minimum, ignoring that the square term shifts the vertex."
+      "shortcut": "Cube the difference and add three times the product times the difference. Since x · (1/x) = 1, the correction is 3 × 2.",
+      "trap": "Cubing 2 and stopping at 8 omits the cross term, which contributes 6 here."
     },
     "sec-qa-m6-q16": {
       "id": "sec-qa-m6-q16",
@@ -142147,87 +142147,87 @@ window.ORBIT_MOCK_DATA = {
     },
     "sec-qa-m6-q21": {
       "id": "sec-qa-m6-q21",
-      "topic": "Modern Maths",
+      "topic": "Statistics",
       "qtype": "mcq",
-      "prompt": "A group has 225 members. 97, 87 and 75 members take courses A, B and C; pair overlaps AB, AC, BC are 32, 28, 27, and 16 take all three. How many take none?",
+      "prompt": "A bank's credit-card portfolio is recorded by age band rather than by individual age. The midpoint of each band stands in for the ages of the cardholders in it, which is the only record the bank keeps.\n\nAge band | Midpoint (years) | Cardholders\n--- | --- | ---\n18-24 | 22 | 240\n25-34 | 30 | 360\n35-44 | 40 | 240\n45-54 | 49.5 | 120\n55-60 | 57 | 40\n\nWhat is the mean age of a cardholder, to one decimal place?",
       "options": [
-        "74",
-        "37",
-        "38",
-        "36"
+        "35.3",
+        "33.9",
+        "39.7",
+        "39.5"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Apply three-set inclusion-exclusion to find the union, then take its complement.\nStep-by-Step Solution: Union=97+87+75−32−28−27+16=188; none=225−188=37.\nShortcut: Compute the union before taking the complement.\nExam Trap: The total population is not the union; the neither group is what remains.",
+      "explanation": "A grouped mean weights each midpoint by how many cardholders sit in its band: 240 × 22 + 360 × 30 + 240 × 40 + 120 × 49.5 + 40 × 57 = 33900, divided by 1000 cardholders gives 33.9 years. The bands are not equally full — the 25-34 band holds 360 of the 1000 and the 55-60 band holds 40 — so the weights decide the answer.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Compute the union before taking the complement.",
-      "trap": "The total population is not the union; the neither group is what remains."
+      "shortcut": "Weight each midpoint by its band's count before dividing. An unweighted mean of the five midpoints answers a question nobody asked.",
+      "trap": "Answering 39.7 gives every band the same weight, which the fourth column contradicts. Answering 39.5 takes the midpoint of the range, which would be the mean only if the population were symmetric — it is not, it is loaded into the 25-34 band. The third option adds the width of one band to the right answer, which is what a candidate gets by using the upper edge of the largest band instead of its midpoint."
     },
     "sec-qa-m6-q22": {
       "id": "sec-qa-m6-q22",
-      "topic": "Modern Maths",
+      "topic": "Data Interpretation",
       "qtype": "mcq",
-      "prompt": "A panel of 4 is selected from 6 women and 7 men. At least 2 women must be on the panel. How many panels are possible?",
+      "prompt": "A business school's placement record over five years. Applicants are the students who sat for placements; a student counted as placed has accepted an offer by the close of the season. The average package is the mean across the students placed, in rupees lakh.\n\nYear | Applicants | Placed | Average package (Rs lakh)\n2020 | 420 | 311 | 5.2\n2021 | 460 | 359 | 6.8\n2022 | 500 | 410 | 9.4\n2023 | 620 | 465 | 9.6\n2024 | 700 | 505 | 12.4\nThe school stood up a second recruiter-relations team in 2022, and its applicant pool has grown in every year but one.\n\nPlacement rate is students placed as a share of applicants. In which year was the placement rate highest, and what was that rate to one decimal place?",
       "options": [
-        "940",
-        "469",
-        "470",
-        "471"
+        "2020, 74.0%",
+        "2024, 72.1%",
+        "2022, 18.0%",
+        "2022, 82.0%"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Split the count by the number of women selected.\nStep-by-Step Solution: Sum C(6,k)C(7,4-k) for k=2 through 4; the terms total 470.\nShortcut: List only feasible group compositions before adding.\nExam Trap: C(13,4) ignores the minimum-women condition.",
+      "answer": 3,
+      "explanation": "Placement rates are 2020 311/420 = 74.0%, 2021 359/460 = 78.0%, 2022 410/500 = 82.0%, 2023 465/620 = 75.0%, 2024 505/700 = 72.1%. The highest is 2022 at 82.0%. It is not the biggest year by either count: 2024 has the most applicants (700) and the most students placed (505), and its rate is only 72.1%, because the pool grew faster than the placements did.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "List only feasible group compositions before adding.",
-      "trap": "C(13,4) ignores the minimum-women condition."
+      "shortcut": "A rate is a ratio of two columns; the largest numerator or the largest denominator alone cannot answer it. Divide before you compare.",
+      "trap": "Answering 2020 reads the opening row, before the second recruiter-relations team existed. Answering 2024 picks the largest counts — 700 applicants and 505 placed are both the table's biggest — while its rate, 72.1%, is among the lowest. The third option reports the share who were NOT placed, which is the complement and not the rate."
     },
     "sec-qa-m6-q23": {
       "id": "sec-qa-m6-q23",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "In a three-club survey, the pairwise intersection counts AB, AC and BC are 21, 18 and 15; 8 students belong to all three clubs. How many belong to exactly two clubs?",
+      "prompt": "Factory A supplies 60% of a batch and has a 2% defect rate; Factory B supplies 40% and has a 5% defect rate. A randomly selected item is defective. What is the probability it came from B?",
       "options": [
-        "60",
-        "30",
-        "29",
-        "31"
+        "5/8",
+        "5/12",
+        "5/16",
+        "1/2"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Each pair intersection includes the triple members, so remove those three times.\nStep-by-Step Solution: Exactly two=(AB+AC+BC)−3(ABC)=21+18+15−3×8=30.\nShortcut: Pair intersections count a triple member in all three pairs.\nExam Trap: Subtracting the triple only once leaves two extra copies of every triple member.",
+      "answer": 0,
+      "explanation": "Key Concept: Condition on the observed defect: compare each factory's share of all defective items.\nStep-by-Step Solution: P(B|D)=P(B)P(D|B)/P(D). The numerator is 0.40·0.05=0.020; the total defect probability is 0.60·0.02+0.40·0.05=0.032. Thus 0.020/0.032=5/8.\nShortcut: Work in per-100 items: 1.2 defects from A and 2 from B, so B contributes 2/3.2.\nExam Trap: Using 40% directly answers the source share before observing a defect; the requested conditional share is 5/8.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Pair intersections count a triple member in all three pairs.",
-      "trap": "Subtracting the triple only once leaves two extra copies of every triple member."
+      "shortcut": "Work in per-100 items: 1.2 defects from A and 2 from B, so B contributes 2/3.2.",
+      "trap": "Using 40% directly answers the source share before observing a defect; the requested conditional share is 5/8."
     },
     "sec-qa-m6-q24": {
       "id": "sec-qa-m6-q24",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "The mean of 11 observations was calculated as 22. One entry was recorded as 22 but should have been 32. What is the corrected mean?",
+      "prompt": "In a class, 60% of students passed Maths and 50% passed English, with 30% passing both. A student is chosen at random. What is the probability that the student passed exactly one subject?",
       "options": [
-        "23",
-        "241/11",
-        "263/11",
-        "252/11"
+        "0.8",
+        "0.3",
+        "0.5",
+        "0.6"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Correct the sum by the error in the one entry.\nStep-by-Step Solution: Old total=11×22. Replace the entry: new total=242−22+32. Divide by 11; corrected mean=252/11.\nShortcut: Adjust the mean by (correct−recorded)/n.\nExam Trap: Changing the mean by the full entry error forgets to spread the change over n observations.",
+      "answer": 2,
+      "explanation": "Key Concept: Exactly one is the union minus the intersection.\nStep-by-Step Solution: Union = 0.6 + 0.5 − 0.3 = 0.8, so exactly one = 0.8 − 0.3 = 0.5.\nShortcut: Add the two single-subject regions: (0.6 − 0.3) + (0.5 − 0.3) = 0.5.\nExam Trap: 0.8 is the union and includes students who passed both. 0.3 is the intersection itself.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Adjust the mean by (correct−recorded)/n.",
-      "trap": "Changing the mean by the full entry error forgets to spread the change over n observations."
+      "shortcut": "Add the two single-subject regions: (0.6 − 0.3) + (0.5 − 0.3) = 0.5.",
+      "trap": "0.8 is the union and includes students who passed both. 0.3 is the intersection itself."
     },
     "sec-qa-m6-q25": {
       "id": "sec-qa-m6-q25",
@@ -142275,22 +142275,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m6-q27",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "A company's exports rose from ₹4,800 crore to ₹6,000 crore. By what percentage did they rise?",
+      "prompt": "In a class of 40 students, 25 play chess, 20 play carrom and 10 play both. How many play neither?",
       "options": [
-        "20%",
-        "30%",
-        "24%",
-        "25%"
+        "45",
+        "5",
+        "10",
+        "15"
       ],
-      "answer": 3,
-      "explanation": "The rise is 1,200, and percentages of change are always taken on the *starting* value: 1200/4800 × 100 = 25%.",
+      "answer": 1,
+      "explanation": "By inclusion–exclusion, at least one game is played by 25 + 20 − 10 = 35 students, leaving 40 − 35 = 5 who play neither.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
-      "shortcut": "Notice 6,000/4,800 = 5/4, so the rise is 1/4 of the base — read it off as a ratio first.",
-      "trap": "Dividing by the new value instead gives 20%. The base for a percentage increase is where you started."
+      "shortcut": "Always subtract the overlap once: |A ∪ B| = |A| + |B| − |A ∩ B|.",
+      "trap": "Adding 25 + 20 = 45 and stopping there gives a number larger than the class, which is impossible — the overlap has been counted twice."
     },
     "sec-qa-m6-q28": {
       "id": "sec-qa-m6-q28",

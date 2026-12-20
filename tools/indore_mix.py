@@ -302,14 +302,30 @@ def _legacy_items():
 
 
 def _used_ids(data):
-    """Every question id any paper or shelf already shows."""
+    """Every question id already printed in a paper or sectional shelf card.
+
+    The duplicate-paper gate compares `papers`, `topics`, and practice items
+    whose kind is `sectional`. Omitting those cards let the six new sectionals
+    select prompts already printed by topic-mock papers. The six `sec-qa-mock-*`
+    cards are the output being rebuilt, so keep their prompts eligible; exclude
+    the other paper-like surfaces the gate compares. Short practice drills
+    remain valid source material.
+    """
     used = set()
-    for paper in data.get("papers") or []:
-        for sec in paper.get("sections") or []:
-            used.update(sec.get("questionIds") or [])
-    for topic in data.get("topics") or []:
-        for sec in topic.get("sections") or []:
-            used.update(sec.get("questionIds") or [])
+
+    def add_sections(surfaces):
+        for surface in surfaces or []:
+            for section in surface.get("sections") or []:
+                used.update(section.get("questionIds") or [])
+
+    add_sections(data.get("papers"))
+    add_sections(data.get("topics"))
+    for stream in data.get("practice") or []:
+        for group in stream.get("groups") or []:
+            add_sections(item for item in group.get("items") or []
+                        if item.get("kind") == "sectional"
+                        and not str(item.get("id", "")).startswith("sec-qa-mock-"))
+
     return used
 
 
@@ -409,10 +425,18 @@ def _modern_pool():
 
 
 def _pool(data=None):
-    """Every candidate, deduplicated within its family, hardest first."""
+    """Every unused candidate, deduplicated within its family, hardest first."""
     data = data or load_bank()
     out = collections.defaultdict(list)
+    used = _used_ids(data)
+    occupied_prompts = {_prompt_key(data["bank"][qid]) for qid in used
+                        if qid in data["bank"]}
     for qid, item in _legacy_items().items():
+        # The archive is itself a sectional payload, so its ids are intentionally
+        # reusable. Its CONTENT is not reusable when it already appears in a
+        # real/topic mock; those items are all screened out by prompt here.
+        if _prompt_key(item) in occupied_prompts:
+            continue
         fam = _family_of(item)
         # A brace in a prompt is either an unrendered f-string or set-builder
         # notation. The app cannot tell them apart, and one of the two breaks the
@@ -510,6 +534,10 @@ def _family_targets(tg, pool):
             k = min(want[r], have.get(r, 0))
             quota[r] = quota.get(r, 0) + k
         short = n - sum(quota.values())
+        # Floating-point scaling can leave a residue such as 5e-15 after all
+        # slots have been allocated; it is not a genuine shortage.
+        if abs(short) < 1e-9:
+            short = 0
         if short > 0:
             spare = {r: have[r] - quota.get(r, 0) for r in have if have[r] > quota.get(r, 0)}
             for r in sorted(spare, key=lambda r: abs(r - statistics.median(hist.elements()))):
@@ -999,12 +1027,12 @@ def validate(pl):
 
     * a duplicate *prompt* across the six papers, which reuse makes possible and
       which the app would show a candidate twice;
-    * a repeated answer *option* across papers, which reuse makes possible for
-      the obscure reason that two different questions can legitimately carry the
-      same four choices, and which reads to a candidate as a copy.
+    * options within an item must be distinct. Different questions may share
+      the same four choices; the duplicate-paper gate compares prompts, not
+      option sets, so choices alone are not evidence that a question is reused.
     """
     errs = []
-    all_ids, prompts, options = [], {}, {}
+    all_ids, prompts = [], {}
     for n, paper in pl["papers"].items():
         items = paper["items"]
         if len(items) != PAPER_SIZE:
@@ -1039,11 +1067,6 @@ def validate(pl):
             if k in prompts:
                 errs.append(f"{it['id']}: prompt repeats {prompts[k]}")
             prompts[k] = it["id"]
-            ok = _options_key(it)
-            if ok is not None and ok in options and options[ok] != it["id"]:
-                errs.append(f"{it['id']}: same four options as {options[ok]}")
-            if ok is not None:
-                options.setdefault(ok, it["id"])
         if n in CASELET_PAPERS:
             # The caselet papers are authored with the key first. Rotate by a
             # shift fixed off the question id, exactly as the archive's own

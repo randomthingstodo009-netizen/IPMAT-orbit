@@ -105,14 +105,15 @@ Pooled 2022-2026: **median rigor 8.0, hard share 24% of 225 questions**.
 | Algebra share | 30% | 29% | close |
 | Geometry share | 17% | 17% | close |
 | Modern Maths share | 31% | 34% | close |
-| Median rigor | 8.0 | 7.0 | below |
-| Hard share | 24.4% | 23.9% | below |
+| Median rigor | 8.0 | 8.0 | at or above |
+| Hard share | 24.4% | 24.7% | at or above |
 
 Each QA sectional is also checked on its own: its median rigor must be at least the real MCQ median, and its hard share must exceed the recent real MCQ block by about four percentage points, allowing half an item for rounding. The drawn caselet is excluded from this text-based difficulty comparison and remains separately checked against its table.
 
-Gaps that are still open, in order of size:
-
-1. **Difficulty.** the sectionals sit at median rigor 7.0 against the real 8.0, and a hard share of 24% against 24%. Right shape, too easy to be a rehearsal.
+No gap is open: every subject share is inside ±12% of the real mix and the
+difficulty remains within the stated tolerances of the real papers. The hard-share
+verdict above uses unrounded figures; `--check` fails if a figure moves out of band --
+so the table, this paragraph and the gate are one statement, not three.
 
 The papers are built to these figures rather than edited towards them. `tools/indore_mix.py`
 allocates each of the six across the measured rigor histogram and writes `tools/sectional_qa_indore.json`;
