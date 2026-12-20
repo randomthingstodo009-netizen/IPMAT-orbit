@@ -542,17 +542,9 @@ window.__orbitMocks.openCatalogue('previous');
 
 const rows = [...body.querySelectorAll('button.mx-menu-row')];
 check(rows.length === 2, 'Previous Year offers two in-app sections', String(rows.length));
-const coverageHeading = body.querySelector('#cat-source-papers-heading');
-const coverageRows = [...body.querySelectorAll('.mx-source-status')];
-check(!!coverageHeading && /CAT coverage status/i.test(coverageHeading.textContent),
-  'Previous Year clearly labels the CAT coverage inventory');
-check(coverageRows.length === 23 &&
-  coverageRows.some(r => /CAT 2024 Slot 1 · Full-length record in Orbit/.test(r.textContent) && /68 questions are in Orbit and scored/.test(r.textContent)) &&
-  [1, 2, 3].every(slot => coverageRows.some(r => r.textContent.includes(`CAT 2022 Slot ${slot}`) && /imported into Orbit/.test(r.textContent))),
-  'CAT inventory distinguishes existing full-length records from missing/unverified years',
-  coverageRows.map(r => r.textContent).join(' | '));
-check(/secondary-source transcription is not official IIM verification/i.test(body.querySelector('.mx-source-note')?.textContent || ''),
-  'the coverage note discloses source limitations');
+check(!body.querySelector('#cat-source-papers-heading, .mx-source-status, .mx-source-note') &&
+  !/CAT coverage status/i.test(body.textContent),
+  'Previous Year landing omits the CAT coverage inventory');
 const labels = rows.map(r => r.textContent);
 check(labels.some(t => /Full Length Papers/.test(t)), 'one is Full Length Papers', labels.join(' | '));
 check(labels.some(t => /JIPMAT/.test(t)),
