@@ -251084,8 +251084,9 @@ window.initOrbitB2Mocks = function (data, allPapers) {
     if (['sectional','practice','previous-topic'].includes(p.kind) && !['QA','VARC','LRDI'].includes(p.subject)) throw Error('invalid subject');
     if (['sectional','practice'].includes(p.kind) && (!text(p.area,100,true) || !text(p.subtopic || '',120) ||
         (p.block && !(p.kind === 'sectional' && p.subject === 'LRDI' && ['di','lr'].includes(p.block))))) throw Error('invalid shelf');
-    if (p.kind === 'previous-topic' && (!['indore','rohtak','jipmat'].includes(p.institute) ||
+    if (p.kind === 'previous-topic' && (!['indore','rohtak','jipmat','cat'].includes(p.institute) ||
         !({QA:['arithmetic','algebra','geometry','numbers','modern'], VARC:['varc'], LRDI:['lrdi','data']}[p.subject] || []).includes(p.previousSection))) throw Error('invalid previous shelf');
+    if (p.sourceSetId != null && (p.kind !== 'previous-topic' || !/^topic-mock-[a-z0-9-]{1,100}$/.test(p.sourceSetId))) throw Error('invalid source set');
     const seen = new Set(), secNames = new Set(); let total = 0, totalMinutes = 0;
     const sections = p.sections.map(s => {
       if (!s || !/^[a-z0-9-]{1,40}$/.test(s.key || '') || secNames.has(s.key) || !text(s.short,80,true) || !text(s.label,160,true) ||
@@ -251109,6 +251110,7 @@ window.initOrbitB2Mocks = function (data, allPapers) {
       const sources = Object.create(null);
       for (const section of sections) for (const id of section.questionIds) sources[id] = p.sourceByQuestion[id];
       Object.assign(result, {previousSection:p.previousSection, institute:p.institute, sourceByQuestion:sources});
+      if (p.sourceSetId) result.sourceSetId = p.sourceSetId;
     }
     return result;
   }
@@ -251118,11 +251120,27 @@ window.initOrbitB2Mocks = function (data, allPapers) {
         !plain(q.passage || '',20000) || !plain(q.shortcut || '',5000) || !plain(q.trap || '',5000)) throw Error('invalid question');
     if (q.figures != null || q.image != null || q.images != null || (q.void != null && typeof q.void !== 'boolean')) throw Error('unsupported question');
     if (q.imageAsset != null && (!imagePattern.test(q.imageAsset) || !plain(q.imageAlt,500,true) || !plain(q.imageCaption || '',500))) throw Error('invalid image');
+    if (q.figureSpecs != null && (!Array.isArray(q.figureSpecs) || !q.figureSpecs.length || q.figureSpecs.length > 4)) throw Error('invalid figures');
+    const figures = (q.figureSpecs || []).map(f => {
+      if (!f || typeof f !== 'object' || Array.isArray(f)) throw Error('invalid figure');
+      if (f.kind === 'b2-image' && imagePattern.test(f.asset || '') && plain(f.alt,500,true) && plain(f.caption || '',500))
+        return {kind:'b2-image',asset:f.asset,alt:f.alt,caption:f.caption || ''};
+      if (f.kind === 'data-table') {
+        const spec = f.spec;
+        if (!spec || !Array.isArray(spec.columns) || spec.columns.length < 2 || spec.columns.length > 20 ||
+            !spec.columns.every(x => plain(x,200)) || !Array.isArray(spec.rows) || !spec.rows.length || spec.rows.length > 50 ||
+            !spec.rows.every(row => Array.isArray(row) && row.length === spec.columns.length && row.every(x => plain(x,500))) ||
+            !plain(spec.caption || '',500) || !plain(spec.alt || '',500) || !plain(f.caption || '',500)) throw Error('invalid table figure');
+        return {kind:'data-table',spec:{columns:spec.columns.slice(),rows:spec.rows.map(row=>row.slice()),caption:spec.caption || '',alt:spec.alt || ''},caption:f.caption || spec.caption || ''};
+      }
+      throw Error('invalid figure');
+    });
     if (section.qtype === 'sa' && q.qtype !== 'sa') throw Error('question type');
     if (section.qtype === 'mcq' && q.qtype !== 'mcq') throw Error('question type');
     const out = {id,qtype:q.qtype,prompt:q.prompt,explanation:q.explanation,topic:q.topic || '',passage:q.passage || '',shortcut:q.shortcut || '',trap:q.trap || ''};
     if (q.void) out.void = true;
-    if (q.imageAsset) out.figures = {kind:'b2-image',asset:q.imageAsset,alt:q.imageAlt,caption:q.imageCaption || ''};
+    if (q.imageAsset) figures.unshift({kind:'b2-image',asset:q.imageAsset,alt:q.imageAlt,caption:q.imageCaption || ''});
+    if (figures.length) out.figures = figures;
     if (q.qtype === 'mcq') {
       if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 8 || !q.options.every(x => plain(x,3000,true)) || !num(q.answer,0,q.options.length - 1)) throw Error('invalid options');
       out.options=q.options.slice(); out.answer=q.answer;
@@ -251165,6 +251183,7 @@ window.initOrbitB2Mocks = function (data, allPapers) {
               if (!shelf) throw Error('unknown previous section');
               if (!shelf[paper.institute]) shelf[paper.institute] = [];
               if (!Array.isArray(shelf[paper.institute])) throw Error('unknown previous institute');
+              if (paper.sourceSetId) shelf[paper.institute] = shelf[paper.institute].filter(local => local.id !== paper.sourceSetId);
               shelf[paper.institute].push(set);
             } else {
               if (!Array.isArray(data.practice)) data.practice = [];
