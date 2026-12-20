@@ -11,3 +11,7 @@ Twenty MCQs and five short answers, original practice and not an official paper.
 - `test_quadratics02_ui.cjs` passed a mocked full sitting with the exact paper bytes; the shared B2 practice, loader and Linear Challenge regression probes also passed. The mock enters the supplied keys; it is not an independent answer-key certification. No real signed-in production sitting has been performed.
 
 Publication and live verification, if completed, are recorded separately below.
+
+## Publication and verification
+
+Published and registered as `b2-alg-quadratics-exam-02`, with asset `site-assets/sha256-db5fde13dbfdc4daa67af0a26f8e5496f376a27a679235de2ee6bdcfef244716.json`. Trusted publishing returned HTTP 200 and 19,265 bytes. The public proxy returned HTTP 200 with the same SHA-256, 25 questions, 20 MCQs and 5 short answers. An `anon` database role query found exactly one matching catalog row; this is not a separate anonymous REST/browser test. The exact asset passed the mocked sitting; no real signed-in production sitting or independent examiner certification was performed.

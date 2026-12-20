@@ -81,3 +81,7 @@ The Sequences 02 wave was expanded to sixteen drafts and independently screened.
 ## Quadratics 02 — expanded draft and provisional assembly
 
 The unpublished candidate shelf now has 27 screened items. A provisional 20-MCQ/5-SA selection and mocked runner test exist; see `QUADRATICS02-DRAFT-REVIEW.md` for its open originality, variety, difficulty and independent-key-review concerns. It is not approved, has not been uploaded, and must not be represented as a finished set. Inequalities 02, Logs 02 and Functions 02 also remain outstanding.
+
+## Quadratics 02 publication
+
+`QUADRATICS02-REVIEW.md` records the revised selection, scoped comparison and verified B2 publication. Nine of twelve Algebra sets are published; Inequalities 02, Logs 02 and Functions 02 remain outstanding.
