@@ -1,0 +1,32 @@
+{
+  "status": "provisional-do-not-publish",
+  "mcq": [
+    "logs-wave02-01",
+    "logs-wave02-02",
+    "logs-wave02-03",
+    "logs-wave02-04",
+    "logs-wave02-05",
+    "logs-wave02-21",
+    "logs-wave02-07",
+    "logs-wave02-09",
+    "logs-wave02-10",
+    "logs-wave02-11",
+    "logs-wave02-12",
+    "logs-wave02-08",
+    "logs-wave02-18",
+    "logs-wave02-19",
+    "logs-wave02-17",
+    "alg-draft-indices-01",
+    "depth-logs-01",
+    "logs-cand-02",
+    "logs-wave02-20",
+    "logs-wave-10"
+  ],
+  "sa": [
+    "logs-cand-01",
+    "logs-cand-03",
+    "logs-wave-12",
+    "logs-wave-18",
+    "logs-wave02-16"
+  ]
+}
