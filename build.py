@@ -114,7 +114,17 @@ def canonical_tags():
         'name': 'IPMAT Orbit',
         'url': url,
     }, ensure_ascii=False)
+    # GitHub Pages is an older mirror of this project. Redirect its project-site
+    # URL to the Vercel canonical host before rendering the app, preserving the
+    # requested public page and query string. The Vercel host is unaffected.
+    github_pages_redirect = (
+        "<script>(function(){if(location.hostname==='randomthingstodo009-netizen.github.io'){"
+        "var path=location.pathname.replace(/^\\/IPMAT-orbit(?=\\/|$)/,'')||'/';"
+        "location.replace('https://ipmatorbit1.vercel.app'+path+location.search+location.hash);"
+        "}})();</script>"
+    )
     lines = [
+        github_pages_redirect,
         f'<link rel="canonical" href="{url}">',
         '<meta property="og:type" content="website">',
         f'<meta property="og:url" content="{url}">',
