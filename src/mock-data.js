@@ -112996,6 +112996,8 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 1,
       "explanation": "Key Concept: Choose the four increasing digits and use the digit-sum divisibility test.\nStep-by-Step Solution: The digits must come from 1 through 9: if 0 were selected it would have to be first, making a four-digit integer impossible. Divisibility by 3 is determined by the sum. Counting the four-element subsets with sum divisible by 3 gives 42.\nShortcut: The digits are already in one forced order, so count sets rather than permutations.\nExam Trap: Including 0 creates a leading-zero string, not a four-digit integer.",
+      "shortcut": "The digits are already in one forced order, so count sets rather than permutations.",
+      "trap": "Including 0 creates a leading-zero string, not a four-digit integer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
