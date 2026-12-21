@@ -192,8 +192,8 @@ def data_uri(path, mime):
     return f'data:{mime};base64,' + base64.b64encode((ROOT / path).read_bytes()).decode()
 
 
-def audio_uri(path):
-    return 'data:audio/wav;base64,' + base64.b64encode((ROOT / path).read_bytes()).decode()
+def audio_uri(path, mime='audio/wav'):
+    return f'data:{mime};base64,' + base64.b64encode((ROOT / path).read_bytes()).decode()
 
 
 def daily_audio_map():
@@ -203,6 +203,15 @@ def daily_audio_map():
     if not folder.exists():
         return {}
     return {item.name: audio_uri(item.relative_to(ROOT)) for item in sorted(folder.glob('*.wav'))}
+
+
+def percentage_audio_map():
+    """Narrated pilot lesson audio, embedded to keep the site self-contained."""
+    folder = ROOT / 'assets/percentages'
+    if not folder.exists():
+        return {}
+    return {item.stem: audio_uri(item.relative_to(ROOT), 'audio/mpeg')
+            for item in sorted(folder.glob('*.mp3'))}
 
 
 def env_value(name):
@@ -350,6 +359,9 @@ def build():
         '/*__DAILY_QA_DATA__*/': 'src/daily-qa-data.js',
         '/*__DAILY_QA__*/': 'src/daily-qa.js',
         '/*__B2_LEARNING__*/': 'src/b2-learning.js',
+        '/*__PERCENTAGE_CHAPTER__*/': 'src/percentage-chapter.js',
+        '/*__PERCENTAGE_LECTURES__*/': 'src/percentage-lectures.js',
+        '/*__PERCENTAGE_LEARNING__*/': 'src/percentage-learning.js',
         '/*__APP__*/': 'src/app.js',
         '/*__ACCOUNTS__*/': 'src/accounts.js',
         '/*__PRIVATE_FILES__*/': 'src/private-files.js',
@@ -383,6 +395,9 @@ def build():
         table = {name.rsplit('.', 1)[0]: uri for name, uri in audio.items()}
         html = html.replace('/*__DAILY_AUDIO__*/', 'window.ORBIT_DAILY_AUDIO = '
                             + json.dumps(table) + ';')
+    percentage_audio = percentage_audio_map()
+    html = html.replace('/*__PERCENTAGE_AUDIO__*/', 'window.ORBIT_PERCENTAGE_AUDIO = '
+                        + json.dumps(percentage_audio) + ';')
 
     if injected:
         html = html.replace(SUPABASE_URL_PLACEHOLDER, url)

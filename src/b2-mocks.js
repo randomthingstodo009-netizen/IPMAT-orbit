@@ -36,7 +36,8 @@ window.initOrbitB2Mocks = function (data, allPapers) {
     if (['sectional','practice'].includes(p.kind) && (!text(p.area,100,true) || !text(p.subtopic || '',120) ||
         (p.block && !(p.kind === 'sectional' && p.subject === 'LRDI' && ['di','lr'].includes(p.block))))) throw Error('invalid shelf');
     if (p.kind === 'previous-topic' && (!['indore','rohtak','jipmat','cat'].includes(p.institute) ||
-        !({QA:['arithmetic','algebra','geometry','numbers','modern'], VARC:['varc'], LRDI:['lrdi','data']}[p.subject] || []).includes(p.previousSection))) throw Error('invalid previous shelf');
+        !({QA:['arithmetic','algebra','geometry','numbers','modern','data'], VARC:['varc'], LRDI:['lrdi','data']}[p.subject] || []).includes(p.previousSection) ||
+        !text(p.subtopic || '',120))) throw Error('invalid previous shelf');
     if (p.sourceSetId != null && (p.kind !== 'previous-topic' || !/^topic-mock-[a-z0-9-]{1,100}$/.test(p.sourceSetId))) throw Error('invalid source set');
     const seen = new Set(), secNames = new Set(); let total = 0, totalMinutes = 0;
     const sections = p.sections.map(s => {
@@ -61,6 +62,7 @@ window.initOrbitB2Mocks = function (data, allPapers) {
       const sources = Object.create(null);
       for (const section of sections) for (const id of section.questionIds) sources[id] = p.sourceByQuestion[id];
       Object.assign(result, {previousSection:p.previousSection, institute:p.institute, sourceByQuestion:sources});
+      if (p.subtopic) result.subtopic = p.subtopic;
       if (p.sourceSetId) result.sourceSetId = p.sourceSetId;
     }
     return result;
@@ -81,7 +83,7 @@ window.initOrbitB2Mocks = function (data, allPapers) {
         if (!spec || !Array.isArray(spec.columns) || spec.columns.length < 2 || spec.columns.length > 20 ||
             !spec.columns.every(x => plain(x,200)) || !Array.isArray(spec.rows) || !spec.rows.length || spec.rows.length > 50 ||
             !spec.rows.every(row => Array.isArray(row) && row.length === spec.columns.length && row.every(x => plain(x,500))) ||
-            !plain(spec.caption || '',500) || !plain(spec.alt || '',500) || !plain(f.caption || '',500)) throw Error('invalid table figure');
+            !plain(spec.caption || '',1000) || !plain(spec.alt || '',500) || !plain(f.caption || '',1000)) throw Error('invalid table figure');
         return {kind:'data-table',spec:{columns:spec.columns.slice(),rows:spec.rows.map(row=>row.slice()),caption:spec.caption || '',alt:spec.alt || ''},caption:f.caption || spec.caption || ''};
       }
       throw Error('invalid figure');
@@ -134,6 +136,8 @@ window.initOrbitB2Mocks = function (data, allPapers) {
               if (!shelf) throw Error('unknown previous section');
               if (!shelf[paper.institute]) shelf[paper.institute] = [];
               if (!Array.isArray(shelf[paper.institute])) throw Error('unknown previous institute');
+              const localSource = paper.sourceSetId && shelf[paper.institute].find(local => local.id === paper.sourceSetId);
+              if (!set.subtopicGroup && localSource) set.subtopicGroup = localSource.subtopicGroup || '';
               if (paper.sourceSetId) shelf[paper.institute] = shelf[paper.institute].filter(local => local.id !== paper.sourceSetId);
               shelf[paper.institute].push(set);
             } else {

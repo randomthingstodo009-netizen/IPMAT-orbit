@@ -767,7 +767,7 @@ window.initOrbitMocks = function (deps) {
   // meant its sixteen data questions were stored, reachable by no row at all.
   const INSTITUTE_ORDER = ['indore', 'rohtak', 'jipmat', 'cat'];
   const INSTITUTE_NAME = { indore: 'IIM Indore', rohtak: 'IIM Rohtak',
-                           jipmat: 'JIPMAT', cat: 'CAT' };
+                           jipmat: 'JIPMAT · IIM Jammu & Bodh Gaya', cat: 'CAT' };
 
   // A shelf this large reads better in groups. The keys are the topic names the
   // generator writes, and every topic on a grouped shelf appears here -- a probe
