@@ -99869,135 +99869,135 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Who sits directly opposite P?",
       "options": [
-        "Q",
+        "T",
         "S",
-        "P",
+        "Q",
         "U"
       ],
       "answer": 0,
-      "explanation": "Key Concept: With six seats, opposite means three places away.\nStep-by-Step Solution: Reading clockwise the ring is P , S , U , Q , R , T (clockwise). Three seats clockwise from P is Q, and three anticlockwise gives the same person, so Q is opposite P.\nShortcut: In a ring of 6, opposite is always exactly 3 seats away in either direction.\nExam Trap: Counting three seats as three *people between* lands one seat short, the standard circular-seating slip.",
+      "explanation": "Key Concept: Opposite seats are four places apart in an eight-person circle.\nStep-by-Step Solution: With P fixed at position 1, the two valid clockwise layouts are P–U–Q–S–T–V–W–R and P–U–Q–S–T–W–V–R. Position 5 is opposite position 1, and T occupies position 5.\nShortcut: For an even number of seats, move half the circumference to find the opposite seat.\nExam Trap: Counting four people between the seats would move one seat too far.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
-      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+      "passage": "Eight friends P, Q, R, S, T, U, V and W sit around a circular table, all facing the centre. Clockwise positions are numbered 1 to 8; fix P at position 1 to remove rotations.\n- T sits directly opposite P.\n- R sits immediately counterclockwise of P.\n- S is two seats clockwise of U.\n- Q and R are not adjacent.\n- V and W are not opposite each other.\n- U is not adjacent to T."
     },
     "lrdi-circ-m1-q02": {
       "id": "lrdi-circ-m1-q02",
       "topic": "Circular Arrangement",
       "qtype": "mcq",
-      "prompt": "Who sits immediately to the left of Q?",
+      "prompt": "Who sits immediately clockwise of Q?",
       "options": [
-        "S",
-        "P",
+        "T",
         "U",
-        "Q"
+        "S",
+        "R"
       ],
       "answer": 2,
-      "explanation": "Key Concept: 'Left' is anticlockwise when everyone faces the centre.\nStep-by-Step Solution: The seats either side of Q are R and U. Facing the centre, the left neighbour is the one anticlockwise of Q, which is U.\nShortcut: Facing the centre: right is clockwise, left is anticlockwise. For seats facing outward it is the reverse.\nExam Trap: R is Q's right-hand neighbour, the mirror answer.",
+      "explanation": "Key Concept: Use the clockwise order and test the relation in both feasible layouts.\nStep-by-Step Solution: With P fixed at position 1, the two valid clockwise layouts are P–U–Q–S–T–V–W–R and P–U–Q–S–T–W–V–R. In each layout, Q is followed immediately by S.\nShortcut: A must-be question is answered by checking every feasible layout, not just one.\nExam Trap: Do not assume that all unmentioned placements are fixed; V and W can switch.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
-      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+      "passage": "Eight friends P, Q, R, S, T, U, V and W sit around a circular table, all facing the centre. Clockwise positions are numbered 1 to 8; fix P at position 1 to remove rotations.\n- T sits directly opposite P.\n- R sits immediately counterclockwise of P.\n- S is two seats clockwise of U.\n- Q and R are not adjacent.\n- V and W are not opposite each other.\n- U is not adjacent to T."
     },
     "lrdi-circ-m1-q03": {
       "id": "lrdi-circ-m1-q03",
       "topic": "Circular Arrangement",
       "qtype": "mcq",
-      "prompt": "Which pair sits opposite each other?",
+      "prompt": "Which pair is adjacent in every valid arrangement?",
       "options": [
-        "T and U",
-        "R and S",
-        "P and Q",
-        "Q and P"
+        "Q and R",
+        "P and U",
+        "U and T",
+        "V and R"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Opposite pairs are three seats apart; list all three of them once the ring is fixed.\nStep-by-Step Solution: Three seats from P is Q, three from S is R, and three from U is T. So the opposite pairs are (P,Q), (S,R) and (U,T).\nShortcut: Walking the ring and jumping three each time lists every opposite pair quickly.\nExam Trap: Adjacent-looking pairs are often chosen because they read as a unit in the output, but adjacency is a different relation from opposition.",
+      "explanation": "Key Concept: A necessary relation must hold in both valid layouts.\nStep-by-Step Solution: With P fixed at position 1, the two valid clockwise layouts are P–U–Q–S–T–V–W–R and P–U–Q–S–T–W–V–R. P and U are neighbours in both. V and R are neighbours in only one layout; U–T and Q–R are not adjacent.\nShortcut: Compare the two layouts at the positions that change, then check the fixed neighbours.\nExam Trap: A pair adjacent in one feasible arrangement is not necessarily adjacent in all of them.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
-      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+      "passage": "Eight friends P, Q, R, S, T, U, V and W sit around a circular table, all facing the centre. Clockwise positions are numbered 1 to 8; fix P at position 1 to remove rotations.\n- T sits directly opposite P.\n- R sits immediately counterclockwise of P.\n- S is two seats clockwise of U.\n- Q and R are not adjacent.\n- V and W are not opposite each other.\n- U is not adjacent to T."
     },
     "lrdi-circ-m1-q04": {
       "id": "lrdi-circ-m1-q04",
       "topic": "Circular Arrangement",
       "qtype": "mcq",
-      "prompt": "Who sits second to the right of R?",
+      "prompt": "Which pair may exchange seats without violating any clue?",
       "options": [
-        "S",
-        "U",
-        "Q",
-        "P"
+        "P and U",
+        "Q and S",
+        "T and R",
+        "V and W"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Second to the right is two seats clockwise, counting the next seat as one.\nStep-by-Step Solution: From R, one seat clockwise is T and two is P. So the answer is P.\nShortcut: Count seats travelled, not people passed.\nExam Trap: S is three seats on, which is what happens when you count R itself as seat one.",
+      "explanation": "Key Concept: Only a swap that maps one complete valid layout to another preserves all clues.\nStep-by-Step Solution: With P fixed at position 1, the two valid clockwise layouts are P–U–Q–S–T–V–W–R and P–U–Q–S–T–W–V–R. The two valid layouts differ only in V and W's positions, so they may exchange seats.\nShortcut: Compare full layouts rather than testing each clue in isolation.\nExam Trap: Swapping a fixed adjacent pair would break at least one positional clue.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
-      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+      "passage": "Eight friends P, Q, R, S, T, U, V and W sit around a circular table, all facing the centre. Clockwise positions are numbered 1 to 8; fix P at position 1 to remove rotations.\n- T sits directly opposite P.\n- R sits immediately counterclockwise of P.\n- S is two seats clockwise of U.\n- Q and R are not adjacent.\n- V and W are not opposite each other.\n- U is not adjacent to T."
     },
     "lrdi-circ-m1-q05": {
       "id": "lrdi-circ-m1-q05",
       "topic": "Circular Arrangement",
       "qtype": "mcq",
-      "prompt": "Who sits adjacent to S?",
+      "prompt": "How many distinct arrangements are possible after fixing P at position 1?",
       "options": [
-        "U and Q",
-        "S and U",
-        "P and S",
-        "P and U"
+        "4",
+        "3",
+        "1",
+        "2"
       ],
       "answer": 3,
-      "explanation": "Key Concept: In a circle every seat has two neighbours, including the first and last in the linear reading.\nStep-by-Step Solution: S sits next to P on one side and U on the other, so both are adjacent to S.\nShortcut: Close the ring before checking adjacency: the last and first entries are neighbours too.\nExam Trap: Reading the ring as a line and forgetting to close it leaves the first and last seat unconnected.",
+      "explanation": "Key Concept: Fixing P removes rotational duplicates; now count the satisfying permutations.\nStep-by-Step Solution: With P fixed at position 1, the two valid clockwise layouts are P–U–Q–S–T–V–W–R and P–U–Q–S–T–W–V–R. Exhaustive constraint checking leaves exactly these two layouts.\nShortcut: When a circular table has no labelled first seat, fix one person before counting.\nExam Trap: Counting rotations of the same arrangement as distinct overstates the total.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
-      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+      "passage": "Eight friends P, Q, R, S, T, U, V and W sit around a circular table, all facing the centre. Clockwise positions are numbered 1 to 8; fix P at position 1 to remove rotations.\n- T sits directly opposite P.\n- R sits immediately counterclockwise of P.\n- S is two seats clockwise of U.\n- Q and R are not adjacent.\n- V and W are not opposite each other.\n- U is not adjacent to T."
     },
     "lrdi-circ-m1-q06": {
       "id": "lrdi-circ-m1-q06",
       "topic": "Circular Arrangement",
       "qtype": "mcq",
-      "prompt": "How many people sit between P and R going clockwise from P to R?",
+      "prompt": "Which position can W occupy?",
       "options": [
-        "2",
-        "3",
-        "5",
-        "4"
+        "Position 4",
+        "Position 6",
+        "Position 8",
+        "Position 2"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Count the seats strictly between them in the stated direction only.\nStep-by-Step Solution: Going clockwise from P, R is 4 seats away, passing through S, U, Q, so 3 people lie strictly between them.\nShortcut: Between-count in a ring = seats travelled minus one.\nExam Trap: 4 is the number of seats travelled, one more than the number of people between.",
+      "explanation": "Key Concept: A possible position needs to occur in at least one valid layout.\nStep-by-Step Solution: With P fixed at position 1, the two valid clockwise layouts are P–U–Q–S–T–V–W–R and P–U–Q–S–T–W–V–R. W is at position 7 in the first layout and position 6 in the second; therefore position 6 is possible.\nShortcut: Translate each clockwise order to numbered positions before selecting an option.\nExam Trap: The first layout alone would miss position 6, which appears after V and W switch.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
-      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+      "passage": "Eight friends P, Q, R, S, T, U, V and W sit around a circular table, all facing the centre. Clockwise positions are numbered 1 to 8; fix P at position 1 to remove rotations.\n- T sits directly opposite P.\n- R sits immediately counterclockwise of P.\n- S is two seats clockwise of U.\n- Q and R are not adjacent.\n- V and W are not opposite each other.\n- U is not adjacent to T."
     },
     "lrdi-circ-m1-q07": {
       "id": "lrdi-circ-m1-q07",
       "topic": "Circular Arrangement",
       "qtype": "mcq",
-      "prompt": "Which of these is stated in the clues and needs no deduction?",
+      "prompt": "If V is immediately clockwise of T, who sits immediately clockwise of V?",
       "options": [
-        "U is second to the left of P",
-        "S is opposite P",
-        "R is second to the left of P",
-        "Q is second to the left of P"
+        "R",
+        "Q",
+        "W",
+        "U"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Recognise which statements the clue list gives directly and which require the full ring.\nStep-by-Step Solution: The clues state that Q is opposite P, R is second to the left of P, S is immediately right of P and U is immediately left of Q. Only the first option restates a clue; the others contradict the solved ring.\nShortcut: Before solving anything, note the facts you were handed - they are free answers to any question that quotes them.\nExam Trap: A statement can look plausible and still contradict the ring. Check it against the solved arrangement, not against intuition.",
+      "explanation": "Key Concept: Apply the condition to choose the layout, then read one seat clockwise.\nStep-by-Step Solution: With P fixed at position 1, the two valid clockwise layouts are P–U–Q–S–T–V–W–R and P–U–Q–S–T–W–V–R. Only the first layout places V immediately clockwise of T; W follows V there.\nShortcut: A conditional question can eliminate one of the layouts before any new deduction.\nExam Trap: R is clockwise of V only after passing W, so it is not the immediate neighbour.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
-      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+      "passage": "Eight friends P, Q, R, S, T, U, V and W sit around a circular table, all facing the centre. Clockwise positions are numbered 1 to 8; fix P at position 1 to remove rotations.\n- T sits directly opposite P.\n- R sits immediately counterclockwise of P.\n- S is two seats clockwise of U.\n- Q and R are not adjacent.\n- V and W are not opposite each other.\n- U is not adjacent to T."
     },
     "lrdi-circ-m1-q08": {
       "id": "lrdi-circ-m1-q08",
       "topic": "Circular Arrangement",
       "qtype": "mcq",
-      "prompt": "If S and T exchange seats, who then sits immediately to the right of P?",
+      "prompt": "Which statement is not necessarily true?",
       "options": [
-        "T",
-        "P",
-        "U",
-        "S"
+        "V is immediately clockwise of T.",
+        "T sits directly opposite P.",
+        "S is two seats clockwise of U.",
+        "R sits immediately counterclockwise of P."
       ],
       "answer": 0,
-      "explanation": "Key Concept: Apply the swap, then read the neighbour of P again.\nStep-by-Step Solution: After the swap T occupies S's old seat, which is immediately clockwise of P. So the seat immediately right of P now holds T.\nShortcut: Only the two swapped seats change; every other adjacency is untouched.\nExam Trap: S is the tempting answer because S sat there before the swap - the question asks about the arrangement after it.",
+      "explanation": "Key Concept: Distinguish a clue that is fixed from a relation that varies between valid layouts.\nStep-by-Step Solution: With P fixed at position 1, the two valid clockwise layouts are P–U–Q–S–T–V–W–R and P–U–Q–S–T–W–V–R. The first three relations are clues and hold in both layouts. V immediately clockwise of T holds only in the first.\nShortcut: For 'not necessarily', find a valid arrangement that makes the statement false.\nExam Trap: A relation seen in one completed layout is not guaranteed unless it survives the alternative too.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
-      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+      "passage": "Eight friends P, Q, R, S, T, U, V and W sit around a circular table, all facing the centre. Clockwise positions are numbered 1 to 8; fix P at position 1 to remove rotations.\n- T sits directly opposite P.\n- R sits immediately counterclockwise of P.\n- S is two seats clockwise of U.\n- Q and R are not adjacent.\n- V and W are not opposite each other.\n- U is not adjacent to T."
     },
     "lrdi-di-m1-q01": {
       "id": "lrdi-di-m1-q01",
@@ -112739,15 +112739,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-dig-m1-q04",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "What is the value in base 10 of the base-5 numeral 1234₅?",
+      "prompt": "How many four-digit numerals in base 7 have a digit sum of 10?",
       "options": [
+        "196",
+        "166",
         "154",
-        "164",
-        "125",
-        "194"
+        "170"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Each digit is multiplied by a power of the base, counting from 0 on the right.\nStep-by-Step Solution: 1 × 125 + 2 × 25 + 3 × 5 + 4 × 1 = 125 + 50 + 15 + 4 = 194.\nShortcut: Powers of 5: 125, 25, 5, 1. Multiply and add.\nExam Trap: 125 is just 5³. 164 uses 4 × 25 instead of 4 × 1 for the units digit, and 154 misplaces the middle digits.",
+      "explanation": "Key Concept: Count bounded nonnegative solutions after removing the nonzero leading digit.\nStep-by-Step Solution: Let the first digit be 1+x; then x and the other three digits sum to 9. Unbounded solutions: C(12,3)=220. Subtract x≥6 (20 solutions) and each other digit ≥7 (10 each). These exclusions cannot overlap, so 220−20−30=170.\nShortcut: Use stars and bars, then subtract the cases that exceed a base-7 digit bound.\nExam Trap: Counting all strings gives the wrong leading-zero allowance; ignoring upper bounds overcounts.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -112755,15 +112755,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-dig-m1-q05",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "What is 2026 written in base 8?",
+      "prompt": "How many three-digit numerals in base 7 represent integers divisible by 3?",
       "options": [
-        "3751",
-        "2752",
-        "3275",
-        "3752"
+        "91",
+        "105",
+        "84",
+        "98"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Repeatedly divide by 8 and read the remainders from last to first.\nStep-by-Step Solution: 2026 ÷ 8 = 253 r 2; 253 ÷ 8 = 31 r 5; 31 ÷ 8 = 3 r 7; 3 ÷ 8 = 0 r 3. Reading upward: 3752.\nShortcut: Read remainders bottom-up; the last quotient 3 is the leading digit.\nExam Trap: 3275 reads the remainders in the wrong order. 3751 loses a unit.",
+      "explanation": "Key Concept: Because 7 is congruent to 1 modulo 3, divisibility depends on the digit sum.\nStep-by-Step Solution: A base-7 numeral is 49a+7b+c, which is congruent to a+b+c modulo 3. Counting a=1..6 and b,c=0..6 with residue 0 gives 98 numerals.\nShortcut: Group each digit by its residue modulo 3; the base powers are all 1 modulo 3.\nExam Trap: Using the decimal value 49a+7b+c without reducing modulo 3 hides the simple residue structure.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -112819,15 +112819,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-dig-m1-q09",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "What is 2026 written in binary?",
+      "prompt": "In base b, the difference (432)ᵦ − (234)ᵦ equals 126 in base 10. What is b?",
       "options": [
-        "11111101010",
-        "1111101010",
-        "11111101011",
-        "1111111010"
+        "8",
+        "7",
+        "6",
+        "9"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Repeatedly divide by 2 and read remainders upward.\nStep-by-Step Solution: 2026 = 1024 + 512 + 256 + 128 + 64 + 32 + 8 + 2, giving 11111101010₂. Check: 1024+512+256+128+64+32 = 2016, plus 8 and 2 makes 2026.\nShortcut: Subtract the largest powers of 2 in turn and put a 1 in each place used.\nExam Trap: 1111101010 is only ten bits (1018). 11111101011 overshoots by 1.",
+      "explanation": "Key Concept: Expand both numerals by place value and cancel matching middle digits.\nStep-by-Step Solution: The difference is 2b²−2. Setting it equal to 126 gives b²=64; b=8 is valid because the base exceeds every digit shown.\nShortcut: Subtract the numerals columnwise before solving for the base.\nExam Trap: A value below 5 cannot be a base for numerals containing the digit 4.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -112885,15 +112885,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-dig-m1-q13",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "What is 87 written in base 3?",
+      "prompt": "In base b, (216)ᵦ exceeds (143)ᵦ by 31 in base 10. What is b?",
       "options": [
-        "10110",
-        "1002",
-        "10021",
-        "10020"
+        "6",
+        "8",
+        "5",
+        "7"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Divide by 3 repeatedly, reading remainders upward.\nStep-by-Step Solution: 87 = 3 × 29, r 0; 29 = 3 × 9, r 2; 9 = 3 × 3, r 0; 3 = 3 × 1, r 0; 1 = 3 × 0, r 1. Reading up: 10020.\nShortcut: 87 is 81 + 6 = 3⁴ + 2·3¹, so the numeral is 1 0 0 2 0.\nExam Trap: 10021 overshoots by 1. 10110 misplaces a remainder.",
+      "explanation": "Key Concept: Expand both numerals by place value and solve the resulting quadratic.\nStep-by-Step Solution: The difference is b²−3b+3. Setting this equal to 31 gives b²−3b−28=0, so (b−7)(b+4)=0. The valid base is 7.\nShortcut: The base must also exceed the largest digit in either numeral.\nExam Trap: The negative root is not a base; a base of 6 is invalid because the numeral contains digit 6.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -112971,15 +112971,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-dig-m1-q18",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "In base 6, what is the value of the numeral 555₆?",
+      "prompt": "How many three-digit numerals in base 8 have a digit sum of 9?",
       "options": [
-        "216",
-        "180",
-        "215",
-        "330"
+        "38",
+        "36",
+        "40",
+        "42"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Place values in base 6 are 36, 6 and 1.\nStep-by-Step Solution: 5 × 36 + 5 × 6 + 5 = 180 + 30 + 5 = 215.\nShortcut: 555₆ = 6³ − 1 = 215, the base-6 analogue of 999 = 1000 − 1.\nExam Trap: 216 is 6³, one more than the answer. 330 wrongly uses 36, 6, 0.",
+      "explanation": "Key Concept: Count bounded nonnegative solutions after removing the nonzero leading digit.\nStep-by-Step Solution: Let the first digit be 1+x; then x and the other two digits sum to 8. Unbounded solutions: C(10,2)=45. Subtract x≥7 (3 solutions) and either other digit ≥8 (1 each). The total is 45−3−1−1=40.\nShortcut: Use stars and bars, then remove the values that exceed a base-8 digit.\nExam Trap: Allowing a leading zero or forgetting that digits stop at 7 changes the count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -112987,19 +112987,17 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-dig-m1-q19",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "How many three-digit numbers are there in which the hundreds digit is greater than both other digits?",
+      "prompt": "How many four-digit integers have strictly increasing digits and are divisible by 3?",
       "options": [
-        "240",
-        "285",
-        "300",
-        "165"
+        "40",
+        "42",
+        "36",
+        "48"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Fix the hundreds digit h and count pairs (t, u) with both below h.\nStep-by-Step Solution: For h = 2..9, the tens and units digits each have h choices from 0..h−1, giving h² pairs. Total 1² + 2² + … + 9² − 1² = 285.\nShortcut: Sum of squares 1..9 is 285; h starts at 2 because h = 1 admits no smaller digit.\nExam Trap: 300 assumes 10 choices per position. 165 undercounts by ignoring that the tens and units may repeat.",
+      "explanation": "Key Concept: Choose the four increasing digits and use the digit-sum divisibility test.\nStep-by-Step Solution: The digits must come from 1 through 9: if 0 were selected it would have to be first, making a four-digit integer impossible. Divisibility by 3 is determined by the sum. Counting the four-element subsets with sum divisible by 3 gives 42.\nShortcut: The digits are already in one forced order, so count sets rather than permutations.\nExam Trap: Including 0 creates a leading-zero string, not a four-digit integer.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
-      "shortcut": "Sum of squares 1..9 is 285; h starts at 2 because h = 1 admits no smaller digit.",
-      "trap": "300 assumes 10 choices per position. 165 undercounts by ignoring that the tens and units may repeat."
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "nsx-dig-m1-q20": {
       "id": "nsx-dig-m1-q20",
@@ -113819,15 +113817,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-pri-m1-q01",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "How many primes lie strictly between 100 and 130?",
+      "prompt": "A number N has exactly 24 positive divisors and is divisible by 72. What is the least possible N?",
       "options": [
-        "6",
-        "5",
-        "4",
-        "7"
+        "360",
+        "1944",
+        "648",
+        "864"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Test each candidate only against primes up to its square root, which is below 12 here.\nStep-by-Step Solution: Candidates must end in 1, 3, 7 or 9. Checking against 2, 3, 5, 7 and 11 leaves 101, 103, 107, 109, 113 and 127 — six primes.\nShortcut: Only 11 numbers in the range avoid 2, 3 and 5, so the trial set is tiny.\nExam Trap: 4 misses 113 and 127, both easy to overlook because they look composite.",
+      "explanation": "Key Concept: The divisibility condition restricts N to multiples of 72; test their exponent patterns in increasing order.\nStep-by-Step Solution: The multiples below 360 have 12, 15, 16 and 18 divisors respectively: 72, 144, 216 and 288. The next multiple, 360=2³·3²·5, has 4·3·2=24 divisors.\nShortcut: Check only the increasing multiples of 72 until the divisor count reaches 24.\nExam Trap: Increasing a prime exponent does not increase the divisor count by a fixed amount; use the factorisation formula.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -113835,15 +113833,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-pri-m1-q02",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "What is the largest prime smaller than 200?",
+      "prompt": "How many positive divisors of 2¹⁰·3⁵ are divisible by 2⁴·3² but not by 2⁸·3⁴?",
       "options": [
-        "193",
-        "191",
-        "199",
-        "197"
+        "20",
+        "24",
+        "22",
+        "18"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Test downward from 199, checking divisibility only by primes up to 14.\nStep-by-Step Solution: 199 is odd, not divisible by 3 (digit sum 19), not by 5, 7 (7 × 28 = 196, remainder 3), 11 (11 × 18 = 198, remainder 1) or 13 (13 × 15 = 195, remainder 4). So 199 is prime.\nShortcut: Check the square root bound first: only 2, 3, 5, 7, 11 and 13 need testing.\nExam Trap: 197 is prime but smaller. 193 is the trap for people who skip 199 believing odd numbers near 200 are composite.",
+      "explanation": "Key Concept: Translate divisibility into lower bounds on the prime exponents of a divisor.\nStep-by-Step Solution: A divisor is 2ᵃ3ᵇ with 4≤a≤10 and 2≤b≤5: 7·4=28 choices. Excluding those with a≥8 and b≥4 removes 3·2=6, leaving 22.\nShortcut: Count the allowed exponent rectangle, then subtract its upper-right excluded block.\nExam Trap: Counting the excluded block as 3+2 instead of 3·2 is the main trap.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -113851,15 +113849,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-pri-m1-q03",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "What is the sum of the first 10 primes?",
+      "prompt": "A positive integer N has exactly two distinct prime factors. If N² has 45 positive divisors, what is the greatest possible number of positive divisors of N?",
       "options": [
-        "100",
-        "129",
-        "131",
-        "127"
+        "12",
+        "16",
+        "18",
+        "15"
       ],
       "answer": 1,
-      "explanation": "Key Concept: List the primes in order and add.\nStep-by-Step Solution: 2 + 3 + 5 + 7 + 11 + 13 + 17 + 19 + 23 + 29 = 129.\nShortcut: Pair the smallest with the largest: (2+29) + (3+23) + (5+19) + (7+17) + (11+13) = 31 + 26 + 24 + 24 + 24 = 129.\nExam Trap: 127 stops one prime short. 100 is the sum of the first nine with 2 omitted.",
+      "explanation": "Key Concept: If N=pᵃqᵇ, then d(N²)=(2a+1)(2b+1).\nStep-by-Step Solution: The factor pairs of 45 with both factors at least 3 are 3·15 and 5·9. They give exponent pairs (1,7) and (2,4), up to order. Thus d(N) is 16 or 15; the greatest is 16.\nShortcut: Factor 45 into odd factors first, then halve each factor-minus-one to recover exponents.\nExam Trap: The divisor count of N² is not twice the divisor count of N; use its own exponent formula.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -113867,15 +113865,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-pri-m1-q04",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "How many primes are there up to 50?",
+      "prompt": "How many positive integers not exceeding 100 have exactly four positive divisors?",
       "options": [
-        "14",
-        "12",
-        "16",
-        "15"
+        "28",
+        "34",
+        "30",
+        "32"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Count from 2 upwards, testing only against smaller primes.\nStep-by-Step Solution: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47 — fifteen primes.\nShortcut: There are 15 primes below 50 and 25 below 100; memorising both is faster than counting.\nExam Trap: 14 usually drops 2 when counting odd primes only. 16 slips 49 = 7² in.",
+      "explanation": "Key Concept: The exponent patterns for four divisors are p³ and pq for distinct primes.\nStep-by-Step Solution: There are two prime cubes (8, 27) and 30 semiprimes pq≤100 with p<q. Total: 32.\nShortcut: Count prime cubes separately, then count semiprimes by their smaller prime factor.\nExam Trap: The square of a prime has three divisors, not four.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -113915,15 +113913,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-pri-m1-q07",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "What is the largest prime factor of 5040?",
+      "prompt": "How many positive divisors of 2⁵·3⁴·5² are divisible by 12?",
       "options": [
-        "11",
-        "5",
-        "7",
-        "3"
+        "54",
+        "36",
+        "48",
+        "42"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Factorise completely and read off the largest prime.\nStep-by-Step Solution: 5040 = 7! = 2⁴ · 3² · 5 · 7, so the largest prime factor is 7.\nShortcut: Recognise 5040 = 7! immediately, and the largest prime factor of n! is the largest prime ≤ n.\nExam Trap: 5 and 3 are factors but not the largest. 11 is larger than any prime factor of 5040.",
+      "explanation": "Key Concept: A divisor is divisible by 12=2²·3 only if its exponents of 2 and 3 meet both lower bounds.\nStep-by-Step Solution: The exponent choices are 2–5 for 2 (4 choices), 1–4 for 3 (4 choices), and 0–2 for 5 (3 choices). Thus there are 4·4·3=48 divisors.\nShortcut: Count choices independently for each prime; divisibility by 12 fixes only the 2- and 3-exponents.\nExam Trap: Requiring exactly 2²·3¹ would count only one exponent pair; divisibility permits larger exponents.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -113963,15 +113961,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-pri-m1-q10",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "What is the smallest odd composite number?",
+      "prompt": "What is the least positive integer with exactly 15 positive divisors?",
       "options": [
-        "1",
-        "21",
-        "9",
-        "15"
+        "216",
+        "180",
+        "144",
+        "108"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Odd composites need two odd factors greater than 1.\nStep-by-Step Solution: 9 = 3 × 3 is the first: 1 is neither prime nor composite, 3, 5 and 7 are prime, and 9 is 3 × 3.\nShortcut: Skip 1 and every odd prime; 9 is the first odd number with a non-trivial factorisation.\nExam Trap: 1 is not composite. 15 is the first odd composite that is not a square.",
+      "explanation": "Key Concept: The exponent pattern for 15 divisors is either 14 or 4 and 2.\nStep-by-Step Solution: Assign exponents 4 and 2 to the two smallest primes: 2⁴·3²=144, which has (4+1)(2+1)=15 divisors. A single prime to exponent 14 is larger.\nShortcut: For a minimum, assign the larger exponent to the smaller prime.\nExam Trap: The number 108 has 12 divisors; check that the exponent-plus-one factors multiply to 15.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -114075,15 +114073,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-pri-m1-q17",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "How many prime numbers lie between 1 and 100?",
+      "prompt": "How many positive integers not exceeding 100 have exactly three positive divisors?",
       "options": [
-        "25",
-        "24",
-        "26",
-        "21"
+        "4",
+        "2",
+        "3",
+        "5"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Count, testing only against primes up to each candidate's square root.\nStep-by-Step Solution: There are 25 primes below 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.\nShortcut: π(100) = 25 is worth memorising alongside π(1000) = 168.\nExam Trap: 24 drops 2, the only even prime. 21 counts only odd primes below 80.",
+      "explanation": "Key Concept: An integer has exactly three divisors only when it is the square of a prime.\nStep-by-Step Solution: The prime squares not exceeding 100 are 2², 3², 5² and 7²: four integers.\nShortcut: Translate the divisor-count condition to p², then bound p by √100.\nExam Trap: The square 1 is not included: it has only one positive divisor.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -114123,15 +114121,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "nsx-pri-m1-q20",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "The product 2 · 3 · 5 · 7 · 11 · 13 is congruent to which value modulo 5?",
+      "prompt": "What is the remainder when 7²⁰²⁶ + 3²⁰²⁶ is divided by 13?",
       "options": [
+        "11",
+        "5",
         "3",
-        "2",
-        "1",
-        "0"
+        "7"
       ],
       "answer": 3,
-      "explanation": "Key Concept: One of the factors is 5 itself.\nStep-by-Step Solution: The product contains 5, so it is divisible by 5 and the remainder is 0.\nShortcut: Spot the factor of 5 immediately; no multiplication needed.\nExam Trap: 1 is the value you get by applying Fermat's little theorem to the wrong modulus.",
+      "explanation": "Key Concept: Reduce the exponent modulo 12 using Fermat’s little theorem.\nStep-by-Step Solution: 2026≡10 (mod 12). Repeated squaring gives 7¹⁰≡4 and 3¹⁰≡3 (mod 13), so the sum has remainder 7.\nShortcut: The nonzero powers modulo 13 repeat every 12; reduce before computing.\nExam Trap: The individual remainders must be added and reduced modulo 13; do not add their exponents.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -149990,15 +149988,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "varc-vocab-m1-q01",
       "topic": "Vocabulary & Idioms",
       "qtype": "mcq",
-      "prompt": "Choose the word most nearly OPPOSITE in meaning to 'ephemeral'.",
+      "prompt": "The committee’s support was ____ rather than wholehearted: it backed the plan only to avoid delaying the grant, while leaving its reservations on record. Choose the best word.",
       "options": [
-        "enduring",
-        "transient",
-        "fleeting",
-        "superficial"
+        "qualified",
+        "unanimous",
+        "unqualified",
+        "unequivocal"
       ],
       "answer": 0,
-      "explanation": "Key Concept: 'Ephemeral' means lasting a very short time; its opposite is what lasts.\nStep-by-Step Solution: 'Enduring' means long-lasting, which is the direct antonym. 'Fleeting' and 'transient' are near synonyms of ephemeral, not opposites.\nShortcut: Two of the three wrong options here mean the same as the stem - eliminate them instantly.\nExam Trap: Choosing a synonym is the commonest antonym error, and it happens fastest when the synonym sounds formal.",
+      "explanation": "Key Concept: The contrast introduced by 'rather than' and the retained reservations signal limited support.\nStep-by-Step Solution: 'Qualified' means limited or conditional. The committee supports the plan for a practical reason but explicitly retains reservations; the other choices suggest complete or unanimous support.\nShortcut: Read the whole sentence after the blank: the contrast tells you to reject words meaning total agreement.\nExam Trap: 'Unanimous' can describe a vote, but it does not express the reservations that qualify the committee’s support.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -150038,15 +150036,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "varc-vocab-m1-q04",
       "topic": "Vocabulary & Idioms",
       "qtype": "mcq",
-      "prompt": "The idiom 'to bell the cat' means to:",
+      "prompt": "Every director noticed the safety defect, but none wanted to challenge the chair. When Mira finally raised it at the review, she agreed to ____.",
       "options": [
-        "warn others of an approaching danger",
-        "abandon a plan at the last moment",
-        "take credit for someone else's work",
-        "undertake a dangerous task on behalf of others"
+        "throw in the towel",
+        "beat around the bush",
+        "take umbrage",
+        "bell the cat"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The idiom comes from the fable in which the mice agree the cat needs a bell but none will do it.\nStep-by-Step Solution: The mice all approve the plan; the difficulty is finding one to carry it out. So the idiom names the gap between approving a risky action and performing it.\nShortcut: Idioms from fables usually name the moral, not the plot detail - here the moral is the risk of acting.\nExam Trap: 'Warn others of danger' describes what a bell would do, not what the idiom means. The fable's point is that everyone approves the plan and nobody will carry it out.",
+      "explanation": "Key Concept: The context shows that Mira undertakes a risky action others are unwilling to take.\nStep-by-Step Solution: 'Bell the cat' means to undertake a risky action that others are unwilling to attempt. Mira accepts the risk of confronting the chair; the other idioms mean surrender, avoid direct speech, and take offence.\nShortcut: Match the idiom to the action, not to a literal detail such as an actual bell or cat.\nExam Trap: 'Take umbrage' means to take offence, not to raise an unpopular safety concern.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -150070,15 +150068,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "varc-vocab-m1-q06",
       "topic": "Vocabulary & Idioms",
       "qtype": "mcq",
-      "prompt": "'To damn with faint praise' means to:",
+      "prompt": "A reviewer called the report “serviceable” but listed six major omissions and praised no specific finding. The reviewer’s response is best described as:",
       "options": [
-        "praise extravagantly and insincerely",
-        "praise so weakly that it implies disapproval",
-        "withhold praise that is clearly deserved",
-        "criticise someone in their absence"
+        "unreserved praise",
+        "damning with faint praise",
+        "an impartial summary",
+        "a ringing endorsement"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The phrase names a rhetorical move, not an emotional state.\nStep-by-Step Solution: The praise is real but so muted that the listener infers the opposite. The 'faintness' is the instrument, the implied disapproval is the effect.\nShortcut: If an idiom pairs a positive word with a negative verb, expect an ironic meaning.\nExam Trap: 'Withholding deserved praise' is a different act - here praise is given, just barely.",
+      "explanation": "Key Concept: The mild word “serviceable” is outweighed by the catalogue of omissions.\nStep-by-Step Solution: The muted compliment is being used to criticize: the reviewer offers faint praise while drawing attention to serious omissions.\nShortcut: Weigh the apparent compliment against the rest of the review before choosing.\nExam Trap: Calling the review an endorsement ignores the omissions that dominate its evaluation.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -150086,15 +150084,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "varc-vocab-m1-q07",
       "topic": "Vocabulary & Idioms",
       "qtype": "mcq",
-      "prompt": "Choose the word most nearly OPPOSITE in meaning to 'prodigal'.",
+      "prompt": "Unlike his predecessor, who spent freely on projects with little evidence of benefit, the new treasurer was ____ and required a clear case for every expense.",
       "options": [
-        "wasteful",
-        "lavish",
-        "thrifty",
-        "abundant"
+        "prodigal",
+        "volatile",
+        "frugal",
+        "ostentatious"
       ],
       "answer": 2,
-      "explanation": "Key Concept: 'Prodigal' means recklessly wasteful with money or resources.\nStep-by-Step Solution: The opposite of reckless spending is careful saving. 'Wasteful' and 'lavish' are synonyms of prodigal; 'abundant' describes quantity, not spending habits.\nShortcut: Three options cluster around excess; the outlier is the answer.\nExam Trap: 'Abundant' shares the sense of plenty and is often chosen, but abundance is what you have; prodigality is what you do with it. The antonym needed concerns spending, not quantity.",
+      "explanation": "Key Concept: The contrast with the predecessor’s free spending points to careful use of money.\nStep-by-Step Solution: 'Frugal' means careful about spending and fits the contrast. 'Prodigal' describes the predecessor, while the other choices do not concern economy.\nShortcut: Use both clauses: the second describes the opposite of the predecessor’s behaviour.\nExam Trap: 'Ostentatious' concerns showiness, not whether expenses are carefully controlled.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     }
@@ -160220,14 +160218,14 @@ window.ORBIT_MOCK_DATA = {
               "subject": "QA",
               "category": "QA",
               "subcategory": "Number System",
-              "subtopicGroup": "Digit sums, reversals, base conversion and digit counting",
+              "subtopicGroup": "Base relationships, constrained digit counts, divisibility and positional counting",
               "durationMin": 40,
               "questionCount": 25,
               "correct": 4,
               "negative": 1,
               "negativeSA": 0,
               "locked": false,
-              "note": "Subtopic masterclass: reverse-number equations, divisibility through digit sums, base-b representations with trailing zeros, and counting digits in a range.",
+              "note": "Subtopic masterclass: base-b equations, digit-sum divisibility, bounded digit counts, reverse-number equations, and counting digits across ranges.",
               "difficulty": "IIM Indore standard · Topic Mock",
               "sections": [
                 {
@@ -160328,14 +160326,14 @@ window.ORBIT_MOCK_DATA = {
               "subject": "QA",
               "category": "QA",
               "subcategory": "Number System",
-              "subtopicGroup": "Prime counting, factorisation, perfect powers and valuations",
+              "subtopicGroup": "Prime structure, divisor-count patterns, restricted divisors and modular powers",
               "durationMin": 40,
               "questionCount": 25,
               "correct": 4,
               "negative": 1,
               "negativeSA": 0,
               "locked": false,
-              "note": "Subtopic masterclass: prime-counting in an interval, repeated prime factors, exponent valuation in factorials, and perfect-square conditions.",
+              "note": "Subtopic masterclass: prime factors, divisor-count identities, exponent valuation in factorials, restricted divisor counts, and cyclic remainders.",
               "difficulty": "IIM Indore standard · Topic Mock",
               "sections": [
                 {
@@ -163678,7 +163676,7 @@ window.ORBIT_MOCK_DATA = {
               "kind": "practice",
               "stream": "VARC",
               "title": "Vocabulary & Idioms in Context",
-              "subtitle": "Antonyms, context-completion and idioms whose meaning is not literal",
+              "subtitle": "Contextual sentence completion, nuanced usage and idiom inference",
               "questionCount": 7,
               "durationMin": 20,
               "sections": [
@@ -163707,7 +163705,7 @@ window.ORBIT_MOCK_DATA = {
               "negative": 1,
               "negativeSA": 0,
               "locked": false,
-              "note": "Seven items that test discrimination rather than recall: every antonym item plants a synonym among the options, and each context item is decided by the clause that follows the blank.",
+              "note": "Seven vocabulary and idiom questions. Several now embed the target in a short situation or contrast, so the candidate must infer intended meaning from context rather than answer a bare synonym or idiom-definition prompt.",
               "difficulty": "IIM Indore standard · Topic Mock"
             }
           ]
@@ -163983,7 +163981,7 @@ window.ORBIT_MOCK_DATA = {
               "kind": "practice",
               "stream": "LRDI",
               "title": "Circular Arrangements",
-              "subtitle": "Six seats around a table, opposition and direction-dependent neighbours",
+              "subtitle": "Eight seats, interacting positional conditions and two feasible layouts",
               "questionCount": 8,
               "durationMin": 20,
               "sections": [
@@ -164013,7 +164011,7 @@ window.ORBIT_MOCK_DATA = {
               "negative": 1,
               "negativeSA": 0,
               "locked": false,
-              "note": "One six-person circle with eight questions: direct opposition, left versus right, listing every opposite pair, second-to-the-right counting, closing the ring for adjacency and a what-if swap. Solved uniquely by constraint enumeration.",
+              "note": "One eight-person circular caselet with six constraints and eight questions on must/could relations, valid-layout count, a possible seat and a conditional placement. Both feasible layouts are exhaustively enumerated and key-checked.",
               "difficulty": "IIM Indore standard · Topic Mock"
             }
           ]

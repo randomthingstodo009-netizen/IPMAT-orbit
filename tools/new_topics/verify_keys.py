@@ -230,16 +230,22 @@ def verify_digits():
     check(items, "nsx-dig-m1-q01", sum(len(str(i)) for i in range(1, 501)))
     check(items, "nsx-dig-m1-q02", sum(str(i).count("7") for i in range(1, 1001)))
     check(items, "nsx-dig-m1-q03", 9 * 9 * 8)
-    check(items, "nsx-dig-m1-q04", 1 * 125 + 2 * 25 + 3 * 5 + 4)
-    check(items, "nsx-dig-m1-q05", "3752" if 2026 == int("3752", 8) else "BAD")
+    check(items, "nsx-dig-m1-q04",
+          sum(1 for a in range(1, 7) for b in range(7)
+              for c in range(7) for d in range(7) if a + b + c + d == 10))
+    check(items, "nsx-dig-m1-q05",
+          sum(1 for a in range(1, 7) for b in range(7) for c in range(7)
+              if (49*a + 7*b + c) % 3 == 0))
     check(items, "nsx-dig-m1-q06", 7 ** 3 - 7 ** 2)
     check(items, "nsx-dig-m1-q07", len(range(1001, 10000, 7)))
     check(items, "nsx-dig-m1-q08", sum(map(int, "1024")))
-    check(items, "nsx-dig-m1-q09", bin(2026)[2:])
+    check(items, "nsx-dig-m1-q09", next(b for b in range(5, 20)
+                                         if 2*b*b - 2 == 126))
     check(items, "nsx-dig-m1-q10", int("1111", 9))
     check(items, "nsx-dig-m1-q11", sum(len(str(i)) for i in range(1, 1001)))
     check(items, "nsx-dig-m1-q12", sum(1 for i in range(1, 101) if "0" in str(i)))
-    check(items, "nsx-dig-m1-q13", ns_digits.to_base(87, 3))
+    check(items, "nsx-dig-m1-q13", next(b for b in range(7, 20)
+                                          if b*b - 3*b + 3 == 31))
     check(items, "nsx-dig-m1-q14",
           next(n for n in range(10, 100)
                if n % 10 + n // 10 == 9
@@ -249,11 +255,13 @@ def verify_digits():
     check(items, "nsx-dig-m1-q17",
           sum(1 for n in range(100, 1000)
               if n % 3 == 0 and sum(map(int, str(n))) == 12))
-    check(items, "nsx-dig-m1-q18", int("555", 6))
+    check(items, "nsx-dig-m1-q18",
+          sum(1 for a in range(1, 8) for b in range(8) for c in range(8)
+              if a + b + c == 9))
+    from itertools import combinations
     check(items, "nsx-dig-m1-q19",
-          sum(1 for n in range(100, 1000)
-              if int(str(n)[0]) > int(str(n)[1])
-              and int(str(n)[0]) > int(str(n)[2])))
+          sum(1 for digits in combinations(range(1, 10), 4)
+              if sum(digits) % 3 == 0))
     check(items, "nsx-dig-m1-q20", 497)
     check(items, "nsx-dig-m1-s01", sum(len(str(i)) for i in range(1, 101)))
     check(items, "nsx-dig-m1-s02", bin(100)[2:])
@@ -303,24 +311,29 @@ def verify_sets_and_primes():
     check(items, "nsx-set-m1-s04", 2 ** 8)
     check(items, "nsx-set-m1-s05", 200 - (120 + 90 - 40))
 
-    # --- primes ---
+    # --- primes and divisor structure ---
     items = ns_sets.primes()
-    check(items, "nsx-pri-m1-q01", sum(1 for n in range(101, 130) if isprime(n)))
-    check(items, "nsx-pri-m1-q02", max(n for n in range(2, 200) if isprime(n)))
-    first10 = [n for n in range(2, 40) if isprime(n)][:10]
-    check(items, "nsx-pri-m1-q03", sum(first10))
-    check(items, "nsx-pri-m1-q04", sum(1 for n in range(2, 51) if isprime(n)))
+    check(items, "nsx-pri-m1-q01",
+          next(n for n in range(72, 10000, 72) if dcount(n) == 24))
+    check(items, "nsx-pri-m1-q02",
+          sum(1 for a in range(4, 11) for b in range(2, 6)
+              if not (a >= 8 and b >= 4)))
+    exponent_pairs = [(a, b) for a in range(1, 20) for b in range(1, 20)
+                      if (2*a + 1) * (2*b + 1) == 45]
+    check(items, "nsx-pri-m1-q03",
+          max((a + 1) * (b + 1) for a, b in exponent_pairs))
+    check(items, "nsx-pri-m1-q04", sum(dcount(n) == 4 for n in range(1, 101)))
     check(items, "nsx-pri-m1-q05",
           sum(1 for p in range(2, 49) if isprime(p) and isprime(p + 2)))
     check(items, "nsx-pri-m1-q06", 2 * 3 * 5 * 7)
     check(items, "nsx-pri-m1-q07",
-          max(p for p in range(2, 5041) if isprime(p) and 5040 % p == 0))
+          sum(1 for a in range(2, 6) for b in range(1, 5) for c in range(3)))
     check(items, "nsx-pri-m1-q08",
           24 - 1 - 3)
     check(items, "nsx-pri-m1-q09",
           next(n for n in ["101", "91", "87", "119"] if isprime(int(n))))
     check(items, "nsx-pri-m1-q10",
-          min(n for n in range(2, 20) if not isprime(n) and n % 2))
+          next(n for n in range(1, 1000) if dcount(n) == 15))
     check(items, "nsx-pri-m1-q11",
           min(p for p in range(2, 30) if isprime(p) and 2310 % p))
     check(items, "nsx-pri-m1-q12",
@@ -330,11 +343,11 @@ def verify_sets_and_primes():
     check(items, "nsx-pri-m1-q14", sum(300 // 2 ** k for k in range(1, 10)))
     check(items, "nsx-pri-m1-q15", sum(200 // 7 ** k for k in range(1, 4)))
     check(items, "nsx-pri-m1-q16", "2⁵⁰ · 3⁴⁰")
-    check(items, "nsx-pri-m1-q17", sum(1 for n in range(2, 100) if isprime(n)))
+    check(items, "nsx-pri-m1-q17", sum(dcount(n) == 3 for n in range(1, 101)))
     check(items, "nsx-pri-m1-q18",
           min(n for n in range(1, 100) if dcount(n) == 3))
     check(items, "nsx-pri-m1-q19", 4 * 3)
-    check(items, "nsx-pri-m1-q20", (2 * 3 * 5 * 7 * 11 * 13) % 5)
+    check(items, "nsx-pri-m1-q20", (pow(7, 2026, 13) + pow(3, 2026, 13)) % 13)
     check(items, "nsx-pri-m1-s01", sum(1 for n in range(21, 40) if isprime(n)))
     check(items, "nsx-pri-m1-s02", min(n for n in range(1, 500) if dcount(n) == 8))
     check(items, "nsx-pri-m1-s03",

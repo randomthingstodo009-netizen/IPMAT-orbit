@@ -396,13 +396,13 @@ def vocabulary():
     out = []
 
     out.append(q("varc-vocab-m1-q01",
-        "Choose the word most nearly OPPOSITE in meaning to 'ephemeral'.",
-        "enduring",
-        ["fleeting", "superficial", "transient"],
-        "'Ephemeral' means lasting a very short time; its opposite is what lasts.",
-        "'Enduring' means long-lasting, which is the direct antonym. 'Fleeting' and 'transient' are near synonyms of ephemeral, not opposites.",
-        "Two of the three wrong options here mean the same as the stem - eliminate them instantly.",
-        "Choosing a synonym is the commonest antonym error, and it happens fastest when the synonym sounds formal.",
+        "The committee’s support was ____ rather than wholehearted: it backed the plan only to avoid delaying the grant, while leaving its reservations on record. Choose the best word.",
+        "qualified",
+        ["unqualified", "unequivocal", "unanimous"],
+        "The contrast introduced by 'rather than' and the retained reservations signal limited support.",
+        "'Qualified' means limited or conditional. The committee supports the plan for a practical reason but explicitly retains reservations; the other choices suggest complete or unanimous support.",
+        "Read the whole sentence after the blank: the contrast tells you to reject words meaning total agreement.",
+        "'Unanimous' can describe a vote, but it does not express the reservations that qualify the committee’s support.",
         ))
 
     out.append(q("varc-vocab-m1-q02",
@@ -426,15 +426,13 @@ def vocabulary():
         ))
 
     out.append(q("varc-vocab-m1-q04",
-        "The idiom 'to bell the cat' means to:",
-        "undertake a dangerous task on behalf of others",
-        ["warn others of an approaching danger",
-         "abandon a plan at the last moment",
-         "take credit for someone else's work"],
-        "The idiom comes from the fable in which the mice agree the cat needs a bell but none will do it.",
-        "The mice all approve the plan; the difficulty is finding one to carry it out. So the idiom names the gap between approving a risky action and performing it.",
-        "Idioms from fables usually name the moral, not the plot detail - here the moral is the risk of acting.",
-        "'Warn others of danger' describes what a bell would do, not what the idiom means. The fable's point is that everyone approves the plan and nobody will carry it out.",
+        "Every director noticed the safety defect, but none wanted to challenge the chair. When Mira finally raised it at the review, she agreed to ____.",
+        "bell the cat",
+        ["throw in the towel", "beat around the bush", "take umbrage"],
+        "The context shows that Mira undertakes a risky action others are unwilling to take.",
+        "'Bell the cat' means to undertake a risky action that others are unwilling to attempt. Mira accepts the risk of confronting the chair; the other idioms mean surrender, avoid direct speech, and take offence.",
+        "Match the idiom to the action, not to a literal detail such as an actual bell or cat.",
+        "'Take umbrage' means to take offence, not to raise an unpopular safety concern.",
         ))
 
     out.append(q("varc-vocab-m1-q05",
@@ -448,25 +446,23 @@ def vocabulary():
         ))
 
     out.append(q("varc-vocab-m1-q06",
-        "'To damn with faint praise' means to:",
-        "praise so weakly that it implies disapproval",
-        ["praise extravagantly and insincerely",
-         "criticise someone in their absence",
-         "withhold praise that is clearly deserved"],
-        "The phrase names a rhetorical move, not an emotional state.",
-        "The praise is real but so muted that the listener infers the opposite. The 'faintness' is the instrument, the implied disapproval is the effect.",
-        "If an idiom pairs a positive word with a negative verb, expect an ironic meaning.",
-        "'Withholding deserved praise' is a different act - here praise is given, just barely.",
+        "A reviewer called the report “serviceable” but listed six major omissions and praised no specific finding. The reviewer’s response is best described as:",
+        "damning with faint praise",
+        ["unreserved praise", "a ringing endorsement", "an impartial summary"],
+        "The mild word “serviceable” is outweighed by the catalogue of omissions.",
+        "The muted compliment is being used to criticize: the reviewer offers faint praise while drawing attention to serious omissions.",
+        "Weigh the apparent compliment against the rest of the review before choosing.",
+        "Calling the review an endorsement ignores the omissions that dominate its evaluation.",
         ))
 
     out.append(q("varc-vocab-m1-q07",
-        "Choose the word most nearly OPPOSITE in meaning to 'prodigal'.",
-        "thrifty",
-        ["wasteful", "abundant", "lavish"],
-        "'Prodigal' means recklessly wasteful with money or resources.",
-        "The opposite of reckless spending is careful saving. 'Wasteful' and 'lavish' are synonyms of prodigal; 'abundant' describes quantity, not spending habits.",
-        "Three options cluster around excess; the outlier is the answer.",
-        "'Abundant' shares the sense of plenty and is often chosen, but abundance is what you have; prodigality is what you do with it. The antonym needed concerns spending, not quantity.",
+        "Unlike his predecessor, who spent freely on projects with little evidence of benefit, the new treasurer was ____ and required a clear case for every expense.",
+        "frugal",
+        ["prodigal", "ostentatious", "volatile"],
+        "The contrast with the predecessor’s free spending points to careful use of money.",
+        "'Frugal' means careful about spending and fits the contrast. 'Prodigal' describes the predecessor, while the other choices do not concern economy.",
+        "Use both clauses: the second describes the opposite of the predecessor’s behaviour.",
+        "'Ostentatious' concerns showiness, not whether expenses are carefully controlled.",
         ))
 
     return out

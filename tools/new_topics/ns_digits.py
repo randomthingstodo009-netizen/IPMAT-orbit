@@ -1,6 +1,7 @@
 """Number System sets 4, 5, 6: digit counting in bases, set counting, and
 primes/units structure."""
 
+from itertools import combinations
 from math import comb, gcd
 
 from lib import mcq, sa, slot_for
@@ -67,23 +68,25 @@ def digits():
         "9 × 9 × 8 — the pattern 9, 9, 8 repeats for any 'distinct digits' three-digit count.",
         "9 × 9 × 9 counts repeats in the units place. 504 comes from forbidding 0 anywhere."))
 
-    b5 = int("1234", 5)
+    count7 = sum(1 for a in range(1, 7) for b in range(7)
+                 for c in range(7) for d in range(7) if a + b + c + d == 10)
     out.append(q("nsx-dig-m1-q04",
-        "What is the value in base 10 of the base-5 numeral 1234₅?",
-        b5, 125, 164, 154,
-        "Each digit is multiplied by a power of the base, counting from 0 on the right.",
-        "1 × 125 + 2 × 25 + 3 × 5 + 4 × 1 = 125 + 50 + 15 + 4 = 194.",
-        "Powers of 5: 125, 25, 5, 1. Multiply and add.",
-        "125 is just 5³. 164 uses 4 × 25 instead of 4 × 1 for the units digit, and 154 misplaces the middle digits."))
+        "How many four-digit numerals in base 7 have a digit sum of 10?",
+        count7, 154, 166, 196,
+        "Count bounded nonnegative solutions after removing the nonzero leading digit.",
+        "Let the first digit be 1+x; then x and the other three digits sum to 9. Unbounded solutions: C(12,3)=220. Subtract x≥6 (20 solutions) and each other digit ≥7 (10 each). These exclusions cannot overlap, so 220−20−30=170.",
+        "Use stars and bars, then subtract the cases that exceed a base-7 digit bound.",
+        "Counting all strings gives the wrong leading-zero allowance; ignoring upper bounds overcounts."))
 
-    o8 = "3752"
+    multiple3_base7 = sum(1 for a in range(1, 7) for b in range(7)
+                          for c in range(7) if (49*a + 7*b + c) % 3 == 0)
     out.append(q("nsx-dig-m1-q05",
-        "What is 2026 written in base 8?",
-        o8, "3275", "3751", "2752",
-        "Repeatedly divide by 8 and read the remainders from last to first.",
-        "2026 ÷ 8 = 253 r 2; 253 ÷ 8 = 31 r 5; 31 ÷ 8 = 3 r 7; 3 ÷ 8 = 0 r 3. Reading upward: 3752.",
-        "Read remainders bottom-up; the last quotient 3 is the leading digit.",
-        "3275 reads the remainders in the wrong order. 3751 loses a unit."))
+        "How many three-digit numerals in base 7 represent integers divisible by 3?",
+        multiple3_base7, 84, 91, 105,
+        "Because 7 is congruent to 1 modulo 3, divisibility depends on the digit sum.",
+        "A base-7 numeral is 49a+7b+c, which is congruent to a+b+c modulo 3. Counting a=1..6 and b,c=0..6 with residue 0 gives 98 numerals.",
+        "Group each digit by its residue modulo 3; the base powers are all 1 modulo 3.",
+        "Using the decimal value 49a+7b+c without reducing modulo 3 hides the simple residue structure."))
 
     three7 = 7 ** 3 - 7 ** 2
     out.append(q("nsx-dig-m1-q06",
@@ -111,13 +114,14 @@ def digits():
         "Memoise 2¹⁰ = 1024; the digit sum follows immediately.",
         "10 is the digit sum of 2¹⁰ read as exponents. 13 is the digit sum of 1024 misinterpreted as 2⁴."))
 
+    base_diff = next(b for b in range(5, 20) if 2*b*b - 2 == 126)
     out.append(q("nsx-dig-m1-q09",
-        "What is 2026 written in binary?",
-        "11111101010", "11111101011", "1111101010", "1111111010",
-        "Repeatedly divide by 2 and read remainders upward.",
-        "2026 = 1024 + 512 + 256 + 128 + 64 + 32 + 8 + 2, giving 11111101010₂. Check: 1024+512+256+128+64+32 = 2016, plus 8 and 2 makes 2026.",
-        "Subtract the largest powers of 2 in turn and put a 1 in each place used.",
-        "1111101010 is only ten bits (1018). 11111101011 overshoots by 1."))
+        "In base b, the difference (432)ᵦ − (234)ᵦ equals 126 in base 10. What is b?",
+        base_diff, 6, 7, 9,
+        "Expand both numerals by place value and cancel matching middle digits.",
+        "The difference is 2b²−2. Setting it equal to 126 gives b²=64; b=8 is valid because the base exceeds every digit shown.",
+        "Subtract the numerals columnwise before solving for the base.",
+        "A value below 5 cannot be a base for numerals containing the digit 4."))
 
     v9 = int("1111", 9)
     out.append(q("nsx-dig-m1-q10",
@@ -146,14 +150,14 @@ def digits():
         "10, 20, …, 100 is one per ten, ten in total.",
         "11 counts 100 twice. 9 forgets 100 itself."))
 
-    b3 = to_base(87, 3)
+    base_diff2 = next(b for b in range(7, 20) if b*b - 3*b + 3 == 31)
     out.append(q("nsx-dig-m1-q13",
-        "What is 87 written in base 3?",
-        b3, "10021", "10110", "1002",
-        "Divide by 3 repeatedly, reading remainders upward.",
-        "87 = 3 × 29, r 0; 29 = 3 × 9, r 2; 9 = 3 × 3, r 0; 3 = 3 × 1, r 0; 1 = 3 × 0, r 1. Reading up: 10020.",
-        "87 is 81 + 6 = 3⁴ + 2·3¹, so the numeral is 1 0 0 2 0.",
-        "10021 overshoots by 1. 10110 misplaces a remainder."))
+        "In base b, (216)ᵦ exceeds (143)ᵦ by 31 in base 10. What is b?",
+        base_diff2, 5, 6, 8,
+        "Expand both numerals by place value and solve the resulting quadratic.",
+        "The difference is b²−3b+3. Setting this equal to 31 gives b²−3b−28=0, so (b−7)(b+4)=0. The valid base is 7.",
+        "The base must also exceed the largest digit in either numeral.",
+        "The negative root is not a base; a base of 6 is invalid because the numeral contains digit 6."))
 
     out.append(q("nsx-dig-m1-q14",
         "A two-digit number is such that the sum of its digits is 9 and reversing the digits increases it by 27. What is the number?",
@@ -188,21 +192,25 @@ def digits():
         "Digit sum 12 already implies divisibility by 3 — the second condition adds nothing.",
         "60 forgets that the hundreds digit cannot be 0, and 48 is the count for digit sum 9."))
 
+    count8 = sum(1 for a in range(1, 8) for b in range(8)
+                 for c in range(8) if a + b + c == 9)
     out.append(q("nsx-dig-m1-q18",
-        "In base 6, what is the value of the numeral 555₆?",
-        215, 180, 216, 330,
-        "Place values in base 6 are 36, 6 and 1.",
-        "5 × 36 + 5 × 6 + 5 = 180 + 30 + 5 = 215.",
-        "555₆ = 6³ − 1 = 215, the base-6 analogue of 999 = 1000 − 1.",
-        "216 is 6³, one more than the answer. 330 wrongly uses 36, 6, 0."))
+        "How many three-digit numerals in base 8 have a digit sum of 9?",
+        count8, 36, 38, 42,
+        "Count bounded nonnegative solutions after removing the nonzero leading digit.",
+        "Let the first digit be 1+x; then x and the other two digits sum to 8. Unbounded solutions: C(10,2)=45. Subtract x≥7 (3 solutions) and either other digit ≥8 (1 each). The total is 45−3−1−1=40.",
+        "Use stars and bars, then remove the values that exceed a base-8 digit.",
+        "Allowing a leading zero or forgetting that digits stop at 7 changes the count."))
 
+    increasing_div3 = sum(1 for ds in combinations(range(1, 10), 4)
+                          if sum(ds) % 3 == 0)
     out.append(q("nsx-dig-m1-q19",
-        "How many three-digit numbers are there in which the hundreds digit is greater than both other digits?",
-        285, 300, 240, 165,
-        "Fix the hundreds digit h and count pairs (t, u) with both below h.",
-        "For h = 2..9, the tens and units digits each have h choices from 0..h−1, giving h² pairs. Total 1² + 2² + … + 9² − 1² = 285.",
-        "Sum of squares 1..9 is 285; h starts at 2 because h = 1 admits no smaller digit.",
-        "300 assumes 10 choices per position. 165 undercounts by ignoring that the tens and units may repeat."))
+        "How many four-digit integers have strictly increasing digits and are divisible by 3?",
+        increasing_div3, 36, 40, 48,
+        "Choose the four increasing digits and use the digit-sum divisibility test.",
+        "The digits must come from 1 through 9: if 0 were selected it would have to be first, making a four-digit integer impossible. Divisibility by 3 is determined by the sum. Counting the four-element subsets with sum divisible by 3 gives 42.",
+        "The digits are already in one forced order, so count sets rather than permutations.",
+        "Including 0 creates a leading-zero string, not a four-digit integer."))
 
     out.append(q("nsx-dig-m1-q20",
         "How many zeros appear at the end of 1000! written in base 12?",

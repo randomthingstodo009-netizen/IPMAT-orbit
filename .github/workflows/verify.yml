@@ -97,6 +97,12 @@ jobs:
       - name: Every bank question meets its own subject's paper standard
         run: python3 tools/bank_standard.py --assert-max 195
 
+      # Walk every practice-shelf question (not just the exercise cards), compare
+      # each stream with its own Indore/CAT PYQ baseline, and re-solve the
+      # number-system, verbal and circular-arrangement replacements.
+      - name: Practice-shelf PYQ coverage and replacement audit
+        run: python3 tools/practice_shelf_audit.py
+
       # The mocks are the one place a candidate rehearses the real paper, so
       # their shape is checked against the published one rather than against
       # our own opinion: three passages of six, twelve word items, a
