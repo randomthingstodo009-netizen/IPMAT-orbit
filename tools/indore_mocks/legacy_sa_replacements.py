@@ -58,10 +58,16 @@ REPLACEMENTS = {
     "ind1-sa-09": {
         "topic": "Algebra — Quadratics & Polynomials",
         "prompt": ("The roots α and β of x² − 7x + 1 = 0 are not to be solved "
-                   "individually. What is α³ + β³?"),
-        "answerText": "322",
-        "explanation": ("By Vieta, α + β = 7 and αβ = 1. The identity "
-                        "α³ + β³ = (α + β)³ − 3αβ(α + β) gives 343 − 21 = 322."),
+                   "individually. What is α⁶ + β⁶?"),
+        "answerText": "103682",
+        "explanation": ("Each root r satisfies r² = 7r − 1, so the power sums "
+                        "Sₙ = αⁿ + βⁿ obey Sₙ = 7Sₙ₋₁ − Sₙ₋₂. Starting with "
+                        "S₀ = 2 and S₁ = 7 gives S₂ = 47, S₃ = 322, S₄ = 2207, "
+                        "S₅ = 15127 and S₆ = 103682."),
+        "shortcut": ("Multiply the quadratic equation by successive powers of "
+                     "each root to get one recurrence for both power sums."),
+        "trap": ("Using (α + β)⁶ alone ignores the mixed terms and does not "
+                 "equal α⁶ + β⁶."),
     },
     "ind2-sa-01": {
         "topic": "Arithmetic — Percentages",
