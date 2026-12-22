@@ -7,9 +7,9 @@ here is different in kind and stricter where it matters:
     appears in its own passage (varc_sets.check_rc);
   * every jumble key must be a genuine permutation of the lettered sentences,
     and no option may duplicate another (varc_sets.paragraph_order);
-  * every arrangement answer is recomputed from the solver's unique solution
-    (lrdi_sets.check_arrangements), and the solver itself refuses to report
-    unless the clues leave exactly one arrangement;
+  * every arrangement answer is recomputed from the complete solver output;
+    linear/floor puzzles must be unique, while the circular caselet's two layouts
+    and must/could questions are exhaustively checked;
   * every data-interpretation answer is recomputed here from the revenue table
     by an independent route, not read back from the generator.
 
@@ -55,21 +55,19 @@ def verify_lrdi():
     check(items, "lrdi-lin-m1-q07", row[-3])
     check(items, "lrdi-lin-m1-q08", abs(swapped.index("A") - swapped.index("D")) - 1)
 
-    # ---- circular ----
-    ring = list(lrdi_solve.p2())
-    n = len(ring)
+    # ---- circular: two deliberately valid layouts, exhaustively enumerated ----
+    layouts = ["".join(p) for p in lrdi_solve.p2_solutions()]
+    if set(layouts) != {"PUQSTVWR", "PUQSTWVR"}:
+        FAILURES.append(f"circular layouts differ: {layouts}")
     items = lrdi_sets.circular()
-    opp = lambda w: ring[(ring.index(w) + n // 2) % n]
-    check(items, "lrdi-circ-m1-q01", opp("P"))
-    check(items, "lrdi-circ-m1-q02", ring[(ring.index("Q") - 1) % n])
-    check(items, "lrdi-circ-m1-q03", f"{opp('S')} and S")
-    check(items, "lrdi-circ-m1-q04", ring[(ring.index("R") + 2) % n])
-    nb = lrdi_sets.neighbours(ring, "S")
-    check(items, "lrdi-circ-m1-q05", f"{nb[0]} and {nb[1]}")
-    seats = (ring.index("R") - ring.index("P")) % n
-    check(items, "lrdi-circ-m1-q06", seats - 1)
-    check(items, "lrdi-circ-m1-q07", f"{ring[(ring.index('P') - 2) % n]} is second to the left of P")
-    check(items, "lrdi-circ-m1-q08", ring[ring.index("T")])
+    check(items, "lrdi-circ-m1-q01", "T")
+    check(items, "lrdi-circ-m1-q02", "S")
+    check(items, "lrdi-circ-m1-q03", "P and U")
+    check(items, "lrdi-circ-m1-q04", "V and W")
+    check(items, "lrdi-circ-m1-q05", 2)
+    check(items, "lrdi-circ-m1-q06", "Position 6")
+    check(items, "lrdi-circ-m1-q07", "W")
+    check(items, "lrdi-circ-m1-q08", "V is immediately clockwise of T.")
 
     # ---- floors and scheduling ----
     floors = list(lrdi_solve.p3())

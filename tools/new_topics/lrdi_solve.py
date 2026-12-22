@@ -2,8 +2,9 @@
 
 Every puzzle in the LRDI sets is expressed here as a set of constraints, not as
 prose. The solver enumerates the whole space and the set is only allowed to ship
-if the clues pin the arrangement down to exactly one solution. Each question's
-answer is then read off that solution rather than typed by hand.
+if the clues pin the arrangement down to one solution, except for P2, whose two
+valid layouts are deliberate and are tested as a pair. Each question's answer
+is then read off the solution set rather than typed by hand.
 
     python3 tools/new_topics/lrdi_solve.py
 """
@@ -48,19 +49,32 @@ def p1():
 # P2 - six people around a circle facing the centre
 # --------------------------------------------------------------------------- #
 
-P2_PEOPLE = "P Q R S T U".split()
+P2_PEOPLE = "P Q R S T U V W".split()
+
+
+def p2_solutions():
+    """Eight-person circular caselet; return every layout, fixing P at seat 1."""
+    perms = [p for p in itertools.permutations(P2_PEOPLE) if p[0] == "P"]
+    def adjacent(p, a, b):
+        return (p.index(a) - p.index(b)) % 8 in (1, 7)
+    cons = [
+        lambda p: p.index("T") == 4,                       # T opposite P
+        lambda p: p.index("R") == 7,                       # R immediately ccw of P
+        lambda p: p.index("S") == (p.index("U") + 2) % 8, # S two cw of U
+        lambda p: not adjacent(p, "Q", "R"),
+        lambda p: (p.index("V") - p.index("W")) % 8 != 4, # V/W not opposite
+        lambda p: not adjacent(p, "U", "T"),
+    ]
+    found = [p for p in perms if all(c(p) for c in cons)]
+    expected = {tuple("PUQSTVWR"), tuple("PUQSTWVR")}
+    if set(found) != expected:
+        raise SystemExit(f"p2: layouts {found!r}, expected {sorted(expected)!r}")
+    return found
 
 
 def p2():
-    """Circular seating. 'Right of' runs clockwise."""
-    perms = [p for p in itertools.permutations(P2_PEOPLE) if p[0] == "P"]
-    cons = [
-        lambda p: (p.index("Q") - p.index("P")) % 6 == 3,   # Q opposite P
-        lambda p: (p.index("R") - p.index("P")) % 6 == 4,   # R second to the left of P
-        lambda p: (p.index("S") - p.index("P")) % 6 == 1,   # S immediately right of P
-        lambda p: (p.index("U") - p.index("Q")) % 6 == 5,   # U immediately left of Q
-    ]
-    return unique(perms, cons, "p2")
+    """First valid circular layout, retained for callers needing one ordering."""
+    return p2_solutions()[0]
 
 
 # --------------------------------------------------------------------------- #

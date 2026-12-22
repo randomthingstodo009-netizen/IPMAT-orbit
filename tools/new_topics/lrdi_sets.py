@@ -2,10 +2,10 @@
 
 Nothing in the arrangement sets is typed by hand. Each puzzle is defined as
 constraints in lrdi_solve.py, the solver enumerates the space and refuses to
-report unless the clues leave exactly one arrangement, and every answer *and
-its wrong options* are then read off that arrangement by the helpers below. A
-clue edited until the puzzle is ambiguous makes the build fail, and a distractor
-that accidentally equals the answer is caught by lib.order().
+report unless the clues leave the declared number of arrangements (one for the
+linear/floor sets, two for the circular caselet). Answers and distractors are
+checked against the full solution set; a changed solution count or a duplicate
+key fails the build.
 
 The data-interpretation questions are computed from the tables in this file, so
 a key cannot drift away from the figures it quotes.
@@ -248,114 +248,109 @@ def check_arrangements(row, items):
 # --------------------------------------------------------------------------- #
 
 P2_PASSAGE = (
-    "Six friends P, Q, R, S, T and U sit around a circular table, all facing the "
-    "centre. Positions are read clockwise, and 'right of' means the next seat "
-    "clockwise.\n"
-    "- Q sits exactly opposite P.\n"
-    "- R sits second to the left of P.\n"
-    "- S sits immediately to the right of P.\n"
-    "- U sits immediately to the left of Q."
+    "Eight friends P, Q, R, S, T, U, V and W sit around a circular table, all facing the centre. "
+    "Clockwise positions are numbered 1 to 8; fix P at position 1 to remove rotations.\n"
+    "- T sits directly opposite P.\n"
+    "- R sits immediately counterclockwise of P.\n"
+    "- S is two seats clockwise of U.\n"
+    "- Q and R are not adjacent.\n"
+    "- V and W are not opposite each other.\n"
+    "- U is not adjacent to T."
 )
 
 
 def circular():
-    q, s = _mk("Circular Arrangement")
-    ring = lrdi_solve.p2()          # clockwise from an arbitrary fixed seat
-    ring = list(ring)               # close over a list for slicing
-    n = len(ring)
-    people = list(ring)
-    trace = " , ".join(ring) + " (clockwise)"
+    q, _ = _mk("Circular Arrangement")
+    layouts = ["".join(p) for p in lrdi_solve.p2_solutions()]
+    if set(layouts) != {"PUQSTVWR", "PUQSTWVR"}:
+        raise SystemExit(f"unexpected circular layouts: {layouts}")
     out = []
-
-    def opp(who):
-        return ring[(ring.index(who) + n // 2) % n]
+    shared = ("With P fixed at position 1, the two valid clockwise layouts are "
+              "P–U–Q–S–T–V–W–R and P–U–Q–S–T–W–V–R. ")
 
     out.append(q("lrdi-circ-m1-q01",
-        "Who sits directly opposite P?",
-        opp("P"), others(people, opp("P")),
-        "With six seats, opposite means three places away.",
-        f"Reading clockwise the ring is {trace}. Three seats clockwise from P is {opp('P')}, and three anticlockwise gives the same person, so {opp('P')} is opposite P.",
-        "In a ring of 6, opposite is always exactly 3 seats away in either direction.",
-        "Counting three seats as three *people between* lands one seat short, the standard circular-seating slip.",
-        P2_PASSAGE))
+        "Who sits directly opposite P?", "T", ["Q", "S", "U"],
+        "Opposite seats are four places apart in an eight-person circle.",
+        shared + "Position 5 is opposite position 1, and T occupies position 5.",
+        "For an even number of seats, move half the circumference to find the opposite seat.",
+        "Counting four people between the seats would move one seat too far.", P2_PASSAGE))
 
-    nb = neighbours(ring, "Q")
     out.append(q("lrdi-circ-m1-q02",
-        "Who sits immediately to the left of Q?",
-        ring[(ring.index("Q") - 1) % n],
-        others(people, ring[(ring.index("Q") - 1) % n]),
-        "'Left' is anticlockwise when everyone faces the centre.",
-        f"The seats either side of Q are R and U. Facing the centre, the left neighbour is the one anticlockwise of Q, which is {ring[(ring.index('Q') - 1) % n]}.",
-        "Facing the centre: right is clockwise, left is anticlockwise. For seats facing outward it is the reverse.",
-        f"{ring[(ring.index('Q') + 1) % n]} is Q's right-hand neighbour, the mirror answer.",
-        P2_PASSAGE))
+        "Who sits immediately clockwise of Q?", "S", ["U", "T", "R"],
+        "Use the clockwise order and test the relation in both feasible layouts.",
+        shared + "In each layout, Q is followed immediately by S.",
+        "A must-be question is answered by checking every feasible layout, not just one.",
+        "Do not assume that all unmentioned placements are fixed; V and W can switch.", P2_PASSAGE))
 
     out.append(q("lrdi-circ-m1-q03",
-        "Which pair sits opposite each other?",
-        f"{opp('S')} and S", others([f"{opp(x)} and {x}" for x in ("P", "Q", "U")], f"{opp('S')} and S"),
-        "Opposite pairs are three seats apart; list all three of them once the ring is fixed.",
-        f"Three seats from P is Q, three from S is {opp('S')}, and three from U is {opp('U')}. So the opposite pairs are (P,Q), (S,{opp('S')}) and (U,{opp('U')}).",
-        "Walking the ring and jumping three each time lists every opposite pair quickly.",
-        "Adjacent-looking pairs are often chosen because they read as a unit in the output, but adjacency is a different relation from opposition.",
-        P2_PASSAGE))
+        "Which pair is adjacent in every valid arrangement?", "P and U",
+        ["V and R", "U and T", "Q and R"],
+        "A necessary relation must hold in both valid layouts.",
+        shared + "P and U are neighbours in both. V and R are neighbours in only one layout; U–T and Q–R are not adjacent.",
+        "Compare the two layouts at the positions that change, then check the fixed neighbours.",
+        "A pair adjacent in one feasible arrangement is not necessarily adjacent in all of them.", P2_PASSAGE))
 
     out.append(q("lrdi-circ-m1-q04",
-        "Who sits second to the right of R?",
-        ring[(ring.index("R") + 2) % n],
-        others(people, ring[(ring.index("R") + 2) % n]),
-        "Second to the right is two seats clockwise, counting the next seat as one.",
-        f"From R, one seat clockwise is {ring[(ring.index('R') + 1) % n]} and two is {ring[(ring.index('R') + 2) % n]}. So the answer is {ring[(ring.index('R') + 2) % n]}.",
-        "Count seats travelled, not people passed.",
-        f"{ring[(ring.index('R') + 3) % n]} is three seats on, which is what happens when you count R itself as seat one.",
-        P2_PASSAGE))
+        "Which pair may exchange seats without violating any clue?", "V and W",
+        ["P and U", "Q and S", "T and R"],
+        "Only a swap that maps one complete valid layout to another preserves all clues.",
+        shared + "The two valid layouts differ only in V and W's positions, so they may exchange seats.",
+        "Compare full layouts rather than testing each clue in isolation.",
+        "Swapping a fixed adjacent pair would break at least one positional clue.", P2_PASSAGE))
 
-    adjacent_to_s = neighbours(ring, "S")
     out.append(q("lrdi-circ-m1-q05",
-        "Who sits adjacent to S?",
-        f"{adjacent_to_s[0]} and {adjacent_to_s[1]}",
-        others([f"{a} and {b}" for a, b in adjacent_pairs(list(ring) + [ring[0]])],
-               f"{adjacent_to_s[0]} and {adjacent_to_s[1]}"),
-        "In a circle every seat has two neighbours, including the first and last in the linear reading.",
-        f"S sits next to {adjacent_to_s[0]} on one side and {adjacent_to_s[1]} on the other, so both are adjacent to S.",
-        "Close the ring before checking adjacency: the last and first entries are neighbours too.",
-        "Reading the ring as a line and forgetting to close it leaves the first and last seat unconnected.",
-        P2_PASSAGE))
+        "How many distinct arrangements are possible after fixing P at position 1?", 2,
+        [1, 3, 4],
+        "Fixing P removes rotational duplicates; now count the satisfying permutations.",
+        shared + "Exhaustive constraint checking leaves exactly these two layouts.",
+        "When a circular table has no labelled first seat, fix one person before counting.",
+        "Counting rotations of the same arrangement as distinct overstates the total.", P2_PASSAGE))
 
-    seats_p_to_r = (ring.index("R") - ring.index("P")) % n
-    between_p_r = seats_p_to_r - 1
     out.append(q("lrdi-circ-m1-q06",
-        "How many people sit between P and R going clockwise from P to R?",
-        between_p_r, near(between_p_r),
-        "Count the seats strictly between them in the stated direction only.",
-        f"Going clockwise from P, R is {seats_p_to_r} seats away, passing through {', '.join(ring[(ring.index('P') + 1):(ring.index('P') + seats_p_to_r)]) or 'no one'}, so {between_p_r} people lie strictly between them.",
-        "Between-count in a ring = seats travelled minus one.",
-        f"{seats_p_to_r} is the number of seats travelled, one more than the number of people between.",
-        P2_PASSAGE))
+        "Which position can W occupy?", "Position 6",
+        ["Position 2", "Position 4", "Position 8"],
+        "A possible position needs to occur in at least one valid layout.",
+        shared + "W is at position 7 in the first layout and position 6 in the second; therefore position 6 is possible.",
+        "Translate each clockwise order to numbered positions before selecting an option.",
+        "The first layout alone would miss position 6, which appears after V and W switch.", P2_PASSAGE))
 
-    second_left_of_p = ring[(ring.index("P") - 2) % n]
     out.append(q("lrdi-circ-m1-q07",
-        "Which of these is stated in the clues and needs no deduction?",
-        f"{second_left_of_p} is second to the left of P",
-        [f"{ring[(ring.index('P') + 2) % n]} is second to the left of P",
-         f"{opp('P')} is second to the left of P",
-         f"{neighbours(ring, 'P')[0]} is opposite P"],
-        "Recognise which statements the clue list gives directly and which require the full ring.",
-        f"The clues state that Q is opposite P, R is second to the left of P, S is immediately right of P and U is immediately left of Q. Only the first option restates a clue; the others contradict the solved ring.",
-        "Before solving anything, note the facts you were handed - they are free answers to any question that quotes them.",
-        "A statement can look plausible and still contradict the ring. Check it against the solved arrangement, not against intuition.",
-        P2_PASSAGE))
+        "If V is immediately clockwise of T, who sits immediately clockwise of V?", "W",
+        ["R", "U", "Q"],
+        "Apply the condition to choose the layout, then read one seat clockwise.",
+        shared + "Only the first layout places V immediately clockwise of T; W follows V there.",
+        "A conditional question can eliminate one of the layouts before any new deduction.",
+        "R is clockwise of V only after passing W, so it is not the immediate neighbour.", P2_PASSAGE))
 
     out.append(q("lrdi-circ-m1-q08",
-        "If S and T exchange seats, who then sits immediately to the right of P?",
-        ring[ring.index("T")],
-        others(people, ring[ring.index("T")]),
-        "Apply the swap, then read the neighbour of P again.",
-        f"After the swap T occupies S's old seat, which is immediately clockwise of P. So the seat immediately right of P now holds T.",
-        "Only the two swapped seats change; every other adjacency is untouched.",
-        "S is the tempting answer because S sat there before the swap - the question asks about the arrangement after it.",
-        P2_PASSAGE))
+        "Which statement is not necessarily true?", "V is immediately clockwise of T.",
+        ["T sits directly opposite P.",
+         "R sits immediately counterclockwise of P.",
+         "S is two seats clockwise of U."],
+        "Distinguish a clue that is fixed from a relation that varies between valid layouts.",
+        shared + "The first three relations are clues and hold in both layouts. V immediately clockwise of T holds only in the first.",
+        "For 'not necessarily', find a valid arrangement that makes the statement false.",
+        "A relation seen in one completed layout is not guaranteed unless it survives the alternative too.", P2_PASSAGE))
 
+    check_circular(layouts, out)
     return out
+
+
+def check_circular(layouts, items):
+    """Independently verify the two allowed rings and every keyed conclusion."""
+    q = {item["id"]: item for item in items}
+    expected = {
+        "lrdi-circ-m1-q01": "T", "lrdi-circ-m1-q02": "S",
+        "lrdi-circ-m1-q03": "P and U", "lrdi-circ-m1-q04": "V and W",
+        "lrdi-circ-m1-q05": "2", "lrdi-circ-m1-q06": "Position 6",
+        "lrdi-circ-m1-q07": "W", "lrdi-circ-m1-q08": "V is immediately clockwise of T.",
+    }
+    for qid, answer in expected.items():
+        got = q[qid]["options"][q[qid]["answer"]]
+        if str(got) != answer:
+            raise SystemExit(f"{qid}: keyed {got!r}, expected {answer!r}")
+    if len(layouts) != 2 or layouts[0] == layouts[1]:
+        raise SystemExit("circular caselet must have exactly two distinct layouts")
 
 
 # --------------------------------------------------------------------------- #

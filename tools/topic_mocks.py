@@ -26,9 +26,10 @@ Honesty rules this module enforces
    overrode `questionCount` after the fact. `verify()` re-derives every number
    from the question list and fails on a disagreement.
 3. Coverage is reported, not implied. We own Indore 2019-2026 and Rohtak
-   2019/2020. We do NOT own JIPMAT, IIM Bangalore or IIM Kozhikode previous-year
-   papers -- those exist on the site as pattern mocks. The shelf says so, so a
-   student is never told a question is a real JIPMAT question when it is not.
+   2019/2020 and JIPMAT 2021–2026. CAT includes only the checked-in source
+   records; partial extracts and unavailable slots/years are disclosed in the
+   app. We do NOT own checked and catalogued IIM Bangalore DBE or IIM Kozhikode
+   BMS PYQ banks, so their pattern mocks are never mislabeled as actual PYQs.
 
 Run:  python3 tools/topic_mocks.py           # write
       python3 tools/topic_mocks.py --check   # verify only
@@ -41,7 +42,7 @@ import json
 import re
 import subprocess
 import sys
-from collections import OrderedDict, defaultdict
+from collections import Counter, OrderedDict, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -486,6 +487,11 @@ NUMBER_TOPICS = OrderedDict([
                  "questions built on them.",
         "keys": ["number system", "number theory", "divisibility rules",
                  "divisibility"],
+        # JIPMAT 2022 calls a two-digit number / reversed-digit relation "Unit
+        # Digit"; it is a number-formation PYQ, not the unit-digit remainder
+        # pattern used elsewhere. Keep its original source label, but file it in
+        # the learner-facing Number System set so it is not orphaned.
+        "ids": ["jip22-qa-31"],
     }),
     ("Sets & Venn Diagrams", {
         "blurb": "Two or three overlapping groups, and the region each question "
@@ -819,11 +825,12 @@ def ordered_topics(section):
 # put a paragraph-completion question into Time & Work because the passage
 # contained the word "work", and filed a pure algebra question under Time &
 # Work because its quadratic factorised as (x+5)(x+4). Every entry below was
-# read and assigned by hand. `verify()` checks each id exists, is a
-# previous-year Indore question, and that its primary topic is one of the two.
+# read and assigned by hand across the represented Indore, JIPMAT and CAT
+# source banks. `verify()` checks each id exists in its held paper, that the
+# primary topic is declared, and that every listed topic has the same question.
 #
-# The pairing is symmetric: listing a question under A means it also appears
-# under B, so the two sets always agree.
+# The mapping is symmetric: listing a question under its topics means it
+# appears in every one of those shelves, with source and unscored state intact.
 CROSS_TOPIC = {
     # A alloy/mixture that can only be solved by alligation or ratio-chaining.
     "ind19-mc-53": ("Ratio, Proportion & Variation", "Mixtures & Alligation"),
@@ -852,6 +859,27 @@ CROSS_TOPIC = {
     # The sum of an infinite GP and its first two terms: solving for the common
     # ratio means a quadratic in r.
     "ind24-mc-21": ("Sequences & Series", "Quadratic Equations"),
+
+    # JIPMAT: manually reviewed questions that require both listed chapters.
+    "jip23-qa-16": ("Ratio, Proportion & Variation", "Profit, Loss & Discount"),
+    "jip21-qa-23": ("Mixtures & Alligation", "Percentages"),
+    "jip22-qa-13": ("Mixtures & Alligation", "Percentages"),
+    "jip25-qa-24": ("Mixtures & Alligation", "Ratio, Proportion & Variation"),
+    "jip24-qa-23": ("Probability", "Percentages"),
+    "jip25-qa-02": ("Probability", "Percentages"),
+    "jip24-qa-22": ("Time, Work & Pipes", "Percentages"),
+
+    # CAT: the checked-in records stay on CAT's own shelf, but appear in both
+    # relevant topic sets when the item genuinely combines two skills.
+    "cat-pyq-2023-qa-10": ("Averages", "Percentages", "Ratio, Proportion & Variation"),
+    "cat-pyq-2023-qa-11": ("Mixtures & Alligation", "Ratio, Proportion & Variation"),
+    "cat-pyq-2023-qa-12": ("Profit, Loss & Discount", "Percentages"),
+    "cat-pyq-2023-qa-14": ("Time, Work & Pipes", "Sequences & Series"),
+    "cat-pyq-2023-qa-15": ("Speed, Time & Distance", "Ratio, Proportion & Variation"),
+    "cat-pyq-2024-qa-04": ("Time, Work & Pipes", "Ratio, Proportion & Variation"),
+    "cat-pyq-2024-qa-12": ("Profit, Loss & Discount", "Percentages"),
+    "cat-pyq-2024-qa-18": ("Percentages", "Ratio, Proportion & Variation"),
+    "cat-pyq-2025-slot-1-qa-50": ("Mixtures & Alligation", "Percentages"),
 }
 
 
@@ -875,8 +903,9 @@ UNCLASSIFIED_LABELS = {"arithmetic"}
 # list is a pattern mock, and saying otherwise would be a lie about provenance.
 COVERAGE = [
     ("IPMAT Indore", "2019–2026", 8),
-    ("IPMAT Rohtak", "2019, 2020", 2),
-    ("JIPMAT", "2022", 1),
+    ("IPMAT Rohtak", "2019 partial, 2020", 2),
+    ("JIPMAT (IIM Jammu & Bodh Gaya)", "2021–2026", 6),
+    ("CAT", "partial 2018/2019; checked-in source papers/extracts 2020, 2021 Slot 1, 2023 Slot 1, 2024 Slot 1, partial Slots 1–3 2025", 9),
 ]
 # Named in a set's note only to say we hold NONE of it. JIPMAT used to be here
 # and now has a paper on the shelf, so leaving it here made every "other"
@@ -1093,7 +1122,8 @@ def build_sets(data, institute=None, section="arithmetic"):
 
 
 INSTITUTE_LABEL = {"indore": "IIM Indore", "rohtak": "IIM Rohtak",
-                   "jipmat": "JIPMAT", "cat": "CAT", "other": "Other IIMs"}
+                   "jipmat": "JIPMAT · IIM Jammu & Bodh Gaya", "cat": "CAT",
+                   "other": "Other IIMs"}
 
 # The stream a section belongs to, so a verbal set is filed as VARC in the
 # runner and its palette and analysis screens say VARC rather than QA.
@@ -1252,6 +1282,19 @@ CAT_QA_TOPIC_OVERRIDES = {
     "cat-2018-slot-2-qa-30": ("algebra", "Sequences & Series"),
     "cat-2019-slot-1-qa-12": ("algebra", "Sequences & Series"),
     "cat-2019-slot-2-qa-29": ("algebra", "Sequences & Series"),
+    # The supplied 2025 extract has this unscored linear-system item; keep it
+    # visible on the same topic shelf as other simultaneous linear equations.
+    "cat-pyq-2025-slot-1-qa-62": ("algebra", "Linear Equations"),
+    # Additional answer-keyless 2025 records retained as unscored questions.
+    "cat-pyq-2025-slot-1-qa-68": ("algebra", "Sequences & Series"),
+    "cat-pyq-2025-slot-2-qa-49": ("algebra", "Inequalities & Modulus"),
+    "cat-pyq-2025-slot-2-qa-53": ("algebra", "Sequences & Series"),
+    "cat-pyq-2025-slot-2-qa-58": ("algebra", "General Algebra"),
+    "cat-pyq-2025-slot-2-qa-60": ("algebra", "Indices & Surds"),
+    "cat-pyq-2025-slot-2-qa-68": ("algebra", "General Algebra"),
+    "cat-pyq-2025-slot-3-qa-61": ("arithmetic", "Ratio, Proportion & Variation"),
+    "cat-pyq-2025-slot-3-qa-66": ("numbers", "Number System"),
+    "cat-pyq-2025-slot-3-qa-68": ("algebra", "Quadratic Equations"),
 }
 
 
@@ -1322,8 +1365,31 @@ def cat_varc_topic(prompt, passage="", qid=""):
     return "Critical Reasoning"
 
 
+def cat_question_available(item):
+    """Whether checked-in CAT source text is reconstructable as a question.
+
+    Void records with a usable prompt remain on Topic Wise as unscored practice.
+    Exclude only records whose supplied text explicitly says it could not be
+    reconstructed, whose MCQ choices or required passage are missing, or whose
+    MCQ source contains no options.
+    """
+    if not item:
+        return False
+    prompt = str(item.get("prompt") or "").strip()
+    if not prompt or re.search(r"could not be reliably (?:reconstructed|recovered)", prompt, re.I):
+        return False
+    if (item.get("section") == "VARC" and len(prompt) < 180
+            and not str(item.get("passage") or "").strip()
+            and re.search(r"passage|author|mention of", prompt, re.I)
+            and not re.search(r"Sentence:.*Paragraph:", prompt, re.I | re.S)):
+        return False  # The question is present, but its required passage is not.
+    if item.get("qtype") == "mcq" and not (item.get("options") or []):
+        return False
+    return True
+
+
 def cat_source_index(papers, bank):
-    """Scoreable question id -> (paper, order) for imported CAT papers."""
+    """Reconstructable question id -> (paper, order), including void records."""
     out = {}
     for paper in papers:
         year = year_of(paper) or 0
@@ -1334,7 +1400,7 @@ def cat_source_index(papers, bank):
             for qid in sec.get("questionIds") or []:
                 order += 1
                 item = bank.get(qid) or {}
-                if item and not item.get("void"):
+                if cat_question_available(item):
                     out[qid] = (paper, order)
     return out
 
@@ -1366,11 +1432,11 @@ def repeated_passage_groups(paper, short, bank, exclude_pattern=None):
 
 
 def build_cat_topic_items(papers, bank):
-    """Build topic shelves from every CAT question record currently in Orbit.
+    """Build CAT topic shelves from all reconstructable checked-in records.
 
-    Complete passage/caselet groups stay together. Only scored, answerable CAT
-    questions enter the topic shelves; void and unscored source records are
-    deliberately excluded rather than offered as practice.
+    Complete passage/caselet groups stay together. Usable void/unscored records
+    remain reachable but are clearly marked and excluded from grading; only
+    records with missing choices or unreliable reconstruction are withheld.
     """
     source = cat_source_index(papers, bank)
     grouped = defaultdict(list)
@@ -1378,15 +1444,23 @@ def build_cat_topic_items(papers, bank):
     rc_sets = []
     di_sets = []
 
-    # Quant: classify only scoreable records. Void/unscored records are not
-    # practice questions and are intentionally absent from the shelf.
+    # Quant: include every reconstructable record. Void source questions are
+    # retained as unscored items, rather than silently disappearing.
     for qid, (paper, order) in source.items():
         q = bank.get(qid) or {}
         year = year_of(paper) or 0
-        if q.get("section") != "QA" or q.get("void"):
+        if q.get("section") != "QA":
             continue
         sec, topic = cat_qa_topic(qid, q.get("prompt"))
         grouped[(sec, topic)].append((year, order, qid))
+        for extra_topic in CROSS_TOPIC.get(qid, ()):
+            if extra_topic == topic:
+                continue
+            target_section = next((name for name, section_spec in SECTIONS.items()
+                                   if extra_topic in section_spec["topics"]), None)
+            if target_section is None:
+                raise ValueError(f"{qid}: cross-topic target {extra_topic!r} has no shelf")
+            grouped[(target_section, extra_topic)].append((year, order, qid))
         included.add(qid)
 
     # RC: retain every checked complete group from 2020–24. Add the repeated
@@ -1410,28 +1484,31 @@ def build_cat_topic_items(papers, bank):
             direction = passage.casefold()
             if re.search(r"passage below is accompanied by .*questions", direction):
                 by_passage.setdefault(passage, []).append(qid)
-            elif not passage and (qid == "cat-pyq-2025-slot-1-varc-20"
-                                  or re.search(r"passage|author", str(q.get("prompt") or ""), re.I)):
+            elif (not passage
+                  and not re.search(r"Sentence:.*Paragraph:", str(q.get("prompt") or ""), re.I | re.S)
+                  and (qid == "cat-pyq-2025-slot-1-varc-20"
+                       or re.search(r"passage|author", str(q.get("prompt") or ""), re.I))):
                 rc_groups.append((year, 0, 0, [qid]))
         rc_groups.extend((year, 0, 0, ids) for ids in by_passage.values())
     rc_groups.sort(key=lambda row: (row[0], source.get(row[3][0], (None, 0))[1]))
-    for part, (year, first, last, ids) in enumerate(rc_groups, start=1):
-        ids = [qid for qid in ids if qid in source and qid in bank
-               and not (bank.get(qid) or {}).get("void")]
-        if not ids:
-            continue
+    available_rc_groups = []
+    for year, first, last, ids in rc_groups:
+        ids = [qid for qid in ids if qid in source and qid in bank]
+        if ids:
+            available_rc_groups.append((year, first, last, ids))
+    for part, (year, first, last, ids) in enumerate(available_rc_groups, start=1):
         passages = {(bank[qid].get("passage") or "").strip() for qid in ids}
         passage_text = next(iter(passages), "")
         if len(ids) > SET_SIZE or len(passages) != 1 or not passage_text:
             raise ValueError(f"CAT {year} VARC RC group {first}-{last}: incomplete shared passage")
         rc_sets.append(cat_set_spec("Reading Comprehension", "varc", ids, source, bank,
-                                    part=part, parts=len(rc_groups)))
+                                    part=part, parts=len(available_rc_groups)))
         included.update(ids)
 
     rc_ids_all = {qid for spec in rc_sets for qid in spec["ids"]}
     for qid, (paper, order) in source.items():
         q = bank.get(qid) or {}
-        if q.get("section") != "VARC" or qid in rc_ids_all or q.get("void"):
+        if q.get("section") != "VARC" or qid in rc_ids_all:
             continue
         sec, topic = "varc", cat_varc_topic(q.get("prompt"), q.get("passage"), qid)
         grouped[(sec, topic)].append((year_of(paper) or 0, order, qid))
@@ -1457,8 +1534,7 @@ def build_cat_topic_items(papers, bank):
 
     caselets_by_topic = defaultdict(list)
     for year, first, last, raw_ids in dilr_groups:
-        ids = [qid for qid in raw_ids if qid in source and qid in bank
-               and not (bank.get(qid) or {}).get("void")]
+        ids = [qid for qid in raw_ids if qid in source and qid in bank]
         if not ids:
             continue
         passages = {(bank[qid].get("passage") or "").strip() for qid in ids}
@@ -1496,11 +1572,17 @@ def build_cat_topic_items(papers, bank):
         raise ValueError(f"CAT topic shelves leave {len(unfiled)} available records unfiled: "
                          + ", ".join(sorted(unfiled)[:8]))
     duplicates = len(included) != sum(len(spec["ids"]) for spec in rc_sets + di_sets + lr_groups)
-    # The QA/VA groups are accounted separately, so check exact once-only below.
     ids_by_item = [qid for item in items for sec in item["sections"] for qid in sec["questionIds"]]
-    duplicates = len(ids_by_item) != len(set(ids_by_item))
-    if duplicates:
-        raise ValueError("CAT topic shelves duplicate one or more records")
+    expected_occurrences = Counter({
+        qid: (len(CROSS_TOPIC[qid]) if qid in CROSS_TOPIC else 1)
+        for qid in source
+    })
+    actual_occurrences = Counter(ids_by_item)
+    if actual_occurrences != expected_occurrences:
+        raise ValueError(
+            "CAT topic shelves have missing, extra, or undeclared cross-topic records "
+            f"(missing {list((expected_occurrences - actual_occurrences).items())[:5]}, "
+            f"extra {list((actual_occurrences - expected_occurrences).items())[:5]})")
     return items, included
 
 
@@ -1523,6 +1605,22 @@ def apply(data, cat_papers=None, cat_bank=None):
     shelves = build_shelves(data)
     cat_papers = cat_papers or []
     cat_bank = cat_bank or {}
+    cat_available = cat_source_index(cat_papers, cat_bank) if cat_papers and cat_bank else {}
+    cat_papers_with_records = {
+        qid for paper in cat_papers if 2018 <= (year_of(paper) or 0) <= 2025
+        for sec in paper.get("sections") or [] for qid in sec.get("questionIds") or []
+    }
+    cat_unavailable = cat_papers_with_records - set(cat_available)
+    cat_unscored = sum(bool((cat_bank.get(qid) or {}).get("void")) for qid in cat_available)
+    cat_scored = len(cat_available) - cat_unscored
+    indore_papers = [p for p in data.get("papers", [])
+                      if is_previous_year(p) and institute_of(p) == "indore"]
+    indore_inventory = ", ".join(
+        f"{year_of(p)}: {sum(len(sec.get('questionIds') or []) for sec in p.get('sections') or [])}"
+        for p in sorted(indore_papers, key=lambda p: year_of(p) or 0))
+    indore_total = sum(len(sec.get("questionIds") or [])
+                       for p in indore_papers for sec in p.get("sections") or [])
+    unavailable_cat_note = ", ".join(sorted(cat_unavailable))
     if cat_papers and cat_bank:
         cat_items, _included = build_cat_topic_items(cat_papers, cat_bank)
         for item in cat_items:
@@ -1532,13 +1630,21 @@ def apply(data, cat_papers=None, cat_bank=None):
         "sections": [{"id": k, "label": v["label"], "group": v.get("group", "")}
                      for k, v in SECTIONS.items()],
         "note": (
-            "Question records held in Orbit are grouped by topic, with the paper and year printed against each record. "
-            "CAT remains separate from IIM Indore, IIM Rohtak and JIPMAT. Every CAT record currently held for 2018–2025 "
-            "is represented, including partial 2018/2019 QA extracts and the 2025 secondary-source extracts; void items "
-            "are clearly unscored and excluded from grading. The 2020–2024 RC passage groups and all available DILR "
-            "caselets remain intact. CAT 2025 is incomplete, secondary-source and wholly unscored—not a full paper or "
-            "official IIM response sheet. CAT 2022 and CAT 2026 records are not in Orbit, and no gaps or keys are invented. "
-            "A topic set never exceeds 30 items. Questions from Indore, Rohtak, JIPMAT and CAT are not mixed."
+            "Topic Wise includes every reconstructable previous-year question record currently held in Orbit, with its "
+            "paper and year printed on the question. IIM Indore held-paper inventory (year: question IDs) is "
+            f"{indore_inventory} ({indore_total} total); each listed question ID is checked against Topic Wise. "
+            "IIM Rohtak has 2019 (partial) and 2020; JIPMAT (IIM Jammu and Bodh Gaya) has 2021–2026; CAT has "
+            "only the source records listed on its separate shelf. CAT has "
+            f"{cat_scored} scored and {cat_unscored} source-backed void/unscored records included; "
+            f"{len(cat_unavailable)} held record(s) are withheld because choices, passage context, or reliable question "
+            f"text are unavailable ({unavailable_cat_note}). CAT includes partial 2018/2019 QA extracts, source papers for 2020, 2021 Slot 1, "
+            "2023 Slot 1 and 2024 Slot 1, plus partial, secondary-source 2025 Slot 1–3 extracts. CAT 2022, CAT 2026 "
+            "and other CAT slots are not in Orbit. IIM Bangalore DBE and IIM Kozhikode BMS question papers are not yet "
+            "transcribed and verified here, so their pattern mocks are not presented as PYQs. CAT records marked void "
+            "remain unscored; text and keys use secondary sources, not official response sheets. Every reconstructable "
+            "CAT record and every held Indore, Rohtak and JIPMAT paper question is checked for topic-shelf coverage. "
+            "Indore Mock 10–12 practice banks are not represented as PYQs because they have no held previous-year-paper records. "
+            "A topic set never exceeds 30 items; exams are never mixed."
         ),
     }
     groups = qa_entry(data)["groups"]
@@ -1578,6 +1684,21 @@ def verify(data):
     py_papers = [p for p in data["papers"] if is_previous_year(p)]
     if not py_papers:
         problems.append("no previous-year papers found")
+    for paper in py_papers:
+        paper_ids = [qid for sec in paper.get("sections") or []
+                     for qid in sec.get("questionIds") or []]
+        if len(paper_ids) != len(set(paper_ids)):
+            problems.append(f"{paper_label(paper)} repeats a question ID in its paper")
+        declared = paper.get("questionCount")
+        if declared is not None and int(declared) != len(paper_ids):
+            problems.append(
+                f"{paper_label(paper)} declares {declared} questions but its sections hold "
+                f"{len(paper_ids)}")
+        absent = sorted(set(paper_ids) - set(bank))
+        if absent:
+            problems.append(
+                f"{paper_label(paper)} references {len(absent)} question(s) missing from the bank: "
+                f"{absent[:5]}")
 
     shelves = (data.get("topicMocks") or {}).get("shelves") or {}
     if not shelves:
@@ -1786,21 +1907,25 @@ def verify(data):
                 f"{topic}: holds {len(extra)} question(s) from another topic "
                 f"that were not declared in CROSS_TOPIC: {sorted(extra)[:4]}")
 
-    # CAT has its own explicit topic classification. Every scoreable CAT
-    # record must be reachable exactly once; void/unscored records must not be
-    # placed on the practice shelves.
+    # CAT has its own explicit topic classification. Every reconstructable
+    # checked-in CAT record must be reachable once; void records are allowed
+    # only as visibly unscored items. Unreconstructable source slots stay out.
     cat_papers = [p for p in py_papers if institute_of(p) == "cat"]
     if cat_papers:
         expected_items, expected_ids = build_cat_topic_items(cat_papers, bank)
         cat_items = [set_obj for inst, set_obj in all_sets(data) if inst == "cat"]
         actual_ids = {qid for item in cat_items for sec in item["sections"]
                       for qid in sec["questionIds"]}
-        actual_ids_list = [qid for item in cat_items for sec in item["sections"]
-                           for qid in sec["questionIds"]]
-        if actual_ids != expected_ids or len(actual_ids_list) != len(actual_ids):
+        expected_occurrences = Counter(qid for item in expected_items
+                                       for sec in item["sections"]
+                                       for qid in sec["questionIds"])
+        actual_occurrences = Counter(qid for item in cat_items
+                                     for sec in item["sections"]
+                                     for qid in sec["questionIds"])
+        if (actual_ids != expected_ids or actual_occurrences != expected_occurrences):
             problems.append(
-                "CAT topic coverage is incomplete or duplicates records "
-                f"(missing {sorted(expected_ids - actual_ids)[:5]}, "
+                "CAT topic coverage is incomplete or has incorrect cross-topic "
+                f"placements (missing {sorted(expected_ids - actual_ids)[:5]}, "
                 f"unexpected {sorted(actual_ids - expected_ids)[:5]})")
         rc = [item for item in cat_items
               if (item.get("topicMock") or {}).get("topic") == "Reading Comprehension"]
@@ -1816,16 +1941,50 @@ def verify(data):
                 passages = {(bank[qid].get("passage") or "").strip() for qid in ids}
                 if len(ids) > SET_SIZE or len(passages) != 1 or not next(iter(passages), ""):
                     problems.append(f"{item['id']}: CAT {label} set is not one complete shared-passage set")
-        if any((bank.get(qid) or {}).get("void") for qid in actual_ids):
-            problems.append("CAT topic shelves include void/unscored records")
-        if any(item.get("unscoredCount", 0) for item in cat_items):
-            problems.append("CAT topic shelves advertise unscored records")
+        for item in cat_items:
+            ids = [qid for sec in item.get("sections") or []
+                   for qid in sec.get("questionIds") or []]
+            void_count = sum(bool((bank.get(qid) or {}).get("void")) for qid in ids)
+            if item.get("unscoredCount", 0) != void_count:
+                problems.append(
+                    f"{item['id']}: advertises {item.get('unscoredCount', 0)} "
+                    f"unscored records but contains {void_count}")
         expected_set_keys = {(x["id"], tuple(x["sections"][0]["questionIds"]))
                              for x in expected_items}
         actual_set_keys = {(x["id"], tuple(x["sections"][0]["questionIds"]))
                            for x in cat_items}
         if expected_set_keys != actual_set_keys:
             problems.append("CAT topic sets differ from the deterministic CAT topic builder")
+
+    # Completeness is about every question in each held real paper, not only
+    # questions whose label happens to match one of the topic keywords. This
+    # whole-paper cross-check caught JIPMAT 2022 Q31 (labelled "Unit Digit"),
+    # which was in the paper and full-paper runner but absent from Topic Wise.
+    supported_iim_exams = {"indore", "rohtak", "jipmat"}
+    expected_by_exam = {exam: set() for exam in supported_iim_exams}
+    for paper in py_papers:
+        exam = institute_of(paper)
+        if exam not in supported_iim_exams:
+            continue
+        for sec in paper.get("sections") or []:
+            for qid in sec.get("questionIds") or []:
+                if qid in bank:
+                    # Void items are still real questions asked in the paper;
+                    # retain them on the topic shelf with their unscored state.
+                    expected_by_exam[exam].add(qid)
+    actual_by_exam = {exam: set() for exam in supported_iim_exams}
+    for exam, set_obj in all_sets(data):
+        if exam not in supported_iim_exams:
+            continue
+        for sec in set_obj.get("sections") or []:
+            actual_by_exam[exam].update(sec.get("questionIds") or [])
+    for exam in sorted(supported_iim_exams):
+        missing = expected_by_exam[exam] - actual_by_exam[exam]
+        unexpected = actual_by_exam[exam] - expected_by_exam[exam]
+        if missing or unexpected:
+            problems.append(
+                f"{exam} topic-wise coverage differs from held paper bank "
+                f"(missing {sorted(missing)[:5]}, unexpected {sorted(unexpected)[:5]})")
     return problems
 
 

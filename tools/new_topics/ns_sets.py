@@ -245,46 +245,49 @@ def primes():
     def isprime(n):
         if n < 2:
             return False
-        i = 2
-        while i * i <= n:
-            if n % i == 0:
-                return False
-            i += 1
-        return True
+        return all(n % d for d in range(2, int(n ** 0.5) + 1))
 
-    count_primes = len([p for p in range(101, 131) if isprime(p)])
+    def divisor_count(n):
+        return sum(n % d == 0 for d in range(1, n + 1))
+
+    least24 = next(n for n in range(72, 10000, 72) if divisor_count(n) == 24)
     out.append(q("nsx-pri-m1-q01",
-        "How many primes lie strictly between 100 and 130?",
-        count_primes, 4, 7, 5,
-        "Test each candidate only against primes up to its square root, which is below 12 here.",
-        "Candidates must end in 1, 3, 7 or 9. Checking against 2, 3, 5, 7 and 11 leaves 101, 103, 107, 109, 113 and 127 — six primes.",
-        "Only 11 numbers in the range avoid 2, 3 and 5, so the trial set is tiny.",
-        "4 misses 113 and 127, both easy to overlook because they look composite."))
+        "A number N has exactly 24 positive divisors and is divisible by 72. What is the least possible N?",
+        least24, 648, 864, 1944,
+        "The divisibility condition restricts N to multiples of 72; test their exponent patterns in increasing order.",
+        "The multiples below 360 have 12, 15, 16 and 18 divisors respectively: 72, 144, 216 and 288. The next multiple, 360=2³·3²·5, has 4·3·2=24 divisors.",
+        "Check only the increasing multiples of 72 until the divisor count reaches 24.",
+        "Increasing a prime exponent does not increase the divisor count by a fixed amount; use the factorisation formula."))
 
+    restricted = sum(1 for a in range(4, 11) for b in range(2, 6)
+                     if not (a >= 8 and b >= 4))
     out.append(q("nsx-pri-m1-q02",
-        "What is the largest prime smaller than 200?",
-        199, 197, 193, 191,
-        "Test downward from 199, checking divisibility only by primes up to 14.",
-        "199 is odd, not divisible by 3 (digit sum 19), not by 5, 7 (7 × 28 = 196, remainder 3), 11 (11 × 18 = 198, remainder 1) or 13 (13 × 15 = 195, remainder 4). So 199 is prime.",
-        "Check the square root bound first: only 2, 3, 5, 7, 11 and 13 need testing.",
-        "197 is prime but smaller. 193 is the trap for people who skip 199 believing odd numbers near 200 are composite."))
+        "How many positive divisors of 2¹⁰·3⁵ are divisible by 2⁴·3² but not by 2⁸·3⁴?",
+        restricted, 18, 20, 24,
+        "Translate divisibility into lower bounds on the prime exponents of a divisor.",
+        "A divisor is 2ᵃ3ᵇ with 4≤a≤10 and 2≤b≤5: 7·4=28 choices. Excluding those with a≥8 and b≥4 removes 3·2=6, leaving 22.",
+        "Count the allowed exponent rectangle, then subtract its upper-right excluded block.",
+        "Counting the excluded block as 3+2 instead of 3·2 is the main trap."))
 
+    exponent_pairs = [(a, b) for a in range(1, 20) for b in range(1, 20)
+                      if (2*a + 1) * (2*b + 1) == 45]
+    greatest_tau = max((a + 1) * (b + 1) for a, b in exponent_pairs)
     out.append(q("nsx-pri-m1-q03",
-        "What is the sum of the first 10 primes?",
-        129, 100, 127, 131,
-        "List the primes in order and add.",
-        "2 + 3 + 5 + 7 + 11 + 13 + 17 + 19 + 23 + 29 = 129.",
-        "Pair the smallest with the largest: (2+29) + (3+23) + (5+19) + (7+17) + (11+13) = 31 + 26 + 24 + 24 + 24 = 129.",
-        "127 stops one prime short. 100 is the sum of the first nine with 2 omitted."))
+        "A positive integer N has exactly two distinct prime factors. If N² has 45 positive divisors, what is the greatest possible number of positive divisors of N?",
+        greatest_tau, 12, 15, 18,
+        "If N=pᵃqᵇ, then d(N²)=(2a+1)(2b+1).",
+        "The factor pairs of 45 with both factors at least 3 are 3·15 and 5·9. They give exponent pairs (1,7) and (2,4), up to order. Thus d(N) is 16 or 15; the greatest is 16.",
+        "Factor 45 into odd factors first, then halve each factor-minus-one to recover exponents.",
+        "The divisor count of N² is not twice the divisor count of N; use its own exponent formula."))
 
-    count50 = len([p for p in range(2, 51) if isprime(p)])
+    four_divisors = sum(divisor_count(n) == 4 for n in range(1, 101))
     out.append(q("nsx-pri-m1-q04",
-        "How many primes are there up to 50?",
-        count50, 14, 16, 12,
-        "Count from 2 upwards, testing only against smaller primes.",
-        "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47 — fifteen primes.",
-        "There are 15 primes below 50 and 25 below 100; memorising both is faster than counting.",
-        "14 usually drops 2 when counting odd primes only. 16 slips 49 = 7² in."))
+        "How many positive integers not exceeding 100 have exactly four positive divisors?",
+        four_divisors, 28, 30, 34,
+        "The exponent patterns for four divisors are p³ and pq for distinct primes.",
+        "There are two prime cubes (8, 27) and 30 semiprimes pq≤100 with p<q. Total: 32.",
+        "Count prime cubes separately, then count semiprimes by their smaller prime factor.",
+        "The square of a prime has three divisors, not four."))
 
     twin = [(p, p + 2) for p in range(2, 49)
             if isprime(p) and isprime(p + 2)]
@@ -304,13 +307,15 @@ def primes():
         "Never reuse a prime: the product of the smallest four distinct primes is the answer.",
         "30 has only three distinct prime factors. 2310 uses five. 120 has only three (2, 3, 5)."))
 
+    restricted12 = sum(1 for a in range(2, 6) for b in range(1, 5)
+                       for c in range(3))
     out.append(q("nsx-pri-m1-q07",
-        "What is the largest prime factor of 5040?",
-        7, 5, 3, 11,
-        "Factorise completely and read off the largest prime.",
-        "5040 = 7! = 2⁴ · 3² · 5 · 7, so the largest prime factor is 7.",
-        "Recognise 5040 = 7! immediately, and the largest prime factor of n! is the largest prime ≤ n.",
-        "5 and 3 are factors but not the largest. 11 is larger than any prime factor of 5040."))
+        "How many positive divisors of 2⁵·3⁴·5² are divisible by 12?",
+        restricted12, 36, 42, 54,
+        "A divisor is divisible by 12=2²·3 only if its exponents of 2 and 3 meet both lower bounds.",
+        "The exponent choices are 2–5 for 2 (4 choices), 1–4 for 3 (4 choices), and 0–2 for 5 (3 choices). Thus there are 4·4·3=48 divisors.",
+        "Count choices independently for each prime; divisibility by 12 fixes only the 2- and 3-exponents.",
+        "Requiring exactly 2²·3¹ would count only one exponent pair; divisibility permits larger exponents."))
 
     out.append(q("nsx-pri-m1-q08",
         "How many divisors of 2³ · 3² · 5 are composite?",
@@ -328,13 +333,14 @@ def primes():
         "Three of the four are products of two primes just above 10 — a classic distractor set.",
         "91 looks prime but is 7 × 13, the most-missed composite below 100."))
 
+    least15 = next(n for n in range(1, 1000) if divisor_count(n) == 15)
     out.append(q("nsx-pri-m1-q10",
-        "What is the smallest odd composite number?",
-        9, 15, 21, 1,
-        "Odd composites need two odd factors greater than 1.",
-        "9 = 3 × 3 is the first: 1 is neither prime nor composite, 3, 5 and 7 are prime, and 9 is 3 × 3.",
-        "Skip 1 and every odd prime; 9 is the first odd number with a non-trivial factorisation.",
-        "1 is not composite. 15 is the first odd composite that is not a square."))
+        "What is the least positive integer with exactly 15 positive divisors?",
+        least15, 108, 180, 216,
+        "The exponent pattern for 15 divisors is either 14 or 4 and 2.",
+        "Assign exponents 4 and 2 to the two smallest primes: 2⁴·3²=144, which has (4+1)(2+1)=15 divisors. A single prime to exponent 14 is larger.",
+        "For a minimum, assign the larger exponent to the smaller prime.",
+        "The number 108 has 12 divisors; check that the exponent-plus-one factors multiply to 15."))
 
     out.append(q("nsx-pri-m1-q11",
         "The number 2310 is the product of five consecutive primes. What is the smallest prime not dividing it?",
@@ -384,13 +390,14 @@ def primes():
         "Scan for odd exponents; the first option where all are even wins.",
         "2⁵⁰ · 3⁴¹ looks square-ish because 50 is even, but one odd exponent is enough to destroy perfect-square status."))
 
+    three_divisors = sum(divisor_count(n) == 3 for n in range(1, 101))
     out.append(q("nsx-pri-m1-q17",
-        "How many prime numbers lie between 1 and 100?",
-        25, 24, 26, 21,
-        "Count, testing only against primes up to each candidate's square root.",
-        "There are 25 primes below 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.",
-        "π(100) = 25 is worth memorising alongside π(1000) = 168.",
-        "24 drops 2, the only even prime. 21 counts only odd primes below 80."))
+        "How many positive integers not exceeding 100 have exactly three positive divisors?",
+        three_divisors, 2, 3, 5,
+        "An integer has exactly three divisors only when it is the square of a prime.",
+        "The prime squares not exceeding 100 are 2², 3², 5² and 7²: four integers.",
+        "Translate the divisor-count condition to p², then bound p by √100.",
+        "The square 1 is not included: it has only one positive divisor."))
 
     out.append(q("nsx-pri-m1-q18",
         "What is the smallest positive integer that has exactly three divisors?",
@@ -408,13 +415,14 @@ def primes():
         "(3+1)(2+1) = 12, and no further information about p and q is needed.",
         "6 adds the exponents instead of incrementing them. 36 squares one of them."))
 
+    remainder = (pow(7, 2026, 13) + pow(3, 2026, 13)) % 13
     out.append(q("nsx-pri-m1-q20",
-        "The product 2 · 3 · 5 · 7 · 11 · 13 is congruent to which value modulo 5?",
-        0, 1, 2, 3,
-        "One of the factors is 5 itself.",
-        "The product contains 5, so it is divisible by 5 and the remainder is 0.",
-        "Spot the factor of 5 immediately; no multiplication needed.",
-        "1 is the value you get by applying Fermat's little theorem to the wrong modulus."))
+        "What is the remainder when 7²⁰²⁶ + 3²⁰²⁶ is divided by 13?",
+        remainder, 3, 5, 11,
+        "Reduce the exponent modulo 12 using Fermat’s little theorem.",
+        "2026≡10 (mod 12). Repeated squaring gives 7¹⁰≡4 and 3¹⁰≡3 (mod 13), so the sum has remainder 7.",
+        "The nonzero powers modulo 13 repeat every 12; reduce before computing.",
+        "The individual remainders must be added and reduced modulo 13; do not add their exponents."))
 
     out.append(s("nsx-pri-m1-s01",
         "How many primes are there between 20 and 40?",

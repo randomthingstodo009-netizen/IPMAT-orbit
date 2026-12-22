@@ -117,22 +117,48 @@ const catDi = catSets.filter(set => set.subtopicGroup === 'Data Interpretation')
 check(catRc.length >= 16, 'CAT topic shelf includes RC passages across available full papers', String(catRc.length));
 check(catDi.length >= 2, 'CAT Data Interpretation sets are present', String(catDi.length));
 const catShelfIds = catSets.flatMap(set => set.sections.flatMap(sec => sec.questionIds));
+const catQuestionAvailable = (q) => {
+  const prompt = String(q?.prompt || '').trim();
+  if (!prompt || /could not be reliably (?:reconstructed|recovered)/i.test(prompt)) return false;
+  if (q?.section === 'VARC' && prompt.length < 180
+      && !String(q?.passage || '').trim()
+      && /passage|author|mention of/i.test(prompt)
+      && !/Sentence:.*Paragraph:/is.test(prompt)) return false;
+  if (q?.qtype === 'mcq' && !(q?.options || []).length) return false;
+  return true;
+};
 const expectedCatIds = [...questionInst.entries()].filter(([qid, inst]) => inst === 'cat'
-  && DATA.bank[qid] && !DATA.bank[qid].void).map(([qid]) => qid);
-check(catShelfIds.length === new Set(catShelfIds).size
-  && expectedCatIds.length === catShelfIds.length
-  && expectedCatIds.every(qid => catShelfIds.includes(qid)),
-  'every scoreable CAT source record held (2018–2025) appears once in Topic Wise',
-  catShelfIds.length + ' on shelf vs ' + expectedCatIds.length + ' held');
+  && catQuestionAvailable(DATA.bank[qid])).map(([qid]) => qid);
+const catCrossMetaQids = catSets.flatMap(set => Object.keys(set.crossTopic || {}));
+const catCrossExtraPlacements = catCrossMetaQids.length - new Set(catCrossMetaQids).size;
+check(new Set(catShelfIds).size === expectedCatIds.length
+  && catShelfIds.length === expectedCatIds.length + catCrossExtraPlacements
+  && expectedCatIds.every(qid => catShelfIds.includes(qid))
+  && catShelfIds.every(qid => expectedCatIds.includes(qid)),
+  'every reconstructable CAT source record is included, with only declared cross-topic repeats',
+  catShelfIds.length + ' placements for ' + expectedCatIds.length + ' source records');
 const allCat2025Ids = [...questionInst.keys()].filter(qid => /^cat-pyq-2025-/.test(qid));
+const cat2025Available = allCat2025Ids.filter(qid => catQuestionAvailable(DATA.bank[qid]));
 const cat2025InShelf = catShelfIds.filter(qid => /^cat-pyq-2025-/.test(qid));
-check(allCat2025Ids.length === 160 && cat2025InShelf.length === 0
-  && allCat2025Ids.every(qid => DATA.bank[qid]?.void),
-  'CAT 2025 void/unscored source records are excluded from topic practice',
-  cat2025InShelf.length + ' shown from ' + allCat2025Ids.length + ' excluded records');
-check(catSets.every(set => !Number(set.unscoredCount || 0)
-  && set.sections.flatMap(sec => sec.questionIds).every(qid => !DATA.bank[qid]?.void)),
-  'CAT topic shelves contain scoreable records only');
+const cat2025CrossMeta = catSets
+  .flatMap(set => Object.keys(set.crossTopic || {}).filter(qid => /^cat-pyq-2025-/.test(qid)));
+const cat2025CrossExtras = cat2025CrossMeta.length - new Set(cat2025CrossMeta).size;
+const cat2025ShelfUnique = new Set(cat2025InShelf);
+check(allCat2025Ids.length === 160
+  && cat2025ShelfUnique.size === cat2025Available.length
+  && cat2025InShelf.length === cat2025Available.length + cat2025CrossExtras
+  && cat2025Available.every(qid => cat2025ShelfUnique.has(qid))
+  && cat2025InShelf.every(qid => DATA.bank[qid]?.void),
+  'all reconstructable 2025 CAT extracts appear and remain unscored',
+  cat2025InShelf.length + ' included from ' + allCat2025Ids.length + ' source records');
+check(catSets.every(set => {
+  const ids = set.sections.flatMap(sec => sec.questionIds);
+  return Number(set.unscoredCount || 0) === ids.filter(qid => DATA.bank[qid]?.void).length;
+}), 'CAT cards disclose the exact count of included void/unscored records');
+const catCoverageNote = String(DATA.topicMocks?.note || '');
+check(/CAT 2022/.test(catCoverageNote) && /unavailable/i.test(catCoverageNote)
+  && /2025 Slot 1–3/.test(catCoverageNote),
+  'CAT coverage note identifies unavailable records and partial source years/slots');
 check(catSets.every(set => /secondary/.test(set.note || '')
   && /not official IIM response sheets/i.test(set.note || '')),
   'CAT cards disclose secondary provenance and non-official status');
@@ -307,8 +333,8 @@ for (const sec of sections.map(x => x.id)) {
           ids.length + ' vs ' + set.questionCount);
       }
       for (const qid of ids) {
-        if (seenQ.has(qid)) crossRepeats.push([seenQ.get(qid), set.title, qid]);
-        seenQ.set(qid, set.title);
+        if (seenQ.has(qid)) crossRepeats.push([seenQ.get(qid), set, qid]);
+        seenQ.set(qid, set);
         const named = (set.sourceByQuestion || {})[qid];
         if (!named) { mismatch += 1; continue; }
         if (questionPaper.get(qid) && questionPaper.get(qid) !== named) mismatch += 1;
@@ -334,10 +360,24 @@ check(crossRepeats.every(([a, b]) => a !== b),
 const undeclared = crossRepeats.filter(([, , qid]) => !declared.has(qid));
 check(undeclared.length === 0, 'every repeated question is declared as cross-listed',
   String(undeclared.length));
+const wrongCrossTargets = crossRepeats.filter(([a, b, qid]) =>
+  !(a.crossTopic?.[qid] || []).includes(b.subtopicGroup)
+  || !(b.crossTopic?.[qid] || []).includes(a.subtopicGroup));
+check(wrongCrossTargets.length === 0,
+  'each cross-listed record names both topic destinations on both cards',
+  wrongCrossTargets.map(([, , qid]) => qid).join(', '));
+const crossByExam = {};
+for (const [first, second, qid] of crossRepeats) {
+  const exam = first.topicMock?.institute || '?';
+  crossByExam[exam] = (crossByExam[exam] || 0) + 1;
+}
+for (const [exam, label] of [['indore', 'IIM Indore'], ['jipmat', 'JIPMAT'], ['cat', 'CAT']]) {
+  check(!!crossByExam[exam], label + ' has cross-topic questions filed in both topics');
+}
 
-// Every in-scope IPMAT/JIPMAT question and every scoreable CAT source record
-// held in Orbit must be reachable from a shelf. Void/unscored CAT records are
-// intentionally omitted rather than exposed as practice.
+// Every held IIM/IPMAT/JIPMAT question and every reconstructable CAT source
+// record must be reachable. CAT void records with reliable text are retained as
+// unscored items; missing choices/context and unreliable reconstructions stay out.
 //
 // An earlier version of this check re-implemented the topic matcher with a
 // regex, and it was wrong twice: the bare word "ratio" matched "mensuRATIOn"
@@ -353,28 +393,39 @@ for (const sec of Object.keys(shelves)) {
     }
   }
 }
-// JIPMAT 2022 arrived with a topic vocabulary of its own -- "Tabular Data",
-// "Pie Chart", "Grammatical Error", "Identities" -- that the shelves, written
-// for the Indore and Rohtak labels, do not map. The ones that do map are now
-// filed under their own JIPMAT shelf; the rest are counted here rather than
-// tidied away, so a question nobody can reach stays visible.
-const isJipmat = (qid) => /^jip22-/.test(qid);
-const jipmatOrphans = [...questionPaper.keys()].filter(qid => !onShelf.has(qid) && isJipmat(qid));
-const orphaned = [...questionPaper.keys()].filter(qid => !onShelf.has(qid)
-  && !isJipmat(qid) && questionInst.get(qid) !== 'cat' && !(DATA.bank[qid] || {}).void);
-if (jipmatOrphans.length) {
-  const labels = {};
-  for (const qid of jipmatOrphans) {
-    const topic = (DATA.bank[qid] || {}).topic || '?';
-    labels[topic] = (labels[topic] || 0) + 1;
-  }
-  console.log('  --   ' + jipmatOrphans.length + ' JIPMAT 2022 question(s) are on no shelf yet: '
-    + Object.entries(labels).map(([k, v]) => k + ' (' + v + ')').join(', '));
-}
+// Every actual paper question for the IIM/IPMAT exams held in the bank must be
+// on a topic shelf. Do not whitelist a year or an unfamiliar topic label: the
+// old exception hid JIPMAT 2022 Q31 ("Unit Digit") from the topic-wise runner.
+const orphaned = [...questionPaper.keys()].filter(qid => questionInst.get(qid) !== 'cat'
+  && !onShelf.has(qid));
 check(orphaned.length === 0,
-  'every in-scope IPMAT/JIPMAT previous-year question is on a shelf',
+  'every held IIM Indore, IIM Rohtak and JIPMAT paper question is on a topic shelf',
   orphaned.slice(0, 6).map(qid => qid + ' (' + (DATA.bank[qid] || {}).topic + ')').join('; ')
   + (orphaned.length > 6 ? ' +' + (orphaned.length - 6) : ''));
+check(onShelf.has('jip22-qa-31'),
+  'JIPMAT 2022 Q31 (Unit Digit) is included in Number System Topic Wise');
+
+const paperInventoryIssues = [];
+for (const paper of pyPapers) {
+  const ids = (paper.sections || []).flatMap(sec => sec.questionIds || []);
+  if (Number.isFinite(Number(paper.questionCount)) && Number(paper.questionCount) !== ids.length)
+    paperInventoryIssues.push((paper.title || paper.id) + ': declared ' + paper.questionCount + ', holds ' + ids.length);
+  if (new Set(ids).size !== ids.length)
+    paperInventoryIssues.push((paper.title || paper.id) + ': repeats a source ID');
+  for (const qid of ids) if (!DATA.bank[qid]) paperInventoryIssues.push(qid + ': source question missing from bank');
+}
+check(paperInventoryIssues.length === 0,
+  'every held paper matches its declared question count and all its IDs resolve',
+  paperInventoryIssues.slice(0, 4).join('; '));
+const indoreSourceIds = [...questionInst.entries()]
+  .filter(([, inst]) => inst === 'indore').map(([qid]) => qid);
+const indoreShelfIds = new Set(Object.values(shelves)
+  .flatMap(byExam => byExam.indore || [])
+  .flatMap(set => set.sections.flatMap(sec => sec.questionIds)));
+check(indoreSourceIds.length === indoreShelfIds.size
+  && indoreSourceIds.every(qid => indoreShelfIds.has(qid)),
+  'every held IIM Indore question across 2019–2026 is on a topic shelf',
+  indoreShelfIds.size + ' unique shelf questions vs ' + indoreSourceIds.length + ' paper questions');
 
 // Nothing that is not a previous-year question may appear on the shelves.
 const invented = [...onShelf].filter(qid => !questionPaper.has(qid));
@@ -590,6 +641,12 @@ for (const [inst, label] of [['indore', 'IIM Indore'], ['rohtak', 'IIM Rohtak'],
   const has = !!((shelves[secId] || {})[inst] || []).length;
   check(has === instRows.some(r => r.textContent.includes(label)),
     label + (has ? ' has its own row' : ' is correctly absent from this section'));
+}
+const jipmatRow = instRows.find(r => (r.dataset.institute || '') === 'jipmat');
+if (jipmatRow) {
+  check(/IIM Jammu/.test(jipmatRow.textContent) && /Bodh Gaya/.test(jipmatRow.textContent),
+    'JIPMAT is distinguished as the exam for IIM Jammu and IIM Bodh Gaya',
+    jipmatRow.textContent);
 }
 
 const indore = instRows.find(r => /IIM Indore/.test(r.textContent));

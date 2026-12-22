@@ -48,6 +48,26 @@ Vault secrets. It validates file formats and bucket separation but also requires
 catalog registration. It supports files up to 20 MiB, while the deployed
 `site-publish` function has the lower 3 MiB limit.
 
+## Indore Topic Wise sets
+
+The complete held-paper IIM Indore Topic Wise collection is exported as **47
+separate B2 mock assets**: 670 unique questions in 682 topic placements (the
+12 cross-topic placements are deliberately duplicated into each relevant topic).
+The packs retain each question's source-paper provenance, passage and worked
+solution, typed/MCQ answer type, and the 46 checked-in table exhibits. The held
+paper inventory is 2019 (100), 2020 (60), 2021 (60), and 2022–2026 (90 each),
+for 670 total questions. Unlinked Indore Mock 10–12 practice banks are not
+represented as previous-year papers.
+
+`node tools/export_indore_topic_b2.cjs b2-staging/indore-topic-wise` builds the
+content-addressed JSON and `publish-manifest.json` from the checked-in Topic
+Wise bank. `node tools/indore_b2_payload_probe.cjs b2-staging/indore-topic-wise`
+validates every asset against the lazy B2 loader, including complete question
+counts, per-question provenance, cross-topic placements, exhibits, and the
+local-card fallback/replacement behavior. Staging is ignored by Git. The
+`previous-topic` loader accepts Indore's QA Data Interpretation shelf as well
+as its conventional QA, VARC and LRDI shelves.
+
 ## CAT Topic Wise sets
 
 The CAT Topic Wise shelf is published as **55 separate B2 mock assets containing

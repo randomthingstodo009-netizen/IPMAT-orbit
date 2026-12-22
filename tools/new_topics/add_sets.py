@@ -56,9 +56,9 @@ SETS = [
      "fraction LCMs, and 'smallest number satisfying two conditions' items."),
     ("Number System", "topic-qa-ns-dig", ns_digits.digits,
      "Digits, Bases & Positional Counting — Mock 01",
-     "Digit sums, reversals, base conversion and digit counting",
-     "Subtopic masterclass: reverse-number equations, divisibility through digit sums, "
-     "base-b representations with trailing zeros, and counting digits in a range."),
+     "Base relationships, constrained digit counts, divisibility and positional counting",
+     "Subtopic masterclass: base-b equations, digit-sum divisibility, bounded digit "
+     "counts, reverse-number equations, and counting digits across ranges."),
     ("Number System", "topic-qa-ns-set", ns_sets.sets,
      "Sets, Venn Diagrams & Counting — Mock 01",
      "Two- and three-set inclusion-exclusion, subsets and arrangements",
@@ -66,9 +66,9 @@ SETS = [
      "subset counts under adjacency constraints, and set-hierarchy questions."),
     ("Number System", "topic-qa-ns-prime", ns_sets.primes,
      "Primes, Primality & Powers — Mock 01",
-     "Prime counting, factorisation, perfect powers and valuations",
-     "Subtopic masterclass: prime-counting in an interval, repeated prime factors, "
-     "exponent valuation in factorials, and perfect-square conditions."),
+     "Prime structure, divisor-count patterns, restricted divisors and modular powers",
+     "Subtopic masterclass: prime factors, divisor-count identities, exponent valuation "
+     "in factorials, restricted divisor counts, and cyclic remainders."),
     # ---- Modern Maths ------------------------------------------------------- #
     ("Modern Maths", "topic-qa-mm-prob", mm_core.probability,
      "Probability & Counting Outcomes — Mock 01",

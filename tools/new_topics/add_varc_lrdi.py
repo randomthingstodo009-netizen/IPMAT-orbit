@@ -56,11 +56,11 @@ SETS = [
      "'one of those who', paired dashes, faulty comparison and the subjunctive."),
     ("VARC", "Vocabulary & idioms", "topic-varc-vocab-context", varc_sets.vocabulary,
      "Vocabulary & Idioms in Context",
-     "Antonyms, context-completion and idioms whose meaning is not literal",
+     "Contextual sentence completion, nuanced usage and idiom inference",
      20,
-     "Seven items that test discrimination rather than recall: every antonym item "
-     "plants a synonym among the options, and each context item is decided by the "
-     "clause that follows the blank."),
+     "Seven vocabulary and idiom questions. Several now embed the target in a short "
+     "situation or contrast, so the candidate must infer intended meaning from context "
+     "rather than answer a bare synonym or idiom-definition prompt."),
     ("VARC", "Verbal logic", "topic-varc-logic-jumble", varc_sets.paragraph_order,
      "Para-jumbles & Sentence Ordering",
      "Cohesion, reference words and the hinge sentences that fix an order",
@@ -92,11 +92,11 @@ SETS = [
      "what-if swap. The clue set is proved to leave exactly one arrangement."),
     ("LRDI", "Arrangements & ranking", "topic-lrdi-circ-ring", lrdi_sets.circular,
      "Circular Arrangements",
-     "Six seats around a table, opposition and direction-dependent neighbours",
+     "Eight seats, interacting positional conditions and two feasible layouts",
      20,
-     "One six-person circle with eight questions: direct opposition, left versus right, "
-     "listing every opposite pair, second-to-the-right counting, closing the ring for "
-     "adjacency and a what-if swap. Solved uniquely by constraint enumeration."),
+     "One eight-person circular caselet with six constraints and eight questions on "
+     "must/could relations, valid-layout count, a possible seat and a conditional "
+     "placement. Both feasible layouts are exhaustively enumerated and key-checked."),
     ("LRDI", "Logical reasoning", "topic-lrdi-rank-floor", lrdi_sets.floors_and_schedule,
      "Floors, Ranking & Scheduling",
      "A six-floor building and a five-day schedule in one set",
