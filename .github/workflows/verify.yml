@@ -17,7 +17,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       # jsdom to drive the page, jsqr to read the "say thanks" QR code back the
       # way a phone camera would, esbuild to build the tutor function the way
