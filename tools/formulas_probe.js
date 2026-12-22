@@ -136,6 +136,7 @@ async function run() {
 
   // Topic names, from the same helper the shelf uses to label its chips.
   const TOPIC_HEAD = {
+    'Base relationships': 'Digits & Bases', 'Prime structure': 'Divisors & Primes',
     'Divisor counts': 'Divisors & Primes', 'Cyclic powers': 'Remainders & Cyclicity',
     'HCF-LCM products': 'HCF & LCM', 'Digit sums': 'Digits & Bases', 'Two- and three-set': 'Set Counting',
     'Prime counting': 'Primes & Factorisation', 'Complements, conditioning': 'Probability',
