@@ -513,6 +513,7 @@
   }
 
   function showProgress() {
+    document.dispatchEvent(new CustomEvent('orbit:buddy-pose', { detail: { pose: 'encouraging' } }));
     const body = $('#progress-body');
     body.replaceChildren();
     const stats = auth.summary();

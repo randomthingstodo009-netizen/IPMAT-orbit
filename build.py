@@ -315,10 +315,19 @@ def build():
 
     html = (ROOT / 'src/index.template.html').read_text()
     css = (ROOT / 'src/styles.css').read_text()
+    # Keep the scroll companion isolated from the main app stylesheet.
+    css += '\n' + (ROOT / 'src/orbit-buddy.css').read_text()
     css = css.replace('__FONT_DM__', data_uri('assets/fonts/dm-sans-latin.woff2', 'font/woff2'))
     css = css.replace('__FONT_JAKARTA__', data_uri('assets/fonts/plus-jakarta-sans-latin.woff2', 'font/woff2'))
     html = html.replace('/*__STYLES__*/', css + katex_css())
     html = html.replace('__ILLUSTRATION__', data_uri('assets/study-illustration.png', 'image/png'))
+    buddy_art = data_uri('assets/orbit-buddy-planet.png', 'image/png')
+    buddy_poses = {
+        pose: data_uri(f'assets/orbit-buddy-{pose}.png', 'image/png')
+        for pose in ('welcome', 'thinking', 'reading', 'celebrating', 'working', 'encouraging')
+    }
+    html = html.replace('/*__ORBIT_BUDDY_ART__*/', json.dumps(buddy_art))
+    html = html.replace('/*__ORBIT_BUDDY_POSES__*/', json.dumps(buddy_poses))
     html = html.replace('<!--__CANONICAL__-->', canonical_tags())
 
     scripts = {
@@ -377,6 +386,8 @@ def build():
         # has already finished building, and opt-in by data attribute so it can
         # never reach the exam runner.
         '/*__EXPERIENCE__*/': 'src/experience.js',
+        # Optional public-home companion, isolated from the study and exam UI.
+        '/*__ORBIT_BUDDY__*/': 'src/orbit-buddy.js',
     }
     for marker, path in scripts.items():
         if marker not in html:

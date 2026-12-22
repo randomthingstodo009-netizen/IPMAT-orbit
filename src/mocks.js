@@ -2894,6 +2894,7 @@ window.initOrbitMocks = function (deps) {
     const result = computeResult(paper);
     result.autoSubmitted = !!auto;
     saveAttempt(result);
+    document.dispatchEvent(new CustomEvent('orbit:buddy-pose', { detail: { pose: 'celebrating' } }));
     // Mirror the attempt into the account/progress layer (local + cloud).
     const accounts = window.ORBIT_ACCOUNTS;
     if (accounts) {
