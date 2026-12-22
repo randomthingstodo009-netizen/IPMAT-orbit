@@ -13,6 +13,15 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parents[1] / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
 
+
+def power_sum(n: int) -> int:
+    """Compute alpha^n + beta^n from the printed quadratic's root sum/product."""
+    values = [2, 7]
+    for _ in range(2, n + 1):
+        values.append(7 * values[-1] - values[-2])
+    return values[n]
+
+
 # IDs and independently recomputed answers. Keep the arithmetic in terms of
 # the figures printed in each replacement stem so a changed key is caught.
 expected = {
@@ -22,7 +31,7 @@ expected = {
     "ind1-sa-06": (3 - F(12, 60)) / (F(1, 60) + F(1, 120)),
     "ind1-sa-08": 5 * F(94 * 5 - 136 * 2, 3 * 5 - 2 * 2) -
                    2 * F(3 * 136 - 2 * 94, 3 * 5 - 2 * 2),
-    "ind1-sa-09": 7**3 - 3 * 1 * 7,
+    "ind1-sa-09": power_sum(6),
     # Mock 04
     "ind2-sa-01": F(400, F(4, 5)) - F(400, F(5, 4)),
     "ind2-sa-05": F(15 * 2 + 123 - 7, 2),

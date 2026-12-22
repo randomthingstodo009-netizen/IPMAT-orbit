@@ -696,6 +696,9 @@ def build_items(paper: int, avoid=None):
     if paper in (1, 2, 3, 6, 7, 8, 10):
         import legacy_sa_replacements
         legacy_sa_replacements.apply(qa, paper)
+    if paper == 1:
+        import legacy_mcq_replacements
+        legacy_mcq_replacements.apply(qa, paper)
     items = qa + varc
     for it in items:
         # qa_engine sets its own section labels; varc_engine's are already right.

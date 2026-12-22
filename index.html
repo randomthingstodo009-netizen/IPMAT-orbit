@@ -46730,17 +46730,17 @@ window.ORBIT_CONFIG = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "7 people are to be seated in a row of 11 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
+      "prompt": "Seven distinct people, including A, B and C, are to be seated in 11 seats in a row; four seats will be empty. A and B must sit in consecutive seats, while C must occupy neither end seat. How many seatings are possible?",
       "options": [
-        "5040",
-        "604800",
-        "302400",
-        "1440"
+        "120960",
+        "272160",
+        "241920",
+        "302400"
       ],
       "answer": 2,
-      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 11 - 2 + 1 = 10 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 10 x 2 = 20 ways to place the block. The remaining 5 people then take distinct seats from the 9 left outside the block, which they can do in P(9, 5) = 15120 ways. The product is 302400. With 11 seats exactly filled the same sum collapses to 1440 -- the case where no seat is spare.",
-      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
-      "trap": "Tying the block and stopping gives 1440, which is right only when every seat is taken.",
+      "explanation": "First count all seatings with A and B consecutive: their block has 10 possible positions and 2 internal orders, while the other five people fill five of the remaining nine seats in P(9,5)=15120 ways. This gives 10 x 2 x 15120 = 302400. Now subtract cases where C is at an end. Choose the end (2 ways); the A-B block has 9 adjacent positions that avoid that end and 2 internal orders; the other four people fill four of the remaining eight seats in P(8,4)=1680 ways. There are 2 x 9 x 2 x 1680 = 60480 such cases. The required count is 302400 - 60480 = 241920.",
+      "shortcut": "Count the adjacent-pair arrangements first, then remove the cases in which C occupies either end.",
+      "trap": "302400 ignores the end-seat restriction; subtracting only one end or forgetting the pair's two orders gives a different count.",
       "id": "ind1-mcq-06",
       "tags": [
         "Permutations & Combinations"
@@ -47586,11 +47586,11 @@ window.ORBIT_CONFIG = {
     },
     "ind1-sa-09": {
       "topic": "Algebra — Quadratics & Polynomials",
-      "prompt": "The roots α and β of x² − 7x + 1 = 0 are not to be solved individually. What is α³ + β³?",
-      "answerText": "322",
-      "explanation": "By Vieta, α + β = 7 and αβ = 1. The identity α³ + β³ = (α + β)³ − 3αβ(α + β) gives 343 − 21 = 322.",
-      "shortcut": "p^2 + q^2 = (p + q)^2 - 2pq; every symmetric expression is a formula in the sum and the product.",
-      "trap": "Solving for the roots first and carrying two surds through the arithmetic.",
+      "prompt": "The roots α and β of x² − 7x + 1 = 0 are not to be solved individually. What is α⁶ + β⁶?",
+      "answerText": "103682",
+      "explanation": "Each root r satisfies r² = 7r − 1, so the power sums Sₙ = αⁿ + βⁿ obey Sₙ = 7Sₙ₋₁ − Sₙ₋₂. Starting with S₀ = 2 and S₁ = 7 gives S₂ = 47, S₃ = 322, S₄ = 2207, S₅ = 15127 and S₆ = 103682.",
+      "shortcut": "Multiply the quadratic equation by successive powers of each root to get one recurrence for both power sums.",
+      "trap": "Using (α + β)⁶ alone ignores the mixed terms and does not equal α⁶ + β⁶.",
       "difficulty": "Moderate",
       "tags": [
         "Algebra — Quadratics & Polynomials"
