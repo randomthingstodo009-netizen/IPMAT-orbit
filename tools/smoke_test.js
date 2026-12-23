@@ -91,6 +91,23 @@ const overlayButton = (re) => {
 (async () => {
   await wait(60);
 
+  // ---- theme preference ------------------------------------------------ //
+  const themeToggle = document.querySelector('#theme-toggle');
+  check('theme toggle is accessible and starts in light mode',
+    !!themeToggle && themeToggle.getAttribute('aria-pressed') === 'false'
+      && document.documentElement.dataset.theme === 'light');
+  click(themeToggle);
+  check('dark mode applies and persists the selected preference',
+    document.documentElement.dataset.theme === 'dark'
+      && window.localStorage.getItem('orbit.theme') === 'dark'
+      && themeToggle.getAttribute('aria-pressed') === 'true'
+      && document.querySelector('meta[name="theme-color"]').content === '#151c19');
+  click(themeToggle);
+  check('light mode can be restored without losing the theme control',
+    document.documentElement.dataset.theme === 'light'
+      && window.localStorage.getItem('orbit.theme') === 'light'
+      && themeToggle.getAttribute('aria-pressed') === 'false');
+
   // ---- data ------------------------------------------------------------ //
   const data = window.ORBIT_MOCK_DATA;
   check('mock data loaded', !!(data && data.papers && data.papers.length >= 13),

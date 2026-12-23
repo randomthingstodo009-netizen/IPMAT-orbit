@@ -773,6 +773,35 @@
   // it. `data-viewmode` on <html> is the single switch the CSS reads, so the
   // exam shell, the number pad and the catalogue all follow it.
   // ---------------------------------------------------------------------- //
+  const THEME_KEY = 'theme';
+  function applyTheme() {
+    const dark = storage.get(THEME_KEY, 'light') === 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      const use = toggle.querySelector('use');
+      if (use) use.setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    }
+    const color = dark ? '#151c19' : '#f5f6f0';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = color;
+    return dark;
+  }
+
+  function wireTheme() {
+    applyTheme();
+    const toggle = document.getElementById('theme-toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      storage.set(THEME_KEY, next);
+      applyTheme();
+    });
+  }
+
   const VIEWMODE_KEY = 'viewmode';
   const VIEWMODE_POINTS = 20;   // questions marked wrong, for the one-time prompt
 
@@ -872,6 +901,7 @@
     });
   }
 
+  wireTheme();
   wireViewMode();
   maybeOfferViewMode();
   // The first pass can land before the viewport is final (fonts, address bar),
