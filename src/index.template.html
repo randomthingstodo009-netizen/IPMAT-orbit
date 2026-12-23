@@ -164,6 +164,21 @@
       <p class="selection-status" aria-live="polite"><span><svg class="icon"><use href="#i-check"/></svg></span><span><strong id="selected-subject">QA selected</strong> <span id="selection-help">Choose a subject to open today’s practice space.</span></span></p>
     </section>
 
+    <section class="leaderboard-section shell" id="leaderboard" aria-labelledby="leaderboard-heading">
+      <div class="leaderboard-heading" data-reveal="up">
+        <div>
+          <p class="eyebrow"><svg class="icon"><use href="#i-trend"/></svg>CELEBRATING CONSISTENCY</p>
+          <h2 id="leaderboard-heading">Orbit leaderboard</h2>
+          <p class="leaderboard-intro">Every student starts at 0 points. Practice, daily tracks and mocks move you up the all-time list.</p>
+        </div>
+        <div class="leaderboard-refresh"><svg class="icon"><use href="#i-clock"/></svg><span id="leaderboard-updated">Refreshes every hour</span></div>
+      </div>
+      <div class="leaderboard-card" aria-live="polite" aria-busy="true">
+        <ol class="leaderboard-list" id="leaderboard-list"><li class="leaderboard-message">Loading the all-time leaderboard…</li></ol>
+        <p class="leaderboard-footnote">Practice and daily tracks earn 2 points per correct answer, plus 5 for completion. Mocks earn 3 per correct answer plus 20 for completion. Scores are capped per activity.</p>
+      </div>
+    </section>
+
     <section class="daily shell" id="daily-practice" aria-labelledby="daily-heading">
       <div class="daily-art" aria-hidden="true" data-parallax="0.16">
         <svg viewBox="0 0 280 240" class="orbit-lines"><ellipse cx="140" cy="120" rx="128" ry="62" transform="rotate(-24 140 120)"/><ellipse cx="140" cy="120" rx="127" ry="61" transform="rotate(31 140 120)"/><text x="30" y="58">01</text><text x="225" y="192">02</text></svg>

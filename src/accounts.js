@@ -1083,6 +1083,66 @@
   });
 
   /* ---------------------------------------------------------------------
+     Public all-time leaderboard. Only the safe aggregate RPC is queried; the
+     browser never selects another student's profile or attempt records.
+     Refresh on load and then hourly (including when a suspended tab returns).
+     --------------------------------------------------------------------- */
+  const leaderboardList = $('#leaderboard-list');
+  const leaderboardCard = $('.leaderboard-card');
+  const leaderboardUpdated = $('#leaderboard-updated');
+  let leaderboardFetchedAt = 0;
+  let leaderboardLoading = false;
+
+  function renderLeaderboard(rows) {
+    leaderboardList.replaceChildren();
+    if (!rows.length) {
+      leaderboardList.append(node('li', 'leaderboard-message', 'No points recorded yet. Complete a practice set or mock to appear here.'));
+      return;
+    }
+    rows.slice(0, 10).forEach((row, index) => {
+      const item = node('li', 'leaderboard-row');
+      item.append(
+        node('span', 'leaderboard-rank', String(Number(row.rank) || index + 1)),
+        node('span', 'leaderboard-name', String(row.display_name || 'Orbit Scholar'))
+      );
+      const score = node('span', 'leaderboard-points');
+      score.append(document.createTextNode((Number(row.points) || 0).toLocaleString()));
+      score.append(node('small', '', 'pts'));
+      item.append(score);
+      leaderboardList.append(item);
+    });
+  }
+
+  async function refreshLeaderboard(force = false) {
+    if (!leaderboardList || leaderboardLoading) return;
+    if (!force && Date.now() - leaderboardFetchedAt < 60 * 60 * 1000) return;
+    leaderboardLoading = true;
+    leaderboardCard.setAttribute('aria-busy', 'true');
+    try {
+      const result = await auth.getLeaderboard();
+      if (result.error) throw result.error;
+      renderLeaderboard(Array.isArray(result.data) ? result.data : []);
+      leaderboardFetchedAt = Date.now();
+      leaderboardUpdated.textContent = 'Updated ' + new Date(leaderboardFetchedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' · refreshes hourly';
+    } catch {
+      if (!leaderboardFetchedAt) {
+        leaderboardList.replaceChildren(node('li', 'leaderboard-message', 'The leaderboard is temporarily unavailable. Please try again later.'));
+      }
+    } finally {
+      leaderboardLoading = false;
+      leaderboardCard.setAttribute('aria-busy', 'false');
+    }
+  }
+
+  if (leaderboardList) {
+    refreshLeaderboard(true);
+    window.setInterval(() => refreshLeaderboard(true), 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') refreshLeaderboard();
+    });
+  }
+
+  /* ---------------------------------------------------------------------
      Public surface used by the rest of the app
      --------------------------------------------------------------------- */
 

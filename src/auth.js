@@ -968,6 +968,16 @@
     };
   }
 
+  /* Return only the privacy-safe public aggregate, never another student's
+     attempts or account identifier. The database function is the sole public
+     access path and is safe for both guests and signed-in students. */
+  async function getLeaderboard() {
+    const db = sb();
+    if (!db) return { data: null, error: new Error('Leaderboard is not configured.') };
+    try { return await db.rpc('get_orbit_leaderboard'); }
+    catch (error) { return { data: null, error }; }
+  }
+
   /* Reload whatever the account holds. Used when the page is restored from a
      background tab, where the session may have been refreshed underneath us. */
   async function refresh() {
@@ -990,7 +1000,7 @@
 
   window.ORBIT_AUTH = {
     init, subscribe, snapshot,
-    isSignedIn, canStart, recordAttempt, summary,
+    isSignedIn, canStart, recordAttempt, summary, getLeaderboard,
     signInWithProvider, signInWithEmail, signOut,
     providerStatus, takeOAuthError, cleanReturnUrl,
     isRecoveryPending, clearRecovery, updatePassword, sendPasswordReset,

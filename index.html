@@ -6846,6 +6846,26 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
 .feedback-empty{grid-column:1/-1;background:#f8faf4;border:1px dashed #d7dfce;border-radius:.6rem;padding:1rem;color:#7f8978;font-size:.75rem;line-height:1.6}
 @media(max-width:42.5rem){.public-feedback{grid-template-columns:minmax(0,1fr);gap:1.25rem;padding:1.25rem;margin-top:3rem}.feedback-intro h2{font-size:1.55rem}.feedback-wall{grid-column:auto}.feedback-wall-heading{align-items:flex-start}}
 
+/* ---------- All-time Orbit leaderboard ---------- */
+.leaderboard-section{padding-top:5.5rem;scroll-margin-top:2rem}
+.leaderboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem}
+.leaderboard-heading h2{font-size:2rem;line-height:1.25;font-weight:750;letter-spacing:-.08rem;margin-top:.55rem}
+.leaderboard-intro{font-size:.75rem;color:#92998c;line-height:1.65;margin-top:.4rem}
+.leaderboard-refresh{display:flex;align-items:center;gap:.45rem;color:#87927f;font-size:.65rem;white-space:nowrap;padding-bottom:.35rem}
+.leaderboard-refresh .icon{width:.9rem;height:.9rem}
+.leaderboard-card{margin-top:1.35rem;background:var(--paper);border:1px solid #e5e9dd;border-radius:.85rem;padding:.55rem 1rem;box-shadow:0 .6rem 1.6rem #37462908}
+.leaderboard-list{list-style:none;margin:0;padding:0;display:grid}
+.leaderboard-row{display:grid;grid-template-columns:2.5rem minmax(0,1fr) auto;align-items:center;gap:.75rem;padding:.78rem .3rem;border-bottom:1px solid #e9ece3;min-height:3.25rem}
+.leaderboard-row:last-child{border-bottom:0}
+.leaderboard-rank{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:#eef2e6;color:#68785d;font-size:.7rem;font-weight:750;font-variant-numeric:tabular-nums}
+.leaderboard-row:nth-child(-n+3) .leaderboard-rank{background:#e7edd8;color:#476441}
+.leaderboard-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem;font-weight:650;color:#3e5143}
+.leaderboard-points{font-family:var(--heading);font-size:.83rem;font-weight:750;color:#42684c;font-variant-numeric:tabular-nums;white-space:nowrap}
+.leaderboard-points small{font-family:var(--body);font-size:.56rem;font-weight:600;color:#87927f;margin-left:.2rem}
+.leaderboard-message{padding:1.5rem .5rem;text-align:center;color:#90998b;font-size:.75rem;line-height:1.6}
+.leaderboard-footnote{margin:.55rem .3rem .35rem;color:#9aa193;font-size:.58rem;line-height:1.6}
+@media(max-width:42.5rem){.leaderboard-section{padding-top:3.8rem}.leaderboard-heading{align-items:flex-start;flex-direction:column;gap:.6rem}.leaderboard-heading h2{font-size:1.65rem}.leaderboard-refresh{padding-bottom:0}.leaderboard-card{padding:.4rem .7rem}.leaderboard-row{grid-template-columns:2rem minmax(0,1fr) auto;gap:.5rem;padding:.72rem .15rem}.leaderboard-footnote{font-size:.55rem}}
+
 /* ===========================================================================
    Explicit dark theme. The light design above remains the default and is
    untouched; these overrides only apply after a student chooses dark mode.
@@ -6866,6 +6886,17 @@ html[data-theme="dark"] {
   --coral: #e0a589;
 }
 html[data-theme="dark"] body { background: var(--page); color: var(--ink); }
+html[data-theme="dark"] .leaderboard-card { border-color: var(--line); box-shadow: none; }
+html[data-theme="dark"] .leaderboard-row { border-color: #35433a; }
+html[data-theme="dark"] .leaderboard-rank,
+html[data-theme="dark"] .leaderboard-row:nth-child(-n+3) .leaderboard-rank { background: #344337; color: #c4ddbf; }
+html[data-theme="dark"] .leaderboard-name,
+html[data-theme="dark"] .leaderboard-points { color: #e0e9df; }
+html[data-theme="dark"] .leaderboard-intro,
+html[data-theme="dark"] .leaderboard-refresh,
+html[data-theme="dark"] .leaderboard-footnote,
+html[data-theme="dark"] .leaderboard-points small,
+html[data-theme="dark"] .leaderboard-message { color: #a2afa2; }
 html[data-theme="dark"] .site-header { background: rgba(24, 32, 28, .97); border-color: #344138; }
 html[data-theme="dark"] .main-nav a { color: #a5b0a5; }
 html[data-theme="dark"] .main-nav a:hover,
@@ -6888,6 +6919,7 @@ html[data-theme="dark"] .planner h2,
 html[data-theme="dark"] .study-card h3,
 html[data-theme="dark"] .daily h2,
 html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .leaderboard-heading h2,
 html[data-theme="dark"] .app-dialog h2 { color: #e8eee7; }
 html[data-theme="dark"] .eyebrow,
 html[data-theme="dark"] .text-button,
@@ -7663,6 +7695,21 @@ html[data-theme="dark"] .mock-dialog .mx-prev-coverage strong { color: #edf4eb !
         </article>
       </div>
       <p class="selection-status" aria-live="polite"><span><svg class="icon"><use href="#i-check"/></svg></span><span><strong id="selected-subject">QA selected</strong> <span id="selection-help">Choose a subject to open today’s practice space.</span></span></p>
+    </section>
+
+    <section class="leaderboard-section shell" id="leaderboard" aria-labelledby="leaderboard-heading">
+      <div class="leaderboard-heading" data-reveal="up">
+        <div>
+          <p class="eyebrow"><svg class="icon"><use href="#i-trend"/></svg>CELEBRATING CONSISTENCY</p>
+          <h2 id="leaderboard-heading">Orbit leaderboard</h2>
+          <p class="leaderboard-intro">Every student starts at 0 points. Practice, daily tracks and mocks move you up the all-time list.</p>
+        </div>
+        <div class="leaderboard-refresh"><svg class="icon"><use href="#i-clock"/></svg><span id="leaderboard-updated">Refreshes every hour</span></div>
+      </div>
+      <div class="leaderboard-card" aria-live="polite" aria-busy="true">
+        <ol class="leaderboard-list" id="leaderboard-list"><li class="leaderboard-message">Loading the all-time leaderboard…</li></ol>
+        <p class="leaderboard-footnote">Practice and daily tracks earn 2 points per correct answer, plus 5 for completion. Mocks earn 3 per correct answer plus 20 for completion. Scores are capped per activity.</p>
+      </div>
     </section>
 
     <section class="daily shell" id="daily-practice" aria-labelledby="daily-heading">
@@ -9017,6 +9064,16 @@ window.ORBIT_CONFIG = {
     };
   }
 
+  /* Return only the privacy-safe public aggregate, never another student's
+     attempts or account identifier. The database function is the sole public
+     access path and is safe for both guests and signed-in students. */
+  async function getLeaderboard() {
+    const db = sb();
+    if (!db) return { data: null, error: new Error('Leaderboard is not configured.') };
+    try { return await db.rpc('get_orbit_leaderboard'); }
+    catch (error) { return { data: null, error }; }
+  }
+
   /* Reload whatever the account holds. Used when the page is restored from a
      background tab, where the session may have been refreshed underneath us. */
   async function refresh() {
@@ -9039,7 +9096,7 @@ window.ORBIT_CONFIG = {
 
   window.ORBIT_AUTH = {
     init, subscribe, snapshot,
-    isSignedIn, canStart, recordAttempt, summary,
+    isSignedIn, canStart, recordAttempt, summary, getLeaderboard,
     signInWithProvider, signInWithEmail, signOut,
     providerStatus, takeOAuthError, cleanReturnUrl,
     isRecoveryPending, clearRecovery, updatePassword, sendPasswordReset,
@@ -273442,6 +273499,66 @@ window.ORBIT_B2_LEARNING = (function () {
       showLegal(btn.dataset.legal);
     });
   });
+
+  /* ---------------------------------------------------------------------
+     Public all-time leaderboard. Only the safe aggregate RPC is queried; the
+     browser never selects another student's profile or attempt records.
+     Refresh on load and then hourly (including when a suspended tab returns).
+     --------------------------------------------------------------------- */
+  const leaderboardList = $('#leaderboard-list');
+  const leaderboardCard = $('.leaderboard-card');
+  const leaderboardUpdated = $('#leaderboard-updated');
+  let leaderboardFetchedAt = 0;
+  let leaderboardLoading = false;
+
+  function renderLeaderboard(rows) {
+    leaderboardList.replaceChildren();
+    if (!rows.length) {
+      leaderboardList.append(node('li', 'leaderboard-message', 'No points recorded yet. Complete a practice set or mock to appear here.'));
+      return;
+    }
+    rows.slice(0, 10).forEach((row, index) => {
+      const item = node('li', 'leaderboard-row');
+      item.append(
+        node('span', 'leaderboard-rank', String(Number(row.rank) || index + 1)),
+        node('span', 'leaderboard-name', String(row.display_name || 'Orbit Scholar'))
+      );
+      const score = node('span', 'leaderboard-points');
+      score.append(document.createTextNode((Number(row.points) || 0).toLocaleString()));
+      score.append(node('small', '', 'pts'));
+      item.append(score);
+      leaderboardList.append(item);
+    });
+  }
+
+  async function refreshLeaderboard(force = false) {
+    if (!leaderboardList || leaderboardLoading) return;
+    if (!force && Date.now() - leaderboardFetchedAt < 60 * 60 * 1000) return;
+    leaderboardLoading = true;
+    leaderboardCard.setAttribute('aria-busy', 'true');
+    try {
+      const result = await auth.getLeaderboard();
+      if (result.error) throw result.error;
+      renderLeaderboard(Array.isArray(result.data) ? result.data : []);
+      leaderboardFetchedAt = Date.now();
+      leaderboardUpdated.textContent = 'Updated ' + new Date(leaderboardFetchedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' · refreshes hourly';
+    } catch {
+      if (!leaderboardFetchedAt) {
+        leaderboardList.replaceChildren(node('li', 'leaderboard-message', 'The leaderboard is temporarily unavailable. Please try again later.'));
+      }
+    } finally {
+      leaderboardLoading = false;
+      leaderboardCard.setAttribute('aria-busy', 'false');
+    }
+  }
+
+  if (leaderboardList) {
+    refreshLeaderboard(true);
+    window.setInterval(() => refreshLeaderboard(true), 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') refreshLeaderboard();
+    });
+  }
 
   /* ---------------------------------------------------------------------
      Public surface used by the rest of the app
