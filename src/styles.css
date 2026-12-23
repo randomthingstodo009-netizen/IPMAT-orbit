@@ -6853,3 +6853,207 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
 @media(prefers-reduced-motion:reduce){.pc-long-visual.is-speaking .pc-long-orbit-mark,.pc-long-visual.is-speaking .pc-long-bar-fill{animation:none}.pc-long-grid span{transition:none}}
 .pc-voice-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.45rem .65rem;margin:.75rem 0;padding:.7rem .8rem;border:1px solid #dfe6d6;border-radius:.6rem;background:#f7f9f0}.pc-voice-picker label{display:grid;gap:.3rem;color:#51664a;font-size:.69rem;font-weight:750}.pc-voice-select{width:100%;min-height:2.65rem;padding:.45rem .55rem;border:1px solid #d2dcc9;border-radius:.4rem;background:#fff;color:#334a38;font:inherit}.pc-voice-select:disabled{opacity:.7}.pc-voice-picker .secondary-button{min-height:2.65rem;white-space:nowrap}.pc-voice-help{grid-column:1/-1;color:#7b8771;font-size:.64rem;line-height:1.5}.pc-voice-picker button:disabled{opacity:.55}
 @media(max-width:42.5rem){.pc-voice-picker{grid-template-columns:minmax(0,1fr);align-items:stretch;padding:.65rem}.pc-voice-help{grid-column:auto}.pc-voice-picker .secondary-button{width:100%}}
+
+/* ===========================================================================
+   Explicit dark theme. The light design above remains the default and is
+   untouched; these overrides only apply after a student chooses dark mode.
+   =========================================================================== */
+html:not([data-theme="dark"]) { color-scheme: light; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #151c19;
+  --paper: #202a25;
+  --ink: #e5ece4;
+  --green: #8eb89a;
+  --deep-green: #b5d3ba;
+  --muted: #a0ada2;
+  --soft-text: #96a398;
+  --line: #39473e;
+  --lime: #bdcf82;
+  --sage: #2b3830;
+  --coral: #e0a589;
+}
+html[data-theme="dark"] body { background: var(--page); color: var(--ink); }
+html[data-theme="dark"] .site-header { background: rgba(24, 32, 28, .97); border-color: #344138; }
+html[data-theme="dark"] .main-nav a { color: #a5b0a5; }
+html[data-theme="dark"] .main-nav a:hover,
+html[data-theme="dark"] .main-nav a.active { color: var(--ink); }
+html[data-theme="dark"] .main-nav { background: #18201c; border-color: #344138; }
+html[data-theme="dark"] .ask-button,
+html[data-theme="dark"] .layout-toggle,
+html[data-theme="dark"] .theme-toggle { background: #232e27; color: #d9e5d9; border-color: #415147; }
+html[data-theme="dark"] .ask-button:hover,
+html[data-theme="dark"] .layout-toggle:hover,
+html[data-theme="dark"] .theme-toggle:hover,
+html[data-theme="dark"] .icon-button:hover { background: #314037; color: #f2f7f0; }
+.theme-toggle { border: 1px solid #e0e4d8; width: 2.25rem; height: 2.25rem; }
+.theme-toggle .icon { width: 1.05rem; height: 1.05rem; }
+@media (max-width: 42.5rem) {
+  .site-header .theme-toggle { width: 2rem; height: 2rem; }
+}
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .planner h2,
+html[data-theme="dark"] .study-card h3,
+html[data-theme="dark"] .daily h2,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .app-dialog h2 { color: #e8eee7; }
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .text-button,
+html[data-theme="dark"] .field-label,
+html[data-theme="dark"] .inline-link { color: #a9c9ae; }
+html[data-theme="dark"] .text-button:hover,
+html[data-theme="dark"] .inline-link:hover { color: #d1e5cf; }
+html[data-theme="dark"] .hero-description,
+html[data-theme="dark"] .planner-intro > p:not(.eyebrow),
+html[data-theme="dark"] .section-heading > p,
+html[data-theme="dark"] .card-description,
+html[data-theme="dark"] .subject-name,
+html[data-theme="dark"] .daily-description,
+html[data-theme="dark"] .dialog-subtitle,
+html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] .feedback-intro > p,
+html[data-theme="dark"] .feedback-privacy { color: #a8b3a9; }
+html[data-theme="dark"] .planner,
+html[data-theme="dark"] .study-card,
+html[data-theme="dark"] .app-dialog,
+html[data-theme="dark"] .mock-dialog,
+html[data-theme="dark"] .tutor-panel,
+html[data-theme="dark"] .tutor-head,
+html[data-theme="dark"] .tutor-side,
+html[data-theme="dark"] .tutor-msg.is-assistant .tutor-bubble { background-color: var(--paper); border-color: var(--line); }
+html[data-theme="dark"] .learn-card,
+html[data-theme="dark"] .practice-card,
+html[data-theme="dark"] .mock-card { background: linear-gradient(145deg, #202a25 63%, #29342d 100%); }
+html[data-theme="dark"] .strategy-card,
+html[data-theme="dark"] .strategy-card:hover,
+html[data-theme="dark"] .strategy-icon,
+html[data-theme="dark"] .strategy-status,
+html[data-theme="dark"] .saved-question,
+html[data-theme="dark"] .mock-result,
+html[data-theme="dark"] .content-item,
+html[data-theme="dark"] .question-option,
+html[data-theme="dark"] .dv-card,
+html[data-theme="dark"] .dv-panel,
+html[data-theme="dark"] .dv-day-card,
+html[data-theme="dark"] .dv-track-card { background-color: #29362e; border-color: #435347; color: #e0e9df; }
+html[data-theme="dark"] .strategy-copy > span:last-child,
+html[data-theme="dark"] .strategy-status,
+html[data-theme="dark"] .micro-label,
+html[data-theme="dark"] .step-label,
+html[data-theme="dark"] .subject-code,
+html[data-theme="dark"] .placeholder-note,
+html[data-theme="dark"] .daily-quote,
+html[data-theme="dark"] .tutor-list-when,
+html[data-theme="dark"] .tutor-empty,
+html[data-theme="dark"] .tutor-list-empty { color: #a5b3a4; }
+html[data-theme="dark"] .subject-row { border-color: #405045; }
+html[data-theme="dark"] .subject-row:hover,
+html[data-theme="dark"] .question-option:hover,
+html[data-theme="dark"] .secondary-button:hover,
+html[data-theme="dark"] .tutor-list-row:hover,
+html[data-theme="dark"] .tutor-list-row.is-current { background: #344238; }
+html[data-theme="dark"] .secondary-button,
+html[data-theme="dark"] .mock-tabs button,
+html[data-theme="dark"] .auth-mode-tab,
+html[data-theme="dark"] .tutor-idea { background: #28342d; border-color: #435347; color: #d1dfd1; }
+html[data-theme="dark"] .solid-button { color: #142019; border-color: #9dc6a5; background: #9dc6a5; }
+html[data-theme="dark"] .solid-button:hover { background: #b2d5b7; }
+html[data-theme="dark"] .app-dialog input,
+html[data-theme="dark"] .app-dialog textarea,
+html[data-theme="dark"] .app-dialog select,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .doubt-input-wrap,
+html[data-theme="dark"] .tutor-compose textarea,
+html[data-theme="dark"] .tutor-compose input { background-color: #18211c; border-color: #455449; color: #e1eae0; }
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #89978b; }
+html[data-theme="dark"] .icon-button { color: #bdc9bd; }
+html[data-theme="dark"] .account-avatar,
+html[data-theme="dark"] .account-button { color: #dce8dc; }
+html[data-theme="dark"] .account-button { background: #232e27; border-color: #415147; }
+html[data-theme="dark"] .site-footer { border-color: #354239; }
+html[data-theme="dark"] .footer-brand { color: #bbd4bd; }
+html[data-theme="dark"] .app-dialog::backdrop { background: #050907b8; }
+html[data-theme="dark"] .content-item p,
+html[data-theme="dark"] .mx-description,
+html[data-theme="dark"] .mx-prompt,
+html[data-theme="dark"] .mx-question-box,
+html[data-theme="dark"] .mx-passage,
+html[data-theme="dark"] .mx-review-card,
+html[data-theme="dark"] .mx-card,
+html[data-theme="dark"] .mx-topic-nav,
+html[data-theme="dark"] .mx-exam-side,
+html[data-theme="dark"] .mx-exam-main,
+html[data-theme="dark"] .mx-option,
+html[data-theme="dark"] .mx-review-option,
+html[data-theme="dark"] .mx-question-bar { background-color: #202a25; color: #e0e9df; border-color: #3d4b41; }
+html[data-theme="dark"] .mx-exam-top,
+html[data-theme="dark"] .mx-passage-header,
+html[data-theme="dark"] .mx-table th,
+html[data-theme="dark"] .mx-table td { border-color: #3d4b41; }
+html[data-theme="dark"] .mx-option:hover,
+html[data-theme="dark"] .mx-option.chosen,
+html[data-theme="dark"] .question-option.chosen { background-color: #344238; }
+html[data-theme="dark"] .mx-palette-item { background: #29362e; color: #cad7c9; border-color: #46564a; }
+html[data-theme="dark"] .mx-palette-item.current { background: #516b55; color: white; }
+html[data-theme="dark"] .mx-table { color: #dce5db; }
+html[data-theme="dark"] .tutor-notice { background: #382a25; border-color: #644739; color: #e8b9a4; }
+html[data-theme="dark"] .tutor-context,
+html[data-theme="dark"] .tutor-code,
+html[data-theme="dark"] .tutor-idea:hover { background: #2b3830; color: #d0e0d0; border-color: #435347; }
+html[data-theme="dark"] .tutor-compose { border-color: #3e4b42; }
+html[data-theme="dark"] .tutor-head { border-color: #39473e; }
+html[data-theme="dark"] .viewmode,
+html[data-theme="dark"] .viewmode-box { background-color: #202a25; color: #e5ece4; }
+html[data-theme="dark"] .viewmode-option { background: #29362e; border-color: #46564a; color: #dce6dc; }
+html[data-theme="dark"] .focus-visible,
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] input:focus-visible,
+html[data-theme="dark"] textarea:focus-visible { outline-color: #bdd58c; }
+html[data-theme="dark"] ::selection { background: #607d60; color: #fff; }
+/* Content loaded into dialogs includes the lesson, formula, account, and daily
+   practice modules. Their source palettes remain intact in light mode; here we
+   normalize their common surfaces and reading text without affecting media. */
+html[data-theme="dark"] .app-dialog p,
+html[data-theme="dark"] .app-dialog li,
+html[data-theme="dark"] .app-dialog label,
+html[data-theme="dark"] .app-dialog small,
+html[data-theme="dark"] .app-dialog summary,
+html[data-theme="dark"] .app-dialog .dv-sub,
+html[data-theme="dark"] .app-dialog .dv-wordlist li,
+html[data-theme="dark"] .app-dialog .dv-idiomlist li,
+html[data-theme="dark"] .app-dialog .dv-pos,
+html[data-theme="dark"] .app-dialog .dv-idiom-meaning,
+html[data-theme="dark"] .app-dialog .dv-bar-label,
+html[data-theme="dark"] .app-dialog .dv-card p { color: #bac6bb; }
+html[data-theme="dark"] .app-dialog h3,
+html[data-theme="dark"] .app-dialog h4,
+html[data-theme="dark"] .app-dialog .dv-title,
+html[data-theme="dark"] .app-dialog .dv-eyebrow,
+html[data-theme="dark"] .app-dialog .dv-badge,
+html[data-theme="dark"] .app-dialog .dv-stat strong,
+html[data-theme="dark"] .app-dialog a { color: #d9e8d9; }
+html[data-theme="dark"] .app-dialog [class*="-card"],
+html[data-theme="dark"] .app-dialog [class*="-panel"],
+html[data-theme="dark"] .app-dialog [class*="-tile"],
+html[data-theme="dark"] .app-dialog [class*="-item"],
+html[data-theme="dark"] .app-dialog [class*="-option"],
+html[data-theme="dark"] .app-dialog [class*="-row"],
+html[data-theme="dark"] .app-dialog [class*="-box"],
+html[data-theme="dark"] .app-dialog [class*="-notice"],
+html[data-theme="dark"] .app-dialog [class*="-callout"] {
+  border-color: #435247;
+}
+html[data-theme="dark"] .app-dialog .dv-progress { background: #39473e; }
+html[data-theme="dark"] .app-dialog .dv-card,
+html[data-theme="dark"] .app-dialog .dv-stats > div,
+html[data-theme="dark"] .app-dialog .dv-preview,
+html[data-theme="dark"] .app-dialog .dv-stage { background-color: #202a25; color: #e0e9df; }
+html[data-theme="dark"] .auth-mode-tab.is-active { background: #3b4a3f; color: #f0f6ee; }
+html[data-theme="dark"] .mx-passage-details,
+html[data-theme="dark"] .mx-passage-details summary,
+html[data-theme="dark"] .mx-explanation,
+html[data-theme="dark"] .mx-shortcut { color: #c1d1bf; }
