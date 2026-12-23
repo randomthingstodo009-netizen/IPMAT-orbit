@@ -938,6 +938,14 @@ const overlayButton = (re) => {
   const prompt = text(document.querySelector('.mx-prompt'));
   check('first question rendered', prompt.length > 10, prompt.slice(0, 50));
   check('short-answer section shows a typed input', !!document.querySelector('.mx-sa-input'));
+  click(themeToggle);
+  const examPromptColor = window.getComputedStyle(document.querySelector('.mx-prompt')).color;
+  const answerInput = document.querySelector('.mx-sa-wrap .mx-sa-input');
+  check('dark exam question text stays readable on the dark question card',
+    examPromptColor === 'rgb(232, 240, 232)', examPromptColor);
+  check('dark exam numeric input has a readable light foreground',
+    window.getComputedStyle(answerInput).color === 'rgb(242, 247, 241)');
+  click(themeToggle);
   check('short-answer section shows no options', document.querySelectorAll('.mx-option input[type=radio]').length === 0,
     String(document.querySelectorAll('.mx-option input[type=radio]').length));
   check('palette lists section questions', document.querySelectorAll('.mx-palette-item').length === 15,
