@@ -945,6 +945,10 @@ const overlayButton = (re) => {
     examPromptColor === 'rgb(232, 240, 232)', examPromptColor);
   check('dark exam numeric input has a readable light foreground',
     window.getComputedStyle(answerInput).color === 'rgb(242, 247, 241)');
+  const numpadKey = document.querySelector('.mx-numpad-key');
+  const numpadBackground = window.getComputedStyle(numpadKey).backgroundColor;
+  check('dark exam keypad uses the matching dark surface palette',
+    numpadBackground === 'rgb(51, 66, 56)', numpadBackground || 'no computed background');
   click(themeToggle);
   check('short-answer section shows no options', document.querySelectorAll('.mx-option input[type=radio]').length === 0,
     String(document.querySelectorAll('.mx-option input[type=radio]').length));
