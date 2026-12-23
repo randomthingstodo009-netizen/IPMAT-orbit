@@ -380,6 +380,15 @@
 
     <div class="auth-signedin" id="auth-signedin" hidden>
       <p class="auth-signedin-name" id="auth-signedin-name"></p>
+      <form id="display-name-form" class="display-name-form">
+        <label class="field-label" for="profile-display-name">Leaderboard display name</label>
+        <div class="display-name-controls">
+          <input id="profile-display-name" name="displayName" type="text" minlength="2" maxlength="32" autocomplete="nickname" required aria-describedby="display-name-help display-name-status">
+          <button type="submit" class="secondary-button" id="display-name-save">Save name</button>
+        </div>
+        <p class="display-name-help" id="display-name-help">This name is public on the leaderboard. Choose a respectful name; vulgar or inappropriate names are blocked.</p>
+        <p class="display-name-status" id="display-name-status" role="status" aria-live="polite"></p>
+      </form>
       <!-- Optional, at the top so it is easy to find, and worded so it can
            never read as a charge. -->
       <section class="profile-thanks" id="profile-thanks" data-thanks aria-labelledby="profile-thanks-title">

@@ -150,6 +150,10 @@
       $('#auth-title').textContent = 'You’re signed in';
       $('#auth-sub').textContent = 'Your scores and accuracy are saved to this account.';
       $('#auth-signedin-name').textContent = 'Hi, ' + name + '.';
+      const displayNameInput = $('#profile-display-name');
+      if (displayNameInput && document.activeElement !== displayNameInput) {
+        displayNameInput.value = String(auth.snapshot().profile?.display_name || name).slice(0, 32);
+      }
       // Offer a password only while the account does not already have one, and
       // explain which methods currently work.
       const providers = auth.accountProviders();
@@ -487,6 +491,34 @@
     $('#auth-dialog').close();
     toast('Signed out. You’re browsing as a guest.');
   });
+
+  const displayNameForm = $('#display-name-form');
+  if (displayNameForm) {
+    displayNameForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const input = $('#profile-display-name');
+      const status = $('#display-name-status');
+      const saveButton = $('#display-name-save');
+      status.textContent = '';
+      status.classList.remove('is-error', 'is-success');
+      saveButton.disabled = true;
+      const result = await auth.updateDisplayName(input.value);
+      saveButton.disabled = false;
+      if (!result.ok) {
+        status.textContent = result.error;
+        status.classList.add('is-error');
+        return;
+      }
+      input.value = result.displayName;
+      status.textContent = 'Name saved. The public leaderboard will show it on its next hourly refresh.';
+      status.classList.add('is-success');
+    });
+    $('#profile-display-name').addEventListener('input', () => {
+      const status = $('#display-name-status');
+      status.textContent = '';
+      status.classList.remove('is-error', 'is-success');
+    });
+  }
 
   $('#auth-view-progress').addEventListener('click', () => {
     $('#auth-dialog').close();

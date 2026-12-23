@@ -184,6 +184,34 @@
     return clean.slice(0, 1).toUpperCase();
   }
 
+  const BLOCKED_DISPLAY_WORDS = Object.freeze([
+    'asshole', 'bastard', 'bitch', 'bullshit', 'cocksucker', 'cunt', 'dickhead',
+    'faggot', 'fuck', 'fucking', 'motherfucker', 'nigga', 'nigger', 'piss',
+    'pussy', 'shit', 'slut', 'stfu', 'whore', 'wanker'
+  ]);
+
+  function validateDisplayName(value) {
+    const name = String(value == null ? '' : value).trim().replace(/\s+/g, ' ');
+    const length = Array.from(name).length;
+    if (length < 2 || length > 32) {
+      return { ok: false, error: 'Use a display name between 2 and 32 characters.' };
+    }
+    if (!/^[\p{L}\p{N}][\p{L}\p{N} .'’_-]{1,31}$/u.test(name)) {
+      return { ok: false, error: 'Use letters, numbers, spaces, apostrophes, periods, underscores or hyphens.' };
+    }
+    const folded = name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+    const containsBlockedWord = BLOCKED_DISPLAY_WORDS.some(word => {
+      const spaced = word.split('').join('[\\s._-]*');
+      const separated = word.split('').join('[\\s._-]+');
+      return new RegExp('(^|[^\\p{L}\\p{N}])' + spaced + '($|[^\\p{L}\\p{N}])', 'u').test(folded)
+        || new RegExp(separated, 'u').test(folded);
+    });
+    if (containsBlockedWord) {
+      return { ok: false, error: 'Please choose a respectful display name.' };
+    }
+    return { ok: true, value: name };
+  }
+
   /* ---------------------------------------------------------------------
      Remote progress
      --------------------------------------------------------------------- */
@@ -968,6 +996,29 @@
     };
   }
 
+  /* Save the account's public-facing name. Validation also runs in the
+     database trigger so a direct API call cannot bypass the moderation rules. */
+  async function updateDisplayName(value) {
+    const checked = validateDisplayName(value);
+    if (!checked.ok) return checked;
+    const db = sb();
+    if (!db || !state.session) return { ok: false, error: 'Sign in to change your display name.' };
+    try {
+      const { data, error } = await db.from('profiles')
+        .update({ display_name: checked.value })
+        .eq('id', state.session.user.id)
+        .select('display_name')
+        .maybeSingle();
+      if (error) return { ok: false, error: error.message || 'Could not save your display name.' };
+      if (!data) return { ok: false, error: 'Your account profile could not be found. Please sign in again.' };
+      state.profile = { ...(state.profile || {}), display_name: data.display_name || checked.value };
+      emit();
+      return { ok: true, displayName: state.profile.display_name };
+    } catch (error) {
+      return { ok: false, error: (error && error.message) || 'Could not save your display name.' };
+    }
+  }
+
   /* Return only the privacy-safe public aggregate, never another student's
      attempts or account identifier. The database function is the sole public
      access path and is safe for both guests and signed-in students. */
@@ -1001,6 +1052,7 @@
   window.ORBIT_AUTH = {
     init, subscribe, snapshot,
     isSignedIn, canStart, recordAttempt, summary, getLeaderboard,
+    validateDisplayName, updateDisplayName,
     signInWithProvider, signInWithEmail, signOut,
     providerStatus, takeOAuthError, cleanReturnUrl,
     isRecoveryPending, clearRecovery, updatePassword, sendPasswordReset,

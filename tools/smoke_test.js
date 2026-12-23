@@ -32,10 +32,16 @@ var supabase = { createClient: function () {
       if (name !== 'get_orbit_leaderboard') return { data: null, error: new Error('unexpected RPC') };
       return { data: Array.from({ length: 12 }, (_, i) => ({ rank: i + 1, display_name: 'Scholar ' + (i + 1), points: i < 5 ? 100 - i * 10 : 0 })), error: null };
     },
-    from: function () { return { select: function () { return this; }, eq: function () { return this; },
-      order: function () { return this; }, limit: function () { return this; },
-      maybeSingle: async () => ({ data: null, error: null }), upsert: async () => ({ error: null }),
-      then: function (r) { return Promise.resolve({ data: [], error: null }).then(r); } }; } };
+    from: function () {
+      var updateValues = null;
+      var query = { select: function () { return query; }, eq: function () { return query; },
+        order: function () { return query; }, limit: function () { return query; },
+        update: function (values) { updateValues = values; return query; },
+        maybeSingle: async function () { return { data: updateValues ? { display_name: updateValues.display_name } : null, error: null }; },
+        upsert: async () => ({ error: null }),
+        then: function (r) { return Promise.resolve({ data: [], error: null }).then(r); } };
+      return query;
+    } };
 } };
 </script>`;
 const s0 = html.indexOf('<script>var supabase=');
@@ -102,6 +108,24 @@ const overlayButton = (re) => {
       && text(leaderboardRows[9].querySelector('.leaderboard-name')) === 'Scholar 10'
       && text(leaderboardRows[9].querySelector('.leaderboard-points')) === '0pts'
       && document.querySelector('#leaderboard-updated').textContent.includes('refreshes hourly'));
+
+  const validNameCheck = window.ORBIT_AUTH.validateDisplayName('Aarya Sharma').ok;
+  const blockedNameProbe = String.fromCharCode(102, 117, 99, 107);
+  const disguisedNameProbe = blockedNameProbe.split('').join('.');
+  check('display-name validation permits a normal name and rejects inappropriate or disguised language',
+    validNameCheck && !window.ORBIT_AUTH.validateDisplayName(blockedNameProbe).ok
+      && !window.ORBIT_AUTH.validateDisplayName(disguisedNameProbe).ok);
+  click(document.querySelector('#account-button'));
+  check('signed-in account offers a public leaderboard-name editor',
+    !!document.querySelector('#display-name-form') && !document.querySelector('#auth-signedin').hidden);
+  const nameInput = document.querySelector('#profile-display-name');
+  nameInput.value = 'Nadia Orbit';
+  document.querySelector('#display-name-form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  await wait(0);
+  check('display-name editor saves and reflects the new account name',
+    document.querySelector('#display-name-status').classList.contains('is-success')
+      && document.querySelector('#account-label').textContent === 'Nadia Orbit');
+  document.querySelector('#auth-dialog').close();
 
   // ---- theme preference ------------------------------------------------ //
   const themeToggle = document.querySelector('#theme-toggle');
