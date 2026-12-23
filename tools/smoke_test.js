@@ -28,6 +28,10 @@ var supabase = { createClient: function () {
       if (k === 'getUser') return async () => ({ data: { user: s.user }, error: null });
       return async () => ({ data: {}, error: null });
     } }),
+    rpc: async function (name) {
+      if (name !== 'get_orbit_leaderboard') return { data: null, error: new Error('unexpected RPC') };
+      return { data: Array.from({ length: 12 }, (_, i) => ({ rank: i + 1, display_name: 'Scholar ' + (i + 1), points: i < 5 ? 100 - i * 10 : 0 })), error: null };
+    },
     from: function () { return { select: function () { return this; }, eq: function () { return this; },
       order: function () { return this; }, limit: function () { return this; },
       maybeSingle: async () => ({ data: null, error: null }), upsert: async () => ({ error: null }),
@@ -90,6 +94,14 @@ const overlayButton = (re) => {
 
 (async () => {
   await wait(60);
+
+  const leaderboardRows = [...document.querySelectorAll('#leaderboard-list .leaderboard-row')];
+  check('leaderboard renders only the top ten safe aggregate rows',
+    leaderboardRows.length === 10 && text(leaderboardRows[0].querySelector('.leaderboard-name')) === 'Scholar 1'
+      && text(leaderboardRows[0].querySelector('.leaderboard-points')) === '100pts'
+      && text(leaderboardRows[9].querySelector('.leaderboard-name')) === 'Scholar 10'
+      && text(leaderboardRows[9].querySelector('.leaderboard-points')) === '0pts'
+      && document.querySelector('#leaderboard-updated').textContent.includes('refreshes hourly'));
 
   // ---- theme preference ------------------------------------------------ //
   const themeToggle = document.querySelector('#theme-toggle');
