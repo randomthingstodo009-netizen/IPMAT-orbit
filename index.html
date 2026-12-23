@@ -7081,6 +7081,56 @@ html[data-theme="dark"] .mx-passage-details,
 html[data-theme="dark"] .mx-passage-details summary,
 html[data-theme="dark"] .mx-explanation,
 html[data-theme="dark"] .mx-shortcut { color: #c1d1bf; }
+/* Exam-specific legacy rules use !important to lock in the printed-paper
+   palette. Reassert readable foregrounds only in dark mode so those rules do
+   not leave dark text sitting on a dark question card. */
+html[data-theme="dark"] .mock-dialog.exam-mode .mx-question-box {
+  background: #202a25 !important;
+  border-color: #3d4b41 !important;
+  color: #e0e9df;
+}
+html[data-theme="dark"] .mock-dialog.exam-mode .mx-prompt {
+  color: #e8f0e8 !important;
+}
+html[data-theme="dark"] .mock-dialog.exam-mode .mx-sa-label {
+  color: #c2d0c3 !important;
+}
+html[data-theme="dark"] .mock-dialog.exam-mode .mx-sa-wrap .mx-sa-input {
+  background: #101814 !important;
+  border-color: #58695c !important;
+  color: #f2f7f1 !important;
+}
+html[data-theme="dark"] .mock-dialog.exam-mode .mx-sa-input::placeholder {
+  color: #b0beb1 !important;
+  opacity: 1;
+}
+html[data-theme="dark"] .mock-dialog.exam-mode .mx-sa-note {
+  color: #aebcaf !important;
+}
+html[data-theme="dark"] .mock-dialog.exam-mode .mx-resume-banner {
+  background: #29362e !important;
+  border-color: #435347 !important;
+  color: #e0e9df !important;
+}
+/* The phone action strip has two independently-sized columns. Keep both
+   columns shrinkable so the right-hand Previous/Next stack cannot cover the
+   left-hand response controls at narrow viewport widths. */
+@media (max-width: 42.5rem) {
+  html[data-theme="dark"][data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr) !important;
+  }
+  html[data-theme="dark"][data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-left,
+  html[data-theme="dark"][data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-right {
+    min-width: 0 !important;
+  }
+  html[data-theme="dark"][data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions button {
+    min-width: 0 !important;
+    padding-left: 0.25rem !important;
+    padding-right: 0.25rem !important;
+    font-size: 0.72rem !important;
+    white-space: normal !important;
+  }
+}
 
 /* Additive, self-contained scroll companion. All selectors are scoped to #orbit-buddy. */
 #orbit-buddy {
