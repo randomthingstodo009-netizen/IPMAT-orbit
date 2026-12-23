@@ -107,6 +107,16 @@ const overlayButton = (re) => {
     document.documentElement.dataset.theme === 'light'
       && window.localStorage.getItem('orbit.theme') === 'light'
       && themeToggle.getAttribute('aria-pressed') === 'false');
+  check('Percentages pilot chapter and video payload are removed',
+    !document.querySelector('#percentage-chapter-open')
+      && !window.ORBIT_PERCENTAGE_CHAPTER
+      && !window.ORBIT_PERCENTAGE_LECTURES
+      && !window.ORBIT_PERCENTAGE_AUDIO);
+  const percentageFormulaTopic = window.ORBIT_QA_FORMULAS?.areas
+    ?.find(area => area.key === 'Arithmetic')?.topics
+    ?.find(topic => topic.key === 'Percentages');
+  check('core Percentages formulas and practice content remain available',
+    !!percentageFormulaTopic && Object.keys(window.ORBIT_MOCK_DATA.bank).length > 2000);
 
   // ---- data ------------------------------------------------------------ //
   const data = window.ORBIT_MOCK_DATA;
