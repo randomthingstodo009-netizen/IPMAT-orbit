@@ -107,14 +107,21 @@ const overlayButton = (re) => {
       && text(leaderboardRows[0].querySelector('.leaderboard-points')) === '100pts'
       && text(leaderboardRows[9].querySelector('.leaderboard-name')) === 'Scholar 10'
       && text(leaderboardRows[9].querySelector('.leaderboard-points')) === '0pts'
-      && document.querySelector('#leaderboard-updated').textContent.includes('refreshes hourly'));
+      && document.querySelector('#leaderboard-updated').textContent.includes('refreshes hourly')
+      && document.querySelector('.leaderboard-intro').textContent.includes('15-day season')
+      && document.querySelector('#leaderboard-list').textContent.includes('Scholar 1'));
 
-  const validNameCheck = window.ORBIT_AUTH.validateDisplayName('Aarya Sharma').ok;
-  const blockedNameProbe = String.fromCharCode(102, 117, 99, 107);
-  const disguisedNameProbe = blockedNameProbe.split('').join('.');
-  check('display-name validation permits a normal name and rejects inappropriate or disguised language',
-    validNameCheck && !window.ORBIT_AUTH.validateDisplayName(blockedNameProbe).ok
-      && !window.ORBIT_AUTH.validateDisplayName(disguisedNameProbe).ok);
+  const validEnglishName = window.ORBIT_AUTH.validateDisplayName('Aarya Sharma').ok;
+  const validHindiNames = window.ORBIT_AUTH.validateDisplayName('आकाश').ok
+    && window.ORBIT_AUTH.validateDisplayName('दीपक').ok;
+  const blockedEnglishName = String.fromCharCode(102, 117, 99, 107);
+  const disguisedEnglishName = blockedEnglishName.split('').join('.');
+  const blockedHindiName = 'चूतिया';
+  check('display-name validation permits ordinary English and Hindi names and blocks abuse in both languages',
+    validEnglishName && validHindiNames
+      && !window.ORBIT_AUTH.validateDisplayName(blockedEnglishName).ok
+      && !window.ORBIT_AUTH.validateDisplayName(disguisedEnglishName).ok
+      && !window.ORBIT_AUTH.validateDisplayName(blockedHindiName).ok);
   click(document.querySelector('#account-button'));
   check('signed-in account offers a public leaderboard-name editor',
     !!document.querySelector('#display-name-form') && !document.querySelector('#auth-signedin').hidden);

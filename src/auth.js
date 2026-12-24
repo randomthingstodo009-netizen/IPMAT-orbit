@@ -187,7 +187,8 @@
   const BLOCKED_DISPLAY_WORDS = Object.freeze([
     'asshole', 'bastard', 'bitch', 'bullshit', 'cocksucker', 'cunt', 'dickhead',
     'faggot', 'fuck', 'fucking', 'motherfucker', 'nigga', 'nigger', 'piss',
-    'pussy', 'shit', 'slut', 'stfu', 'whore', 'wanker'
+    'pussy', 'shit', 'slut', 'stfu', 'whore', 'wanker',
+    'चूतिया', 'भोसड़ी', 'भोसड़ीके', 'मादरचोद', 'बहनचोद', 'हरामी', 'लंड', 'गांड'
   ]);
 
   function validateDisplayName(value) {
@@ -196,13 +197,14 @@
     if (length < 2 || length > 32) {
       return { ok: false, error: 'Use a display name between 2 and 32 characters.' };
     }
-    if (!/^[\p{L}\p{N}][\p{L}\p{N} .'’_-]{1,31}$/u.test(name)) {
+    if (!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} .'’_-]{1,31}$/u.test(name)) {
       return { ok: false, error: 'Use letters, numbers, spaces, apostrophes, periods, underscores or hyphens.' };
     }
     const folded = name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
     const containsBlockedWord = BLOCKED_DISPLAY_WORDS.some(word => {
-      const spaced = word.split('').join('[\\s._-]*');
-      const separated = word.split('').join('[\\s._-]+');
+      const normalizedWord = word.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+      const spaced = normalizedWord.split('').join('[\\s._-]*');
+      const separated = normalizedWord.split('').join('[\\s._-]+');
       return new RegExp('(^|[^\\p{L}\\p{N}])' + spaced + '($|[^\\p{L}\\p{N}])', 'u').test(folded)
         || new RegExp(separated, 'u').test(folded);
     });

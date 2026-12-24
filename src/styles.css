@@ -6831,7 +6831,7 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
 .feedback-empty{grid-column:1/-1;background:#f8faf4;border:1px dashed #d7dfce;border-radius:.6rem;padding:1rem;color:#7f8978;font-size:.75rem;line-height:1.6}
 @media(max-width:42.5rem){.public-feedback{grid-template-columns:minmax(0,1fr);gap:1.25rem;padding:1.25rem;margin-top:3rem}.feedback-intro h2{font-size:1.55rem}.feedback-wall{grid-column:auto}.feedback-wall-heading{align-items:flex-start}}
 
-/* ---------- All-time Orbit leaderboard ---------- */
+/* ---------- Seasonal Orbit leaderboard ---------- */
 .leaderboard-section{padding-top:5.5rem;scroll-margin-top:2rem}
 .leaderboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem}
 .leaderboard-heading h2{font-size:2rem;line-height:1.25;font-weight:750;letter-spacing:-.08rem;margin-top:.55rem}
