@@ -17,16 +17,11 @@ explicitly registered in `orbit_site_catalog`, with a 120-per-minute global
 uncached-fetch budget. Monitor B2/Supabase usage and availability; this budget
 is not a complete abuse-prevention or cost-control solution.
 
-The website's **New resources** section appears only when the catalog contains
-published entries. PDFs and images open separately. JSON resources may contain
-`body` and `questions` (each question can contain `question`, `options` and
-`explanation`); the page renders them as text. Separately, catalog entries of
+The generic home resources section is not displayed. Catalog entries of
 kind `mock` can appear in the existing full-length, sectional, practice and
 previous-year shelves. They use the same timer, scoring, sign-in gate, saved
-sessions and question review. If the catalog is
-empty or offline, the extra section is hidden and existing content remains
-available. A B2 sitting or review needs the catalog and asset to be available;
-failed loads leave saved attempts intact.
+sessions and question review. If the catalog or asset is unavailable, existing
+local content remains available and failed B2 loads leave saved attempts intact.
 
 ## Publishing workflow
 

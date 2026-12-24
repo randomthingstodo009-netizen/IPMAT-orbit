@@ -243,6 +243,124 @@ window.initOrbitMocks = function (deps) {
       note: 'set by NTA for IIM Jammu and IIM Bodh Gaya' }
   ];
 
+  // Supplemental CAT Slot 2/3 cross-checks and in-app read-only CAT 2026 PDF viewers.
+  // The 2026 files are third-party-hosted and their official label is unverified.
+  const CAT_EXTERNAL_SLOT_SOURCES = [
+    { year: 2018, slots: [2] }, { year: 2019, slots: [2] },
+    { year: 2020, slots: [2, 3] }, { year: 2021, slots: [2, 3] },
+    { year: 2022, slots: [2, 3] }, { year: 2023, slots: [2, 3] },
+    { year: 2024, slots: [2, 3] }, { year: 2025, slots: [2, 3] }
+  ];
+
+  function catExternalSourcePanel() {
+    const panel = h('section', 'mx-cat-source-panel');
+    panel.setAttribute('aria-labelledby', 'mx-cat-source-heading');
+    const heading = h('h3', '', 'CAT Slot 2 & 3 source cross-checks');
+    heading.id = 'mx-cat-source-heading';
+    panel.append(heading);
+    const note = h('p', '');
+    const nativeCat2026Count = DATA.papers.filter(p => /^cat-pyq-2026-slot-(\d+)$/.test(p.id || '')).length;
+    note.textContent = nativeCat2026Count === 3
+      ? 'These are supplemental provenance links, not Orbit-built mocks. CAT 2026 Slots 1–3 are native Orbit tests above, built from 2IIM secondary transcriptions; their candidate keys remain unscored until independent reconciliation. The Collegedunia PDFs are only references, not the tests.'
+      : 'These are supplemental provenance links, not Orbit-built mocks. CAT 2026 native test imports are still pending; the embedded third-party PDFs are reference-only, not interactive or scored Orbit papers. Other imported CAT answers remain unscored pending independent reconciliation.';
+    panel.append(note);
+
+    const grid = h('div', 'mx-cat-source-grid');
+    CAT_EXTERNAL_SLOT_SOURCES.forEach(({ year, slots }) => slots.forEach(slot => {
+      const link = h('a', 'mx-cat-source-link');
+      link.href = `https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-${year}-slot-${slot}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = `CAT ${year} · Slot ${slot} — Apti4all questions, keys & solutions ↗`;
+      grid.append(link);
+    }));
+    const bank = h('a', 'mx-cat-source-link mx-cat-source-bank');
+    bank.href = 'https://online.2iim.com/CAT-question-paper/';
+    bank.target = '_blank';
+    bank.rel = 'noopener noreferrer';
+    bank.textContent = '2IIM CAT 2026 · Slot 1–3 section source pages ↗';
+    grid.append(bank);
+    panel.append(grid);
+
+    const twoIim = h('div', 'mx-cat-2iim-links');
+    twoIim.append(h('strong', '', '2IIM · CAT 2025 Slot 2/3 section pages: '));
+    [2, 3].forEach(slot => {
+      ['VARC', 'DILR', 'Quant'].forEach((section, index) => {
+        if (slot !== 2 || index !== 0) twoIim.append(document.createTextNode(' · '));
+        const link = h('a', '', `Slot ${slot} ${section}`);
+        link.href = `https://online.2iim.com/CAT-question-paper/CAT-2025-Question-Paper-Slot-${slot}-${section}/`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        twoIim.append(link);
+      });
+    });
+    panel.append(twoIim);
+    return panel;
+  }
+
+  const CAT_2026_PDF_SOURCES = [
+    { slot: 1, url: 'https://image-static.collegedunia.com/public/image/1796299813_cat-2026-nov-29-slot-1-official-question-paper.pdf' },
+    { slot: 2, url: 'https://image-static.collegedunia.com/public/image/1796299814_cat-2026-nov-29-slot-2-official-question-paper.pdf' },
+    { slot: 3, url: 'https://image-static.collegedunia.com/public/image/1796299814_cat-2026-nov-29-slot-3-official-question-paper.pdf' },
+  ];
+
+  function missingCat2026SourceSlots() {
+    const imported = new Set(DATA.papers.map(p => {
+      const match = /^cat-pyq-2026-slot-(\d+)$/.exec(p.id || '');
+      return match ? Number(match[1]) : 0;
+    }));
+    return CAT_2026_PDF_SOURCES.filter(({ slot }) => !imported.has(slot));
+  }
+
+  function cat2026SourceShelf() {
+    const missing = missingCat2026SourceSlots();
+    if (!missing.length) return null;
+    const shelf = h('section', 'mx-cat-2026-shelf');
+    shelf.append(h('h3', '', 'CAT 2026 · Native test imports'));
+    shelf.append(h('p', 'mx-cat-2026-warning',
+      'Any imported CAT 2026 slots appear above as normal interactive Orbit tests. These remaining source PDFs are reference-only fallbacks—not tests: third-party-hosted, view-only, not independently authenticated, and not scored.'));
+    const grid = h('div', 'mx-grid');
+    missing.forEach(({ slot }) => {
+      const card = h('article', 'mx-card mx-cat-2026-paper-card');
+      const top = h('div', 'mx-card-top');
+      top.append(h('span', 'mx-badge', 'CAT previous-year source'));
+      card.append(top);
+      card.append(h('h3', '', `CAT 2026 · Slot ${slot}`));
+      card.append(h('p', 'mx-sub', 'Third-party PDF reference only · not an interactive Orbit test'));
+      const actions = h('div', 'mx-row');
+      actions.append(btn('View reference PDF', 'solid-button', () => renderCat2026PaperViewer(slot)));
+      card.append(actions);
+      grid.append(card);
+    });
+    shelf.append(grid);
+    return shelf;
+  }
+
+  function renderCat2026PaperViewer(slot) {
+    const source = CAT_2026_PDF_SOURCES.find(item => item.slot === slot);
+    if (!source) return;
+    stopTick();
+    destroyCalculator();
+    dialog.classList.remove('exam-mode');
+    dialog.classList.add('is-wide');
+    setHeader('MOCK / PREVIOUS YEAR / CAT 2026', `Slot ${slot} · reference only`,
+      'Not a test. This is a third-party PDF reference; native question import and provenance verification are still pending.');
+    body.replaceChildren();
+    body.append(btn('‹ CAT papers', 'mx-link', () => renderCatalogue('prev-full', undefined, undefined, undefined, 'cat')));
+    const viewer = h('section', 'mx-cat-2026-viewer');
+    viewer.append(h('p', 'mx-cat-2026-warning',
+      'Not a test. This third-party reference PDF is embedded for convenience; answer entry, timing, and scoring are not available in this viewer.'));
+    const frame = h('iframe', 'mx-cat-2026-pdf-frame');
+    frame.title = `CAT 2026 Slot ${slot} source question paper`;
+    frame.src = source.url;
+    frame.loading = 'lazy';
+    frame.referrerPolicy = 'no-referrer';
+    viewer.append(frame);
+    body.append(viewer);
+    open();
+    setTimeout(() => { dialog.scrollTop = 0; const db = $('#mock-dialog-body'); if (db) db.scrollTop = 0; }, 20);
+  }
+
   // The papers on the Previous Year shelf, grouped by exam, in the order a
   // student looks for them, newest year first inside each group. An exam this
   // list does not name still gets a group, headed by its own pattern key, so a
@@ -692,8 +810,8 @@ window.initOrbitMocks = function (deps) {
   // that is how four real JIPMAT papers stayed unread behind this menu.
   const PREVIOUS_ROWS = [
     { key: 'prev-full', title: 'Full Length Papers',
-      note: 'Actual past papers plus clearly marked partial source extracts — CAT, IIM Indore, IIM Rohtak and JIPMAT, ' +
-        'each under its own heading; partial extracts are not full mocks' },
+      note: 'Actual past papers plus clearly marked source documents — CAT, IIM Indore, IIM Rohtak and JIPMAT, ' +
+        'each under its own heading; view-only PDFs are not interactive mocks' },
     { key: 'prev-topic', title: 'Topic Wise',
       note: 'Past questions grouped by topic, with each exam kept separate' },
   ];
@@ -914,7 +1032,7 @@ window.initOrbitMocks = function (deps) {
     const sets = setsFor(section, institute);
     const totalQs = sets.reduce((n, x) => n + x.questionCount, 0);
     const catCoverageNote = institute === 'cat'
-      ? ' CAT topic practice includes only scoreable questions from the available source records. Partial QA extracts for 2018–19 and checked papers for 2020, 2021 Slot 1, 2023 Slot 1 and 2024 Slot 1 are represented. Void/unscored CAT 2025 source records are excluded. These are secondary-source transcriptions, not official IIM response sheets. CAT 2022 and CAT 2026 records are not currently in Orbit; no missing questions or keys are invented.'
+      ? ' CAT topic practice includes only scoreable questions from the available source records. It includes partial QA extracts for 2018–19 and independently checked questions from CAT 2020, 2021 Slot 1, 2023 Slot 1 and 2024 Slot 1. Unscored CAT archive items, including 2022 and 2025, are excluded from topic practice; 2026 is not yet imported into Orbit. These are secondary-source transcriptions, not official IIM response sheets; no missing questions or keys are invented.'
       : '';
     setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
       (INSTITUTE_NAME[institute] || institute) + ' — ' + sectionLabel,
@@ -1367,6 +1485,11 @@ window.initOrbitMocks = function (deps) {
         shelfNav.append(row);
         body.append(shelfNav);
       }
+      if (curCat === 'prev-full' && examFilter === 'cat') {
+        const sourceShelf = cat2026SourceShelf();
+        if (sourceShelf) body.append(sourceShelf);
+        body.append(catExternalSourcePanel());
+      }
       function paperCard(paper) {
         const pat = patternFor(paper);
         const card = h('article', 'mx-card');
@@ -1423,9 +1546,11 @@ window.initOrbitMocks = function (deps) {
           const head = h('div', 'mx-shelf-group');
           head.id = 'prev-group-' + group.key;
           head.append(h('p', 'mx-topic-group', group.name));
+          const referenceCount = group.key === 'cat' ? missingCat2026SourceSlots().length : 0;
           head.append(h('p', 'mx-group-sub', group.papers.length +
             (group.papers.length === 1 ? ' paper' : ' papers') + ', ' +
-            yearSpan(group.papers) + ' — ' + group.note));
+            yearSpan(group.papers) + (referenceCount ? ` · ${referenceCount} 2026 reference PDFs (not counted as tests)` : '') +
+            ' — ' + group.note));
           body.append(head);
           const groupGrid = h('div', 'mx-grid');
           group.papers.forEach(p => groupGrid.append(paperCard(p)));
@@ -1892,6 +2017,19 @@ window.initOrbitMocks = function (deps) {
     if (!figures) return false;
     return (Array.isArray(figures) ? figures : [figures])
       .some(f => f && EXHIBIT_KINDS[f.kind]);
+  }
+
+  function appendOptionImages(container, q, optionIndex) {
+    const ids = Array.isArray(q?.optionImages?.[optionIndex]) ? q.optionImages[optionIndex] : [];
+    for (const id of ids) {
+      const figure = (window.ORBIT_CAT_PYQ_FIGURES || {})[String(id)];
+      if (!figure || !figure.src) continue;
+      const image = h('img', 'mx-option-image');
+      image.src = figure.src;
+      image.alt = figure.alt || `Option ${String.fromCharCode(65 + optionIndex)} figure`;
+      image.loading = 'lazy';
+      container.append(image);
+    }
   }
 
   function appendFigures(figures, container, variant) {
@@ -2540,7 +2678,10 @@ window.initOrbitMocks = function (deps) {
           $$('.mx-option', field).forEach(l => l.classList.remove('chosen'));
           lab.classList.add('chosen');
         });
-        lab.append(radio, h('span', 'mx-option-letter', String.fromCharCode(65 + oi)), h('span', '', opt));
+        const content = h('span', 'mx-option-content');
+        if (opt) content.append(document.createTextNode(opt));
+        appendOptionImages(content, item.q, oi);
+        lab.append(radio, h('span', 'mx-option-letter', String.fromCharCode(65 + oi)), content);
         field.append(lab);
       });
       qbox.append(field);
@@ -3286,7 +3427,9 @@ window.initOrbitMocks = function (deps) {
 
           const optCard = h('div', optCls);
           const letter = h('span', 'mx-rev-opt-letter', String.fromCharCode(65 + oi));
-          const text = h('span', 'mx-rev-opt-text', opt);
+          const text = h('span', 'mx-rev-opt-text');
+          if (opt) text.append(document.createTextNode(opt));
+          appendOptionImages(text, item.q, oi);
           optCard.append(letter, text);
           if (isCorrectOpt) optCard.append(h('span', 'mx-rev-opt-badge check', '✓'));
           else if (isUserChoice) optCard.append(h('span', 'mx-rev-opt-badge cross', '✕'));
@@ -3299,7 +3442,10 @@ window.initOrbitMocks = function (deps) {
         const userChoiceLetter = answered ? String.fromCharCode(65 + result.answers[item.id]) : '—';
         const correctChoiceLetter = Number.isInteger(item.q.answer) ? String.fromCharCode(65 + item.q.answer) : '';
         if (item.q.void) {
-          banner.innerHTML = `<span>ⓘ</span> <strong>Answer key unavailable in the supplied source.</strong> This question was not scored.`;
+          const pending = Number.isInteger(item.q.sourceAnswer);
+          banner.innerHTML = pending
+            ? `<span>ⓘ</span> <strong>Source answer is awaiting independent verification.</strong> This question was not scored.`
+            : `<span>ⓘ</span> <strong>Answer key unavailable in the supplied source.</strong> This question was not scored.`;
         } else if (isOk) {
           banner.innerHTML = `<span>✓</span> <strong>Your answer:</strong> ${userChoiceLetter} &nbsp;&nbsp; <strong>Correct:</strong> ${correctChoiceLetter} &nbsp;&nbsp; <span class="score-pill">+${pat.correct}</span>`;
         } else if (answered) {
@@ -3314,7 +3460,10 @@ window.initOrbitMocks = function (deps) {
         const userTyped = escapeHtml(answered ? (result.typed[item.id] || '—') : '—');
         const correctTyped = escapeHtml(item.q.answerText || '');
         if (item.q.void) {
-          banner.innerHTML = `<span>ⓘ</span> <strong>Answer key unavailable in the supplied source.</strong> This question was not scored.`;
+          const pending = !!item.q.sourceAnswerText;
+          banner.innerHTML = pending
+            ? `<span>ⓘ</span> <strong>Source answer is awaiting independent verification.</strong> This question was not scored.`
+            : `<span>ⓘ</span> <strong>Answer key unavailable in the supplied source.</strong> This question was not scored.`;
         } else if (isOk) {
           banner.innerHTML = `<span>✓</span> <strong>Your answer:</strong> ${userTyped} &nbsp;&nbsp; <strong>Correct:</strong> ${correctTyped} &nbsp;&nbsp; <span class="score-pill">+${pat.correct}</span>`;
         } else if (answered) {

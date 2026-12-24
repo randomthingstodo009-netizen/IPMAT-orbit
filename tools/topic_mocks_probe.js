@@ -156,9 +156,11 @@ check(catSets.every(set => {
   return Number(set.unscoredCount || 0) === ids.filter(qid => DATA.bank[qid]?.void).length;
 }), 'CAT cards disclose the exact count of included void/unscored records');
 const catCoverageNote = String(DATA.topicMocks?.note || '');
-check(/CAT 2022/.test(catCoverageNote) && /unavailable/i.test(catCoverageNote)
-  && /2025 Slot 1–3/.test(catCoverageNote),
-  'CAT coverage note identifies unavailable records and partial source years/slots');
+check(/22 count-complete paper records/.test(catCoverageNote)
+  && /1,630 question records/.test(catCoverageNote)
+  && /CAT 2026 Slots 1–3 are not yet native interactive tests/.test(catCoverageNote)
+  && /excluded from test counts/.test(catCoverageNote),
+  'CAT coverage note distinguishes the 2018–2025 interactive archive from missing 2026 tests and PDF references');
 check(catSets.every(set => /secondary/.test(set.note || '')
   && /not official IIM response sheets/i.test(set.note || '')),
   'CAT cards disclose secondary provenance and non-official status');
