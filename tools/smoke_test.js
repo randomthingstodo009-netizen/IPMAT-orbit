@@ -109,6 +109,7 @@ const overlayButton = (re) => {
       && text(leaderboardRows[9].querySelector('.leaderboard-points')) === '0pts'
       && document.querySelector('#leaderboard-updated').textContent.includes('refreshes hourly')
       && document.querySelector('.leaderboard-intro').textContent.includes('15-day season')
+      && document.querySelector('.leaderboard-intro').textContent.includes('Dec 23 points have been restored')
       && document.querySelector('#leaderboard-list').textContent.includes('Scholar 1'));
 
   const validEnglishName = window.ORBIT_AUTH.validateDisplayName('Aarya Sharma').ok;
