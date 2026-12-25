@@ -6914,6 +6914,9 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
 .fx-video-resource-title { color: #0f172a; font-size: 0.88rem; font-weight: 700; line-height: 1.4; }
 .fx-video-resource-meta { color: #64748b; font-size: 0.72rem; }
 .fx-video-resource-action { color: #1d4ed8; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.qa-video-lessons-intro { margin: 0.4rem 0 1rem; color: #64748b; font-size: 0.8rem; line-height: 1.65; }
+.qa-video-lessons .fx-video-resource { margin-bottom: 0.7rem; }
+.qa-video-lessons .fx-video-resource-meta { overflow-wrap: anywhere; }
 .fx-breadcrumb { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0 0 1rem; }
 .fx-resume { display: block; max-width: 100%; margin: 0 0 1rem; padding: 0.55rem 0.75rem;
   border: 1px solid #d3dfc5; border-radius: 0.5rem; background: #eef4e7; color: #285940;
@@ -7447,3 +7450,12 @@ html[data-theme="dark"] .mock-dialog .mx-unlock-banner {
 }
 html[data-theme="dark"] .mock-dialog .mx-resume-banner strong,
 html[data-theme="dark"] .mock-dialog .mx-prev-coverage strong { color: #edf4eb !important; }
+html[data-theme="dark"] .qa-video-lessons-intro { color: #a8b3a9; }
+html[data-theme="dark"] .qa-video-lessons .fx-video-resource {
+  background: #29372f;
+  border-color: #46584a;
+}
+html[data-theme="dark"] .qa-video-lessons .fx-video-resource-copy strong { color: #bdd2af; }
+html[data-theme="dark"] .qa-video-lessons .fx-video-resource-title { color: #e2ebe0; }
+html[data-theme="dark"] .qa-video-lessons .fx-video-resource-meta { color: #a8b3a9; }
+html[data-theme="dark"] .qa-video-lessons .fx-video-resource-action { color: #a9c5f2; }

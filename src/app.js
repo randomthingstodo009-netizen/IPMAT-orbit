@@ -267,6 +267,59 @@
     }).catch(() => { if (shelf.isConnected) status.textContent = 'More lessons are temporarily unavailable. Please try again later.'; });
   }
 
+  // The video library is attached to Learn → QA lessons, not the formula key,
+  // Practice shelf or any of the other QA areas. It reads the already-curated
+  // Arithmetic metadata so titles, channels and URLs stay in one source.
+  function addQaArithmeticVideos(body) {
+    const data = window.ORBIT_QA_FORMULAS;
+    const area = data && Array.isArray(data.areas)
+      ? data.areas.find(item => item && item.key === 'Arithmetic') : null;
+    if (!area || !area.video || !Array.isArray(area.topics)) return;
+
+    const section = element('section', 'content-list qa-video-lessons');
+    section.setAttribute('aria-labelledby', 'qa-video-lessons-title');
+    section.append(
+      element('h3', '', 'Arithmetic video lessons'),
+      element('p', 'qa-video-lessons-intro', 'Start with the full-area class, or open a video for a specific Arithmetic topic. Videos open on YouTube in a new tab.')
+    );
+    section.querySelector('h3').id = 'qa-video-lessons-title';
+
+    function card(video, label, fallbackNote) {
+      if (!video || typeof video.url !== 'string') return null;
+      let url;
+      try { url = new URL(video.url); } catch (_) { return null; }
+      if (url.protocol !== 'https:' || url.hostname !== 'www.youtube.com' || url.pathname !== '/watch' || !url.searchParams.get('v')) return null;
+
+      const link = element('a', 'fx-video-resource qa-video-resource');
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', 'Watch ' + label + ': ' + (video.title || 'video') + ' on YouTube (opens in a new tab)');
+      const play = element('span', 'fx-video-resource-play', '▶');
+      play.setAttribute('aria-hidden', 'true');
+      const copy = element('span', 'fx-video-resource-copy');
+      copy.append(
+        element('strong', '', label),
+        element('span', 'fx-video-resource-title', video.title || 'YouTube video'),
+        element('span', 'fx-video-resource-meta', [video.channel, video.instructor, video.note || fallbackNote].filter(Boolean).join(' · '))
+      );
+      link.append(play, copy, element('span', 'fx-video-resource-action', 'Watch on YouTube'));
+      return link;
+    }
+
+    const full = card(area.video, 'Full Arithmetic option', 'Full-area marathon · exhaustive topic coverage not verified');
+    if (full) section.append(full);
+    area.topics.forEach(topic => {
+      const videos = topic.videos || (topic.video ? [topic.video] : []);
+      videos.forEach(video => {
+        const label = video.subject || topic.name;
+        const resource = card(video, label, 'Topic video');
+        if (resource) section.append(resource);
+      });
+    });
+    if (section.querySelector('.qa-video-resource')) body.append(section);
+  }
+
   // Repaint only the exact dashboard we started from, never an active lesson.
   function addB2Daily(shell, dash) {
     const b2 = window.ORBIT_B2_LEARNING;
@@ -308,7 +361,11 @@
     }
     const entries = content[mode]?.[subject] || [];
     if (!entries.length) {
-      body.append(emptyState(mode, mode === 'learn' ? 'Learning content placeholder' : mode === 'daily' ? 'Daily practice content placeholder' : 'Practice content placeholder', 'This space is ready for your material. No ' + (mode === 'learn' ? 'lessons' : 'questions') + ' have been added for ' + subject + ' yet.'));
+      if (mode === 'learn' && subject === 'QA') {
+        body.append(emptyState(mode, 'Arithmetic video lessons', 'Choose the full-area class or a topic-specific video below. Guided lessons for the other QA areas are being expanded.'));
+      } else {
+        body.append(emptyState(mode, mode === 'learn' ? 'Learning content placeholder' : mode === 'daily' ? 'Daily practice content placeholder' : 'Practice content placeholder', 'This space is ready for your material. No ' + (mode === 'learn' ? 'lessons' : 'questions') + ' have been added for ' + subject + ' yet.'));
+      }
     } else if (mode === 'learn') {
       const list = element('div', 'content-list');
       entries.forEach(entry => {
@@ -330,7 +387,10 @@
     } else {
       renderQuestionRunner(body, entries, mode === 'daily' ? 'Daily practice' : 'Practice');
     }
-    if (mode === 'learn') addB2Lessons(body, subject);
+    if (mode === 'learn') {
+      if (subject === 'QA') addQaArithmeticVideos(body);
+      addB2Lessons(body, subject);
+    }
     openDialog($('#content-dialog'));
   }
 

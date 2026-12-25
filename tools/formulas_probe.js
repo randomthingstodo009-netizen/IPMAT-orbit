@@ -465,6 +465,27 @@ async function run() {
     } else {
       check('a formula wider than its row is marked for scaling', false, 'no .fx-tex on the page');
     }
+
+    /* The curated Arithmetic links also live in the separate Learn → QA
+       lessons area, not only in the reference sheet. */
+    const qaLessonsButton = d.getElementById('qa-lessons-open');
+    qaLessonsButton.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    await sleep(180);
+    const lessonVideos = [...d.querySelectorAll('#content-dialog-body .qa-video-resource')];
+    check('QA lessons display the full Arithmetic option and every topic-specific video', lessonVideos.length === 9, lessonVideos.length);
+    check('the full-area marathon appears first with its coverage caveat',
+      lessonVideos[0]?.href === 'https://www.youtube.com/watch?v=HGW1--3ddqg'
+      && /exhaustive topic coverage not verified/i.test(lessonVideos[0].textContent));
+    check('Arithmetic lesson links open safely on YouTube in a new tab',
+      lessonVideos.every(a => a.target === '_blank' && a.rel.includes('noopener') && a.rel.includes('noreferrer')
+        && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(a.href)));
+    check('the rapid-revision resource remains clearly labelled in the QA lesson',
+      lessonVideos.some(a => /rapid revision/i.test(a.textContent)));
+    d.querySelector('.subject-row[data-mode="learn"][data-subject="VARC"]')
+      .dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    await sleep(100);
+    check('Arithmetic videos are not added to other subject lessons',
+      d.querySelectorAll('#content-dialog-body .qa-video-resource').length === 0);
     dom.window.close();
   }
 
