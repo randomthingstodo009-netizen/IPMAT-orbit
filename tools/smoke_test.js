@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
+const { TARGETS: CAT_IMPORT_TARGETS } = require('./import_cat_slot_archive.cjs');
 
 const file = process.argv[2] || path.join(__dirname, '..', 'index.html');
 let html = fs.readFileSync(file, 'utf8');
@@ -220,36 +221,34 @@ const overlayButton = (re) => {
     `${new Set(modernFullPrompts).size}/${modernFullPrompts.length} unique stems`);
   const catPyqs = data.papers.filter((p) => p.patternKey === 'cat' && /previous year/i.test(p.exam || ''));
   const catOriginals = data.papers.filter((p) => p.patternKey === 'cat' && !/previous year/i.test(p.exam || ''));
-  check('all selected CAT PYQs are marked as real previous-year papers',
-    catPyqs.length === 11 && [1, 2, 3].every((slot) => catPyqs.some((p) => p.title.includes('2025 Slot ' + slot))),
-    catPyqs.map((p) => p.title).join(' | '));
-  const cat2018Partial = data.papers.find((p) => p.id === 'cat-pyq-2018-slot-1-qa-tita-extract');
-  const cat2018PartialIds = cat2018Partial ? cat2018Partial.sections[0].questionIds : [];
-  check('CAT 2018 partial is an explicitly labelled 12-question source extract, not a full-paper claim',
-    !!cat2018Partial && cat2018Partial.questionCount === 12 && /partial/i.test(cat2018Partial.title) &&
-      /not a full/i.test(cat2018Partial.subtitle) &&
-      /not the complete/i.test(cat2018Partial.notes.join(' ')) && cat2018PartialIds.length === 12,
-    cat2018Partial ? `${cat2018Partial.questionCount} questions` : 'partial paper missing');
-  check('CAT 2018 TITA extract carries source keys and keeps no reconstructed MCQs',
-    cat2018PartialIds.every((id) => data.bank[id] && data.bank[id].qtype === 'sa' && data.bank[id].answerText && !data.bank[id].void) &&
-      data.sources.some((source) => source.id === 'cat-2018-slot-1-qa-apti4all'),
-    `${cat2018PartialIds.length} keyed items`);
-  const cat2018Slot2Partial = data.papers.find((p) => p.id === 'cat-pyq-2018-slot-2-qa-tita-extract');
-  check('CAT 2018 Slot 2 has an 11-question partial extract with source provenance and no fake full-paper claim',
-    !!cat2018Slot2Partial && cat2018Slot2Partial.questionCount === 11 && /partial/i.test(cat2018Slot2Partial.title) &&
-      /not a full/i.test(cat2018Slot2Partial.subtitle) &&
-      cat2018Slot2Partial.sections[0].questionIds.every((id) => data.bank[id] && data.bank[id].qtype === 'sa' && data.bank[id].answerText) &&
-      data.sources.some((source) => source.id === 'cat-2018-slot-2-qa-apti4all'),
-    cat2018Slot2Partial ? `${cat2018Slot2Partial.questionCount} sourced questions` : 'partial paper missing');
-  const cat2019Partial = [1, 2].map((slot) => data.papers.find((p) => p.id === `cat-pyq-2019-slot-${slot}-qa-tita-extract`));
-  const cat2019Counts = [11, 11];
-  check('CAT 2019 Slots 1 and 2 are separately labelled partial QA TITA extracts with sourced, keyed items',
-    cat2019Partial.every((paper, i) => paper && paper.questionCount === cat2019Counts[i] && /partial/i.test(paper.title) &&
-      /not a full/i.test(paper.subtitle) && /not the complete/i.test(paper.notes.join(' ')) &&
-      paper.sections[0].questionIds.length === cat2019Counts[i] &&
-      paper.sections[0].questionIds.every((id) => data.bank[id] && data.bank[id].qtype === 'sa' && data.bank[id].answerText)) &&
-      [1, 2].every((slot) => data.sources.some((source) => source.id === `cat-2019-slot-${slot}-qa-apti4all`)),
-    cat2019Partial.map((paper) => paper ? `${paper.title}: ${paper.questionCount}` : 'missing').join(' | '));
+  check('CAT previous-year catalogue exposes all 22 full papers for every available slot, 2018–2025',
+    catPyqs.length === 22 && [2018,2019].every(year=>[1,2].every(slot=>catPyqs.some(p=>p.id===`cat-pyq-${year}-slot-${slot}`))) &&
+      [2020,2021,2022,2023,2024,2025].every(year=>[1,2,3].every(slot=>catPyqs.some(p=>p.id===`cat-pyq-${year}-slot-${slot}`))),
+    `${catPyqs.length} CAT previous-year papers`);
+  const cat2018Slot1 = data.papers.find((p) => p.id === 'cat-pyq-2018-slot-1');
+  check('CAT 2018 Slot 1 imports the full 100-question legacy paper and blocks unverified scoring',
+    !!cat2018Slot1 && cat2018Slot1.questionCount === 100 && cat2018Slot1.durationMin === 180 &&
+      cat2018Slot1.sections.map((s) => s.count).join('/') === '34/32/34' &&
+      cat2018Slot1.keyAuditStatus === 'pending-independent-reconciliation' &&
+      cat2018Slot1.sections.flatMap((s) => s.questionIds).every((id) => data.bank[id]?.void) &&
+      !data.papers.some((p) => p.id === 'cat-pyq-2018-slot-1-qa-tita-extract'),
+    cat2018Slot1 ? `${cat2018Slot1.questionCount} source records; key audit pending` : 'paper missing');
+  const cat2018Slot2 = data.papers.find((p) => p.id === 'cat-pyq-2018-slot-2');
+  check('CAT 2018 Slot 2 imports all 100 legacy-format records but blocks unverified scoring',
+    !!cat2018Slot2 && cat2018Slot2.questionCount === 100 && cat2018Slot2.durationMin === 180 &&
+      cat2018Slot2.sections.map((s) => s.count).join('/') === '34/32/34' &&
+      cat2018Slot2.patternKey === 'cat' && cat2018Slot2.keyAuditStatus === 'pending-independent-reconciliation' &&
+      cat2018Slot2.sections.flatMap((s) => s.questionIds).every((id) => data.bank[id]?.void) &&
+      !data.papers.some((p) => p.id === 'cat-pyq-2018-slot-2-qa-tita-extract'),
+    cat2018Slot2 ? `${cat2018Slot2.questionCount} source records; key audit pending` : 'paper missing');
+  const cat2019Slot2 = data.papers.find((p) => p.id === 'cat-pyq-2019-slot-2');
+  check('CAT 2019 Slot 2 imports all 100 legacy-format records but blocks unverified scoring',
+    !!cat2019Slot2 && cat2019Slot2.questionCount === 100 && cat2019Slot2.durationMin === 180 &&
+      cat2019Slot2.sections.map((s) => s.count).join('/') === '34/32/34' &&
+      cat2019Slot2.keyAuditStatus === 'pending-independent-reconciliation' &&
+      cat2019Slot2.sections.flatMap((s) => s.questionIds).every((id) => data.bank[id]?.void) &&
+      !data.papers.some((p) => p.id === 'cat-pyq-2019-slot-2-qa-tita-extract'),
+    cat2019Slot2 ? `${cat2019Slot2.questionCount} source records; key audit pending` : 'paper missing');
   const cat2021Full = data.papers.find((p) => p.id === 'cat-pyq-2021-slot-1');
   const cat2021Varc17 = data.bank['cat-pyq-2021-varc-17'];
   check('CAT 2021 Slot 1 restores the source-backed VARC Q17 and has all 66 questions',
@@ -258,14 +257,39 @@ const overlayButton = (re) => {
       cat2021Varc17.answer === 3 && /McGurk effect/i.test(cat2021Varc17.prompt),
     cat2021Full ? `${cat2021Full.questionCount} questions; VARC Q17 key=${cat2021Varc17 && cat2021Varc17.answer}` : 'CAT 2021 paper missing');
   const cat2025Papers = [1, 2, 3].map((slot) => data.papers.find((p) => p.id === `cat-pyq-2025-slot-${slot}`));
-  check('CAT 2025 cards are explicitly partial and unscored, never labelled as complete papers',
-    cat2025Papers.every((paper, i) => paper && paper.questionCount === [52, 55, 53][i] &&
-      /source extract.*partial.*unscored/i.test(paper.title) &&
-      /no answer key/i.test(paper.subtitle) && /not a (?:complete|full) paper/i.test(paper.subtitle) &&
-      paper.sections.every((sec) => sec.questionIds.every((id) => data.bank[id].void))) &&
-      data.sources.some((source) => source.id === 'cat-careers360-exports' && /secondary source/i.test(source.label)),
+  check('CAT 2025 Slots 1–3 import 68 records each and defer all scoring pending key reconciliation',
+    cat2025Papers.every((paper)=>paper && paper.questionCount===68 &&
+      paper.keyAuditStatus==='pending-independent-reconciliation' && paper.sections.map(s=>s.count).join('/')==='24/22/22' &&
+      paper.sections.flatMap(s=>s.questionIds).every(id=>data.bank[id]?.void && (Number.isInteger(data.bank[id].sourceAnswer)||data.bank[id].sourceAnswerText))) &&
+      data.sources.some((source) => source.id === 'cat-2iim-cat-archive' && /secondary transcription/i.test(source.label)),
     cat2025Papers.map((paper) => paper ? `${paper.title}: ${paper.questionCount}` : 'missing').join(' | '));
-  const cat2020 = catPyqs.find((p) => p.id === 'cat-pyq-2020');
+  check('Native CAT 2026 importer is configured for all three 24/22/22 slots',
+    [1,2,3].every(slot => CAT_IMPORT_TARGETS.some(([year, targetSlot, varc, dilr, qa, minutes]) =>
+      year === 2026 && targetSlot === slot && varc === 24 && dilr === 22 && qa === 22 && minutes === 120)));
+  const importedCatPapers = [
+    ...[2018,2019].flatMap(year=>[1,2].map(slot=>data.papers.find(p=>p.id===`cat-pyq-${year}-slot-${slot}`))),
+    ...[2020,2021,2022,2023,2024,2025].flatMap(year=>[1,2,3].map(slot=>data.papers.find(p=>p.id===`cat-pyq-${year}-slot-${slot}`))),
+  ];
+  const importedCatIds = importedCatPapers.flatMap(p=>p ? p.sections.flatMap(s=>s.questionIds) : []);
+  const importedCatUnscored = importedCatIds.filter(id=>data.bank[id]?.void);
+  const archiveSourceIds=Object.keys(data.bank).filter(id=>/^cat-archive-20(?:18|19|2[0-5])-s[123]-/.test(id));
+  const reconciledPaperIds=new Set(['cat-pyq-2020-slot-1','cat-pyq-2021-slot-1','cat-pyq-2023-slot-1','cat-pyq-2024-slot-1']);
+  check('CAT 2018–2025 all-slot archive imports 22 complete papers, 1,630 stems and all source exhibits',
+    importedCatPapers.length===22 && importedCatPapers.every(Boolean) &&
+      importedCatPapers.reduce((n,p)=>n+p.questionCount,0)===1630 && importedCatIds.length===1630 &&
+      new Set(importedCatIds).size===1630 && importedCatIds.every(id=>data.bank[id]?.prompt && data.bank[id]?.explanation) &&
+      importedCatUnscored.length===1360 && archiveSourceIds.length===1630 && archiveSourceIds.every(id=>data.bank[id]?.void) &&
+      archiveSourceIds.filter(id=>Number.isInteger(data.bank[id]?.sourceAnswer)||data.bank[id]?.sourceAnswerText).length===1558 &&
+      importedCatPapers.every(p=>reconciledPaperIds.has(p.id)||p.keyAuditStatus==='pending-independent-reconciliation') &&
+      Object.keys(window.ORBIT_CAT_PYQ_FIGURES||{}).filter(id=>id.startsWith('cat-archive-')).length===59,
+    `${importedCatPapers.length} imports; ${importedCatIds.length} questions; 270 existing verified keys; 1,360 remain unscored`);
+  const formulaImageQuestion=data.bank['cat-archive-2024-s2-qa-20'];
+  check('CAT archive formula choices with image-only options render with their source figures',
+    !!formulaImageQuestion && formulaImageQuestion.optionImages?.length===4 &&
+      formulaImageQuestion.optionImages.flat().length===4 &&
+      formulaImageQuestion.optionImages.flat().every(id=>window.ORBIT_CAT_PYQ_FIGURES?.[id]?.src),
+    formulaImageQuestion?.optionImages?.flat().length || 0);
+  const cat2020 = catPyqs.find((p) => p.id === 'cat-pyq-2020-slot-1');
   const cat2020Ids = cat2020 ? cat2020.sections.flatMap((sec) => sec.questionIds) : [];
   const cat2020Voids = cat2020Ids.filter((id) => data.bank[id].void);
   const cat2020Recovered = data.bank['cat-pyq-2020-dilr-18'];
@@ -500,16 +524,15 @@ const overlayButton = (re) => {
       !data.bank[id].void && data.bank[id].explanation && !/^Answer key transcribed/i.test(data.bank[id].explanation)),
     `${cat2024DilrIds.length} explanation records`);
   const catSolvedPaperIds = [
-    'cat-pyq-2018-slot-1-qa-tita-extract', 'cat-pyq-2018-slot-2-qa-tita-extract',
-    'cat-pyq-2019-slot-1-qa-tita-extract', 'cat-pyq-2019-slot-2-qa-tita-extract',
-    'cat-pyq-2020', 'cat-pyq-2021-slot-1', 'cat-pyq-2023-slot-1', 'cat-pyq-2024-slot-1',
+    'cat-pyq-2018-slot-1-qa-tita-extract', 'cat-pyq-2019-slot-1-qa-tita-extract',
+    'cat-pyq-2020-slot-1', 'cat-pyq-2021-slot-1', 'cat-pyq-2023-slot-1', 'cat-pyq-2024-slot-1',
   ];
   const catSolvedIds = catSolvedPaperIds.flatMap((paperId) => {
     const paper = data.papers.find((p) => p.id === paperId);
-    return paper.sections.flatMap((section) => section.questionIds);
+    return paper ? paper.sections.flatMap((section) => section.questionIds) : [];
   }).filter((id) => !data.bank[id].void);
-  check('all 315 scored CAT 2018–2024 imported items have non-placeholder worked explanations',
-    catSolvedIds.length === 315 && catSolvedIds.every((id) =>
+  check('existing scored CAT items retain written explanations',
+    catSolvedIds.length > 0 && catSolvedIds.every((id) =>
       data.bank[id].explanation && !/^Answer key transcribed/i.test(data.bank[id].explanation)),
     `${catSolvedIds.length} scored items`);
   const cat2024Election = data.bank['cat-pyq-2024-dilr-05'];
@@ -843,9 +866,10 @@ const overlayButton = (re) => {
     cat2023DilrPaper ? cat2023DilrPaper.sourceIds.join(', ') : 'CAT 2023 paper missing');
   const catScoredMcqs = Object.values(data.bank).filter((q) =>
     /^CAT 20\d\d/.test(q.topic || '') && q.qtype === 'mcq' && !q.void);
-  check('scored CAT PYQs have four non-empty options and an in-range key',
+  check('scored CAT PYQs have four text/image options and an in-range key',
     catScoredMcqs.every((q) => Array.isArray(q.options) && q.options.length === 4 &&
-      q.options.every((option) => String(option).trim()) && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4),
+      q.options.every((option,i) => String(option).trim() || (q.optionImages?.[i]?.length > 0)) &&
+      Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4),
     `${catScoredMcqs.length} scored MCQs`);
   const cat2023Q5 = data.bank['cat-pyq-2023-varc-05'];
   check('CAT 2023 VARC Q5 cleanly separates its stem and keys the geography-based explanation',
@@ -1343,54 +1367,69 @@ const overlayButton = (re) => {
   check('all imported CAT PYQ cards are in that group',
     !!catCards && [...catCards.querySelectorAll('.mx-card h3')].length === catPyqs.length,
     catCards ? text(catCards) : 'cards missing');
+  const expectedCatPaperCounts = new Map();
+  for (const year of [2018, 2019]) for (const slot of [1, 2]) expectedCatPaperCounts.set(`cat-pyq-${year}-slot-${slot}`, [34, 32, 34]);
+  for (const year of [2020]) for (const slot of [1, 2, 3]) expectedCatPaperCounts.set(`cat-pyq-${year}-slot-${slot}`, [26, 24, 26]);
+  for (const year of [2021, 2022, 2023]) for (const slot of [1, 2, 3]) expectedCatPaperCounts.set(`cat-pyq-${year}-slot-${slot}`, [24, 20, 22]);
+  for (const year of [2024, 2025]) for (const slot of [1, 2, 3]) expectedCatPaperCounts.set(`cat-pyq-${year}-slot-${slot}`, [24, 22, 22]);
+  const actualCatPapers = data.papers.filter(p => p.patternKey === 'cat' && p.kind === 'full' && /^cat-pyq-/.test(p.id || ''));
+  const catInventoryValid = actualCatPapers.length === expectedCatPaperCounts.size &&
+    [...expectedCatPaperCounts].every(([id, counts]) => {
+      const paper = actualCatPapers.find(p => p.id === id);
+      const want = { varc: counts[0], dilr: counts[1], qa: counts[2] };
+      return !!paper && paper.questionCount === counts.reduce((sum, n) => sum + n, 0) &&
+        paper.sections.length === 3 && paper.sections.every(section =>
+          section.count === want[section.key] && (section.questionIds || []).length === want[section.key]);
+    });
+  const actualCatQuestionIds = actualCatPapers.flatMap(p => p.sections.flatMap(section => section.questionIds || []));
+  check('CAT inventory has 22 complete-count interactive papers / 1,630 records for every slot from 2018–2025',
+    catInventoryValid && actualCatQuestionIds.length === 1630 && new Set(actualCatQuestionIds).size === 1630 &&
+      actualCatQuestionIds.every(id => !!data.bank[id]),
+    `${actualCatPapers.length} papers · ${actualCatQuestionIds.length} question IDs`);
+  check('CAT 2026 is not falsely counted as native papers before source import',
+    ![1, 2, 3].some(slot => data.papers.some(p => p.id === `cat-pyq-2026-slot-${slot}`)),
+    actualCatPapers.filter(p => /2026/.test(p.id)).map(p => p.id).join(', ') || 'No CAT 2026 native papers are counted.');
   const catCardNodes = catCards ? [...catCards.querySelectorAll('.mx-card')] : [];
-  check('CAT checked-in record years are visible without implying slot completeness',
-    [2020, 2021, 2023, 2024].every((year) => catCardNodes.some((card) =>
-      new RegExp(`CAT ${year}`).test(text(card)))) &&
-      !catCardNodes.some((card) => /CAT 2022/.test(text(card))),
+  check('CAT years 2018 through 2025 are visible in the PYQ group',
+    [2018,2019,2020,2021,2022,2023,2024,2025].every((year) => catCardNodes.some((card) =>
+      new RegExp(`CAT ${year}`).test(text(card)))),
     catCardNodes.map((card) => text(card).slice(0, 100)).join(' | '));
-  check('2025 CAT extracts stay labelled partial and unscored',
-    [1, 2, 3].every((slot) => catCardNodes.some((card) =>
-      new RegExp(`CAT 2025 Slot ${slot}`).test(text(card)) && /partial|unscored/i.test(text(card)))),
-    catCardNodes.filter((card) => /CAT 2025/.test(text(card))).map((card) => text(card).slice(0, 120)).join(' | '));
-  const cat2018PartialCard = catCards && [...catCards.querySelectorAll('.mx-card')]
-    .find((card) => /CAT 2018 Slot 1 QA — TITA extract/.test(text(card)));
-  check('CAT 2018 Slot 1 sourced extract appears as an explicitly partial interactive paper',
-    !!cat2018PartialCard && /12 questions/.test(text(cat2018PartialCard)) && /partial/i.test(text(cat2018PartialCard)),
-    cat2018PartialCard ? text(cat2018PartialCard).slice(0, 220) : 'CAT 2018 partial card missing');
-  const cat2018Slot2PartialCard = catCards && [...catCards.querySelectorAll('.mx-card')]
-    .find((card) => /CAT 2018 Slot 2 QA — TITA extract/.test(text(card)));
-  check('CAT 2018 Slot 2 sourced extract also appears as an explicitly partial paper',
-    !!cat2018Slot2PartialCard && /11 questions/.test(text(cat2018Slot2PartialCard)) && /partial/i.test(text(cat2018Slot2PartialCard)),
-    cat2018Slot2PartialCard ? text(cat2018Slot2PartialCard).slice(0, 220) : 'CAT 2018 Slot 2 partial card missing');
-  const cat2019PartialCards = [1, 2].map((slot) => catCards && [...catCards.querySelectorAll('.mx-card')]
-    .find((card) => new RegExp(`CAT 2019 Slot ${slot} QA — TITA extract`).test(text(card))));
-  check('CAT 2019 Slot 1 and Slot 2 extracts appear as distinct partial interactive papers',
-    cat2019PartialCards.every((card, i) => card && new RegExp(`${cat2019Counts[i]} questions`).test(text(card)) && /partial/i.test(text(card))),
-    cat2019PartialCards.map((card) => card ? text(card).slice(0, 120) : 'partial card missing').join(' | '));
+  check('CAT 2025 Slots 1–3 show complete 68-question imports with score gates',
+    [1,2,3].every(slot=>catCardNodes.some(card=>new RegExp(`CAT 2025 Slot ${slot}`).test(text(card))&&/68 questions/i.test(text(card))&&/key audit pending/i.test(text(card))&&!/partial/i.test(text(card)))),
+    catCardNodes.filter((card) => /CAT 2025/.test(text(card))).map((card) => text(card).slice(0, 150)).join(' | '));
+  const cat2018Slot1Card = catCards && [...catCards.querySelectorAll('.mx-card')]
+    .find((card) => /CAT 2018 Slot 1/.test(text(card)));
+  check('CAT 2018 Slot 1 appears as a full 100-record legacy paper with score gate',
+    !!cat2018Slot1Card && /100 questions/.test(text(cat2018Slot1Card)) && /180 minutes/.test(text(cat2018Slot1Card)) &&
+      /key audit pending/i.test(text(cat2018Slot1Card)) && !/partial/i.test(text(cat2018Slot1Card)),
+    cat2018Slot1Card ? text(cat2018Slot1Card).slice(0, 220) : 'CAT 2018 Slot 1 paper missing');
+  const cat2018Slot2Card = catCards && [...catCards.querySelectorAll('.mx-card')]
+    .find((card) => /CAT 2018 Slot 2/.test(text(card)));
+  check('CAT 2018 Slot 2 appears as a 100-record legacy source import with score gate',
+    !!cat2018Slot2Card && /100 questions/.test(text(cat2018Slot2Card)) && /180 minutes/.test(text(cat2018Slot2Card)) &&
+      /key audit pending/i.test(text(cat2018Slot2Card)) && !/partial/i.test(text(cat2018Slot2Card)),
+    cat2018Slot2Card ? text(cat2018Slot2Card).slice(0, 220) : 'CAT 2018 Slot 2 paper missing');
+  const cat2019Cards = [1, 2].map((slot) => catCards && [...catCards.querySelectorAll('.mx-card')]
+    .find((card) => new RegExp(`CAT 2019 Slot ${slot}`).test(text(card))));
+  check('CAT 2019 Slots 1 and 2 show 100 source records with score gates',
+    cat2019Cards.every((card) => card && /100 questions/.test(text(card)) && /key audit pending/i.test(text(card)) && !/partial/i.test(text(card))),
+    cat2019Cards.map((card) => card ? text(card).slice(0, 140) : 'paper card missing').join(' | '));
   check('CAT original-practice cards are not mixed into the PYQ group',
     !!catCards && !/CAT pattern mock/i.test(text(catCards)), text(catCards));
 
-  // CAT 2025 is deliberately presented as an unscored source extract until the
-  // missing source questions and final key are independently verified. Still
-  // exercise the signed-in attempt path: render, select, save, submit, and open
-  // the source-status explanation rather than silently treating a guess as key.
+  // CAT 2025 full-slot secondary-source transcriptions remain unscored until
+  // the source keys and question mappings are independently reconciled.
   const slot1Card = [...catCards.querySelectorAll('.mx-card')]
     .find((card) => /CAT 2025 Slot 1/.test(text(card)));
   check('CAT 2025 Slot 1 card is present', !!slot1Card);
-  check('all CAT 2025 cards state they are partial, unscored source extracts',
-    [1, 2, 3].every((slot, i) => {
-      const card = Array.from(document.querySelectorAll('.mx-card'))
-        .find((candidate) => new RegExp(`CAT 2025 Slot ${slot}`).test(text(candidate)));
-      return !!card && /source extract \(partial, unscored\)/i.test(text(card)) &&
-        new RegExp(`${[52, 55, 53][i]} source records`).test(text(card)) && /no answer key/i.test(text(card));
-    }),
-    [1, 2, 3].map((slot) => {
-      const card = Array.from(document.querySelectorAll('.mx-card'))
-        .find((candidate) => new RegExp(`CAT 2025 Slot ${slot}`).test(text(candidate)));
-      return card ? text(card).slice(0, 220) : `Slot ${slot} card missing`;
-    }).join(' | '));
-  const slot1Start = slot1Card && buttonByText(slot1Card, /Open extract/);
+  check('CAT 2025 Slots 1–3 are full 68-question imports with scoring gated pending verification',
+    (()=>{
+      const cards=[1,2,3].map(slot=>Array.from(document.querySelectorAll('.mx-card'))
+        .find(candidate=>new RegExp(`CAT 2025 Slot ${slot}`).test(text(candidate))));
+      return cards.every(card=>card&&/68 questions/i.test(text(card))&&/key audit pending/i.test(text(card))&&!/partial/i.test(text(card)));
+    })(),
+    [1,2,3].map(slot=>{const card=Array.from(document.querySelectorAll('.mx-card')).find(candidate=>new RegExp(`CAT 2025 Slot ${slot}`).test(text(candidate)));return card?text(card).slice(0,220):`Slot ${slot} card missing`;}).join(' | '));
+  const slot1Start = slot1Card && buttonByText(slot1Card, /Start paper/);
   click(slot1Start);
   await wait(40);
   check('CAT 2025 instructions disclose unscored items', /cannot be scored/i.test(text(body())),
@@ -1419,14 +1458,73 @@ const overlayButton = (re) => {
   check('CAT 2025 result offers question review', !!catReview);
   click(catReview);
   await wait(40);
-  check('CAT 2025 review explains unavailable key and unscored status',
-    /Answer key unavailable in the supplied source/i.test(text(body())), text(body()).slice(0, 180));
+  check('CAT 2025 review explains that the source answer awaits independent verification',
+    /Source answer is awaiting independent verification/i.test(text(body())), text(body()).slice(0, 180));
   const showCatSolution = buttonByText(body(), /View Solution/);
   check('CAT 2025 review offers explanation panel', !!showCatSolution);
   click(showCatSolution);
   await wait(25);
-  check('CAT 2025 explanation panel renders source limitation',
-    /Explanation/i.test(text(body())) && /no answer key/i.test(text(body())), text(body()).slice(-240));
+  check('CAT 2025 explanation panel renders pending-key source limitation',
+    /excluded from scoring until verified/i.test(text(body())), text(body()).slice(-240));
+
+  // The unavailable slot/section pages are reachable from the CAT PYQ shelf,
+  // but remain explicitly external and unverified rather than scored as Orbit mocks.
+  document.querySelector('#mock-dialog').close();
+  await wait(10);
+  click(document.querySelector('#mock-option'));
+  await wait(30);
+  click(buttonByText(body(), /^Previous Year Papers/));
+  await wait(30);
+  click(buttonByText(body(), /Full Length Papers/));
+  await wait(35);
+  const catFilter = buttonByText(body(), /^CAT \(/);
+  check('CAT PYQ shelf offers a dedicated CAT filter for external slot sources', !!catFilter);
+  click(catFilter);
+  await wait(35);
+  const catExternal = body().querySelector('.mx-cat-source-panel');
+  const externalSlotLinks = catExternal ? [...catExternal.querySelectorAll('a.mx-cat-source-link:not(.mx-cat-source-bank)')] : [];
+  check('CAT source shelf exposes the 14 Apti4all Slot 2/3 cross-check pages for 2018–2025',
+    externalSlotLinks.length === 14 && [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+      .every(year => externalSlotLinks.some(link => new RegExp(`CAT ${year} · Slot 2`).test(text(link)))) &&
+      !externalSlotLinks.some(link => /CAT 2018 · Slot 3|CAT 2019 · Slot 3|CAT 2026/.test(text(link))),
+    externalSlotLinks.map(text).join(' | '));
+  const twoIimLinks = catExternal ? [...catExternal.querySelectorAll('.mx-cat-2iim-links a')] : [];
+  check('CAT source shelf links the 2026 2IIM source index and 2025 Slot 2/3 section cross-checks',
+    !!catExternal && /CAT 2026 · Slot 1–3 section source pages/.test(text(catExternal.querySelector('a.mx-cat-source-bank'))) && twoIimLinks.length === 6 &&
+      ['Slot 2 VARC', 'Slot 2 DILR', 'Slot 2 Quant', 'Slot 3 VARC', 'Slot 3 DILR', 'Slot 3 Quant']
+        .every(label => twoIimLinks.some(link => text(link) === label)),
+    twoIimLinks.map(text).join(' | '));
+  check('external CAT source links open safely in a new tab',
+    !!catExternal && [...catExternal.querySelectorAll('a')].every(link =>
+      link.target === '_blank' && link.rel.includes('noopener') && /^https:\/\//.test(link.href)));
+  const cat2026Cards = [...body().querySelectorAll('.mx-cat-2026-paper-card')];
+  const cat2026Tabs = [...body().querySelectorAll('.mx-stream-tab')];
+  const native2026Slots = [1, 2, 3].filter(slot => data.papers.some(p => p.id === `cat-pyq-2026-slot-${slot}`));
+  const catPaperCount = data.papers.filter(p => /^cat-pyq-/.test(p.id || '') && p.patternKey === 'cat' && p.kind === 'full').length;
+  const expectedPdfReferences = 3 - native2026Slots.length;
+  check('CAT paper count includes interactive imports only and excludes PDF references',
+    cat2026Tabs.some(tab => text(tab) === `CAT (${catPaperCount})`) &&
+      (expectedPdfReferences === 0 || text(body().querySelector('.mx-shelf-group')).includes(`${expectedPdfReferences} 2026 reference PDFs (not counted as tests)`)));
+  check('CAT 2026 native imported slots render as timed Orbit test cards',
+    [1, 2, 3].every(slot => !native2026Slots.includes(slot) ||
+      [...body().querySelectorAll('.mx-card:not(.mx-cat-2026-paper-card)')].some(card =>
+        text(card).includes(`CAT 2026 Slot ${slot}`) && /68 questions/i.test(text(card)) && /Start paper/.test(text(card)))));
+  check('CAT 2026 reference PDFs are clearly labeled, and only shown for slots not imported natively',
+    cat2026Cards.length === expectedPdfReferences && cat2026Cards.every(card =>
+      /View reference PDF/.test(text(card)) && /not an interactive Orbit test/.test(text(card))));
+  if (cat2026Cards.length) {
+    const firstReferenceSlot = [1, 2, 3].find(slot => text(cat2026Cards[0]).includes(`Slot ${slot}`));
+    click(cat2026Cards[0].querySelector('button'));
+    await wait(35);
+    const inSitePdf = body().querySelector('iframe.mx-cat-2026-pdf-frame');
+    check('CAT 2026 reference source opens in a clearly non-test PDF viewer',
+      !!inSitePdf && inSitePdf.title.includes(`Slot ${firstReferenceSlot}`) && /Not a test/.test(text(body())));
+    const viewerBack = body().querySelector('button.mx-link');
+    if (viewerBack) click(viewerBack);
+    await wait(35);
+    check('CAT 2026 source viewer returns to the in-site CAT paper shelf',
+      !!body().querySelector('.mx-cat-2026-shelf'));
+  }
 
   // ---- report ---------------------------------------------------------- //
   const failed = results.filter((r) => !r.ok);

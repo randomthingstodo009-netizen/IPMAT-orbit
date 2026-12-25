@@ -42,9 +42,12 @@ _site/
 # Temporary B2 import/export bundles are generated assets, not source.
 b2-staging/
 
-# Downloaded reference material (Drive screenshots, past papers) never ships.
+# Downloaded reference material and temporary source mirrors never ship.
 google_drive/
 dropbox/
+.arena/
+image-search/
+.venv/
 
 # Never commit secrets. The real protection is that provider keys live in
 # Supabase's secret store and are read with Deno.env.get at runtime, so they are
