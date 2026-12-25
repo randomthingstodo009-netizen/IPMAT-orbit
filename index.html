@@ -272753,6 +272753,7 @@ window.initOrbitB2Mocks = function (data, allPapers) {
     if (p.kind === 'previous-topic' && (!['indore','rohtak','jipmat','cat'].includes(p.institute) ||
         !validPreviousShelf || !text(p.subtopic || '',120))) throw Error('invalid previous shelf');
     if (p.sourceSetId != null && (p.kind !== 'previous-topic' || !/^topic-mock-[a-z0-9-]{1,100}$/.test(p.sourceSetId))) throw Error('invalid source set');
+    if (p.archiveVersion != null && (p.institute !== 'cat' || p.kind !== 'previous-topic' || !num(p.archiveVersion,1,10))) throw Error('invalid archive version');
     const seen = new Set(), secNames = new Set(); let total = 0, totalMinutes = 0;
     const sections = p.sections.map(s => {
       if (!s || !/^[a-z0-9-]{1,40}$/.test(s.key || '') || secNames.has(s.key) || !text(s.short,80,true) || !text(s.label,160,true) ||
@@ -272780,6 +272781,7 @@ window.initOrbitB2Mocks = function (data, allPapers) {
       Object.assign(result, {previousSection:p.previousSection, institute:p.institute, sourceByQuestion:sources});
       if (p.subtopic) result.subtopic = p.subtopic;
       if (p.sourceSetId) result.sourceSetId = p.sourceSetId;
+      if (p.institute === 'cat') result.archiveVersion = p.archiveVersion || 1;
     }
     return result;
   }
@@ -272864,10 +272866,10 @@ window.initOrbitB2Mocks = function (data, allPapers) {
               if (!shelf[paper.institute]) shelf[paper.institute] = [];
               if (!Array.isArray(shelf[paper.institute])) throw Error('unknown previous institute');
               const localSource = paper.sourceSetId && shelf[paper.institute].find(local => local.id === paper.sourceSetId);
-              if (paper.institute === 'cat' && localSource) {
-                // Legacy CAT topic rows predate the full archive export. Keep
-                // their immutable descriptors addressable for saved sessions,
-                // but let the bundled archive-backed topic set remain visible.
+              if (paper.institute === 'cat' && localSource && paper.archiveVersion < 2) {
+                // Legacy CAT rows predate the complete release. Keep their
+                // immutable descriptors addressable for saved sessions, but
+                // let the bundled archive-backed topic set remain visible.
                 known.set(paper.id,entry); allPapers.push(paper);
                 continue;
               }

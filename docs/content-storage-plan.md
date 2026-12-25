@@ -89,7 +89,14 @@ questions.
 
 Register each mock JSON row with its `previous-topic` metadata and each figure
 row as a `resource`, so the read-only `site-content` function can serve the
-embedded exhibits. Do not publish the transient staging bundle or transfer
+embedded exhibits. The complete CAT release is catalogued as version 2: 239
+mock rows, 1,629 topic placements, 1,619 distinct reconstructable source
+questions, 1,344 explicitly unscored placements, and 58 figure assets. Version-2
+paper and question IDs are distinct from the earlier immutable CAT release; the
+older 55 CAT rows remain catalogued for saved-session compatibility. The loader
+keeps their descriptors available but displays the version-2 archive-backed
+sets. Eleven archive records remain excluded because their choices or context
+cannot be reconstructed. Do not publish the transient staging bundle or transfer
 link; remove them after importing. Keep the import credential in Supabase
 Vault, not in a browser, source file or Git.
 
