@@ -267,22 +267,11 @@
     }).catch(() => { if (shelf.isConnected) status.textContent = 'More lessons are temporarily unavailable. Please try again later.'; });
   }
 
-  // The video library is attached to Learn → QA lessons, not the formula key,
-  // Practice shelf or any of the other QA areas. It reads the already-curated
-  // Arithmetic metadata so titles, channels and URLs stay in one source.
-  function addQaArithmeticVideos(body) {
-    const data = window.ORBIT_QA_FORMULAS;
-    const area = data && Array.isArray(data.areas)
-      ? data.areas.find(item => item && item.key === 'Arithmetic') : null;
-    if (!area || !area.video || !Array.isArray(area.topics)) return;
-
-    const section = element('section', 'content-list qa-video-lessons');
-    section.setAttribute('aria-labelledby', 'qa-video-lessons-title');
-    section.append(
-      element('h3', '', 'Arithmetic video lessons'),
-      element('p', 'qa-video-lessons-intro', 'Choose a complete-area lecture or question marathon first, then browse full-topic and rapid-revision resources by chapter. Videos open on YouTube in a new tab.')
-    );
-    section.querySelector('h3').id = 'qa-video-lessons-title';
+  // Curated lesson cards live in Learn → QA, separate from the formula key,
+  // Practice shelf and the other subjects. Metadata stays in qa-formulas.js.
+  function addQaVideoLessons(body) {
+    const data = window.ORBIT_QA_VIDEO_LESSONS;
+    if (!data || !Array.isArray(data.areas)) return;
 
     function card(video, label, fallbackNote) {
       if (!video || typeof video.url !== 'string') return null;
@@ -307,21 +296,36 @@
       return link;
     }
 
-    const full = card(area.video, 'Complete-area question marathon', 'All-topic Arithmetic question practice');
-    if (full) section.append(full);
-    (Array.isArray(area.additionalVideos) ? area.additionalVideos : []).forEach(video => {
-      const resource = card(video, 'Complete-area revision lecture', 'Full-area Arithmetic revision');
-      if (resource) section.append(resource);
-    });
-    area.topics.forEach(topic => {
-      const videos = topic.videos || (topic.video ? [topic.video] : []);
-      videos.forEach(video => {
-        const label = video.subject || topic.name;
-        const resource = card(video, label, 'Topic video');
-        if (resource) section.append(resource);
+    data.areas.forEach(area => {
+      if (!area || !Array.isArray(area.topics)) return;
+      const resources = [];
+      const full = card(area.video, area.videoLabel || (area.key === 'Arithmetic' ? 'Complete-area question marathon' : 'Area lesson series'), 'Curated lessons for ' + area.name);
+      if (full) resources.push(full);
+      (Array.isArray(area.additionalVideos) ? area.additionalVideos : []).forEach(video => {
+        const resource = card(video, video.subject || area.additionalVideoLabel || 'Additional area lesson', 'More lessons for ' + area.name);
+        if (resource) resources.push(resource);
       });
+      area.topics.forEach(topic => {
+        const videos = topic.videos || (topic.video ? [topic.video] : []);
+        videos.forEach(video => {
+          const resource = card(video, video.subject || topic.name, 'Topic video');
+          if (resource) resources.push(resource);
+        });
+      });
+      if (!resources.length) return;
+
+      const section = element('section', 'content-list qa-video-lessons');
+      section.dataset.area = area.key;
+      const titleId = 'qa-video-lessons-title-' + String(area.key).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      section.setAttribute('aria-labelledby', titleId);
+      section.append(
+        element('h3', '', area.name + ' video lessons'),
+        element('p', 'qa-video-lessons-intro', 'Start with an area overview, then open a topic-specific lesson. Videos open on YouTube in a new tab.')
+      );
+      section.querySelector('h3').id = titleId;
+      section.append(...resources);
+      body.append(section);
     });
-    if (section.querySelector('.qa-video-resource')) body.append(section);
   }
 
   // Repaint only the exact dashboard we started from, never an active lesson.
@@ -366,7 +370,7 @@
     const entries = content[mode]?.[subject] || [];
     if (!entries.length) {
       if (mode === 'learn' && subject === 'QA') {
-        body.append(emptyState(mode, 'Arithmetic video lessons', 'Choose the full-area class or a topic-specific video below. Guided lessons for the other QA areas are being expanded.'));
+        // QA video lessons are rendered below, even when the legacy lesson list is empty.
       } else {
         body.append(emptyState(mode, mode === 'learn' ? 'Learning content placeholder' : mode === 'daily' ? 'Daily practice content placeholder' : 'Practice content placeholder', 'This space is ready for your material. No ' + (mode === 'learn' ? 'lessons' : 'questions') + ' have been added for ' + subject + ' yet.'));
       }
@@ -392,7 +396,7 @@
       renderQuestionRunner(body, entries, mode === 'daily' ? 'Daily practice' : 'Practice');
     }
     if (mode === 'learn') {
-      if (subject === 'QA') addQaArithmeticVideos(body);
+      if (subject === 'QA') addQaVideoLessons(body);
       addB2Lessons(body, subject);
     }
     openDialog($('#content-dialog'));
