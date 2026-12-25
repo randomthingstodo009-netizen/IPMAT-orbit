@@ -93,6 +93,7 @@ async function run() {
   // eslint-disable-next-line no-new-func
   new Function('window', dataSrc)(sandbox.window);
   const DATA = sandbox.window.ORBIT_QA_FORMULAS;
+  const VIDEO_DATA = sandbox.window.ORBIT_QA_VIDEO_LESSONS;
   const practiceSrc = fs.readFileSync(path.join(ROOT, 'src', 'mock-data.js'), 'utf8');
   const pStart = practiceSrc.indexOf('{', practiceSrc.indexOf('window.ORBIT_MOCK_DATA ='));
   let depth = 0;
@@ -247,7 +248,7 @@ async function run() {
       && /all 8 Arithmetic topics/i.test(arithmeticVideo.textContent));
     const otherArea = SHEET.areas.find(a => a.key === 'Geometry');
     w.ORBIT_FORMULAS.open({ area: otherArea.key });
-    check('other QA areas do not inherit the Arithmetic video resource', !d.querySelector('.fx-video-resource'));
+    check('QA lesson-only links stay out of the formula picker', !d.querySelector('.fx-video-resource'));
     w.ORBIT_FORMULAS.open({ area: 'Arithmetic' });
     const topicChip = [...d.querySelectorAll('.fx-topic-tile')].find(b => /^Percentages/.test(b.textContent));
     check('a topic card exists for Percentages', !!topicChip);
@@ -471,25 +472,41 @@ async function run() {
     const qaLessonsButton = d.getElementById('qa-lessons-open');
     qaLessonsButton.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     await sleep(180);
-    const lessonVideos = [...d.querySelectorAll('#content-dialog-body .qa-video-resource')];
-    check('QA lessons display two complete-area options and all topic-specific videos', lessonVideos.length === 10, lessonVideos.length);
+    const lessonSections = [...d.querySelectorAll('#content-dialog-body .qa-video-lessons')];
+    const arithmeticSection = lessonSections.find(section => section.dataset.area === 'Arithmetic');
+    const arithmeticVideos = arithmeticSection ? [...arithmeticSection.querySelectorAll('.qa-video-resource')] : [];
+    check('QA lessons render separate video-card sections for all five areas',
+      lessonSections.length === VIDEO_DATA.areas.length
+      && VIDEO_DATA.areas.every(area => lessonSections.some(section => section.dataset.area === area.key)),
+      lessonSections.map(section => section.dataset.area));
+    check('Arithmetic retains its two complete-area options and every topic video', arithmeticVideos.length === 10, arithmeticVideos.length);
     check('the six-hour full-area question marathon appears first and lists all eight topics',
-      lessonVideos[0]?.href === 'https://www.youtube.com/watch?v=2cApHi-CUak'
-      && /Complete-area question marathon/i.test(lessonVideos[0].textContent)
-      && /all 8 Arithmetic topics/i.test(lessonVideos[0].textContent));
+      arithmeticVideos[0]?.href === 'https://www.youtube.com/watch?v=2cApHi-CUak'
+      && /Complete-area question marathon/i.test(arithmeticVideos[0].textContent)
+      && /all 8 Arithmetic topics/i.test(arithmeticVideos[0].textContent));
     check('the complete-area revision lecture is listed separately from topic videos',
-      lessonVideos[1]?.href === 'https://www.youtube.com/watch?v=sjgsnLSZXLI'
-      && /Complete-area revision lecture/i.test(lessonVideos[1].textContent)
-      && /8h 45m/i.test(lessonVideos[1].textContent));
+      arithmeticVideos[1]?.href === 'https://www.youtube.com/watch?v=sjgsnLSZXLI'
+      && /Complete-area revision lecture/i.test(arithmeticVideos[1].textContent)
+      && /8h 45m/i.test(arithmeticVideos[1].textContent));
     check('popular full-topic lessons are curated for P&L, mixtures and ratio',
-      lessonVideos.some(a => a.href === 'https://www.youtube.com/watch?v=6tEuI2apKn8')
-      && lessonVideos.some(a => a.href === 'https://www.youtube.com/watch?v=888mZGb_gHk')
-      && lessonVideos.some(a => a.href === 'https://www.youtube.com/watch?v=PQUEcVAS8yk'));
-    check('Arithmetic lesson links open safely on YouTube in a new tab',
-      lessonVideos.every(a => a.target === '_blank' && a.rel.includes('noopener') && a.rel.includes('noreferrer')
-        && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(a.href)));
-    check('the rapid-revision resource remains clearly labelled in the QA lesson',
-      lessonVideos.some(a => /rapid revision/i.test(a.textContent)));
+      arithmeticVideos.some(a => a.href === 'https://www.youtube.com/watch?v=6tEuI2apKn8')
+      && arithmeticVideos.some(a => a.href === 'https://www.youtube.com/watch?v=888mZGb_gHk')
+      && arithmeticVideos.some(a => a.href === 'https://www.youtube.com/watch?v=PQUEcVAS8yk'));
+    check('every Algebra, Geometry, Number System and Modern Maths topic has a curated video card',
+      VIDEO_DATA.areas.filter(area => area.key !== 'Arithmetic').every(area => {
+        const section = lessonSections.find(item => item.dataset.area === area.key);
+        return section && area.topics.every(topic => {
+          const expected = topic.videos || (topic.video ? [topic.video] : []);
+          const links = [...section.querySelectorAll('.qa-video-resource')];
+          return expected.length > 0 && expected.every(video => links.some(link => link.href === new URL(video.url).href));
+        });
+      }));
+    check('topic resources link to YouTube and open safely in a new tab',
+      lessonSections.flatMap(section => [...section.querySelectorAll('.qa-video-resource')])
+        .every(a => a.target === '_blank' && a.rel.includes('noopener') && a.rel.includes('noreferrer')
+          && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(a.href)));
+    check('the rapid-revision resource remains clearly labelled in the Arithmetic QA lesson',
+      arithmeticVideos.some(a => /rapid revision/i.test(a.textContent)));
     d.querySelector('.subject-row[data-mode="learn"][data-subject="VARC"]')
       .dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     await sleep(100);

@@ -1189,3 +1189,109 @@ window.ORBIT_QA_FORMULAS = {
     }
   ]
 };
+
+
+/* Curated public lesson links for the Learn → QA video cards. */
+(function () {
+  const lessonData = { areas: JSON.parse(JSON.stringify(window.ORBIT_QA_FORMULAS.areas)) };
+  window.ORBIT_QA_VIDEO_LESSONS = lessonData;
+  const areas = Object.fromEntries(lessonData.areas.map(area => [area.key, area]));
+  const video = (title, channel, note, url, subject) => ({ title, channel, note, url, subject });
+  const playlistWatch = (id, playlist) => `https://www.youtube.com/watch?v=${id}&list=${playlist}`;
+
+  const algebraList = 'PLxyv2AaZ_Odt_ajPQuZz5Zu1ev6SocYuB';
+  const geometryList = 'PLG4bwc5fquziUvO3dlzG0MW9vqi3epud4';
+  const numberList = 'PLxyv2AaZ_Odu5M6MLRUtpsehDtZV4B5xe';
+  const modernList = 'PLlxE9WKuvDj8AeQ_874zt_n2YhQdk5R4B';
+  const pcList = 'PLG4bwc5fquzio-ijSv5E5ijVMXe64ardb';
+
+  Object.assign(areas.Algebra, {
+    videoLabel: 'Complete Algebra lesson series',
+    video: video('IPMAT Quantitative Aptitude Playlist | Algebra Complete', 'iQuanta', '39-video IPMAT Algebra course · concepts from basics through functions, progressions and binomial theorem', playlistWatch('1T92Ht3ytSw', algebraList)),
+    additionalVideos: [video('CAT 2026 Algebra Marathon 4-Hour Non-Stop (Part 2)', 'Rodha', '4h 8m marathon · quadratics, functions, logarithms, inequalities, progressions and CAT-level practice', 'https://www.youtube.com/watch?v=xY9b9gGk_vA')]
+  });
+  const algebra = areas.Algebra.topics;
+  algebra.find(t => t.key === 'Linear Equations & Systems').video = video('IPMAT Algebra 1 | Linear Equations', 'iQuanta', 'IPMAT lesson 1 · concepts and worked questions', playlistWatch('1T92Ht3ytSw', algebraList), 'Linear equations & systems');
+  algebra.find(t => t.key === 'Quadratics & Polynomials').video = video('IPMAT Algebra 1 | Quadratic Equations', 'iQuanta', 'Topic lesson · quadratic equations and roots', playlistWatch('XC3kcNT74sI', algebraList), 'Quadratics & polynomials');
+  algebra.find(t => t.key === 'Inequalities & Modulus').videos = [
+    video('IPMAT Algebra 8 | Linear Inequalities', 'iQuanta', 'Topic lesson · linear inequalities', playlistWatch('JY8-3LRUhak', algebraList), 'Inequalities'),
+    video('IPMAT Algebra 12 | Quadratic Modulus Function', 'iQuanta', 'Topic lesson · modulus functions and inequalities', playlistWatch('2SAIEMM80H0', algebraList), 'Modulus')
+  ];
+  algebra.find(t => t.key === 'Logs, Surds & Indices').videos = [
+    video('IPMAT Logarithms | Quantitative Aptitude', 'iQuanta', 'Topic lesson · logarithm laws and examples', playlistWatch('dXz2MOO5lpc', algebraList), 'Logarithms'),
+    video('IPMAT Quantitative Aptitude | Indices & Surds', 'iQuanta', 'Topic lesson · indices and surds', playlistWatch('67r-ALRjLZ4', algebraList), 'Indices & surds')
+  ];
+  algebra.find(t => t.key === 'Advanced Algebra').videos = [
+    video('IPMAT Algebra | Binomial Theorem', 'iQuanta', 'Topic lesson · binomial theorem', playlistWatch('bibFrok4XZI', algebraList), 'Binomial theorem'),
+    video('CAT 2026 Algebra Marathon 4-Hour Non-Stop (Part 2)', 'Rodha', 'Advanced revision and CAT-level practice across equations, inequalities, functions, logs and progressions', 'https://www.youtube.com/watch?v=xY9b9gGk_vA', 'Advanced algebra')
+  ];
+  algebra.find(t => t.key === 'Sequences & Series').video = video('IPMAT Algebra 20 | Sequence and Series', 'iQuanta', 'Topic lesson · sequences and series', playlistWatch('e1t7D13UT5Y', algebraList), 'Sequences & series');
+  algebra.find(t => t.key === 'Functions & Extrema').videos = [
+    video('IPMAT Algebra 17 | Functions', 'iQuanta', 'Topic lesson · functions for IPMAT Indore', playlistWatch('9jruz7XarBI', algebraList), 'Functions'),
+    video('IPMAT Algebra 15 | Maxima & Minima based on AM-GM', 'iQuanta', 'Topic lesson · maxima and minima', playlistWatch('0QTC3q9WnBw', algebraList), 'Extrema')
+  ];
+
+  Object.assign(areas.Geometry, {
+    videoLabel: 'Complete Geometry lesson series',
+    video: video('Geometry for CAT 2027 | Complete Quant Course', 'Rodha', '49-video course · triangles, circles, quadrilaterals, mensuration and advanced practice', playlistWatch('rUI1bbCvk7E', geometryList)),
+    additionalVideos: [video('CAT 2026 Ultimate Geometry Marathon | Important Questions & Tricks', 'iQuanta', '8h 20m revision marathon · triangles, circles, quadrilaterals, polygons and mensuration', 'https://www.youtube.com/watch?v=Ti_cjhVupOY')]
+  });
+  const geometry = areas.Geometry.topics;
+  geometry.find(t => t.key === 'Triangles & Similarity').video = video('Triangles 6 | Similarity Rules & Ratios', 'Rodha', 'Geometry course lesson · triangle similarity and ratios', playlistWatch('GAWnMfYzQKQ', geometryList), 'Triangles & similarity');
+  geometry.find(t => t.key === 'Circles & Tangency').video = video('Circles 3 | Secants, Tangents & Chords', 'Rodha', 'Geometry course lesson · circle theorems, secants and tangents', playlistWatch('BAlO-DvSWic', geometryList), 'Circles & tangency');
+  geometry.find(t => t.key === 'Quadrilaterals & Polygons').video = video('Quadrilaterals 3 | Trapezium & Area Questions', 'Rodha', 'Geometry course lesson · quadrilateral properties and area problems', playlistWatch('Dy4_ESXGjeY', geometryList), 'Quadrilaterals & polygons');
+  geometry.find(t => t.key === 'Advanced Geometry').video = video('Advance Level Questions of Geometry 1', 'Rodha', 'Advanced geometry problem-solving session', playlistWatch('33L3-kimS8I', geometryList), 'Advanced geometry');
+  geometry.find(t => t.key === 'Coordinate Geometry').video = video('Geometry Practice 3 | Coordinate Geometry & Medians', 'Rodha', 'Geometry course lesson · coordinate geometry practice', playlistWatch('NXlFmkHm0N0', geometryList), 'Coordinate geometry');
+  geometry.find(t => t.key === '2D Mensuration').video = video('Quadrilaterals 3 | Trapezium & Area Questions', 'Rodha', 'Area-focused 2D geometry lesson · trapezium and quadrilateral problems', playlistWatch('Dy4_ESXGjeY', geometryList), '2D mensuration');
+  geometry.find(t => t.key === '3D Mensuration').videos = [
+    video('Mensuration 1 | Prisms, Pyramids & Spheres', 'Rodha', '3D mensuration · solids and volume/surface-area concepts', playlistWatch('HhtLt2JZKu4', geometryList), '3D mensuration'),
+    video('Mensuration 2 | Cubes, Cuboids & Shortest Distance', 'Rodha', '3D mensuration · cubes, cuboids and spatial questions', playlistWatch('jQmPUysLjlg', geometryList), '3D mensuration')
+  ];
+  geometry.find(t => t.key === 'Trigonometry & Heights').videos = [
+    video('Triangles 10 | Sine & Cosine Rules', 'Rodha', 'Geometry course lesson · sine rule and cosine rule', playlistWatch('c_Abx1YkGbE', geometryList), 'Trigonometry'),
+    video('Heights & Distances and Trigonometry (CAT/CMAT/GRE/GMAT)', 'Career Launcher', 'Focused concept lesson · heights, distances and trigonometry', 'https://www.youtube.com/watch?v=UTbMIUnHH94', 'Heights & distances')
+  ];
+
+  Object.assign(areas['Number System'], {
+    videoLabel: 'Complete Number System lesson series',
+    video: video('IPMAT Number System Playlist | Quantitative Aptitude', 'iQuanta', '27-video IPMAT course · number types, divisibility, factors, remainders, factorials and HCF/LCM', playlistWatch('I79xtbZYuoA', numberList)),
+    additionalVideos: [video('IPMAT Indore 2026 Number System Mega Marathon', 'iQuanta', 'Complete-area revision session · Number System concepts and questions', playlistWatch('8FbG4MT_pdU', numberList))]
+  });
+  const numbers = areas['Number System'].topics;
+  numbers.find(t => t.key === 'Number System & Sets').video = video('IPMAT Number System 1 | Classification of Numbers', 'iQuanta', 'Foundations lesson · natural, whole, integer, rational and irrational numbers', playlistWatch('I79xtbZYuoA', numberList), 'Number System');
+  numbers.find(t => t.key === 'Divisors & Primes').video = video('IPMAT Number System 9 | Factors of a Number', 'iQuanta', 'Topic lesson · factors, divisors and prime factorisation', playlistWatch('PF4CTxp51yc', numberList), 'Divisors & primes');
+  numbers.find(t => t.key === 'Remainders & Cyclicity').videos = [
+    video('IPMAT Number System 5 | Remainders', 'iQuanta', 'Topic lesson · remainders and modular reasoning', playlistWatch('ZRCOGtMqPhQ', numberList), 'Remainders'),
+    video('IPMAT Number System 11 | Unit Digit and Cyclicity', 'iQuanta', 'Topic lesson · repeating cycles and unit digits', playlistWatch('3sU6OCs4N-8', numberList), 'Cyclicity')
+  ];
+  numbers.find(t => t.key === 'HCF & LCM').video = video('IPMAT Number System 14 | HCF and LCM', 'iQuanta', 'Topic lesson · highest common factor and least common multiple', playlistWatch('x8gE82_AdqQ', numberList), 'HCF & LCM');
+  numbers.find(t => t.key === 'Advanced Number Theory').videos = [
+    video('IPMAT Number System 6 | Euler Remainder Theorem', 'iQuanta', 'Advanced lesson · Euler theorem and modular arithmetic', playlistWatch('tuHvcqGxDJo', numberList), 'Advanced number theory'),
+    video('IPMAT Number System 7 | Chinese Remainder Theorem', 'iQuanta', 'Advanced lesson · Chinese remainder theorem', playlistWatch('XJ_gkM4OWL8', numberList), 'Advanced number theory')
+  ];
+  numbers.find(t => t.key === 'Digits & Bases').videos = [
+    video('IPMAT Number System 11 | Unit Digit and Cyclicity', 'iQuanta', 'Digit patterns and cyclicity', playlistWatch('3sU6OCs4N-8', numberList), 'Digits'),
+    video('Base System | Quant Number System', 'MBA Wallah', 'Focused lesson · number bases and place value', 'https://www.youtube.com/watch?v=C1i-1Hb6Osk', 'Number bases')
+  ];
+  numbers.find(t => t.key === 'Set Counting').video = video('Overlapping Sets 1 | Quant Modern Maths', 'MBA Wallah', 'Topic lesson · two-set and three-set counting with Venn diagrams', playlistWatch('7UynLIXbgmM', modernList), 'Set counting');
+
+  Object.assign(areas['Modern Maths'], {
+    videoLabel: 'Core Modern Maths lesson series',
+    video: video('Overlapping Sets 1 | Quant Modern Maths', 'MBA Wallah', 'Modern Maths series · sets, statistics, P&C, progressions and probability', playlistWatch('7UynLIXbgmM', modernList)),
+    additionalVideos: [video('Permutations, Combinations and Probability | Complete Quant Course', 'Rodha', '24-video course · counting, arrangements, distributions, circular permutations and probability', playlistWatch('8kvqSY1-W5Y', pcList))]
+  });
+  const modern = areas['Modern Maths'].topics;
+  modern.find(t => t.key === 'Permutations & Combinations').video = video('Permutations and Combinations 1 | Fundamental Principle of Counting', 'Rodha', 'Complete course begins with counting basics, then builds through arrangements and selections', playlistWatch('8kvqSY1-W5Y', pcList), 'Permutations & combinations');
+  modern.find(t => t.key === 'Probability').video = video('Probability 1 | Basics, Coin Tosses and Odds', 'Rodha', 'Probability course lesson · fundamentals, coin tosses and odds', playlistWatch('b6hmLsjbA7E', pcList), 'Probability');
+  modern.find(t => t.key === 'Statistics & Averages').video = video('Statistics | Meaning of Mean, Median and Mode', 'MBA Wallah', 'Topic lesson · core statistics and averages', playlistWatch('DAHZ_oiWrNI', modernList), 'Statistics & averages');
+  modern.find(t => t.key === 'Matrices & Determinants').video = video('Matrices and Determinants Full Course | From Scratch', 'Matrices & Determinants lesson', 'Concept course · matrix operations, determinants and inverses', 'https://www.youtube.com/watch?v=rK0C6Kyizg0', 'Matrices & determinants');
+  modern.find(t => t.key === 'Functions & Graphs').video = video('Functions & Graphs for CAT and IPMAT | Part 1', 'Aptitude360', 'Focused lesson · functions and graphs from basics to advanced', 'https://www.youtube.com/watch?v=QGpPNEY67Vc', 'Functions & graphs');
+  modern.find(t => t.key === 'Advanced Modern Maths').videos = [
+    video('Probability 2 | Graphical and Geometric Probability', 'Rodha', 'Advanced probability applications and problem-solving', playlistWatch('1KYf9l1wGTY', pcList), 'Advanced probability'),
+    video('IPMAT Algebra | Binomial Theorem', 'iQuanta', 'Related advanced counting expansion and coefficient methods', playlistWatch('bibFrok4XZI', algebraList), 'Binomial theorem')
+  ];
+  modern.find(t => t.key === 'Multi-Topic Hybrid').videos = [
+    video('Permutations and Combinations 19 | Different to Different Distribution', 'Rodha', 'Mixed counting applications · a useful bridge between counting and probability', playlistWatch('9iQKD66yQzY', pcList), 'Hybrid counting'),
+    video('IPMAT Number System Mega Marathon | Complete Quant Revision', 'iQuanta', 'Broad Number System revision to pair with the mixed-topic practice in this lesson', playlistWatch('8FbG4MT_pdU', numberList), 'Number-theory crossover')
+  ];
+})();
