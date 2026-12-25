@@ -31,11 +31,23 @@ window.ORBIT_QA_FORMULAS = {
       key: 'Arithmetic',
       name: 'Arithmetic',
       blurb: 'Percentages, profit, interest, motion and mixtures — the area that carries the most marks and rewards speed.',
+      video: {
+        title: 'Arithmetic — Quantitative Ability | IPMAT 2025 Marathon Class',
+        channel: 'SuperGrads by Toprankers',
+        instructor: 'Tapesh Sir',
+        url: 'https://www.youtube.com/watch?v=HGW1--3ddqg'
+      },
       topics: [
         {
           key: 'Percentages',
           name: 'Percentages',
           blurb: 'Everything that turns a percentage into a multiplier, and back again.',
+          video: {
+            title: "IPMAT 2024 Rapid Revision | Quantitative Ability #1 | Percentage",
+            channel: 'SuperGrads by Toprankers',
+            note: "Rapid revision · 1h 36m",
+            url: "https://www.youtube.com/watch?v=a1rX9tLREPA"
+          },
           formulas: [
             { f: 'x% = x/100', w: 'The definition, and the only conversion you need to start any percentage question.', ex: '36% = 36/100 = 0.36' },
             { f: 'x% of N = (x × N)/100', w: '"Of" means multiply. Do the cancel first, never the long division.', ex: '15% of 240 = (15 × 240)/100 = 36' },
@@ -71,6 +83,12 @@ window.ORBIT_QA_FORMULAS = {
           key: 'Profit & Loss',
           name: 'Profit & Loss',
           blurb: 'Cost price, marked price, discount, and the dishonest-dealer variants that IPMAT likes.',
+          video: {
+            title: "Arithmetic for CAT and IPMAT | Profit and Loss Concepts | Lecture 2",
+            channel: "Unacademy CAT · Nitesh Keswani",
+            note: "Concepts + practice · part of the Arithmetic revision series",
+            url: "https://www.youtube.com/watch?v=Iin-uGCdQtg"
+          },
           formulas: [
             { f: 'Profit = SP − CP;  Profit% = (Profit/CP) × 100', w: 'Profit per cent is always on cost price unless the question says "on selling price".', ex: 'CP 400, SP 500 ⇒ profit 100, profit% = 25%' },
             { f: 'Loss = CP − SP;  Loss% = (Loss/CP) × 100', w: 'Same base, cost price. A loss per cent can never exceed 100 (you cannot lose more than you paid).', ex: 'CP 500, SP 400 ⇒ loss 20%' },
@@ -100,6 +118,12 @@ window.ORBIT_QA_FORMULAS = {
           key: 'SI & CI',
           name: 'SI & CI',
           blurb: 'Simple and compound interest, instalments, population growth and the CI − SI difference.',
+          video: {
+            title: "Simple Interest & Compound Interest for IPMAT, JIPMAT & CUET | From Basics to Advanced",
+            channel: "Learn4Exam",
+            note: "Full-length topic class",
+            url: "https://www.youtube.com/watch?v=SDQDwDu2UE4"
+          },
           formulas: [
             { f: 'SI = PRT/100', w: 'Simple interest, where the interest never earns interest. T in years; if T is in months, use T/12.', ex: 'P 8000, R 7.5%, T 3 y ⇒ 8000 × 7.5 × 3/100 = 1800' },
             { f: 'A = P(1 + RT/100)', w: 'Amount under simple interest. Equivalent to P + SI.', ex: 'P 5000, 8%, 2 y ⇒ 5000 × 1.16 = 5800' },
@@ -128,6 +152,12 @@ window.ORBIT_QA_FORMULAS = {
           key: 'Time, Speed & Distance',
           name: 'Time, Speed & Distance',
           blurb: 'Motion, trains, boats, races and clocks — all of it built on three letters.',
+          video: {
+            title: "Time Speed Distance Class 1 for IPMAT, JIPMAT & CUET | From Basics to Advanced",
+            channel: "Learn4Exam",
+            note: 'Class 1 · concepts + PYQs; 1h 26m',
+            url: "https://www.youtube.com/watch?v=KV6BKf3gkKQ"
+          },
           formulas: [
             { f: 'Speed = Distance/Time; Distance = Speed × Time; Time = Distance/Speed', w: 'The base relation. Write the units before substituting; they are where these questions are lost.', ex: '60 km in 45 min = 60/(45/60) = 80 km/h' },
             { f: '1 km/h = 5/18 m/s;  1 m/s = 18/5 km/h', w: 'The conversion used in every train question. Multiply by 5/18 going to m/s.', ex: '72 km/h = 20 m/s' },
@@ -161,6 +191,12 @@ window.ORBIT_QA_FORMULAS = {
           key: 'Time & Work',
           name: 'Time & Work',
           blurb: 'Efficiency, pipes and cisterns, and the alternate-day variants.',
+          video: {
+            title: "Time and Work in One Shot | IPMAT + JIPMAT 2026 Quants",
+            channel: "IPMAT Wallah by Physics Wallah",
+            note: "Basics to advanced · concepts + PYQs",
+            url: "https://www.youtube.com/watch?v=z_A_yp1NKzo"
+          },
           formulas: [
             { f: 'Work = Rate × Time;  one day\'s work = 1/n if a job takes n days', w: 'The unitary form. Everything else in this topic is this line, rearranged.', ex: 'A job in 12 days ⇒ 1/12 per day' },
             { f: 'A in a days, B in b days, together: 1/a + 1/b = 1/T, so T = ab/(a + b)', w: 'The two-worker formula. Learn the product-over-sum shape; it saves a step every time.', ex: '6 and 12 ⇒ 72/18 = 4 days' },
@@ -195,6 +231,22 @@ window.ORBIT_QA_FORMULAS = {
           // open an empty view.
           alias: ['AMA'],
           blurb: 'Averages, weighted means, replacement, and the alligation cross.',
+          videos: [
+            {
+              title: 'Averages for IPMAT, JIPMAT & CUET | From Basics to Advanced',
+              channel: 'Learn4Exam',
+              subject: 'Averages',
+              note: 'Complete concept + shortcuts + questions',
+              url: 'https://www.youtube.com/watch?v=wsCd6gTI8g8'
+            },
+            {
+              title: '5 Varieties of Mixture Problems | 10 Important Questions | CAT & IPMAT',
+              channel: 'Unacademy CAT · Ronak Shah',
+              subject: 'Mixtures & Alligation',
+              note: 'Concept patterns + worked questions',
+              url: 'https://www.youtube.com/watch?v=888mZGb_gHk'
+            }
+          ],
           formulas: [
             { f: 'Average = Sum/n;  Sum = Average × n', w: 'The definition, and the second half is the one that solves most questions.', ex: 'Avg 42 over 15 items ⇒ sum 630' },
             { f: 'Weighted average = (n₁x₁ + n₂x₂ + …)/(n₁ + n₂ + …)', w: 'Groups of different sizes. The weights are the counts, not the values.', ex: '20 boys at 60, 30 girls at 70 ⇒ (1200 + 2100)/50 = 66' },
@@ -225,6 +277,12 @@ window.ORBIT_QA_FORMULAS = {
           key: 'Ratio, Proportion & Partnership',
           name: 'Ratio, Proportion & Partnership',
           blurb: 'Ratios, proportions, variation, ages and the capital × time rule for partnerships.',
+          video: {
+            title: "Ratio, Proportion, Partnership and Variation Questions | IPMAT 2024",
+            channel: "Myprepway · Bhavya Taneja (IIM Rohtak)",
+            note: "Short topic overview + PYQ example; not a full theory class",
+            url: "https://www.youtube.com/watch?v=grPEfcyqr2I"
+          },
           formulas: [
             { f: 'a : b = a/b;  duplicate ratio a² : b²;  sub-duplicate √a : √b;  sub-triplicate a^(1/3) : b^(1/3)', w: 'The named ratio operations, which appear as a one-mark definition question.', ex: 'Duplicate of 2:3 is 4:9' },
             { f: 'a : b = c : d ⇔ ad = bc', w: 'The cross-product test, and the way to solve for an unknown in a proportion.', ex: '3:4 = x:20 ⇒ 4x = 60 ⇒ x = 15' },

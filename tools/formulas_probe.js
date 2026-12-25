@@ -109,6 +109,15 @@ async function run() {
   const formulaCount = allTopics.reduce((n, x) => n + x.topic.formulas.length, 0);
 
   check('the sheet covers every QA area', DATA.areas.length === 5, DATA.areas.map(a => a.key));
+  const arithmeticResources = DATA.areas.find(a => a.key === 'Arithmetic');
+  const topicResources = arithmeticResources.topics.flatMap(t => t.videos || (t.video ? [t.video] : []));
+  check('Arithmetic has one full-area link and a separate YouTube resource for every topic',
+    !!arithmeticResources.video && arithmeticResources.topics.every(t => (t.video || (t.videos && t.videos.length))
+      && (t.videos || [t.video]).filter(Boolean).every(v => /^https:\/\/www\.youtube\.com\/watch\?v=/.test(v.url)))
+      && topicResources.length === 8,
+    { topicCount: arithmeticResources.topics.length, resourceCount: topicResources.length });
+  check('Percentage resource is clearly identified as rapid revision',
+    /rapid revision/i.test(arithmeticResources.topics.find(t => t.key === 'Percentages').video.note));
   check('the sheet holds a full bank of formulas', formulaCount >= 500, formulaCount);
   check('every formula has an explanation line', allTopics.every(x => x.topic.formulas.every(f => f.f && f.w && f.w.length > 12)),
     allTopics.filter(x => x.topic.formulas.some(f => !f.w)).map(x => x.topic.name));
@@ -231,6 +240,15 @@ async function run() {
     d.querySelector('.fx-home').click();
     check('all areas returns to the picker', d.querySelectorAll('.fx-area-tile').length === 5);
     [...d.querySelectorAll('.fx-area-tile')].find(c => /Arithmetic/.test(c.textContent)).click();
+    const arithmeticVideo = d.querySelector('.fx-video-resource');
+    check('Arithmetic area offers the single curated IPMAT video resource',
+      arithmeticVideo?.href === 'https://www.youtube.com/watch?v=HGW1--3ddqg'
+      && arithmeticVideo.target === '_blank'
+      && /topic coverage not verified as exhaustive/i.test(arithmeticVideo.textContent));
+    const otherArea = SHEET.areas.find(a => a.key === 'Geometry');
+    w.ORBIT_FORMULAS.open({ area: otherArea.key });
+    check('other QA areas do not inherit the Arithmetic video resource', !d.querySelector('.fx-video-resource'));
+    w.ORBIT_FORMULAS.open({ area: 'Arithmetic' });
     const topicChip = [...d.querySelectorAll('.fx-topic-tile')].find(b => /^Percentages/.test(b.textContent));
     check('a topic card exists for Percentages', !!topicChip);
     topicChip.click();
@@ -238,6 +256,16 @@ async function run() {
     check('choosing a topic shows that topic only', d.querySelectorAll('.fx-card').length === 1, d.querySelectorAll('.fx-card').length);
     check('the chosen topic is Percentages',
       /Percentages/.test((d.querySelector('.fx-card-title') || {}).textContent || ''));
+    const percentageResource = d.querySelector('.fx-card .fx-video-resource');
+    check('Percentages shows its own separate video and rapid-revision note',
+      percentageResource?.href === 'https://www.youtube.com/watch?v=a1rX9tLREPA'
+      && /Rapid revision/i.test(percentageResource.textContent));
+    w.ORBIT_FORMULAS.open({ area: 'Arithmetic', topic: 'AMA' });
+    check('Averages, Mixtures & Alligation shows separate resources for its two subtopics',
+      d.querySelectorAll('.fx-card .fx-video-resource').length === 2
+      && [...d.querySelectorAll('.fx-card .fx-video-resource')].some(link => /Averages/.test(link.textContent))
+      && [...d.querySelectorAll('.fx-card .fx-video-resource')].some(link => /Mixtures & Alligation/.test(link.textContent)));
+    w.ORBIT_FORMULAS.open({ area: 'Arithmetic', topic: 'Percentages' });
     check('the topic renders exactly one formula at a time', d.querySelectorAll('.fx-formula').length === 1, d.querySelectorAll('.fx-formula').length);
     check('numbered tabs provide access to every formula',
       d.querySelectorAll('.fx-formula-tab').length === SHEET.areas[0].topics.find(t => t.name === 'Percentages').formulas.length);

@@ -6887,6 +6887,33 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
 .fx-tile-count { color: #1e3a2f; font-size: 0.85rem; }
 .fx-tile-meta { color: #64748b; font-size: 0.75rem; }
 .fx-tile-go { color: #2563eb; font-size: 0.75rem; font-weight: 700; margin-top: auto; padding-top: 0.3rem; }
+.fx-video-resource {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem;
+  color: inherit;
+  text-decoration: none;
+  background: #f0f7f2;
+  border: 1px solid #c9ddce;
+  border-radius: 0.75rem;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.fx-video-resource:hover, .fx-video-resource:focus-visible {
+  border-color: #1e3a2f;
+  box-shadow: 0 0.5rem 1.5rem rgba(30, 58, 47, 0.12);
+  outline: 2px solid transparent;
+  transform: translateY(-1px);
+}
+.fx-video-resource-play { display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
+  color: #fff; background: #b91c1c; border-radius: 0.65rem; font-size: 0.85rem; }
+.fx-video-resource-copy { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.fx-video-resource-copy strong { color: #1e3a2f; font-size: 0.78rem; }
+.fx-video-resource-title { color: #0f172a; font-size: 0.88rem; font-weight: 700; line-height: 1.4; }
+.fx-video-resource-meta { color: #64748b; font-size: 0.72rem; }
+.fx-video-resource-action { color: #1d4ed8; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
 .fx-breadcrumb { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0 0 1rem; }
 .fx-resume { display: block; max-width: 100%; margin: 0 0 1rem; padding: 0.55rem 0.75rem;
   border: 1px solid #d3dfc5; border-radius: 0.5rem; background: #eef4e7; color: #285940;
@@ -6899,6 +6926,8 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
   .fx-agrid, .fx-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
   .fx-area-tile, .fx-topic-tile { padding: 0.8rem; }
   .fx-tile-name { font-size: 0.9rem; }
+  .fx-video-resource { grid-template-columns: auto minmax(0, 1fr); gap: 0.65rem; padding: 0.8rem; }
+  .fx-video-resource-action { grid-column: 2; }
 }
 @media (max-width: 20rem) {
   .fx-agrid, .fx-topic-grid { grid-template-columns: minmax(0, 1fr); }

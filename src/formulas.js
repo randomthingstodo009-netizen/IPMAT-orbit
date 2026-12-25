@@ -231,6 +231,24 @@
     return wrap;
   }
 
+  function videoResource(video, label) {
+    if (!video || !video.url) return null;
+    const link = el('a', 'fx-video-resource');
+    link.href = video.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', `Watch ${video.title} on YouTube; opens in a new tab`);
+    const play = el('span', 'fx-video-resource-play', '▶');
+    play.setAttribute('aria-hidden', 'true');
+    const copy = el('span', 'fx-video-resource-copy');
+    copy.append(el('strong', '', label));
+    copy.append(el('span', 'fx-video-resource-title', video.title));
+    const meta = [video.channel, video.instructor, video.subject, video.note].filter(Boolean).join(' · ');
+    if (meta) copy.append(el('span', 'fx-video-resource-meta', meta));
+    link.append(play, copy, el('span', 'fx-video-resource-action', 'Watch on YouTube ↗'));
+    return link;
+  }
+
   /* Browse the same way as the Practice shelf: first an area, then a topic.
      The formulas and tutor controls are only rendered after a topic is chosen. */
   function renderAreas(box) {
@@ -273,6 +291,10 @@
     heading.append(el('h3', '', area.name));
     heading.append(el('p', '', 'Choose a topic to see its formulas, examples and explanations.'));
     box.append(heading);
+
+    const areaVideo = videoResource(area.video, 'Full Arithmetic option · topic coverage not verified as exhaustive');
+    if (areaVideo) box.append(areaVideo);
+
     const grid = el('div', 'fx-topic-grid');
     area.topics.forEach(topic => {
       const card = el('button', 'fx-topic-tile');
@@ -423,6 +445,12 @@
     actions.append(examples);
     head.append(actions);
     card.append(head);
+
+    const topicVideos = topic.videos || (topic.video ? [topic.video] : []);
+    topicVideos.forEach(video => {
+      const topicVideo = videoResource(video, (video.subject || 'Separate topic') + ' video');
+      if (topicVideo) card.append(topicVideo);
+    });
 
     // Another way in that does not need an account-level navigation: the
     // matching practice shelf, by name, from the same card.
