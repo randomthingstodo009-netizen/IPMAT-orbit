@@ -234,7 +234,7 @@ window.initOrbitMocks = function (deps) {
   // quietly drop a paper into the wrong group the day somebody renames one.
   const PREVIOUS_EXAMS = [
     { key: 'cat', name: 'CAT',
-      note: 'actual CAT papers and clearly labelled source extracts, separate from original CAT-pattern practice' },
+      note: 'native question papers from 2018–2025; CAT 2026 text is not yet in Orbit, separate from original CAT-pattern practice' },
     { key: 'indore', name: 'IIM Indore',
       note: 'the paper IPMAT Indore set that year' },
     { key: 'rohtak', name: 'IIM Rohtak',
@@ -243,123 +243,9 @@ window.initOrbitMocks = function (deps) {
       note: 'set by NTA for IIM Jammu and IIM Bodh Gaya' }
   ];
 
-  // Supplemental CAT Slot 2/3 cross-checks and in-app read-only CAT 2026 PDF viewers.
-  // The 2026 files are third-party-hosted and their official label is unverified.
-  const CAT_EXTERNAL_SLOT_SOURCES = [
-    { year: 2018, slots: [2] }, { year: 2019, slots: [2] },
-    { year: 2020, slots: [2, 3] }, { year: 2021, slots: [2, 3] },
-    { year: 2022, slots: [2, 3] }, { year: 2023, slots: [2, 3] },
-    { year: 2024, slots: [2, 3] }, { year: 2025, slots: [2, 3] }
-  ];
-
-  function catExternalSourcePanel() {
-    const panel = h('section', 'mx-cat-source-panel');
-    panel.setAttribute('aria-labelledby', 'mx-cat-source-heading');
-    const heading = h('h3', '', 'CAT Slot 2 & 3 source cross-checks');
-    heading.id = 'mx-cat-source-heading';
-    panel.append(heading);
-    const note = h('p', '');
-    const nativeCat2026Count = DATA.papers.filter(p => /^cat-pyq-2026-slot-(\d+)$/.test(p.id || '')).length;
-    note.textContent = nativeCat2026Count === 3
-      ? 'These are supplemental provenance links, not Orbit-built mocks. CAT 2026 Slots 1–3 are native Orbit tests above, built from 2IIM secondary transcriptions; their candidate keys remain unscored until independent reconciliation. The Collegedunia PDFs are only references, not the tests.'
-      : 'These are supplemental provenance links, not Orbit-built mocks. CAT 2026 native test imports are still pending; the embedded third-party PDFs are reference-only, not interactive or scored Orbit papers. Other imported CAT answers remain unscored pending independent reconciliation.';
-    panel.append(note);
-
-    const grid = h('div', 'mx-cat-source-grid');
-    CAT_EXTERNAL_SLOT_SOURCES.forEach(({ year, slots }) => slots.forEach(slot => {
-      const link = h('a', 'mx-cat-source-link');
-      link.href = `https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-${year}-slot-${slot}`;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = `CAT ${year} · Slot ${slot} — Apti4all questions, keys & solutions ↗`;
-      grid.append(link);
-    }));
-    const bank = h('a', 'mx-cat-source-link mx-cat-source-bank');
-    bank.href = 'https://online.2iim.com/CAT-question-paper/';
-    bank.target = '_blank';
-    bank.rel = 'noopener noreferrer';
-    bank.textContent = '2IIM CAT 2026 · Slot 1–3 section source pages ↗';
-    grid.append(bank);
-    panel.append(grid);
-
-    const twoIim = h('div', 'mx-cat-2iim-links');
-    twoIim.append(h('strong', '', '2IIM · CAT 2025 Slot 2/3 section pages: '));
-    [2, 3].forEach(slot => {
-      ['VARC', 'DILR', 'Quant'].forEach((section, index) => {
-        if (slot !== 2 || index !== 0) twoIim.append(document.createTextNode(' · '));
-        const link = h('a', '', `Slot ${slot} ${section}`);
-        link.href = `https://online.2iim.com/CAT-question-paper/CAT-2025-Question-Paper-Slot-${slot}-${section}/`;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        twoIim.append(link);
-      });
-    });
-    panel.append(twoIim);
-    return panel;
-  }
-
-  const CAT_2026_PDF_SOURCES = [
-    { slot: 1, url: 'https://image-static.collegedunia.com/public/image/1796299813_cat-2026-nov-29-slot-1-official-question-paper.pdf' },
-    { slot: 2, url: 'https://image-static.collegedunia.com/public/image/1796299814_cat-2026-nov-29-slot-2-official-question-paper.pdf' },
-    { slot: 3, url: 'https://image-static.collegedunia.com/public/image/1796299814_cat-2026-nov-29-slot-3-official-question-paper.pdf' },
-  ];
-
-  function missingCat2026SourceSlots() {
-    const imported = new Set(DATA.papers.map(p => {
-      const match = /^cat-pyq-2026-slot-(\d+)$/.exec(p.id || '');
-      return match ? Number(match[1]) : 0;
-    }));
-    return CAT_2026_PDF_SOURCES.filter(({ slot }) => !imported.has(slot));
-  }
-
-  function cat2026SourceShelf() {
-    const missing = missingCat2026SourceSlots();
-    if (!missing.length) return null;
-    const shelf = h('section', 'mx-cat-2026-shelf');
-    shelf.append(h('h3', '', 'CAT 2026 · Native test imports'));
-    shelf.append(h('p', 'mx-cat-2026-warning',
-      'Any imported CAT 2026 slots appear above as normal interactive Orbit tests. These remaining source PDFs are reference-only fallbacks—not tests: third-party-hosted, view-only, not independently authenticated, and not scored.'));
-    const grid = h('div', 'mx-grid');
-    missing.forEach(({ slot }) => {
-      const card = h('article', 'mx-card mx-cat-2026-paper-card');
-      const top = h('div', 'mx-card-top');
-      top.append(h('span', 'mx-badge', 'CAT previous-year source'));
-      card.append(top);
-      card.append(h('h3', '', `CAT 2026 · Slot ${slot}`));
-      card.append(h('p', 'mx-sub', 'Third-party PDF reference only · not an interactive Orbit test'));
-      const actions = h('div', 'mx-row');
-      actions.append(btn('View reference PDF', 'solid-button', () => renderCat2026PaperViewer(slot)));
-      card.append(actions);
-      grid.append(card);
-    });
-    shelf.append(grid);
-    return shelf;
-  }
-
-  function renderCat2026PaperViewer(slot) {
-    const source = CAT_2026_PDF_SOURCES.find(item => item.slot === slot);
-    if (!source) return;
-    stopTick();
-    destroyCalculator();
-    dialog.classList.remove('exam-mode');
-    dialog.classList.add('is-wide');
-    setHeader('MOCK / PREVIOUS YEAR / CAT 2026', `Slot ${slot} · reference only`,
-      'Not a test. This is a third-party PDF reference; native question import and provenance verification are still pending.');
-    body.replaceChildren();
-    body.append(btn('‹ CAT papers', 'mx-link', () => renderCatalogue('prev-full', undefined, undefined, undefined, 'cat')));
-    const viewer = h('section', 'mx-cat-2026-viewer');
-    viewer.append(h('p', 'mx-cat-2026-warning',
-      'Not a test. This third-party reference PDF is embedded for convenience; answer entry, timing, and scoring are not available in this viewer.'));
-    const frame = h('iframe', 'mx-cat-2026-pdf-frame');
-    frame.title = `CAT 2026 Slot ${slot} source question paper`;
-    frame.src = source.url;
-    frame.loading = 'lazy';
-    frame.referrerPolicy = 'no-referrer';
-    viewer.append(frame);
-    body.append(viewer);
-    open();
-    setTimeout(() => { dialog.scrollTop = 0; const db = $('#mock-dialog-body'); if (db) db.scrollTop = 0; }, 20);
-  }
+  // CAT paper content is delivered only as native Orbit questions. Do not
+  // substitute external cross-check links or embedded third-party PDFs when a
+  // slot has not been transcribed into the checked-in question bank.
 
   // The papers on the Previous Year shelf, grouped by exam, in the order a
   // student looks for them, newest year first inside each group. An exam this
@@ -1485,11 +1371,6 @@ window.initOrbitMocks = function (deps) {
         shelfNav.append(row);
         body.append(shelfNav);
       }
-      if (curCat === 'prev-full' && examFilter === 'cat') {
-        const sourceShelf = cat2026SourceShelf();
-        if (sourceShelf) body.append(sourceShelf);
-        body.append(catExternalSourcePanel());
-      }
       function paperCard(paper) {
         const pat = patternFor(paper);
         const card = h('article', 'mx-card');
@@ -1546,11 +1427,9 @@ window.initOrbitMocks = function (deps) {
           const head = h('div', 'mx-shelf-group');
           head.id = 'prev-group-' + group.key;
           head.append(h('p', 'mx-topic-group', group.name));
-          const referenceCount = group.key === 'cat' ? missingCat2026SourceSlots().length : 0;
           head.append(h('p', 'mx-group-sub', group.papers.length +
             (group.papers.length === 1 ? ' paper' : ' papers') + ', ' +
-            yearSpan(group.papers) + (referenceCount ? ` · ${referenceCount} 2026 reference PDFs (not counted as tests)` : '') +
-            ' — ' + group.note));
+            yearSpan(group.papers) + ' — ' + group.note));
           body.append(head);
           const groupGrid = h('div', 'mx-grid');
           group.papers.forEach(p => groupGrid.append(paperCard(p)));
@@ -1564,7 +1443,7 @@ window.initOrbitMocks = function (deps) {
     body.append(grid);
     const note = h('p', 'mx-disclaimer', DATA.disclaimer);
     body.append(note);
-    if (curCat !== 'section') {
+    if (curCat !== 'section' && !(curCat === 'prev-full' && examFilter === 'cat')) {
       const details = h('details', 'mx-source-details');
       details.append(h('summary', '', 'Official pattern sources'));
       details.append(sourceLinks(DATA.sources.map(s => s.id)));

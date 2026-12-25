@@ -744,6 +744,11 @@ SECTIONS = OrderedDict([
     ("data", {"label": "Data Interpretation", "topics": DATA_TOPICS,
               "is_key": is_data_key, "marking": "mixed",
               "group": "Data Interpretation"}),
+    # Source-complete QA prompts whose exact chapter is not clear from the
+    # transcription stay available here instead of being guessed into a topic.
+    ("cat-review", {"label": "CAT topic review", "topics": OrderedDict(),
+                     "is_key": lambda _key: False, "marking": "mixed",
+                     "group": "CAT source review"}),
 ])
 
 
@@ -879,7 +884,8 @@ CROSS_TOPIC = {
     "cat-pyq-2024-qa-04": ("Time, Work & Pipes", "Ratio, Proportion & Variation"),
     "cat-pyq-2024-qa-12": ("Profit, Loss & Discount", "Percentages"),
     "cat-pyq-2024-qa-18": ("Percentages", "Ratio, Proportion & Variation"),
-    "cat-pyq-2025-slot-1-qa-50": ("Mixtures & Alligation", "Percentages"),
+    # Current archive ID for the same recovered CAT 2025 Slot 1 item.
+    "cat-archive-2025-s1-qa-09": ("Mixtures & Alligation", "Percentages"),
 }
 
 
@@ -1128,7 +1134,8 @@ INSTITUTE_LABEL = {"indore": "IIM Indore", "rohtak": "IIM Rohtak",
 # The stream a section belongs to, so a verbal set is filed as VARC in the
 # runner and its palette and analysis screens say VARC rather than QA.
 SUBJECT_OF = {"arithmetic": "QA", "algebra": "QA", "geometry": "QA",
-              "numbers": "QA", "varc": "VARC", "lrdi": "LRDI", "data": "QA"}
+              "numbers": "QA", "varc": "VARC", "lrdi": "LRDI", "data": "QA",
+              "cat-review": "QA"}
 
 
 def make_item(set_spec):
@@ -1188,6 +1195,8 @@ def make_item(set_spec):
         "note": (("CAT questions transcribed from supplied text exports; any cross-checks are secondary, "
                   "not official IIM response sheets. "
                   if inst == "cat" else "Real previous-year questions only. ")
+                 + ("These QA questions need chapter review; they are shown in a transparent review queue, not assigned to an unverified topic. "
+                    if section == "cat-review" else "")
                  + (f"{unscored} record(s) are explicitly void/unscored and excluded from scoring. "
                     if unscored else "")
                  + f"By paper: {tally}."),
@@ -1263,16 +1272,20 @@ def load_cat_records():
     it through their small source modules.
     """
     loader = (
-        "global.window={ORBIT_MOCK_DATA:{sources:[],papers:[],bank:{}}};"
+        "global.window={};"
+        "require('./src/mock-data.js');"
         "require('./src/cat-pyq-data.js');"
         "require('./src/cat-pyq-partial-2018.js');"
         "require('./src/cat-pyq-partial-2019.js');"
+        "require('./src/cat-pyq-archive.js');"
         "process.stdout.write(JSON.stringify(window.ORBIT_MOCK_DATA));"
     )
     result = subprocess.run(["node", "-e", loader], cwd=ROOT, check=True,
                             capture_output=True, text=True)
     data = json.loads(result.stdout)
-    return data.get("papers", []), data.get("bank", {})
+    papers = [p for p in data.get("papers", [])
+              if str(p.get("id") or "").startswith("cat-pyq-")]
+    return papers, data.get("bank", {})
 
 
 CAT_QA_TOPIC_OVERRIDES = {
@@ -1341,7 +1354,10 @@ def cat_qa_topic(qid, prompt):
         return "algebra", "Inequalities & Modulus" if "inequalit" in p or "|" in p else "Quadratic Equations"
     if re.search(r"number of|how many|smallest possible|distinct numbers|digits", p):
         return "modern", "Permutation & Combination"
-    raise ValueError(f"{qid}: CAT QA topic classification needs a manual decision: {prompt[:140]}")
+    # Do not misfile a real question merely to make the chapter totals look
+    # neat. The prompt remains reachable in a dedicated CAT topic-review queue;
+    # it is never treated as scored topic practice until classified.
+    return "cat-review", "Topic classification pending"
 
 
 def cat_varc_topic(prompt, passage="", qid=""):
@@ -1422,13 +1438,20 @@ def cat_questions_in_section(paper, short):
 
 
 def repeated_passage_groups(paper, short, bank, exclude_pattern=None):
-    """Return intact repeated-passage clusters in source order (for 2025 extracts)."""
+    """Return intact repeated-passage clusters in source order."""
     by_passage = OrderedDict()
     for qid in cat_questions_in_section(paper, short):
         passage = str((bank.get(qid) or {}).get("passage") or "").strip()
         if passage and not (exclude_pattern and re.search(exclude_pattern, passage, re.I)):
             by_passage.setdefault(passage, []).append(qid)
     return [ids for ids in by_passage.values() if len(ids) > 1]
+
+
+def cat_question_figures(item):
+    figures = (item or {}).get("figures") or []
+    if isinstance(figures, dict):
+        return [figures]
+    return figures if isinstance(figures, list) else []
 
 
 def build_cat_topic_items(papers, bank):
@@ -1471,25 +1494,25 @@ def build_cat_topic_items(papers, bank):
         for first, last in groups:
             rc_groups.append((year, first, last,
                               [f"cat-pyq-{year}-varc-{n:02d}" for n in range(first, last + 1)]))
+    known_rc_ids = {qid for _year, _first, _last, ids in rc_groups for qid in ids}
     for paper in papers:
         year = year_of(paper) or 0
-        if year != 2025:
-            continue
-        if not any(qid in source for qid in cat_questions_in_section(paper, "VARC")):
-            continue
         by_passage = OrderedDict()
         for qid in cat_questions_in_section(paper, "VARC"):
+            if qid not in source:
+                continue
             q = bank.get(qid) or {}
             passage = str(q.get("passage") or "").strip()
-            direction = passage.casefold()
-            if re.search(r"passage below is accompanied by .*questions", direction):
+            if passage and len(passage) >= 250:
                 by_passage.setdefault(passage, []).append(qid)
-            elif (not passage
-                  and not re.search(r"Sentence:.*Paragraph:", str(q.get("prompt") or ""), re.I | re.S)
-                  and (qid == "cat-pyq-2025-slot-1-varc-20"
-                       or re.search(r"passage|author", str(q.get("prompt") or ""), re.I))):
-                rc_groups.append((year, 0, 0, [qid]))
-        rc_groups.extend((year, 0, 0, ids) for ids in by_passage.values())
+        for ids in by_passage.values():
+            # Preserve only repeated, complete shared-passage groups. Single
+            # items whose instructions mention a "passage" are VA prompts such
+            # as summaries, not RC groups.
+            if len(ids) > 1:
+                if not any(qid in known_rc_ids for qid in ids):
+                    rc_groups.append((year, 0, 0, ids))
+                    known_rc_ids.update(ids)
     rc_groups.sort(key=lambda row: (row[0], source.get(row[3][0], (None, 0))[1]))
     available_rc_groups = []
     for year, first, last, ids in rc_groups:
@@ -1514,23 +1537,21 @@ def build_cat_topic_items(papers, bank):
         grouped[(sec, topic)].append((year_of(paper) or 0, order, qid))
         included.add(qid)
 
-    # DILR: all complete caselets from 2020–24 plus the intact shared-passage
-    # groups in the 2025 extract. Caselet boundaries are preserved; chart sets
-    # explicitly reviewed as DI stay under Data Interpretation, the rest under
-    # Logical Reasoning rather than being merged into a mixed section.
+    # Keep every shared DILR caselet together. The legacy assignments retain
+    # audited boundaries for the original Slot 1 records; repeated shared
+    # source passages extend that grouping to all imported slots/years.
     dilr_groups = []
     for year, groups in CAT_DILR_GROUPS.items():
         for first, last in groups:
             dilr_groups.append((year, first, last,
                                 [f"cat-pyq-{year}-dilr-{n:02d}" for n in range(first, last + 1)]))
+    already_grouped_dilr = {qid for _year, _first, _last, ids in dilr_groups for qid in ids}
     for paper in papers:
         year = year_of(paper) or 0
-        if year != 2025:
-            continue
-        if not any(qid in source for qid in cat_questions_in_section(paper, "DILR")):
-            continue
         for ids in repeated_passage_groups(paper, "DILR", bank):
-            dilr_groups.append((year, 0, 0, ids))
+            if not any(qid in already_grouped_dilr for qid in ids):
+                dilr_groups.append((year, 0, 0, ids))
+                already_grouped_dilr.update(ids)
 
     caselets_by_topic = defaultdict(list)
     for year, first, last, raw_ids in dilr_groups:
@@ -1540,9 +1561,32 @@ def build_cat_topic_items(papers, bank):
         passages = {(bank[qid].get("passage") or "").strip() for qid in ids}
         if len(ids) > SET_SIZE or len(passages) != 1 or not next(iter(passages), ""):
             raise ValueError(f"CAT {year} DILR set {first}-{last}: incomplete caselet")
-        topic = "Data Interpretation" if (year, first, last) in CAT_DI_CASELETS else "Logical Reasoning"
+        has_data_exhibit = any(
+            any(isinstance(figure, dict) and str(figure.get("kind") or "").lower() in
+                {"data-table", "cat-pyq-embedded-image", "b2-image"}
+                for figure in cat_question_figures(bank.get(qid)))
+            for qid in ids)
+        passage = next(iter(passages), "").casefold()
+        data_language = re.search(
+            r"bar chart|bar graph|pie chart|histogram|data table|table below|given in the table|"
+            r"sales figures|frequency distribution|number of .* by|percentage of .* by",
+            passage)
+        topic = ("Data Interpretation"
+                 if (year, first, last) in CAT_DI_CASELETS or has_data_exhibit or data_language
+                 else "Logical Reasoning")
         caselets_by_topic[topic].append((year, first, last, ids))
         included.update(ids)
+
+    # Standalone DILR questions (or one-off prompts not captured as a repeated
+    # caselet) stay available in the Logical Reasoning topic. Never manufacture
+    # a missing caselet passage; source limitations remain visible and all
+    # unverified records stay void/unscored.
+    for qid, (paper, order) in source.items():
+        q = bank.get(qid) or {}
+        if q.get("section") == "DILR" and qid not in included:
+            grouped[("lrdi", "Logical Reasoning")].append(
+                (year_of(paper) or 0, order, qid))
+            included.add(qid)
     lr_groups = []
     for topic, sets in caselets_by_topic.items():
         section = "data" if topic == "Data Interpretation" else "lrdi"
@@ -1633,13 +1677,13 @@ def apply(data, cat_papers=None, cat_bank=None):
             "Topic Wise includes every reconstructable previous-year question record currently held in Orbit, with its "
             "paper and year printed on the question. IIM Indore held-paper inventory (year: question IDs) is "
             f"{indore_inventory} ({indore_total} total); each listed question ID is checked against Topic Wise. "
-            "IIM Rohtak has 2019 (partial) and 2020; JIPMAT (IIM Jammu and Bodh Gaya) has 2021–2026; CAT has "
-            "only the source records listed on its separate shelf. CAT has "
+            "IIM Rohtak has 2019 (partial) and 2020; JIPMAT (IIM Jammu and Bodh Gaya) has 2021–2026. CAT's native "
+            "2018–2025 archive has 22 papers and 1,630 source records; the reconstructable records appear as interactive "
+            "questions on CAT's topic shelves, not as third-party links or embedded PDFs. CAT has "
             f"{cat_scored} scored and {cat_unscored} source-backed void/unscored records included; "
             f"{len(cat_unavailable)} held record(s) are withheld because choices, passage context, or reliable question "
-            f"text are unavailable ({unavailable_cat_note}). CAT includes partial 2018/2019 QA extracts, source papers for 2020, 2021 Slot 1, "
-            "2023 Slot 1 and 2024 Slot 1, plus partial, secondary-source 2025 Slot 1–3 extracts. CAT 2022, CAT 2026 "
-            "and other CAT slots are not in Orbit. IIM Bangalore DBE and IIM Kozhikode BMS question papers are not yet "
+            f"text are unavailable ({unavailable_cat_note}). CAT 2026 question text is not present in the checked-in source "
+            "archive, so it is not represented here as native practice. IIM Bangalore DBE and IIM Kozhikode BMS question papers are not yet "
             "transcribed and verified here, so their pattern mocks are not presented as PYQs. CAT records marked void "
             "remain unscored; text and keys use secondary sources, not official response sheets. Every reconstructable "
             "CAT record and every held Indore, Rohtak and JIPMAT paper question is checked for topic-shelf coverage. "
