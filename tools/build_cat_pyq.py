@@ -2360,6 +2360,27 @@ EXPLANATION_OVERRIDES = {
 }
 
 UNSCORABLE_OVERRIDES = {
+}
+VERIFIED_KEY_OVERRIDES = {
+    "cat-pyq-2020-qa-09": {
+        "prompt_contains": "4096",
+        "source_options": [],
+        "options": [
+            "x^(7/2) / x^(4/√3)",
+            "x^7 / x^(4√3)",
+            "x^(7/2) / x^(2√3)",
+            "x^7 / x^(2√3)",
+        ],
+        "answer": 2,
+        "explanation": (
+            "The source export omitted all four choices. Reconstructing them from the 2IIM, "
+            "Apti4all and Percentyl CAT 2020 Slot 1 QA transcriptions gives choices A–D as shown. "
+            "Since x = 4096^(7 + 4√3) = 64^(14 + 8√3), the exponent needed to obtain 64 is "
+            "1/(14 + 8√3) = (7 − 4√3)/2 = 7/2 − 2√3. Thus x^(7/2)/x^(2√3) = 64, "
+            "choice C. The option text and key are cross-checked against all three secondary sources; "
+            "they are not an official response sheet."
+        ),
+    },
     "cat-pyq-2020-varc-13": {
         "prompt_contains": "would not be an economically sound decision for a small purchase",
         "options": [
@@ -2368,72 +2389,38 @@ UNSCORABLE_OVERRIDES = {
             "Using coins issued by the government to make the payment.",
             "Paying with a faded bolt of cloth that has approximately the same value.",
         ],
+        "answer": 0,
         "explanation": (
-            "This item is displayed but unscored because the supplied Careers360 export "
-            "keys option A (cutting cloth from a new bolt), while Apti4all labels its answer D "
-            "and its written rationale is internally inconsistent about which numbered choice "
-            "is unsound. The differing source key/choice references cannot be reconciled from "
-            "the available evidence, so Orbit does not score the item pending reliable or "
-            "official option-key verification."
-        ),
-    },
-    "cat-pyq-2021-varc-01": {
-        "prompt_contains": "The author of this book review is LEAST likely to support the view that",
-        "options": [
-            "tea drinking was sometimes promoted as a patriotic duty.",
-            "the ritual of drinking tea promotes congeniality and camaraderie.",
-            "tea drinking has become a social ritual worldwide.",
-            "tea became the leading drink in Britain in the nineteenth century.",
-        ],
-        "explanation": (
-            "This item is displayed but unscored because the supplied Careers360 key text "
-            "identifies a claim the passage appears to support, while Apti4all's worked solution "
-            "identifies a different option and its choice ordering differs. The passage itself "
-            "appears to leave option D unsupported, but without a reliable source-key mapping or "
-            "official response sheet Orbit does not assign a scored key."
-        ),
-    },
-    "cat-pyq-2021-varc-11": {
-        "prompt_contains": "All of the following statements can be inferred from the passage EXCEPT that",
-        "options": [
-            "it is possible to see utopias as dystopias, with a change in perspective, because one person's utopia could be seen as another's dystopia.",
-            "utopian and dystopian societies are twins, the progeny of the same parents.",
-            "utopian societies exist in a long tradition of literature dealing with imaginary people practicing imaginary customs, in imaginary worlds.",
-            "many conceptions of utopian societies emphasise the importance of social uniformity and cultural homogeneity.",
-        ],
-        "explanation": (
-            "This item is displayed but unscored because the supplied Careers360 key text "
-            "selects the passage's explicit statement that utopian and dystopian societies are twins, "
-            "while Apti4all's worked answer and our passage reading identify a different option. "
-            "The secondary sources therefore conflict on the key; without official response-sheet "
-            "verification, Orbit does not assign a scored answer."
+            "The unsupported choice is cutting a fresh bolt into a small piece: the passage says "
+            "cutting textiles into pieces greatly lessened their value, and that textiles could not "
+            "be exchanged by the foot and inch. The question's four choices are reordered across "
+            "secondary transcriptions: Careers360 keys its A, while Apti4all's option D is the same "
+            "cutting-cloth choice. The source choices and passage support answer A in Orbit's order."
         ),
     },
     "cat-pyq-2023-dilr-07": {
         "prompt_contains": "Which of the following houses is definitely occupied?",
         "options": ["D2", "A1", "B1", "F2"],
+        "answer": [0, 2],
         "explanation": (
-            "This CAT 2023 question has two accepted correct choices, B1 and D2, "
-            "as disclosed by the secondary solution page (which says both were "
-            "accepted by IIM Lucknow). Orbit's current scoring model permits only "
-            "one MCQ key, so this item is displayed but not scored rather than "
-            "accepting only one of the reported valid choices."
+            "Both D2 and B1 were accepted by IIM Lucknow, as reported by the secondary Apti4all "
+            "CAT 2023 LR-Arrangements page; the 2IIM housing-set review also documents the original "
+            "question's multiple-correct issue. Both choices therefore receive full credit (Orbit order: "
+            "A = D2, C = B1)."
         ),
     },
     "cat-pyq-2023-qa-09": {
         "prompt_contains": "The minor angle between the hours hand and minutes hand of a clock",
-        "options": [],
+        "source_options": [],
+        "options": ["36/11", "24/11", "2", "4"],
+        "answer": 1,
         "explanation": (
-            "This is displayed but unscored because the supplied source export "
-            "does not preserve a complete option set. Apti4all's answer label says B, "
-            "but its written calculation yields 24/11 minutes, and the extracted "
-            "option layout is ambiguous about which listed choice contains that value. "
-            "The key is therefore not assigned until the original choices are verified."
+            "The source export lost the choices. They are restored as 36/11, 24/11, 2, and 4 minutes "
+            "in the order shown by 2IIM and cross-checked against Apti4all and Cracku. At 8:48 the "
+            "hands are 24° apart; a 50% increase is 12°. Their relative speed is 11/2° per minute, "
+            "so the minimum time is 12 ÷ (11/2) = 24/11 minutes, choice B."
         ),
     },
-}
-
-VERIFIED_KEY_OVERRIDES = {
     "cat-pyq-2021-dilr-15": {
         "prompt_contains": "sequence of number of papers written by B, C, E and G",
         "source_options": [],
@@ -2671,13 +2658,11 @@ VERIFIED_KEY_OVERRIDES = {
         ],
         "answer": 3,
         "explanation": (
-            "The passage explicitly says tea was presented as a patriotic activity during World War II, "
-            "describes tea as advancing friendship and human dialogue, and gives examples of tea offered "
-            "in social settings across several countries. It does not state that tea became Britain's "
-            "leading drink in the nineteenth century. That unsupported claim is option D. The supplied "
-            "Careers360 answer text points to option B, which the passage supports; Apti4all's written "
-            "solution marks its option A unsupported, but its option order differs from Careers360. Orbit "
-            "keys the semantically unsupported Careers360 choice D and records the source-key discrepancy."
+            "Options A–C are supported by the passage: tea was described as a patriotic activity, "
+            "as a social offering linked to friendship/community, and the reviewer recounts tea offered "
+            "in several distinct places. The passage does not say tea became Britain's leading drink "
+            "in the nineteenth century. Apti4all and 2IIM independently key that unsupported claim; "
+            "their option labels differ because choice order varies. In Orbit's displayed order it is D."
         ),
     },
     "cat-pyq-2021-varc-11": {
@@ -2688,15 +2673,13 @@ VERIFIED_KEY_OVERRIDES = {
             "utopian societies exist in a long tradition of literature dealing with imaginary people practicing imaginary customs, in imaginary worlds.",
             "many conceptions of utopian societies emphasise the importance of social uniformity and cultural homogeneity.",
         ],
-        "answer": 0,
+        "answer": 1,
         "explanation": (
-            "The passage explicitly proposes that utopia and dystopia may be twins, so option B is "
-            "supported, not the exception. It also gives the tradition of utopian literature and the role "
-            "of homogeneity. Option A extends this into the broader claim that one person's utopia can be "
-            "another's dystopia, which the passage does not establish; it expressly cautions that this is "
-            "not an argument that all utopias are or tend to produce dystopias. Apti4all's written solution "
-            "supports A. The supplied Careers360 answer text says B, conflicting with the passage and the "
-            "worked reasoning, so the key is corrected to A."
+            "The passage says utopia and dystopia might be twins, then qualifies that hypothesis; it is "
+            "not asserting that all utopias are or tend to produce dystopias. The EXCEPT choice turns the "
+            "qualified comparison into a categorical statement. Apti4all and 2IIM both identify the twins "
+            "statement; their option labels differ because choice order varies. In Orbit's displayed order "
+            "it is B."
         ),
     },
     "cat-pyq-2024-dilr-09": {
@@ -3855,7 +3838,13 @@ def validate(papers: list[dict], bank: dict) -> None:
             raise ValueError(f"{qid}: empty question prompt")
         if question["qtype"] == "mcq" and not question.get("void"):
             options = question.get("options", [])
-            if len(options) != 4 or not isinstance(question.get("answer"), int) or not 0 <= question["answer"] < 4:
+            answer = question.get("answer")
+            valid_key = (isinstance(answer, int) and not isinstance(answer, bool) and 0 <= answer < len(options))
+            if isinstance(answer, list):
+                valid_key = (len(answer) >= 2 and len(set(answer)) == len(answer) and
+                             all(isinstance(index, int) and not isinstance(index, bool) and 0 <= index < len(options)
+                                 for index in answer))
+            if len(options) != 4 or not valid_key:
                 raise ValueError(f"{qid}: invalid scored MCQ options/key")
         if question["qtype"] in ("sa", "pj") and not question.get("void") and not question.get("answerText"):
             raise ValueError(f"{qid}: missing scored typed answer")
@@ -3887,6 +3876,11 @@ def main() -> None:
             "id": "cat-apti4all-cat-2020-dilr",
             "label": "Apti4all · CAT 2020 Slot 1 DILR questions, answer keys and written solutions (secondary cross-check)",
             "url": "https://www.apti4all.com/cat-mba/previous-year-papers/cat/cat-2020-lrdi-slot-1",
+        },
+        {
+            "id": "cat-2iim-cat-2020-qa",
+            "label": "2IIM · CAT 2020 Slot 1 QA question pages and choices (secondary cross-check)",
+            "url": "https://online.2iim.com/CAT-question-paper/CAT-2020-Question-Paper-Slot-1-Quant/",
         },
         {
             "id": "cat-apti4all-cat-2020-qa",

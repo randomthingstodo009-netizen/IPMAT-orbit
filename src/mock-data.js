@@ -166475,9 +166475,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-arithmetic-cat-percentages",
+            "id": "topic-mock-arithmetic-cat-percentages-set-1",
             "kind": "topicmock",
-            "title": "Percentages — 5 scored + 25 unscored",
+            "title": "Percentages — Set 1 — 6 scored + 24 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -166487,16 +166487,16 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 1,
+              "parts": 2,
               "topic": "Percentages"
             },
             "durationMin": 45,
             "questionCount": 30,
-            "unscoredCount": 25,
+            "unscoredCount": 24,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 25 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (2) · CAT 2019 (8) · CAT 2020 (3) · CAT 2021 (3) · CAT 2022 (2) · CAT 2023 (4) · CAT 2024 (5) · CAT 2025 (3).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 24 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (2) · CAT 2019 (8) · CAT 2020 (3) · CAT 2021 (3) · CAT 2022 (2) · CAT 2023 (5) · CAT 2024 (5) · CAT 2025 (2).",
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2022, CAT 2023, CAT 2024, CAT 2025",
             "sourceByQuestion": {
@@ -166518,6 +166518,7 @@ window.ORBIT_MOCK_DATA = {
               "cat-archive-2021-s3-qa-14": "CAT 2021",
               "cat-archive-2022-s2-qa-11": "CAT 2022",
               "cat-archive-2022-s3-qa-16": "CAT 2022",
+              "cat-pyq-2023-qa-09": "CAT 2023",
               "cat-pyq-2023-qa-10": "CAT 2023",
               "cat-archive-2023-s3-qa-10": "CAT 2023",
               "cat-pyq-2023-qa-12": "CAT 2023",
@@ -166528,8 +166529,7 @@ window.ORBIT_MOCK_DATA = {
               "cat-archive-2024-s2-qa-12": "CAT 2024",
               "cat-pyq-2024-qa-18": "CAT 2024",
               "cat-archive-2025-s1-qa-09": "CAT 2025",
-              "cat-archive-2025-s1-qa-14": "CAT 2025",
-              "cat-archive-2025-s2-qa-22": "CAT 2025"
+              "cat-archive-2025-s1-qa-14": "CAT 2025"
             },
             "crossTopic": {
               "cat-pyq-2023-qa-10": [
@@ -166575,6 +166575,7 @@ window.ORBIT_MOCK_DATA = {
                   "cat-archive-2021-s3-qa-14",
                   "cat-archive-2022-s2-qa-11",
                   "cat-archive-2022-s3-qa-16",
+                  "cat-pyq-2023-qa-09",
                   "cat-pyq-2023-qa-10",
                   "cat-archive-2023-s3-qa-10",
                   "cat-pyq-2023-qa-12",
@@ -166585,7 +166586,48 @@ window.ORBIT_MOCK_DATA = {
                   "cat-archive-2024-s2-qa-12",
                   "cat-pyq-2024-qa-18",
                   "cat-archive-2025-s1-qa-09",
-                  "cat-archive-2025-s1-qa-14",
+                  "cat-archive-2025-s1-qa-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-percentages-set-2",
+            "kind": "topicmock",
+            "title": "Percentages — Set 2 — 0 scored + 1 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Percentages",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Percentages"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "unscoredCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s2-qa-22": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Percentages",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
                   "cat-archive-2025-s2-qa-22"
                 ]
               }
@@ -168202,7 +168244,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-algebra-cat-indices-surds",
             "kind": "topicmock",
-            "title": "Indices & Surds — 6 scored + 3 unscored",
+            "title": "Indices & Surds — 7 scored + 3 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
@@ -168215,17 +168257,18 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Indices & Surds"
             },
-            "durationMin": 14,
-            "questionCount": 9,
+            "durationMin": 15,
+            "questionCount": 10,
             "unscoredCount": 3,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (2) · CAT 2021 (1) · CAT 2023 (3) · CAT 2024 (3).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (3) · CAT 2021 (1) · CAT 2023 (3) · CAT 2024 (3).",
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2020, CAT 2021, CAT 2023, CAT 2024",
             "sourceByQuestion": {
               "cat-pyq-2020-qa-06": "CAT 2020",
+              "cat-pyq-2020-qa-09": "CAT 2020",
               "cat-archive-2020-s2-qa-10": "CAT 2020",
               "cat-archive-2021-s2-qa-19": "CAT 2021",
               "cat-pyq-2023-qa-02": "CAT 2023",
@@ -168242,9 +168285,10 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Indices & Surds",
                 "qtype": "mixed",
-                "count": 9,
+                "count": 10,
                 "questionIds": [
                   "cat-pyq-2020-qa-06",
+                  "cat-pyq-2020-qa-09",
                   "cat-archive-2020-s2-qa-10",
                   "cat-archive-2021-s2-qa-19",
                   "cat-pyq-2023-qa-02",
@@ -175183,7 +175227,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-cat-reading-comprehension-set-27",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 27 — 3 scored + 1 unscored",
+            "title": "Reading Comprehension — Set 27 — 4 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -175198,11 +175242,11 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
-            "unscoredCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (4).",
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2020",
             "sourceByQuestion": {
@@ -175881,7 +175925,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-cat-reading-comprehension-set-41",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 41 — 3 scored + 1 unscored",
+            "title": "Reading Comprehension — Set 41 — 4 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -175896,11 +175940,11 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
-            "unscoredCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (4).",
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2021",
             "sourceByQuestion": {
@@ -175977,7 +176021,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-cat-reading-comprehension-set-43",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 43 — 3 scored + 1 unscored",
+            "title": "Reading Comprehension — Set 43 — 4 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -175992,11 +176036,11 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 4,
-            "unscoredCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (4).",
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2021",
             "sourceByQuestion": {
@@ -182719,7 +182763,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-data-cat-data-interpretation-set-6",
             "kind": "topicmock",
-            "title": "Data Interpretation — Set 6 — 4 scored + 1 unscored",
+            "title": "Data Interpretation — Set 6 — 5 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Data Interpretation",
@@ -182734,11 +182778,11 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 5,
-            "unscoredCount": 1,
+            "unscoredCount": 0,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2023 (5).",
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2023",
             "sourceByQuestion": {
@@ -185838,6 +185882,6 @@ window.ORBIT_MOCK_DATA = {
         "group": "CAT source review"
       }
     ],
-    "note": "Topic Wise includes every reconstructable previous-year question record currently held in Orbit, with its paper and year printed on the question. IIM Indore held-paper inventory (year: question IDs) is 2019: 100, 2020: 60, 2021: 60, 2022: 90, 2023: 90, 2024: 90, 2025: 90, 2026: 90 (670 total); each listed question ID is checked against Topic Wise. IIM Rohtak has 2019 (partial) and 2020; JIPMAT (IIM Jammu and Bodh Gaya) has 2021–2026. CAT's native 2018–2025 archive has 22 papers and 1,630 source records; the reconstructable records appear as interactive questions on CAT's topic shelves, not as third-party links or embedded PDFs. CAT has 270 scored and 1347 source-backed void/unscored records included; 13 held record(s) are withheld because choices, passage context, or reliable question text are unavailable (cat-archive-2022-s3-varc-01, cat-archive-2022-s3-varc-03, cat-archive-2022-s3-varc-05, cat-archive-2022-s3-varc-06, cat-archive-2022-s3-varc-07, cat-archive-2022-s3-varc-09, cat-archive-2022-s3-varc-10, cat-archive-2022-s3-varc-12, cat-archive-2022-s3-varc-13, cat-archive-2022-s3-varc-15, cat-archive-2022-s3-varc-16, cat-pyq-2020-qa-09, cat-pyq-2023-qa-09). CAT 2026 question text is not present in the checked-in source archive, so it is not represented here as native practice. IIM Bangalore DBE and IIM Kozhikode BMS question papers are not yet transcribed and verified here, so their pattern mocks are not presented as PYQs. CAT records marked void remain unscored; text and keys use secondary sources, not official response sheets. Every reconstructable CAT record and every held Indore, Rohtak and JIPMAT paper question is checked for topic-shelf coverage. Indore Mock 10–12 practice banks are not represented as PYQs because they have no held previous-year-paper records. A topic set never exceeds 30 items; exams are never mixed."
+    "note": "Topic Wise includes every reconstructable previous-year question record currently held in Orbit, with its paper and year printed on the question. IIM Indore held-paper inventory (year: question IDs) is 2019: 100, 2020: 60, 2021: 60, 2022: 90, 2023: 90, 2024: 90, 2025: 90, 2026: 90 (670 total); each listed question ID is checked against Topic Wise. IIM Rohtak has 2019 (partial) and 2020; JIPMAT (IIM Jammu and Bodh Gaya) has 2021–2026. CAT's native 2018–2025 archive has 22 papers and 1,630 source records; the reconstructable records appear as interactive questions on CAT's topic shelves, not as third-party links or embedded PDFs. CAT has 276 scored and 1343 source-backed void/unscored records included; 11 held record(s) are withheld because choices, passage context, or reliable question text are unavailable (cat-archive-2022-s3-varc-01, cat-archive-2022-s3-varc-03, cat-archive-2022-s3-varc-05, cat-archive-2022-s3-varc-06, cat-archive-2022-s3-varc-07, cat-archive-2022-s3-varc-09, cat-archive-2022-s3-varc-10, cat-archive-2022-s3-varc-12, cat-archive-2022-s3-varc-13, cat-archive-2022-s3-varc-15, cat-archive-2022-s3-varc-16). A separate CAT 2026 Slot 1 entry on the full-length shelf contains only a 9-question memory-based partial (1 VARC, 8 QA; no DILR), not a complete paper, and is not counted in topic practice. IIM Bangalore DBE and IIM Kozhikode BMS question papers are not yet transcribed and verified here, so their pattern mocks are not presented as PYQs. CAT records marked void remain unscored; text and keys use secondary sources, not official response sheets. Every reconstructable CAT record and every held Indore, Rohtak and JIPMAT paper question is checked for topic-shelf coverage. Indore Mock 10–12 practice banks are not represented as PYQs because they have no held previous-year-paper records. A topic set never exceeds 30 items; exams are never mixed."
   }
 };
