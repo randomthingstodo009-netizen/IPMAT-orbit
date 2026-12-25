@@ -81,11 +81,12 @@ function exportPack(data, set, imageAssets, stage) {
   const subject = sectionId === 'varc' ? 'VARC' : ['lrdi','data'].includes(sectionId) ? 'LRDI' : 'QA';
   const section = set.sections[0];
   const ids = section.questionIds;
-  const paperId = `b2-cat-${sha(Buffer.from(set.id)).slice(0,20)}`;
-  const qMap = Object.fromEntries(ids.map(id => [id, `b2-cat-q-${sha(Buffer.from(set.id+'\0'+id)).slice(0,28)}`]));
+  // Preserve immutable earlier catalog IDs; the complete archive release uses a new namespace.
+  const paperId = `b2-cat-v2-${sha(Buffer.from(set.id)).slice(0,20)}`;
+  const qMap = Object.fromEntries(ids.map(id => [id, `b2-cat-v2-q-${sha(Buffer.from(set.id+'\0'+id)).slice(0,28)}`]));
   const questionIds = ids.map(id => qMap[id]);
   const paper = {
-    id:paperId, kind:'previous-topic', sourceSetId:set.id, institute:'cat', previousSection:sectionId,
+    id:paperId, kind:'previous-topic', sourceSetId:set.id, institute:'cat', archiveVersion:2, previousSection:sectionId,
     subject, exam:'CAT previous year', title:`${set.subtopicGroup} · CAT`,
     subtitle:`CAT topic practice · ${ids.length} source questions`, note:set.note || '',
     durationMin:set.durationMin, questionCount:ids.length, unscoredCount:set.unscoredCount || 0,
