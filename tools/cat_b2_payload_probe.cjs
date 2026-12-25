@@ -21,6 +21,13 @@ for(const file of ['src/mock-data.js','src/cat-pyq-data.js','src/cat-pyq-partial
 w.eval(fs.readFileSync(path.join(ROOT,'src/b2-mocks.js'),'utf8'));
 (async()=>{
  const data=w.ORBIT_MOCK_DATA;
+ const localCatSets=Object.values(data.topicMocks.shelves).flatMap(section=>section.cat||[]);
+ const sourcePlacements=localCatSets.flatMap(set=>set.sections.flatMap(sec=>sec.questionIds));
+ const distinctUnscoredSourceIds=new Set(sourcePlacements.filter(id=>data.bank[id]?.void));
+ const unscoredSourcePlacements=sourcePlacements.filter(id=>data.bank[id]?.void);
+ assert.equal(distinctUnscoredSourceIds.size,1343,'distinct void/unscored source questions');
+ assert.equal(unscoredSourcePlacements.length,1344,'void/unscored topic placements');
+ assert.equal(unscoredSourcePlacements.length-distinctUnscoredSourceIds.size,1,'exactly one void question is cross-listed');
  // Exercise B2 shelf installation independently of the bundled local fallback.
  for(const section of Object.values(data.topicMocks.shelves)) delete section.cat;
  const all=data.papers.slice(),api=w.initOrbitB2Mocks(data,all);await api.prepare();
@@ -47,6 +54,6 @@ w.eval(fs.readFileSync(path.join(ROOT,'src/b2-mocks.js'),'utf8'));
  const figs=qids.flatMap(id=>data.bank[id].figures||[]);assert(figs.some(f=>f.kind==='data-table'));assert(figs.some(f=>f.kind==='b2-image'));
  const housing=Object.values(data.bank).find(q=>q?.id?.includes('2023-dilr-07'));
  assert(housing&&Array.isArray(housing.answer)&&housing.answer.length===2,'multi-key CAT MCQ survives the B2 loader');
- console.log(`CAT B2 payloads valid: ${published.length} sets, ${qids.length} topic inclusions (${new Set(qids).size} distinct B2 question IDs), ${1344} explicitly unscored, ${figs.length} question figures; all keys, void flags, provenance, and integrity checks passed`);
+ console.log(`CAT B2 payloads valid: ${published.length} sets, ${qids.length} topic inclusions; source records contain ${distinctUnscoredSourceIds.size} distinct void/unscored questions across ${unscoredSourcePlacements.length} placements, with exactly one cross-listed; ${figs.length} question figures; all keys, void flags, provenance, and integrity checks passed`);
  dom.window.close();
 })().catch(e=>{console.error(e);process.exitCode=1;dom.window.close();});

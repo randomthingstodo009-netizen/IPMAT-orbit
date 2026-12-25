@@ -147,8 +147,9 @@ function build(stage) {
   const allIds=sets.flatMap(set=>set.sections.flatMap(section=>section.questionIds));
   const uniqueIds=new Set(allIds);
   const voidInclusions=allIds.filter(id=>data.bank[id]?.void).length;
-  if (sets.length!==239 || allIds.length!==1629 || uniqueIds.size!==1619 || voidInclusions!==1344)
-    throw Error(`Expected all held CAT topic records (239 sets / 1,629 inclusions / 1,619 unique / 1,344 unscored inclusions); got ${sets.length}/${allIds.length}/${uniqueIds.size}/${voidInclusions}`);
+  const uniqueVoidQuestions=new Set(allIds.filter(id=>data.bank[id]?.void)).size;
+  if (sets.length!==239 || allIds.length!==1629 || uniqueIds.size!==1619 || voidInclusions!==1344 || uniqueVoidQuestions!==1343)
+    throw Error(`Expected all held CAT topic records (239 sets / 1,629 placements / 1,619 unique questions / 1,343 distinct unscored / 1,344 unscored placements); got ${sets.length}/${allIds.length}/${uniqueIds.size}/${uniqueVoidQuestions}/${voidInclusions}`);
   const imageAssets=new Map();
   const rows=sets.map(set=>exportPack(data,set,imageAssets,stage));
   for (const img of imageAssets.values()) {
@@ -159,7 +160,7 @@ function build(stage) {
   }
   const manifest=path.join(stage,'publish-manifest.json');
   fs.mkdirSync(stage,{recursive:true}); fs.writeFileSync(manifest,JSON.stringify(rows,null,2));
-  return {manifest, mocks:sets.length, questions:allIds.length, uniqueQuestions:uniqueIds.size, unscoredInclusions:voidInclusions, figures:imageAssets.size,
+  return {manifest, mocks:sets.length, questions:allIds.length, uniqueQuestions:uniqueIds.size, distinctUnscoredQuestions:uniqueVoidQuestions, unscoredPlacements:voidInclusions, figures:imageAssets.size,
     files:rows.length, bytes:rows.reduce((n,r)=>n+r.bytes,0), rows:rows.map(({asset,kind,title,file,bytes})=>({asset,kind,title,file,bytes}))};
 }
 if (require.main===module) {
