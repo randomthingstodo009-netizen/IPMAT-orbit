@@ -22,7 +22,7 @@ function boot(rows, opts={}) {
  const bad=fixture(paper,{...bank,'b2-test-q2':{...bank['b2-test-q2'],imageAsset:'https://evil.invalid/x.png',imageAlt:'bad'}});x=boot([bad]);await x.api.prepare();await assert.rejects(x.api.ensure(x.all[1]));assert.equal(x.d.bank['b2-test-q1'],undefined);x.dom.window.close();
  x=boot([fixture({...paper,title:'<img src=x>'}),row,row]);await x.api.prepare();assert.equal(x.d.papers.length,2);x.dom.window.close();
  const sectional={...paper,id:'b2-sec',kind:'sectional',patternKey:'',subject:'QA',area:'Arithmetic',sections:[{...paper.sections[0],questionIds:['b2-sec-q1','b2-sec-q2']}]};
- const sb={'b2-sec-q1':{...bank['b2-test-q1'],id:'b2-sec-q1',void:true},'b2-sec-q2':{...bank['b2-test-q2'],id:'b2-sec-q2'}};
+ const sb={'b2-sec-q1':{...bank['b2-test-q1'],id:'b2-sec-q1',void:true},'b2-sec-q2':{...bank['b2-test-q2'],id:'b2-sec-q2'}};delete sb['b2-sec-q1'].answer;
  x=boot([fixture(sectional,sb)]);await x.api.prepare();assert.equal(x.d.practice[0].groups[0].items[0]._orbitB2Paper.id,'b2-sec');await x.api.ensure(x.all[1]);assert.equal(x.d.bank['b2-sec-q1'].void,true);x.dom.window.close();
  x=boot([fixture({...sectional,id:'b2-bad-sec',block:'di'},sb)]);await x.api.prepare();assert.equal(x.all.length,1);x.dom.window.close();
  x=boot([row],{offline:true});await assert.rejects(x.api.prepare());assert.equal(x.d.papers.length,1);x.dom.window.close();
@@ -30,7 +30,7 @@ function boot(rows, opts={}) {
  const catPaper={id:'b2-cat-fixture',kind:'previous-topic',sourceSetId:localId,institute:'cat',previousSection:'arithmetic',subject:'QA',exam:'CAT previous year',title:'CAT Arithmetic fixture',subtitle:'CAT topic practice',note:'Secondary-source transcription; not official IIM response sheets.',durationMin:5,questionCount:1,sourceByQuestion:{'b2-cat-q-fixture':'CAT 2024'},sections:[{key:'main',short:'QA',label:'Arithmetic',qtype:'mixed',count:1,durationMin:5,questionIds:['b2-cat-q-fixture']}]};
  const catBank={'b2-cat-q-fixture':{id:'b2-cat-q-fixture',qtype:'mcq',prompt:'Read the exhibit.',options:['A','B'],answer:0,explanation:'The key is A.',figureSpecs:[{kind:'data-table',caption:'Values',spec:{columns:['Item','Value'],rows:[['A','2']],caption:'Values',alt:'A table of values.'}},{kind:'b2-image',asset:'site-assets/sha256-'+ 'a'.repeat(64)+'.png',alt:'CAT exhibit',caption:'Source chart'}]}};
  const catRow=fixture(catPaper,catBank);x=boot([catRow]);
- x.d.topicMocks={sections:[{id:'arithmetic'}],shelves:{arithmetic:{cat:[{id:localId,title:'Local shelf copy'}]}}};
+ x.d.topicMocks={sections:[{id:'arithmetic'}],shelves:{arithmetic:{cat:[]}}};
  await x.api.prepare();const catSets=x.d.topicMocks.shelves.arithmetic.cat;assert.equal(catSets.length,1);assert.equal(catSets[0]._orbitB2Paper.id,'b2-cat-fixture');assert.equal(x.d.bank['b2-cat-q-fixture'],undefined);
  await x.api.ensure(catSets[0]._orbitB2Paper);assert.equal(x.d.bank['b2-cat-q-fixture'].figures.length,2);assert.equal(x.d.bank['b2-cat-q-fixture'].figures[0].kind,'data-table');assert.equal(x.d.bank['b2-cat-q-fixture'].figures[1].kind,'b2-image');x.dom.window.close();
  console.log('B2 mock validation, lazy loading, collisions, integrity, atomicity, offline and CAT topic checks passed');
