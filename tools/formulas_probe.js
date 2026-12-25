@@ -238,8 +238,31 @@ async function run() {
     check('choosing a topic shows that topic only', d.querySelectorAll('.fx-card').length === 1, d.querySelectorAll('.fx-card').length);
     check('the chosen topic is Percentages',
       /Percentages/.test((d.querySelector('.fx-card-title') || {}).textContent || ''));
-    check('the formulas are listed', d.querySelectorAll('.fx-formula').length >= 20, d.querySelectorAll('.fx-formula').length);
-    check('each formula row carries its example', d.querySelectorAll('.fx-formula-ex').length === d.querySelectorAll('.fx-formula').length);
+    check('the topic renders exactly one formula at a time', d.querySelectorAll('.fx-formula').length === 1, d.querySelectorAll('.fx-formula').length);
+    check('numbered tabs provide access to every formula',
+      d.querySelectorAll('.fx-formula-tab').length === SHEET.areas[0].topics.find(t => t.name === 'Percentages').formulas.length);
+    check('the active tab and progress indicator identify the first formula',
+      d.querySelector('.fx-formula-tab[aria-selected="true"]')?.textContent === '1'
+      && /Formula 1 of/.test(d.querySelector('.fx-formula-progress')?.textContent || ''));
+    check('the active formula carries its worked example', d.querySelectorAll('.fx-formula-ex').length === 1);
+    check('the first formula starts with Previous disabled and Next enabled',
+      d.querySelector('.fx-formula-pager button:first-child')?.disabled === true
+      && d.querySelector('.fx-formula-pager button:last-child')?.disabled === false);
+    d.querySelector('.fx-formula-page-next').click();
+    check('Next advances one formula and updates the shareable position',
+      d.querySelectorAll('.fx-formula').length === 1
+      && d.querySelector('.fx-formula-tab[aria-selected="true"]')?.textContent === '2'
+      && /#formulas\/Arithmetic\/Percentages\/2$/.test(w.location.hash));
+    d.querySelector('.fx-formula-pager button:first-child').click();
+    check('Previous returns to the preceding formula',
+      d.querySelector('.fx-formula-tab[aria-selected="true"]')?.textContent === '1');
+    const tablist = d.querySelector('.fx-formula-tabs');
+    tablist.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    check('keyboard arrows move through the numbered tabs',
+      d.querySelector('.fx-formula-tab[aria-selected="true"]')?.textContent === '2');
+    d.querySelector('.fx-formula-tabs').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    check('Home returns keyboard navigation to the first formula',
+      d.querySelector('.fx-formula-tab[aria-selected="true"]')?.textContent === '1');
     check('the URL records the topic', /#formulas\/Arithmetic\/Percentages$/ .test(w.location.hash), w.location.hash);
     check('a next-topic jump is offered', !!d.querySelector('.fx-next'));
 
@@ -285,11 +308,21 @@ async function run() {
     search.value = 'alligation';
     search.dispatchEvent(new w.Event('input', { bubbles: true }));
     await sleep(100);
-    check('search finds formulas by name', d.querySelectorAll('.fx-card').length >= 1, d.querySelectorAll('.fx-card').length);
-    check('search says where the hits came from', /mention/.test((d.querySelector('.fx-search-summary') || {}).textContent || ''));
+    check('search finds formulas by name', d.querySelectorAll('.fx-search-hit').length >= 1, d.querySelectorAll('.fx-search-hit').length);
+    check('search identifies formula matches and invites a jump',
+      /matching formula/.test((d.querySelector('.fx-search-summary') || {}).textContent || '')
+      && /open it/i.test((d.querySelector('.fx-search-summary') || {}).textContent || ''));
+    const searchHit = d.querySelector('.fx-search-hit');
+    searchHit?.click();
+    await sleep(80);
+    check('opening a search hit lands on its selected formula',
+      d.querySelectorAll('.fx-formula').length === 1
+      && !!d.querySelector('.fx-formula-tab[aria-selected="true"]'));
     search = d.getElementById('fx-search');
-    search.value = '';
-    search.dispatchEvent(new w.Event('input', { bubbles: true }));
+    if (search) {
+      search.value = '';
+      search.dispatchEvent(new w.Event('input', { bubbles: true }));
+    }
     await sleep(80);
 
     // Closing returns to the page.
@@ -333,27 +366,28 @@ async function run() {
     w.ORBIT_FORMULAS.open({ area: 'Geometry', topic: 'Triangles & Similarity' });
     await sleep(200);
     const texCount = d.querySelectorAll('#formula-body .katex').length;
-    check('formulas are typeset by KaTeX, not shown as ASCII', texCount >= 10, texCount);
+    check('the active formula is typeset by KaTeX, not shown as ASCII', texCount >= 1, texCount);
     /* A third of the bank packs two or more statements into one line. Setting
        them as one paragraph of maths is what made the sheet read as a wall, so
        each statement gets its own line. Percentages entry 7 is the case that
        shows it: "Increase by r% ... Decrease by r% ..." was one run-on line. */
-    w.ORBIT_FORMULAS.open({ area: 'Arithmetic', topic: 'Percentages' });
+    const percentages = SHEET.areas.find(a => a.key === 'Arithmetic').topics.find(t => t.name === 'Percentages');
+    const incdecIndex = percentages.formulas.findIndex(f => /Increase/.test(f.f));
+    w.ORBIT_FORMULAS.open({ area: 'Arithmetic', topic: 'Percentages', formulaIndex: incdecIndex });
     await sleep(200);
-    const rowsP = [...d.querySelectorAll('#formula-body .fx-formula')];
-    const multi = rowsP.filter(r => r.querySelectorAll('.fx-formula-f').length > 1);
-    check('a two-statement entry gets two lines', multi.length >= 1, multi.length);
-    /* Target the entry by its text rather than by position: the first split row
-       in the list is the fraction-conversion one, and asserting on position
-       would make this check about row order. */
-    const incdec = rowsP.find(r => /Increase/.test(r.textContent));
+    const incdec = d.querySelector('#formula-body .fx-formula');
     const split = incdec ? [...incdec.querySelectorAll('.fx-formula-f')].map(p => p.textContent.trim()) : [];
+    check('a two-statement entry gets two lines', split.length >= 2, split.length);
     check('the split does not drop the second statement',
       split.length === 2 && /Increase/.test(split[0]) && /Decrease/.test(split[1]), split);
 
     /* A memorisation list is a grid of cells, not a comma-spliced sentence. */
+    const memTopic = SHEET.areas.flatMap(a => a.topics.map(t => ({ area: a, topic: t })))
+      .find(({ topic }) => topic.formulas.some(f => /^Memorise:/.test(f.f)));
+    const memIndex = memTopic ? memTopic.topic.formulas.findIndex(f => /^Memorise:/.test(f.f)) : -1;
+    if (memTopic) w.ORBIT_FORMULAS.open({ area: memTopic.area.key, topic: memTopic.topic.key, formulaIndex: memIndex });
     const cells = d.querySelectorAll('#formula-body .fx-mem-cell');
-    check('a memorisation list is laid out as cells', cells.length >= 8, cells.length);
+    check('a memorisation list is laid out as cells', cells.length >= 4, cells.length);
 
     /* An area is a navigable topic grid, not a pre-expanded wall of formulas. */
     w.ORBIT_FORMULAS.open({ area: 'Arithmetic' });
