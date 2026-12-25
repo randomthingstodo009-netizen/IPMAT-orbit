@@ -215,8 +215,8 @@ async function openPaper(d, w, match) {
     if (fullRow) { fullRow.dispatchEvent(new w4.MouseEvent('click', { bubbles: true })); await wait(160); }
     const shelfTitles = all('.mx-card')
       .map((c) => (c.querySelector('h3') || {}).textContent || '').filter(Boolean);
-    ok('the Previous Year tab lists all 38 imported PYQ records, including 22 CAT records',
-      shelfTitles.length === 38 && shelfTitles.filter((t) => /^CAT 20/.test(t)).length === 22,
+    ok('the Previous Year tab lists all 39 PYQ cards, including the 9-question CAT 2026 partial',
+      shelfTitles.length === 39 && shelfTitles.filter((t) => /^CAT 20/.test(t)).length === 23,
       String(shelfTitles.length) + ' cards; CAT: ' + shelfTitles.filter((t) => /^CAT 20/.test(t)).length);
     // A shelf holding four exams in one flat list is how four real JIPMAT
     // papers went unread; each exam now gets its own sub-section.
@@ -247,9 +247,9 @@ async function openPaper(d, w, match) {
     ok('an Indore card still shows its locked sections', /· 40m/.test(indoreLine), indoreLine);
     void body;
   }
-  ok('the Previous Year shelf holds all 38 imported PYQ records, including 22 CAT records',
-    DATA4.papers.filter(isPyp).length === 38 &&
-      DATA4.papers.filter((p) => isPyp(p) && p.patternKey === 'cat').length === 22,
+  ok('the Previous Year shelf holds 39 PYQ cards, including the 9-question CAT 2026 partial',
+    DATA4.papers.filter(isPyp).length === 39 &&
+      DATA4.papers.filter((p) => isPyp(p) && p.patternKey === 'cat').length === 23,
     String(DATA4.papers.filter(isPyp).length));
   ok('and holds every Rohtak paper that exists',
     DATA4.papers.filter((p) => isPyp(p) && p.patternKey === 'rohtak').length === 2);

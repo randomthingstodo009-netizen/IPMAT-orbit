@@ -219,7 +219,8 @@ const overlayButton = (re) => {
   check('all 525 Modern Maths full-set question stems are unique across papers',
     modernFullPrompts.length === 525 && modernFullPrompts.every(Boolean) && new Set(modernFullPrompts).size === 525,
     `${new Set(modernFullPrompts).size}/${modernFullPrompts.length} unique stems`);
-  const catPyqs = data.papers.filter((p) => p.patternKey === 'cat' && /previous year/i.test(p.exam || ''));
+  const catPyqs = data.papers.filter((p) => p.patternKey === 'cat' && /previous year/i.test(p.exam || '')
+    && /^cat-pyq-(?:2018|2019|2020|2021|2022|2023|2024|2025)-slot-[1-3]$/.test(p.id || ''));
   const catOriginals = data.papers.filter((p) => p.patternKey === 'cat' && !/previous year/i.test(p.exam || ''));
   check('CAT previous-year catalogue exposes all 22 full papers for every available slot, 2018–2025',
     catPyqs.length === 22 && [2018,2019].every(year=>[1,2].every(slot=>catPyqs.some(p=>p.id===`cat-pyq-${year}-slot-${slot}`))) &&
@@ -278,11 +279,11 @@ const overlayButton = (re) => {
     importedCatPapers.length===22 && importedCatPapers.every(Boolean) &&
       importedCatPapers.reduce((n,p)=>n+p.questionCount,0)===1630 && importedCatIds.length===1630 &&
       new Set(importedCatIds).size===1630 && importedCatIds.every(id=>data.bank[id]?.prompt && data.bank[id]?.explanation) &&
-      importedCatUnscored.length===1360 && archiveSourceIds.length===1630 && archiveSourceIds.every(id=>data.bank[id]?.void) &&
+      importedCatUnscored.length===1354 && archiveSourceIds.length===1630 && archiveSourceIds.every(id=>data.bank[id]?.void) &&
       archiveSourceIds.filter(id=>Number.isInteger(data.bank[id]?.sourceAnswer)||data.bank[id]?.sourceAnswerText).length===1558 &&
       importedCatPapers.every(p=>reconciledPaperIds.has(p.id)||p.keyAuditStatus==='pending-independent-reconciliation') &&
       Object.keys(window.ORBIT_CAT_PYQ_FIGURES||{}).filter(id=>id.startsWith('cat-archive-')).length===59,
-    `${importedCatPapers.length} imports; ${importedCatIds.length} questions; 270 existing verified keys; 1,360 remain unscored`);
+    `${importedCatPapers.length} imports; ${importedCatIds.length} questions; ${importedCatIds.length-importedCatUnscored.length} scored; ${importedCatUnscored.length} remain unscored`);
   const formulaImageQuestion=data.bank['cat-archive-2024-s2-qa-20'];
   check('CAT archive formula choices with image-only options render with their source figures',
     !!formulaImageQuestion && formulaImageQuestion.optionImages?.length===4 &&
@@ -363,10 +364,10 @@ const overlayButton = (re) => {
       cat2023Radicals.options[cat2023Radicals.answer] === '3√7',
     cat2023Radicals ? `key=${cat2023Radicals.options[cat2023Radicals.answer]}` : 'question missing');
   const cat2023Clock = data.bank['cat-pyq-2023-qa-09'];
-  check('CAT 2023 QA clock question with conflicting/malformed option evidence remains unscored',
-    !!cat2023Clock && cat2023Clock.void && !Number.isInteger(cat2023Clock.answer) &&
-      /complete option set/.test(cat2023Clock.explanation),
-    cat2023Clock ? `void=${!!cat2023Clock.void}; options=${(cat2023Clock.options || []).length}` : 'question missing');
+  check('CAT 2023 QA clock item restores the sourced options and independently derived 24/11-minute key',
+    !!cat2023Clock && !cat2023Clock.void && cat2023Clock.options.join('|') === '36/11|24/11|2|4' &&
+      cat2023Clock.answer === 1 && /relative speed is 11\/2/.test(cat2023Clock.explanation),
+    cat2023Clock ? `key=${cat2023Clock.options[cat2023Clock.answer]}; options=${cat2023Clock.options.join('|')}` : 'question missing');
   const cat2023OddPair = data.bank['cat-pyq-2023-varc-01'];
   check('CAT 2023 VARC restores the OCR-dropped initial in the postcolonial option',
     !!cat2023OddPair && cat2023OddPair.options[3] === 'Postcolonial novels : Border-crossing' &&
@@ -398,18 +399,15 @@ const overlayButton = (re) => {
       /Careers360 key selected the hunting-weapons option/.test(cat2021MayaWorldview.explanation),
     cat2021MayaWorldview ? `key=${cat2021MayaWorldview.options[cat2021MayaWorldview.answer]}` : 'question missing');
   const cat2021TeaLeastSupported = data.bank['cat-pyq-2021-varc-01'];
-  check('CAT 2021 VARC tea key conflict remains unscored with provenance disclosed',
-    !!cat2021TeaLeastSupported && cat2021TeaLeastSupported.void &&
-      cat2021TeaLeastSupported.answer === undefined && cat2021TeaLeastSupported.answerText === undefined &&
-      /Careers360 key text/.test(cat2021TeaLeastSupported.explanation) &&
-      /Apti4all's worked solution/.test(cat2021TeaLeastSupported.explanation));
+  check('CAT 2021 VARC tea question keys unsupported nineteenth-century claim after reconciling option order',
+    !!cat2021TeaLeastSupported && !cat2021TeaLeastSupported.void && cat2021TeaLeastSupported.answer === 3 &&
+      /does not say tea became Britain's leading drink/.test(cat2021TeaLeastSupported.explanation));
   const cat2021UtopiaExcept = data.bank['cat-pyq-2021-varc-11'];
-  check('CAT 2021 VARC utopia key conflict remains unscored with provenance disclosed',
-    !!cat2021UtopiaExcept && cat2021UtopiaExcept.void &&
-      cat2021UtopiaExcept.answer === undefined && cat2021UtopiaExcept.answerText === undefined &&
-      /Careers360 key text/.test(cat2021UtopiaExcept.explanation) &&
-      /Apti4all's worked answer/.test(cat2021UtopiaExcept.explanation));
+  check('CAT 2021 VARC utopia EXCEPT question keys the over-categorical twins statement',
+    !!cat2021UtopiaExcept && !cat2021UtopiaExcept.void && cat2021UtopiaExcept.answer === 1 &&
+      /it is B\./.test(cat2021UtopiaExcept.explanation));
   const cat2021VarcExpected = [
+    ['01', 'tea became the leading drink in Britain in the nineteenth century.'],
     ['02', 'had an actual beneficial effect on social interaction and society in general.'],
     ['03', 'tea drinkers lobbying for product diversity.'], ['04', 'sustainably farmed foods.'],
     ['05', 'The personhood of the incense burner and the stone chopper was a function of their usefulness to humans.'],
@@ -418,6 +416,7 @@ const overlayButton = (re) => {
     ['08', 'The example adds a new layer to the nonbinary understanding of personhood by bringing in a third category that shares a similar relation with the previous two.'],
     ['09', 'Institutional surveillance of every individual to ensure his/her security and welfare.'],
     ['10', 'Utopia - Security - Homogeneity - Intentional community.'],
+    ['11', 'utopian and dystopian societies are twins, the progeny of the same parents.'],
     ['12', "in More's time, there was plenty and security, so people did not need restraints that could appear unreasonable."],
     ['13', 'the former correlated self-control and future success, while the latter correlated self-control and survival advantages.'],
     ['14', 'Cuttlefish live in big groups that exhibit sociability.'],
@@ -428,12 +427,12 @@ const overlayButton = (re) => {
     ['23', 'Competition has driven emerging economies, once suppliers of cheap labour, to become innovators of business models that have enabled them to move up the value chain and go global.'],
     ['24', 'Peacekeeping forces in foreign countries have tended to be aloof for valid reasons but would be more effective if they worked more closely with local communities.'],
   ];
-  check('CAT 2021 VARC all 22 scored items have worked explanations matching their answer crosswalk; Q1 and Q11 stay void',
+  check('CAT 2021 VARC all 24 sourced items have worked explanations and reconciled option keys',
     cat2021VarcExpected.every(([n, expected]) => {
       const q = data.bank[`cat-pyq-2021-varc-${n}`];
       return !!q && !q.void && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected) &&
         q.explanation && !q.explanation.startsWith('Answer key transcribed');
-    }) && data.bank['cat-pyq-2021-varc-01'].void === true && data.bank['cat-pyq-2021-varc-11'].void === true,
+    }),
     `${cat2021VarcExpected.length} scored answer/explanation pairs`);
   const cat2024PlacementMusic = data.bank['cat-pyq-2024-varc-05'];
   check('CAT 2024 VARC Renaissance sentence placement keys the blank answer text after option reordering',
@@ -586,10 +585,11 @@ const overlayButton = (re) => {
       /18\.2%/.test(cat2024DailyLoss.explanation) && /answer label says B/.test(cat2024DailyLoss.explanation),
     cat2024DailyLoss ? `key=${cat2024DailyLoss.options[cat2024DailyLoss.answer]}; ${cat2024DailyLoss.explanation}` : 'question missing');
   const cat2023MultiKey = data.bank['cat-pyq-2023-dilr-07'];
-  check('CAT 2023 DILR multi-key item is disclosed and left unscored',
-    !!cat2023MultiKey && cat2023MultiKey.void && cat2023MultiKey.answer === undefined &&
-      /two accepted correct choices, B1 and D2/.test(cat2023MultiKey.explanation),
-    cat2023MultiKey ? `void=${cat2023MultiKey.void}; key=${cat2023MultiKey.answer}` : 'question missing');
+  check('CAT 2023 DILR housing item accepts both IIM-accepted correct choices',
+    !!cat2023MultiKey && !cat2023MultiKey.void &&
+      JSON.stringify(cat2023MultiKey.answer) === '[0,2]' &&
+      /Both D2 and B1 were accepted by IIM Lucknow/.test(cat2023MultiKey.explanation),
+    cat2023MultiKey ? `void=${cat2023MultiKey.void}; keys=${JSON.stringify(cat2023MultiKey.answer)}` : 'question missing');
   const cat2024Margin = data.bank['cat-pyq-2024-dilr-09'];
   check('CAT 2024 DILR election margin key is independently derived across all campaign cases',
     !!cat2024Margin && cat2024Margin.options[cat2024Margin.answer] === '29%' &&
@@ -654,19 +654,20 @@ const overlayButton = (re) => {
     cat2024QaExpected.map(([n, expected]) => `${n}=${expected}`).join('; '));
   const cat2020QaExpected = [
     ['01', '21'], ['02', '20'], ['03', '12'], ['04', '67'], ['05', '36'], ['06', '0'],
-    ['07', '90'], ['08', '6'], ['10', '5544'], ['11', '1'], ['12', '20000'], ['13', '9'],
+    ['07', '90'], ['08', '6'], ['09', 'x^(7/2) / x^(2√3)'], ['10', '5544'], ['11', '1'], ['12', '20000'], ['13', '9'],
     ['14', '82'], ['15', '6'], ['16', '3'], ['17', '243'], ['18', '6π/25'], ['19', '12'],
     ['20', '46'], ['21', 'log2 (1/3)'], ['22', '3√π(5 + 12/π)'], ['23', '66'],
     ['24', '84'], ['25', '62'], ['26', '8'],
   ];
-  const cat2020QaVoided = data.bank['cat-pyq-2020-qa-09'];
-  check('CAT 2020 QA all 25 scored answers have worked derivations matching the crosswalk; OCR-ambiguous item stays void',
+  const cat2020QaRestored = data.bank['cat-pyq-2020-qa-09'];
+  check('CAT 2020 QA all 26 items have worked derivations; Q09 options are reconstructed and independently keyed',
     cat2020QaExpected.every(([n, expected]) => {
       const q = data.bank[`cat-pyq-2020-qa-${n}`];
       return !!q && !q.void && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected) &&
         q.explanation && !q.explanation.startsWith('Answer key transcribed');
-    }) && !!cat2020QaVoided && cat2020QaVoided.void === true,
-    `${cat2020QaExpected.map(([n, expected]) => `${n}=${expected}`).join(', ')}; Q09 void=${Boolean(cat2020QaVoided && cat2020QaVoided.void)}`);
+    }) && !!cat2020QaRestored && !cat2020QaRestored.void &&
+      cat2020QaRestored.options.length === 4 && cat2020QaRestored.answer === 2,
+    `${cat2020QaExpected.map(([n, expected]) => `${n}=${expected}`).join(', ')}; Q09=${cat2020QaRestored && cat2020QaRestored.options[cat2020QaRestored.answer]}`);
   const cat2021QaExpected = [
     ['01', '-5 < x < -2 or 3 < x < 9'], ['02', '19'], ['03', '127'], ['04', '99'],
     ['05', '13'], ['06', '2 √6'], ['07', '18'], ['08', '17'], ['09', '1000'],
@@ -683,18 +684,18 @@ const overlayButton = (re) => {
     cat2021QaExpected.map(([n, expected]) => `${n}=${expected}`).join(', '));
   const cat2023QaExpected = [
     ['01', '1'], ['02', '3√7'], ['03', '15'], ['04', '10'], ['05', '3'], ['06', '2'],
-    ['07', '6'], ['08', '21'], ['10', '26%'], ['11', '5 : 9'], ['12', '47%'], ['13', '100'],
+    ['07', '6'], ['08', '21'], ['09', '24/11'], ['10', '26%'], ['11', '5 : 9'], ['12', '47%'], ['13', '100'],
     ['14', '27'], ['15', '972'], ['16', '20808'], ['17', '(6, 3)'], ['18', '8 : 5'],
     ['19', '2'], ['20', '738'], ['21', 'y, x, and z are in arithmetic progression'], ['22', '19'],
   ];
   const cat2023QaClock = data.bank['cat-pyq-2023-qa-09'];
-  check('CAT 2023 QA all 21 scored items have independently worked explanations; the clock item stays void',
+  check('CAT 2023 QA all 22 items have independently worked explanations, including the restored clock choices',
     cat2023QaExpected.every(([n, expected]) => {
       const q = data.bank[`cat-pyq-2023-qa-${n}`];
       return !!q && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected) &&
         q.explanation && !q.explanation.startsWith('Answer key transcribed');
-    }) && !!cat2023QaClock && cat2023QaClock.void === true,
-    `${cat2023QaExpected.map(([n, expected]) => `${n}=${expected}`).join(', ')}; Q09 void=${Boolean(cat2023QaClock && cat2023QaClock.void)}`);
+    }) && !!cat2023QaClock && !cat2023QaClock.void && cat2023QaClock.options[cat2023QaClock.answer] === '24/11',
+    `${cat2023QaExpected.map(([n, expected]) => `${n}=${expected}`).join(', ')}; Q09 key=${cat2023QaClock && cat2023QaClock.options[cat2023QaClock.answer]}`);
   const cat2021Graph = window.ORBIT_FIGURES &&
     window.ORBIT_FIGURES.render('cat-pyq-embedded-image', { asset: 'cat2021-sales' }, 'CAT 2021 Slot 1 sales graph');
   const cat2023HouseSet = [6, 7, 8, 9, 10].map((n) => data.bank[`cat-pyq-2023-dilr-${String(n).padStart(2, '0')}`]);
@@ -798,11 +799,10 @@ const overlayButton = (re) => {
       cat2020DILRTableItems.every((q) => q && q.explanation && !q.explanation.startsWith('Answer key transcribed')),
     `${cat2020DILRTableItems.map((q) => q && q.id).join(', ')}; driver=${cat2020DriverPassage ? cat2020DriverPassage.slice(-100) : 'missing'}; marks=${cat2020MarksPassage ? cat2020MarksPassage.slice(-100) : 'missing'}`);
   const cat2020Varc13 = data.bank['cat-pyq-2020-varc-13'];
-  check('CAT 2020 VARC Tang textile question remains unscored while Careers360 and Apti4all keys conflict',
-    !!cat2020Varc13 && cat2020Varc13.void === true &&
+  check('CAT 2020 VARC Tang textile question reconciles reordered source options and scores cutting a new bolt',
+    !!cat2020Varc13 && !cat2020Varc13.void && cat2020Varc13.answer === 0 &&
       cat2020Varc13.options[0] === 'Cutting one-eighth of the fabric from a new bolt to pay the amount.' &&
-      /Careers360 export keys option A/.test(cat2020Varc13.explanation) &&
-      /Apti4all labels its answer D/.test(cat2020Varc13.explanation),
+      /Careers360 keys its A/.test(cat2020Varc13.explanation) && /Apti4all's option D/.test(cat2020Varc13.explanation),
     cat2020Varc13 ? `${cat2020Varc13.void ? 'void' : 'scored'} · ${cat2020Varc13.explanation}` : 'question missing');
   const cat2020VarcExpected = [
     ['01', 'Both prioritise individual autonomy; but the former also emphasise mutual dependence, while the latter do not do so.'],
@@ -815,7 +815,7 @@ const overlayButton = (re) => {
     ['08', 'The calls have transformed from exhibiting simple composition, less individual variety, and great regional variety to complex composition, great individual variety, and less regional variety.'],
     ['09', 'the male northern elephant seals of Isla Guadalupe with faster call pulse rates might have been the original settlers of the southern rookeries.'],
     ['10', 'Currency usage was similar to that of modern times.'], ['11', 'it is undergoing transformation.'],
-    ['12', 'reliable transportation.'], ['14', '“Bad grammar produces bad sentences.”'],
+    ['12', 'reliable transportation.'], ['13', 'Cutting one-eighth of the fabric from a new bolt to pay the amount.'], ['14', '“Bad grammar produces bad sentences.”'],
     ['15', 'Perish the thought that complete sentences necessarily need nouns and verbs!'],
     ['16', 'the primary purpose of grammar is to ensure that sentences remain simple.'],
     ['17', 'Take any vegetable, put some spices in it, and you have a dish.'],
@@ -825,13 +825,13 @@ const overlayButton = (re) => {
     ['23', 'Europe has chosen to lower political and economic heterogeneity, in order to adapt itself to an emerging multi-polar world.'],
     ['24', 'ACBD'], ['25', '3'], ['26', '3'],
   ];
-  check('CAT 2020 VARC all 25 scored answers have worked derivations matching the source crosswalk; Q13 stays void',
+  check('CAT 2020 VARC all 26 items have worked derivations and source-choice mappings',
     cat2020VarcExpected.every(([n, expected]) => {
       const q = data.bank[`cat-pyq-2020-varc-${n}`];
       return !!q && !q.void && (q.qtype === 'sa' ? q.answerText === expected : q.options[q.answer] === expected) &&
         q.explanation && !q.explanation.startsWith('Answer key transcribed');
-    }) && !!cat2020Varc13 && cat2020Varc13.void === true,
-    `${cat2020VarcExpected.length} keyed answers with worked explanations; Q13 void=${Boolean(cat2020Varc13 && cat2020Varc13.void)}`);
+    }),
+    `${cat2020VarcExpected.length} keyed answers with worked explanations`);
   const cat2020Varc26 = data.bank['cat-pyq-2020-varc-26'];
   check('CAT 2020 VARC Q26 treats five odd-one-out sentences as typed answer data',
     !!cat2020Varc26 && cat2020Varc26.qtype === 'sa' && cat2020Varc26.answerText === '3' &&
@@ -866,10 +866,12 @@ const overlayButton = (re) => {
     cat2023DilrPaper ? cat2023DilrPaper.sourceIds.join(', ') : 'CAT 2023 paper missing');
   const catScoredMcqs = Object.values(data.bank).filter((q) =>
     /^CAT 20\d\d/.test(q.topic || '') && q.qtype === 'mcq' && !q.void);
-  check('scored CAT PYQs have four text/image options and an in-range key',
-    catScoredMcqs.every((q) => Array.isArray(q.options) && q.options.length === 4 &&
+  check('scored CAT PYQs have four or five source options and an in-range key',
+    catScoredMcqs.every((q) => Array.isArray(q.options) && q.options.length >= 4 && q.options.length <= 5 &&
       q.options.every((option,i) => String(option).trim() || (q.optionImages?.[i]?.length > 0)) &&
-      Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4),
+      (Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length ||
+        Array.isArray(q.answer) && q.answer.length >= 2 && new Set(q.answer).size === q.answer.length &&
+          q.answer.every(i => Number.isInteger(i) && i >= 0 && i < q.options.length))),
     `${catScoredMcqs.length} scored MCQs`);
   const cat2023Q5 = data.bank['cat-pyq-2023-varc-05'];
   check('CAT 2023 VARC Q5 cleanly separates its stem and keys the geography-based explanation',
@@ -1365,14 +1367,14 @@ const overlayButton = (re) => {
   const catCards = catGroup && catGroup.nextElementSibling;
   check('CAT has its own Previous Year group', !!catGroup, catGroup ? text(catGroup) : 'group missing');
   check('all imported CAT PYQ cards are in that group',
-    !!catCards && [...catCards.querySelectorAll('.mx-card h3')].length === catPyqs.length,
+    !!catCards && [...catCards.querySelectorAll('.mx-card h3')].length === catPyqs.length + 1,
     catCards ? text(catCards) : 'cards missing');
   const expectedCatPaperCounts = new Map();
   for (const year of [2018, 2019]) for (const slot of [1, 2]) expectedCatPaperCounts.set(`cat-pyq-${year}-slot-${slot}`, [34, 32, 34]);
   for (const year of [2020]) for (const slot of [1, 2, 3]) expectedCatPaperCounts.set(`cat-pyq-${year}-slot-${slot}`, [26, 24, 26]);
   for (const year of [2021, 2022, 2023]) for (const slot of [1, 2, 3]) expectedCatPaperCounts.set(`cat-pyq-${year}-slot-${slot}`, [24, 20, 22]);
   for (const year of [2024, 2025]) for (const slot of [1, 2, 3]) expectedCatPaperCounts.set(`cat-pyq-${year}-slot-${slot}`, [24, 22, 22]);
-  const actualCatPapers = data.papers.filter(p => p.patternKey === 'cat' && p.kind === 'full' && /^cat-pyq-/.test(p.id || ''));
+  const actualCatPapers = data.papers.filter(p => expectedCatPaperCounts.has(p.id));
   const catInventoryValid = actualCatPapers.length === expectedCatPaperCounts.size &&
     [...expectedCatPaperCounts].every(([id, counts]) => {
       const paper = actualCatPapers.find(p => p.id === id);
@@ -1386,12 +1388,27 @@ const overlayButton = (re) => {
     catInventoryValid && actualCatQuestionIds.length === 1630 && new Set(actualCatQuestionIds).size === 1630 &&
       actualCatQuestionIds.every(id => !!data.bank[id]),
     `${actualCatPapers.length} papers · ${actualCatQuestionIds.length} question IDs`);
-  check('CAT 2026 is not falsely counted as native papers before source import',
-    ![1, 2, 3].some(slot => data.papers.some(p => p.id === `cat-pyq-2026-slot-${slot}`)),
-    actualCatPapers.filter(p => /2026/.test(p.id)).map(p => p.id).join(', ') || 'No CAT 2026 native papers are counted.');
+  const cat2026Partial = data.papers.find(p => p.id === 'cat-pyq-2026-slot-1-memory-partial');
+  check('CAT 2026 Slot 1 is present only as the honestly labeled 9-question partial',
+    !!cat2026Partial && cat2026Partial.questionCount === 9 && cat2026Partial.sections.length === 2 &&
+      cat2026Partial.sections[0].count === 1 && cat2026Partial.sections[1].count === 8 &&
+      /partial/i.test(cat2026Partial.title) && /not a complete paper/i.test(cat2026Partial.subtitle) &&
+      ![1, 2, 3].some(slot => data.papers.some(p => p.id === `cat-pyq-2026-slot-${slot}`)),
+    cat2026Partial ? `${cat2026Partial.questionCount} q · ${cat2026Partial.sections.map(s=>s.short+':'+s.count).join(', ')}` : 'partial missing');
+  const cat2026ExpectedAnswers = ['48','25','324;0;540','4/5','22','1125','60','[-3,-2)∪(-2,∞)'];
+  check('CAT 2026 partial has nine complete answerable records and independently worked keys',
+    !!cat2026Partial && cat2026Partial.sections.flatMap(s => s.questionIds).length === 9 &&
+      cat2026Partial.sections.flatMap(s => s.questionIds).every(id => {
+        const q = data.bank[id];
+        return !!q && !!q.prompt && !!q.explanation && !q.void &&
+          (q.qtype === 'mcq' ? q.options?.length === 5 && Number.isInteger(q.answer)
+            : q.qtype === 'sa' && !!q.answerText);
+      }) && cat2026ExpectedAnswers.every((answer, i) =>
+        data.bank[cat2026Partial.sections[1].questionIds[i]]?.answerText === answer),
+    cat2026Partial ? cat2026Partial.sections.flatMap(s=>s.questionIds).map(id=>data.bank[id]?.answerText||'MCQ').join(', ') : 'partial missing');
   const catCardNodes = catCards ? [...catCards.querySelectorAll('.mx-card')] : [];
-  check('CAT years 2018 through 2025 are visible in the PYQ group',
-    [2018,2019,2020,2021,2022,2023,2024,2025].every((year) => catCardNodes.some((card) =>
+  check('CAT years 2018 through 2026 are visible in the PYQ group',
+    [2018,2019,2020,2021,2022,2023,2024,2025,2026].every((year) => catCardNodes.some((card) =>
       new RegExp(`CAT ${year}`).test(text(card)))),
     catCardNodes.map((card) => text(card).slice(0, 100)).join(' | '));
   check('CAT 2025 Slots 1–3 show complete 68-question imports with score gates',
@@ -1488,11 +1505,49 @@ const overlayButton = (re) => {
       cat2026Cards.length === 0 && cat2026Frames.length === 0 &&
       ![...body().querySelectorAll('a')].some(link => /Apti4all|2IIM CAT 2026/i.test(text(link))));
   check('CAT paper cards remain native, interactive Orbit tests',
-    [...body().querySelectorAll('.mx-card')].length === 22 &&
+    [...body().querySelectorAll('.mx-card')].length === 23 &&
       [...body().querySelectorAll('.mx-card')].every(card => !!buttonByText(card, /Start paper/)));
-  check('CAT 2026 is honestly absent until source question text is available',
-    /CAT 2026 text is not yet in Orbit/.test(text(body())) &&
+  check('CAT 2026 full-paper claim is withheld while the native partial remains visible',
+    /9-question CAT 2026 Slot 1 memory-based partial/.test(text(body())) &&
       ![1, 2, 3].some(slot => data.papers.some(p => p.id === `cat-pyq-2026-slot-${slot}`)));
+  const cat2026PartialCard = [...body().querySelectorAll('.mx-card')]
+    .find(card => /CAT 2026 Slot 1 — Memory-based recall/.test(text(card)));
+  check('CAT 2026 partial card says 9 questions and exposes native test controls',
+    !!cat2026PartialCard && /9 questions/.test(text(cat2026PartialCard)) &&
+      !!buttonByText(cat2026PartialCard, /Start paper/));
+  click(cat2026PartialCard && buttonByText(cat2026PartialCard, /Start paper/));
+  await wait(35);
+  check('CAT 2026 instructions disclose the partial recall and source status',
+    /not the complete CAT 2026 Slot 1 paper/i.test(text(body())) && /memory-based/i.test(text(body())));
+  const partialAgree = document.querySelector('#mx-agree');
+  if (partialAgree) { partialAgree.checked = true; radio(partialAgree); }
+  click(buttonByText(body(), /Begin test/));
+  await wait(50);
+  const partialPrompt = text(document.querySelector('.mx-prompt'));
+  const partialOptions = [...document.querySelectorAll('.mx-option input[type=radio]')];
+  check('CAT 2026 recalled VARC question and all five source options render',
+    /When we encounter new situations/.test(partialPrompt) && partialOptions.length === 5,
+    partialPrompt.slice(0, 100) + ` · ${partialOptions.length} options`);
+  if (partialOptions[1]) partialOptions[1].click();
+  click(buttonByText(body(), /Save & next/));
+  await wait(20);
+  const partialInput = document.querySelector('#mx-sa-input');
+  if (partialInput) {
+    partialInput.value = '48';
+    partialInput.dispatchEvent(new window.Event('input', { bubbles: true }));
+  }
+  check('CAT 2026 recalled QA question accepts a typed response',
+    /HCF/.test(text(document.querySelector('.mx-prompt'))) &&
+      !!partialInput && partialInput.value === '48',
+    `prompt=${text(document.querySelector('.mx-prompt'))}; input=${!!partialInput}; value=${partialInput?.value || ''}`);
+  click(buttonByText(body(), /Save & next/));
+  await wait(15);
+  click(buttonByText(body(), /Submit test/));
+  await wait(15);
+  click(overlayButton(/Confirm submission/));
+  await wait(70);
+  check('CAT 2026 partial produces a scored Orbit result for the two answered, independently solved items',
+    /2 correct/.test(text(body())) && /6\s*\/\s*27/.test(text(body())), text(body()).slice(0, 220));
 
   // ---- report ---------------------------------------------------------- //
   const failed = results.filter((r) => !r.ok);

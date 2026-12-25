@@ -163,8 +163,10 @@ check(catSets.every(set => {
 const catCoverageNote = String(DATA.topicMocks?.note || '');
 check(/22 papers and 1,630 source records/.test(catCoverageNote)
   && /reconstructable records appear as interactive questions/.test(catCoverageNote)
-  && /CAT 2026 question text is not present in the checked-in source archive/.test(catCoverageNote),
-  'CAT coverage note distinguishes native 2018–2025 questions from unavailable CAT 2026 source text');
+  && /CAT 2026 Slot 1 entry/.test(catCoverageNote)
+  && /9-question memory-based partial/.test(catCoverageNote)
+  && /not a complete paper/.test(catCoverageNote),
+  'CAT coverage note discloses the native 9-question CAT 2026 partial without claiming a full paper');
 check(catSets.every(set => /secondary/.test(set.note || '')
   && /not official IIM response sheets/i.test(set.note || '')),
   'CAT cards disclose secondary provenance and non-official status');

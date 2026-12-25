@@ -234,7 +234,7 @@ window.initOrbitMocks = function (deps) {
   // quietly drop a paper into the wrong group the day somebody renames one.
   const PREVIOUS_EXAMS = [
     { key: 'cat', name: 'CAT',
-      note: 'native question papers from 2018–2025; CAT 2026 text is not yet in Orbit, separate from original CAT-pattern practice' },
+      note: 'native question papers from 2018–2025 plus a clearly labeled 9-question CAT 2026 Slot 1 memory-based partial; not a complete CAT 2026 paper, separate from original CAT-pattern practice' },
     { key: 'indore', name: 'IIM Indore',
       note: 'the paper IPMAT Indore set that year' },
     { key: 'rohtak', name: 'IIM Rohtak',
@@ -392,6 +392,7 @@ window.initOrbitMocks = function (deps) {
     return String(sec.qtype || '') === 'sa' || sec.typedNoPenalty === true;
   }
   function patternFor(paper) {
+    if (paper.patternOverride && typeof paper.patternOverride === 'object') return paper.patternOverride;
     if (paper.practiceId) {
       // A practice set run in the exam shell: +4 / −1, SA carries no penalty.
       return { correct: 4, negative: 1, negativeSA: 0, locked: false, durationMin: paper.durationMin };
@@ -532,10 +533,16 @@ window.initOrbitMocks = function (deps) {
     if (item.q.qtype === 'sa' || item.q.qtype === 'pj') return String(session.typed[item.id] ?? '').trim().length > 0;
     return session.answers[item.id] !== undefined && session.answers[item.id] !== null;
   }
+  function mcqAnswerIndexes(question) {
+    return Array.isArray(question.answer) ? question.answer : [question.answer];
+  }
+  function mcqAnswerMatches(question, selected) {
+    return mcqAnswerIndexes(question).includes(selected);
+  }
   function isCorrect(item) {
     const q = item.q;
     if (q.qtype === 'sa' || q.qtype === 'pj') return saMatches(session.typed[item.id], q.answerText);
-    return session.answers[item.id] === q.answer;
+    return mcqAnswerMatches(q, session.answers[item.id]);
   }
   function statusOf(item) {
     const answered = isAnswered(item);
@@ -918,7 +925,7 @@ window.initOrbitMocks = function (deps) {
     const sets = setsFor(section, institute);
     const totalQs = sets.reduce((n, x) => n + x.questionCount, 0);
     const catCoverageNote = institute === 'cat'
-      ? ' CAT topic practice includes only scoreable questions from the available source records. It includes partial QA extracts for 2018–19 and independently checked questions from CAT 2020, 2021 Slot 1, 2023 Slot 1 and 2024 Slot 1. Unscored CAT archive items, including 2022 and 2025, are excluded from topic practice; 2026 is not yet imported into Orbit. These are secondary-source transcriptions, not official IIM response sheets; no missing questions or keys are invented.'
+      ? ' CAT topic practice includes only scoreable questions from the available source records. It includes partial QA extracts for 2018–19 and independently checked questions from CAT 2020, 2021 Slot 1, 2023 Slot 1 and 2024 Slot 1. Unscored CAT archive items, including 2022 and 2025, are excluded from topic practice. A separate CAT 2026 Slot 1 full-length-shelf entry contains only nine candidate-recalled questions and is explicitly not a complete paper; it is not counted as topic coverage. These are secondary-source transcriptions, not official IIM response sheets; no missing questions or keys are invented.'
       : '';
     setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
       (INSTITUTE_NAME[institute] || institute) + ' — ' + sectionLabel,
@@ -1408,7 +1415,7 @@ window.initOrbitMocks = function (deps) {
         // window, and printing "· 40m" beside each section would read as the
         // sectional lock Rohtak does not have. There the time lives in the
         // card's meta row instead.
-        const lockedPaper = !!(DATA.patterns[paper.patternKey] || {}).locked;
+        const lockedPaper = !!(patternFor(paper) || {}).locked;
         const perSectionMin = (s) => (lockedPaper && s.durationMin ? ' · ' + s.durationMin + 'm' : '');
         const sectionLine = h('p', 'mx-sections', paper.sections.map(s => `${s.short} ${s.count} ${s.qtype === 'mixed' ? '(MCQ+SA)' : s.qtype === 'sa' ? '(SA)' : '(MCQ)'}${perSectionMin(s)}`).join('  |  '));
         card.append(sectionLine);
@@ -1902,10 +1909,17 @@ window.initOrbitMocks = function (deps) {
     const ids = Array.isArray(q?.optionImages?.[optionIndex]) ? q.optionImages[optionIndex] : [];
     for (const id of ids) {
       const figure = (window.ORBIT_CAT_PYQ_FIGURES || {})[String(id)];
-      if (!figure || !figure.src) continue;
       const image = h('img', 'mx-option-image');
-      image.src = figure.src;
-      image.alt = figure.alt || `Option ${String.fromCharCode(65 + optionIndex)} figure`;
+      if (figure && figure.src) {
+        image.src = figure.src;
+        image.alt = figure.alt || `Option ${String.fromCharCode(65 + optionIndex)} figure`;
+      } else if (String(id).startsWith('site-assets/') && /sha256-[a-f0-9]{64}\\.(?:png|jpg|jpeg)$/.test(String(id))) {
+        const cfg = window.ORBIT_CONFIG || {};
+        if (!cfg.supabaseUrl) continue;
+        image.src = cfg.supabaseUrl + '/functions/v1/site-content?asset=' + encodeURIComponent(id);
+        image.alt = `Option ${String.fromCharCode(65 + optionIndex)} figure`;
+        image.referrerPolicy = 'no-referrer';
+      } else continue;
       image.loading = 'lazy';
       container.append(image);
     }
@@ -3232,7 +3246,7 @@ window.initOrbitMocks = function (deps) {
         if (item.q.qtype === 'sa' || item.q.qtype === 'pj') {
           isOk = saMatches(result.typed[item.id], item.q.answerText);
         } else {
-          isOk = result.answers[item.id] === item.q.answer;
+          isOk = mcqAnswerMatches(item.q, result.answers[item.id]);
         }
       }
 
@@ -3298,7 +3312,7 @@ window.initOrbitMocks = function (deps) {
       if (item.q.qtype === 'mcq') {
         const optWrap = h('div', 'mx-rev-options');
         item.q.options.forEach((opt, oi) => {
-          const isCorrectOpt = !item.q.void && oi === item.q.answer;
+          const isCorrectOpt = !item.q.void && mcqAnswerIndexes(item.q).includes(oi);
           const isUserChoice = result.answers[item.id] === oi;
           let optCls = 'mx-rev-option';
           if (isCorrectOpt) optCls += ' correct';
@@ -3319,7 +3333,8 @@ window.initOrbitMocks = function (deps) {
         // Result banner
         const banner = h('div', 'mx-rev-banner ' + (isOk ? 'correct' : answered ? 'wrong' : 'skipped'));
         const userChoiceLetter = answered ? String.fromCharCode(65 + result.answers[item.id]) : '—';
-        const correctChoiceLetter = Number.isInteger(item.q.answer) ? String.fromCharCode(65 + item.q.answer) : '';
+        const correctChoiceLetter = mcqAnswerIndexes(item.q).filter(Number.isInteger)
+          .map(index => String.fromCharCode(65 + index)).join(' or ');
         if (item.q.void) {
           const pending = Number.isInteger(item.q.sourceAnswer);
           banner.innerHTML = pending
@@ -3445,7 +3460,7 @@ window.initOrbitMocks = function (deps) {
         let itOk = false;
         if (itAns) {
           if (it.q.qtype === 'sa' || it.q.qtype === 'pj') itOk = saMatches(result.typed[it.id], it.q.answerText);
-          else itOk = result.answers[it.id] === it.q.answer;
+          else itOk = mcqAnswerMatches(it.q, result.answers[it.id]);
         }
         const stateCls = itOk ? 'ok' : itAns ? 'bad' : 'skp';
         const isCurrent = qIndex === revQi;
