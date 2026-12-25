@@ -147,8 +147,17 @@ html{font-size:16px}@media(min-width:1080px){html{font-size:clamp(16px,1.481481v
 }
 .mx-formula-strip-text { font-size: 0.75rem; font-weight: 600; color: #5c6f52; }
 
-.formula-dialog { max-width: 62rem; width: calc(100% - 2.25rem); }
+.formula-dialog { --formula-reading-scale: 1.1; max-width: 62rem; width: calc(100% - 2.25rem); }
 .formula-dialog #formula-body { margin-top: 0.25rem; }
+.formula-dialog-top { flex-wrap: wrap; }
+.formula-dialog-tools { display: flex; align-items: center; justify-content: flex-end; gap: 0.35rem; margin-left: auto; }
+.fx-display-btn { min-width: 2.75rem; min-height: 2.75rem; padding: 0.45rem 0.65rem; border: 1px solid #dfe6d2; border-radius: 0.5rem; background: #f7f9ee; color: #45604a; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.fx-display-btn:hover:not(:disabled) { background: #e8f0d9; border-color: #c3d3ad; }
+.fx-display-btn:disabled { opacity: 0.45; cursor: default; }
+.fx-fullscreen-btn { min-width: 6.5rem; }
+.fx-text-size { min-width: 2.7rem; color: #6f7a6b; font-size: 0.7rem; font-variant-numeric: tabular-nums; text-align: center; }
+.formula-dialog.is-fullscreen { position: fixed; inset: 0; margin: 0; width: 100vw; max-width: none; height: 100dvh; max-height: 100dvh; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border: 0; border-radius: 0; }
+.formula-dialog.is-fullscreen #formula-body { width: 100%; max-width: 80rem; margin-inline: auto; }
 body.formulas-open { overflow: hidden; }
 
 /* ---- toolbar ------------------------------------------------------------- */
@@ -586,7 +595,7 @@ body.formulas-open { overflow: hidden; }
 }
 .fx-formula-main { min-width: 0; }
 .fx-formula-f {
-  font-size: 0.8125rem;
+  font-size: calc(0.95rem * var(--formula-reading-scale, 1.1));
   font-weight: 600;
   line-height: 1.7;
   color: #27412f;
@@ -641,16 +650,16 @@ body.formulas-open { overflow: hidden; }
   border: 1px solid #e8eed9;
   border-radius: 0.375rem;
   padding: 0.3rem 0.4rem;
-  font-size: 0.75rem;
+  font-size: calc(0.875rem * var(--formula-reading-scale, 1.1));
   color: #27412f;
   text-align: center;
   overflow-wrap: anywhere;
 }
 .fx-mem-cell .katex { font-size: 1em; }
 
-.fx-formula-w { font-size: 0.75rem; line-height: 1.65; color: #6f7a6b; margin-top: 0.3rem; max-width: 46rem; }
+.fx-formula-w { font-size: calc(0.9rem * var(--formula-reading-scale, 1.1)); line-height: 1.65; color: #6f7a6b; margin-top: 0.3rem; max-width: 46rem; }
 .fx-formula-ex {
-  font-size: 0.75rem;
+  font-size: calc(0.9rem * var(--formula-reading-scale, 1.1));
   line-height: 1.65;
   color: #45604a;
   margin-top: 0.5rem;
@@ -751,6 +760,9 @@ body.formulas-open { overflow: hidden; }
    into six rows above the content. */
 @media (max-width: 42.5rem) {
   .formula-dialog { padding: 1.125rem; max-height: 92dvh; }
+  .formula-dialog-tools { width: 100%; margin-left: 0; justify-content: space-between; gap: 0.25rem; }
+  .fx-display-btn { padding: 0.35rem 0.45rem; }
+  .formula-dialog.is-fullscreen { padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left)); }
   .fx-agrid { grid-template-columns: 1fr; }
   /* The hero was drawn at desktop metrics and took most of a phone screen
      before a single area was visible. On a narrow panel it keeps the numbers
@@ -766,7 +778,10 @@ body.formulas-open { overflow: hidden; }
   .fx-area-tags { margin-top: 0.4rem; }
   .fx-formula { grid-template-columns: 1fr auto; padding: 0.6rem; }
   .fx-formula-num { display: none; }
-  .fx-formula-f { font-size: 0.78125rem; }
+  .fx-formula-f { font-size: calc(1rem * var(--formula-reading-scale, 1.1)); }
+  .fx-formula-w { font-size: calc(0.95rem * var(--formula-reading-scale, 1.1)); }
+  .fx-formula-ex, .fx-mem-cell { font-size: calc(0.95rem * var(--formula-reading-scale, 1.1)); }
+  .fx-ex-label, .fx-mem-label { font-size: calc(0.7rem * var(--formula-reading-scale, 1.1)); }
   /* On a phone a wide formula is allowed to shrink to the width it has. The
      alternative — clipping it or scrolling the row — hides part of the formula
      the student came to read. */

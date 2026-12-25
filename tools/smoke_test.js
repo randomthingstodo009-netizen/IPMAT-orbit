@@ -168,6 +168,32 @@ const overlayButton = (re) => {
   check('mock data loaded', !!(data && data.papers && data.papers.length >= 13),
     String(data && data.papers && data.papers.length));
   check('bank loaded', data && Object.keys(data.bank).length > 2000, String(data && Object.keys(data.bank).length));
+  const percentageFormulas = window.ORBIT_QA_FORMULAS?.areas?.find(area => area.key === 'Arithmetic')?.topics
+    ?.find(topic => topic.key === 'Percentages')?.formulas || [];
+  window.ORBIT_FORMULAS?.openTopic('Arithmetic', 'Percentages');
+  await wait(40);
+  const formulaDialog = document.querySelector('#formula-dialog');
+  const renderedFormulaRows = formulaDialog?.querySelectorAll('.fx-formula').length || 0;
+  check('formula topic shows every entry, including each interactive tutor control',
+    !!formulaDialog?.open && renderedFormulaRows === percentageFormulas.length &&
+      formulaDialog.querySelectorAll('.fx-formula-ask').length === percentageFormulas.length,
+    `${renderedFormulaRows}/${percentageFormulas.length} formulas`);
+  const formulaScaleUp = formulaDialog?.querySelector('#formula-text-larger');
+  click(formulaScaleUp);
+  check('formula reading-size control increases and reports its saved scale',
+    formulaDialog?.style.getPropertyValue('--formula-reading-scale') === '1.2' &&
+      text(formulaDialog.querySelector('#formula-text-size')) === '120%',
+    `${formulaDialog?.style.getPropertyValue('--formula-reading-scale')} / ${text(formulaDialog?.querySelector('#formula-text-size'))}`);
+  const formulaFullscreen = formulaDialog?.querySelector('#formula-fullscreen');
+  click(formulaFullscreen);
+  const enteredFullscreen = formulaDialog?.classList.contains('is-fullscreen') &&
+    formulaFullscreen?.getAttribute('aria-pressed') === 'true';
+  click(formulaFullscreen);
+  check('formula sheet expands to and exits a true viewport-filling dialog',
+    enteredFullscreen && !formulaDialog?.classList.contains('is-fullscreen') &&
+      formulaFullscreen?.getAttribute('aria-pressed') === 'false');
+  click(formulaDialog?.querySelector('.close-dialog'));
+  check('formula sheet closes cleanly after display controls are used', !formulaDialog?.open);
   const publicFeedback = document.querySelector('#feedback');
   check('public feedback has a form and a public wall',
     !!publicFeedback && !!publicFeedback.querySelector('#public-feedback-form') && !!publicFeedback.querySelector('#feedback-list'),
