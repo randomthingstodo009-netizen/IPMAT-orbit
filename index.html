@@ -171,8 +171,17 @@
 }
 .mx-formula-strip-text { font-size: 0.75rem; font-weight: 600; color: #5c6f52; }
 
-.formula-dialog { max-width: 62rem; width: calc(100% - 2.25rem); }
+.formula-dialog { --formula-reading-scale: 1.1; max-width: 62rem; width: calc(100% - 2.25rem); }
 .formula-dialog #formula-body { margin-top: 0.25rem; }
+.formula-dialog-top { flex-wrap: wrap; }
+.formula-dialog-tools { display: flex; align-items: center; justify-content: flex-end; gap: 0.35rem; margin-left: auto; }
+.fx-display-btn { min-width: 2.75rem; min-height: 2.75rem; padding: 0.45rem 0.65rem; border: 1px solid #dfe6d2; border-radius: 0.5rem; background: #f7f9ee; color: #45604a; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.fx-display-btn:hover:not(:disabled) { background: #e8f0d9; border-color: #c3d3ad; }
+.fx-display-btn:disabled { opacity: 0.45; cursor: default; }
+.fx-fullscreen-btn { min-width: 6.5rem; }
+.fx-text-size { min-width: 2.7rem; color: #6f7a6b; font-size: 0.7rem; font-variant-numeric: tabular-nums; text-align: center; }
+.formula-dialog.is-fullscreen { position: fixed; inset: 0; margin: 0; width: 100vw; max-width: none; height: 100dvh; max-height: 100dvh; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border: 0; border-radius: 0; }
+.formula-dialog.is-fullscreen #formula-body { width: 100%; max-width: 80rem; margin-inline: auto; }
 body.formulas-open { overflow: hidden; }
 
 /* ---- toolbar ------------------------------------------------------------- */
@@ -610,7 +619,7 @@ body.formulas-open { overflow: hidden; }
 }
 .fx-formula-main { min-width: 0; }
 .fx-formula-f {
-  font-size: 0.8125rem;
+  font-size: calc(0.95rem * var(--formula-reading-scale, 1.1));
   font-weight: 600;
   line-height: 1.7;
   color: #27412f;
@@ -665,16 +674,16 @@ body.formulas-open { overflow: hidden; }
   border: 1px solid #e8eed9;
   border-radius: 0.375rem;
   padding: 0.3rem 0.4rem;
-  font-size: 0.75rem;
+  font-size: calc(0.875rem * var(--formula-reading-scale, 1.1));
   color: #27412f;
   text-align: center;
   overflow-wrap: anywhere;
 }
 .fx-mem-cell .katex { font-size: 1em; }
 
-.fx-formula-w { font-size: 0.75rem; line-height: 1.65; color: #6f7a6b; margin-top: 0.3rem; max-width: 46rem; }
+.fx-formula-w { font-size: calc(0.9rem * var(--formula-reading-scale, 1.1)); line-height: 1.65; color: #6f7a6b; margin-top: 0.3rem; max-width: 46rem; }
 .fx-formula-ex {
-  font-size: 0.75rem;
+  font-size: calc(0.9rem * var(--formula-reading-scale, 1.1));
   line-height: 1.65;
   color: #45604a;
   margin-top: 0.5rem;
@@ -775,6 +784,9 @@ body.formulas-open { overflow: hidden; }
    into six rows above the content. */
 @media (max-width: 42.5rem) {
   .formula-dialog { padding: 1.125rem; max-height: 92dvh; }
+  .formula-dialog-tools { width: 100%; margin-left: 0; justify-content: space-between; gap: 0.25rem; }
+  .fx-display-btn { padding: 0.35rem 0.45rem; }
+  .formula-dialog.is-fullscreen { padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left)); }
   .fx-agrid { grid-template-columns: 1fr; }
   /* The hero was drawn at desktop metrics and took most of a phone screen
      before a single area was visible. On a narrow panel it keeps the numbers
@@ -790,7 +802,10 @@ body.formulas-open { overflow: hidden; }
   .fx-area-tags { margin-top: 0.4rem; }
   .fx-formula { grid-template-columns: 1fr auto; padding: 0.6rem; }
   .fx-formula-num { display: none; }
-  .fx-formula-f { font-size: 0.78125rem; }
+  .fx-formula-f { font-size: calc(1rem * var(--formula-reading-scale, 1.1)); }
+  .fx-formula-w { font-size: calc(0.95rem * var(--formula-reading-scale, 1.1)); }
+  .fx-formula-ex, .fx-mem-cell { font-size: calc(0.95rem * var(--formula-reading-scale, 1.1)); }
+  .fx-ex-label, .fx-mem-label { font-size: calc(0.7rem * var(--formula-reading-scale, 1.1)); }
   /* On a phone a wide formula is allowed to shrink to the width it has. The
      alternative — clipping it or scrolling the row — hides part of the formula
      the student came to read. */
@@ -1262,6 +1277,7 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
 .mx-spot-icon { font-size: 1.25rem; margin-bottom: 0.25rem; }
 .mx-spot-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; opacity: 0.85; }
 .mx-spot-val { font-size: 1.15rem; font-weight: 900; margin-top: 0.25rem; }
+.mx-spot-detail { font-size: 0.7rem; line-height: 1.25; font-weight: 700; opacity: 0.8; margin-top: 0.25rem; }
 
 /* Note */
 .mx-an-note-body {
@@ -8018,9 +8034,15 @@ html[data-theme="dark"] .mock-dialog .mx-prev-coverage strong { color: #edf4eb !
   <!-- The QA Formula Key. Readable by signed-in students; a guest gets a gate
        that says what it is and offers the one action that opens it. -->
   <dialog id="formula-dialog" class="app-dialog formula-dialog" aria-labelledby="formula-title">
-    <div class="dialog-top">
+    <div class="dialog-top formula-dialog-top">
       <p class="eyebrow"><svg class="icon"><use href="#i-formula"/></svg>QA / FORMULA KEY</p>
-      <button class="icon-button close-dialog" aria-label="Close the formula key" type="button"><svg class="icon"><use href="#i-close"/></svg></button>
+      <div class="formula-dialog-tools" aria-label="Formula sheet display controls">
+        <button id="formula-text-smaller" class="fx-display-btn" type="button" aria-label="Decrease formula text size" title="Decrease text size">A−</button>
+        <span id="formula-text-size" class="fx-text-size" aria-live="polite">110%</span>
+        <button id="formula-text-larger" class="fx-display-btn" type="button" aria-label="Increase formula text size" title="Increase text size">A+</button>
+        <button id="formula-fullscreen" class="fx-display-btn fx-fullscreen-btn" type="button" aria-pressed="false">Full screen</button>
+        <button class="icon-button close-dialog" aria-label="Close the formula key" type="button"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
     </div>
     <h2 id="formula-title">Quantitative Ability formulas</h2>
     <p class="dialog-subtitle" id="formula-subtitle">Formulas, when to use them, and a worked example beside each one.</p>
@@ -195091,7 +195113,7 @@ window.ORBIT_CONFIG = {
         "group": "CAT source review"
       }
     ],
-    "note": "Topic Wise includes every reconstructable previous-year question record currently held in Orbit, with its paper and year printed on the question. IIM Indore held-paper inventory (year: question IDs) is 2019: 100, 2020: 60, 2021: 60, 2022: 90, 2023: 90, 2024: 90, 2025: 90, 2026: 90 (670 total); each listed question ID is checked against Topic Wise. IIM Rohtak has 2019 (partial) and 2020; JIPMAT (IIM Jammu and Bodh Gaya) has 2021–2026. CAT's native 2018–2025 archive has 22 papers and 1,630 source records; the reconstructable records appear as interactive questions on CAT's topic shelves, not as third-party links or embedded PDFs. CAT has 276 scored and 1343 source-backed void/unscored records included; 11 held record(s) are withheld because choices, passage context, or reliable question text are unavailable (cat-archive-2022-s3-varc-01, cat-archive-2022-s3-varc-03, cat-archive-2022-s3-varc-05, cat-archive-2022-s3-varc-06, cat-archive-2022-s3-varc-07, cat-archive-2022-s3-varc-09, cat-archive-2022-s3-varc-10, cat-archive-2022-s3-varc-12, cat-archive-2022-s3-varc-13, cat-archive-2022-s3-varc-15, cat-archive-2022-s3-varc-16). A separate CAT 2026 Slot 1 entry on the full-length shelf contains only a 9-question memory-based partial (1 VARC, 8 QA; no DILR), not a complete paper, and is not counted in topic practice. IIM Bangalore DBE and IIM Kozhikode BMS question papers are not yet transcribed and verified here, so their pattern mocks are not presented as PYQs. CAT records marked void remain unscored; text and keys use secondary sources, not official response sheets. Every reconstructable CAT record and every held Indore, Rohtak and JIPMAT paper question is checked for topic-shelf coverage. Indore Mock 10–12 practice banks are not represented as PYQs because they have no held previous-year-paper records. A topic set never exceeds 30 items; exams are never mixed."
+    "note": "Topic Wise includes every reconstructable previous-year question record currently held in Orbit, with its paper and year printed on the question. IIM Indore held-paper inventory (year: question IDs) is 2019: 100, 2020: 60, 2021: 60, 2022: 90, 2023: 90, 2024: 90, 2025: 90, 2026: 90 (670 total); each listed question ID is checked against Topic Wise. IIM Rohtak has 2019 (partial) and 2020; JIPMAT (IIM Jammu and Bodh Gaya) has 2021–2026. CAT's native 2018–2025 archive has 22 papers and 1,630 source records; the reconstructable records appear as interactive questions on CAT's topic shelves, not as third-party links or embedded PDFs. CAT has 276 scored questions and 1,343 distinct source-backed void/unscored questions included (1,344 unscored topic placements because one void question is cross-listed); 11 held record(s) are withheld because choices, passage context, or reliable question text are unavailable (cat-archive-2022-s3-varc-01, cat-archive-2022-s3-varc-03, cat-archive-2022-s3-varc-05, cat-archive-2022-s3-varc-06, cat-archive-2022-s3-varc-07, cat-archive-2022-s3-varc-09, cat-archive-2022-s3-varc-10, cat-archive-2022-s3-varc-12, cat-archive-2022-s3-varc-13, cat-archive-2022-s3-varc-15, cat-archive-2022-s3-varc-16). A separate CAT 2026 Slot 1 entry on the full-length shelf contains only a 9-question memory-based partial (1 VARC, 8 QA; no DILR), not a complete paper, and is not counted in topic practice. IIM Bangalore DBE and IIM Kozhikode BMS question papers are not yet transcribed and verified here, so their pattern mocks are not presented as PYQs. CAT records marked void remain unscored; text and keys use secondary sources, not official response sheets. Every reconstructable CAT record and every held Indore, Rohtak and JIPMAT paper question is checked for topic-shelf coverage. Indore Mock 10–12 practice banks are not represented as PYQs because they have no held previous-year-paper records. A topic set never exceeds 30 items; exams are never mixed."
   }
 };
 </script>
@@ -270431,6 +270453,8 @@ window.ORBIT_QA_FORMULAS = {
 
   const DATA = root.ORBIT_QA_FORMULAS || { areas: [] };
   const LAST_KEY = 'orbit.formulas.last';
+  const TEXT_SCALE_KEY = 'orbit.formulas.textScale';
+  const TEXT_SCALES = [1, 1.1, 1.2, 1.3];
 
   // Where the key currently is. `area` and `topic` are keys from DATA; null
   // means "the picker". Kept in memory because it drives rendering, and mirrored
@@ -271002,6 +271026,47 @@ window.ORBIT_QA_FORMULAS = {
     if (d) d.scrollTop = 0;
   }
 
+  function savedTextScale() {
+    try {
+      const value = Number(root.localStorage.getItem(TEXT_SCALE_KEY));
+      return TEXT_SCALES.includes(value) ? value : 1.1;
+    } catch { return 1.1; }
+  }
+
+  function applyTextScale(value) {
+    const d = dialog();
+    if (!d) return;
+    const scale = TEXT_SCALES.includes(value) ? value : 1.1;
+    d.style.setProperty('--formula-reading-scale', String(scale));
+    const status = $('#formula-text-size');
+    if (status) status.textContent = Math.round(scale * 100) + '%';
+    const smaller = $('#formula-text-smaller');
+    const larger = $('#formula-text-larger');
+    if (smaller) smaller.disabled = scale === TEXT_SCALES[0];
+    if (larger) larger.disabled = scale === TEXT_SCALES[TEXT_SCALES.length - 1];
+    try { root.localStorage.setItem(TEXT_SCALE_KEY, String(scale)); } catch { /* ignore */ }
+    if (root.requestAnimationFrame) root.requestAnimationFrame(measureAll);
+    else measureAll();
+  }
+
+  function adjustTextScale(direction) {
+    const d = dialog();
+    const current = Number(d?.style.getPropertyValue('--formula-reading-scale')) || savedTextScale();
+    const index = TEXT_SCALES.indexOf(current);
+    applyTextScale(TEXT_SCALES[Math.max(0, Math.min(TEXT_SCALES.length - 1, index + direction))]);
+  }
+
+  function setFullscreen(enabled) {
+    const d = dialog();
+    const button = $('#formula-fullscreen');
+    if (!d || !button) return;
+    d.classList.toggle('is-fullscreen', enabled);
+    button.textContent = enabled ? 'Exit full screen' : 'Full screen';
+    button.setAttribute('aria-pressed', String(enabled));
+    if (root.requestAnimationFrame) root.requestAnimationFrame(measureAll);
+    else measureAll();
+  }
+
   /* --------------------------------------------------------------- the AI
      The prompt carries the topic name and the formulas on screen, because the
      model cannot see the dialog. Both buttons open the tutor panel with the
@@ -271120,6 +271185,12 @@ window.ORBIT_QA_FORMULAS = {
 
     d.addEventListener('close', () => {
       doc.body.classList.remove('formulas-open');
+      d.classList.remove('is-fullscreen');
+      const fullscreen = $('#formula-fullscreen');
+      if (fullscreen) {
+        fullscreen.textContent = 'Full screen';
+        fullscreen.setAttribute('aria-pressed', 'false');
+      }
       if (state.area) remember();
     }, { once: true });
   }
@@ -271147,6 +271218,13 @@ window.ORBIT_QA_FORMULAS = {
     if (!d) return;
 
     $$('.close-dialog', d).forEach(b => b.addEventListener('click', close));
+    const smaller = $('#formula-text-smaller');
+    const larger = $('#formula-text-larger');
+    const fullscreen = $('#formula-fullscreen');
+    if (smaller) smaller.addEventListener('click', () => adjustTextScale(-1));
+    if (larger) larger.addEventListener('click', () => adjustTextScale(1));
+    if (fullscreen) fullscreen.addEventListener('click', () => setFullscreen(!d.classList.contains('is-fullscreen')));
+    applyTextScale(savedTextScale());
 
     // The way in is QA inside the Learn card. A guest pressing it gets the gate,
     // which is the honest answer; the key itself never reaches the DOM for them.
@@ -275809,7 +275887,7 @@ window.initOrbitMocks = function (deps) {
   function computeResult(paper) {
     const pat = patternFor(paper);
     const items = allQuestions(paper);
-    let score = 0, correct = 0, wrong = 0, unattempted = 0, voided = 0;
+    let score = 0, correct = 0, wrong = 0, unattempted = 0, voided = 0, negativeMarks = 0;
     // A void question was dropped by the paper itself, or its recorded key
     // cannot be derived from its stem. It still appears in the paper, because
     // it was asked, but it is scored 0 for everyone and held OUT of the maximum:
@@ -275831,11 +275909,11 @@ window.initOrbitMocks = function (deps) {
       const neg = typedFree ? (pat.negativeSA || 0) : pat.negative;
       if (!answered) { unattempted++; st.unattempted++; }
       else if (ok) { correct++; st.correct++; score += pat.correct; st.score += pat.correct; }
-      else { wrong++; st.wrong++; score -= neg; st.score -= neg; }
+      else { wrong++; st.wrong++; score -= neg; st.score -= neg; negativeMarks += Math.max(0, Number(neg) || 0); }
     });
     const maxScore = sectionStats.reduce((n, s) => n + s.max, 0);
     return {
-      paperId: paper.id, b2Asset: paper._orbitB2Asset || undefined, title: paper.title, score, maxScore, correct, wrong, unattempted, voided,
+      paperId: paper.id, b2Asset: paper._orbitB2Asset || undefined, title: paper.title, score, maxScore, correct, wrong, unattempted, voided, negativeMarks,
       accuracy: correct + wrong ? Math.round(correct / (correct + wrong) * 100) : 0,
       sectionStats, finishedAt: Date.now(), startedAt: session?.startedAt || Date.now(),
       answers: { ...session.answers }, typed: { ...session.typed }, marked: { ...session.marked },
@@ -275843,6 +275921,26 @@ window.initOrbitMocks = function (deps) {
       questionTimingComplete: session.questionTimingComplete === true,
       autoSubmitted: false
     };
+  }
+  function negativeMarksForAttempt(result, paper) {
+    if (Number.isFinite(result.negativeMarks)) return Math.max(0, result.negativeMarks);
+    // Earlier locally saved attempts predate the explicit penalty total. Rebuild
+    // it from their saved responses so review remains accurate after upgrades.
+    const pat = patternFor(paper);
+    return allQuestions(paper).reduce((total, item) => {
+      if (!item.q || item.q.void) return total;
+      const typed = item.q.qtype === 'sa' || item.q.qtype === 'pj';
+      const value = typed ? String(result.typed?.[item.id] ?? '').trim()
+        : result.answers?.[item.id];
+      const answered = typed ? value.length > 0 : value !== undefined && value !== null;
+      if (!answered) return total;
+      const correct = typed ? saMatches(value, item.q.answerText)
+        : mcqAnswerMatches(item.q, value);
+      if (correct) return total;
+      const typedFree = typed && typedIsFree(paper, (paper.sections[item.si] || {}).key);
+      const penalty = typedFree ? (pat.negativeSA || 0) : pat.negative;
+      return total + Math.max(0, Number(penalty) || 0);
+    }, 0);
   }
   function finishPaper(paper, auto, fromSavedSession) {
     if (!session || session.finished) return;
@@ -275892,23 +275990,42 @@ window.initOrbitMocks = function (deps) {
     dialog.classList.remove('exam-mode');
     dialog.classList.add('analysis-mode');
     setHeader((paper.practiceId ? 'PRACTICE / ANALYSIS' : 'MOCK / ANALYSIS'), paper.title, paper.practiceId
-      ? 'Same analysis as a mock: rank, section-wise split, and question-by-question review.'
+      ? 'Score, accuracy, section-wise performance, and question-by-question review.'
       : 'Performance breakdown, mock spotlights, and question-by-question review.');
     body.replaceChildren();
 
-    const pat = patternFor(paper);
     const now = new Date();
     const dateStr = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
 
-    // Compute realistic mock ranks and spotlight metrics
-    const maxScore = result.maxScore || 360;
-    const scoreFrac = Math.max(0, result.score) / maxScore;
-    const atsRank = Math.max(1, Math.min(438, Math.round(438 * (1 - scoreFrac * 0.82))));
-    const negMarks = Math.round(result.wrong * (pat.negative || 1));
-    const potentialScore = result.score + negMarks;
-    const rankBoost = Math.max(3, Math.round(result.wrong * 2.2));
-    const potentialRank = Math.max(1, atsRank - rankBoost);
+    // Every analysis figure below comes from this submitted attempt. Do not
+    // synthesize a cohort rank: there is no verified, comparable peer-score
+    // population to calculate one from.
+    const maxScore = Number.isFinite(Number(result.maxScore)) ? Number(result.maxScore) : 0;
+    const attempted = result.correct + result.wrong;
+    const scoredQuestionCount = attempted + result.unattempted;
+    const accuracy = attempted ? Math.round(result.correct / attempted * 100) : 0;
+    const attemptRate = scoredQuestionCount ? Math.round(attempted / scoredQuestionCount * 100) : 0;
+    const negativeMarks = negativeMarksForAttempt(result, paper);
+    const potentialScore = result.score + negativeMarks;
+    const timedItems = allQuestions(paper)
+      .map(item => ({ ...item, ms: Number(result.questionTimeMs?.[item.id]) || 0 }))
+      .filter(item => item.ms > 0)
+      .sort((a, b) => b.ms - a.ms);
+    const hotspot = timedItems[0] || null;
+    const hotspotLabel = !result.questionTimingComplete ? 'Not recorded'
+      : hotspot ? `${paper.sections[hotspot.si]?.short || paper.sections[hotspot.si]?.label || 'Section'} Q${hotspot.qi + 1}`
+        : 'No question time recorded';
+    const hotspotTime = result.questionTimingComplete && hotspot
+      ? questionTimeText(hotspot.ms) : 'Not recorded';
+    const sectionAccuracies = result.sectionStats.map(section => ({
+      ...section,
+      accuracy: section.correct + section.wrong
+        ? Math.round(section.correct / (section.correct + section.wrong) * 100) : null
+    }));
+    const bestSection = sectionAccuracies
+      .filter(section => section.accuracy !== null)
+      .sort((a, b) => b.accuracy - a.accuracy || b.correct - a.correct)[0] || null;
 
     // Analysis Header Bar
     const headerCard = h('div', 'mx-an-header');
@@ -275945,11 +276062,12 @@ window.initOrbitMocks = function (deps) {
     perfCard.append(h('h3', 'mx-an-card-title', 'Your Performance'));
     const perfRow = h('div', 'mx-an-perf-row');
     const r1 = h('div', 'mx-an-stat-box');
-    r1.innerHTML = `<span class="mx-an-stat-icon">🎖️</span> <span class="mx-an-stat-label">ATS Rank</span> <strong class="mx-an-stat-val">${atsRank} <small>/ 438</small></strong>`;
+    r1.innerHTML = `<span class="mx-an-stat-icon">🎯</span> <span class="mx-an-stat-label">Accuracy</span> <strong class="mx-an-stat-val">${accuracy}<small>%</small></strong>`;
     const r2 = h('div', 'mx-an-stat-box');
     r2.innerHTML = `<span class="mx-an-stat-icon">📊</span> <span class="mx-an-stat-label">Score</span> <strong class="mx-an-stat-val">${fmtScore(result.score)} <small>/ ${fmtScore(maxScore)}</small></strong>`;
     perfRow.append(r1, r2);
     perfCard.append(perfRow);
+    perfCard.append(h('p', 'mx-an-time-note', 'A rank needs verified peer scores for this paper; no live comparison cohort is available.'));
     topGrid.append(perfCard);
 
     // Card 2: Mock Spotlight
@@ -275957,11 +276075,11 @@ window.initOrbitMocks = function (deps) {
     spotCard.append(h('h3', 'mx-an-card-title', 'Mock Spotlight'));
     const spotRow = h('div', 'mx-an-spot-row');
     const sp1 = h('div', 'mx-an-spot-box pink');
-    sp1.innerHTML = `<span class="mx-spot-icon">⏱️</span><span class="mx-spot-label">Question Trap</span><strong class="mx-spot-val">4m 12s</strong>`;
+    sp1.innerHTML = `<span class="mx-spot-icon">⏱️</span><span class="mx-spot-label">Time Hotspot</span><strong class="mx-spot-val">${hotspotTime}</strong><small class="mx-spot-detail">${hotspotLabel}</small>`;
     const sp2 = h('div', 'mx-an-spot-box yellow');
-    sp2.innerHTML = `<span class="mx-spot-icon">📂</span><span class="mx-spot-label">Question Picking</span><strong class="mx-spot-val">${Math.min(16, Math.max(4, Math.round(result.correct * 0.45 + 5)))} out of 16</strong>`;
+    sp2.innerHTML = `<span class="mx-spot-icon">📂</span><span class="mx-spot-label">Questions Attempted</span><strong class="mx-spot-val">${attempted} of ${scoredQuestionCount}</strong>`;
     const sp3 = h('div', 'mx-an-spot-box green');
-    sp3.innerHTML = `<span class="mx-spot-icon">⛔</span><span class="mx-spot-label">Negative Marks</span><strong class="mx-spot-val">−${negMarks} Marks</strong>`;
+    sp3.innerHTML = `<span class="mx-spot-icon">⛔</span><span class="mx-spot-label">Negative Marks</span><strong class="mx-spot-val">−${fmtScore(negativeMarks)} Marks</strong>`;
     spotRow.append(sp1, sp2, sp3);
     spotCard.append(spotRow);
     topGrid.append(spotCard);
@@ -275970,7 +276088,9 @@ window.initOrbitMocks = function (deps) {
     const noteCard = h('div', 'mx-an-card');
     noteCard.append(h('h3', 'mx-an-card-title', 'Note'));
     const noteBody = h('div', 'mx-an-note-body');
-    noteBody.innerHTML = `<p class="mx-an-note-text">Your score could have been <strong>${fmtScore(potentialScore)}</strong> without negative marks, making your rank <strong>${potentialRank}</strong> <span class="mx-rank-boost">+${rankBoost} ranks</span></p>`;
+    noteBody.innerHTML = negativeMarks > 0
+      ? `<p class="mx-an-note-text">Negative marking deducted <strong>${fmtScore(negativeMarks)} marks</strong>. Without those deductions, your score would be <strong>${fmtScore(potentialScore)} / ${fmtScore(maxScore)}</strong>.</p>`
+      : '<p class="mx-an-note-text">No marks were deducted for incorrect answers on this attempt.</p>';
     noteCard.append(noteBody);
     topGrid.append(noteCard);
 
@@ -275987,9 +276107,10 @@ window.initOrbitMocks = function (deps) {
       const secBox = h('div', 'mx-an-sec-item');
       secBox.append(h('span', 'mx-an-sec-tag', s.short || s.label));
       const boxRow = h('div', 'mx-an-sec-row');
-      const secScoreFrac = s.max ? (Math.max(0, s.score) / s.max) : 0;
-      const secRank = Math.max(1, Math.min(400, Math.round(350 * (1 - secScoreFrac * 0.85))));
-      boxRow.innerHTML = `<div class="mx-an-mini-stat"><small>Rank</small><strong>${secRank}</strong></div> <div class="mx-an-mini-stat"><small>Score</small><strong>${fmtScore(s.score)} / ${fmtScore(s.max)}</strong></div>`;
+      const sectionAttempted = s.correct + s.wrong;
+      const sectionAvailable = s.correct + s.wrong + s.unattempted;
+      const sectionAccuracy = sectionAttempted ? Math.round(s.correct / sectionAttempted * 100) : 0;
+      boxRow.innerHTML = `<div class="mx-an-mini-stat"><small>Accuracy</small><strong>${sectionAccuracy}%</strong></div> <div class="mx-an-mini-stat"><small>Attempted</small><strong>${sectionAttempted} / ${sectionAvailable}</strong></div> <div class="mx-an-mini-stat"><small>Score</small><strong>${fmtScore(s.score)} / ${fmtScore(s.max)}</strong></div>`;
       secBox.append(boxRow);
       secList.append(secBox);
     });
@@ -276004,7 +276125,7 @@ window.initOrbitMocks = function (deps) {
       const gRow = h('div', 'mx-an-graph-row');
       gRow.append(h('span', 'mx-an-graph-lbl', s.short || s.label));
       const track = h('div', 'mx-an-graph-track');
-      const tot = s.count || 1;
+      const tot = s.correct + s.wrong + s.unattempted || 1;
       const cW = (s.correct / tot) * 100;
       const wW = (s.wrong / tot) * 100;
       const uW = (s.unattempted / tot) * 100;
@@ -276013,7 +276134,7 @@ window.initOrbitMocks = function (deps) {
       graphWrap.append(gRow);
     });
     const axis = h('div', 'mx-an-axis');
-    axis.innerHTML = `<span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>45</span>`;
+    axis.innerHTML = `<span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>`;
     graphWrap.append(axis);
     graphCard.append(graphWrap);
     bottomGrid.append(graphCard);
@@ -276021,11 +276142,14 @@ window.initOrbitMocks = function (deps) {
     // Right Column: Green Flags + Performance Table
     const rightCol = h('div', 'mx-an-card');
     const gfBox = h('div', 'mx-an-green-flags');
-    gfBox.innerHTML = `<h4>💡 Green Flags for Mock Spotlight</h4>
+    gfBox.innerHTML = `<h4>💡 Attempt Insights</h4>
     <ul>
-      <li><strong>Question Trap:</strong> &lt; 3m is spent on all QA questions</li>
-      <li><strong>Question Picking:</strong> &gt; 70% of easy QA questions solved</li>
-      <li><strong>Negative Marking:</strong> lose &lt; 10 marks overall</li>
+      <li><strong>Best section accuracy:</strong> ${bestSection
+        ? `${bestSection.short || bestSection.label} · ${bestSection.accuracy}% (${bestSection.correct}/${bestSection.correct + bestSection.wrong} attempted)`
+        : 'No questions answered'}</li>
+      <li><strong>Attempt rate:</strong> ${attempted}/${scoredQuestionCount} scored questions (${attemptRate}%)</li>
+      <li><strong>Time hotspot:</strong> ${result.questionTimingComplete
+        ? `${hotspotLabel} · ${hotspotTime}` : 'Not recorded for this attempt'}</li>
     </ul>`;
     rightCol.append(gfBox);
 

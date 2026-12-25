@@ -162,6 +162,7 @@ check(catSets.every(set => {
 }), 'CAT cards disclose the exact count of included void/unscored records');
 const catCoverageNote = String(DATA.topicMocks?.note || '');
 check(/22 papers and 1,630 source records/.test(catCoverageNote)
+  && /276 scored questions and 1,343 distinct source-backed void\/unscored questions included \(1,344 unscored topic placements because one void question is cross-listed\)/.test(catCoverageNote)
   && /reconstructable records appear as interactive questions/.test(catCoverageNote)
   && /CAT 2026 Slot 1 entry/.test(catCoverageNote)
   && /9-question memory-based partial/.test(catCoverageNote)

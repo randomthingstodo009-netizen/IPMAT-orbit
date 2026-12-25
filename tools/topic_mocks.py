@@ -1657,6 +1657,7 @@ def apply(data, cat_papers=None, cat_bank=None):
     cat_unavailable = cat_papers_with_records - set(cat_available)
     cat_unscored = sum(bool((cat_bank.get(qid) or {}).get("void")) for qid in cat_available)
     cat_scored = len(cat_available) - cat_unscored
+    cat_unscored_placements = cat_unscored
     indore_papers = [p for p in data.get("papers", [])
                       if is_previous_year(p) and institute_of(p) == "indore"]
     indore_inventory = ", ".join(
@@ -1667,6 +1668,12 @@ def apply(data, cat_papers=None, cat_bank=None):
     unavailable_cat_note = ", ".join(sorted(cat_unavailable))
     if cat_papers and cat_bank:
         cat_items, _included = build_cat_topic_items(cat_papers, cat_bank)
+        cat_unscored_placements = sum(
+            bool((cat_bank.get(qid) or {}).get("void"))
+            for item in cat_items
+            for section in item["sections"]
+            for qid in section["questionIds"]
+        )
         for item in cat_items:
             shelves.setdefault(item["section"], OrderedDict()).setdefault("cat", []).append(item)
     data["topicMocks"] = {
@@ -1680,7 +1687,8 @@ def apply(data, cat_papers=None, cat_bank=None):
             "IIM Rohtak has 2019 (partial) and 2020; JIPMAT (IIM Jammu and Bodh Gaya) has 2021–2026. CAT's native "
             "2018–2025 archive has 22 papers and 1,630 source records; the reconstructable records appear as interactive "
             "questions on CAT's topic shelves, not as third-party links or embedded PDFs. CAT has "
-            f"{cat_scored} scored and {cat_unscored} source-backed void/unscored records included; "
+            f"{cat_scored:,} scored questions and {cat_unscored:,} distinct source-backed void/unscored questions included "
+            f"({cat_unscored_placements:,} unscored topic placements because one void question is cross-listed); "
             f"{len(cat_unavailable)} held record(s) are withheld because choices, passage context, or reliable question "
             f"text are unavailable ({unavailable_cat_note}). A separate CAT 2026 Slot 1 entry on the full-length shelf contains only a 9-question memory-based partial (1 VARC, 8 QA; no DILR), not a complete paper, and is not counted in topic practice. IIM Bangalore DBE and IIM Kozhikode BMS question papers are not yet "
             "transcribed and verified here, so their pattern mocks are not presented as PYQs. CAT records marked void "

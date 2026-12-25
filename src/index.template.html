@@ -457,9 +457,15 @@
   <!-- The QA Formula Key. Readable by signed-in students; a guest gets a gate
        that says what it is and offers the one action that opens it. -->
   <dialog id="formula-dialog" class="app-dialog formula-dialog" aria-labelledby="formula-title">
-    <div class="dialog-top">
+    <div class="dialog-top formula-dialog-top">
       <p class="eyebrow"><svg class="icon"><use href="#i-formula"/></svg>QA / FORMULA KEY</p>
-      <button class="icon-button close-dialog" aria-label="Close the formula key" type="button"><svg class="icon"><use href="#i-close"/></svg></button>
+      <div class="formula-dialog-tools" aria-label="Formula sheet display controls">
+        <button id="formula-text-smaller" class="fx-display-btn" type="button" aria-label="Decrease formula text size" title="Decrease text size">A−</button>
+        <span id="formula-text-size" class="fx-text-size" aria-live="polite">110%</span>
+        <button id="formula-text-larger" class="fx-display-btn" type="button" aria-label="Increase formula text size" title="Increase text size">A+</button>
+        <button id="formula-fullscreen" class="fx-display-btn fx-fullscreen-btn" type="button" aria-pressed="false">Full screen</button>
+        <button class="icon-button close-dialog" aria-label="Close the formula key" type="button"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
     </div>
     <h2 id="formula-title">Quantitative Ability formulas</h2>
     <p class="dialog-subtitle" id="formula-subtitle">Formulas, when to use them, and a worked example beside each one.</p>

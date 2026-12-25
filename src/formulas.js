@@ -31,6 +31,8 @@
 
   const DATA = root.ORBIT_QA_FORMULAS || { areas: [] };
   const LAST_KEY = 'orbit.formulas.last';
+  const TEXT_SCALE_KEY = 'orbit.formulas.textScale';
+  const TEXT_SCALES = [1, 1.1, 1.2, 1.3];
 
   // Where the key currently is. `area` and `topic` are keys from DATA; null
   // means "the picker". Kept in memory because it drives rendering, and mirrored
@@ -602,6 +604,47 @@
     if (d) d.scrollTop = 0;
   }
 
+  function savedTextScale() {
+    try {
+      const value = Number(root.localStorage.getItem(TEXT_SCALE_KEY));
+      return TEXT_SCALES.includes(value) ? value : 1.1;
+    } catch { return 1.1; }
+  }
+
+  function applyTextScale(value) {
+    const d = dialog();
+    if (!d) return;
+    const scale = TEXT_SCALES.includes(value) ? value : 1.1;
+    d.style.setProperty('--formula-reading-scale', String(scale));
+    const status = $('#formula-text-size');
+    if (status) status.textContent = Math.round(scale * 100) + '%';
+    const smaller = $('#formula-text-smaller');
+    const larger = $('#formula-text-larger');
+    if (smaller) smaller.disabled = scale === TEXT_SCALES[0];
+    if (larger) larger.disabled = scale === TEXT_SCALES[TEXT_SCALES.length - 1];
+    try { root.localStorage.setItem(TEXT_SCALE_KEY, String(scale)); } catch { /* ignore */ }
+    if (root.requestAnimationFrame) root.requestAnimationFrame(measureAll);
+    else measureAll();
+  }
+
+  function adjustTextScale(direction) {
+    const d = dialog();
+    const current = Number(d?.style.getPropertyValue('--formula-reading-scale')) || savedTextScale();
+    const index = TEXT_SCALES.indexOf(current);
+    applyTextScale(TEXT_SCALES[Math.max(0, Math.min(TEXT_SCALES.length - 1, index + direction))]);
+  }
+
+  function setFullscreen(enabled) {
+    const d = dialog();
+    const button = $('#formula-fullscreen');
+    if (!d || !button) return;
+    d.classList.toggle('is-fullscreen', enabled);
+    button.textContent = enabled ? 'Exit full screen' : 'Full screen';
+    button.setAttribute('aria-pressed', String(enabled));
+    if (root.requestAnimationFrame) root.requestAnimationFrame(measureAll);
+    else measureAll();
+  }
+
   /* --------------------------------------------------------------- the AI
      The prompt carries the topic name and the formulas on screen, because the
      model cannot see the dialog. Both buttons open the tutor panel with the
@@ -720,6 +763,12 @@
 
     d.addEventListener('close', () => {
       doc.body.classList.remove('formulas-open');
+      d.classList.remove('is-fullscreen');
+      const fullscreen = $('#formula-fullscreen');
+      if (fullscreen) {
+        fullscreen.textContent = 'Full screen';
+        fullscreen.setAttribute('aria-pressed', 'false');
+      }
       if (state.area) remember();
     }, { once: true });
   }
@@ -747,6 +796,13 @@
     if (!d) return;
 
     $$('.close-dialog', d).forEach(b => b.addEventListener('click', close));
+    const smaller = $('#formula-text-smaller');
+    const larger = $('#formula-text-larger');
+    const fullscreen = $('#formula-fullscreen');
+    if (smaller) smaller.addEventListener('click', () => adjustTextScale(-1));
+    if (larger) larger.addEventListener('click', () => adjustTextScale(1));
+    if (fullscreen) fullscreen.addEventListener('click', () => setFullscreen(!d.classList.contains('is-fullscreen')));
+    applyTextScale(savedTextScale());
 
     // The way in is QA inside the Learn card. A guest pressing it gets the gate,
     // which is the honest answer; the key itself never reaches the DOM for them.
