@@ -473,40 +473,65 @@ async function run() {
     qaLessonsButton.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     await sleep(180);
     const lessonSections = [...d.querySelectorAll('#content-dialog-body .qa-video-lessons')];
-    const arithmeticSection = lessonSections.find(section => section.dataset.area === 'Arithmetic');
-    const arithmeticVideos = arithmeticSection ? [...arithmeticSection.querySelectorAll('.qa-video-resource')] : [];
-    check('QA lessons render separate video-card sections for all five areas',
-      lessonSections.length === VIDEO_DATA.areas.length
-      && VIDEO_DATA.areas.every(area => lessonSections.some(section => section.dataset.area === area.key)),
-      lessonSections.map(section => section.dataset.area));
-    check('Arithmetic retains its two complete-area options and every topic video', arithmeticVideos.length === 10, arithmeticVideos.length);
-    check('the six-hour full-area question marathon appears first and lists all eight topics',
-      arithmeticVideos[0]?.href === 'https://www.youtube.com/watch?v=2cApHi-CUak'
-      && /Complete-area question marathon/i.test(arithmeticVideos[0].textContent)
-      && /all 8 Arithmetic topics/i.test(arithmeticVideos[0].textContent));
-    check('the complete-area revision lecture is listed separately from topic videos',
-      arithmeticVideos[1]?.href === 'https://www.youtube.com/watch?v=sjgsnLSZXLI'
-      && /Complete-area revision lecture/i.test(arithmeticVideos[1].textContent)
-      && /8h 45m/i.test(arithmeticVideos[1].textContent));
-    check('popular full-topic lessons are curated for P&L, mixtures and ratio',
-      arithmeticVideos.some(a => a.href === 'https://www.youtube.com/watch?v=6tEuI2apKn8')
-      && arithmeticVideos.some(a => a.href === 'https://www.youtube.com/watch?v=888mZGb_gHk')
-      && arithmeticVideos.some(a => a.href === 'https://www.youtube.com/watch?v=PQUEcVAS8yk'));
-    check('every Algebra, Geometry, Number System and Modern Maths topic has a curated video card',
-      VIDEO_DATA.areas.filter(area => area.key !== 'Arithmetic').every(area => {
-        const section = lessonSections.find(item => item.dataset.area === area.key);
-        return section && area.topics.every(topic => {
-          const expected = topic.videos || (topic.video ? [topic.video] : []);
-          const links = [...section.querySelectorAll('.qa-video-resource')];
-          return expected.length > 0 && expected.every(video => links.some(link => link.href === new URL(video.url).href));
-        });
-      }));
-    check('topic resources link to YouTube and open safely in a new tab',
-      lessonSections.flatMap(section => [...section.querySelectorAll('.qa-video-resource')])
-        .every(a => a.target === '_blank' && a.rel.includes('noopener') && a.rel.includes('noreferrer')
-          && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(a.href)));
-    check('the rapid-revision resource remains clearly labelled in the Arithmetic QA lesson',
-      arithmeticVideos.some(a => /rapid revision/i.test(a.textContent)));
+    const browser = lessonSections[0];
+    check('QA lessons start with one area picker rather than five simultaneous lesson lists',
+      lessonSections.length === 1 && browser?.dataset.view === 'areas'
+      && browser?.querySelectorAll('.qa-video-area-tile').length === VIDEO_DATA.areas.length,
+      { sections: lessonSections.length, areas: browser?.querySelectorAll('.qa-video-area-tile').length });
+
+    const arithmeticArea = VIDEO_DATA.areas.find(area => area.key === 'Arithmetic');
+    const arithmeticTile = [...browser.querySelectorAll('.qa-video-area-tile')]
+      .find(tile => tile.querySelector('.mx-area-tile-name')?.textContent === arithmeticArea.name);
+    arithmeticTile?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    let arithmeticSection = browser;
+    const overview = [...arithmeticSection.querySelectorAll('.qa-video-resource')];
+    check('choosing Arithmetic opens its overview and topic picker',
+      arithmeticSection.dataset.view === 'topics' && arithmeticSection.dataset.area === 'Arithmetic'
+      && arithmeticSection.querySelectorAll('.qa-video-topic-chips button').length === arithmeticArea.topics.length);
+    check('the six-hour marathon and complete-area revision remain distinct overview options',
+      overview.length === 2
+      && overview[0]?.href === 'https://www.youtube.com/watch?v=2cApHi-CUak'
+      && /Complete-area question marathon/i.test(overview[0].textContent)
+      && /all 8 Arithmetic topics/i.test(overview[0].textContent)
+      && overview[1]?.href === 'https://www.youtube.com/watch?v=sjgsnLSZXLI'
+      && /Complete-area revision lecture/i.test(overview[1].textContent)
+      && /8h 45m/i.test(overview[1].textContent));
+
+    const topicChips = [...arithmeticSection.querySelectorAll('.qa-video-topic-chips button')];
+    topicChips.find(button => /profit|loss/i.test(button.textContent))
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const selectedTopic = arithmeticArea.topics.find(topic => /profit|loss/i.test(topic.name));
+    const selectedVideos = [...arithmeticSection.querySelectorAll('.qa-video-resource')];
+    check('choosing a topic shows only that topic’s curated video cards',
+      arithmeticSection.dataset.view === 'topic' && arithmeticSection.dataset.topic === selectedTopic.key
+      && selectedVideos.length === (selectedTopic.videos || (selectedTopic.video ? [selectedTopic.video] : [])).length
+      && selectedVideos.every(link => (selectedTopic.videos || [selectedTopic.video]).filter(Boolean)
+        .some(video => link.href === new URL(video.url).href)), selectedVideos.map(link => link.href));
+    check('popular full-topic lessons remain curated for mixtures and ratio',
+      VIDEO_DATA.areas.some(area => area.topics.some(topic => (topic.videos || [topic.video]).filter(Boolean)
+        .some(video => video.url === 'https://www.youtube.com/watch?v=888mZGb_gHk')))
+      && VIDEO_DATA.areas.some(area => area.topics.some(topic => (topic.videos || [topic.video]).filter(Boolean)
+        .some(video => video.url === 'https://www.youtube.com/watch?v=PQUEcVAS8yk'))));
+
+    let allTopicLinksValid = true;
+    VIDEO_DATA.areas.forEach(area => area.topics.forEach(topic => {
+      const expected = (topic.videos || (topic.video ? [topic.video] : []));
+      if (!expected.length || expected.some(video => !/^https:\/\/www\.youtube\.com\/watch\?v=/.test(video.url))) allTopicLinksValid = false;
+    }));
+    check('every area and topic retains its curated YouTube video data', allTopicLinksValid);
+    check('rendered overview resources link to YouTube and open safely in a new tab',
+      overview.every(a => a.target === '_blank' && a.rel.includes('noopener') && a.rel.includes('noreferrer')
+        && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(a.href)));
+    arithmeticSection.querySelector('.qa-video-back')
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const percentTopic = arithmeticArea.topics.find(topic => /percent/i.test(topic.name));
+    [...arithmeticSection.querySelectorAll('.qa-video-topic-chips button')]
+      .find(button => /percent/i.test(button.textContent))
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    check('the rapid-revision resource remains clearly labelled in the Percentage topic',
+      [...arithmeticSection.querySelectorAll('.qa-video-resource')]
+        .some(a => /rapid revision/i.test(a.textContent))
+      && (percentTopic.videos || [percentTopic.video]).filter(Boolean).length > 0);
     d.querySelector('.subject-row[data-mode="learn"][data-subject="VARC"]')
       .dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     await sleep(100);

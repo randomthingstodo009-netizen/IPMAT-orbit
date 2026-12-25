@@ -267,8 +267,8 @@
     }).catch(() => { if (shelf.isConnected) status.textContent = 'More lessons are temporarily unavailable. Please try again later.'; });
   }
 
-  // Curated lesson cards live in Learn → QA, separate from the formula key,
-  // Practice shelf and the other subjects. Metadata stays in qa-formulas.js.
+  // Curated lessons use the same area → topic picker as QA Practice, while
+  // keeping their YouTube catalog separate from the formula sheet.
   function addQaVideoLessons(body) {
     const data = window.ORBIT_QA_VIDEO_LESSONS;
     if (!data || !Array.isArray(data.areas)) return;
@@ -296,36 +296,106 @@
       return link;
     }
 
-    data.areas.forEach(area => {
-      if (!area || !Array.isArray(area.topics)) return;
-      const resources = [];
+    function topicVideos(topic) {
+      return topic.videos || (topic.video ? [topic.video] : []);
+    }
+    function goToTop() {
+      const dialog = document.getElementById('content-dialog');
+      if (dialog) dialog.scrollTop = 0;
+    }
+    function backButton(label, action) {
+      const button = element('button', 'qa-video-back', '← ' + label);
+      button.type = 'button';
+      button.addEventListener('click', () => { action(); goToTop(); });
+      return button;
+    }
+    function heading(title, copy) {
+      const node = element('div', 'mx-pc-head qa-video-heading');
+      node.append(element('h3', '', title));
+      if (copy) node.append(element('p', '', copy));
+      return node;
+    }
+
+    const browser = element('section', 'content-list qa-video-lessons');
+    browser.setAttribute('aria-label', 'Browse QA video lessons');
+    body.append(browser);
+
+    function renderAreas() {
+      browser.replaceChildren();
+      browser.dataset.view = 'areas';
+      browser.append(
+        heading('Choose a QA area', 'Pick an area, then select a topic to see its curated video lessons.'),
+        element('p', 'qa-video-lessons-intro', 'Video lessons open on YouTube in a new tab.')
+      );
+      const grid = element('div', 'mx-area-chart qa-video-area-chart');
+      data.areas.forEach(area => {
+        if (!area || !Array.isArray(area.topics)) return;
+        const lessonCount = area.topics.reduce((count, topic) => count + topicVideos(topic).length, 0);
+        const tile = element('button', 'mx-area-tile qa-video-area-tile');
+        tile.type = 'button';
+        tile.append(element('span', 'mx-area-tile-name', area.name));
+        const stats = element('span', 'mx-area-tile-stats');
+        stats.append(
+          element('strong', '', area.topics.length + ' topics'),
+          element('span', '', lessonCount + ' topic lessons')
+        );
+        tile.append(stats, element('span', 'mx-area-tile-go', 'View topics →'));
+        tile.addEventListener('click', () => { renderArea(area); goToTop(); });
+        grid.append(tile);
+      });
+      browser.append(grid);
+    }
+
+    function renderArea(area) {
+      browser.replaceChildren();
+      browser.dataset.view = 'topics';
+      browser.dataset.area = area.key;
+      browser.append(
+        backButton('All QA areas', renderAreas),
+        heading(area.name, area.blurb || 'Choose a topic to open its video lessons.')
+      );
+
+      const fullAreaVideos = [];
       const full = card(area.video, area.videoLabel || (area.key === 'Arithmetic' ? 'Complete-area question marathon' : 'Area lesson series'), 'Curated lessons for ' + area.name);
-      if (full) resources.push(full);
+      if (full) fullAreaVideos.push(full);
       (Array.isArray(area.additionalVideos) ? area.additionalVideos : []).forEach(video => {
         const resource = card(video, video.subject || area.additionalVideoLabel || 'Additional area lesson', 'More lessons for ' + area.name);
-        if (resource) resources.push(resource);
+        if (resource) fullAreaVideos.push(resource);
       });
-      area.topics.forEach(topic => {
-        const videos = topic.videos || (topic.video ? [topic.video] : []);
-        videos.forEach(video => {
-          const resource = card(video, video.subject || topic.name, 'Topic video');
-          if (resource) resources.push(resource);
-        });
-      });
-      if (!resources.length) return;
+      if (fullAreaVideos.length) {
+        browser.append(element('h4', 'qa-video-group-title', 'Area overview'));
+        browser.append(...fullAreaVideos);
+      }
 
-      const section = element('section', 'content-list qa-video-lessons');
-      section.dataset.area = area.key;
-      const titleId = 'qa-video-lessons-title-' + String(area.key).toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      section.setAttribute('aria-labelledby', titleId);
-      section.append(
-        element('h3', '', area.name + ' video lessons'),
-        element('p', 'qa-video-lessons-intro', 'Start with an area overview, then open a topic-specific lesson. Videos open on YouTube in a new tab.')
+      const chips = element('div', 'mx-topic-chips qa-video-topic-chips');
+      chips.setAttribute('role', 'group');
+      chips.setAttribute('aria-label', area.name + ' topics');
+      area.topics.forEach(topic => {
+        const videos = topicVideos(topic);
+        const chip = element('button', 'mx-filter', topic.name);
+        chip.type = 'button';
+        chip.setAttribute('aria-label', topic.name + ': ' + videos.length + (videos.length === 1 ? ' lesson' : ' lessons'));
+        chip.addEventListener('click', () => renderTopic(area, topic));
+        chips.append(chip);
+      });
+      browser.append(heading('Choose a topic', 'Select a topic to show only its lessons.'), chips);
+    }
+
+    function renderTopic(area, topic) {
+      browser.replaceChildren();
+      browser.dataset.view = 'topic';
+      browser.dataset.area = area.key;
+      browser.dataset.topic = topic.key;
+      browser.append(
+        backButton(area.name + ' topics', () => renderArea(area)),
+        heading(topic.name, topic.blurb || 'Curated video lessons for this topic.')
       );
-      section.querySelector('h3').id = titleId;
-      section.append(...resources);
-      body.append(section);
-    });
+      const resources = topicVideos(topic).map(video => card(video, video.subject || topic.name, 'Topic video')).filter(Boolean);
+      if (resources.length) browser.append(...resources);
+      else browser.append(element('p', 'qa-video-lessons-intro', 'No video lessons are available for this topic yet.'));
+    }
+
+    renderAreas();
   }
 
   // Repaint only the exact dashboard we started from, never an active lesson.
