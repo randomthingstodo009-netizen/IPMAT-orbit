@@ -1262,6 +1262,7 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
 .mx-spot-icon { font-size: 1.25rem; margin-bottom: 0.25rem; }
 .mx-spot-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; opacity: 0.85; }
 .mx-spot-val { font-size: 1.15rem; font-weight: 900; margin-top: 0.25rem; }
+.mx-spot-detail { font-size: 0.7rem; line-height: 1.25; font-weight: 700; opacity: 0.8; margin-top: 0.25rem; }
 
 /* Note */
 .mx-an-note-body {
@@ -275809,7 +275810,7 @@ window.initOrbitMocks = function (deps) {
   function computeResult(paper) {
     const pat = patternFor(paper);
     const items = allQuestions(paper);
-    let score = 0, correct = 0, wrong = 0, unattempted = 0, voided = 0;
+    let score = 0, correct = 0, wrong = 0, unattempted = 0, voided = 0, negativeMarks = 0;
     // A void question was dropped by the paper itself, or its recorded key
     // cannot be derived from its stem. It still appears in the paper, because
     // it was asked, but it is scored 0 for everyone and held OUT of the maximum:
@@ -275831,11 +275832,11 @@ window.initOrbitMocks = function (deps) {
       const neg = typedFree ? (pat.negativeSA || 0) : pat.negative;
       if (!answered) { unattempted++; st.unattempted++; }
       else if (ok) { correct++; st.correct++; score += pat.correct; st.score += pat.correct; }
-      else { wrong++; st.wrong++; score -= neg; st.score -= neg; }
+      else { wrong++; st.wrong++; score -= neg; st.score -= neg; negativeMarks += Math.max(0, Number(neg) || 0); }
     });
     const maxScore = sectionStats.reduce((n, s) => n + s.max, 0);
     return {
-      paperId: paper.id, b2Asset: paper._orbitB2Asset || undefined, title: paper.title, score, maxScore, correct, wrong, unattempted, voided,
+      paperId: paper.id, b2Asset: paper._orbitB2Asset || undefined, title: paper.title, score, maxScore, correct, wrong, unattempted, voided, negativeMarks,
       accuracy: correct + wrong ? Math.round(correct / (correct + wrong) * 100) : 0,
       sectionStats, finishedAt: Date.now(), startedAt: session?.startedAt || Date.now(),
       answers: { ...session.answers }, typed: { ...session.typed }, marked: { ...session.marked },
@@ -275843,6 +275844,26 @@ window.initOrbitMocks = function (deps) {
       questionTimingComplete: session.questionTimingComplete === true,
       autoSubmitted: false
     };
+  }
+  function negativeMarksForAttempt(result, paper) {
+    if (Number.isFinite(result.negativeMarks)) return Math.max(0, result.negativeMarks);
+    // Earlier locally saved attempts predate the explicit penalty total. Rebuild
+    // it from their saved responses so review remains accurate after upgrades.
+    const pat = patternFor(paper);
+    return allQuestions(paper).reduce((total, item) => {
+      if (!item.q || item.q.void) return total;
+      const typed = item.q.qtype === 'sa' || item.q.qtype === 'pj';
+      const value = typed ? String(result.typed?.[item.id] ?? '').trim()
+        : result.answers?.[item.id];
+      const answered = typed ? value.length > 0 : value !== undefined && value !== null;
+      if (!answered) return total;
+      const correct = typed ? saMatches(value, item.q.answerText)
+        : mcqAnswerMatches(item.q, value);
+      if (correct) return total;
+      const typedFree = typed && typedIsFree(paper, (paper.sections[item.si] || {}).key);
+      const penalty = typedFree ? (pat.negativeSA || 0) : pat.negative;
+      return total + Math.max(0, Number(penalty) || 0);
+    }, 0);
   }
   function finishPaper(paper, auto, fromSavedSession) {
     if (!session || session.finished) return;
@@ -275892,23 +275913,42 @@ window.initOrbitMocks = function (deps) {
     dialog.classList.remove('exam-mode');
     dialog.classList.add('analysis-mode');
     setHeader((paper.practiceId ? 'PRACTICE / ANALYSIS' : 'MOCK / ANALYSIS'), paper.title, paper.practiceId
-      ? 'Same analysis as a mock: rank, section-wise split, and question-by-question review.'
+      ? 'Score, accuracy, section-wise performance, and question-by-question review.'
       : 'Performance breakdown, mock spotlights, and question-by-question review.');
     body.replaceChildren();
 
-    const pat = patternFor(paper);
     const now = new Date();
     const dateStr = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
 
-    // Compute realistic mock ranks and spotlight metrics
-    const maxScore = result.maxScore || 360;
-    const scoreFrac = Math.max(0, result.score) / maxScore;
-    const atsRank = Math.max(1, Math.min(438, Math.round(438 * (1 - scoreFrac * 0.82))));
-    const negMarks = Math.round(result.wrong * (pat.negative || 1));
-    const potentialScore = result.score + negMarks;
-    const rankBoost = Math.max(3, Math.round(result.wrong * 2.2));
-    const potentialRank = Math.max(1, atsRank - rankBoost);
+    // Every analysis figure below comes from this submitted attempt. Do not
+    // synthesize a cohort rank: there is no verified, comparable peer-score
+    // population to calculate one from.
+    const maxScore = Number.isFinite(Number(result.maxScore)) ? Number(result.maxScore) : 0;
+    const attempted = result.correct + result.wrong;
+    const scoredQuestionCount = attempted + result.unattempted;
+    const accuracy = attempted ? Math.round(result.correct / attempted * 100) : 0;
+    const attemptRate = scoredQuestionCount ? Math.round(attempted / scoredQuestionCount * 100) : 0;
+    const negativeMarks = negativeMarksForAttempt(result, paper);
+    const potentialScore = result.score + negativeMarks;
+    const timedItems = allQuestions(paper)
+      .map(item => ({ ...item, ms: Number(result.questionTimeMs?.[item.id]) || 0 }))
+      .filter(item => item.ms > 0)
+      .sort((a, b) => b.ms - a.ms);
+    const hotspot = timedItems[0] || null;
+    const hotspotLabel = !result.questionTimingComplete ? 'Not recorded'
+      : hotspot ? `${paper.sections[hotspot.si]?.short || paper.sections[hotspot.si]?.label || 'Section'} Q${hotspot.qi + 1}`
+        : 'No question time recorded';
+    const hotspotTime = result.questionTimingComplete && hotspot
+      ? questionTimeText(hotspot.ms) : 'Not recorded';
+    const sectionAccuracies = result.sectionStats.map(section => ({
+      ...section,
+      accuracy: section.correct + section.wrong
+        ? Math.round(section.correct / (section.correct + section.wrong) * 100) : null
+    }));
+    const bestSection = sectionAccuracies
+      .filter(section => section.accuracy !== null)
+      .sort((a, b) => b.accuracy - a.accuracy || b.correct - a.correct)[0] || null;
 
     // Analysis Header Bar
     const headerCard = h('div', 'mx-an-header');
@@ -275945,11 +275985,12 @@ window.initOrbitMocks = function (deps) {
     perfCard.append(h('h3', 'mx-an-card-title', 'Your Performance'));
     const perfRow = h('div', 'mx-an-perf-row');
     const r1 = h('div', 'mx-an-stat-box');
-    r1.innerHTML = `<span class="mx-an-stat-icon">🎖️</span> <span class="mx-an-stat-label">ATS Rank</span> <strong class="mx-an-stat-val">${atsRank} <small>/ 438</small></strong>`;
+    r1.innerHTML = `<span class="mx-an-stat-icon">🎯</span> <span class="mx-an-stat-label">Accuracy</span> <strong class="mx-an-stat-val">${accuracy}<small>%</small></strong>`;
     const r2 = h('div', 'mx-an-stat-box');
     r2.innerHTML = `<span class="mx-an-stat-icon">📊</span> <span class="mx-an-stat-label">Score</span> <strong class="mx-an-stat-val">${fmtScore(result.score)} <small>/ ${fmtScore(maxScore)}</small></strong>`;
     perfRow.append(r1, r2);
     perfCard.append(perfRow);
+    perfCard.append(h('p', 'mx-an-time-note', 'A rank needs verified peer scores for this paper; no live comparison cohort is available.'));
     topGrid.append(perfCard);
 
     // Card 2: Mock Spotlight
@@ -275957,11 +275998,11 @@ window.initOrbitMocks = function (deps) {
     spotCard.append(h('h3', 'mx-an-card-title', 'Mock Spotlight'));
     const spotRow = h('div', 'mx-an-spot-row');
     const sp1 = h('div', 'mx-an-spot-box pink');
-    sp1.innerHTML = `<span class="mx-spot-icon">⏱️</span><span class="mx-spot-label">Question Trap</span><strong class="mx-spot-val">4m 12s</strong>`;
+    sp1.innerHTML = `<span class="mx-spot-icon">⏱️</span><span class="mx-spot-label">Time Hotspot</span><strong class="mx-spot-val">${hotspotTime}</strong><small class="mx-spot-detail">${hotspotLabel}</small>`;
     const sp2 = h('div', 'mx-an-spot-box yellow');
-    sp2.innerHTML = `<span class="mx-spot-icon">📂</span><span class="mx-spot-label">Question Picking</span><strong class="mx-spot-val">${Math.min(16, Math.max(4, Math.round(result.correct * 0.45 + 5)))} out of 16</strong>`;
+    sp2.innerHTML = `<span class="mx-spot-icon">📂</span><span class="mx-spot-label">Questions Attempted</span><strong class="mx-spot-val">${attempted} of ${scoredQuestionCount}</strong>`;
     const sp3 = h('div', 'mx-an-spot-box green');
-    sp3.innerHTML = `<span class="mx-spot-icon">⛔</span><span class="mx-spot-label">Negative Marks</span><strong class="mx-spot-val">−${negMarks} Marks</strong>`;
+    sp3.innerHTML = `<span class="mx-spot-icon">⛔</span><span class="mx-spot-label">Negative Marks</span><strong class="mx-spot-val">−${fmtScore(negativeMarks)} Marks</strong>`;
     spotRow.append(sp1, sp2, sp3);
     spotCard.append(spotRow);
     topGrid.append(spotCard);
@@ -275970,7 +276011,9 @@ window.initOrbitMocks = function (deps) {
     const noteCard = h('div', 'mx-an-card');
     noteCard.append(h('h3', 'mx-an-card-title', 'Note'));
     const noteBody = h('div', 'mx-an-note-body');
-    noteBody.innerHTML = `<p class="mx-an-note-text">Your score could have been <strong>${fmtScore(potentialScore)}</strong> without negative marks, making your rank <strong>${potentialRank}</strong> <span class="mx-rank-boost">+${rankBoost} ranks</span></p>`;
+    noteBody.innerHTML = negativeMarks > 0
+      ? `<p class="mx-an-note-text">Negative marking deducted <strong>${fmtScore(negativeMarks)} marks</strong>. Without those deductions, your score would be <strong>${fmtScore(potentialScore)} / ${fmtScore(maxScore)}</strong>.</p>`
+      : '<p class="mx-an-note-text">No marks were deducted for incorrect answers on this attempt.</p>';
     noteCard.append(noteBody);
     topGrid.append(noteCard);
 
@@ -275987,9 +276030,10 @@ window.initOrbitMocks = function (deps) {
       const secBox = h('div', 'mx-an-sec-item');
       secBox.append(h('span', 'mx-an-sec-tag', s.short || s.label));
       const boxRow = h('div', 'mx-an-sec-row');
-      const secScoreFrac = s.max ? (Math.max(0, s.score) / s.max) : 0;
-      const secRank = Math.max(1, Math.min(400, Math.round(350 * (1 - secScoreFrac * 0.85))));
-      boxRow.innerHTML = `<div class="mx-an-mini-stat"><small>Rank</small><strong>${secRank}</strong></div> <div class="mx-an-mini-stat"><small>Score</small><strong>${fmtScore(s.score)} / ${fmtScore(s.max)}</strong></div>`;
+      const sectionAttempted = s.correct + s.wrong;
+      const sectionAvailable = s.correct + s.wrong + s.unattempted;
+      const sectionAccuracy = sectionAttempted ? Math.round(s.correct / sectionAttempted * 100) : 0;
+      boxRow.innerHTML = `<div class="mx-an-mini-stat"><small>Accuracy</small><strong>${sectionAccuracy}%</strong></div> <div class="mx-an-mini-stat"><small>Attempted</small><strong>${sectionAttempted} / ${sectionAvailable}</strong></div> <div class="mx-an-mini-stat"><small>Score</small><strong>${fmtScore(s.score)} / ${fmtScore(s.max)}</strong></div>`;
       secBox.append(boxRow);
       secList.append(secBox);
     });
@@ -276004,7 +276048,7 @@ window.initOrbitMocks = function (deps) {
       const gRow = h('div', 'mx-an-graph-row');
       gRow.append(h('span', 'mx-an-graph-lbl', s.short || s.label));
       const track = h('div', 'mx-an-graph-track');
-      const tot = s.count || 1;
+      const tot = s.correct + s.wrong + s.unattempted || 1;
       const cW = (s.correct / tot) * 100;
       const wW = (s.wrong / tot) * 100;
       const uW = (s.unattempted / tot) * 100;
@@ -276013,7 +276057,7 @@ window.initOrbitMocks = function (deps) {
       graphWrap.append(gRow);
     });
     const axis = h('div', 'mx-an-axis');
-    axis.innerHTML = `<span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>45</span>`;
+    axis.innerHTML = `<span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>`;
     graphWrap.append(axis);
     graphCard.append(graphWrap);
     bottomGrid.append(graphCard);
@@ -276021,11 +276065,14 @@ window.initOrbitMocks = function (deps) {
     // Right Column: Green Flags + Performance Table
     const rightCol = h('div', 'mx-an-card');
     const gfBox = h('div', 'mx-an-green-flags');
-    gfBox.innerHTML = `<h4>💡 Green Flags for Mock Spotlight</h4>
+    gfBox.innerHTML = `<h4>💡 Attempt Insights</h4>
     <ul>
-      <li><strong>Question Trap:</strong> &lt; 3m is spent on all QA questions</li>
-      <li><strong>Question Picking:</strong> &gt; 70% of easy QA questions solved</li>
-      <li><strong>Negative Marking:</strong> lose &lt; 10 marks overall</li>
+      <li><strong>Best section accuracy:</strong> ${bestSection
+        ? `${bestSection.short || bestSection.label} · ${bestSection.accuracy}% (${bestSection.correct}/${bestSection.correct + bestSection.wrong} attempted)`
+        : 'No questions answered'}</li>
+      <li><strong>Attempt rate:</strong> ${attempted}/${scoredQuestionCount} scored questions (${attemptRate}%)</li>
+      <li><strong>Time hotspot:</strong> ${result.questionTimingComplete
+        ? `${hotspotLabel} · ${hotspotTime}` : 'Not recorded for this attempt'}</li>
     </ul>`;
     rightCol.append(gfBox);
 

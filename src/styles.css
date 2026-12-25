@@ -1238,6 +1238,7 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
 .mx-spot-icon { font-size: 1.25rem; margin-bottom: 0.25rem; }
 .mx-spot-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; opacity: 0.85; }
 .mx-spot-val { font-size: 1.15rem; font-weight: 900; margin-top: 0.25rem; }
+.mx-spot-detail { font-size: 0.7rem; line-height: 1.25; font-weight: 700; opacity: 0.8; margin-top: 0.25rem; }
 
 /* Note */
 .mx-an-note-body {

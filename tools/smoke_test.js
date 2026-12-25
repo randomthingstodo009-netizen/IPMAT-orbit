@@ -1179,13 +1179,14 @@ const overlayButton = (re) => {
   const pat = data.patterns[paper.patternKey];
   let expected = 0;
   let expectedCorrect = 0;
+  let expectedPenalty = 0;
   for (const s of paper.sections) {
     for (const id of s.questionIds) {
       const q = data.bank[id];
       if (q.qtype === 'mcq') {
         if (attempt.answers[id] === undefined) continue;
         if (attempt.answers[id] === q.answer) { expected += pat.correct; expectedCorrect++; }
-        else expected -= pat.negative;
+        else { expected -= pat.negative; expectedPenalty += pat.negative; }
       } else {
         // The no-penalty exemption belongs to a QUANT short-answer section,
         // which is the one whose declared qtype is 'sa'. A typed para jumble
@@ -1195,7 +1196,11 @@ const overlayButton = (re) => {
         const typed = String(attempt.typed[id] === undefined ? '' : attempt.typed[id]).trim();
         if (!typed) continue;
         if (typed === String(q.answerText).trim()) { expected += pat.correct; expectedCorrect++; }
-        else expected -= (typedFree ? (pat.negativeSA || 0) : pat.negative);
+        else {
+          const penalty = typedFree ? (pat.negativeSA || 0) : pat.negative;
+          expected -= penalty;
+          expectedPenalty += penalty;
+        }
       }
     }
   }
@@ -1205,6 +1210,31 @@ const overlayButton = (re) => {
   check('correct count matches', attempt && attempt.correct === expectedCorrect,
     `ui ${attempt && attempt.correct} vs expected ${expectedCorrect}`);
   check('max score is 90 x 4', attempt && attempt.maxScore === 360, String(attempt && attempt.maxScore));
+  check('saved negative-mark total matches the marking scheme', attempt && attempt.negativeMarks === expectedPenalty,
+    `stored ${attempt && attempt.negativeMarks}; expected ${expectedPenalty}`);
+  const analysisText = text(body());
+  const attemptedCount = attempt.correct + attempt.wrong;
+  const availableCount = attemptedCount + attempt.unattempted;
+  const expectedAccuracy = attemptedCount ? Math.round(attempt.correct / attemptedCount * 100) : 0;
+  check('analysis accuracy and question-picking counts come from this attempt',
+    analysisText.includes(`${expectedAccuracy}%`) && analysisText.includes('Questions Attempted') &&
+      analysisText.includes(`${attemptedCount} of ${availableCount}`),
+    `accuracy ${expectedAccuracy}%; attempted ${attemptedCount}/${availableCount}`);
+  check('analysis does not invent an ATS rank or fixed cohort size',
+    !/ATS Rank|\/ 438|potentialRank|ranks/i.test(analysisText), analysisText.slice(0, 180));
+  const timedRows = paper.sections.flatMap(section => section.questionIds.map((id, qi) => ({
+    id, qi, label: section.short || section.label, ms: Number(attempt.questionTimeMs?.[id]) || 0
+  }))).filter(row => row.ms > 0).sort((a, b) => b.ms - a.ms);
+  const hottest = timedRows[0];
+  check('time hotspot is derived from recorded question timing',
+    analysisText.includes('Time Hotspot') &&
+      (hottest ? analysisText.includes(`${hottest.label} Q${hottest.qi + 1}`) : analysisText.includes('Not recorded')),
+    hottest ? `${hottest.label} Q${hottest.qi + 1} · ${hottest.ms}ms` : 'no question timing captured');
+  check('negative-mark insight uses the actual penalty total',
+    analysisText.includes('Negative Marks') && (expectedPenalty
+      ? analysisText.includes(`${expectedPenalty} Marks`) && analysisText.includes(String(attempt.score + expectedPenalty))
+      : analysisText.includes('No marks were deducted')),
+    `penalty ${expectedPenalty}; score ${attempt.score}`);
 
   // ---- review ---------------------------------------------------------- //
   const reviewBtn = buttonByText(body(), /Review|Solutions|Answer key/);
