@@ -280,7 +280,7 @@
     section.setAttribute('aria-labelledby', 'qa-video-lessons-title');
     section.append(
       element('h3', '', 'Arithmetic video lessons'),
-      element('p', 'qa-video-lessons-intro', 'Start with the full-area class, or open a video for a specific Arithmetic topic. Videos open on YouTube in a new tab.')
+      element('p', 'qa-video-lessons-intro', 'Choose a complete-area lecture or question marathon first, then browse full-topic and rapid-revision resources by chapter. Videos open on YouTube in a new tab.')
     );
     section.querySelector('h3').id = 'qa-video-lessons-title';
 
@@ -307,8 +307,12 @@
       return link;
     }
 
-    const full = card(area.video, 'Full Arithmetic option', 'Full-area marathon · exhaustive topic coverage not verified');
+    const full = card(area.video, 'Complete-area question marathon', 'All-topic Arithmetic question practice');
     if (full) section.append(full);
+    (Array.isArray(area.additionalVideos) ? area.additionalVideos : []).forEach(video => {
+      const resource = card(video, 'Complete-area revision lecture', 'Full-area Arithmetic revision');
+      if (resource) section.append(resource);
+    });
     area.topics.forEach(topic => {
       const videos = topic.videos || (topic.video ? [topic.video] : []);
       videos.forEach(video => {

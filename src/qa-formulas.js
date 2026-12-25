@@ -32,11 +32,21 @@ window.ORBIT_QA_FORMULAS = {
       name: 'Arithmetic',
       blurb: 'Percentages, profit, interest, motion and mixtures — the area that carries the most marks and rewards speed.',
       video: {
-        title: 'Arithmetic — Quantitative Ability | IPMAT 2025 Marathon Class',
-        channel: 'SuperGrads by Toprankers',
-        instructor: 'Tapesh Sir',
-        url: 'https://www.youtube.com/watch?v=HGW1--3ddqg'
+        title: 'CAT 2026 Arithmetic Marathon: 50+ Must-Solve Questions',
+        channel: 'iQuanta',
+        instructor: 'Nikhil Goyal',
+        note: 'Complete-area question marathon · 6h · all 8 Arithmetic topics · 67.6k views / 803 likes',
+        url: 'https://www.youtube.com/watch?v=2cApHi-CUak'
       },
+      additionalVideos: [
+        {
+          title: 'Arithmetic One Shot | Complete Revision for CAT 2026',
+          channel: 'Arun Sharma',
+          instructor: 'Arun Sharma Sir',
+          note: 'Complete-area revision lecture · 8h 45m · chapter timestamps · 30.4k views / 368 likes',
+          url: 'https://www.youtube.com/watch?v=sjgsnLSZXLI'
+        }
+      ],
       topics: [
         {
           key: 'Percentages',
@@ -45,7 +55,7 @@ window.ORBIT_QA_FORMULAS = {
           video: {
             title: "IPMAT 2024 Rapid Revision | Quantitative Ability #1 | Percentage",
             channel: 'SuperGrads by Toprankers',
-            note: "Rapid revision · 1h 36m",
+            note: "Rapid revision · 1h 36m · 11.1k views / 392 likes",
             url: "https://www.youtube.com/watch?v=a1rX9tLREPA"
           },
           formulas: [
@@ -84,10 +94,10 @@ window.ORBIT_QA_FORMULAS = {
           name: 'Profit & Loss',
           blurb: 'Cost price, marked price, discount, and the dishonest-dealer variants that IPMAT likes.',
           video: {
-            title: "Arithmetic for CAT and IPMAT | Profit and Loss Concepts | Lecture 2",
-            channel: "Unacademy CAT · Nitesh Keswani",
-            note: "Concepts + practice · part of the Arithmetic revision series",
-            url: "https://www.youtube.com/watch?v=Iin-uGCdQtg"
+            title: "Profit Loss - Part 1 | Arithmetic | Quantitative Ability | CAT",
+            channel: "Unacademy CAT · Ronak Shah",
+            note: "Full-topic concepts + practice · 1h 05m · 72.9k views / 1.9k likes",
+            url: "https://www.youtube.com/watch?v=6tEuI2apKn8"
           },
           formulas: [
             { f: 'Profit = SP − CP;  Profit% = (Profit/CP) × 100', w: 'Profit per cent is always on cost price unless the question says "on selling price".', ex: 'CP 400, SP 500 ⇒ profit 100, profit% = 25%' },
@@ -121,7 +131,7 @@ window.ORBIT_QA_FORMULAS = {
           video: {
             title: "Simple Interest & Compound Interest for IPMAT, JIPMAT & CUET | From Basics to Advanced",
             channel: "Learn4Exam",
-            note: "Full-length topic class",
+            note: "Full-topic class · 1h 34m · 2.0k views / 54 likes",
             url: "https://www.youtube.com/watch?v=SDQDwDu2UE4"
           },
           formulas: [
@@ -155,7 +165,7 @@ window.ORBIT_QA_FORMULAS = {
           video: {
             title: "Time Speed Distance Class 1 for IPMAT, JIPMAT & CUET | From Basics to Advanced",
             channel: "Learn4Exam",
-            note: 'Class 1 · concepts + PYQs; 1h 26m',
+            note: 'Full-topic class · concepts + PYQs · 1h 26m · 1.0k views / 19 likes',
             url: "https://www.youtube.com/watch?v=KV6BKf3gkKQ"
           },
           formulas: [
@@ -194,7 +204,7 @@ window.ORBIT_QA_FORMULAS = {
           video: {
             title: "Time and Work in One Shot | IPMAT + JIPMAT 2026 Quants",
             channel: "IPMAT Wallah by Physics Wallah",
-            note: "Basics to advanced · concepts + PYQs",
+            note: "IPMAT one-shot · basics to advanced + PYQs · 1h 26m · 12.7k views / 235 likes",
             url: "https://www.youtube.com/watch?v=z_A_yp1NKzo"
           },
           formulas: [
@@ -236,14 +246,14 @@ window.ORBIT_QA_FORMULAS = {
               title: 'Averages for IPMAT, JIPMAT & CUET | From Basics to Advanced',
               channel: 'Learn4Exam',
               subject: 'Averages',
-              note: 'Complete concept + shortcuts + questions',
+              note: 'Complete topic class · concepts + questions · 1h 33m · 1.2k views / 33 likes',
               url: 'https://www.youtube.com/watch?v=wsCd6gTI8g8'
             },
             {
               title: '5 Varieties of Mixture Problems | 10 Important Questions | CAT & IPMAT',
               channel: 'Unacademy CAT · Ronak Shah',
               subject: 'Mixtures & Alligation',
-              note: 'Concept patterns + worked questions',
+              note: '5 core problem types + 10 questions · 34m · 96.0k views / 2.1k likes',
               url: 'https://www.youtube.com/watch?v=888mZGb_gHk'
             }
           ],
@@ -278,10 +288,11 @@ window.ORBIT_QA_FORMULAS = {
           name: 'Ratio, Proportion & Partnership',
           blurb: 'Ratios, proportions, variation, ages and the capital × time rule for partnerships.',
           video: {
-            title: "Ratio, Proportion, Partnership and Variation Questions | IPMAT 2024",
-            channel: "Myprepway · Bhavya Taneja (IIM Rohtak)",
-            note: "Short topic overview + PYQ example; not a full theory class",
-            url: "https://www.youtube.com/watch?v=grPEfcyqr2I"
+            title: "Complete Ratio, Proportion & Variation in One Shot | CAT 2026 Quant Marathon",
+            channel: "Unacademy CAT · Ravi Sir",
+            subject: "Ratio & Proportion",
+            note: "Ratio, proportion & variation one-shot · partnership not specifically covered · 3h 32m · 26.0k views / 490 likes",
+            url: "https://www.youtube.com/watch?v=PQUEcVAS8yk"
           },
           formulas: [
             { f: 'a : b = a/b;  duplicate ratio a² : b²;  sub-duplicate √a : √b;  sub-triplicate a^(1/3) : b^(1/3)', w: 'The named ratio operations, which appear as a one-mark definition question.', ex: 'Duplicate of 2:3 is 4:9' },

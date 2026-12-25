@@ -241,10 +241,10 @@ async function run() {
     check('all areas returns to the picker', d.querySelectorAll('.fx-area-tile').length === 5);
     [...d.querySelectorAll('.fx-area-tile')].find(c => /Arithmetic/.test(c.textContent)).click();
     const arithmeticVideo = d.querySelector('.fx-video-resource');
-    check('Arithmetic area offers the single curated IPMAT video resource',
-      arithmeticVideo?.href === 'https://www.youtube.com/watch?v=HGW1--3ddqg'
+    check('Arithmetic area offers the curated complete-area marathon',
+      arithmeticVideo?.href === 'https://www.youtube.com/watch?v=2cApHi-CUak'
       && arithmeticVideo.target === '_blank'
-      && /topic coverage not verified as exhaustive/i.test(arithmeticVideo.textContent));
+      && /all 8 Arithmetic topics/i.test(arithmeticVideo.textContent));
     const otherArea = SHEET.areas.find(a => a.key === 'Geometry');
     w.ORBIT_FORMULAS.open({ area: otherArea.key });
     check('other QA areas do not inherit the Arithmetic video resource', !d.querySelector('.fx-video-resource'));
@@ -472,10 +472,19 @@ async function run() {
     qaLessonsButton.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     await sleep(180);
     const lessonVideos = [...d.querySelectorAll('#content-dialog-body .qa-video-resource')];
-    check('QA lessons display the full Arithmetic option and every topic-specific video', lessonVideos.length === 9, lessonVideos.length);
-    check('the full-area marathon appears first with its coverage caveat',
-      lessonVideos[0]?.href === 'https://www.youtube.com/watch?v=HGW1--3ddqg'
-      && /exhaustive topic coverage not verified/i.test(lessonVideos[0].textContent));
+    check('QA lessons display two complete-area options and all topic-specific videos', lessonVideos.length === 10, lessonVideos.length);
+    check('the six-hour full-area question marathon appears first and lists all eight topics',
+      lessonVideos[0]?.href === 'https://www.youtube.com/watch?v=2cApHi-CUak'
+      && /Complete-area question marathon/i.test(lessonVideos[0].textContent)
+      && /all 8 Arithmetic topics/i.test(lessonVideos[0].textContent));
+    check('the complete-area revision lecture is listed separately from topic videos',
+      lessonVideos[1]?.href === 'https://www.youtube.com/watch?v=sjgsnLSZXLI'
+      && /Complete-area revision lecture/i.test(lessonVideos[1].textContent)
+      && /8h 45m/i.test(lessonVideos[1].textContent));
+    check('popular full-topic lessons are curated for P&L, mixtures and ratio',
+      lessonVideos.some(a => a.href === 'https://www.youtube.com/watch?v=6tEuI2apKn8')
+      && lessonVideos.some(a => a.href === 'https://www.youtube.com/watch?v=888mZGb_gHk')
+      && lessonVideos.some(a => a.href === 'https://www.youtube.com/watch?v=PQUEcVAS8yk'));
     check('Arithmetic lesson links open safely on YouTube in a new tab',
       lessonVideos.every(a => a.target === '_blank' && a.rel.includes('noopener') && a.rel.includes('noreferrer')
         && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(a.href)));
