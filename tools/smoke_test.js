@@ -174,10 +174,11 @@ const overlayButton = (re) => {
   await wait(40);
   const formulaDialog = document.querySelector('#formula-dialog');
   const renderedFormulaRows = formulaDialog?.querySelectorAll('.fx-formula').length || 0;
-  check('formula topic shows every entry, including each interactive tutor control',
-    !!formulaDialog?.open && renderedFormulaRows === percentageFormulas.length &&
-      formulaDialog.querySelectorAll('.fx-formula-ask').length === percentageFormulas.length,
-    `${renderedFormulaRows}/${percentageFormulas.length} formulas`);
+  check('formula topic shows one entry at a time with tabs for the full topic',
+    !!formulaDialog?.open && renderedFormulaRows === 1 &&
+      formulaDialog.querySelectorAll('.fx-formula-tab').length === percentageFormulas.length &&
+      formulaDialog.querySelectorAll('.fx-formula-ask').length === 1,
+    `${renderedFormulaRows} active formula / ${formulaDialog?.querySelectorAll('.fx-formula-tab').length} tabs`);
   const formulaScaleUp = formulaDialog?.querySelector('#formula-text-larger');
   click(formulaScaleUp);
   check('formula reading-size control increases and reports its saved scale',

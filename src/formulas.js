@@ -37,7 +37,7 @@
   // Where the key currently is. `area` and `topic` are keys from DATA; null
   // means "the picker". Kept in memory because it drives rendering, and mirrored
   // into the URL hash so a specific topic is a linkable place.
-  const state = { area: null, topic: null, query: '', host: null };
+  const state = { area: null, topic: null, formulaIndex: 0, query: '', host: null };
 
   function auth() { return root.ORBIT_AUTH || null; }
   function signedIn() {
@@ -154,7 +154,11 @@
      time. Best-effort: a browser with storage blocked simply starts at the top
      of the sheet, which is a fine default. */
   function remember() {
-    try { root.localStorage.setItem(LAST_KEY, JSON.stringify({ area: state.area, topic: state.topic })); } catch { /* ignore */ }
+    try {
+      root.localStorage.setItem(LAST_KEY, JSON.stringify({
+        area: state.area, topic: state.topic, formulaIndex: state.formulaIndex
+      }));
+    } catch { /* ignore */ }
   }
   function recall() {
     try {
@@ -162,25 +166,36 @@
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       const area = areaOf(parsed.area);
-      return area ? { area: area.key, topic: topicOf(area, parsed.topic) ? parsed.topic : null } : null;
+      const topic = area && topicOf(area, parsed.topic);
+      const savedIndex = Number.isInteger(parsed.formulaIndex) ? parsed.formulaIndex : 0;
+      return area ? {
+        area: area.key,
+        topic: topic ? topic.key : null,
+        formulaIndex: topic ? Math.max(0, Math.min(topic.formulas.length - 1, savedIndex)) : 0
+      } : null;
     } catch { return null; }
   }
 
   function setHash() {
     if (!root.history || !root.history.replaceState) return;
     const hash = state.area
-      ? '#formulas/' + encodeURIComponent(state.area) + (state.topic ? '/' + encodeURIComponent(state.topic) : '')
+      ? '#formulas/' + encodeURIComponent(state.area)
+        + (state.topic ? '/' + encodeURIComponent(state.topic) : '')
+        + (state.topic && state.formulaIndex > 0 ? '/' + (state.formulaIndex + 1) : '')
       : '#formulas';
     try { root.history.replaceState(null, '', hash); } catch { /* file:// or blocked */ }
   }
   function fromHash() {
-    const m = /#formulas(?:\/([^/]+))?(?:\/([^/]+))?/.exec(root.location.hash || '');
+    const m = /#formulas(?:\/([^/]+))?(?:\/([^/]+))?(?:\/(\d+))?/.exec(root.location.hash || '');
     if (!m) return false;
     const area = areaOf(decodeURIComponent(m[1] || ''));
-    if (!area) { state.area = null; state.topic = null; return true; }
+    if (!area) { state.area = null; state.topic = null; state.formulaIndex = 0; return true; }
     const topic = topicOf(area, decodeURIComponent(m[2] || ''));
     state.area = area.key;
     state.topic = topic ? topic.key : null;
+    const requestedIndex = Math.max(0, Number(m[3] || 1) - 1);
+    state.formulaIndex = topic
+      ? Math.min(topic.formulas.length - 1, requestedIndex) : 0;
     return true;
   }
 
@@ -231,7 +246,9 @@
       const resume = el('button', 'fx-resume', 'Continue: ' + lastArea.name + ' / ' + lastTopic.name + ' →');
       resume.type = 'button';
       resume.addEventListener('click', () => {
-        state.area = lastArea.key; state.topic = lastTopic.key; render(); scrollTop();
+        state.area = lastArea.key; state.topic = lastTopic.key;
+        state.formulaIndex = last.formulaIndex || 0;
+        render(); scrollTop();
       });
       box.append(resume);
     }
@@ -245,7 +262,7 @@
       card.append(el('strong', 'fx-tile-count', area.topics.length + ' topics'));
       card.append(el('span', 'fx-tile-meta', count + ' formulas'));
       card.append(el('span', 'fx-tile-go', 'View topics →'));
-      card.addEventListener('click', () => { state.area = area.key; state.topic = null; render(); scrollTop(); });
+      card.addEventListener('click', () => { state.area = area.key; state.topic = null; state.formulaIndex = 0; render(); scrollTop(); });
       grid.append(card);
     });
     box.append(grid);
@@ -263,7 +280,7 @@
       card.append(el('span', 'fx-tile-name', topic.name));
       card.append(el('span', 'fx-tile-meta', topic.formulas.length + ' formulas'));
       card.append(el('span', 'fx-tile-go', 'View formulas →'));
-      card.addEventListener('click', () => { state.topic = topic.key; render(); scrollTop(); });
+      card.addEventListener('click', () => { state.topic = topic.key; state.formulaIndex = 0; render(); scrollTop(); });
       grid.append(card);
     });
     box.append(grid);
@@ -420,14 +437,85 @@
     });
     card.append(practise);
 
-    const list = el('ol', 'fx-formulas');
-    topic.formulas.forEach((f, i) => list.append(formulaRow(f, i, area.key, topic.key)));
-    card.append(list);
+    const formulaCount = topic.formulas.length;
+    const activeIndex = Math.max(0, Math.min(formulaCount - 1, Number(state.formulaIndex) || 0));
+    state.formulaIndex = activeIndex;
+
+    const progress = el('div', 'fx-formula-progress');
+    progress.append(el('strong', '', `Formula ${activeIndex + 1} of ${formulaCount}`));
+    const meter = el('progress', 'fx-formula-meter');
+    meter.max = formulaCount;
+    meter.value = activeIndex + 1;
+    meter.setAttribute('aria-label', `Formula ${activeIndex + 1} of ${formulaCount}`);
+    progress.append(meter);
+    card.append(progress);
+
+    const tabs = el('div', 'fx-formula-tabs');
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', topic.name + ' formulas');
+    const tabId = index => `fx-formula-tab-${area.key.replace(/[^a-zA-Z0-9]+/g, '-')}-${index + 1}`;
+    const selectFormula = (index, focusTab) => {
+      if (index < 0 || index >= formulaCount || index === state.formulaIndex) return;
+      state.formulaIndex = index;
+      render();
+      if (focusTab) {
+        const activeTab = $('#' + tabId(index));
+        if (activeTab) {
+          activeTab.focus({ preventScroll: true });
+          if (activeTab.scrollIntoView) activeTab.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      }
+    };
+    topic.formulas.forEach((formula, index) => {
+      const tab = el('button', 'fx-formula-tab', String(index + 1));
+      tab.type = 'button';
+      tab.id = tabId(index);
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-selected', String(index === activeIndex));
+      tab.setAttribute('aria-controls', 'fx-active-formula');
+      tab.setAttribute('aria-label', `Formula ${index + 1}`);
+      tab.setAttribute('title', formula.f);
+      tab.tabIndex = index === activeIndex ? 0 : -1;
+      tab.addEventListener('click', () => selectFormula(index, true));
+      tabs.append(tab);
+    });
+    tabs.addEventListener('keydown', event => {
+      let target = null;
+      if (event.key === 'ArrowRight') target = Math.min(formulaCount - 1, state.formulaIndex + 1);
+      else if (event.key === 'ArrowLeft') target = Math.max(0, state.formulaIndex - 1);
+      else if (event.key === 'Home') target = 0;
+      else if (event.key === 'End') target = formulaCount - 1;
+      if (target === null) return;
+      event.preventDefault();
+      selectFormula(target, true);
+    });
+    card.append(tabs);
+
+    const panel = el('div', 'fx-formula-panel');
+    panel.id = 'fx-active-formula';
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tabId(activeIndex));
+    const activeList = el('ol', 'fx-formulas');
+    activeList.append(formulaRow(topic.formulas[activeIndex], activeIndex, area.key, topic.key));
+    panel.append(activeList);
+    card.append(panel);
+
+    const pager = el('div', 'fx-formula-pager');
+    const previous = el('button', 'fx-formula-page-btn', '← Previous');
+    previous.type = 'button';
+    previous.disabled = activeIndex === 0;
+    previous.addEventListener('click', () => selectFormula(activeIndex - 1, true));
+    const nextFormula = el('button', 'fx-formula-page-btn fx-formula-page-next', 'Next formula →');
+    nextFormula.type = 'button';
+    nextFormula.disabled = activeIndex === formulaCount - 1;
+    nextFormula.addEventListener('click', () => selectFormula(activeIndex + 1, true));
+    pager.append(previous, nextFormula);
+    card.append(pager);
 
     if (opts && opts.compact) {
       const up = el('button', 'fx-backtop', 'Back to all ' + area.name + ' topics');
       up.type = 'button';
-      up.addEventListener('click', () => { state.topic = null; render(); });
+      up.addEventListener('click', () => { state.topic = null; state.formulaIndex = 0; render(); });
       card.append(up);
     }
 
@@ -451,61 +539,49 @@
 
   /* ---------------------------------------------------------------- search
      A revision sheet is also an index: "alligation", "Heron", "derangement" —
-     a student half-remembers a name and wants the line. Searching filters across
-     every topic at once and says which topic each hit came from. */
-  function haystack(topic) {
-    return (topic.name + ' ' + (topic.blurb || '') + ' '
-      + topic.formulas.map(f => [f.f, f.w, f.ex].join(' ')).join(' ')).toLowerCase();
-  }
-  function matches(topic, q) {
-    return haystack(topic).indexOf(q) !== -1;
-  }
-
+     a student half-remembers a formula and wants its one-at-a-time study view.
+     Search results are jump links, not another long list of formula cards. */
   function renderSearchResults(box) {
     const q = state.query.trim().toLowerCase();
     const hits = [];
     DATA.areas.forEach(area => area.topics.forEach(topic => {
-      if (matches(topic, q) || area.name.toLowerCase().includes(q)) hits.push({ area, topic });
+      const areaMatch = area.name.toLowerCase().includes(q);
+      const topicMatch = topic.name.toLowerCase().includes(q);
+      topic.formulas.forEach((formula, index) => {
+        if (areaMatch || topicMatch || [formula.f, formula.w, formula.ex].join(' ').toLowerCase().includes(q)) {
+          hits.push({ area, topic, formula, index });
+        }
+      });
     }));
     const summary = el('p', 'fx-search-summary',
       hits.length
-        ? hits.length + (hits.length === 1 ? ' topic mentions “' : ' topics mention “') + state.query.trim() + '”'
+        ? hits.length + (hits.length === 1 ? ' matching formula for “' : ' matching formulas for “') + state.query.trim() + '” — select one to open it'
         : 'Nothing matches “' + state.query.trim() + '”. Try a shorter word, or the topic name.');
     box.append(summary);
 
-    hits.forEach(({ area, topic }) => {
-      const q2 = state.query.trim().toLowerCase();
-      // Only the rows that matched, so a hit is not buried in an unrelated list.
-      const shown = topic.formulas.filter(f => [f.f, f.w, f.ex].join(' ').toLowerCase().indexOf(q2) !== -1);
-      // A topic or area name can match even when no individual row mentions it.
-      const source = shown.length ? shown : topic.formulas;
-      const card = el('section', 'fx-card');
-      const head = el('div', 'fx-card-head');
-      const left = el('div', '');
-      left.append(el('p', 'fx-card-eyebrow', area.name + ' / ' + source.length + ' of ' + topic.formulas.length + ' formulas'));
-      left.append(el('h3', 'fx-card-title', topic.name));
-      head.append(left);
-
-      const open = el('button', 'fx-ai-btn fx-ai-btn-ghost');
-      open.type = 'button';
-      open.append(el('span', '', 'Open topic'));
-      open.append(icon('arrow'));
-      open.addEventListener('click', () => {
+    const results = el('div', 'fx-search-hits');
+    hits.forEach(({ area, topic, formula, index }) => {
+      const hit = el('button', 'fx-search-hit');
+      hit.type = 'button';
+      hit.append(el('span', 'fx-search-hit-meta', `${area.name} / ${topic.name} · Formula ${index + 1} of ${topic.formulas.length}`));
+      const preview = el('span', 'fx-search-hit-formula');
+      setMathInto(preview, formula.f);
+      hit.append(preview);
+      hit.append(el('span', 'fx-search-hit-go', 'Open this formula →'));
+      hit.addEventListener('click', () => {
         state.area = area.key;
         state.topic = topic.key;
+        state.formulaIndex = index;
         state.query = '';
         const input = $('#fx-search');
         if (input) input.value = '';
         render();
+        scrollTop();
       });
-      head.append(open);
-      card.append(head);
-
-      const list = el('ol', 'fx-formulas');
-      source.forEach((f, i) => list.append(formulaRow(f, i, area.key, topic.key)));
-      card.append(list);
-      box.append(card);
+      results.append(hit);
     });
+    box.append(results);
+    measureAll();
   }
 
   /* -------------------------------------------------------------- the view */
@@ -554,12 +630,12 @@
       crumbs.setAttribute('aria-label', 'Formula navigation');
       const home = el('button', 'fx-home', '← All areas');
       home.type = 'button';
-      home.addEventListener('click', () => { state.area = null; state.topic = null; render(); scrollTop(); });
+      home.addEventListener('click', () => { state.area = null; state.topic = null; state.formulaIndex = 0; render(); scrollTop(); });
       crumbs.append(home);
       if (state.topic) {
         const topics = el('button', 'fx-home', '← ' + area.name + ' topics');
         topics.type = 'button';
-        topics.addEventListener('click', () => { state.topic = null; render(); scrollTop(); });
+        topics.addEventListener('click', () => { state.topic = null; state.formulaIndex = 0; render(); scrollTop(); });
         crumbs.append(topics);
       }
       container.append(crumbs);
@@ -589,7 +665,7 @@
           jump.append(el('span', 'fx-next-label', 'Next topic'));
           jump.append(el('span', 'fx-next-name', next.name));
           jump.append(icon('arrow'));
-          jump.addEventListener('click', () => { state.topic = next.key; render(); scrollTop(); });
+          jump.addEventListener('click', () => { state.topic = next.key; state.formulaIndex = 0; render(); scrollTop(); });
           container.append(jump);
         }
         return;
@@ -725,9 +801,13 @@
       state.area = options.area;
       const topic = topicOf(areaOf(options.area), options.topic);
       state.topic = topic ? topic.key : null;
+      const requestedIndex = Number.isInteger(options.formulaIndex) ? options.formulaIndex : 0;
+      state.formulaIndex = topic
+        ? Math.max(0, Math.min(topic.formulas.length - 1, requestedIndex)) : 0;
     } else {
       state.area = null;
       state.topic = null;
+      state.formulaIndex = 0;
     }
 
     state.query = '';
