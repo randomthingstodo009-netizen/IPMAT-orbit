@@ -165810,7 +165810,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-arithmetic-cat-simple-compound-interest",
             "kind": "topicmock",
-            "title": "Simple & Compound Interest — 8 scored + 2 unscored",
+            "title": "Simple & Compound Interest — 4 scored + 19 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -165823,26 +165823,39 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Simple & Compound Interest"
             },
-            "durationMin": 15,
-            "questionCount": 10,
-            "unscoredCount": 2,
+            "durationMin": 34,
+            "questionCount": 23,
+            "unscoredCount": 19,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 2 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (2) · CAT 2019 (2) · CAT 2020 (1) · CAT 2021 (1) · CAT 2023 (1) · CAT 2024 (1) · CAT 2025 (2).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 19 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (2) · CAT 2019 (3) · CAT 2020 (3) · CAT 2021 (4) · CAT 2022 (3) · CAT 2023 (2) · CAT 2024 (3) · CAT 2025 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2022, CAT 2023, CAT 2024, CAT 2025",
             "sourceByQuestion": {
-              "cat-2018-slot-1-qa-03": "CAT 2018",
-              "cat-2018-slot-2-qa-05": "CAT 2018",
-              "cat-2019-slot-1-qa-29": "CAT 2019",
-              "cat-2019-slot-2-qa-32": "CAT 2019",
+              "cat-archive-2018-s1-qa-15": "CAT 2018",
+              "cat-archive-2018-s2-qa-28": "CAT 2018",
+              "cat-archive-2019-s1-qa-11": "CAT 2019",
+              "cat-archive-2019-s1-qa-23": "CAT 2019",
+              "cat-archive-2019-s2-qa-32": "CAT 2019",
               "cat-pyq-2020-qa-03": "CAT 2020",
+              "cat-archive-2020-s2-qa-08": "CAT 2020",
+              "cat-archive-2020-s3-qa-20": "CAT 2020",
               "cat-pyq-2021-qa-10": "CAT 2021",
+              "cat-archive-2021-s2-qa-08": "CAT 2021",
+              "cat-archive-2021-s2-qa-18": "CAT 2021",
+              "cat-archive-2021-s3-qa-21": "CAT 2021",
+              "cat-archive-2022-s3-qa-09": "CAT 2022",
+              "cat-archive-2022-s1-qa-16": "CAT 2022",
+              "cat-archive-2022-s2-qa-18": "CAT 2022",
+              "cat-archive-2023-s2-qa-12": "CAT 2023",
               "cat-pyq-2023-qa-16": "CAT 2023",
+              "cat-archive-2024-s3-qa-11": "CAT 2024",
               "cat-pyq-2024-qa-14": "CAT 2024",
-              "cat-pyq-2025-slot-1-qa-55": "CAT 2025",
-              "cat-pyq-2025-slot-2-qa-55": "CAT 2025"
+              "cat-archive-2024-s2-qa-15": "CAT 2024",
+              "cat-archive-2025-s1-qa-06": "CAT 2025",
+              "cat-archive-2025-s2-qa-18": "CAT 2025",
+              "cat-archive-2025-s1-qa-21": "CAT 2025"
             },
             "crossTopic": {},
             "sections": [
@@ -165851,26 +165864,39 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Simple & Compound Interest",
                 "qtype": "mixed",
-                "count": 10,
+                "count": 23,
                 "questionIds": [
-                  "cat-2018-slot-1-qa-03",
-                  "cat-2018-slot-2-qa-05",
-                  "cat-2019-slot-1-qa-29",
-                  "cat-2019-slot-2-qa-32",
+                  "cat-archive-2018-s1-qa-15",
+                  "cat-archive-2018-s2-qa-28",
+                  "cat-archive-2019-s1-qa-11",
+                  "cat-archive-2019-s1-qa-23",
+                  "cat-archive-2019-s2-qa-32",
                   "cat-pyq-2020-qa-03",
+                  "cat-archive-2020-s2-qa-08",
+                  "cat-archive-2020-s3-qa-20",
                   "cat-pyq-2021-qa-10",
+                  "cat-archive-2021-s2-qa-08",
+                  "cat-archive-2021-s2-qa-18",
+                  "cat-archive-2021-s3-qa-21",
+                  "cat-archive-2022-s3-qa-09",
+                  "cat-archive-2022-s1-qa-16",
+                  "cat-archive-2022-s2-qa-18",
+                  "cat-archive-2023-s2-qa-12",
                   "cat-pyq-2023-qa-16",
+                  "cat-archive-2024-s3-qa-11",
                   "cat-pyq-2024-qa-14",
-                  "cat-pyq-2025-slot-1-qa-55",
-                  "cat-pyq-2025-slot-2-qa-55"
+                  "cat-archive-2024-s2-qa-15",
+                  "cat-archive-2025-s1-qa-06",
+                  "cat-archive-2025-s2-qa-18",
+                  "cat-archive-2025-s1-qa-21"
                 ]
               }
             ]
           },
           {
-            "id": "topic-mock-arithmetic-cat-speed-time-distance",
+            "id": "topic-mock-arithmetic-cat-speed-time-distance-set-1",
             "kind": "topicmock",
-            "title": "Speed, Time & Distance — 14 scored + 1 unscored",
+            "title": "Speed, Time & Distance — Set 1 — 5 scored + 25 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -165880,34 +165906,129 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 1,
+              "parts": 2,
               "topic": "Speed, Time & Distance"
             },
-            "durationMin": 22,
-            "questionCount": 15,
-            "unscoredCount": 1,
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 25,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4) · CAT 2019 (2) · CAT 2020 (4) · CAT 2021 (1) · CAT 2023 (2) · CAT 2024 (1) · CAT 2025 (1).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 25 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (6) · CAT 2019 (6) · CAT 2020 (11) · CAT 2021 (2) · CAT 2022 (4) · CAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2022, CAT 2023",
             "sourceByQuestion": {
-              "cat-2018-slot-1-qa-01": "CAT 2018",
-              "cat-2018-slot-2-qa-01": "CAT 2018",
-              "cat-2018-slot-1-qa-02": "CAT 2018",
-              "cat-2018-slot-2-qa-02": "CAT 2018",
-              "cat-2019-slot-2-qa-14": "CAT 2019",
-              "cat-2019-slot-1-qa-20": "CAT 2019",
+              "cat-archive-2018-s2-qa-01": "CAT 2018",
+              "cat-archive-2018-s1-qa-04": "CAT 2018",
+              "cat-archive-2018-s1-qa-17": "CAT 2018",
+              "cat-archive-2018-s2-qa-17": "CAT 2018",
+              "cat-archive-2018-s2-qa-20": "CAT 2018",
+              "cat-archive-2018-s1-qa-23": "CAT 2018",
+              "cat-archive-2019-s2-qa-12": "CAT 2019",
+              "cat-archive-2019-s1-qa-14": "CAT 2019",
+              "cat-archive-2019-s2-qa-14": "CAT 2019",
+              "cat-archive-2019-s1-qa-19": "CAT 2019",
+              "cat-archive-2019-s1-qa-22": "CAT 2019",
+              "cat-archive-2019-s1-qa-32": "CAT 2019",
               "cat-pyq-2020-qa-04": "CAT 2020",
               "cat-pyq-2020-qa-07": "CAT 2020",
               "cat-pyq-2020-qa-14": "CAT 2020",
               "cat-pyq-2020-qa-19": "CAT 2020",
+              "cat-archive-2020-s2-qa-01": "CAT 2020",
+              "cat-archive-2020-s3-qa-13": "CAT 2020",
+              "cat-archive-2020-s2-qa-15": "CAT 2020",
+              "cat-archive-2020-s2-qa-19": "CAT 2020",
+              "cat-archive-2020-s2-qa-20": "CAT 2020",
+              "cat-archive-2020-s3-qa-21": "CAT 2020",
+              "cat-archive-2020-s3-qa-22": "CAT 2020",
               "cat-pyq-2021-qa-21": "CAT 2021",
+              "cat-archive-2021-s2-qa-05": "CAT 2021",
+              "cat-archive-2022-s1-qa-06": "CAT 2022",
+              "cat-archive-2022-s3-qa-10": "CAT 2022",
+              "cat-archive-2022-s3-qa-12": "CAT 2022",
+              "cat-archive-2022-s2-qa-22": "CAT 2022",
+              "cat-archive-2023-s2-qa-11": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Speed, Time & Distance",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "cat-archive-2018-s2-qa-01",
+                  "cat-archive-2018-s1-qa-04",
+                  "cat-archive-2018-s1-qa-17",
+                  "cat-archive-2018-s2-qa-17",
+                  "cat-archive-2018-s2-qa-20",
+                  "cat-archive-2018-s1-qa-23",
+                  "cat-archive-2019-s2-qa-12",
+                  "cat-archive-2019-s1-qa-14",
+                  "cat-archive-2019-s2-qa-14",
+                  "cat-archive-2019-s1-qa-19",
+                  "cat-archive-2019-s1-qa-22",
+                  "cat-archive-2019-s1-qa-32",
+                  "cat-pyq-2020-qa-04",
+                  "cat-pyq-2020-qa-07",
+                  "cat-pyq-2020-qa-14",
+                  "cat-pyq-2020-qa-19",
+                  "cat-archive-2020-s2-qa-01",
+                  "cat-archive-2020-s3-qa-13",
+                  "cat-archive-2020-s2-qa-15",
+                  "cat-archive-2020-s2-qa-19",
+                  "cat-archive-2020-s2-qa-20",
+                  "cat-archive-2020-s3-qa-21",
+                  "cat-archive-2020-s3-qa-22",
+                  "cat-pyq-2021-qa-21",
+                  "cat-archive-2021-s2-qa-05",
+                  "cat-archive-2022-s1-qa-06",
+                  "cat-archive-2022-s3-qa-10",
+                  "cat-archive-2022-s3-qa-12",
+                  "cat-archive-2022-s2-qa-22",
+                  "cat-archive-2023-s2-qa-11"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-speed-time-distance-set-2",
+            "kind": "topicmock",
+            "title": "Speed, Time & Distance — Set 2 — 3 scored + 7 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Speed, Time & Distance",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Speed, Time & Distance"
+            },
+            "durationMin": 15,
+            "questionCount": 10,
+            "unscoredCount": 7,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 7 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (3) · CAT 2024 (4) · CAT 2025 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023, CAT 2024, CAT 2025",
+            "sourceByQuestion": {
               "cat-pyq-2023-qa-13": "CAT 2023",
+              "cat-archive-2023-s3-qa-13": "CAT 2023",
               "cat-pyq-2023-qa-15": "CAT 2023",
+              "cat-archive-2024-s2-qa-11": "CAT 2024",
+              "cat-archive-2024-s3-qa-15": "CAT 2024",
+              "cat-archive-2024-s2-qa-17": "CAT 2024",
               "cat-pyq-2024-qa-21": "CAT 2024",
-              "cat-pyq-2025-slot-2-qa-64": "CAT 2025"
+              "cat-archive-2025-s3-qa-06": "CAT 2025",
+              "cat-archive-2025-s3-qa-16": "CAT 2025",
+              "cat-archive-2025-s2-qa-19": "CAT 2025"
             },
             "crossTopic": {
               "cat-pyq-2023-qa-15": [
@@ -165920,31 +166041,26 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Speed, Time & Distance",
                 "qtype": "mixed",
-                "count": 15,
+                "count": 10,
                 "questionIds": [
-                  "cat-2018-slot-1-qa-01",
-                  "cat-2018-slot-2-qa-01",
-                  "cat-2018-slot-1-qa-02",
-                  "cat-2018-slot-2-qa-02",
-                  "cat-2019-slot-2-qa-14",
-                  "cat-2019-slot-1-qa-20",
-                  "cat-pyq-2020-qa-04",
-                  "cat-pyq-2020-qa-07",
-                  "cat-pyq-2020-qa-14",
-                  "cat-pyq-2020-qa-19",
-                  "cat-pyq-2021-qa-21",
                   "cat-pyq-2023-qa-13",
+                  "cat-archive-2023-s3-qa-13",
                   "cat-pyq-2023-qa-15",
+                  "cat-archive-2024-s2-qa-11",
+                  "cat-archive-2024-s3-qa-15",
+                  "cat-archive-2024-s2-qa-17",
                   "cat-pyq-2024-qa-21",
-                  "cat-pyq-2025-slot-2-qa-64"
+                  "cat-archive-2025-s3-qa-06",
+                  "cat-archive-2025-s3-qa-16",
+                  "cat-archive-2025-s2-qa-19"
                 ]
               }
             ]
           },
           {
-            "id": "topic-mock-arithmetic-cat-averages",
+            "id": "topic-mock-arithmetic-cat-averages-set-1",
             "kind": "topicmock",
-            "title": "Averages — 9 scored + 2 unscored",
+            "title": "Averages — Set 1 — 6 scored + 24 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -165954,30 +166070,49 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 1,
+              "parts": 2,
               "topic": "Averages"
             },
-            "durationMin": 16,
-            "questionCount": 11,
-            "unscoredCount": 2,
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 24,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 2 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (2) · CAT 2020 (2) · CAT 2021 (2) · CAT 2023 (2) · CAT 2024 (1) · CAT 2025 (2).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 24 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4) · CAT 2019 (2) · CAT 2020 (5) · CAT 2021 (4) · CAT 2022 (8) · CAT 2023 (5) · CAT 2024 (2).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2018, CAT 2020, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2022, CAT 2023, CAT 2024",
             "sourceByQuestion": {
-              "cat-2018-slot-2-qa-03": "CAT 2018",
-              "cat-2018-slot-1-qa-05": "CAT 2018",
+              "cat-archive-2018-s2-qa-02": "CAT 2018",
+              "cat-archive-2018-s1-qa-05": "CAT 2018",
+              "cat-archive-2018-s2-qa-29": "CAT 2018",
+              "cat-archive-2018-s1-qa-34": "CAT 2018",
+              "cat-archive-2019-s2-qa-02": "CAT 2019",
+              "cat-archive-2019-s1-qa-34": "CAT 2019",
               "cat-pyq-2020-qa-08": "CAT 2020",
               "cat-pyq-2020-qa-10": "CAT 2020",
+              "cat-archive-2020-s2-qa-03": "CAT 2020",
+              "cat-archive-2020-s3-qa-06": "CAT 2020",
+              "cat-archive-2020-s3-qa-17": "CAT 2020",
               "cat-pyq-2021-qa-07": "CAT 2021",
               "cat-pyq-2021-qa-16": "CAT 2021",
+              "cat-archive-2021-s3-qa-07": "CAT 2021",
+              "cat-archive-2021-s2-qa-14": "CAT 2021",
+              "cat-archive-2022-s2-qa-04": "CAT 2022",
+              "cat-archive-2022-s2-qa-05": "CAT 2022",
+              "cat-archive-2022-s3-qa-05": "CAT 2022",
+              "cat-archive-2022-s1-qa-07": "CAT 2022",
+              "cat-archive-2022-s3-qa-08": "CAT 2022",
+              "cat-archive-2022-s3-qa-13": "CAT 2022",
+              "cat-archive-2022-s2-qa-16": "CAT 2022",
+              "cat-archive-2022-s1-qa-20": "CAT 2022",
               "cat-pyq-2023-qa-08": "CAT 2023",
+              "cat-archive-2023-s2-qa-08": "CAT 2023",
               "cat-pyq-2023-qa-10": "CAT 2023",
-              "cat-pyq-2024-qa-13": "CAT 2024",
-              "cat-pyq-2025-slot-3-qa-51": "CAT 2025",
-              "cat-pyq-2025-slot-2-qa-59": "CAT 2025"
+              "cat-archive-2023-s3-qa-12": "CAT 2023",
+              "cat-archive-2023-s2-qa-15": "CAT 2023",
+              "cat-archive-2024-s3-qa-07": "CAT 2024",
+              "cat-archive-2024-s2-qa-10": "CAT 2024"
             },
             "crossTopic": {
               "cat-pyq-2023-qa-10": [
@@ -165991,19 +166126,86 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Averages",
                 "qtype": "mixed",
-                "count": 11,
+                "count": 30,
                 "questionIds": [
-                  "cat-2018-slot-2-qa-03",
-                  "cat-2018-slot-1-qa-05",
+                  "cat-archive-2018-s2-qa-02",
+                  "cat-archive-2018-s1-qa-05",
+                  "cat-archive-2018-s2-qa-29",
+                  "cat-archive-2018-s1-qa-34",
+                  "cat-archive-2019-s2-qa-02",
+                  "cat-archive-2019-s1-qa-34",
                   "cat-pyq-2020-qa-08",
                   "cat-pyq-2020-qa-10",
+                  "cat-archive-2020-s2-qa-03",
+                  "cat-archive-2020-s3-qa-06",
+                  "cat-archive-2020-s3-qa-17",
                   "cat-pyq-2021-qa-07",
                   "cat-pyq-2021-qa-16",
+                  "cat-archive-2021-s3-qa-07",
+                  "cat-archive-2021-s2-qa-14",
+                  "cat-archive-2022-s2-qa-04",
+                  "cat-archive-2022-s2-qa-05",
+                  "cat-archive-2022-s3-qa-05",
+                  "cat-archive-2022-s1-qa-07",
+                  "cat-archive-2022-s3-qa-08",
+                  "cat-archive-2022-s3-qa-13",
+                  "cat-archive-2022-s2-qa-16",
+                  "cat-archive-2022-s1-qa-20",
                   "cat-pyq-2023-qa-08",
+                  "cat-archive-2023-s2-qa-08",
                   "cat-pyq-2023-qa-10",
+                  "cat-archive-2023-s3-qa-12",
+                  "cat-archive-2023-s2-qa-15",
+                  "cat-archive-2024-s3-qa-07",
+                  "cat-archive-2024-s2-qa-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-averages-set-2",
+            "kind": "topicmock",
+            "title": "Averages — Set 2 — 1 scored + 3 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Averages",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Averages"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (2) · CAT 2025 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024, CAT 2025",
+            "sourceByQuestion": {
+              "cat-pyq-2024-qa-13": "CAT 2024",
+              "cat-archive-2024-s3-qa-13": "CAT 2024",
+              "cat-archive-2025-s2-qa-03": "CAT 2025",
+              "cat-archive-2025-s3-qa-12": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Averages",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
                   "cat-pyq-2024-qa-13",
-                  "cat-pyq-2025-slot-3-qa-51",
-                  "cat-pyq-2025-slot-2-qa-59"
+                  "cat-archive-2024-s3-qa-13",
+                  "cat-archive-2025-s2-qa-03",
+                  "cat-archive-2025-s3-qa-12"
                 ]
               }
             ]
@@ -166011,7 +166213,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-arithmetic-cat-profit-loss-discount",
             "kind": "topicmock",
-            "title": "Profit, Loss & Discount — 5 scored + 2 unscored",
+            "title": "Profit, Loss & Discount — 5 scored + 16 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -166024,23 +166226,37 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Profit, Loss & Discount"
             },
-            "durationMin": 10,
-            "questionCount": 7,
-            "unscoredCount": 2,
+            "durationMin": 32,
+            "questionCount": 21,
+            "unscoredCount": 16,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 2 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (1) · CAT 2021 (2) · CAT 2023 (1) · CAT 2024 (1) · CAT 2025 (2).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 16 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (1) · CAT 2019 (3) · CAT 2020 (4) · CAT 2021 (4) · CAT 2023 (3) · CAT 2024 (3) · CAT 2025 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2020, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
             "sourceByQuestion": {
+              "cat-archive-2018-s1-qa-06": "CAT 2018",
+              "cat-archive-2019-s1-qa-13": "CAT 2019",
+              "cat-archive-2019-s2-qa-27": "CAT 2019",
+              "cat-archive-2019-s2-qa-33": "CAT 2019",
               "cat-pyq-2020-qa-12": "CAT 2020",
+              "cat-archive-2020-s2-qa-11": "CAT 2020",
+              "cat-archive-2020-s3-qa-14": "CAT 2020",
+              "cat-archive-2020-s2-qa-24": "CAT 2020",
               "cat-pyq-2021-qa-03": "CAT 2021",
               "cat-pyq-2021-qa-09": "CAT 2021",
+              "cat-archive-2021-s3-qa-08": "CAT 2021",
+              "cat-archive-2021-s3-qa-19": "CAT 2021",
+              "cat-archive-2023-s2-qa-09": "CAT 2023",
+              "cat-archive-2023-s3-qa-11": "CAT 2023",
               "cat-pyq-2023-qa-12": "CAT 2023",
+              "cat-archive-2024-s2-qa-07": "CAT 2024",
               "cat-pyq-2024-qa-12": "CAT 2024",
-              "cat-pyq-2025-slot-1-qa-66": "CAT 2025",
-              "cat-pyq-2025-slot-2-qa-65": "CAT 2025"
+              "cat-archive-2024-s3-qa-12": "CAT 2024",
+              "cat-archive-2025-s3-qa-05": "CAT 2025",
+              "cat-archive-2025-s2-qa-15": "CAT 2025",
+              "cat-archive-2025-s1-qa-16": "CAT 2025"
             },
             "crossTopic": {
               "cat-pyq-2023-qa-12": [
@@ -166056,23 +166272,37 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Profit, Loss & Discount",
                 "qtype": "mixed",
-                "count": 7,
+                "count": 21,
                 "questionIds": [
+                  "cat-archive-2018-s1-qa-06",
+                  "cat-archive-2019-s1-qa-13",
+                  "cat-archive-2019-s2-qa-27",
+                  "cat-archive-2019-s2-qa-33",
                   "cat-pyq-2020-qa-12",
+                  "cat-archive-2020-s2-qa-11",
+                  "cat-archive-2020-s3-qa-14",
+                  "cat-archive-2020-s2-qa-24",
                   "cat-pyq-2021-qa-03",
                   "cat-pyq-2021-qa-09",
+                  "cat-archive-2021-s3-qa-08",
+                  "cat-archive-2021-s3-qa-19",
+                  "cat-archive-2023-s2-qa-09",
+                  "cat-archive-2023-s3-qa-11",
                   "cat-pyq-2023-qa-12",
+                  "cat-archive-2024-s2-qa-07",
                   "cat-pyq-2024-qa-12",
-                  "cat-pyq-2025-slot-1-qa-66",
-                  "cat-pyq-2025-slot-2-qa-65"
+                  "cat-archive-2024-s3-qa-12",
+                  "cat-archive-2025-s3-qa-05",
+                  "cat-archive-2025-s2-qa-15",
+                  "cat-archive-2025-s1-qa-16"
                 ]
               }
             ]
           },
           {
-            "id": "topic-mock-arithmetic-cat-mixtures-alligation",
+            "id": "topic-mock-arithmetic-cat-mixtures-alligation-set-1",
             "kind": "topicmock",
-            "title": "Mixtures & Alligation — 9 scored + 2 unscored",
+            "title": "Mixtures & Alligation — Set 1 — 5 scored + 25 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -166082,36 +166312,139 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 1,
+              "parts": 2,
               "topic": "Mixtures & Alligation"
             },
-            "durationMin": 16,
-            "questionCount": 11,
-            "unscoredCount": 2,
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 25,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 2 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (1) · CAT 2020 (3) · CAT 2021 (2) · CAT 2023 (2) · CAT 2024 (1) · CAT 2025 (2).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 25 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (7) · CAT 2019 (3) · CAT 2020 (5) · CAT 2021 (6) · CAT 2022 (8) · CAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2022, CAT 2023",
             "sourceByQuestion": {
-              "cat-2019-slot-1-qa-15": "CAT 2019",
+              "cat-archive-2018-s1-qa-01": "CAT 2018",
+              "cat-archive-2018-s2-qa-03": "CAT 2018",
+              "cat-archive-2018-s1-qa-07": "CAT 2018",
+              "cat-archive-2018-s2-qa-11": "CAT 2018",
+              "cat-archive-2018-s2-qa-19": "CAT 2018",
+              "cat-archive-2018-s2-qa-27": "CAT 2018",
+              "cat-archive-2018-s2-qa-33": "CAT 2018",
+              "cat-archive-2019-s1-qa-25": "CAT 2019",
+              "cat-archive-2019-s1-qa-29": "CAT 2019",
+              "cat-archive-2019-s2-qa-30": "CAT 2019",
               "cat-pyq-2020-qa-15": "CAT 2020",
               "cat-pyq-2020-qa-24": "CAT 2020",
               "cat-pyq-2020-qa-26": "CAT 2020",
+              "cat-archive-2020-s3-qa-15": "CAT 2020",
+              "cat-archive-2020-s3-qa-18": "CAT 2020",
               "cat-pyq-2021-qa-05": "CAT 2021",
               "cat-pyq-2021-qa-11": "CAT 2021",
+              "cat-archive-2021-s3-qa-01": "CAT 2021",
+              "cat-archive-2021-s2-qa-04": "CAT 2021",
+              "cat-archive-2021-s2-qa-21": "CAT 2021",
+              "cat-archive-2021-s2-qa-22": "CAT 2021",
+              "cat-archive-2022-s1-qa-03": "CAT 2022",
+              "cat-archive-2022-s3-qa-04": "CAT 2022",
+              "cat-archive-2022-s2-qa-06": "CAT 2022",
+              "cat-archive-2022-s1-qa-09": "CAT 2022",
+              "cat-archive-2022-s1-qa-10": "CAT 2022",
+              "cat-archive-2022-s1-qa-14": "CAT 2022",
+              "cat-archive-2022-s1-qa-17": "CAT 2022",
+              "cat-archive-2022-s2-qa-17": "CAT 2022",
+              "cat-archive-2023-s3-qa-03": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mixtures & Alligation",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "cat-archive-2018-s1-qa-01",
+                  "cat-archive-2018-s2-qa-03",
+                  "cat-archive-2018-s1-qa-07",
+                  "cat-archive-2018-s2-qa-11",
+                  "cat-archive-2018-s2-qa-19",
+                  "cat-archive-2018-s2-qa-27",
+                  "cat-archive-2018-s2-qa-33",
+                  "cat-archive-2019-s1-qa-25",
+                  "cat-archive-2019-s1-qa-29",
+                  "cat-archive-2019-s2-qa-30",
+                  "cat-pyq-2020-qa-15",
+                  "cat-pyq-2020-qa-24",
+                  "cat-pyq-2020-qa-26",
+                  "cat-archive-2020-s3-qa-15",
+                  "cat-archive-2020-s3-qa-18",
+                  "cat-pyq-2021-qa-05",
+                  "cat-pyq-2021-qa-11",
+                  "cat-archive-2021-s3-qa-01",
+                  "cat-archive-2021-s2-qa-04",
+                  "cat-archive-2021-s2-qa-21",
+                  "cat-archive-2021-s2-qa-22",
+                  "cat-archive-2022-s1-qa-03",
+                  "cat-archive-2022-s3-qa-04",
+                  "cat-archive-2022-s2-qa-06",
+                  "cat-archive-2022-s1-qa-09",
+                  "cat-archive-2022-s1-qa-10",
+                  "cat-archive-2022-s1-qa-14",
+                  "cat-archive-2022-s1-qa-17",
+                  "cat-archive-2022-s2-qa-17",
+                  "cat-archive-2023-s3-qa-03"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-cat-mixtures-alligation-set-2",
+            "kind": "topicmock",
+            "title": "Mixtures & Alligation — Set 2 — 3 scored + 11 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Mixtures & Alligation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Mixtures & Alligation"
+            },
+            "durationMin": 21,
+            "questionCount": 14,
+            "unscoredCount": 11,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 11 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (4) · CAT 2024 (5) · CAT 2025 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023, CAT 2024, CAT 2025",
+            "sourceByQuestion": {
               "cat-pyq-2023-qa-05": "CAT 2023",
+              "cat-archive-2023-s3-qa-09": "CAT 2023",
               "cat-pyq-2023-qa-11": "CAT 2023",
+              "cat-archive-2023-s2-qa-14": "CAT 2023",
+              "cat-archive-2024-s3-qa-01": "CAT 2024",
+              "cat-archive-2024-s3-qa-02": "CAT 2024",
+              "cat-archive-2024-s3-qa-10": "CAT 2024",
+              "cat-archive-2024-s2-qa-19": "CAT 2024",
               "cat-pyq-2024-qa-20": "CAT 2024",
-              "cat-pyq-2025-slot-1-qa-50": "CAT 2025",
-              "cat-pyq-2025-slot-2-qa-57": "CAT 2025"
+              "cat-archive-2025-s1-qa-09": "CAT 2025",
+              "cat-archive-2025-s3-qa-10": "CAT 2025",
+              "cat-archive-2025-s2-qa-17": "CAT 2025",
+              "cat-archive-2025-s3-qa-19": "CAT 2025",
+              "cat-archive-2025-s3-qa-22": "CAT 2025"
             },
             "crossTopic": {
               "cat-pyq-2023-qa-11": [
                 "Ratio, Proportion & Variation"
               ],
-              "cat-pyq-2025-slot-1-qa-50": [
+              "cat-archive-2025-s1-qa-09": [
                 "Percentages"
               ]
             },
@@ -166121,19 +166454,22 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Mixtures & Alligation",
                 "qtype": "mixed",
-                "count": 11,
+                "count": 14,
                 "questionIds": [
-                  "cat-2019-slot-1-qa-15",
-                  "cat-pyq-2020-qa-15",
-                  "cat-pyq-2020-qa-24",
-                  "cat-pyq-2020-qa-26",
-                  "cat-pyq-2021-qa-05",
-                  "cat-pyq-2021-qa-11",
                   "cat-pyq-2023-qa-05",
+                  "cat-archive-2023-s3-qa-09",
                   "cat-pyq-2023-qa-11",
+                  "cat-archive-2023-s2-qa-14",
+                  "cat-archive-2024-s3-qa-01",
+                  "cat-archive-2024-s3-qa-02",
+                  "cat-archive-2024-s3-qa-10",
+                  "cat-archive-2024-s2-qa-19",
                   "cat-pyq-2024-qa-20",
-                  "cat-pyq-2025-slot-1-qa-50",
-                  "cat-pyq-2025-slot-2-qa-57"
+                  "cat-archive-2025-s1-qa-09",
+                  "cat-archive-2025-s3-qa-10",
+                  "cat-archive-2025-s2-qa-17",
+                  "cat-archive-2025-s3-qa-19",
+                  "cat-archive-2025-s3-qa-22"
                 ]
               }
             ]
@@ -166141,7 +166477,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-arithmetic-cat-percentages",
             "kind": "topicmock",
-            "title": "Percentages — 8 scored + 2 unscored",
+            "title": "Percentages — 5 scored + 25 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -166154,26 +166490,46 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Percentages"
             },
-            "durationMin": 15,
-            "questionCount": 10,
-            "unscoredCount": 2,
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 25,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 2 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (3) · CAT 2020 (1) · CAT 2023 (2) · CAT 2024 (2) · CAT 2025 (2).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 25 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (2) · CAT 2019 (8) · CAT 2020 (3) · CAT 2021 (3) · CAT 2022 (2) · CAT 2023 (4) · CAT 2024 (5) · CAT 2025 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2019, CAT 2020, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2022, CAT 2023, CAT 2024, CAT 2025",
             "sourceByQuestion": {
-              "cat-2019-slot-2-qa-17": "CAT 2019",
-              "cat-2019-slot-1-qa-23": "CAT 2019",
-              "cat-2019-slot-2-qa-34": "CAT 2019",
+              "cat-archive-2018-s1-qa-19": "CAT 2018",
+              "cat-archive-2018-s1-qa-24": "CAT 2018",
+              "cat-archive-2019-s1-qa-01": "CAT 2019",
+              "cat-archive-2019-s1-qa-06": "CAT 2019",
+              "cat-archive-2019-s2-qa-09": "CAT 2019",
+              "cat-archive-2019-s2-qa-15": "CAT 2019",
+              "cat-archive-2019-s2-qa-17": "CAT 2019",
+              "cat-archive-2019-s1-qa-18": "CAT 2019",
+              "cat-archive-2019-s2-qa-23": "CAT 2019",
+              "cat-archive-2019-s2-qa-34": "CAT 2019",
               "cat-pyq-2020-qa-23": "CAT 2020",
+              "cat-archive-2020-s3-qa-08": "CAT 2020",
+              "cat-archive-2020-s2-qa-23": "CAT 2020",
+              "cat-archive-2021-s2-qa-07": "CAT 2021",
+              "cat-archive-2021-s3-qa-10": "CAT 2021",
+              "cat-archive-2021-s3-qa-14": "CAT 2021",
+              "cat-archive-2022-s2-qa-11": "CAT 2022",
+              "cat-archive-2022-s3-qa-16": "CAT 2022",
               "cat-pyq-2023-qa-10": "CAT 2023",
+              "cat-archive-2023-s3-qa-10": "CAT 2023",
               "cat-pyq-2023-qa-12": "CAT 2023",
+              "cat-archive-2023-s3-qa-14": "CAT 2023",
+              "cat-archive-2024-s3-qa-05": "CAT 2024",
+              "cat-archive-2024-s3-qa-08": "CAT 2024",
               "cat-pyq-2024-qa-12": "CAT 2024",
+              "cat-archive-2024-s2-qa-12": "CAT 2024",
               "cat-pyq-2024-qa-18": "CAT 2024",
-              "cat-pyq-2025-slot-1-qa-50": "CAT 2025",
-              "cat-pyq-2025-slot-2-qa-51": "CAT 2025"
+              "cat-archive-2025-s1-qa-09": "CAT 2025",
+              "cat-archive-2025-s1-qa-14": "CAT 2025",
+              "cat-archive-2025-s2-qa-22": "CAT 2025"
             },
             "crossTopic": {
               "cat-pyq-2023-qa-10": [
@@ -166189,7 +166545,7 @@ window.ORBIT_MOCK_DATA = {
               "cat-pyq-2024-qa-18": [
                 "Ratio, Proportion & Variation"
               ],
-              "cat-pyq-2025-slot-1-qa-50": [
+              "cat-archive-2025-s1-qa-09": [
                 "Mixtures & Alligation"
               ]
             },
@@ -166199,18 +166555,38 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Percentages",
                 "qtype": "mixed",
-                "count": 10,
+                "count": 30,
                 "questionIds": [
-                  "cat-2019-slot-2-qa-17",
-                  "cat-2019-slot-1-qa-23",
-                  "cat-2019-slot-2-qa-34",
+                  "cat-archive-2018-s1-qa-19",
+                  "cat-archive-2018-s1-qa-24",
+                  "cat-archive-2019-s1-qa-01",
+                  "cat-archive-2019-s1-qa-06",
+                  "cat-archive-2019-s2-qa-09",
+                  "cat-archive-2019-s2-qa-15",
+                  "cat-archive-2019-s2-qa-17",
+                  "cat-archive-2019-s1-qa-18",
+                  "cat-archive-2019-s2-qa-23",
+                  "cat-archive-2019-s2-qa-34",
                   "cat-pyq-2020-qa-23",
+                  "cat-archive-2020-s3-qa-08",
+                  "cat-archive-2020-s2-qa-23",
+                  "cat-archive-2021-s2-qa-07",
+                  "cat-archive-2021-s3-qa-10",
+                  "cat-archive-2021-s3-qa-14",
+                  "cat-archive-2022-s2-qa-11",
+                  "cat-archive-2022-s3-qa-16",
                   "cat-pyq-2023-qa-10",
+                  "cat-archive-2023-s3-qa-10",
                   "cat-pyq-2023-qa-12",
+                  "cat-archive-2023-s3-qa-14",
+                  "cat-archive-2024-s3-qa-05",
+                  "cat-archive-2024-s3-qa-08",
                   "cat-pyq-2024-qa-12",
+                  "cat-archive-2024-s2-qa-12",
                   "cat-pyq-2024-qa-18",
-                  "cat-pyq-2025-slot-1-qa-50",
-                  "cat-pyq-2025-slot-2-qa-51"
+                  "cat-archive-2025-s1-qa-09",
+                  "cat-archive-2025-s1-qa-14",
+                  "cat-archive-2025-s2-qa-22"
                 ]
               }
             ]
@@ -166218,7 +166594,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-arithmetic-cat-time-work-pipes",
             "kind": "topicmock",
-            "title": "Time, Work & Pipes — 4 previous-year questions",
+            "title": "Time, Work & Pipes — 4 scored + 11 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -166231,20 +166607,31 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Time, Work & Pipes"
             },
-            "durationMin": 10,
-            "questionCount": 4,
-            "unscoredCount": 0,
+            "durationMin": 22,
+            "questionCount": 15,
+            "unscoredCount": 11,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (2) · CAT 2023 (1) · CAT 2024 (1).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 11 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (3) · CAT 2020 (1) · CAT 2021 (2) · CAT 2022 (2) · CAT 2023 (3) · CAT 2024 (3) · CAT 2025 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2021, CAT 2023, CAT 2024",
+            "sources": "CAT 2018, CAT 2020, CAT 2021, CAT 2022, CAT 2023, CAT 2024, CAT 2025",
             "sourceByQuestion": {
+              "cat-archive-2018-s1-qa-08": "CAT 2018",
+              "cat-archive-2018-s2-qa-22": "CAT 2018",
+              "cat-archive-2018-s1-qa-28": "CAT 2018",
+              "cat-archive-2020-s2-qa-22": "CAT 2020",
               "cat-pyq-2021-qa-12": "CAT 2021",
               "cat-pyq-2021-qa-19": "CAT 2021",
+              "cat-archive-2022-s2-qa-02": "CAT 2022",
+              "cat-archive-2022-s3-qa-03": "CAT 2022",
+              "cat-archive-2023-s3-qa-08": "CAT 2023",
               "cat-pyq-2023-qa-14": "CAT 2023",
-              "cat-pyq-2024-qa-04": "CAT 2024"
+              "cat-archive-2023-s3-qa-16": "CAT 2023",
+              "cat-pyq-2024-qa-04": "CAT 2024",
+              "cat-archive-2024-s2-qa-06": "CAT 2024",
+              "cat-archive-2024-s3-qa-09": "CAT 2024",
+              "cat-archive-2025-s2-qa-12": "CAT 2025"
             },
             "crossTopic": {
               "cat-pyq-2023-qa-14": [
@@ -166260,12 +166647,23 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Time, Work & Pipes",
                 "qtype": "mixed",
-                "count": 4,
+                "count": 15,
                 "questionIds": [
+                  "cat-archive-2018-s1-qa-08",
+                  "cat-archive-2018-s2-qa-22",
+                  "cat-archive-2018-s1-qa-28",
+                  "cat-archive-2020-s2-qa-22",
                   "cat-pyq-2021-qa-12",
                   "cat-pyq-2021-qa-19",
+                  "cat-archive-2022-s2-qa-02",
+                  "cat-archive-2022-s3-qa-03",
+                  "cat-archive-2023-s3-qa-08",
                   "cat-pyq-2023-qa-14",
-                  "cat-pyq-2024-qa-04"
+                  "cat-archive-2023-s3-qa-16",
+                  "cat-pyq-2024-qa-04",
+                  "cat-archive-2024-s2-qa-06",
+                  "cat-archive-2024-s3-qa-09",
+                  "cat-archive-2025-s2-qa-12"
                 ]
               }
             ]
@@ -166273,7 +166671,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-arithmetic-cat-ratio-proportion-variation",
             "kind": "topicmock",
-            "title": "Ratio, Proportion & Variation — 7 scored + 4 unscored",
+            "title": "Ratio, Proportion & Variation — 7 scored + 19 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -166286,27 +166684,42 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Ratio, Proportion & Variation"
             },
-            "durationMin": 16,
-            "questionCount": 11,
-            "unscoredCount": 4,
+            "durationMin": 39,
+            "questionCount": 26,
+            "unscoredCount": 19,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (1) · CAT 2023 (3) · CAT 2024 (3) · CAT 2025 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 19 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (2) · CAT 2019 (3) · CAT 2020 (2) · CAT 2021 (4) · CAT 2022 (2) · CAT 2023 (5) · CAT 2024 (5) · CAT 2025 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2022, CAT 2023, CAT 2024, CAT 2025",
             "sourceByQuestion": {
+              "cat-archive-2018-s2-qa-24": "CAT 2018",
+              "cat-archive-2018-s1-qa-26": "CAT 2018",
+              "cat-archive-2019-s1-qa-12": "CAT 2019",
+              "cat-archive-2019-s2-qa-16": "CAT 2019",
+              "cat-archive-2019-s1-qa-27": "CAT 2019",
+              "cat-archive-2020-s2-qa-06": "CAT 2020",
+              "cat-archive-2020-s2-qa-25": "CAT 2020",
               "cat-pyq-2021-qa-17": "CAT 2021",
+              "cat-archive-2021-s3-qa-02": "CAT 2021",
+              "cat-archive-2021-s2-qa-06": "CAT 2021",
+              "cat-archive-2021-s3-qa-17": "CAT 2021",
+              "cat-archive-2022-s1-qa-08": "CAT 2022",
+              "cat-archive-2022-s1-qa-13": "CAT 2022",
               "cat-pyq-2023-qa-10": "CAT 2023",
               "cat-pyq-2023-qa-11": "CAT 2023",
+              "cat-archive-2023-s2-qa-13": "CAT 2023",
               "cat-pyq-2023-qa-15": "CAT 2023",
+              "cat-archive-2023-s3-qa-15": "CAT 2023",
               "cat-pyq-2024-qa-04": "CAT 2024",
               "cat-pyq-2024-qa-15": "CAT 2024",
               "cat-pyq-2024-qa-18": "CAT 2024",
-              "cat-pyq-2025-slot-1-qa-47": "CAT 2025",
-              "cat-pyq-2025-slot-3-qa-61": "CAT 2025",
-              "cat-pyq-2025-slot-3-qa-62": "CAT 2025",
-              "cat-pyq-2025-slot-2-qa-67": "CAT 2025"
+              "cat-archive-2024-s3-qa-19": "CAT 2024",
+              "cat-archive-2024-s2-qa-22": "CAT 2024",
+              "cat-archive-2025-s3-qa-08": "CAT 2025",
+              "cat-archive-2025-s1-qa-11": "CAT 2025",
+              "cat-archive-2025-s2-qa-13": "CAT 2025"
             },
             "crossTopic": {
               "cat-pyq-2023-qa-10": [
@@ -166332,19 +166745,34 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Ratio, Proportion & Variation",
                 "qtype": "mixed",
-                "count": 11,
+                "count": 26,
                 "questionIds": [
+                  "cat-archive-2018-s2-qa-24",
+                  "cat-archive-2018-s1-qa-26",
+                  "cat-archive-2019-s1-qa-12",
+                  "cat-archive-2019-s2-qa-16",
+                  "cat-archive-2019-s1-qa-27",
+                  "cat-archive-2020-s2-qa-06",
+                  "cat-archive-2020-s2-qa-25",
                   "cat-pyq-2021-qa-17",
+                  "cat-archive-2021-s3-qa-02",
+                  "cat-archive-2021-s2-qa-06",
+                  "cat-archive-2021-s3-qa-17",
+                  "cat-archive-2022-s1-qa-08",
+                  "cat-archive-2022-s1-qa-13",
                   "cat-pyq-2023-qa-10",
                   "cat-pyq-2023-qa-11",
+                  "cat-archive-2023-s2-qa-13",
                   "cat-pyq-2023-qa-15",
+                  "cat-archive-2023-s3-qa-15",
                   "cat-pyq-2024-qa-04",
                   "cat-pyq-2024-qa-15",
                   "cat-pyq-2024-qa-18",
-                  "cat-pyq-2025-slot-1-qa-47",
-                  "cat-pyq-2025-slot-3-qa-61",
-                  "cat-pyq-2025-slot-3-qa-62",
-                  "cat-pyq-2025-slot-2-qa-67"
+                  "cat-archive-2024-s3-qa-19",
+                  "cat-archive-2024-s2-qa-22",
+                  "cat-archive-2025-s3-qa-08",
+                  "cat-archive-2025-s1-qa-11",
+                  "cat-archive-2025-s2-qa-13"
                 ]
               }
             ]
@@ -167542,9 +167970,9 @@ window.ORBIT_MOCK_DATA = {
         ],
         "cat": [
           {
-            "id": "topic-mock-algebra-cat-quadratic-equations",
+            "id": "topic-mock-algebra-cat-quadratic-equations-set-1",
             "kind": "topicmock",
-            "title": "Quadratic Equations — 16 scored + 4 unscored",
+            "title": "Quadratic Equations — Set 1 — 5 scored + 25 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
@@ -167554,39 +167982,49 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 1,
+              "parts": 2,
               "topic": "Quadratic Equations"
             },
-            "durationMin": 30,
-            "questionCount": 20,
-            "unscoredCount": 4,
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 25,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4) · CAT 2019 (3) · CAT 2020 (2) · CAT 2021 (1) · CAT 2023 (4) · CAT 2024 (2) · CAT 2025 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 25 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (3) · CAT 2019 (8) · CAT 2020 (5) · CAT 2021 (3) · CAT 2022 (7) · CAT 2023 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2022, CAT 2023",
             "sourceByQuestion": {
-              "cat-2018-slot-1-qa-26": "CAT 2018",
-              "cat-2018-slot-2-qa-27": "CAT 2018",
-              "cat-2018-slot-1-qa-30": "CAT 2018",
-              "cat-2018-slot-2-qa-31": "CAT 2018",
-              "cat-2019-slot-2-qa-10": "CAT 2019",
-              "cat-2019-slot-1-qa-19": "CAT 2019",
-              "cat-2019-slot-1-qa-33": "CAT 2019",
+              "cat-archive-2018-s1-qa-03": "CAT 2018",
+              "cat-archive-2018-s2-qa-30": "CAT 2018",
+              "cat-archive-2018-s1-qa-33": "CAT 2018",
+              "cat-archive-2019-s2-qa-01": "CAT 2019",
+              "cat-archive-2019-s1-qa-09": "CAT 2019",
+              "cat-archive-2019-s2-qa-10": "CAT 2019",
+              "cat-archive-2019-s2-qa-13": "CAT 2019",
+              "cat-archive-2019-s1-qa-17": "CAT 2019",
+              "cat-archive-2019-s2-qa-22": "CAT 2019",
+              "cat-archive-2019-s2-qa-25": "CAT 2019",
+              "cat-archive-2019-s1-qa-33": "CAT 2019",
               "cat-pyq-2020-qa-02": "CAT 2020",
               "cat-pyq-2020-qa-11": "CAT 2020",
+              "cat-archive-2020-s3-qa-09": "CAT 2020",
+              "cat-archive-2020-s2-qa-14": "CAT 2020",
+              "cat-archive-2020-s3-qa-23": "CAT 2020",
               "cat-pyq-2021-qa-01": "CAT 2021",
+              "cat-archive-2021-s2-qa-03": "CAT 2021",
+              "cat-archive-2021-s3-qa-22": "CAT 2021",
+              "cat-archive-2022-s3-qa-01": "CAT 2022",
+              "cat-archive-2022-s1-qa-05": "CAT 2022",
+              "cat-archive-2022-s3-qa-06": "CAT 2022",
+              "cat-archive-2022-s2-qa-09": "CAT 2022",
+              "cat-archive-2022-s2-qa-10": "CAT 2022",
+              "cat-archive-2022-s3-qa-14": "CAT 2022",
+              "cat-archive-2022-s2-qa-20": "CAT 2022",
               "cat-pyq-2023-qa-01": "CAT 2023",
+              "cat-archive-2023-s2-qa-02": "CAT 2023",
               "cat-pyq-2023-qa-04": "CAT 2023",
-              "cat-pyq-2023-qa-06": "CAT 2023",
-              "cat-pyq-2023-qa-07": "CAT 2023",
-              "cat-pyq-2024-qa-10": "CAT 2024",
-              "cat-pyq-2024-qa-17": "CAT 2024",
-              "cat-pyq-2025-slot-1-qa-58": "CAT 2025",
-              "cat-pyq-2025-slot-3-qa-54": "CAT 2025",
-              "cat-pyq-2025-slot-1-qa-63": "CAT 2025",
-              "cat-pyq-2025-slot-3-qa-68": "CAT 2025"
+              "cat-archive-2023-s3-qa-05": "CAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -167595,28 +168033,104 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Quadratic Equations",
                 "qtype": "mixed",
-                "count": 20,
+                "count": 30,
                 "questionIds": [
-                  "cat-2018-slot-1-qa-26",
-                  "cat-2018-slot-2-qa-27",
-                  "cat-2018-slot-1-qa-30",
-                  "cat-2018-slot-2-qa-31",
-                  "cat-2019-slot-2-qa-10",
-                  "cat-2019-slot-1-qa-19",
-                  "cat-2019-slot-1-qa-33",
+                  "cat-archive-2018-s1-qa-03",
+                  "cat-archive-2018-s2-qa-30",
+                  "cat-archive-2018-s1-qa-33",
+                  "cat-archive-2019-s2-qa-01",
+                  "cat-archive-2019-s1-qa-09",
+                  "cat-archive-2019-s2-qa-10",
+                  "cat-archive-2019-s2-qa-13",
+                  "cat-archive-2019-s1-qa-17",
+                  "cat-archive-2019-s2-qa-22",
+                  "cat-archive-2019-s2-qa-25",
+                  "cat-archive-2019-s1-qa-33",
                   "cat-pyq-2020-qa-02",
                   "cat-pyq-2020-qa-11",
+                  "cat-archive-2020-s3-qa-09",
+                  "cat-archive-2020-s2-qa-14",
+                  "cat-archive-2020-s3-qa-23",
                   "cat-pyq-2021-qa-01",
+                  "cat-archive-2021-s2-qa-03",
+                  "cat-archive-2021-s3-qa-22",
+                  "cat-archive-2022-s3-qa-01",
+                  "cat-archive-2022-s1-qa-05",
+                  "cat-archive-2022-s3-qa-06",
+                  "cat-archive-2022-s2-qa-09",
+                  "cat-archive-2022-s2-qa-10",
+                  "cat-archive-2022-s3-qa-14",
+                  "cat-archive-2022-s2-qa-20",
                   "cat-pyq-2023-qa-01",
+                  "cat-archive-2023-s2-qa-02",
                   "cat-pyq-2023-qa-04",
+                  "cat-archive-2023-s3-qa-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-cat-quadratic-equations-set-2",
+            "kind": "topicmock",
+            "title": "Quadratic Equations — Set 2 — 4 scored + 9 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Quadratic Equations",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Quadratic Equations"
+            },
+            "durationMin": 20,
+            "questionCount": 13,
+            "unscoredCount": 9,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 9 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (4) · CAT 2024 (5) · CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023, CAT 2024, CAT 2025",
+            "sourceByQuestion": {
+              "cat-pyq-2023-qa-06": "CAT 2023",
+              "cat-pyq-2023-qa-07": "CAT 2023",
+              "cat-archive-2023-s2-qa-07": "CAT 2023",
+              "cat-archive-2023-s3-qa-22": "CAT 2023",
+              "cat-pyq-2024-qa-10": "CAT 2024",
+              "cat-archive-2024-s2-qa-16": "CAT 2024",
+              "cat-pyq-2024-qa-17": "CAT 2024",
+              "cat-archive-2024-s3-qa-20": "CAT 2024",
+              "cat-archive-2024-s3-qa-22": "CAT 2024",
+              "cat-archive-2025-s1-qa-07": "CAT 2025",
+              "cat-archive-2025-s1-qa-08": "CAT 2025",
+              "cat-archive-2025-s3-qa-11": "CAT 2025",
+              "cat-archive-2025-s2-qa-16": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Quadratic Equations",
+                "qtype": "mixed",
+                "count": 13,
+                "questionIds": [
                   "cat-pyq-2023-qa-06",
                   "cat-pyq-2023-qa-07",
+                  "cat-archive-2023-s2-qa-07",
+                  "cat-archive-2023-s3-qa-22",
                   "cat-pyq-2024-qa-10",
+                  "cat-archive-2024-s2-qa-16",
                   "cat-pyq-2024-qa-17",
-                  "cat-pyq-2025-slot-1-qa-58",
-                  "cat-pyq-2025-slot-3-qa-54",
-                  "cat-pyq-2025-slot-1-qa-63",
-                  "cat-pyq-2025-slot-3-qa-68"
+                  "cat-archive-2024-s3-qa-20",
+                  "cat-archive-2024-s3-qa-22",
+                  "cat-archive-2025-s1-qa-07",
+                  "cat-archive-2025-s1-qa-08",
+                  "cat-archive-2025-s3-qa-11",
+                  "cat-archive-2025-s2-qa-16"
                 ]
               }
             ]
@@ -167624,7 +168138,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-algebra-cat-logarithms",
             "kind": "topicmock",
-            "title": "Logarithms — 4 previous-year questions",
+            "title": "Logarithms — 4 scored + 8 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
@@ -167637,20 +168151,28 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Logarithms"
             },
-            "durationMin": 10,
-            "questionCount": 4,
-            "unscoredCount": 0,
+            "durationMin": 18,
+            "questionCount": 12,
+            "unscoredCount": 8,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (2) · CAT 2021 (1) · CAT 2024 (1).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 8 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (2) · CAT 2021 (2) · CAT 2022 (1) · CAT 2023 (2) · CAT 2024 (2) · CAT 2025 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2020, CAT 2021, CAT 2024",
+            "sources": "CAT 2020, CAT 2021, CAT 2022, CAT 2023, CAT 2024, CAT 2025",
             "sourceByQuestion": {
               "cat-pyq-2020-qa-05": "CAT 2020",
               "cat-pyq-2020-qa-21": "CAT 2020",
               "cat-pyq-2021-qa-04": "CAT 2021",
-              "cat-pyq-2024-qa-07": "CAT 2024"
+              "cat-archive-2021-s3-qa-06": "CAT 2021",
+              "cat-archive-2022-s2-qa-14": "CAT 2022",
+              "cat-archive-2023-s3-qa-01": "CAT 2023",
+              "cat-archive-2023-s2-qa-05": "CAT 2023",
+              "cat-pyq-2024-qa-07": "CAT 2024",
+              "cat-archive-2024-s2-qa-09": "CAT 2024",
+              "cat-archive-2025-s2-qa-02": "CAT 2025",
+              "cat-archive-2025-s1-qa-03": "CAT 2025",
+              "cat-archive-2025-s3-qa-07": "CAT 2025"
             },
             "crossTopic": {},
             "sections": [
@@ -167659,12 +168181,20 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Logarithms",
                 "qtype": "mixed",
-                "count": 4,
+                "count": 12,
                 "questionIds": [
                   "cat-pyq-2020-qa-05",
                   "cat-pyq-2020-qa-21",
                   "cat-pyq-2021-qa-04",
-                  "cat-pyq-2024-qa-07"
+                  "cat-archive-2021-s3-qa-06",
+                  "cat-archive-2022-s2-qa-14",
+                  "cat-archive-2023-s3-qa-01",
+                  "cat-archive-2023-s2-qa-05",
+                  "cat-pyq-2024-qa-07",
+                  "cat-archive-2024-s2-qa-09",
+                  "cat-archive-2025-s2-qa-02",
+                  "cat-archive-2025-s1-qa-03",
+                  "cat-archive-2025-s3-qa-07"
                 ]
               }
             ]
@@ -167672,7 +168202,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-algebra-cat-indices-surds",
             "kind": "topicmock",
-            "title": "Indices & Surds — 8 scored + 1 unscored",
+            "title": "Indices & Surds — 6 scored + 3 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
@@ -167687,23 +168217,23 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 14,
             "questionCount": 9,
-            "unscoredCount": 1,
+            "unscoredCount": 3,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (2) · CAT 2020 (1) · CAT 2023 (2) · CAT 2024 (3) · CAT 2025 (1).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (2) · CAT 2021 (1) · CAT 2023 (3) · CAT 2024 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2019, CAT 2020, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2020, CAT 2021, CAT 2023, CAT 2024",
             "sourceByQuestion": {
-              "cat-2019-slot-2-qa-06": "CAT 2019",
-              "cat-2019-slot-2-qa-31": "CAT 2019",
               "cat-pyq-2020-qa-06": "CAT 2020",
+              "cat-archive-2020-s2-qa-10": "CAT 2020",
+              "cat-archive-2021-s2-qa-19": "CAT 2021",
               "cat-pyq-2023-qa-02": "CAT 2023",
+              "cat-archive-2023-s3-qa-02": "CAT 2023",
               "cat-pyq-2023-qa-21": "CAT 2023",
               "cat-pyq-2024-qa-02": "CAT 2024",
               "cat-pyq-2024-qa-05": "CAT 2024",
-              "cat-pyq-2024-qa-08": "CAT 2024",
-              "cat-pyq-2025-slot-2-qa-60": "CAT 2025"
+              "cat-pyq-2024-qa-08": "CAT 2024"
             },
             "crossTopic": {},
             "sections": [
@@ -167714,15 +168244,15 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 9,
                 "questionIds": [
-                  "cat-2019-slot-2-qa-06",
-                  "cat-2019-slot-2-qa-31",
                   "cat-pyq-2020-qa-06",
+                  "cat-archive-2020-s2-qa-10",
+                  "cat-archive-2021-s2-qa-19",
                   "cat-pyq-2023-qa-02",
+                  "cat-archive-2023-s3-qa-02",
                   "cat-pyq-2023-qa-21",
                   "cat-pyq-2024-qa-02",
                   "cat-pyq-2024-qa-05",
-                  "cat-pyq-2024-qa-08",
-                  "cat-pyq-2025-slot-2-qa-60"
+                  "cat-pyq-2024-qa-08"
                 ]
               }
             ]
@@ -167730,7 +168260,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-algebra-cat-inequalities-modulus",
             "kind": "topicmock",
-            "title": "Inequalities & Modulus — 4 scored + 2 unscored",
+            "title": "Inequalities & Modulus — 3 scored + 6 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
@@ -167743,22 +168273,25 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Inequalities & Modulus"
             },
-            "durationMin": 10,
-            "questionCount": 6,
-            "unscoredCount": 2,
+            "durationMin": 14,
+            "questionCount": 9,
+            "unscoredCount": 6,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 2 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (1) · CAT 2021 (2) · CAT 2024 (1) · CAT 2025 (2).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (1) · CAT 2021 (2) · CAT 2022 (1) · CAT 2024 (4) · CAT 2025 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2018, CAT 2021, CAT 2024, CAT 2025",
+            "sources": "CAT 2019, CAT 2021, CAT 2022, CAT 2024, CAT 2025",
             "sourceByQuestion": {
-              "cat-2018-slot-2-qa-28": "CAT 2018",
+              "cat-archive-2019-s1-qa-31": "CAT 2019",
               "cat-pyq-2021-qa-02": "CAT 2021",
               "cat-pyq-2021-qa-08": "CAT 2021",
+              "cat-archive-2022-s1-qa-22": "CAT 2022",
               "cat-pyq-2024-qa-01": "CAT 2024",
-              "cat-pyq-2025-slot-2-qa-49": "CAT 2025",
-              "cat-pyq-2025-slot-1-qa-52": "CAT 2025"
+              "cat-archive-2024-s2-qa-02": "CAT 2024",
+              "cat-archive-2024-s3-qa-18": "CAT 2024",
+              "cat-archive-2024-s2-qa-20": "CAT 2024",
+              "cat-archive-2025-s1-qa-17": "CAT 2025"
             },
             "crossTopic": {},
             "sections": [
@@ -167767,14 +168300,17 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Inequalities & Modulus",
                 "qtype": "mixed",
-                "count": 6,
+                "count": 9,
                 "questionIds": [
-                  "cat-2018-slot-2-qa-28",
+                  "cat-archive-2019-s1-qa-31",
                   "cat-pyq-2021-qa-02",
                   "cat-pyq-2021-qa-08",
+                  "cat-archive-2022-s1-qa-22",
                   "cat-pyq-2024-qa-01",
-                  "cat-pyq-2025-slot-2-qa-49",
-                  "cat-pyq-2025-slot-1-qa-52"
+                  "cat-archive-2024-s2-qa-02",
+                  "cat-archive-2024-s3-qa-18",
+                  "cat-archive-2024-s2-qa-20",
+                  "cat-archive-2025-s1-qa-17"
                 ]
               }
             ]
@@ -167782,7 +168318,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-algebra-cat-sequences-series",
             "kind": "topicmock",
-            "title": "Sequences & Series — 8 scored + 2 unscored",
+            "title": "Sequences & Series — 5 scored + 15 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
@@ -167795,26 +168331,36 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Sequences & Series"
             },
-            "durationMin": 15,
-            "questionCount": 10,
-            "unscoredCount": 2,
+            "durationMin": 30,
+            "questionCount": 20,
+            "unscoredCount": 15,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 2 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (1) · CAT 2019 (2) · CAT 2021 (2) · CAT 2023 (1) · CAT 2024 (2) · CAT 2025 (2).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 15 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (1) · CAT 2019 (1) · CAT 2021 (5) · CAT 2022 (4) · CAT 2023 (4) · CAT 2024 (3) · CAT 2025 (2).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2018, CAT 2019, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2021, CAT 2022, CAT 2023, CAT 2024, CAT 2025",
             "sourceByQuestion": {
-              "cat-2018-slot-2-qa-30": "CAT 2018",
-              "cat-2019-slot-1-qa-12": "CAT 2019",
-              "cat-2019-slot-2-qa-29": "CAT 2019",
+              "cat-archive-2018-s1-qa-20": "CAT 2018",
+              "cat-archive-2019-s2-qa-28": "CAT 2019",
               "cat-pyq-2021-qa-18": "CAT 2021",
               "cat-pyq-2021-qa-22": "CAT 2021",
+              "cat-archive-2021-s2-qa-10": "CAT 2021",
+              "cat-archive-2021-s3-qa-16": "CAT 2021",
+              "cat-archive-2021-s2-qa-20": "CAT 2021",
+              "cat-archive-2022-s2-qa-08": "CAT 2022",
+              "cat-archive-2022-s3-qa-17": "CAT 2022",
+              "cat-archive-2022-s1-qa-18": "CAT 2022",
+              "cat-archive-2022-s2-qa-19": "CAT 2022",
               "cat-pyq-2023-qa-14": "CAT 2023",
+              "cat-archive-2023-s2-qa-20": "CAT 2023",
+              "cat-archive-2023-s3-qa-21": "CAT 2023",
+              "cat-archive-2023-s2-qa-22": "CAT 2023",
               "cat-pyq-2024-qa-09": "CAT 2024",
+              "cat-archive-2024-s3-qa-17": "CAT 2024",
               "cat-pyq-2024-qa-19": "CAT 2024",
-              "cat-pyq-2025-slot-2-qa-53": "CAT 2025",
-              "cat-pyq-2025-slot-1-qa-68": "CAT 2025"
+              "cat-archive-2025-s3-qa-02": "CAT 2025",
+              "cat-archive-2025-s1-qa-10": "CAT 2025"
             },
             "crossTopic": {
               "cat-pyq-2023-qa-14": [
@@ -167827,18 +168373,28 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Sequences & Series",
                 "qtype": "mixed",
-                "count": 10,
+                "count": 20,
                 "questionIds": [
-                  "cat-2018-slot-2-qa-30",
-                  "cat-2019-slot-1-qa-12",
-                  "cat-2019-slot-2-qa-29",
+                  "cat-archive-2018-s1-qa-20",
+                  "cat-archive-2019-s2-qa-28",
                   "cat-pyq-2021-qa-18",
                   "cat-pyq-2021-qa-22",
+                  "cat-archive-2021-s2-qa-10",
+                  "cat-archive-2021-s3-qa-16",
+                  "cat-archive-2021-s2-qa-20",
+                  "cat-archive-2022-s2-qa-08",
+                  "cat-archive-2022-s3-qa-17",
+                  "cat-archive-2022-s1-qa-18",
+                  "cat-archive-2022-s2-qa-19",
                   "cat-pyq-2023-qa-14",
+                  "cat-archive-2023-s2-qa-20",
+                  "cat-archive-2023-s3-qa-21",
+                  "cat-archive-2023-s2-qa-22",
                   "cat-pyq-2024-qa-09",
+                  "cat-archive-2024-s3-qa-17",
                   "cat-pyq-2024-qa-19",
-                  "cat-pyq-2025-slot-2-qa-53",
-                  "cat-pyq-2025-slot-1-qa-68"
+                  "cat-archive-2025-s3-qa-02",
+                  "cat-archive-2025-s1-qa-10"
                 ]
               }
             ]
@@ -167846,7 +168402,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-algebra-cat-functions-graphs",
             "kind": "topicmock",
-            "title": "Functions & Graphs — 0 scored + 3 unscored",
+            "title": "Functions & Graphs — 0 scored + 4 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
@@ -167860,18 +168416,19 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Functions & Graphs"
             },
             "durationMin": 10,
-            "questionCount": 3,
-            "unscoredCount": 3,
+            "questionCount": 4,
+            "unscoredCount": 4,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (3).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (1) · CAT 2025 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2021, CAT 2025",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-1-qa-53": "CAT 2025",
-              "cat-pyq-2025-slot-2-qa-54": "CAT 2025",
-              "cat-pyq-2025-slot-3-qa-48": "CAT 2025"
+              "cat-archive-2021-s2-qa-13": "CAT 2021",
+              "cat-archive-2025-s2-qa-04": "CAT 2025",
+              "cat-archive-2025-s3-qa-15": "CAT 2025",
+              "cat-archive-2025-s1-qa-22": "CAT 2025"
             },
             "crossTopic": {},
             "sections": [
@@ -167880,97 +168437,12 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Functions & Graphs",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-1-qa-53",
-                  "cat-pyq-2025-slot-2-qa-54",
-                  "cat-pyq-2025-slot-3-qa-48"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-algebra-cat-linear-equations",
-            "kind": "topicmock",
-            "title": "Linear Equations — 0 scored + 1 unscored",
-            "subject": "QA",
-            "category": "QA",
-            "subcategory": "Algebra",
-            "section": "algebra",
-            "subtopicGroup": "Linear Equations",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 1,
-              "parts": 1,
-              "topic": "Linear Equations"
-            },
-            "durationMin": 10,
-            "questionCount": 1,
-            "unscoredCount": 1,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (1).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
-            "sourceByQuestion": {
-              "cat-pyq-2025-slot-1-qa-62": "CAT 2025"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "QA",
-                "label": "Linear Equations",
-                "qtype": "mixed",
-                "count": 1,
-                "questionIds": [
-                  "cat-pyq-2025-slot-1-qa-62"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-algebra-cat-general-algebra",
-            "kind": "topicmock",
-            "title": "General Algebra — 0 scored + 2 unscored",
-            "subject": "QA",
-            "category": "QA",
-            "subcategory": "Algebra",
-            "section": "algebra",
-            "subtopicGroup": "General Algebra",
-            "negative": 0,
-            "topicMock": {
-              "institute": "cat",
-              "part": 1,
-              "parts": 1,
-              "topic": "General Algebra"
-            },
-            "durationMin": 10,
-            "questionCount": 2,
-            "unscoredCount": 2,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 2 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (2).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
-            "sourceByQuestion": {
-              "cat-pyq-2025-slot-2-qa-58": "CAT 2025",
-              "cat-pyq-2025-slot-2-qa-68": "CAT 2025"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "QA",
-                "label": "General Algebra",
-                "qtype": "mixed",
-                "count": 2,
-                "questionIds": [
-                  "cat-pyq-2025-slot-2-qa-58",
-                  "cat-pyq-2025-slot-2-qa-68"
+                  "cat-archive-2021-s2-qa-13",
+                  "cat-archive-2025-s2-qa-04",
+                  "cat-archive-2025-s3-qa-15",
+                  "cat-archive-2025-s1-qa-22"
                 ]
               }
             ]
@@ -168772,7 +169244,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-geometry-cat-mensuration",
             "kind": "topicmock",
-            "title": "Mensuration — 5 previous-year questions",
+            "title": "Mensuration — 4 scored + 1 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Geometry",
@@ -168787,15 +169259,15 @@ window.ORBIT_MOCK_DATA = {
             },
             "durationMin": 10,
             "questionCount": 5,
-            "unscoredCount": 0,
+            "unscoredCount": 1,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2018 (1) · CAT 2020 (3) · CAT 2024 (1).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (1) · CAT 2020 (3) · CAT 2024 (1).",
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2018, CAT 2020, CAT 2024",
             "sourceByQuestion": {
-              "cat-2018-slot-1-qa-20": "CAT 2018",
+              "cat-archive-2018-s1-qa-13": "CAT 2018",
               "cat-pyq-2020-qa-16": "CAT 2020",
               "cat-pyq-2020-qa-17": "CAT 2020",
               "cat-pyq-2020-qa-22": "CAT 2020",
@@ -168810,7 +169282,7 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 5,
                 "questionIds": [
-                  "cat-2018-slot-1-qa-20",
+                  "cat-archive-2018-s1-qa-13",
                   "cat-pyq-2020-qa-16",
                   "cat-pyq-2020-qa-17",
                   "cat-pyq-2020-qa-22",
@@ -168820,9 +169292,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-geometry-cat-triangles-polygons",
+            "id": "topic-mock-geometry-cat-triangles-polygons-set-1",
             "kind": "topicmock",
-            "title": "Triangles & Polygons — 12 scored + 3 unscored",
+            "title": "Triangles & Polygons — Set 1 — 4 scored + 26 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Geometry",
@@ -168832,34 +169304,49 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 1,
+              "parts": 3,
               "topic": "Triangles & Polygons"
             },
-            "durationMin": 22,
-            "questionCount": 15,
-            "unscoredCount": 3,
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 26,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (1) · CAT 2019 (3) · CAT 2020 (1) · CAT 2021 (3) · CAT 2023 (3) · CAT 2024 (1) · CAT 2025 (3).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 26 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (10) · CAT 2019 (11) · CAT 2020 (6) · CAT 2021 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021",
             "sourceByQuestion": {
-              "cat-2018-slot-2-qa-20": "CAT 2018",
-              "cat-2019-slot-1-qa-06": "CAT 2019",
-              "cat-2019-slot-1-qa-08": "CAT 2019",
-              "cat-2019-slot-2-qa-11": "CAT 2019",
+              "cat-archive-2018-s1-qa-02": "CAT 2018",
+              "cat-archive-2018-s2-qa-04": "CAT 2018",
+              "cat-archive-2018-s2-qa-06": "CAT 2018",
+              "cat-archive-2018-s2-qa-08": "CAT 2018",
+              "cat-archive-2018-s1-qa-09": "CAT 2018",
+              "cat-archive-2018-s2-qa-12": "CAT 2018",
+              "cat-archive-2018-s1-qa-18": "CAT 2018",
+              "cat-archive-2018-s2-qa-25": "CAT 2018",
+              "cat-archive-2018-s1-qa-29": "CAT 2018",
+              "cat-archive-2018-s1-qa-30": "CAT 2018",
+              "cat-archive-2019-s2-qa-04": "CAT 2019",
+              "cat-archive-2019-s1-qa-05": "CAT 2019",
+              "cat-archive-2019-s1-qa-07": "CAT 2019",
+              "cat-archive-2019-s2-qa-07": "CAT 2019",
+              "cat-archive-2019-s1-qa-08": "CAT 2019",
+              "cat-archive-2019-s2-qa-11": "CAT 2019",
+              "cat-archive-2019-s2-qa-18": "CAT 2019",
+              "cat-archive-2019-s2-qa-20": "CAT 2019",
+              "cat-archive-2019-s1-qa-21": "CAT 2019",
+              "cat-archive-2019-s2-qa-21": "CAT 2019",
+              "cat-archive-2019-s1-qa-28": "CAT 2019",
               "cat-pyq-2020-qa-18": "CAT 2020",
+              "cat-archive-2020-s2-qa-02": "CAT 2020",
+              "cat-archive-2020-s2-qa-09": "CAT 2020",
+              "cat-archive-2020-s2-qa-16": "CAT 2020",
+              "cat-archive-2020-s3-qa-19": "CAT 2020",
+              "cat-archive-2020-s2-qa-21": "CAT 2020",
               "cat-pyq-2021-qa-06": "CAT 2021",
               "cat-pyq-2021-qa-14": "CAT 2021",
-              "cat-pyq-2021-qa-15": "CAT 2021",
-              "cat-pyq-2023-qa-17": "CAT 2023",
-              "cat-pyq-2023-qa-18": "CAT 2023",
-              "cat-pyq-2023-qa-19": "CAT 2023",
-              "cat-pyq-2024-qa-16": "CAT 2024",
-              "cat-pyq-2025-slot-2-qa-48": "CAT 2025",
-              "cat-pyq-2025-slot-3-qa-58": "CAT 2025",
-              "cat-pyq-2025-slot-1-qa-67": "CAT 2025"
+              "cat-pyq-2021-qa-15": "CAT 2021"
             },
             "crossTopic": {},
             "sections": [
@@ -168868,23 +169355,186 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Triangles & Polygons",
                 "qtype": "mixed",
-                "count": 15,
+                "count": 30,
                 "questionIds": [
-                  "cat-2018-slot-2-qa-20",
-                  "cat-2019-slot-1-qa-06",
-                  "cat-2019-slot-1-qa-08",
-                  "cat-2019-slot-2-qa-11",
+                  "cat-archive-2018-s1-qa-02",
+                  "cat-archive-2018-s2-qa-04",
+                  "cat-archive-2018-s2-qa-06",
+                  "cat-archive-2018-s2-qa-08",
+                  "cat-archive-2018-s1-qa-09",
+                  "cat-archive-2018-s2-qa-12",
+                  "cat-archive-2018-s1-qa-18",
+                  "cat-archive-2018-s2-qa-25",
+                  "cat-archive-2018-s1-qa-29",
+                  "cat-archive-2018-s1-qa-30",
+                  "cat-archive-2019-s2-qa-04",
+                  "cat-archive-2019-s1-qa-05",
+                  "cat-archive-2019-s1-qa-07",
+                  "cat-archive-2019-s2-qa-07",
+                  "cat-archive-2019-s1-qa-08",
+                  "cat-archive-2019-s2-qa-11",
+                  "cat-archive-2019-s2-qa-18",
+                  "cat-archive-2019-s2-qa-20",
+                  "cat-archive-2019-s1-qa-21",
+                  "cat-archive-2019-s2-qa-21",
+                  "cat-archive-2019-s1-qa-28",
                   "cat-pyq-2020-qa-18",
+                  "cat-archive-2020-s2-qa-02",
+                  "cat-archive-2020-s2-qa-09",
+                  "cat-archive-2020-s2-qa-16",
+                  "cat-archive-2020-s3-qa-19",
+                  "cat-archive-2020-s2-qa-21",
                   "cat-pyq-2021-qa-06",
                   "cat-pyq-2021-qa-14",
-                  "cat-pyq-2021-qa-15",
+                  "cat-pyq-2021-qa-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-cat-triangles-polygons-set-2",
+            "kind": "topicmock",
+            "title": "Triangles & Polygons — Set 2 — 4 scored + 26 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Triangles & Polygons",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 3,
+              "topic": "Triangles & Polygons"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 26,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 26 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (5) · CAT 2022 (8) · CAT 2023 (9) · CAT 2024 (4) · CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021, CAT 2022, CAT 2023, CAT 2024, CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2021-s3-qa-05": "CAT 2021",
+              "cat-archive-2021-s2-qa-09": "CAT 2021",
+              "cat-archive-2021-s2-qa-11": "CAT 2021",
+              "cat-archive-2021-s3-qa-12": "CAT 2021",
+              "cat-archive-2021-s2-qa-17": "CAT 2021",
+              "cat-archive-2022-s2-qa-01": "CAT 2022",
+              "cat-archive-2022-s2-qa-03": "CAT 2022",
+              "cat-archive-2022-s3-qa-07": "CAT 2022",
+              "cat-archive-2022-s3-qa-18": "CAT 2022",
+              "cat-archive-2022-s1-qa-19": "CAT 2022",
+              "cat-archive-2022-s2-qa-21": "CAT 2022",
+              "cat-archive-2022-s3-qa-21": "CAT 2022",
+              "cat-archive-2022-s3-qa-22": "CAT 2022",
+              "cat-pyq-2023-qa-17": "CAT 2023",
+              "cat-archive-2023-s2-qa-17": "CAT 2023",
+              "cat-archive-2023-s3-qa-17": "CAT 2023",
+              "cat-pyq-2023-qa-18": "CAT 2023",
+              "cat-archive-2023-s2-qa-18": "CAT 2023",
+              "cat-archive-2023-s3-qa-18": "CAT 2023",
+              "cat-pyq-2023-qa-19": "CAT 2023",
+              "cat-archive-2023-s2-qa-19": "CAT 2023",
+              "cat-archive-2023-s3-qa-19": "CAT 2023",
+              "cat-archive-2024-s2-qa-05": "CAT 2024",
+              "cat-archive-2024-s2-qa-14": "CAT 2024",
+              "cat-pyq-2024-qa-16": "CAT 2024",
+              "cat-archive-2024-s2-qa-18": "CAT 2024",
+              "cat-archive-2025-s3-qa-01": "CAT 2025",
+              "cat-archive-2025-s3-qa-03": "CAT 2025",
+              "cat-archive-2025-s2-qa-06": "CAT 2025",
+              "cat-archive-2025-s2-qa-10": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Triangles & Polygons",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "cat-archive-2021-s3-qa-05",
+                  "cat-archive-2021-s2-qa-09",
+                  "cat-archive-2021-s2-qa-11",
+                  "cat-archive-2021-s3-qa-12",
+                  "cat-archive-2021-s2-qa-17",
+                  "cat-archive-2022-s2-qa-01",
+                  "cat-archive-2022-s2-qa-03",
+                  "cat-archive-2022-s3-qa-07",
+                  "cat-archive-2022-s3-qa-18",
+                  "cat-archive-2022-s1-qa-19",
+                  "cat-archive-2022-s2-qa-21",
+                  "cat-archive-2022-s3-qa-21",
+                  "cat-archive-2022-s3-qa-22",
                   "cat-pyq-2023-qa-17",
+                  "cat-archive-2023-s2-qa-17",
+                  "cat-archive-2023-s3-qa-17",
                   "cat-pyq-2023-qa-18",
+                  "cat-archive-2023-s2-qa-18",
+                  "cat-archive-2023-s3-qa-18",
                   "cat-pyq-2023-qa-19",
+                  "cat-archive-2023-s2-qa-19",
+                  "cat-archive-2023-s3-qa-19",
+                  "cat-archive-2024-s2-qa-05",
+                  "cat-archive-2024-s2-qa-14",
                   "cat-pyq-2024-qa-16",
-                  "cat-pyq-2025-slot-2-qa-48",
-                  "cat-pyq-2025-slot-3-qa-58",
-                  "cat-pyq-2025-slot-1-qa-67"
+                  "cat-archive-2024-s2-qa-18",
+                  "cat-archive-2025-s3-qa-01",
+                  "cat-archive-2025-s3-qa-03",
+                  "cat-archive-2025-s2-qa-06",
+                  "cat-archive-2025-s2-qa-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-cat-triangles-polygons-set-3",
+            "kind": "topicmock",
+            "title": "Triangles & Polygons — Set 3 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Triangles & Polygons",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 3,
+              "parts": 3,
+              "topic": "Triangles & Polygons"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s1-qa-12": "CAT 2025",
+              "cat-archive-2025-s1-qa-15": "CAT 2025",
+              "cat-archive-2025-s3-qa-18": "CAT 2025",
+              "cat-archive-2025-s2-qa-21": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Triangles & Polygons",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s1-qa-12",
+                  "cat-archive-2025-s1-qa-15",
+                  "cat-archive-2025-s3-qa-18",
+                  "cat-archive-2025-s2-qa-21"
                 ]
               }
             ]
@@ -169248,7 +169898,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-numbers-cat-number-system",
             "kind": "topicmock",
-            "title": "Number System — 4 scored + 1 unscored",
+            "title": "Number System — 2 scored + 9 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Number System",
@@ -169261,21 +169911,27 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Number System"
             },
-            "durationMin": 10,
-            "questionCount": 5,
-            "unscoredCount": 1,
+            "durationMin": 16,
+            "questionCount": 11,
+            "unscoredCount": 9,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (2) · CAT 2023 (1) · CAT 2024 (1) · CAT 2025 (1).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 9 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (1) · CAT 2019 (1) · CAT 2020 (1) · CAT 2022 (1) · CAT 2023 (3) · CAT 2024 (3) · CAT 2025 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2018, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2022, CAT 2023, CAT 2024, CAT 2025",
             "sourceByQuestion": {
-              "cat-2018-slot-1-qa-27": "CAT 2018",
-              "cat-2018-slot-1-qa-28": "CAT 2018",
+              "cat-archive-2018-s1-qa-21": "CAT 2018",
+              "cat-archive-2019-s2-qa-06": "CAT 2019",
+              "cat-archive-2020-s3-qa-07": "CAT 2020",
+              "cat-archive-2022-s2-qa-13": "CAT 2022",
               "cat-pyq-2023-qa-03": "CAT 2023",
+              "cat-archive-2023-s2-qa-06": "CAT 2023",
+              "cat-archive-2023-s3-qa-06": "CAT 2023",
+              "cat-archive-2024-s2-qa-01": "CAT 2024",
+              "cat-archive-2024-s3-qa-06": "CAT 2024",
               "cat-pyq-2024-qa-22": "CAT 2024",
-              "cat-pyq-2025-slot-3-qa-66": "CAT 2025"
+              "cat-archive-2025-s1-qa-05": "CAT 2025"
             },
             "crossTopic": {},
             "sections": [
@@ -169284,13 +169940,19 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Number System",
                 "qtype": "mixed",
-                "count": 5,
+                "count": 11,
                 "questionIds": [
-                  "cat-2018-slot-1-qa-27",
-                  "cat-2018-slot-1-qa-28",
+                  "cat-archive-2018-s1-qa-21",
+                  "cat-archive-2019-s2-qa-06",
+                  "cat-archive-2020-s3-qa-07",
+                  "cat-archive-2022-s2-qa-13",
                   "cat-pyq-2023-qa-03",
+                  "cat-archive-2023-s2-qa-06",
+                  "cat-archive-2023-s3-qa-06",
+                  "cat-archive-2024-s2-qa-01",
+                  "cat-archive-2024-s3-qa-06",
                   "cat-pyq-2024-qa-22",
-                  "cat-pyq-2025-slot-3-qa-66"
+                  "cat-archive-2025-s1-qa-05"
                 ]
               }
             ]
@@ -169298,7 +169960,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-numbers-cat-sets-venn-diagrams",
             "kind": "topicmock",
-            "title": "Sets & Venn Diagrams — 1 previous-year question",
+            "title": "Sets & Venn Diagrams — 1 scored + 1 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Number System",
@@ -169312,15 +169974,16 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Sets & Venn Diagrams"
             },
             "durationMin": 10,
-            "questionCount": 1,
-            "unscoredCount": 0,
+            "questionCount": 2,
+            "unscoredCount": 1,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (1).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (2).",
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2024",
             "sourceByQuestion": {
+              "cat-archive-2024-s2-qa-04": "CAT 2024",
               "cat-pyq-2024-qa-11": "CAT 2024"
             },
             "crossTopic": {},
@@ -169330,8 +169993,9 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Sets & Venn Diagrams",
                 "qtype": "mixed",
-                "count": 1,
+                "count": 2,
                 "questionIds": [
+                  "cat-archive-2024-s2-qa-04",
                   "cat-pyq-2024-qa-11"
                 ]
               }
@@ -169821,9 +170485,9 @@ window.ORBIT_MOCK_DATA = {
         ],
         "cat": [
           {
-            "id": "topic-mock-modern-cat-permutation-combination",
+            "id": "topic-mock-modern-cat-permutation-combination-set-1",
             "kind": "topicmock",
-            "title": "Permutation & Combination — 18 scored + 4 unscored",
+            "title": "Permutation & Combination — Set 1 — 6 scored + 24 unscored",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Modern Maths",
@@ -169833,41 +170497,49 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 1,
+              "parts": 2,
               "topic": "Permutation & Combination"
             },
-            "durationMin": 33,
-            "questionCount": 22,
-            "unscoredCount": 4,
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 24,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (5) · CAT 2019 (4) · CAT 2020 (4) · CAT 2021 (2) · CAT 2023 (2) · CAT 2024 (1) · CAT 2025 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 24 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (7) · CAT 2019 (6) · CAT 2020 (13) · CAT 2021 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021",
             "sourceByQuestion": {
-              "cat-2018-slot-1-qa-04": "CAT 2018",
-              "cat-2018-slot-2-qa-04": "CAT 2018",
-              "cat-2018-slot-2-qa-29": "CAT 2018",
-              "cat-2018-slot-1-qa-29": "CAT 2018",
-              "cat-2018-slot-1-qa-31": "CAT 2018",
-              "cat-2019-slot-1-qa-02": "CAT 2019",
-              "cat-2019-slot-1-qa-16": "CAT 2019",
-              "cat-2019-slot-2-qa-22": "CAT 2019",
-              "cat-2019-slot-2-qa-26": "CAT 2019",
+              "cat-archive-2018-s2-qa-10": "CAT 2018",
+              "cat-archive-2018-s1-qa-14": "CAT 2018",
+              "cat-archive-2018-s1-qa-22": "CAT 2018",
+              "cat-archive-2018-s2-qa-26": "CAT 2018",
+              "cat-archive-2018-s1-qa-31": "CAT 2018",
+              "cat-archive-2018-s2-qa-31": "CAT 2018",
+              "cat-archive-2018-s1-qa-32": "CAT 2018",
+              "cat-archive-2019-s1-qa-03": "CAT 2019",
+              "cat-archive-2019-s1-qa-04": "CAT 2019",
+              "cat-archive-2019-s1-qa-15": "CAT 2019",
+              "cat-archive-2019-s2-qa-24": "CAT 2019",
+              "cat-archive-2019-s2-qa-26": "CAT 2019",
+              "cat-archive-2019-s1-qa-30": "CAT 2019",
               "cat-pyq-2020-qa-01": "CAT 2020",
               "cat-pyq-2020-qa-13": "CAT 2020",
               "cat-pyq-2020-qa-20": "CAT 2020",
               "cat-pyq-2020-qa-25": "CAT 2020",
+              "cat-archive-2020-s3-qa-02": "CAT 2020",
+              "cat-archive-2020-s2-qa-04": "CAT 2020",
+              "cat-archive-2020-s3-qa-04": "CAT 2020",
+              "cat-archive-2020-s2-qa-13": "CAT 2020",
+              "cat-archive-2020-s3-qa-16": "CAT 2020",
+              "cat-archive-2020-s2-qa-17": "CAT 2020",
+              "cat-archive-2020-s2-qa-18": "CAT 2020",
+              "cat-archive-2020-s2-qa-26": "CAT 2020",
+              "cat-archive-2020-s3-qa-26": "CAT 2020",
               "cat-pyq-2021-qa-13": "CAT 2021",
               "cat-pyq-2021-qa-20": "CAT 2021",
-              "cat-pyq-2023-qa-20": "CAT 2023",
-              "cat-pyq-2023-qa-22": "CAT 2023",
-              "cat-pyq-2024-qa-03": "CAT 2024",
-              "cat-pyq-2025-slot-1-qa-56": "CAT 2025",
-              "cat-pyq-2025-slot-3-qa-57": "CAT 2025",
-              "cat-pyq-2025-slot-1-qa-65": "CAT 2025",
-              "cat-pyq-2025-slot-2-qa-63": "CAT 2025"
+              "cat-archive-2021-s2-qa-01": "CAT 2021",
+              "cat-archive-2021-s3-qa-03": "CAT 2021"
             },
             "crossTopic": {},
             "sections": [
@@ -169876,30 +170548,124 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Permutation & Combination",
                 "qtype": "mixed",
-                "count": 22,
+                "count": 30,
                 "questionIds": [
-                  "cat-2018-slot-1-qa-04",
-                  "cat-2018-slot-2-qa-04",
-                  "cat-2018-slot-2-qa-29",
-                  "cat-2018-slot-1-qa-29",
-                  "cat-2018-slot-1-qa-31",
-                  "cat-2019-slot-1-qa-02",
-                  "cat-2019-slot-1-qa-16",
-                  "cat-2019-slot-2-qa-22",
-                  "cat-2019-slot-2-qa-26",
+                  "cat-archive-2018-s2-qa-10",
+                  "cat-archive-2018-s1-qa-14",
+                  "cat-archive-2018-s1-qa-22",
+                  "cat-archive-2018-s2-qa-26",
+                  "cat-archive-2018-s1-qa-31",
+                  "cat-archive-2018-s2-qa-31",
+                  "cat-archive-2018-s1-qa-32",
+                  "cat-archive-2019-s1-qa-03",
+                  "cat-archive-2019-s1-qa-04",
+                  "cat-archive-2019-s1-qa-15",
+                  "cat-archive-2019-s2-qa-24",
+                  "cat-archive-2019-s2-qa-26",
+                  "cat-archive-2019-s1-qa-30",
                   "cat-pyq-2020-qa-01",
                   "cat-pyq-2020-qa-13",
                   "cat-pyq-2020-qa-20",
                   "cat-pyq-2020-qa-25",
+                  "cat-archive-2020-s3-qa-02",
+                  "cat-archive-2020-s2-qa-04",
+                  "cat-archive-2020-s3-qa-04",
+                  "cat-archive-2020-s2-qa-13",
+                  "cat-archive-2020-s3-qa-16",
+                  "cat-archive-2020-s2-qa-17",
+                  "cat-archive-2020-s2-qa-18",
+                  "cat-archive-2020-s2-qa-26",
+                  "cat-archive-2020-s3-qa-26",
                   "cat-pyq-2021-qa-13",
                   "cat-pyq-2021-qa-20",
+                  "cat-archive-2021-s2-qa-01",
+                  "cat-archive-2021-s3-qa-03"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-modern-cat-permutation-combination-set-2",
+            "kind": "topicmock",
+            "title": "Permutation & Combination — Set 2 — 3 scored + 20 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Modern Maths",
+            "section": "modern",
+            "subtopicGroup": "Permutation & Combination",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Permutation & Combination"
+            },
+            "durationMin": 34,
+            "questionCount": 23,
+            "unscoredCount": 20,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 20 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4) · CAT 2022 (6) · CAT 2023 (2) · CAT 2024 (2) · CAT 2025 (9).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021, CAT 2022, CAT 2023, CAT 2024, CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2021-s3-qa-04": "CAT 2021",
+              "cat-archive-2021-s2-qa-12": "CAT 2021",
+              "cat-archive-2021-s2-qa-15": "CAT 2021",
+              "cat-archive-2021-s3-qa-18": "CAT 2021",
+              "cat-archive-2022-s1-qa-02": "CAT 2022",
+              "cat-archive-2022-s2-qa-07": "CAT 2022",
+              "cat-archive-2022-s2-qa-12": "CAT 2022",
+              "cat-archive-2022-s2-qa-15": "CAT 2022",
+              "cat-archive-2022-s3-qa-19": "CAT 2022",
+              "cat-archive-2022-s3-qa-20": "CAT 2022",
+              "cat-pyq-2023-qa-20": "CAT 2023",
+              "cat-pyq-2023-qa-22": "CAT 2023",
+              "cat-pyq-2024-qa-03": "CAT 2024",
+              "cat-archive-2024-s3-qa-14": "CAT 2024",
+              "cat-archive-2025-s1-qa-02": "CAT 2025",
+              "cat-archive-2025-s2-qa-09": "CAT 2025",
+              "cat-archive-2025-s2-qa-11": "CAT 2025",
+              "cat-archive-2025-s3-qa-13": "CAT 2025",
+              "cat-archive-2025-s3-qa-14": "CAT 2025",
+              "cat-archive-2025-s3-qa-17": "CAT 2025",
+              "cat-archive-2025-s1-qa-20": "CAT 2025",
+              "cat-archive-2025-s2-qa-20": "CAT 2025",
+              "cat-archive-2025-s3-qa-20": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Permutation & Combination",
+                "qtype": "mixed",
+                "count": 23,
+                "questionIds": [
+                  "cat-archive-2021-s3-qa-04",
+                  "cat-archive-2021-s2-qa-12",
+                  "cat-archive-2021-s2-qa-15",
+                  "cat-archive-2021-s3-qa-18",
+                  "cat-archive-2022-s1-qa-02",
+                  "cat-archive-2022-s2-qa-07",
+                  "cat-archive-2022-s2-qa-12",
+                  "cat-archive-2022-s2-qa-15",
+                  "cat-archive-2022-s3-qa-19",
+                  "cat-archive-2022-s3-qa-20",
                   "cat-pyq-2023-qa-20",
                   "cat-pyq-2023-qa-22",
                   "cat-pyq-2024-qa-03",
-                  "cat-pyq-2025-slot-1-qa-56",
-                  "cat-pyq-2025-slot-3-qa-57",
-                  "cat-pyq-2025-slot-1-qa-65",
-                  "cat-pyq-2025-slot-2-qa-63"
+                  "cat-archive-2024-s3-qa-14",
+                  "cat-archive-2025-s1-qa-02",
+                  "cat-archive-2025-s2-qa-09",
+                  "cat-archive-2025-s2-qa-11",
+                  "cat-archive-2025-s3-qa-13",
+                  "cat-archive-2025-s3-qa-14",
+                  "cat-archive-2025-s3-qa-17",
+                  "cat-archive-2025-s1-qa-20",
+                  "cat-archive-2025-s2-qa-20",
+                  "cat-archive-2025-s3-qa-20"
                 ]
               }
             ]
@@ -172477,9 +173243,9 @@ window.ORBIT_MOCK_DATA = {
         ],
         "cat": [
           {
-            "id": "topic-mock-varc-cat-para-jumbles",
+            "id": "topic-mock-varc-cat-para-jumbles-set-1",
             "kind": "topicmock",
-            "title": "Para Jumbles — 16 scored + 10 unscored",
+            "title": "Para Jumbles — Set 1 — 10 scored + 20 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -172489,45 +173255,49 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 1,
+              "parts": 2,
               "topic": "Para Jumbles"
             },
-            "durationMin": 39,
-            "questionCount": 26,
-            "unscoredCount": 10,
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 20,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 10 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (5) · CAT 2021 (5) · CAT 2023 (4) · CAT 2024 (2) · CAT 2025 (10).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 20 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (8) · CAT 2019 (8) · CAT 2020 (5) · CAT 2021 (8) · CAT 2022 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2020, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021, CAT 2022",
             "sourceByQuestion": {
+              "cat-archive-2018-s1-varc-25": "CAT 2018",
+              "cat-archive-2018-s2-varc-25": "CAT 2018",
+              "cat-archive-2018-s1-varc-26": "CAT 2018",
+              "cat-archive-2018-s2-varc-26": "CAT 2018",
+              "cat-archive-2018-s1-varc-27": "CAT 2018",
+              "cat-archive-2018-s2-varc-27": "CAT 2018",
+              "cat-archive-2018-s1-varc-28": "CAT 2018",
+              "cat-archive-2018-s2-varc-28": "CAT 2018",
+              "cat-archive-2019-s1-varc-25": "CAT 2019",
+              "cat-archive-2019-s2-varc-25": "CAT 2019",
+              "cat-archive-2019-s1-varc-26": "CAT 2019",
+              "cat-archive-2019-s2-varc-26": "CAT 2019",
+              "cat-archive-2019-s1-varc-27": "CAT 2019",
+              "cat-archive-2019-s2-varc-27": "CAT 2019",
+              "cat-archive-2019-s1-varc-28": "CAT 2019",
+              "cat-archive-2019-s2-varc-28": "CAT 2019",
               "cat-pyq-2020-varc-19": "CAT 2020",
               "cat-pyq-2020-varc-21": "CAT 2020",
               "cat-pyq-2020-varc-24": "CAT 2020",
               "cat-pyq-2020-varc-25": "CAT 2020",
               "cat-pyq-2020-varc-26": "CAT 2020",
+              "cat-archive-2021-s2-varc-19": "CAT 2021",
+              "cat-archive-2021-s2-varc-20": "CAT 2021",
+              "cat-archive-2021-s2-varc-22": "CAT 2021",
               "cat-pyq-2021-varc-18": "CAT 2021",
               "cat-pyq-2021-varc-19": "CAT 2021",
               "cat-pyq-2021-varc-20": "CAT 2021",
               "cat-pyq-2021-varc-21": "CAT 2021",
               "cat-pyq-2021-varc-22": "CAT 2021",
-              "cat-pyq-2023-varc-19": "CAT 2023",
-              "cat-pyq-2023-varc-20": "CAT 2023",
-              "cat-pyq-2023-varc-21": "CAT 2023",
-              "cat-pyq-2023-varc-22": "CAT 2023",
-              "cat-pyq-2024-varc-12": "CAT 2024",
-              "cat-pyq-2024-varc-24": "CAT 2024",
-              "cat-pyq-2025-slot-3-varc-02": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-04": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-05": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-06": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-08": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-16": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-16": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-15": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-17": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-18": "CAT 2025"
+              "cat-archive-2022-s2-varc-17": "CAT 2022"
             },
             "crossTopic": {},
             "sections": [
@@ -172536,42 +173306,132 @@ window.ORBIT_MOCK_DATA = {
                 "short": "VARC",
                 "label": "Para Jumbles",
                 "qtype": "mixed",
-                "count": 26,
+                "count": 30,
                 "questionIds": [
+                  "cat-archive-2018-s1-varc-25",
+                  "cat-archive-2018-s2-varc-25",
+                  "cat-archive-2018-s1-varc-26",
+                  "cat-archive-2018-s2-varc-26",
+                  "cat-archive-2018-s1-varc-27",
+                  "cat-archive-2018-s2-varc-27",
+                  "cat-archive-2018-s1-varc-28",
+                  "cat-archive-2018-s2-varc-28",
+                  "cat-archive-2019-s1-varc-25",
+                  "cat-archive-2019-s2-varc-25",
+                  "cat-archive-2019-s1-varc-26",
+                  "cat-archive-2019-s2-varc-26",
+                  "cat-archive-2019-s1-varc-27",
+                  "cat-archive-2019-s2-varc-27",
+                  "cat-archive-2019-s1-varc-28",
+                  "cat-archive-2019-s2-varc-28",
                   "cat-pyq-2020-varc-19",
                   "cat-pyq-2020-varc-21",
                   "cat-pyq-2020-varc-24",
                   "cat-pyq-2020-varc-25",
                   "cat-pyq-2020-varc-26",
+                  "cat-archive-2021-s2-varc-19",
+                  "cat-archive-2021-s2-varc-20",
+                  "cat-archive-2021-s2-varc-22",
                   "cat-pyq-2021-varc-18",
                   "cat-pyq-2021-varc-19",
                   "cat-pyq-2021-varc-20",
                   "cat-pyq-2021-varc-21",
                   "cat-pyq-2021-varc-22",
-                  "cat-pyq-2023-varc-19",
-                  "cat-pyq-2023-varc-20",
-                  "cat-pyq-2023-varc-21",
-                  "cat-pyq-2023-varc-22",
-                  "cat-pyq-2024-varc-12",
-                  "cat-pyq-2024-varc-24",
-                  "cat-pyq-2025-slot-3-varc-02",
-                  "cat-pyq-2025-slot-1-varc-04",
-                  "cat-pyq-2025-slot-2-varc-05",
-                  "cat-pyq-2025-slot-2-varc-06",
-                  "cat-pyq-2025-slot-2-varc-08",
-                  "cat-pyq-2025-slot-2-varc-16",
-                  "cat-pyq-2025-slot-1-varc-16",
-                  "cat-pyq-2025-slot-3-varc-15",
-                  "cat-pyq-2025-slot-3-varc-17",
-                  "cat-pyq-2025-slot-3-varc-18"
+                  "cat-archive-2022-s2-varc-17"
                 ]
               }
             ]
           },
           {
-            "id": "topic-mock-varc-cat-para-summary",
+            "id": "topic-mock-varc-cat-para-jumbles-set-2",
             "kind": "topicmock",
-            "title": "Para Summary — 11 scored + 3 unscored",
+            "title": "Para Jumbles — Set 2 — 6 scored + 17 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Para Jumbles",
+            "negative": 0,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Para Jumbles"
+            },
+            "durationMin": 34,
+            "questionCount": 23,
+            "unscoredCount": 17,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 17 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (8) · CAT 2023 (8) · CAT 2024 (2) · CAT 2025 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022, CAT 2023, CAT 2024, CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2022-s3-varc-17": "CAT 2022",
+              "cat-archive-2022-s1-varc-19": "CAT 2022",
+              "cat-archive-2022-s3-varc-19": "CAT 2022",
+              "cat-archive-2022-s2-varc-20": "CAT 2022",
+              "cat-archive-2022-s1-varc-21": "CAT 2022",
+              "cat-archive-2022-s1-varc-24": "CAT 2022",
+              "cat-archive-2022-s2-varc-24": "CAT 2022",
+              "cat-archive-2022-s3-varc-24": "CAT 2022",
+              "cat-pyq-2023-varc-19": "CAT 2023",
+              "cat-pyq-2023-varc-20": "CAT 2023",
+              "cat-pyq-2023-varc-21": "CAT 2023",
+              "cat-archive-2023-s2-varc-21": "CAT 2023",
+              "cat-archive-2023-s3-varc-21": "CAT 2023",
+              "cat-pyq-2023-varc-22": "CAT 2023",
+              "cat-archive-2023-s2-varc-22": "CAT 2023",
+              "cat-archive-2023-s3-varc-22": "CAT 2023",
+              "cat-pyq-2024-varc-12": "CAT 2024",
+              "cat-pyq-2024-varc-24": "CAT 2024",
+              "cat-archive-2025-s2-varc-11": "CAT 2025",
+              "cat-archive-2025-s3-varc-12": "CAT 2025",
+              "cat-archive-2025-s1-varc-14": "CAT 2025",
+              "cat-archive-2025-s3-varc-16": "CAT 2025",
+              "cat-archive-2025-s2-varc-24": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Para Jumbles",
+                "qtype": "mixed",
+                "count": 23,
+                "questionIds": [
+                  "cat-archive-2022-s3-varc-17",
+                  "cat-archive-2022-s1-varc-19",
+                  "cat-archive-2022-s3-varc-19",
+                  "cat-archive-2022-s2-varc-20",
+                  "cat-archive-2022-s1-varc-21",
+                  "cat-archive-2022-s1-varc-24",
+                  "cat-archive-2022-s2-varc-24",
+                  "cat-archive-2022-s3-varc-24",
+                  "cat-pyq-2023-varc-19",
+                  "cat-pyq-2023-varc-20",
+                  "cat-pyq-2023-varc-21",
+                  "cat-archive-2023-s2-varc-21",
+                  "cat-archive-2023-s3-varc-21",
+                  "cat-pyq-2023-varc-22",
+                  "cat-archive-2023-s2-varc-22",
+                  "cat-archive-2023-s3-varc-22",
+                  "cat-pyq-2024-varc-12",
+                  "cat-pyq-2024-varc-24",
+                  "cat-archive-2025-s2-varc-11",
+                  "cat-archive-2025-s3-varc-12",
+                  "cat-archive-2025-s1-varc-14",
+                  "cat-archive-2025-s3-varc-16",
+                  "cat-archive-2025-s2-varc-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-para-summary-set-1",
+            "kind": "topicmock",
+            "title": "Para Summary — Set 1 — 6 scored + 24 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -172581,33 +173441,49 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 1,
+              "parts": 2,
               "topic": "Para Summary"
             },
-            "durationMin": 21,
-            "questionCount": 14,
-            "unscoredCount": 3,
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 24,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (3) · CAT 2021 (3) · CAT 2023 (2) · CAT 2024 (3) · CAT 2025 (3).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 24 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (6) · CAT 2019 (6) · CAT 2020 (9) · CAT 2021 (9).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2020, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2018, CAT 2019, CAT 2020, CAT 2021",
             "sourceByQuestion": {
+              "cat-archive-2018-s1-varc-29": "CAT 2018",
+              "cat-archive-2018-s2-varc-29": "CAT 2018",
+              "cat-archive-2018-s1-varc-30": "CAT 2018",
+              "cat-archive-2018-s2-varc-30": "CAT 2018",
+              "cat-archive-2018-s1-varc-31": "CAT 2018",
+              "cat-archive-2018-s2-varc-31": "CAT 2018",
+              "cat-archive-2019-s1-varc-29": "CAT 2019",
+              "cat-archive-2019-s2-varc-29": "CAT 2019",
+              "cat-archive-2019-s1-varc-30": "CAT 2019",
+              "cat-archive-2019-s2-varc-30": "CAT 2019",
+              "cat-archive-2019-s1-varc-31": "CAT 2019",
+              "cat-archive-2019-s2-varc-31": "CAT 2019",
+              "cat-archive-2020-s3-varc-19": "CAT 2020",
               "cat-pyq-2020-varc-20": "CAT 2020",
+              "cat-archive-2020-s2-varc-21": "CAT 2020",
+              "cat-archive-2020-s3-varc-21": "CAT 2020",
               "cat-pyq-2020-varc-22": "CAT 2020",
+              "cat-archive-2020-s2-varc-22": "CAT 2020",
               "cat-pyq-2020-varc-23": "CAT 2020",
+              "cat-archive-2020-s2-varc-23": "CAT 2020",
+              "cat-archive-2020-s3-varc-24": "CAT 2020",
+              "cat-archive-2021-s2-varc-18": "CAT 2021",
+              "cat-archive-2021-s3-varc-22": "CAT 2021",
+              "cat-archive-2021-s2-varc-23": "CAT 2021",
+              "cat-archive-2021-s3-varc-23": "CAT 2021",
+              "cat-archive-2021-s2-varc-24": "CAT 2021",
+              "cat-archive-2021-s3-varc-24": "CAT 2021",
               "cat-pyq-2021-varc-17": "CAT 2021",
               "cat-pyq-2021-varc-23": "CAT 2021",
-              "cat-pyq-2021-varc-24": "CAT 2021",
-              "cat-pyq-2023-varc-23": "CAT 2023",
-              "cat-pyq-2023-varc-24": "CAT 2023",
-              "cat-pyq-2024-varc-11": "CAT 2024",
-              "cat-pyq-2024-varc-13": "CAT 2024",
-              "cat-pyq-2024-varc-23": "CAT 2024",
-              "cat-pyq-2025-slot-3-varc-01": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-02": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-16": "CAT 2025"
+              "cat-pyq-2021-varc-24": "CAT 2021"
             },
             "crossTopic": {},
             "sections": [
@@ -172616,22 +173492,126 @@ window.ORBIT_MOCK_DATA = {
                 "short": "VARC",
                 "label": "Para Summary",
                 "qtype": "mixed",
-                "count": 14,
+                "count": 30,
                 "questionIds": [
+                  "cat-archive-2018-s1-varc-29",
+                  "cat-archive-2018-s2-varc-29",
+                  "cat-archive-2018-s1-varc-30",
+                  "cat-archive-2018-s2-varc-30",
+                  "cat-archive-2018-s1-varc-31",
+                  "cat-archive-2018-s2-varc-31",
+                  "cat-archive-2019-s1-varc-29",
+                  "cat-archive-2019-s2-varc-29",
+                  "cat-archive-2019-s1-varc-30",
+                  "cat-archive-2019-s2-varc-30",
+                  "cat-archive-2019-s1-varc-31",
+                  "cat-archive-2019-s2-varc-31",
+                  "cat-archive-2020-s3-varc-19",
                   "cat-pyq-2020-varc-20",
+                  "cat-archive-2020-s2-varc-21",
+                  "cat-archive-2020-s3-varc-21",
                   "cat-pyq-2020-varc-22",
+                  "cat-archive-2020-s2-varc-22",
                   "cat-pyq-2020-varc-23",
+                  "cat-archive-2020-s2-varc-23",
+                  "cat-archive-2020-s3-varc-24",
+                  "cat-archive-2021-s2-varc-18",
+                  "cat-archive-2021-s3-varc-22",
+                  "cat-archive-2021-s2-varc-23",
+                  "cat-archive-2021-s3-varc-23",
+                  "cat-archive-2021-s2-varc-24",
+                  "cat-archive-2021-s3-varc-24",
                   "cat-pyq-2021-varc-17",
                   "cat-pyq-2021-varc-23",
-                  "cat-pyq-2021-varc-24",
+                  "cat-pyq-2021-varc-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-para-summary-set-2",
+            "kind": "topicmock",
+            "title": "Para Summary — Set 2 — 5 scored + 19 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Para Summary",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Para Summary"
+            },
+            "durationMin": 36,
+            "questionCount": 24,
+            "unscoredCount": 19,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 19 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (9) · CAT 2023 (6) · CAT 2024 (9).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022, CAT 2023, CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2022-s1-varc-17": "CAT 2022",
+              "cat-archive-2022-s1-varc-18": "CAT 2022",
+              "cat-archive-2022-s2-varc-18": "CAT 2022",
+              "cat-archive-2022-s3-varc-18": "CAT 2022",
+              "cat-archive-2022-s3-varc-20": "CAT 2022",
+              "cat-archive-2022-s2-varc-21": "CAT 2022",
+              "cat-archive-2022-s1-varc-23": "CAT 2022",
+              "cat-archive-2022-s2-varc-23": "CAT 2022",
+              "cat-archive-2022-s3-varc-23": "CAT 2022",
+              "cat-pyq-2023-varc-23": "CAT 2023",
+              "cat-archive-2023-s2-varc-23": "CAT 2023",
+              "cat-archive-2023-s3-varc-23": "CAT 2023",
+              "cat-pyq-2023-varc-24": "CAT 2023",
+              "cat-archive-2023-s2-varc-24": "CAT 2023",
+              "cat-archive-2023-s3-varc-24": "CAT 2023",
+              "cat-archive-2024-s2-varc-01": "CAT 2024",
+              "cat-archive-2024-s3-varc-01": "CAT 2024",
+              "cat-archive-2024-s3-varc-03": "CAT 2024",
+              "cat-pyq-2024-varc-11": "CAT 2024",
+              "cat-pyq-2024-varc-13": "CAT 2024",
+              "cat-archive-2024-s3-varc-20": "CAT 2024",
+              "cat-archive-2024-s2-varc-22": "CAT 2024",
+              "cat-pyq-2024-varc-23": "CAT 2024",
+              "cat-archive-2024-s2-varc-24": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Para Summary",
+                "qtype": "mixed",
+                "count": 24,
+                "questionIds": [
+                  "cat-archive-2022-s1-varc-17",
+                  "cat-archive-2022-s1-varc-18",
+                  "cat-archive-2022-s2-varc-18",
+                  "cat-archive-2022-s3-varc-18",
+                  "cat-archive-2022-s3-varc-20",
+                  "cat-archive-2022-s2-varc-21",
+                  "cat-archive-2022-s1-varc-23",
+                  "cat-archive-2022-s2-varc-23",
+                  "cat-archive-2022-s3-varc-23",
                   "cat-pyq-2023-varc-23",
+                  "cat-archive-2023-s2-varc-23",
+                  "cat-archive-2023-s3-varc-23",
                   "cat-pyq-2023-varc-24",
+                  "cat-archive-2023-s2-varc-24",
+                  "cat-archive-2023-s3-varc-24",
+                  "cat-archive-2024-s2-varc-01",
+                  "cat-archive-2024-s3-varc-01",
+                  "cat-archive-2024-s3-varc-03",
                   "cat-pyq-2024-varc-11",
                   "cat-pyq-2024-varc-13",
+                  "cat-archive-2024-s3-varc-20",
+                  "cat-archive-2024-s2-varc-22",
                   "cat-pyq-2024-varc-23",
-                  "cat-pyq-2025-slot-3-varc-01",
-                  "cat-pyq-2025-slot-1-varc-02",
-                  "cat-pyq-2025-slot-3-varc-16"
+                  "cat-archive-2024-s2-varc-24"
                 ]
               }
             ]
@@ -172639,7 +173619,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-cat-paragraph-completion",
             "kind": "topicmock",
-            "title": "Paragraph Completion — 5 scored + 6 unscored",
+            "title": "Paragraph Completion — 5 scored + 15 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -172652,27 +173632,36 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Paragraph Completion"
             },
-            "durationMin": 16,
-            "questionCount": 11,
-            "unscoredCount": 6,
+            "durationMin": 30,
+            "questionCount": 20,
+            "unscoredCount": 15,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (2) · CAT 2024 (3) · CAT 2025 (6).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 15 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (6) · CAT 2023 (5) · CAT 2024 (8) · CAT 2025 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2023, CAT 2024, CAT 2025",
+            "sources": "CAT 2022, CAT 2023, CAT 2024, CAT 2025",
             "sourceByQuestion": {
+              "cat-archive-2022-s2-varc-19": "CAT 2022",
+              "cat-archive-2022-s1-varc-20": "CAT 2022",
+              "cat-archive-2022-s3-varc-21": "CAT 2022",
+              "cat-archive-2022-s1-varc-22": "CAT 2022",
+              "cat-archive-2022-s2-varc-22": "CAT 2022",
+              "cat-archive-2022-s3-varc-22": "CAT 2022",
               "cat-pyq-2023-varc-17": "CAT 2023",
+              "cat-archive-2023-s2-varc-17": "CAT 2023",
               "cat-pyq-2023-varc-18": "CAT 2023",
+              "cat-archive-2023-s2-varc-18": "CAT 2023",
+              "cat-archive-2023-s3-varc-18": "CAT 2023",
+              "cat-archive-2024-s3-varc-02": "CAT 2024",
               "cat-pyq-2024-varc-05": "CAT 2024",
+              "cat-archive-2024-s2-varc-06": "CAT 2024",
               "cat-pyq-2024-varc-10": "CAT 2024",
+              "cat-archive-2024-s3-varc-13": "CAT 2024",
+              "cat-archive-2024-s2-varc-17": "CAT 2024",
               "cat-pyq-2024-varc-22": "CAT 2024",
-              "cat-pyq-2025-slot-1-varc-01": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-07": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-13": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-14": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-19": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-20": "CAT 2025"
+              "cat-archive-2024-s2-varc-23": "CAT 2024",
+              "cat-archive-2025-s2-varc-01": "CAT 2025"
             },
             "crossTopic": {},
             "sections": [
@@ -172681,19 +173670,226 @@ window.ORBIT_MOCK_DATA = {
                 "short": "VARC",
                 "label": "Paragraph Completion",
                 "qtype": "mixed",
-                "count": 11,
+                "count": 20,
                 "questionIds": [
+                  "cat-archive-2022-s2-varc-19",
+                  "cat-archive-2022-s1-varc-20",
+                  "cat-archive-2022-s3-varc-21",
+                  "cat-archive-2022-s1-varc-22",
+                  "cat-archive-2022-s2-varc-22",
+                  "cat-archive-2022-s3-varc-22",
                   "cat-pyq-2023-varc-17",
+                  "cat-archive-2023-s2-varc-17",
                   "cat-pyq-2023-varc-18",
+                  "cat-archive-2023-s2-varc-18",
+                  "cat-archive-2023-s3-varc-18",
+                  "cat-archive-2024-s3-varc-02",
                   "cat-pyq-2024-varc-05",
+                  "cat-archive-2024-s2-varc-06",
                   "cat-pyq-2024-varc-10",
+                  "cat-archive-2024-s3-varc-13",
+                  "cat-archive-2024-s2-varc-17",
                   "cat-pyq-2024-varc-22",
-                  "cat-pyq-2025-slot-1-varc-01",
-                  "cat-pyq-2025-slot-2-varc-07",
-                  "cat-pyq-2025-slot-2-varc-13",
-                  "cat-pyq-2025-slot-1-varc-14",
-                  "cat-pyq-2025-slot-3-varc-19",
-                  "cat-pyq-2025-slot-3-varc-20"
+                  "cat-archive-2024-s2-varc-23",
+                  "cat-archive-2025-s2-varc-01"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-odd-sentence-out-set-1",
+            "kind": "topicmock",
+            "title": "Odd Sentence Out — Set 1 — 0 scored + 30 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Odd Sentence Out",
+            "negative": 0,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 2,
+              "topic": "Odd Sentence Out"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 30 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (6) · CAT 2019 (6) · CAT 2021 (7) · CAT 2023 (4) · CAT 2024 (4) · CAT 2025 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019, CAT 2021, CAT 2023, CAT 2024, CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-varc-32": "CAT 2018",
+              "cat-archive-2018-s2-varc-32": "CAT 2018",
+              "cat-archive-2018-s1-varc-33": "CAT 2018",
+              "cat-archive-2018-s2-varc-33": "CAT 2018",
+              "cat-archive-2018-s1-varc-34": "CAT 2018",
+              "cat-archive-2018-s2-varc-34": "CAT 2018",
+              "cat-archive-2019-s1-varc-32": "CAT 2019",
+              "cat-archive-2019-s2-varc-32": "CAT 2019",
+              "cat-archive-2019-s1-varc-33": "CAT 2019",
+              "cat-archive-2019-s2-varc-33": "CAT 2019",
+              "cat-archive-2019-s1-varc-34": "CAT 2019",
+              "cat-archive-2019-s2-varc-34": "CAT 2019",
+              "cat-archive-2021-s2-varc-17": "CAT 2021",
+              "cat-archive-2021-s3-varc-17": "CAT 2021",
+              "cat-archive-2021-s3-varc-18": "CAT 2021",
+              "cat-archive-2021-s3-varc-19": "CAT 2021",
+              "cat-archive-2021-s3-varc-20": "CAT 2021",
+              "cat-archive-2021-s2-varc-21": "CAT 2021",
+              "cat-archive-2021-s3-varc-21": "CAT 2021",
+              "cat-archive-2023-s2-varc-19": "CAT 2023",
+              "cat-archive-2023-s3-varc-19": "CAT 2023",
+              "cat-archive-2023-s2-varc-20": "CAT 2023",
+              "cat-archive-2023-s3-varc-20": "CAT 2023",
+              "cat-archive-2024-s2-varc-07": "CAT 2024",
+              "cat-archive-2024-s2-varc-16": "CAT 2024",
+              "cat-archive-2024-s3-varc-18": "CAT 2024",
+              "cat-archive-2024-s3-varc-19": "CAT 2024",
+              "cat-archive-2025-s3-varc-01": "CAT 2025",
+              "cat-archive-2025-s3-varc-02": "CAT 2025",
+              "cat-archive-2025-s1-varc-05": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Odd Sentence Out",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "cat-archive-2018-s1-varc-32",
+                  "cat-archive-2018-s2-varc-32",
+                  "cat-archive-2018-s1-varc-33",
+                  "cat-archive-2018-s2-varc-33",
+                  "cat-archive-2018-s1-varc-34",
+                  "cat-archive-2018-s2-varc-34",
+                  "cat-archive-2019-s1-varc-32",
+                  "cat-archive-2019-s2-varc-32",
+                  "cat-archive-2019-s1-varc-33",
+                  "cat-archive-2019-s2-varc-33",
+                  "cat-archive-2019-s1-varc-34",
+                  "cat-archive-2019-s2-varc-34",
+                  "cat-archive-2021-s2-varc-17",
+                  "cat-archive-2021-s3-varc-17",
+                  "cat-archive-2021-s3-varc-18",
+                  "cat-archive-2021-s3-varc-19",
+                  "cat-archive-2021-s3-varc-20",
+                  "cat-archive-2021-s2-varc-21",
+                  "cat-archive-2021-s3-varc-21",
+                  "cat-archive-2023-s2-varc-19",
+                  "cat-archive-2023-s3-varc-19",
+                  "cat-archive-2023-s2-varc-20",
+                  "cat-archive-2023-s3-varc-20",
+                  "cat-archive-2024-s2-varc-07",
+                  "cat-archive-2024-s2-varc-16",
+                  "cat-archive-2024-s3-varc-18",
+                  "cat-archive-2024-s3-varc-19",
+                  "cat-archive-2025-s3-varc-01",
+                  "cat-archive-2025-s3-varc-02",
+                  "cat-archive-2025-s1-varc-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-odd-sentence-out-set-2",
+            "kind": "topicmock",
+            "title": "Odd Sentence Out — Set 2 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Odd Sentence Out",
+            "negative": 0,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Odd Sentence Out"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s2-varc-06": "CAT 2025",
+              "cat-archive-2025-s1-varc-08": "CAT 2025",
+              "cat-archive-2025-s1-varc-15": "CAT 2025",
+              "cat-archive-2025-s2-varc-15": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Odd Sentence Out",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s2-varc-06",
+                  "cat-archive-2025-s1-varc-08",
+                  "cat-archive-2025-s1-varc-15",
+                  "cat-archive-2025-s2-varc-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-critical-reasoning",
+            "kind": "topicmock",
+            "title": "Critical Reasoning — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Critical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Critical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s3-varc-02": "CAT 2022",
+              "cat-archive-2022-s3-varc-04": "CAT 2022",
+              "cat-archive-2022-s3-varc-08": "CAT 2022",
+              "cat-archive-2022-s3-varc-11": "CAT 2022",
+              "cat-archive-2022-s3-varc-14": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Critical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2022-s3-varc-02",
+                  "cat-archive-2022-s3-varc-04",
+                  "cat-archive-2022-s3-varc-08",
+                  "cat-archive-2022-s3-varc-11",
+                  "cat-archive-2022-s3-varc-14"
                 ]
               }
             ]
@@ -172701,7 +173897,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-cat-reading-comprehension-set-1",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 1 — 5 previous-year questions",
+            "title": "Reading Comprehension — Set 1 — 0 scored + 5 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -172711,7 +173907,999 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 28,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-varc-01": "CAT 2018",
+              "cat-archive-2018-s1-varc-02": "CAT 2018",
+              "cat-archive-2018-s1-varc-03": "CAT 2018",
+              "cat-archive-2018-s1-varc-04": "CAT 2018",
+              "cat-archive-2018-s1-varc-05": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2018-s1-varc-01",
+                  "cat-archive-2018-s1-varc-02",
+                  "cat-archive-2018-s1-varc-03",
+                  "cat-archive-2018-s1-varc-04",
+                  "cat-archive-2018-s1-varc-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-2",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 2 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-varc-01": "CAT 2018",
+              "cat-archive-2018-s2-varc-02": "CAT 2018",
+              "cat-archive-2018-s2-varc-03": "CAT 2018",
+              "cat-archive-2018-s2-varc-04": "CAT 2018",
+              "cat-archive-2018-s2-varc-05": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2018-s2-varc-01",
+                  "cat-archive-2018-s2-varc-02",
+                  "cat-archive-2018-s2-varc-03",
+                  "cat-archive-2018-s2-varc-04",
+                  "cat-archive-2018-s2-varc-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-3",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 3 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 3,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-varc-06": "CAT 2018",
+              "cat-archive-2018-s1-varc-07": "CAT 2018",
+              "cat-archive-2018-s1-varc-08": "CAT 2018",
+              "cat-archive-2018-s1-varc-09": "CAT 2018",
+              "cat-archive-2018-s1-varc-10": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2018-s1-varc-06",
+                  "cat-archive-2018-s1-varc-07",
+                  "cat-archive-2018-s1-varc-08",
+                  "cat-archive-2018-s1-varc-09",
+                  "cat-archive-2018-s1-varc-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-4",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 4 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 4,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-varc-06": "CAT 2018",
+              "cat-archive-2018-s2-varc-07": "CAT 2018",
+              "cat-archive-2018-s2-varc-08": "CAT 2018",
+              "cat-archive-2018-s2-varc-09": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s2-varc-06",
+                  "cat-archive-2018-s2-varc-07",
+                  "cat-archive-2018-s2-varc-08",
+                  "cat-archive-2018-s2-varc-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-5",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 5 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 5,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-varc-10": "CAT 2018",
+              "cat-archive-2018-s2-varc-11": "CAT 2018",
+              "cat-archive-2018-s2-varc-12": "CAT 2018",
+              "cat-archive-2018-s2-varc-13": "CAT 2018",
+              "cat-archive-2018-s2-varc-14": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2018-s2-varc-10",
+                  "cat-archive-2018-s2-varc-11",
+                  "cat-archive-2018-s2-varc-12",
+                  "cat-archive-2018-s2-varc-13",
+                  "cat-archive-2018-s2-varc-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-6",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 6 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 6,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-varc-11": "CAT 2018",
+              "cat-archive-2018-s1-varc-12": "CAT 2018",
+              "cat-archive-2018-s1-varc-13": "CAT 2018",
+              "cat-archive-2018-s1-varc-14": "CAT 2018",
+              "cat-archive-2018-s1-varc-15": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2018-s1-varc-11",
+                  "cat-archive-2018-s1-varc-12",
+                  "cat-archive-2018-s1-varc-13",
+                  "cat-archive-2018-s1-varc-14",
+                  "cat-archive-2018-s1-varc-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-7",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 7 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 7,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-varc-15": "CAT 2018",
+              "cat-archive-2018-s2-varc-16": "CAT 2018",
+              "cat-archive-2018-s2-varc-17": "CAT 2018",
+              "cat-archive-2018-s2-varc-18": "CAT 2018",
+              "cat-archive-2018-s2-varc-19": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2018-s2-varc-15",
+                  "cat-archive-2018-s2-varc-16",
+                  "cat-archive-2018-s2-varc-17",
+                  "cat-archive-2018-s2-varc-18",
+                  "cat-archive-2018-s2-varc-19"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-8",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 8 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 8,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-varc-16": "CAT 2018",
+              "cat-archive-2018-s1-varc-17": "CAT 2018",
+              "cat-archive-2018-s1-varc-18": "CAT 2018",
+              "cat-archive-2018-s1-varc-19": "CAT 2018",
+              "cat-archive-2018-s1-varc-20": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2018-s1-varc-16",
+                  "cat-archive-2018-s1-varc-17",
+                  "cat-archive-2018-s1-varc-18",
+                  "cat-archive-2018-s1-varc-19",
+                  "cat-archive-2018-s1-varc-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-9",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 9 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 9,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-varc-20": "CAT 2018",
+              "cat-archive-2018-s2-varc-21": "CAT 2018",
+              "cat-archive-2018-s2-varc-22": "CAT 2018",
+              "cat-archive-2018-s2-varc-23": "CAT 2018",
+              "cat-archive-2018-s2-varc-24": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2018-s2-varc-20",
+                  "cat-archive-2018-s2-varc-21",
+                  "cat-archive-2018-s2-varc-22",
+                  "cat-archive-2018-s2-varc-23",
+                  "cat-archive-2018-s2-varc-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-10",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 10 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 10,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-varc-21": "CAT 2018",
+              "cat-archive-2018-s1-varc-22": "CAT 2018",
+              "cat-archive-2018-s1-varc-23": "CAT 2018",
+              "cat-archive-2018-s1-varc-24": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s1-varc-21",
+                  "cat-archive-2018-s1-varc-22",
+                  "cat-archive-2018-s1-varc-23",
+                  "cat-archive-2018-s1-varc-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-11",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 11 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 11,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s1-varc-01": "CAT 2019",
+              "cat-archive-2019-s1-varc-02": "CAT 2019",
+              "cat-archive-2019-s1-varc-03": "CAT 2019",
+              "cat-archive-2019-s1-varc-04": "CAT 2019",
+              "cat-archive-2019-s1-varc-05": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2019-s1-varc-01",
+                  "cat-archive-2019-s1-varc-02",
+                  "cat-archive-2019-s1-varc-03",
+                  "cat-archive-2019-s1-varc-04",
+                  "cat-archive-2019-s1-varc-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-12",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 12 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 12,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-varc-01": "CAT 2019",
+              "cat-archive-2019-s2-varc-02": "CAT 2019",
+              "cat-archive-2019-s2-varc-03": "CAT 2019",
+              "cat-archive-2019-s2-varc-04": "CAT 2019",
+              "cat-archive-2019-s2-varc-05": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2019-s2-varc-01",
+                  "cat-archive-2019-s2-varc-02",
+                  "cat-archive-2019-s2-varc-03",
+                  "cat-archive-2019-s2-varc-04",
+                  "cat-archive-2019-s2-varc-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-13",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 13 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 13,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s1-varc-06": "CAT 2019",
+              "cat-archive-2019-s1-varc-07": "CAT 2019",
+              "cat-archive-2019-s1-varc-08": "CAT 2019",
+              "cat-archive-2019-s1-varc-09": "CAT 2019",
+              "cat-archive-2019-s1-varc-10": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2019-s1-varc-06",
+                  "cat-archive-2019-s1-varc-07",
+                  "cat-archive-2019-s1-varc-08",
+                  "cat-archive-2019-s1-varc-09",
+                  "cat-archive-2019-s1-varc-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-14",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 14 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 14,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-varc-06": "CAT 2019",
+              "cat-archive-2019-s2-varc-07": "CAT 2019",
+              "cat-archive-2019-s2-varc-08": "CAT 2019",
+              "cat-archive-2019-s2-varc-09": "CAT 2019",
+              "cat-archive-2019-s2-varc-10": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2019-s2-varc-06",
+                  "cat-archive-2019-s2-varc-07",
+                  "cat-archive-2019-s2-varc-08",
+                  "cat-archive-2019-s2-varc-09",
+                  "cat-archive-2019-s2-varc-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-15",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 15 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 15,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s1-varc-11": "CAT 2019",
+              "cat-archive-2019-s1-varc-12": "CAT 2019",
+              "cat-archive-2019-s1-varc-13": "CAT 2019",
+              "cat-archive-2019-s1-varc-14": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s1-varc-11",
+                  "cat-archive-2019-s1-varc-12",
+                  "cat-archive-2019-s1-varc-13",
+                  "cat-archive-2019-s1-varc-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-16",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 16 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 16,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-varc-11": "CAT 2019",
+              "cat-archive-2019-s2-varc-12": "CAT 2019",
+              "cat-archive-2019-s2-varc-13": "CAT 2019",
+              "cat-archive-2019-s2-varc-14": "CAT 2019",
+              "cat-archive-2019-s2-varc-15": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2019-s2-varc-11",
+                  "cat-archive-2019-s2-varc-12",
+                  "cat-archive-2019-s2-varc-13",
+                  "cat-archive-2019-s2-varc-14",
+                  "cat-archive-2019-s2-varc-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-17",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 17 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 17,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s1-varc-15": "CAT 2019",
+              "cat-archive-2019-s1-varc-16": "CAT 2019",
+              "cat-archive-2019-s1-varc-17": "CAT 2019",
+              "cat-archive-2019-s1-varc-18": "CAT 2019",
+              "cat-archive-2019-s1-varc-19": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2019-s1-varc-15",
+                  "cat-archive-2019-s1-varc-16",
+                  "cat-archive-2019-s1-varc-17",
+                  "cat-archive-2019-s1-varc-18",
+                  "cat-archive-2019-s1-varc-19"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-18",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 18 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 18,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-varc-16": "CAT 2019",
+              "cat-archive-2019-s2-varc-17": "CAT 2019",
+              "cat-archive-2019-s2-varc-18": "CAT 2019",
+              "cat-archive-2019-s2-varc-19": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s2-varc-16",
+                  "cat-archive-2019-s2-varc-17",
+                  "cat-archive-2019-s2-varc-18",
+                  "cat-archive-2019-s2-varc-19"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-19",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 19 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 19,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s1-varc-20": "CAT 2019",
+              "cat-archive-2019-s1-varc-21": "CAT 2019",
+              "cat-archive-2019-s1-varc-22": "CAT 2019",
+              "cat-archive-2019-s1-varc-23": "CAT 2019",
+              "cat-archive-2019-s1-varc-24": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2019-s1-varc-20",
+                  "cat-archive-2019-s1-varc-21",
+                  "cat-archive-2019-s1-varc-22",
+                  "cat-archive-2019-s1-varc-23",
+                  "cat-archive-2019-s1-varc-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-20",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 20 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 20,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-varc-20": "CAT 2019",
+              "cat-archive-2019-s2-varc-21": "CAT 2019",
+              "cat-archive-2019-s2-varc-22": "CAT 2019",
+              "cat-archive-2019-s2-varc-23": "CAT 2019",
+              "cat-archive-2019-s2-varc-24": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2019-s2-varc-20",
+                  "cat-archive-2019-s2-varc-21",
+                  "cat-archive-2019-s2-varc-22",
+                  "cat-archive-2019-s2-varc-23",
+                  "cat-archive-2019-s2-varc-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-21",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 21 — 5 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 21,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -172749,9 +174937,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-2",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-22",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 2 — 4 previous-year questions",
+            "title": "Reading Comprehension — Set 22 — 0 scored + 5 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -172760,8 +174948,108 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 2,
-              "parts": 28,
+              "part": 22,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s2-varc-01": "CAT 2020",
+              "cat-archive-2020-s2-varc-02": "CAT 2020",
+              "cat-archive-2020-s2-varc-03": "CAT 2020",
+              "cat-archive-2020-s2-varc-04": "CAT 2020",
+              "cat-archive-2020-s2-varc-05": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2020-s2-varc-01",
+                  "cat-archive-2020-s2-varc-02",
+                  "cat-archive-2020-s2-varc-03",
+                  "cat-archive-2020-s2-varc-04",
+                  "cat-archive-2020-s2-varc-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-23",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 23 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 23,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s3-varc-01": "CAT 2020",
+              "cat-archive-2020-s3-varc-02": "CAT 2020",
+              "cat-archive-2020-s3-varc-03": "CAT 2020",
+              "cat-archive-2020-s3-varc-04": "CAT 2020",
+              "cat-archive-2020-s3-varc-05": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2020-s3-varc-01",
+                  "cat-archive-2020-s3-varc-02",
+                  "cat-archive-2020-s3-varc-03",
+                  "cat-archive-2020-s3-varc-04",
+                  "cat-archive-2020-s3-varc-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-24",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 24 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 24,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -172797,9 +175085,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-3",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-25",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 3 — 3 scored + 1 unscored",
+            "title": "Reading Comprehension — Set 25 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -172808,8 +175096,104 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 3,
-              "parts": 28,
+              "part": 25,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s2-varc-06": "CAT 2020",
+              "cat-archive-2020-s2-varc-07": "CAT 2020",
+              "cat-archive-2020-s2-varc-08": "CAT 2020",
+              "cat-archive-2020-s2-varc-09": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2020-s2-varc-06",
+                  "cat-archive-2020-s2-varc-07",
+                  "cat-archive-2020-s2-varc-08",
+                  "cat-archive-2020-s2-varc-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-26",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 26 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 26,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s3-varc-06": "CAT 2020",
+              "cat-archive-2020-s3-varc-07": "CAT 2020",
+              "cat-archive-2020-s3-varc-08": "CAT 2020",
+              "cat-archive-2020-s3-varc-09": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2020-s3-varc-06",
+                  "cat-archive-2020-s3-varc-07",
+                  "cat-archive-2020-s3-varc-08",
+                  "cat-archive-2020-s3-varc-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-27",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 27 — 3 scored + 1 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 27,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -172845,9 +175229,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-4",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-28",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 4 — 5 previous-year questions",
+            "title": "Reading Comprehension — Set 28 — 0 scored + 5 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -172856,8 +175240,106 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 4,
-              "parts": 28,
+              "part": 28,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s2-varc-10": "CAT 2020",
+              "cat-archive-2020-s2-varc-11": "CAT 2020",
+              "cat-archive-2020-s2-varc-12": "CAT 2020",
+              "cat-archive-2020-s2-varc-13": "CAT 2020",
+              "cat-archive-2020-s2-varc-14": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2020-s2-varc-10",
+                  "cat-archive-2020-s2-varc-11",
+                  "cat-archive-2020-s2-varc-12",
+                  "cat-archive-2020-s2-varc-13",
+                  "cat-archive-2020-s2-varc-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-29",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 29 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 29,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s3-varc-10": "CAT 2020",
+              "cat-archive-2020-s3-varc-11": "CAT 2020",
+              "cat-archive-2020-s3-varc-12": "CAT 2020",
+              "cat-archive-2020-s3-varc-13": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2020-s3-varc-10",
+                  "cat-archive-2020-s3-varc-11",
+                  "cat-archive-2020-s3-varc-12",
+                  "cat-archive-2020-s3-varc-13"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-30",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 30 — 5 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 30,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -172895,9 +175377,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-5",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-31",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 5 — 3 scored + 1 unscored",
+            "title": "Reading Comprehension — Set 31 — 0 scored + 10 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -172906,8 +175388,510 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 5,
-              "parts": 28,
+              "part": 31,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 15,
+            "questionCount": 10,
+            "unscoredCount": 10,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 10 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (10).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s3-varc-14": "CAT 2020",
+              "cat-archive-2020-s3-varc-15": "CAT 2020",
+              "cat-archive-2020-s3-varc-16": "CAT 2020",
+              "cat-archive-2020-s3-varc-17": "CAT 2020",
+              "cat-archive-2020-s3-varc-18": "CAT 2020",
+              "cat-archive-2020-s3-varc-20": "CAT 2020",
+              "cat-archive-2020-s3-varc-22": "CAT 2020",
+              "cat-archive-2020-s3-varc-23": "CAT 2020",
+              "cat-archive-2020-s3-varc-25": "CAT 2020",
+              "cat-archive-2020-s3-varc-26": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 10,
+                "questionIds": [
+                  "cat-archive-2020-s3-varc-14",
+                  "cat-archive-2020-s3-varc-15",
+                  "cat-archive-2020-s3-varc-16",
+                  "cat-archive-2020-s3-varc-17",
+                  "cat-archive-2020-s3-varc-18",
+                  "cat-archive-2020-s3-varc-20",
+                  "cat-archive-2020-s3-varc-22",
+                  "cat-archive-2020-s3-varc-23",
+                  "cat-archive-2020-s3-varc-25",
+                  "cat-archive-2020-s3-varc-26"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-32",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 32 — 0 scored + 9 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 32,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 14,
+            "questionCount": 9,
+            "unscoredCount": 9,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 9 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (9).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s2-varc-15": "CAT 2020",
+              "cat-archive-2020-s2-varc-16": "CAT 2020",
+              "cat-archive-2020-s2-varc-17": "CAT 2020",
+              "cat-archive-2020-s2-varc-18": "CAT 2020",
+              "cat-archive-2020-s2-varc-19": "CAT 2020",
+              "cat-archive-2020-s2-varc-20": "CAT 2020",
+              "cat-archive-2020-s2-varc-24": "CAT 2020",
+              "cat-archive-2020-s2-varc-25": "CAT 2020",
+              "cat-archive-2020-s2-varc-26": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 9,
+                "questionIds": [
+                  "cat-archive-2020-s2-varc-15",
+                  "cat-archive-2020-s2-varc-16",
+                  "cat-archive-2020-s2-varc-17",
+                  "cat-archive-2020-s2-varc-18",
+                  "cat-archive-2020-s2-varc-19",
+                  "cat-archive-2020-s2-varc-20",
+                  "cat-archive-2020-s2-varc-24",
+                  "cat-archive-2020-s2-varc-25",
+                  "cat-archive-2020-s2-varc-26"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-33",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 33 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 33,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s2-varc-01": "CAT 2021",
+              "cat-archive-2021-s2-varc-02": "CAT 2021",
+              "cat-archive-2021-s2-varc-03": "CAT 2021",
+              "cat-archive-2021-s2-varc-04": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2021-s2-varc-01",
+                  "cat-archive-2021-s2-varc-02",
+                  "cat-archive-2021-s2-varc-03",
+                  "cat-archive-2021-s2-varc-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-34",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 34 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 34,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s3-varc-01": "CAT 2021",
+              "cat-archive-2021-s3-varc-02": "CAT 2021",
+              "cat-archive-2021-s3-varc-03": "CAT 2021",
+              "cat-archive-2021-s3-varc-04": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2021-s3-varc-01",
+                  "cat-archive-2021-s3-varc-02",
+                  "cat-archive-2021-s3-varc-03",
+                  "cat-archive-2021-s3-varc-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-35",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 35 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 35,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s2-varc-05": "CAT 2021",
+              "cat-archive-2021-s2-varc-06": "CAT 2021",
+              "cat-archive-2021-s2-varc-07": "CAT 2021",
+              "cat-archive-2021-s2-varc-08": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2021-s2-varc-05",
+                  "cat-archive-2021-s2-varc-06",
+                  "cat-archive-2021-s2-varc-07",
+                  "cat-archive-2021-s2-varc-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-36",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 36 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 36,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s3-varc-05": "CAT 2021",
+              "cat-archive-2021-s3-varc-06": "CAT 2021",
+              "cat-archive-2021-s3-varc-07": "CAT 2021",
+              "cat-archive-2021-s3-varc-08": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2021-s3-varc-05",
+                  "cat-archive-2021-s3-varc-06",
+                  "cat-archive-2021-s3-varc-07",
+                  "cat-archive-2021-s3-varc-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-37",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 37 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 37,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s2-varc-09": "CAT 2021",
+              "cat-archive-2021-s2-varc-10": "CAT 2021",
+              "cat-archive-2021-s2-varc-11": "CAT 2021",
+              "cat-archive-2021-s2-varc-12": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2021-s2-varc-09",
+                  "cat-archive-2021-s2-varc-10",
+                  "cat-archive-2021-s2-varc-11",
+                  "cat-archive-2021-s2-varc-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-38",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 38 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 38,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s3-varc-09": "CAT 2021",
+              "cat-archive-2021-s3-varc-10": "CAT 2021",
+              "cat-archive-2021-s3-varc-11": "CAT 2021",
+              "cat-archive-2021-s3-varc-12": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2021-s3-varc-09",
+                  "cat-archive-2021-s3-varc-10",
+                  "cat-archive-2021-s3-varc-11",
+                  "cat-archive-2021-s3-varc-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-39",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 39 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 39,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s2-varc-13": "CAT 2021",
+              "cat-archive-2021-s2-varc-14": "CAT 2021",
+              "cat-archive-2021-s2-varc-15": "CAT 2021",
+              "cat-archive-2021-s2-varc-16": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2021-s2-varc-13",
+                  "cat-archive-2021-s2-varc-14",
+                  "cat-archive-2021-s2-varc-15",
+                  "cat-archive-2021-s2-varc-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-40",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 40 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 40,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s3-varc-13": "CAT 2021",
+              "cat-archive-2021-s3-varc-14": "CAT 2021",
+              "cat-archive-2021-s3-varc-15": "CAT 2021",
+              "cat-archive-2021-s3-varc-16": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2021-s3-varc-13",
+                  "cat-archive-2021-s3-varc-14",
+                  "cat-archive-2021-s3-varc-15",
+                  "cat-archive-2021-s3-varc-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-41",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 41 — 3 scored + 1 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 41,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -172943,9 +175927,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-6",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-42",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 6 — 4 previous-year questions",
+            "title": "Reading Comprehension — Set 42 — 4 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -172954,8 +175938,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 6,
-              "parts": 28,
+              "part": 42,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -172991,9 +175975,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-7",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-43",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 7 — 3 scored + 1 unscored",
+            "title": "Reading Comprehension — Set 43 — 3 scored + 1 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173002,8 +175986,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 7,
-              "parts": 28,
+              "part": 43,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173039,9 +176023,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-8",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-44",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 8 — 4 previous-year questions",
+            "title": "Reading Comprehension — Set 44 — 4 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173050,8 +176034,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 8,
-              "parts": 28,
+              "part": 44,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173087,9 +176071,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-9",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-45",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 9 — 4 previous-year questions",
+            "title": "Reading Comprehension — Set 45 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173098,8 +176082,392 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 9,
-              "parts": 28,
+              "part": 45,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s1-varc-01": "CAT 2022",
+              "cat-archive-2022-s1-varc-02": "CAT 2022",
+              "cat-archive-2022-s1-varc-03": "CAT 2022",
+              "cat-archive-2022-s1-varc-04": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2022-s1-varc-01",
+                  "cat-archive-2022-s1-varc-02",
+                  "cat-archive-2022-s1-varc-03",
+                  "cat-archive-2022-s1-varc-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-46",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 46 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 46,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s2-varc-01": "CAT 2022",
+              "cat-archive-2022-s2-varc-02": "CAT 2022",
+              "cat-archive-2022-s2-varc-03": "CAT 2022",
+              "cat-archive-2022-s2-varc-04": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2022-s2-varc-01",
+                  "cat-archive-2022-s2-varc-02",
+                  "cat-archive-2022-s2-varc-03",
+                  "cat-archive-2022-s2-varc-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-47",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 47 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 47,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s1-varc-05": "CAT 2022",
+              "cat-archive-2022-s1-varc-06": "CAT 2022",
+              "cat-archive-2022-s1-varc-07": "CAT 2022",
+              "cat-archive-2022-s1-varc-08": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2022-s1-varc-05",
+                  "cat-archive-2022-s1-varc-06",
+                  "cat-archive-2022-s1-varc-07",
+                  "cat-archive-2022-s1-varc-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-48",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 48 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 48,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s2-varc-05": "CAT 2022",
+              "cat-archive-2022-s2-varc-06": "CAT 2022",
+              "cat-archive-2022-s2-varc-07": "CAT 2022",
+              "cat-archive-2022-s2-varc-08": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2022-s2-varc-05",
+                  "cat-archive-2022-s2-varc-06",
+                  "cat-archive-2022-s2-varc-07",
+                  "cat-archive-2022-s2-varc-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-49",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 49 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 49,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s1-varc-09": "CAT 2022",
+              "cat-archive-2022-s1-varc-10": "CAT 2022",
+              "cat-archive-2022-s1-varc-11": "CAT 2022",
+              "cat-archive-2022-s1-varc-12": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2022-s1-varc-09",
+                  "cat-archive-2022-s1-varc-10",
+                  "cat-archive-2022-s1-varc-11",
+                  "cat-archive-2022-s1-varc-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-50",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 50 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 50,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s2-varc-09": "CAT 2022",
+              "cat-archive-2022-s2-varc-10": "CAT 2022",
+              "cat-archive-2022-s2-varc-11": "CAT 2022",
+              "cat-archive-2022-s2-varc-12": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2022-s2-varc-09",
+                  "cat-archive-2022-s2-varc-10",
+                  "cat-archive-2022-s2-varc-11",
+                  "cat-archive-2022-s2-varc-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-51",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 51 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 51,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s1-varc-13": "CAT 2022",
+              "cat-archive-2022-s1-varc-14": "CAT 2022",
+              "cat-archive-2022-s1-varc-15": "CAT 2022",
+              "cat-archive-2022-s1-varc-16": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2022-s1-varc-13",
+                  "cat-archive-2022-s1-varc-14",
+                  "cat-archive-2022-s1-varc-15",
+                  "cat-archive-2022-s1-varc-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-52",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 52 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 52,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s2-varc-13": "CAT 2022",
+              "cat-archive-2022-s2-varc-14": "CAT 2022",
+              "cat-archive-2022-s2-varc-15": "CAT 2022",
+              "cat-archive-2022-s2-varc-16": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2022-s2-varc-13",
+                  "cat-archive-2022-s2-varc-14",
+                  "cat-archive-2022-s2-varc-15",
+                  "cat-archive-2022-s2-varc-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-53",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 53 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 53,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173135,9 +176503,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-10",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-54",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 10 — 4 previous-year questions",
+            "title": "Reading Comprehension — Set 54 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173146,8 +176514,104 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 10,
-              "parts": 28,
+              "part": 54,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s2-varc-01": "CAT 2023",
+              "cat-archive-2023-s2-varc-02": "CAT 2023",
+              "cat-archive-2023-s2-varc-03": "CAT 2023",
+              "cat-archive-2023-s2-varc-04": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2023-s2-varc-01",
+                  "cat-archive-2023-s2-varc-02",
+                  "cat-archive-2023-s2-varc-03",
+                  "cat-archive-2023-s2-varc-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-55",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 55 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 55,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s3-varc-01": "CAT 2023",
+              "cat-archive-2023-s3-varc-02": "CAT 2023",
+              "cat-archive-2023-s3-varc-03": "CAT 2023",
+              "cat-archive-2023-s3-varc-04": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2023-s3-varc-01",
+                  "cat-archive-2023-s3-varc-02",
+                  "cat-archive-2023-s3-varc-03",
+                  "cat-archive-2023-s3-varc-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-56",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 56 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 56,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173183,9 +176647,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-11",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-57",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 11 — 4 previous-year questions",
+            "title": "Reading Comprehension — Set 57 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173194,8 +176658,104 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 11,
-              "parts": 28,
+              "part": 57,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s2-varc-05": "CAT 2023",
+              "cat-archive-2023-s2-varc-06": "CAT 2023",
+              "cat-archive-2023-s2-varc-07": "CAT 2023",
+              "cat-archive-2023-s2-varc-08": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2023-s2-varc-05",
+                  "cat-archive-2023-s2-varc-06",
+                  "cat-archive-2023-s2-varc-07",
+                  "cat-archive-2023-s2-varc-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-58",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 58 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 58,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s3-varc-05": "CAT 2023",
+              "cat-archive-2023-s3-varc-06": "CAT 2023",
+              "cat-archive-2023-s3-varc-07": "CAT 2023",
+              "cat-archive-2023-s3-varc-08": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2023-s3-varc-05",
+                  "cat-archive-2023-s3-varc-06",
+                  "cat-archive-2023-s3-varc-07",
+                  "cat-archive-2023-s3-varc-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-59",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 59 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 59,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173231,9 +176791,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-12",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-60",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 12 — 4 previous-year questions",
+            "title": "Reading Comprehension — Set 60 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173242,8 +176802,104 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 12,
-              "parts": 28,
+              "part": 60,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s2-varc-09": "CAT 2023",
+              "cat-archive-2023-s2-varc-10": "CAT 2023",
+              "cat-archive-2023-s2-varc-11": "CAT 2023",
+              "cat-archive-2023-s2-varc-12": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2023-s2-varc-09",
+                  "cat-archive-2023-s2-varc-10",
+                  "cat-archive-2023-s2-varc-11",
+                  "cat-archive-2023-s2-varc-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-61",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 61 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 61,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s3-varc-09": "CAT 2023",
+              "cat-archive-2023-s3-varc-10": "CAT 2023",
+              "cat-archive-2023-s3-varc-11": "CAT 2023",
+              "cat-archive-2023-s3-varc-12": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2023-s3-varc-09",
+                  "cat-archive-2023-s3-varc-10",
+                  "cat-archive-2023-s3-varc-11",
+                  "cat-archive-2023-s3-varc-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-62",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 62 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 62,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173279,9 +176935,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-13",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-63",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 13 — 4 previous-year questions",
+            "title": "Reading Comprehension — Set 63 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173290,8 +176946,106 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 13,
-              "parts": 28,
+              "part": 63,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s2-varc-13": "CAT 2023",
+              "cat-archive-2023-s2-varc-14": "CAT 2023",
+              "cat-archive-2023-s2-varc-15": "CAT 2023",
+              "cat-archive-2023-s2-varc-16": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2023-s2-varc-13",
+                  "cat-archive-2023-s2-varc-14",
+                  "cat-archive-2023-s2-varc-15",
+                  "cat-archive-2023-s2-varc-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-64",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 64 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 64,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s3-varc-13": "CAT 2023",
+              "cat-archive-2023-s3-varc-14": "CAT 2023",
+              "cat-archive-2023-s3-varc-15": "CAT 2023",
+              "cat-archive-2023-s3-varc-16": "CAT 2023",
+              "cat-archive-2023-s3-varc-17": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2023-s3-varc-13",
+                  "cat-archive-2023-s3-varc-14",
+                  "cat-archive-2023-s3-varc-15",
+                  "cat-archive-2023-s3-varc-16",
+                  "cat-archive-2023-s3-varc-17"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-65",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 65 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 65,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173327,9 +177081,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-14",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-66",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 14 — 4 previous-year questions",
+            "title": "Reading Comprehension — Set 66 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173338,8 +177092,106 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 14,
-              "parts": 28,
+              "part": 66,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s2-varc-02": "CAT 2024",
+              "cat-archive-2024-s2-varc-03": "CAT 2024",
+              "cat-archive-2024-s2-varc-04": "CAT 2024",
+              "cat-archive-2024-s2-varc-05": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2024-s2-varc-02",
+                  "cat-archive-2024-s2-varc-03",
+                  "cat-archive-2024-s2-varc-04",
+                  "cat-archive-2024-s2-varc-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-67",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 67 — 0 scored + 5 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 67,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s3-varc-04": "CAT 2024",
+              "cat-archive-2024-s3-varc-05": "CAT 2024",
+              "cat-archive-2024-s3-varc-06": "CAT 2024",
+              "cat-archive-2024-s3-varc-07": "CAT 2024",
+              "cat-archive-2024-s3-varc-08": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2024-s3-varc-04",
+                  "cat-archive-2024-s3-varc-05",
+                  "cat-archive-2024-s3-varc-06",
+                  "cat-archive-2024-s3-varc-07",
+                  "cat-archive-2024-s3-varc-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-68",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 68 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 68,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173375,9 +177227,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-15",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-69",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 15 — 4 previous-year questions",
+            "title": "Reading Comprehension — Set 69 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173386,8 +177238,152 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 15,
-              "parts": 28,
+              "part": 69,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s2-varc-08": "CAT 2024",
+              "cat-archive-2024-s2-varc-09": "CAT 2024",
+              "cat-archive-2024-s2-varc-10": "CAT 2024",
+              "cat-archive-2024-s2-varc-11": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2024-s2-varc-08",
+                  "cat-archive-2024-s2-varc-09",
+                  "cat-archive-2024-s2-varc-10",
+                  "cat-archive-2024-s2-varc-11"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-70",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 70 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 70,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s3-varc-09": "CAT 2024",
+              "cat-archive-2024-s3-varc-10": "CAT 2024",
+              "cat-archive-2024-s3-varc-11": "CAT 2024",
+              "cat-archive-2024-s3-varc-12": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2024-s3-varc-09",
+                  "cat-archive-2024-s3-varc-10",
+                  "cat-archive-2024-s3-varc-11",
+                  "cat-archive-2024-s3-varc-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-71",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 71 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 71,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s2-varc-12": "CAT 2024",
+              "cat-archive-2024-s2-varc-13": "CAT 2024",
+              "cat-archive-2024-s2-varc-14": "CAT 2024",
+              "cat-archive-2024-s2-varc-15": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2024-s2-varc-12",
+                  "cat-archive-2024-s2-varc-13",
+                  "cat-archive-2024-s2-varc-14",
+                  "cat-archive-2024-s2-varc-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-72",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 72 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 72,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173423,9 +177419,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-16",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-73",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 16 — 4 previous-year questions",
+            "title": "Reading Comprehension — Set 73 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173434,8 +177430,56 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 16,
-              "parts": 28,
+              "part": 73,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s3-varc-14": "CAT 2024",
+              "cat-archive-2024-s3-varc-15": "CAT 2024",
+              "cat-archive-2024-s3-varc-16": "CAT 2024",
+              "cat-archive-2024-s3-varc-17": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2024-s3-varc-14",
+                  "cat-archive-2024-s3-varc-15",
+                  "cat-archive-2024-s3-varc-16",
+                  "cat-archive-2024-s3-varc-17"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-74",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 74 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 74,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173471,9 +177515,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-17",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-75",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 17 — 0 scored + 3 unscored",
+            "title": "Reading Comprehension — Set 75 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173482,23 +177526,24 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 17,
-              "parts": 28,
+              "part": 75,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
-            "questionCount": 3,
-            "unscoredCount": 3,
+            "questionCount": 4,
+            "unscoredCount": 4,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (3).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2024",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-2-varc-01": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-02": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-04": "CAT 2025"
+              "cat-archive-2024-s2-varc-18": "CAT 2024",
+              "cat-archive-2024-s2-varc-19": "CAT 2024",
+              "cat-archive-2024-s2-varc-20": "CAT 2024",
+              "cat-archive-2024-s2-varc-21": "CAT 2024"
             },
             "crossTopic": {},
             "sections": [
@@ -173507,19 +177552,20 @@ window.ORBIT_MOCK_DATA = {
                 "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-2-varc-01",
-                  "cat-pyq-2025-slot-2-varc-02",
-                  "cat-pyq-2025-slot-2-varc-04"
+                  "cat-archive-2024-s2-varc-18",
+                  "cat-archive-2024-s2-varc-19",
+                  "cat-archive-2024-s2-varc-20",
+                  "cat-archive-2024-s2-varc-21"
                 ]
               }
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-18",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-76",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 18 — 0 scored + 3 unscored",
+            "title": "Reading Comprehension — Set 76 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173528,23 +177574,24 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 18,
-              "parts": 28,
+              "part": 76,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
-            "questionCount": 3,
-            "unscoredCount": 3,
+            "questionCount": 4,
+            "unscoredCount": 4,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (3).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2024",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-3-varc-03": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-04": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-06": "CAT 2025"
+              "cat-archive-2024-s3-varc-21": "CAT 2024",
+              "cat-archive-2024-s3-varc-22": "CAT 2024",
+              "cat-archive-2024-s3-varc-23": "CAT 2024",
+              "cat-archive-2024-s3-varc-24": "CAT 2024"
             },
             "crossTopic": {},
             "sections": [
@@ -173553,19 +177600,20 @@ window.ORBIT_MOCK_DATA = {
                 "short": "VARC",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-3-varc-03",
-                  "cat-pyq-2025-slot-3-varc-04",
-                  "cat-pyq-2025-slot-3-varc-06"
+                  "cat-archive-2024-s3-varc-21",
+                  "cat-archive-2024-s3-varc-22",
+                  "cat-archive-2024-s3-varc-23",
+                  "cat-archive-2024-s3-varc-24"
                 ]
               }
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-19",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-77",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 19 — 0 scored + 4 unscored",
+            "title": "Reading Comprehension — Set 77 — 0 scored + 6 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173574,8 +177622,60 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 19,
-              "parts": 28,
+              "part": 77,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s1-varc-01": "CAT 2025",
+              "cat-archive-2025-s1-varc-02": "CAT 2025",
+              "cat-archive-2025-s1-varc-03": "CAT 2025",
+              "cat-archive-2025-s1-varc-04": "CAT 2025",
+              "cat-archive-2025-s1-varc-06": "CAT 2025",
+              "cat-archive-2025-s1-varc-07": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-archive-2025-s1-varc-01",
+                  "cat-archive-2025-s1-varc-02",
+                  "cat-archive-2025-s1-varc-03",
+                  "cat-archive-2025-s1-varc-04",
+                  "cat-archive-2025-s1-varc-06",
+                  "cat-archive-2025-s1-varc-07"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-78",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 78 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 78,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173588,10 +177688,10 @@ window.ORBIT_MOCK_DATA = {
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2025",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-1-varc-06": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-07": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-08": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-09": "CAT 2025"
+              "cat-archive-2025-s2-varc-02": "CAT 2025",
+              "cat-archive-2025-s2-varc-03": "CAT 2025",
+              "cat-archive-2025-s2-varc-04": "CAT 2025",
+              "cat-archive-2025-s2-varc-05": "CAT 2025"
             },
             "crossTopic": {},
             "sections": [
@@ -173602,18 +177702,18 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-1-varc-06",
-                  "cat-pyq-2025-slot-1-varc-07",
-                  "cat-pyq-2025-slot-1-varc-08",
-                  "cat-pyq-2025-slot-1-varc-09"
+                  "cat-archive-2025-s2-varc-02",
+                  "cat-archive-2025-s2-varc-03",
+                  "cat-archive-2025-s2-varc-04",
+                  "cat-archive-2025-s2-varc-05"
                 ]
               }
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-20",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-79",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 20 — 0 scored + 4 unscored",
+            "title": "Reading Comprehension — Set 79 — 0 scored + 5 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173622,8 +177722,218 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 20,
-              "parts": 28,
+              "part": 79,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s3-varc-03": "CAT 2025",
+              "cat-archive-2025-s3-varc-04": "CAT 2025",
+              "cat-archive-2025-s3-varc-05": "CAT 2025",
+              "cat-archive-2025-s3-varc-06": "CAT 2025",
+              "cat-archive-2025-s3-varc-07": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2025-s3-varc-03",
+                  "cat-archive-2025-s3-varc-04",
+                  "cat-archive-2025-s3-varc-05",
+                  "cat-archive-2025-s3-varc-06",
+                  "cat-archive-2025-s3-varc-07"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-80",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 80 — 0 scored + 7 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 80,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 7,
+            "unscoredCount": 7,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 7 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (7).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s2-varc-07": "CAT 2025",
+              "cat-archive-2025-s2-varc-08": "CAT 2025",
+              "cat-archive-2025-s2-varc-09": "CAT 2025",
+              "cat-archive-2025-s2-varc-10": "CAT 2025",
+              "cat-archive-2025-s2-varc-12": "CAT 2025",
+              "cat-archive-2025-s2-varc-13": "CAT 2025",
+              "cat-archive-2025-s2-varc-14": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 7,
+                "questionIds": [
+                  "cat-archive-2025-s2-varc-07",
+                  "cat-archive-2025-s2-varc-08",
+                  "cat-archive-2025-s2-varc-09",
+                  "cat-archive-2025-s2-varc-10",
+                  "cat-archive-2025-s2-varc-12",
+                  "cat-archive-2025-s2-varc-13",
+                  "cat-archive-2025-s2-varc-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-81",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 81 — 0 scored + 7 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 81,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 7,
+            "unscoredCount": 7,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 7 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (7).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s3-varc-08": "CAT 2025",
+              "cat-archive-2025-s3-varc-09": "CAT 2025",
+              "cat-archive-2025-s3-varc-10": "CAT 2025",
+              "cat-archive-2025-s3-varc-11": "CAT 2025",
+              "cat-archive-2025-s3-varc-13": "CAT 2025",
+              "cat-archive-2025-s3-varc-14": "CAT 2025",
+              "cat-archive-2025-s3-varc-15": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 7,
+                "questionIds": [
+                  "cat-archive-2025-s3-varc-08",
+                  "cat-archive-2025-s3-varc-09",
+                  "cat-archive-2025-s3-varc-10",
+                  "cat-archive-2025-s3-varc-11",
+                  "cat-archive-2025-s3-varc-13",
+                  "cat-archive-2025-s3-varc-14",
+                  "cat-archive-2025-s3-varc-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-82",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 82 — 0 scored + 6 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 82,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s1-varc-09": "CAT 2025",
+              "cat-archive-2025-s1-varc-10": "CAT 2025",
+              "cat-archive-2025-s1-varc-11": "CAT 2025",
+              "cat-archive-2025-s1-varc-12": "CAT 2025",
+              "cat-archive-2025-s1-varc-13": "CAT 2025",
+              "cat-archive-2025-s1-varc-16": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-archive-2025-s1-varc-09",
+                  "cat-archive-2025-s1-varc-10",
+                  "cat-archive-2025-s1-varc-11",
+                  "cat-archive-2025-s1-varc-12",
+                  "cat-archive-2025-s1-varc-13",
+                  "cat-archive-2025-s1-varc-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-83",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 83 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 83,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173636,10 +177946,10 @@ window.ORBIT_MOCK_DATA = {
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2025",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-3-varc-07": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-08": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-09": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-10": "CAT 2025"
+              "cat-archive-2025-s2-varc-16": "CAT 2025",
+              "cat-archive-2025-s2-varc-17": "CAT 2025",
+              "cat-archive-2025-s2-varc-18": "CAT 2025",
+              "cat-archive-2025-s2-varc-19": "CAT 2025"
             },
             "crossTopic": {},
             "sections": [
@@ -173650,18 +177960,18 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-3-varc-07",
-                  "cat-pyq-2025-slot-3-varc-08",
-                  "cat-pyq-2025-slot-3-varc-09",
-                  "cat-pyq-2025-slot-3-varc-10"
+                  "cat-archive-2025-s2-varc-16",
+                  "cat-archive-2025-s2-varc-17",
+                  "cat-archive-2025-s2-varc-18",
+                  "cat-archive-2025-s2-varc-19"
                 ]
               }
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-21",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-84",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 21 — 0 scored + 3 unscored",
+            "title": "Reading Comprehension — Set 84 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173670,278 +177980,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 21,
-              "parts": 28,
-              "topic": "Reading Comprehension"
-            },
-            "durationMin": 10,
-            "questionCount": 3,
-            "unscoredCount": 3,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (3).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
-            "sourceByQuestion": {
-              "cat-pyq-2025-slot-1-varc-10": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-11": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-13": "CAT 2025"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "VARC",
-                "label": "Reading Comprehension",
-                "qtype": "mixed",
-                "count": 3,
-                "questionIds": [
-                  "cat-pyq-2025-slot-1-varc-10",
-                  "cat-pyq-2025-slot-1-varc-11",
-                  "cat-pyq-2025-slot-1-varc-13"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-22",
-            "kind": "topicmock",
-            "title": "Reading Comprehension — Set 22 — 0 scored + 2 unscored",
-            "subject": "VARC",
-            "category": "VARC",
-            "subcategory": "Verbal Ability",
-            "section": "varc",
-            "subtopicGroup": "Reading Comprehension",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 22,
-              "parts": 28,
-              "topic": "Reading Comprehension"
-            },
-            "durationMin": 10,
-            "questionCount": 2,
-            "unscoredCount": 2,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 2 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (2).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
-            "sourceByQuestion": {
-              "cat-pyq-2025-slot-2-varc-09": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-10": "CAT 2025"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "VARC",
-                "label": "Reading Comprehension",
-                "qtype": "mixed",
-                "count": 2,
-                "questionIds": [
-                  "cat-pyq-2025-slot-2-varc-09",
-                  "cat-pyq-2025-slot-2-varc-10"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-23",
-            "kind": "topicmock",
-            "title": "Reading Comprehension — Set 23 — 0 scored + 3 unscored",
-            "subject": "VARC",
-            "category": "VARC",
-            "subcategory": "Verbal Ability",
-            "section": "varc",
-            "subtopicGroup": "Reading Comprehension",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 23,
-              "parts": 28,
-              "topic": "Reading Comprehension"
-            },
-            "durationMin": 10,
-            "questionCount": 3,
-            "unscoredCount": 3,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (3).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
-            "sourceByQuestion": {
-              "cat-pyq-2025-slot-3-varc-11": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-13": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-14": "CAT 2025"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "VARC",
-                "label": "Reading Comprehension",
-                "qtype": "mixed",
-                "count": 3,
-                "questionIds": [
-                  "cat-pyq-2025-slot-3-varc-11",
-                  "cat-pyq-2025-slot-3-varc-13",
-                  "cat-pyq-2025-slot-3-varc-14"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-24",
-            "kind": "topicmock",
-            "title": "Reading Comprehension — Set 24 — 0 scored + 3 unscored",
-            "subject": "VARC",
-            "category": "VARC",
-            "subcategory": "Verbal Ability",
-            "section": "varc",
-            "subtopicGroup": "Reading Comprehension",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 24,
-              "parts": 28,
-              "topic": "Reading Comprehension"
-            },
-            "durationMin": 10,
-            "questionCount": 3,
-            "unscoredCount": 3,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (3).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
-            "sourceByQuestion": {
-              "cat-pyq-2025-slot-2-varc-17": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-18": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-20": "CAT 2025"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "VARC",
-                "label": "Reading Comprehension",
-                "qtype": "mixed",
-                "count": 3,
-                "questionIds": [
-                  "cat-pyq-2025-slot-2-varc-17",
-                  "cat-pyq-2025-slot-2-varc-18",
-                  "cat-pyq-2025-slot-2-varc-20"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-25",
-            "kind": "topicmock",
-            "title": "Reading Comprehension — Set 25 — 0 scored + 2 unscored",
-            "subject": "VARC",
-            "category": "VARC",
-            "subcategory": "Verbal Ability",
-            "section": "varc",
-            "subtopicGroup": "Reading Comprehension",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 25,
-              "parts": 28,
-              "topic": "Reading Comprehension"
-            },
-            "durationMin": 10,
-            "questionCount": 2,
-            "unscoredCount": 2,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 2 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (2).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
-            "sourceByQuestion": {
-              "cat-pyq-2025-slot-1-varc-17": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-18": "CAT 2025"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "VARC",
-                "label": "Reading Comprehension",
-                "qtype": "mixed",
-                "count": 2,
-                "questionIds": [
-                  "cat-pyq-2025-slot-1-varc-17",
-                  "cat-pyq-2025-slot-1-varc-18"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-26",
-            "kind": "topicmock",
-            "title": "Reading Comprehension — Set 26 — 0 scored + 2 unscored",
-            "subject": "VARC",
-            "category": "VARC",
-            "subcategory": "Verbal Ability",
-            "section": "varc",
-            "subtopicGroup": "Reading Comprehension",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 26,
-              "parts": 28,
-              "topic": "Reading Comprehension"
-            },
-            "durationMin": 10,
-            "questionCount": 2,
-            "unscoredCount": 2,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 2 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (2).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
-            "sourceByQuestion": {
-              "cat-pyq-2025-slot-2-varc-21": "CAT 2025",
-              "cat-pyq-2025-slot-2-varc-23": "CAT 2025"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "VARC",
-                "label": "Reading Comprehension",
-                "qtype": "mixed",
-                "count": 2,
-                "questionIds": [
-                  "cat-pyq-2025-slot-2-varc-21",
-                  "cat-pyq-2025-slot-2-varc-23"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-27",
-            "kind": "topicmock",
-            "title": "Reading Comprehension — Set 27 — 0 scored + 4 unscored",
-            "subject": "VARC",
-            "category": "VARC",
-            "subcategory": "Verbal Ability",
-            "section": "varc",
-            "subtopicGroup": "Reading Comprehension",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 27,
-              "parts": 28,
+              "part": 84,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -173954,10 +177994,10 @@ window.ORBIT_MOCK_DATA = {
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2025",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-1-varc-21": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-22": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-23": "CAT 2025",
-              "cat-pyq-2025-slot-1-varc-24": "CAT 2025"
+              "cat-archive-2025-s1-varc-17": "CAT 2025",
+              "cat-archive-2025-s1-varc-18": "CAT 2025",
+              "cat-archive-2025-s1-varc-19": "CAT 2025",
+              "cat-archive-2025-s1-varc-20": "CAT 2025"
             },
             "crossTopic": {},
             "sections": [
@@ -173968,18 +178008,18 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-1-varc-21",
-                  "cat-pyq-2025-slot-1-varc-22",
-                  "cat-pyq-2025-slot-1-varc-23",
-                  "cat-pyq-2025-slot-1-varc-24"
+                  "cat-archive-2025-s1-varc-17",
+                  "cat-archive-2025-s1-varc-18",
+                  "cat-archive-2025-s1-varc-19",
+                  "cat-archive-2025-s1-varc-20"
                 ]
               }
             ]
           },
           {
-            "id": "topic-mock-varc-cat-reading-comprehension-set-28",
+            "id": "topic-mock-varc-cat-reading-comprehension-set-85",
             "kind": "topicmock",
-            "title": "Reading Comprehension — Set 28 — 0 scored + 4 unscored",
+            "title": "Reading Comprehension — Set 85 — 0 scored + 4 unscored",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -173988,8 +178028,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 28,
-              "parts": 28,
+              "part": 85,
+              "parts": 88,
               "topic": "Reading Comprehension"
             },
             "durationMin": 10,
@@ -174002,10 +178042,10 @@ window.ORBIT_MOCK_DATA = {
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2025",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-3-varc-21": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-22": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-23": "CAT 2025",
-              "cat-pyq-2025-slot-3-varc-24": "CAT 2025"
+              "cat-archive-2025-s3-varc-17": "CAT 2025",
+              "cat-archive-2025-s3-varc-18": "CAT 2025",
+              "cat-archive-2025-s3-varc-19": "CAT 2025",
+              "cat-archive-2025-s3-varc-20": "CAT 2025"
             },
             "crossTopic": {},
             "sections": [
@@ -174016,10 +178056,154 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-3-varc-21",
-                  "cat-pyq-2025-slot-3-varc-22",
-                  "cat-pyq-2025-slot-3-varc-23",
-                  "cat-pyq-2025-slot-3-varc-24"
+                  "cat-archive-2025-s3-varc-17",
+                  "cat-archive-2025-s3-varc-18",
+                  "cat-archive-2025-s3-varc-19",
+                  "cat-archive-2025-s3-varc-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-86",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 86 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 86,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s2-varc-20": "CAT 2025",
+              "cat-archive-2025-s2-varc-21": "CAT 2025",
+              "cat-archive-2025-s2-varc-22": "CAT 2025",
+              "cat-archive-2025-s2-varc-23": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s2-varc-20",
+                  "cat-archive-2025-s2-varc-21",
+                  "cat-archive-2025-s2-varc-22",
+                  "cat-archive-2025-s2-varc-23"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-87",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 87 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 87,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s1-varc-21": "CAT 2025",
+              "cat-archive-2025-s1-varc-22": "CAT 2025",
+              "cat-archive-2025-s1-varc-23": "CAT 2025",
+              "cat-archive-2025-s1-varc-24": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s1-varc-21",
+                  "cat-archive-2025-s1-varc-22",
+                  "cat-archive-2025-s1-varc-23",
+                  "cat-archive-2025-s1-varc-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-cat-reading-comprehension-set-88",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 88 — 0 scored + 4 unscored",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 88,
+              "parts": 88,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s3-varc-21": "CAT 2025",
+              "cat-archive-2025-s3-varc-22": "CAT 2025",
+              "cat-archive-2025-s3-varc-23": "CAT 2025",
+              "cat-archive-2025-s3-varc-24": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "VARC",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s3-varc-21",
+                  "cat-archive-2025-s3-varc-22",
+                  "cat-archive-2025-s3-varc-23",
+                  "cat-archive-2025-s3-varc-24"
                 ]
               }
             ]
@@ -175425,7 +179609,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-cat-logical-reasoning-set-1",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 1 — 4 previous-year questions",
+            "title": "Logical Reasoning — Set 1 — 6 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -175435,55 +179619,7 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 31,
-              "topic": "Logical Reasoning"
-            },
-            "durationMin": 10,
-            "questionCount": 4,
-            "unscoredCount": 0,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (4).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2020",
-            "sourceByQuestion": {
-              "cat-pyq-2020-dilr-01": "CAT 2020",
-              "cat-pyq-2020-dilr-02": "CAT 2020",
-              "cat-pyq-2020-dilr-03": "CAT 2020",
-              "cat-pyq-2020-dilr-04": "CAT 2020"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "LRDI",
-                "label": "Logical Reasoning",
-                "qtype": "mixed",
-                "count": 4,
-                "questionIds": [
-                  "cat-pyq-2020-dilr-01",
-                  "cat-pyq-2020-dilr-02",
-                  "cat-pyq-2020-dilr-03",
-                  "cat-pyq-2020-dilr-04"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-2",
-            "kind": "topicmock",
-            "title": "Logical Reasoning — Set 2 — 6 previous-year questions",
-            "subject": "LRDI",
-            "category": "LRDI",
-            "subcategory": "Logical Reasoning",
-            "section": "lrdi",
-            "subtopicGroup": "Logical Reasoning",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 2,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -175523,9 +179659,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-3",
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-2",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 3 — 6 previous-year questions",
+            "title": "Logical Reasoning — Set 2 — 4 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -175534,60 +179670,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 3,
-              "parts": 31,
-              "topic": "Logical Reasoning"
-            },
-            "durationMin": 10,
-            "questionCount": 6,
-            "unscoredCount": 0,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (6).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2020",
-            "sourceByQuestion": {
-              "cat-pyq-2020-dilr-11": "CAT 2020",
-              "cat-pyq-2020-dilr-12": "CAT 2020",
-              "cat-pyq-2020-dilr-13": "CAT 2020",
-              "cat-pyq-2020-dilr-14": "CAT 2020",
-              "cat-pyq-2020-dilr-15": "CAT 2020",
-              "cat-pyq-2020-dilr-16": "CAT 2020"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "LRDI",
-                "label": "Logical Reasoning",
-                "qtype": "mixed",
-                "count": 6,
-                "questionIds": [
-                  "cat-pyq-2020-dilr-11",
-                  "cat-pyq-2020-dilr-12",
-                  "cat-pyq-2020-dilr-13",
-                  "cat-pyq-2020-dilr-14",
-                  "cat-pyq-2020-dilr-15",
-                  "cat-pyq-2020-dilr-16"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-4",
-            "kind": "topicmock",
-            "title": "Logical Reasoning — Set 4 — 4 previous-year questions",
-            "subject": "LRDI",
-            "category": "LRDI",
-            "subcategory": "Logical Reasoning",
-            "section": "lrdi",
-            "subtopicGroup": "Logical Reasoning",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 4,
-              "parts": 31,
+              "part": 2,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -175623,9 +179707,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-5",
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-3",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 5 — 4 previous-year questions",
+            "title": "Logical Reasoning — Set 3 — 4 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -175634,8 +179718,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 0,
             "topicMock": {
               "institute": "cat",
-              "part": 5,
-              "parts": 31,
+              "part": 3,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -175671,9 +179755,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-6",
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-4",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 6 — 4 previous-year questions",
+            "title": "Logical Reasoning — Set 4 — 4 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -175682,108 +179766,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 6,
-              "parts": 31,
-              "topic": "Logical Reasoning"
-            },
-            "durationMin": 10,
-            "questionCount": 4,
-            "unscoredCount": 0,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (4).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2021",
-            "sourceByQuestion": {
-              "cat-pyq-2021-dilr-01": "CAT 2021",
-              "cat-pyq-2021-dilr-02": "CAT 2021",
-              "cat-pyq-2021-dilr-03": "CAT 2021",
-              "cat-pyq-2021-dilr-04": "CAT 2021"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "LRDI",
-                "label": "Logical Reasoning",
-                "qtype": "mixed",
-                "count": 4,
-                "questionIds": [
-                  "cat-pyq-2021-dilr-01",
-                  "cat-pyq-2021-dilr-02",
-                  "cat-pyq-2021-dilr-03",
-                  "cat-pyq-2021-dilr-04"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-7",
-            "kind": "topicmock",
-            "title": "Logical Reasoning — Set 7 — 6 previous-year questions",
-            "subject": "LRDI",
-            "category": "LRDI",
-            "subcategory": "Logical Reasoning",
-            "section": "lrdi",
-            "subtopicGroup": "Logical Reasoning",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 7,
-              "parts": 31,
-              "topic": "Logical Reasoning"
-            },
-            "durationMin": 10,
-            "questionCount": 6,
-            "unscoredCount": 0,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (6).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2021",
-            "sourceByQuestion": {
-              "cat-pyq-2021-dilr-05": "CAT 2021",
-              "cat-pyq-2021-dilr-06": "CAT 2021",
-              "cat-pyq-2021-dilr-07": "CAT 2021",
-              "cat-pyq-2021-dilr-08": "CAT 2021",
-              "cat-pyq-2021-dilr-09": "CAT 2021",
-              "cat-pyq-2021-dilr-10": "CAT 2021"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "LRDI",
-                "label": "Logical Reasoning",
-                "qtype": "mixed",
-                "count": 6,
-                "questionIds": [
-                  "cat-pyq-2021-dilr-05",
-                  "cat-pyq-2021-dilr-06",
-                  "cat-pyq-2021-dilr-07",
-                  "cat-pyq-2021-dilr-08",
-                  "cat-pyq-2021-dilr-09",
-                  "cat-pyq-2021-dilr-10"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-8",
-            "kind": "topicmock",
-            "title": "Logical Reasoning — Set 8 — 4 previous-year questions",
-            "subject": "LRDI",
-            "category": "LRDI",
-            "subcategory": "Logical Reasoning",
-            "section": "lrdi",
-            "subtopicGroup": "Logical Reasoning",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 8,
-              "parts": 31,
+              "part": 4,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -175819,9 +179803,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-9",
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-5",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 9 — 6 previous-year questions",
+            "title": "Logical Reasoning — Set 5 — 5 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -175830,60 +179814,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 9,
-              "parts": 31,
-              "topic": "Logical Reasoning"
-            },
-            "durationMin": 10,
-            "questionCount": 6,
-            "unscoredCount": 0,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (6).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2021",
-            "sourceByQuestion": {
-              "cat-pyq-2021-dilr-15": "CAT 2021",
-              "cat-pyq-2021-dilr-16": "CAT 2021",
-              "cat-pyq-2021-dilr-17": "CAT 2021",
-              "cat-pyq-2021-dilr-18": "CAT 2021",
-              "cat-pyq-2021-dilr-19": "CAT 2021",
-              "cat-pyq-2021-dilr-20": "CAT 2021"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "LRDI",
-                "label": "Logical Reasoning",
-                "qtype": "mixed",
-                "count": 6,
-                "questionIds": [
-                  "cat-pyq-2021-dilr-15",
-                  "cat-pyq-2021-dilr-16",
-                  "cat-pyq-2021-dilr-17",
-                  "cat-pyq-2021-dilr-18",
-                  "cat-pyq-2021-dilr-19",
-                  "cat-pyq-2021-dilr-20"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-10",
-            "kind": "topicmock",
-            "title": "Logical Reasoning — Set 10 — 5 previous-year questions",
-            "subject": "LRDI",
-            "category": "LRDI",
-            "subcategory": "Logical Reasoning",
-            "section": "lrdi",
-            "subtopicGroup": "Logical Reasoning",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 10,
-              "parts": 31,
+              "part": 5,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -175921,9 +179853,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-11",
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-6",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 11 — 4 scored + 1 unscored",
+            "title": "Logical Reasoning — Set 6 — 5 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -175932,58 +179864,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 11,
-              "parts": 31,
-              "topic": "Logical Reasoning"
-            },
-            "durationMin": 10,
-            "questionCount": 5,
-            "unscoredCount": 1,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2023",
-            "sourceByQuestion": {
-              "cat-pyq-2023-dilr-06": "CAT 2023",
-              "cat-pyq-2023-dilr-07": "CAT 2023",
-              "cat-pyq-2023-dilr-08": "CAT 2023",
-              "cat-pyq-2023-dilr-09": "CAT 2023",
-              "cat-pyq-2023-dilr-10": "CAT 2023"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "LRDI",
-                "label": "Logical Reasoning",
-                "qtype": "mixed",
-                "count": 5,
-                "questionIds": [
-                  "cat-pyq-2023-dilr-06",
-                  "cat-pyq-2023-dilr-07",
-                  "cat-pyq-2023-dilr-08",
-                  "cat-pyq-2023-dilr-09",
-                  "cat-pyq-2023-dilr-10"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-12",
-            "kind": "topicmock",
-            "title": "Logical Reasoning — Set 12 — 5 previous-year questions",
-            "subject": "LRDI",
-            "category": "LRDI",
-            "subcategory": "Logical Reasoning",
-            "section": "lrdi",
-            "subtopicGroup": "Logical Reasoning",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 12,
-              "parts": 31,
+              "part": 6,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -176021,9 +179903,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-13",
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-7",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 13 — 5 previous-year questions",
+            "title": "Logical Reasoning — Set 7 — 5 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -176032,8 +179914,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 13,
-              "parts": 31,
+              "part": 7,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -176071,9 +179953,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-14",
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-8",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 14 — 5 previous-year questions",
+            "title": "Logical Reasoning — Set 8 — 5 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -176082,8 +179964,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 14,
-              "parts": 31,
+              "part": 8,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -176121,9 +180003,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-15",
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-9",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 15 — 5 previous-year questions",
+            "title": "Logical Reasoning — Set 9 — 5 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -176132,8 +180014,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 15,
-              "parts": 31,
+              "part": 9,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -176171,9 +180053,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-16",
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-10",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 16 — 4 previous-year questions",
+            "title": "Logical Reasoning — Set 10 — 0 scored + 4 unscored",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -176182,24 +180064,24 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 16,
-              "parts": 31,
+              "part": 10,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
             "questionCount": 4,
-            "unscoredCount": 0,
+            "unscoredCount": 4,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2024",
+            "sources": "CAT 2018",
             "sourceByQuestion": {
-              "cat-pyq-2024-dilr-19": "CAT 2024",
-              "cat-pyq-2024-dilr-20": "CAT 2024",
-              "cat-pyq-2024-dilr-21": "CAT 2024",
-              "cat-pyq-2024-dilr-22": "CAT 2024"
+              "cat-archive-2018-s1-dilr-05": "CAT 2018",
+              "cat-archive-2018-s1-dilr-06": "CAT 2018",
+              "cat-archive-2018-s1-dilr-07": "CAT 2018",
+              "cat-archive-2018-s1-dilr-08": "CAT 2018"
             },
             "crossTopic": {},
             "sections": [
@@ -176210,10 +180092,298 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2024-dilr-19",
-                  "cat-pyq-2024-dilr-20",
-                  "cat-pyq-2024-dilr-21",
-                  "cat-pyq-2024-dilr-22"
+                  "cat-archive-2018-s1-dilr-05",
+                  "cat-archive-2018-s1-dilr-06",
+                  "cat-archive-2018-s1-dilr-07",
+                  "cat-archive-2018-s1-dilr-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-11",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 11 — 0 scored + 4 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 11,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-dilr-09": "CAT 2018",
+              "cat-archive-2018-s1-dilr-10": "CAT 2018",
+              "cat-archive-2018-s1-dilr-11": "CAT 2018",
+              "cat-archive-2018-s1-dilr-12": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s1-dilr-09",
+                  "cat-archive-2018-s1-dilr-10",
+                  "cat-archive-2018-s1-dilr-11",
+                  "cat-archive-2018-s1-dilr-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-12",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 12 — 0 scored + 4 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 12,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-dilr-17": "CAT 2018",
+              "cat-archive-2018-s1-dilr-18": "CAT 2018",
+              "cat-archive-2018-s1-dilr-19": "CAT 2018",
+              "cat-archive-2018-s1-dilr-20": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s1-dilr-17",
+                  "cat-archive-2018-s1-dilr-18",
+                  "cat-archive-2018-s1-dilr-19",
+                  "cat-archive-2018-s1-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-13",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 13 — 0 scored + 4 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 13,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-dilr-21": "CAT 2018",
+              "cat-archive-2018-s1-dilr-22": "CAT 2018",
+              "cat-archive-2018-s1-dilr-23": "CAT 2018",
+              "cat-archive-2018-s1-dilr-24": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s1-dilr-21",
+                  "cat-archive-2018-s1-dilr-22",
+                  "cat-archive-2018-s1-dilr-23",
+                  "cat-archive-2018-s1-dilr-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-14",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 14 — 0 scored + 4 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 14,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-dilr-25": "CAT 2018",
+              "cat-archive-2018-s1-dilr-26": "CAT 2018",
+              "cat-archive-2018-s1-dilr-27": "CAT 2018",
+              "cat-archive-2018-s1-dilr-28": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s1-dilr-25",
+                  "cat-archive-2018-s1-dilr-26",
+                  "cat-archive-2018-s1-dilr-27",
+                  "cat-archive-2018-s1-dilr-28"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-15",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 15 — 0 scored + 4 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 15,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-dilr-29": "CAT 2018",
+              "cat-archive-2018-s1-dilr-30": "CAT 2018",
+              "cat-archive-2018-s1-dilr-31": "CAT 2018",
+              "cat-archive-2018-s1-dilr-32": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s1-dilr-29",
+                  "cat-archive-2018-s1-dilr-30",
+                  "cat-archive-2018-s1-dilr-31",
+                  "cat-archive-2018-s1-dilr-32"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-16",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 16 — 0 scored + 4 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 16,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-dilr-09": "CAT 2018",
+              "cat-archive-2018-s2-dilr-10": "CAT 2018",
+              "cat-archive-2018-s2-dilr-11": "CAT 2018",
+              "cat-archive-2018-s2-dilr-12": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s2-dilr-09",
+                  "cat-archive-2018-s2-dilr-10",
+                  "cat-archive-2018-s2-dilr-11",
+                  "cat-archive-2018-s2-dilr-12"
                 ]
               }
             ]
@@ -176221,7 +180391,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-cat-logical-reasoning-set-17",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 17 — 0 scored + 5 unscored",
+            "title": "Logical Reasoning — Set 17 — 0 scored + 4 unscored",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -176231,24 +180401,23 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 17,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
-            "questionCount": 5,
-            "unscoredCount": 5,
+            "questionCount": 4,
+            "unscoredCount": 4,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2018",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-1-dilr-25": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-26": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-27": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-28": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-29": "CAT 2025"
+              "cat-archive-2018-s2-dilr-25": "CAT 2018",
+              "cat-archive-2018-s2-dilr-26": "CAT 2018",
+              "cat-archive-2018-s2-dilr-27": "CAT 2018",
+              "cat-archive-2018-s2-dilr-28": "CAT 2018"
             },
             "crossTopic": {},
             "sections": [
@@ -176257,13 +180426,12 @@ window.ORBIT_MOCK_DATA = {
                 "short": "LRDI",
                 "label": "Logical Reasoning",
                 "qtype": "mixed",
-                "count": 5,
+                "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-1-dilr-25",
-                  "cat-pyq-2025-slot-1-dilr-26",
-                  "cat-pyq-2025-slot-1-dilr-27",
-                  "cat-pyq-2025-slot-1-dilr-28",
-                  "cat-pyq-2025-slot-1-dilr-29"
+                  "cat-archive-2018-s2-dilr-25",
+                  "cat-archive-2018-s2-dilr-26",
+                  "cat-archive-2018-s2-dilr-27",
+                  "cat-archive-2018-s2-dilr-28"
                 ]
               }
             ]
@@ -176277,11 +180445,11 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Logical Reasoning",
             "section": "lrdi",
             "subtopicGroup": "Logical Reasoning",
-            "negative": 0,
+            "negative": 1,
             "topicMock": {
               "institute": "cat",
               "part": 18,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -176290,14 +180458,14 @@ window.ORBIT_MOCK_DATA = {
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2019",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-1-dilr-30": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-31": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-32": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-33": "CAT 2025"
+              "cat-archive-2019-s1-dilr-01": "CAT 2019",
+              "cat-archive-2019-s1-dilr-02": "CAT 2019",
+              "cat-archive-2019-s1-dilr-03": "CAT 2019",
+              "cat-archive-2019-s1-dilr-04": "CAT 2019"
             },
             "crossTopic": {},
             "sections": [
@@ -176308,10 +180476,10 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-1-dilr-30",
-                  "cat-pyq-2025-slot-1-dilr-31",
-                  "cat-pyq-2025-slot-1-dilr-32",
-                  "cat-pyq-2025-slot-1-dilr-33"
+                  "cat-archive-2019-s1-dilr-01",
+                  "cat-archive-2019-s1-dilr-02",
+                  "cat-archive-2019-s1-dilr-03",
+                  "cat-archive-2019-s1-dilr-04"
                 ]
               }
             ]
@@ -176319,7 +180487,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-cat-logical-reasoning-set-19",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 19 — 0 scored + 3 unscored",
+            "title": "Logical Reasoning — Set 19 — 0 scored + 4 unscored",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -176329,22 +180497,23 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 19,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
-            "questionCount": 3,
-            "unscoredCount": 3,
+            "questionCount": 4,
+            "unscoredCount": 4,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (3).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2019",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-1-dilr-36": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-37": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-38": "CAT 2025"
+              "cat-archive-2019-s1-dilr-17": "CAT 2019",
+              "cat-archive-2019-s1-dilr-18": "CAT 2019",
+              "cat-archive-2019-s1-dilr-19": "CAT 2019",
+              "cat-archive-2019-s1-dilr-20": "CAT 2019"
             },
             "crossTopic": {},
             "sections": [
@@ -176353,11 +180522,12 @@ window.ORBIT_MOCK_DATA = {
                 "short": "LRDI",
                 "label": "Logical Reasoning",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-1-dilr-36",
-                  "cat-pyq-2025-slot-1-dilr-37",
-                  "cat-pyq-2025-slot-1-dilr-38"
+                  "cat-archive-2019-s1-dilr-17",
+                  "cat-archive-2019-s1-dilr-18",
+                  "cat-archive-2019-s1-dilr-19",
+                  "cat-archive-2019-s1-dilr-20"
                 ]
               }
             ]
@@ -176375,7 +180545,7 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 20,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -176384,14 +180554,14 @@ window.ORBIT_MOCK_DATA = {
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2019",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-1-dilr-39": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-40": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-41": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-42": "CAT 2025"
+              "cat-archive-2019-s2-dilr-09": "CAT 2019",
+              "cat-archive-2019-s2-dilr-10": "CAT 2019",
+              "cat-archive-2019-s2-dilr-11": "CAT 2019",
+              "cat-archive-2019-s2-dilr-12": "CAT 2019"
             },
             "crossTopic": {},
             "sections": [
@@ -176402,10 +180572,10 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-1-dilr-39",
-                  "cat-pyq-2025-slot-1-dilr-40",
-                  "cat-pyq-2025-slot-1-dilr-41",
-                  "cat-pyq-2025-slot-1-dilr-42"
+                  "cat-archive-2019-s2-dilr-09",
+                  "cat-archive-2019-s2-dilr-10",
+                  "cat-archive-2019-s2-dilr-11",
+                  "cat-archive-2019-s2-dilr-12"
                 ]
               }
             ]
@@ -176413,32 +180583,33 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-cat-logical-reasoning-set-21",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 21 — 0 scored + 3 unscored",
+            "title": "Logical Reasoning — Set 21 — 0 scored + 4 unscored",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
             "section": "lrdi",
             "subtopicGroup": "Logical Reasoning",
-            "negative": 1,
+            "negative": 0,
             "topicMock": {
               "institute": "cat",
               "part": 21,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
-            "questionCount": 3,
-            "unscoredCount": 3,
+            "questionCount": 4,
+            "unscoredCount": 4,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (3).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2020",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-1-dilr-43": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-44": "CAT 2025",
-              "cat-pyq-2025-slot-1-dilr-45": "CAT 2025"
+              "cat-archive-2020-s2-dilr-01": "CAT 2020",
+              "cat-archive-2020-s2-dilr-02": "CAT 2020",
+              "cat-archive-2020-s2-dilr-03": "CAT 2020",
+              "cat-archive-2020-s2-dilr-04": "CAT 2020"
             },
             "crossTopic": {},
             "sections": [
@@ -176447,11 +180618,12 @@ window.ORBIT_MOCK_DATA = {
                 "short": "LRDI",
                 "label": "Logical Reasoning",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-1-dilr-43",
-                  "cat-pyq-2025-slot-1-dilr-44",
-                  "cat-pyq-2025-slot-1-dilr-45"
+                  "cat-archive-2020-s2-dilr-01",
+                  "cat-archive-2020-s2-dilr-02",
+                  "cat-archive-2020-s2-dilr-03",
+                  "cat-archive-2020-s2-dilr-04"
                 ]
               }
             ]
@@ -176459,7 +180631,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-cat-logical-reasoning-set-22",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 22 — 0 scored + 5 unscored",
+            "title": "Logical Reasoning — Set 22 — 0 scored + 4 unscored",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -176469,57 +180641,7 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 22,
-              "parts": 31,
-              "topic": "Logical Reasoning"
-            },
-            "durationMin": 10,
-            "questionCount": 5,
-            "unscoredCount": 5,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
-            "sourceByQuestion": {
-              "cat-pyq-2025-slot-2-dilr-25": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-26": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-27": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-28": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-29": "CAT 2025"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "LRDI",
-                "label": "Logical Reasoning",
-                "qtype": "mixed",
-                "count": 5,
-                "questionIds": [
-                  "cat-pyq-2025-slot-2-dilr-25",
-                  "cat-pyq-2025-slot-2-dilr-26",
-                  "cat-pyq-2025-slot-2-dilr-27",
-                  "cat-pyq-2025-slot-2-dilr-28",
-                  "cat-pyq-2025-slot-2-dilr-29"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-23",
-            "kind": "topicmock",
-            "title": "Logical Reasoning — Set 23 — 0 scored + 4 unscored",
-            "subject": "LRDI",
-            "category": "LRDI",
-            "subcategory": "Logical Reasoning",
-            "section": "lrdi",
-            "subtopicGroup": "Logical Reasoning",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 23,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -176528,14 +180650,14 @@ window.ORBIT_MOCK_DATA = {
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2020",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-2-dilr-30": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-31": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-32": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-33": "CAT 2025"
+              "cat-archive-2020-s2-dilr-05": "CAT 2020",
+              "cat-archive-2020-s2-dilr-06": "CAT 2020",
+              "cat-archive-2020-s2-dilr-07": "CAT 2020",
+              "cat-archive-2020-s2-dilr-08": "CAT 2020"
             },
             "crossTopic": {},
             "sections": [
@@ -176546,10 +180668,62 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-2-dilr-30",
-                  "cat-pyq-2025-slot-2-dilr-31",
-                  "cat-pyq-2025-slot-2-dilr-32",
-                  "cat-pyq-2025-slot-2-dilr-33"
+                  "cat-archive-2020-s2-dilr-05",
+                  "cat-archive-2020-s2-dilr-06",
+                  "cat-archive-2020-s2-dilr-07",
+                  "cat-archive-2020-s2-dilr-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-23",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 23 — 0 scored + 6 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 23,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s2-dilr-19": "CAT 2020",
+              "cat-archive-2020-s2-dilr-20": "CAT 2020",
+              "cat-archive-2020-s2-dilr-21": "CAT 2020",
+              "cat-archive-2020-s2-dilr-22": "CAT 2020",
+              "cat-archive-2020-s2-dilr-23": "CAT 2020",
+              "cat-archive-2020-s2-dilr-24": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-archive-2020-s2-dilr-19",
+                  "cat-archive-2020-s2-dilr-20",
+                  "cat-archive-2020-s2-dilr-21",
+                  "cat-archive-2020-s2-dilr-22",
+                  "cat-archive-2020-s2-dilr-23",
+                  "cat-archive-2020-s2-dilr-24"
                 ]
               }
             ]
@@ -176557,7 +180731,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-cat-logical-reasoning-set-24",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 24 — 0 scored + 5 unscored",
+            "title": "Logical Reasoning — Set 24 — 0 scored + 6 unscored",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -176567,24 +180741,25 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 24,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
-            "questionCount": 5,
-            "unscoredCount": 5,
+            "questionCount": 6,
+            "unscoredCount": 6,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (6).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2020",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-2-dilr-34": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-35": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-36": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-37": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-38": "CAT 2025"
+              "cat-archive-2020-s3-dilr-07": "CAT 2020",
+              "cat-archive-2020-s3-dilr-08": "CAT 2020",
+              "cat-archive-2020-s3-dilr-09": "CAT 2020",
+              "cat-archive-2020-s3-dilr-10": "CAT 2020",
+              "cat-archive-2020-s3-dilr-11": "CAT 2020",
+              "cat-archive-2020-s3-dilr-12": "CAT 2020"
             },
             "crossTopic": {},
             "sections": [
@@ -176593,13 +180768,14 @@ window.ORBIT_MOCK_DATA = {
                 "short": "LRDI",
                 "label": "Logical Reasoning",
                 "qtype": "mixed",
-                "count": 5,
+                "count": 6,
                 "questionIds": [
-                  "cat-pyq-2025-slot-2-dilr-34",
-                  "cat-pyq-2025-slot-2-dilr-35",
-                  "cat-pyq-2025-slot-2-dilr-36",
-                  "cat-pyq-2025-slot-2-dilr-37",
-                  "cat-pyq-2025-slot-2-dilr-38"
+                  "cat-archive-2020-s3-dilr-07",
+                  "cat-archive-2020-s3-dilr-08",
+                  "cat-archive-2020-s3-dilr-09",
+                  "cat-archive-2020-s3-dilr-10",
+                  "cat-archive-2020-s3-dilr-11",
+                  "cat-archive-2020-s3-dilr-12"
                 ]
               }
             ]
@@ -176617,7 +180793,7 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 25,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -176626,14 +180802,14 @@ window.ORBIT_MOCK_DATA = {
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2020",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-2-dilr-39": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-40": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-41": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-42": "CAT 2025"
+              "cat-archive-2020-s3-dilr-13": "CAT 2020",
+              "cat-archive-2020-s3-dilr-14": "CAT 2020",
+              "cat-archive-2020-s3-dilr-15": "CAT 2020",
+              "cat-archive-2020-s3-dilr-16": "CAT 2020"
             },
             "crossTopic": {},
             "sections": [
@@ -176644,10 +180820,10 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-2-dilr-39",
-                  "cat-pyq-2025-slot-2-dilr-40",
-                  "cat-pyq-2025-slot-2-dilr-41",
-                  "cat-pyq-2025-slot-2-dilr-42"
+                  "cat-archive-2020-s3-dilr-13",
+                  "cat-archive-2020-s3-dilr-14",
+                  "cat-archive-2020-s3-dilr-15",
+                  "cat-archive-2020-s3-dilr-16"
                 ]
               }
             ]
@@ -176665,7 +180841,7 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 26,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -176674,14 +180850,14 @@ window.ORBIT_MOCK_DATA = {
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2020",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-2-dilr-43": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-44": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-45": "CAT 2025",
-              "cat-pyq-2025-slot-2-dilr-46": "CAT 2025"
+              "cat-archive-2020-s3-dilr-17": "CAT 2020",
+              "cat-archive-2020-s3-dilr-18": "CAT 2020",
+              "cat-archive-2020-s3-dilr-19": "CAT 2020",
+              "cat-archive-2020-s3-dilr-20": "CAT 2020"
             },
             "crossTopic": {},
             "sections": [
@@ -176692,10 +180868,10 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-2-dilr-43",
-                  "cat-pyq-2025-slot-2-dilr-44",
-                  "cat-pyq-2025-slot-2-dilr-45",
-                  "cat-pyq-2025-slot-2-dilr-46"
+                  "cat-archive-2020-s3-dilr-17",
+                  "cat-archive-2020-s3-dilr-18",
+                  "cat-archive-2020-s3-dilr-19",
+                  "cat-archive-2020-s3-dilr-20"
                 ]
               }
             ]
@@ -176703,7 +180879,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-cat-logical-reasoning-set-27",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 27 — 0 scored + 3 unscored",
+            "title": "Logical Reasoning — Set 27 — 0 scored + 4 unscored",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -176713,103 +180889,7 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 27,
-              "parts": 31,
-              "topic": "Logical Reasoning"
-            },
-            "durationMin": 10,
-            "questionCount": 3,
-            "unscoredCount": 3,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 3 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (3).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
-            "sourceByQuestion": {
-              "cat-pyq-2025-slot-3-dilr-26": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-27": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-28": "CAT 2025"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "LRDI",
-                "label": "Logical Reasoning",
-                "qtype": "mixed",
-                "count": 3,
-                "questionIds": [
-                  "cat-pyq-2025-slot-3-dilr-26",
-                  "cat-pyq-2025-slot-3-dilr-27",
-                  "cat-pyq-2025-slot-3-dilr-28"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-28",
-            "kind": "topicmock",
-            "title": "Logical Reasoning — Set 28 — 0 scored + 5 unscored",
-            "subject": "LRDI",
-            "category": "LRDI",
-            "subcategory": "Logical Reasoning",
-            "section": "lrdi",
-            "subtopicGroup": "Logical Reasoning",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 28,
-              "parts": 31,
-              "topic": "Logical Reasoning"
-            },
-            "durationMin": 10,
-            "questionCount": 5,
-            "unscoredCount": 5,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
-            "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
-            "sourceByQuestion": {
-              "cat-pyq-2025-slot-3-dilr-29": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-30": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-31": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-32": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-33": "CAT 2025"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "LRDI",
-                "label": "Logical Reasoning",
-                "qtype": "mixed",
-                "count": 5,
-                "questionIds": [
-                  "cat-pyq-2025-slot-3-dilr-29",
-                  "cat-pyq-2025-slot-3-dilr-30",
-                  "cat-pyq-2025-slot-3-dilr-31",
-                  "cat-pyq-2025-slot-3-dilr-32",
-                  "cat-pyq-2025-slot-3-dilr-33"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "topic-mock-lrdi-cat-logical-reasoning-set-29",
-            "kind": "topicmock",
-            "title": "Logical Reasoning — Set 29 — 0 scored + 4 unscored",
-            "subject": "LRDI",
-            "category": "LRDI",
-            "subcategory": "Logical Reasoning",
-            "section": "lrdi",
-            "subtopicGroup": "Logical Reasoning",
-            "negative": 1,
-            "topicMock": {
-              "institute": "cat",
-              "part": 29,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -176818,14 +180898,14 @@ window.ORBIT_MOCK_DATA = {
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2021",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-3-dilr-34": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-35": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-36": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-37": "CAT 2025"
+              "cat-archive-2021-s2-dilr-11": "CAT 2021",
+              "cat-archive-2021-s2-dilr-12": "CAT 2021",
+              "cat-archive-2021-s2-dilr-13": "CAT 2021",
+              "cat-archive-2021-s2-dilr-14": "CAT 2021"
             },
             "crossTopic": {},
             "sections": [
@@ -176836,10 +180916,114 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-3-dilr-34",
-                  "cat-pyq-2025-slot-3-dilr-35",
-                  "cat-pyq-2025-slot-3-dilr-36",
-                  "cat-pyq-2025-slot-3-dilr-37"
+                  "cat-archive-2021-s2-dilr-11",
+                  "cat-archive-2021-s2-dilr-12",
+                  "cat-archive-2021-s2-dilr-13",
+                  "cat-archive-2021-s2-dilr-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-28",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 28 — 0 scored + 6 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 28,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s2-dilr-15": "CAT 2021",
+              "cat-archive-2021-s2-dilr-16": "CAT 2021",
+              "cat-archive-2021-s2-dilr-17": "CAT 2021",
+              "cat-archive-2021-s2-dilr-18": "CAT 2021",
+              "cat-archive-2021-s2-dilr-19": "CAT 2021",
+              "cat-archive-2021-s2-dilr-20": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-archive-2021-s2-dilr-15",
+                  "cat-archive-2021-s2-dilr-16",
+                  "cat-archive-2021-s2-dilr-17",
+                  "cat-archive-2021-s2-dilr-18",
+                  "cat-archive-2021-s2-dilr-19",
+                  "cat-archive-2021-s2-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-29",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 29 — 0 scored + 6 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 29,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s3-dilr-01": "CAT 2021",
+              "cat-archive-2021-s3-dilr-02": "CAT 2021",
+              "cat-archive-2021-s3-dilr-03": "CAT 2021",
+              "cat-archive-2021-s3-dilr-04": "CAT 2021",
+              "cat-archive-2021-s3-dilr-05": "CAT 2021",
+              "cat-archive-2021-s3-dilr-06": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-archive-2021-s3-dilr-01",
+                  "cat-archive-2021-s3-dilr-02",
+                  "cat-archive-2021-s3-dilr-03",
+                  "cat-archive-2021-s3-dilr-04",
+                  "cat-archive-2021-s3-dilr-05",
+                  "cat-archive-2021-s3-dilr-06"
                 ]
               }
             ]
@@ -176847,7 +181031,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-cat-logical-reasoning-set-30",
             "kind": "topicmock",
-            "title": "Logical Reasoning — Set 30 — 0 scored + 5 unscored",
+            "title": "Logical Reasoning — Set 30 — 0 scored + 6 unscored",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -176857,24 +181041,25 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 30,
-              "parts": 31,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
-            "questionCount": 5,
-            "unscoredCount": 5,
+            "questionCount": 6,
+            "unscoredCount": 6,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (6).",
             "difficulty": "Previous year · as asked",
-            "sources": "CAT 2025",
+            "sources": "CAT 2021",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-3-dilr-38": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-39": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-40": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-41": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-42": "CAT 2025"
+              "cat-archive-2021-s3-dilr-07": "CAT 2021",
+              "cat-archive-2021-s3-dilr-08": "CAT 2021",
+              "cat-archive-2021-s3-dilr-09": "CAT 2021",
+              "cat-archive-2021-s3-dilr-10": "CAT 2021",
+              "cat-archive-2021-s3-dilr-11": "CAT 2021",
+              "cat-archive-2021-s3-dilr-12": "CAT 2021"
             },
             "crossTopic": {},
             "sections": [
@@ -176883,13 +181068,14 @@ window.ORBIT_MOCK_DATA = {
                 "short": "LRDI",
                 "label": "Logical Reasoning",
                 "qtype": "mixed",
-                "count": 5,
+                "count": 6,
                 "questionIds": [
-                  "cat-pyq-2025-slot-3-dilr-38",
-                  "cat-pyq-2025-slot-3-dilr-39",
-                  "cat-pyq-2025-slot-3-dilr-40",
-                  "cat-pyq-2025-slot-3-dilr-41",
-                  "cat-pyq-2025-slot-3-dilr-42"
+                  "cat-archive-2021-s3-dilr-07",
+                  "cat-archive-2021-s3-dilr-08",
+                  "cat-archive-2021-s3-dilr-09",
+                  "cat-archive-2021-s3-dilr-10",
+                  "cat-archive-2021-s3-dilr-11",
+                  "cat-archive-2021-s3-dilr-12"
                 ]
               }
             ]
@@ -176907,7 +181093,707 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 31,
-              "parts": 31,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s3-dilr-17": "CAT 2021",
+              "cat-archive-2021-s3-dilr-18": "CAT 2021",
+              "cat-archive-2021-s3-dilr-19": "CAT 2021",
+              "cat-archive-2021-s3-dilr-20": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2021-s3-dilr-17",
+                  "cat-archive-2021-s3-dilr-18",
+                  "cat-archive-2021-s3-dilr-19",
+                  "cat-archive-2021-s3-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-32",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 32 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 32,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s1-dilr-01": "CAT 2022",
+              "cat-archive-2022-s1-dilr-02": "CAT 2022",
+              "cat-archive-2022-s1-dilr-03": "CAT 2022",
+              "cat-archive-2022-s1-dilr-04": "CAT 2022",
+              "cat-archive-2022-s1-dilr-05": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2022-s1-dilr-01",
+                  "cat-archive-2022-s1-dilr-02",
+                  "cat-archive-2022-s1-dilr-03",
+                  "cat-archive-2022-s1-dilr-04",
+                  "cat-archive-2022-s1-dilr-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-33",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 33 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 33,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s1-dilr-16": "CAT 2022",
+              "cat-archive-2022-s1-dilr-17": "CAT 2022",
+              "cat-archive-2022-s1-dilr-18": "CAT 2022",
+              "cat-archive-2022-s1-dilr-19": "CAT 2022",
+              "cat-archive-2022-s1-dilr-20": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2022-s1-dilr-16",
+                  "cat-archive-2022-s1-dilr-17",
+                  "cat-archive-2022-s1-dilr-18",
+                  "cat-archive-2022-s1-dilr-19",
+                  "cat-archive-2022-s1-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-34",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 34 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 34,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s2-dilr-01": "CAT 2022",
+              "cat-archive-2022-s2-dilr-02": "CAT 2022",
+              "cat-archive-2022-s2-dilr-03": "CAT 2022",
+              "cat-archive-2022-s2-dilr-04": "CAT 2022",
+              "cat-archive-2022-s2-dilr-05": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2022-s2-dilr-01",
+                  "cat-archive-2022-s2-dilr-02",
+                  "cat-archive-2022-s2-dilr-03",
+                  "cat-archive-2022-s2-dilr-04",
+                  "cat-archive-2022-s2-dilr-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-35",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 35 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 35,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s2-dilr-11": "CAT 2022",
+              "cat-archive-2022-s2-dilr-12": "CAT 2022",
+              "cat-archive-2022-s2-dilr-13": "CAT 2022",
+              "cat-archive-2022-s2-dilr-14": "CAT 2022",
+              "cat-archive-2022-s2-dilr-15": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2022-s2-dilr-11",
+                  "cat-archive-2022-s2-dilr-12",
+                  "cat-archive-2022-s2-dilr-13",
+                  "cat-archive-2022-s2-dilr-14",
+                  "cat-archive-2022-s2-dilr-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-36",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 36 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 36,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s3-dilr-01": "CAT 2022",
+              "cat-archive-2022-s3-dilr-02": "CAT 2022",
+              "cat-archive-2022-s3-dilr-03": "CAT 2022",
+              "cat-archive-2022-s3-dilr-04": "CAT 2022",
+              "cat-archive-2022-s3-dilr-05": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2022-s3-dilr-01",
+                  "cat-archive-2022-s3-dilr-02",
+                  "cat-archive-2022-s3-dilr-03",
+                  "cat-archive-2022-s3-dilr-04",
+                  "cat-archive-2022-s3-dilr-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-37",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 37 — 0 scored + 7 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 37,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 7,
+            "unscoredCount": 7,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 7 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (7).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s3-dilr-06": "CAT 2022",
+              "cat-archive-2022-s3-dilr-07": "CAT 2022",
+              "cat-archive-2022-s3-dilr-08": "CAT 2022",
+              "cat-archive-2022-s3-dilr-09": "CAT 2022",
+              "cat-archive-2022-s3-dilr-10": "CAT 2022",
+              "cat-archive-2022-s3-dilr-11": "CAT 2022",
+              "cat-archive-2022-s3-dilr-12": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 7,
+                "questionIds": [
+                  "cat-archive-2022-s3-dilr-06",
+                  "cat-archive-2022-s3-dilr-07",
+                  "cat-archive-2022-s3-dilr-08",
+                  "cat-archive-2022-s3-dilr-09",
+                  "cat-archive-2022-s3-dilr-10",
+                  "cat-archive-2022-s3-dilr-11",
+                  "cat-archive-2022-s3-dilr-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-38",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 38 — 0 scored + 4 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 38,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s3-dilr-17": "CAT 2022",
+              "cat-archive-2022-s3-dilr-18": "CAT 2022",
+              "cat-archive-2022-s3-dilr-19": "CAT 2022",
+              "cat-archive-2022-s3-dilr-20": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2022-s3-dilr-17",
+                  "cat-archive-2022-s3-dilr-18",
+                  "cat-archive-2022-s3-dilr-19",
+                  "cat-archive-2022-s3-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-39",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 39 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 39,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s2-dilr-06": "CAT 2023",
+              "cat-archive-2023-s2-dilr-07": "CAT 2023",
+              "cat-archive-2023-s2-dilr-08": "CAT 2023",
+              "cat-archive-2023-s2-dilr-09": "CAT 2023",
+              "cat-archive-2023-s2-dilr-10": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2023-s2-dilr-06",
+                  "cat-archive-2023-s2-dilr-07",
+                  "cat-archive-2023-s2-dilr-08",
+                  "cat-archive-2023-s2-dilr-09",
+                  "cat-archive-2023-s2-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-40",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 40 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 40,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s2-dilr-16": "CAT 2023",
+              "cat-archive-2023-s2-dilr-17": "CAT 2023",
+              "cat-archive-2023-s2-dilr-18": "CAT 2023",
+              "cat-archive-2023-s2-dilr-19": "CAT 2023",
+              "cat-archive-2023-s2-dilr-20": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2023-s2-dilr-16",
+                  "cat-archive-2023-s2-dilr-17",
+                  "cat-archive-2023-s2-dilr-18",
+                  "cat-archive-2023-s2-dilr-19",
+                  "cat-archive-2023-s2-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-41",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 41 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 41,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s3-dilr-01": "CAT 2023",
+              "cat-archive-2023-s3-dilr-02": "CAT 2023",
+              "cat-archive-2023-s3-dilr-03": "CAT 2023",
+              "cat-archive-2023-s3-dilr-04": "CAT 2023",
+              "cat-archive-2023-s3-dilr-05": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2023-s3-dilr-01",
+                  "cat-archive-2023-s3-dilr-02",
+                  "cat-archive-2023-s3-dilr-03",
+                  "cat-archive-2023-s3-dilr-04",
+                  "cat-archive-2023-s3-dilr-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-42",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 42 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 42,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s2-dilr-05": "CAT 2024",
+              "cat-archive-2024-s2-dilr-06": "CAT 2024",
+              "cat-archive-2024-s2-dilr-07": "CAT 2024",
+              "cat-archive-2024-s2-dilr-08": "CAT 2024",
+              "cat-archive-2024-s2-dilr-09": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2024-s2-dilr-05",
+                  "cat-archive-2024-s2-dilr-06",
+                  "cat-archive-2024-s2-dilr-07",
+                  "cat-archive-2024-s2-dilr-08",
+                  "cat-archive-2024-s2-dilr-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-43",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 43 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 43,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s1-dilr-01": "CAT 2025",
+              "cat-archive-2025-s1-dilr-02": "CAT 2025",
+              "cat-archive-2025-s1-dilr-03": "CAT 2025",
+              "cat-archive-2025-s1-dilr-04": "CAT 2025",
+              "cat-archive-2025-s1-dilr-05": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2025-s1-dilr-01",
+                  "cat-archive-2025-s1-dilr-02",
+                  "cat-archive-2025-s1-dilr-03",
+                  "cat-archive-2025-s1-dilr-04",
+                  "cat-archive-2025-s1-dilr-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-44",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 44 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 44,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s1-dilr-06": "CAT 2025",
+              "cat-archive-2025-s1-dilr-07": "CAT 2025",
+              "cat-archive-2025-s1-dilr-08": "CAT 2025",
+              "cat-archive-2025-s1-dilr-09": "CAT 2025",
+              "cat-archive-2025-s1-dilr-10": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2025-s1-dilr-06",
+                  "cat-archive-2025-s1-dilr-07",
+                  "cat-archive-2025-s1-dilr-08",
+                  "cat-archive-2025-s1-dilr-09",
+                  "cat-archive-2025-s1-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-45",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 45 — 0 scored + 4 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 45,
+              "parts": 51,
               "topic": "Logical Reasoning"
             },
             "durationMin": 10,
@@ -176920,10 +181806,10 @@ window.ORBIT_MOCK_DATA = {
             "difficulty": "Previous year · as asked",
             "sources": "CAT 2025",
             "sourceByQuestion": {
-              "cat-pyq-2025-slot-3-dilr-43": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-44": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-45": "CAT 2025",
-              "cat-pyq-2025-slot-3-dilr-46": "CAT 2025"
+              "cat-archive-2025-s1-dilr-11": "CAT 2025",
+              "cat-archive-2025-s1-dilr-12": "CAT 2025",
+              "cat-archive-2025-s1-dilr-13": "CAT 2025",
+              "cat-archive-2025-s1-dilr-14": "CAT 2025"
             },
             "crossTopic": {},
             "sections": [
@@ -176934,10 +181820,306 @@ window.ORBIT_MOCK_DATA = {
                 "qtype": "mixed",
                 "count": 4,
                 "questionIds": [
-                  "cat-pyq-2025-slot-3-dilr-43",
-                  "cat-pyq-2025-slot-3-dilr-44",
-                  "cat-pyq-2025-slot-3-dilr-45",
-                  "cat-pyq-2025-slot-3-dilr-46"
+                  "cat-archive-2025-s1-dilr-11",
+                  "cat-archive-2025-s1-dilr-12",
+                  "cat-archive-2025-s1-dilr-13",
+                  "cat-archive-2025-s1-dilr-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-46",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 46 — 0 scored + 4 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 46,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s1-dilr-19": "CAT 2025",
+              "cat-archive-2025-s1-dilr-20": "CAT 2025",
+              "cat-archive-2025-s1-dilr-21": "CAT 2025",
+              "cat-archive-2025-s1-dilr-22": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s1-dilr-19",
+                  "cat-archive-2025-s1-dilr-20",
+                  "cat-archive-2025-s1-dilr-21",
+                  "cat-archive-2025-s1-dilr-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-47",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 47 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 47,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s2-dilr-01": "CAT 2025",
+              "cat-archive-2025-s2-dilr-02": "CAT 2025",
+              "cat-archive-2025-s2-dilr-03": "CAT 2025",
+              "cat-archive-2025-s2-dilr-04": "CAT 2025",
+              "cat-archive-2025-s2-dilr-05": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2025-s2-dilr-01",
+                  "cat-archive-2025-s2-dilr-02",
+                  "cat-archive-2025-s2-dilr-03",
+                  "cat-archive-2025-s2-dilr-04",
+                  "cat-archive-2025-s2-dilr-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-48",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 48 — 0 scored + 4 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 48,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s2-dilr-06": "CAT 2025",
+              "cat-archive-2025-s2-dilr-07": "CAT 2025",
+              "cat-archive-2025-s2-dilr-08": "CAT 2025",
+              "cat-archive-2025-s2-dilr-09": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s2-dilr-06",
+                  "cat-archive-2025-s2-dilr-07",
+                  "cat-archive-2025-s2-dilr-08",
+                  "cat-archive-2025-s2-dilr-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-49",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 49 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 49,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s2-dilr-10": "CAT 2025",
+              "cat-archive-2025-s2-dilr-11": "CAT 2025",
+              "cat-archive-2025-s2-dilr-12": "CAT 2025",
+              "cat-archive-2025-s2-dilr-13": "CAT 2025",
+              "cat-archive-2025-s2-dilr-14": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2025-s2-dilr-10",
+                  "cat-archive-2025-s2-dilr-11",
+                  "cat-archive-2025-s2-dilr-12",
+                  "cat-archive-2025-s2-dilr-13",
+                  "cat-archive-2025-s2-dilr-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-50",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 50 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 50,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s3-dilr-05": "CAT 2025",
+              "cat-archive-2025-s3-dilr-06": "CAT 2025",
+              "cat-archive-2025-s3-dilr-07": "CAT 2025",
+              "cat-archive-2025-s3-dilr-08": "CAT 2025",
+              "cat-archive-2025-s3-dilr-09": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2025-s3-dilr-05",
+                  "cat-archive-2025-s3-dilr-06",
+                  "cat-archive-2025-s3-dilr-07",
+                  "cat-archive-2025-s3-dilr-08",
+                  "cat-archive-2025-s3-dilr-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-cat-logical-reasoning-set-51",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — Set 51 — 0 scored + 5 unscored",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 51,
+              "parts": 51,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s3-dilr-18": "CAT 2025",
+              "cat-archive-2025-s3-dilr-19": "CAT 2025",
+              "cat-archive-2025-s3-dilr-20": "CAT 2025",
+              "cat-archive-2025-s3-dilr-21": "CAT 2025",
+              "cat-archive-2025-s3-dilr-22": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "LRDI",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2025-s3-dilr-18",
+                  "cat-archive-2025-s3-dilr-19",
+                  "cat-archive-2025-s3-dilr-20",
+                  "cat-archive-2025-s3-dilr-21",
+                  "cat-archive-2025-s3-dilr-22"
                 ]
               }
             ]
@@ -177295,7 +182477,309 @@ window.ORBIT_MOCK_DATA = {
             "topicMock": {
               "institute": "cat",
               "part": 1,
-              "parts": 2,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-01": "CAT 2020",
+              "cat-pyq-2020-dilr-02": "CAT 2020",
+              "cat-pyq-2020-dilr-03": "CAT 2020",
+              "cat-pyq-2020-dilr-04": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-01",
+                  "cat-pyq-2020-dilr-02",
+                  "cat-pyq-2020-dilr-03",
+                  "cat-pyq-2020-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-2",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 2 — 6 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2020 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-pyq-2020-dilr-11": "CAT 2020",
+              "cat-pyq-2020-dilr-12": "CAT 2020",
+              "cat-pyq-2020-dilr-13": "CAT 2020",
+              "cat-pyq-2020-dilr-14": "CAT 2020",
+              "cat-pyq-2020-dilr-15": "CAT 2020",
+              "cat-pyq-2020-dilr-16": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-pyq-2020-dilr-11",
+                  "cat-pyq-2020-dilr-12",
+                  "cat-pyq-2020-dilr-13",
+                  "cat-pyq-2020-dilr-14",
+                  "cat-pyq-2020-dilr-15",
+                  "cat-pyq-2020-dilr-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-3",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 3 — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 3,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-dilr-01": "CAT 2021",
+              "cat-pyq-2021-dilr-02": "CAT 2021",
+              "cat-pyq-2021-dilr-03": "CAT 2021",
+              "cat-pyq-2021-dilr-04": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2021-dilr-01",
+                  "cat-pyq-2021-dilr-02",
+                  "cat-pyq-2021-dilr-03",
+                  "cat-pyq-2021-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-4",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 4 — 6 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 4,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-dilr-05": "CAT 2021",
+              "cat-pyq-2021-dilr-06": "CAT 2021",
+              "cat-pyq-2021-dilr-07": "CAT 2021",
+              "cat-pyq-2021-dilr-08": "CAT 2021",
+              "cat-pyq-2021-dilr-09": "CAT 2021",
+              "cat-pyq-2021-dilr-10": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-pyq-2021-dilr-05",
+                  "cat-pyq-2021-dilr-06",
+                  "cat-pyq-2021-dilr-07",
+                  "cat-pyq-2021-dilr-08",
+                  "cat-pyq-2021-dilr-09",
+                  "cat-pyq-2021-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-5",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 5 — 6 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 5,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2021 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-pyq-2021-dilr-15": "CAT 2021",
+              "cat-pyq-2021-dilr-16": "CAT 2021",
+              "cat-pyq-2021-dilr-17": "CAT 2021",
+              "cat-pyq-2021-dilr-18": "CAT 2021",
+              "cat-pyq-2021-dilr-19": "CAT 2021",
+              "cat-pyq-2021-dilr-20": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-pyq-2021-dilr-15",
+                  "cat-pyq-2021-dilr-16",
+                  "cat-pyq-2021-dilr-17",
+                  "cat-pyq-2021-dilr-18",
+                  "cat-pyq-2021-dilr-19",
+                  "cat-pyq-2021-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-6",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 6 — 4 scored + 1 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 6,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 1 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-pyq-2023-dilr-06": "CAT 2023",
+              "cat-pyq-2023-dilr-07": "CAT 2023",
+              "cat-pyq-2023-dilr-08": "CAT 2023",
+              "cat-pyq-2023-dilr-09": "CAT 2023",
+              "cat-pyq-2023-dilr-10": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-pyq-2023-dilr-06",
+                  "cat-pyq-2023-dilr-07",
+                  "cat-pyq-2023-dilr-08",
+                  "cat-pyq-2023-dilr-09",
+                  "cat-pyq-2023-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-7",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 7 — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 7,
+              "parts": 62,
               "topic": "Data Interpretation"
             },
             "durationMin": 10,
@@ -177331,9 +182815,9 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-data-cat-data-interpretation-set-2",
+            "id": "topic-mock-data-cat-data-interpretation-set-8",
             "kind": "topicmock",
-            "title": "Data Interpretation — Set 2 — 4 previous-year questions",
+            "title": "Data Interpretation — Set 8 — 4 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Data Interpretation",
@@ -177342,8 +182826,8 @@ window.ORBIT_MOCK_DATA = {
             "negative": 1,
             "topicMock": {
               "institute": "cat",
-              "part": 2,
-              "parts": 2,
+              "part": 8,
+              "parts": 62,
               "topic": "Data Interpretation"
             },
             "durationMin": 10,
@@ -177374,6 +182858,2932 @@ window.ORBIT_MOCK_DATA = {
                   "cat-pyq-2024-dilr-16",
                   "cat-pyq-2024-dilr-17",
                   "cat-pyq-2024-dilr-18"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-9",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 9 — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 9,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 0,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-pyq-2024-dilr-19": "CAT 2024",
+              "cat-pyq-2024-dilr-20": "CAT 2024",
+              "cat-pyq-2024-dilr-21": "CAT 2024",
+              "cat-pyq-2024-dilr-22": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-pyq-2024-dilr-19",
+                  "cat-pyq-2024-dilr-20",
+                  "cat-pyq-2024-dilr-21",
+                  "cat-pyq-2024-dilr-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-10",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 10 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 10,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-dilr-01": "CAT 2018",
+              "cat-archive-2018-s1-dilr-02": "CAT 2018",
+              "cat-archive-2018-s1-dilr-03": "CAT 2018",
+              "cat-archive-2018-s1-dilr-04": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s1-dilr-01",
+                  "cat-archive-2018-s1-dilr-02",
+                  "cat-archive-2018-s1-dilr-03",
+                  "cat-archive-2018-s1-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-11",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 11 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 11,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s1-dilr-13": "CAT 2018",
+              "cat-archive-2018-s1-dilr-14": "CAT 2018",
+              "cat-archive-2018-s1-dilr-15": "CAT 2018",
+              "cat-archive-2018-s1-dilr-16": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s1-dilr-13",
+                  "cat-archive-2018-s1-dilr-14",
+                  "cat-archive-2018-s1-dilr-15",
+                  "cat-archive-2018-s1-dilr-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-12",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 12 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 12,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-dilr-01": "CAT 2018",
+              "cat-archive-2018-s2-dilr-02": "CAT 2018",
+              "cat-archive-2018-s2-dilr-03": "CAT 2018",
+              "cat-archive-2018-s2-dilr-04": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s2-dilr-01",
+                  "cat-archive-2018-s2-dilr-02",
+                  "cat-archive-2018-s2-dilr-03",
+                  "cat-archive-2018-s2-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-13",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 13 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 13,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-dilr-05": "CAT 2018",
+              "cat-archive-2018-s2-dilr-06": "CAT 2018",
+              "cat-archive-2018-s2-dilr-07": "CAT 2018",
+              "cat-archive-2018-s2-dilr-08": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s2-dilr-05",
+                  "cat-archive-2018-s2-dilr-06",
+                  "cat-archive-2018-s2-dilr-07",
+                  "cat-archive-2018-s2-dilr-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-14",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 14 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 14,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-dilr-13": "CAT 2018",
+              "cat-archive-2018-s2-dilr-14": "CAT 2018",
+              "cat-archive-2018-s2-dilr-15": "CAT 2018",
+              "cat-archive-2018-s2-dilr-16": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s2-dilr-13",
+                  "cat-archive-2018-s2-dilr-14",
+                  "cat-archive-2018-s2-dilr-15",
+                  "cat-archive-2018-s2-dilr-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-15",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 15 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 15,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-dilr-17": "CAT 2018",
+              "cat-archive-2018-s2-dilr-18": "CAT 2018",
+              "cat-archive-2018-s2-dilr-19": "CAT 2018",
+              "cat-archive-2018-s2-dilr-20": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s2-dilr-17",
+                  "cat-archive-2018-s2-dilr-18",
+                  "cat-archive-2018-s2-dilr-19",
+                  "cat-archive-2018-s2-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-16",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 16 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 16,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-dilr-21": "CAT 2018",
+              "cat-archive-2018-s2-dilr-22": "CAT 2018",
+              "cat-archive-2018-s2-dilr-23": "CAT 2018",
+              "cat-archive-2018-s2-dilr-24": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s2-dilr-21",
+                  "cat-archive-2018-s2-dilr-22",
+                  "cat-archive-2018-s2-dilr-23",
+                  "cat-archive-2018-s2-dilr-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-17",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 17 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 17,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-dilr-29": "CAT 2018",
+              "cat-archive-2018-s2-dilr-30": "CAT 2018",
+              "cat-archive-2018-s2-dilr-31": "CAT 2018",
+              "cat-archive-2018-s2-dilr-32": "CAT 2018"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2018-s2-dilr-29",
+                  "cat-archive-2018-s2-dilr-30",
+                  "cat-archive-2018-s2-dilr-31",
+                  "cat-archive-2018-s2-dilr-32"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-18",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 18 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 18,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s1-dilr-05": "CAT 2019",
+              "cat-archive-2019-s1-dilr-06": "CAT 2019",
+              "cat-archive-2019-s1-dilr-07": "CAT 2019",
+              "cat-archive-2019-s1-dilr-08": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s1-dilr-05",
+                  "cat-archive-2019-s1-dilr-06",
+                  "cat-archive-2019-s1-dilr-07",
+                  "cat-archive-2019-s1-dilr-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-19",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 19 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 19,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s1-dilr-09": "CAT 2019",
+              "cat-archive-2019-s1-dilr-10": "CAT 2019",
+              "cat-archive-2019-s1-dilr-11": "CAT 2019",
+              "cat-archive-2019-s1-dilr-12": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s1-dilr-09",
+                  "cat-archive-2019-s1-dilr-10",
+                  "cat-archive-2019-s1-dilr-11",
+                  "cat-archive-2019-s1-dilr-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-20",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 20 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 20,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s1-dilr-13": "CAT 2019",
+              "cat-archive-2019-s1-dilr-14": "CAT 2019",
+              "cat-archive-2019-s1-dilr-15": "CAT 2019",
+              "cat-archive-2019-s1-dilr-16": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s1-dilr-13",
+                  "cat-archive-2019-s1-dilr-14",
+                  "cat-archive-2019-s1-dilr-15",
+                  "cat-archive-2019-s1-dilr-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-21",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 21 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 21,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s1-dilr-21": "CAT 2019",
+              "cat-archive-2019-s1-dilr-22": "CAT 2019",
+              "cat-archive-2019-s1-dilr-23": "CAT 2019",
+              "cat-archive-2019-s1-dilr-24": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s1-dilr-21",
+                  "cat-archive-2019-s1-dilr-22",
+                  "cat-archive-2019-s1-dilr-23",
+                  "cat-archive-2019-s1-dilr-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-22",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 22 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 0,
+            "topicMock": {
+              "institute": "cat",
+              "part": 22,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s1-dilr-25": "CAT 2019",
+              "cat-archive-2019-s1-dilr-26": "CAT 2019",
+              "cat-archive-2019-s1-dilr-27": "CAT 2019",
+              "cat-archive-2019-s1-dilr-28": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s1-dilr-25",
+                  "cat-archive-2019-s1-dilr-26",
+                  "cat-archive-2019-s1-dilr-27",
+                  "cat-archive-2019-s1-dilr-28"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-23",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 23 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 23,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s1-dilr-29": "CAT 2019",
+              "cat-archive-2019-s1-dilr-30": "CAT 2019",
+              "cat-archive-2019-s1-dilr-31": "CAT 2019",
+              "cat-archive-2019-s1-dilr-32": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s1-dilr-29",
+                  "cat-archive-2019-s1-dilr-30",
+                  "cat-archive-2019-s1-dilr-31",
+                  "cat-archive-2019-s1-dilr-32"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-24",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 24 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 24,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-dilr-01": "CAT 2019",
+              "cat-archive-2019-s2-dilr-02": "CAT 2019",
+              "cat-archive-2019-s2-dilr-03": "CAT 2019",
+              "cat-archive-2019-s2-dilr-04": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s2-dilr-01",
+                  "cat-archive-2019-s2-dilr-02",
+                  "cat-archive-2019-s2-dilr-03",
+                  "cat-archive-2019-s2-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-25",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 25 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 25,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-dilr-05": "CAT 2019",
+              "cat-archive-2019-s2-dilr-06": "CAT 2019",
+              "cat-archive-2019-s2-dilr-07": "CAT 2019",
+              "cat-archive-2019-s2-dilr-08": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s2-dilr-05",
+                  "cat-archive-2019-s2-dilr-06",
+                  "cat-archive-2019-s2-dilr-07",
+                  "cat-archive-2019-s2-dilr-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-26",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 26 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 26,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-dilr-13": "CAT 2019",
+              "cat-archive-2019-s2-dilr-14": "CAT 2019",
+              "cat-archive-2019-s2-dilr-15": "CAT 2019",
+              "cat-archive-2019-s2-dilr-16": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s2-dilr-13",
+                  "cat-archive-2019-s2-dilr-14",
+                  "cat-archive-2019-s2-dilr-15",
+                  "cat-archive-2019-s2-dilr-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-27",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 27 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 0,
+            "topicMock": {
+              "institute": "cat",
+              "part": 27,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-dilr-17": "CAT 2019",
+              "cat-archive-2019-s2-dilr-18": "CAT 2019",
+              "cat-archive-2019-s2-dilr-19": "CAT 2019",
+              "cat-archive-2019-s2-dilr-20": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s2-dilr-17",
+                  "cat-archive-2019-s2-dilr-18",
+                  "cat-archive-2019-s2-dilr-19",
+                  "cat-archive-2019-s2-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-28",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 28 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 28,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-dilr-21": "CAT 2019",
+              "cat-archive-2019-s2-dilr-22": "CAT 2019",
+              "cat-archive-2019-s2-dilr-23": "CAT 2019",
+              "cat-archive-2019-s2-dilr-24": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s2-dilr-21",
+                  "cat-archive-2019-s2-dilr-22",
+                  "cat-archive-2019-s2-dilr-23",
+                  "cat-archive-2019-s2-dilr-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-29",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 29 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 29,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-dilr-25": "CAT 2019",
+              "cat-archive-2019-s2-dilr-26": "CAT 2019",
+              "cat-archive-2019-s2-dilr-27": "CAT 2019",
+              "cat-archive-2019-s2-dilr-28": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s2-dilr-25",
+                  "cat-archive-2019-s2-dilr-26",
+                  "cat-archive-2019-s2-dilr-27",
+                  "cat-archive-2019-s2-dilr-28"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-30",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 30 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 30,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2019 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2019-s2-dilr-29": "CAT 2019",
+              "cat-archive-2019-s2-dilr-30": "CAT 2019",
+              "cat-archive-2019-s2-dilr-31": "CAT 2019",
+              "cat-archive-2019-s2-dilr-32": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2019-s2-dilr-29",
+                  "cat-archive-2019-s2-dilr-30",
+                  "cat-archive-2019-s2-dilr-31",
+                  "cat-archive-2019-s2-dilr-32"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-31",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 31 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 31,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s2-dilr-09": "CAT 2020",
+              "cat-archive-2020-s2-dilr-10": "CAT 2020",
+              "cat-archive-2020-s2-dilr-11": "CAT 2020",
+              "cat-archive-2020-s2-dilr-12": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2020-s2-dilr-09",
+                  "cat-archive-2020-s2-dilr-10",
+                  "cat-archive-2020-s2-dilr-11",
+                  "cat-archive-2020-s2-dilr-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-32",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 32 — 0 scored + 6 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 32,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s2-dilr-13": "CAT 2020",
+              "cat-archive-2020-s2-dilr-14": "CAT 2020",
+              "cat-archive-2020-s2-dilr-15": "CAT 2020",
+              "cat-archive-2020-s2-dilr-16": "CAT 2020",
+              "cat-archive-2020-s2-dilr-17": "CAT 2020",
+              "cat-archive-2020-s2-dilr-18": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-archive-2020-s2-dilr-13",
+                  "cat-archive-2020-s2-dilr-14",
+                  "cat-archive-2020-s2-dilr-15",
+                  "cat-archive-2020-s2-dilr-16",
+                  "cat-archive-2020-s2-dilr-17",
+                  "cat-archive-2020-s2-dilr-18"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-33",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 33 — 0 scored + 6 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 33,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s3-dilr-01": "CAT 2020",
+              "cat-archive-2020-s3-dilr-02": "CAT 2020",
+              "cat-archive-2020-s3-dilr-03": "CAT 2020",
+              "cat-archive-2020-s3-dilr-04": "CAT 2020",
+              "cat-archive-2020-s3-dilr-05": "CAT 2020",
+              "cat-archive-2020-s3-dilr-06": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-archive-2020-s3-dilr-01",
+                  "cat-archive-2020-s3-dilr-02",
+                  "cat-archive-2020-s3-dilr-03",
+                  "cat-archive-2020-s3-dilr-04",
+                  "cat-archive-2020-s3-dilr-05",
+                  "cat-archive-2020-s3-dilr-06"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-34",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 34 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 34,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020",
+            "sourceByQuestion": {
+              "cat-archive-2020-s3-dilr-21": "CAT 2020",
+              "cat-archive-2020-s3-dilr-22": "CAT 2020",
+              "cat-archive-2020-s3-dilr-23": "CAT 2020",
+              "cat-archive-2020-s3-dilr-24": "CAT 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2020-s3-dilr-21",
+                  "cat-archive-2020-s3-dilr-22",
+                  "cat-archive-2020-s3-dilr-23",
+                  "cat-archive-2020-s3-dilr-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-35",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 35 — 0 scored + 6 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 35,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "unscoredCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 6 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s2-dilr-01": "CAT 2021",
+              "cat-archive-2021-s2-dilr-02": "CAT 2021",
+              "cat-archive-2021-s2-dilr-03": "CAT 2021",
+              "cat-archive-2021-s2-dilr-04": "CAT 2021",
+              "cat-archive-2021-s2-dilr-05": "CAT 2021",
+              "cat-archive-2021-s2-dilr-06": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "cat-archive-2021-s2-dilr-01",
+                  "cat-archive-2021-s2-dilr-02",
+                  "cat-archive-2021-s2-dilr-03",
+                  "cat-archive-2021-s2-dilr-04",
+                  "cat-archive-2021-s2-dilr-05",
+                  "cat-archive-2021-s2-dilr-06"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-36",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 36 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 36,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s2-dilr-07": "CAT 2021",
+              "cat-archive-2021-s2-dilr-08": "CAT 2021",
+              "cat-archive-2021-s2-dilr-09": "CAT 2021",
+              "cat-archive-2021-s2-dilr-10": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2021-s2-dilr-07",
+                  "cat-archive-2021-s2-dilr-08",
+                  "cat-archive-2021-s2-dilr-09",
+                  "cat-archive-2021-s2-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-37",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 37 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 37,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2021 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2021",
+            "sourceByQuestion": {
+              "cat-archive-2021-s3-dilr-13": "CAT 2021",
+              "cat-archive-2021-s3-dilr-14": "CAT 2021",
+              "cat-archive-2021-s3-dilr-15": "CAT 2021",
+              "cat-archive-2021-s3-dilr-16": "CAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2021-s3-dilr-13",
+                  "cat-archive-2021-s3-dilr-14",
+                  "cat-archive-2021-s3-dilr-15",
+                  "cat-archive-2021-s3-dilr-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-38",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 38 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 38,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s1-dilr-06": "CAT 2022",
+              "cat-archive-2022-s1-dilr-07": "CAT 2022",
+              "cat-archive-2022-s1-dilr-08": "CAT 2022",
+              "cat-archive-2022-s1-dilr-09": "CAT 2022",
+              "cat-archive-2022-s1-dilr-10": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2022-s1-dilr-06",
+                  "cat-archive-2022-s1-dilr-07",
+                  "cat-archive-2022-s1-dilr-08",
+                  "cat-archive-2022-s1-dilr-09",
+                  "cat-archive-2022-s1-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-39",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 39 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 39,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s1-dilr-11": "CAT 2022",
+              "cat-archive-2022-s1-dilr-12": "CAT 2022",
+              "cat-archive-2022-s1-dilr-13": "CAT 2022",
+              "cat-archive-2022-s1-dilr-14": "CAT 2022",
+              "cat-archive-2022-s1-dilr-15": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2022-s1-dilr-11",
+                  "cat-archive-2022-s1-dilr-12",
+                  "cat-archive-2022-s1-dilr-13",
+                  "cat-archive-2022-s1-dilr-14",
+                  "cat-archive-2022-s1-dilr-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-40",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 40 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 40,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s2-dilr-06": "CAT 2022",
+              "cat-archive-2022-s2-dilr-07": "CAT 2022",
+              "cat-archive-2022-s2-dilr-08": "CAT 2022",
+              "cat-archive-2022-s2-dilr-09": "CAT 2022",
+              "cat-archive-2022-s2-dilr-10": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2022-s2-dilr-06",
+                  "cat-archive-2022-s2-dilr-07",
+                  "cat-archive-2022-s2-dilr-08",
+                  "cat-archive-2022-s2-dilr-09",
+                  "cat-archive-2022-s2-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-41",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 41 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 41,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s2-dilr-16": "CAT 2022",
+              "cat-archive-2022-s2-dilr-17": "CAT 2022",
+              "cat-archive-2022-s2-dilr-18": "CAT 2022",
+              "cat-archive-2022-s2-dilr-19": "CAT 2022",
+              "cat-archive-2022-s2-dilr-20": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2022-s2-dilr-16",
+                  "cat-archive-2022-s2-dilr-17",
+                  "cat-archive-2022-s2-dilr-18",
+                  "cat-archive-2022-s2-dilr-19",
+                  "cat-archive-2022-s2-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-42",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 42 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 42,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2022 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2022",
+            "sourceByQuestion": {
+              "cat-archive-2022-s3-dilr-13": "CAT 2022",
+              "cat-archive-2022-s3-dilr-14": "CAT 2022",
+              "cat-archive-2022-s3-dilr-15": "CAT 2022",
+              "cat-archive-2022-s3-dilr-16": "CAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2022-s3-dilr-13",
+                  "cat-archive-2022-s3-dilr-14",
+                  "cat-archive-2022-s3-dilr-15",
+                  "cat-archive-2022-s3-dilr-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-43",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 43 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 43,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s2-dilr-01": "CAT 2023",
+              "cat-archive-2023-s2-dilr-02": "CAT 2023",
+              "cat-archive-2023-s2-dilr-03": "CAT 2023",
+              "cat-archive-2023-s2-dilr-04": "CAT 2023",
+              "cat-archive-2023-s2-dilr-05": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2023-s2-dilr-01",
+                  "cat-archive-2023-s2-dilr-02",
+                  "cat-archive-2023-s2-dilr-03",
+                  "cat-archive-2023-s2-dilr-04",
+                  "cat-archive-2023-s2-dilr-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-44",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 44 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 44,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s2-dilr-11": "CAT 2023",
+              "cat-archive-2023-s2-dilr-12": "CAT 2023",
+              "cat-archive-2023-s2-dilr-13": "CAT 2023",
+              "cat-archive-2023-s2-dilr-14": "CAT 2023",
+              "cat-archive-2023-s2-dilr-15": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2023-s2-dilr-11",
+                  "cat-archive-2023-s2-dilr-12",
+                  "cat-archive-2023-s2-dilr-13",
+                  "cat-archive-2023-s2-dilr-14",
+                  "cat-archive-2023-s2-dilr-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-45",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 45 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 45,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s3-dilr-06": "CAT 2023",
+              "cat-archive-2023-s3-dilr-07": "CAT 2023",
+              "cat-archive-2023-s3-dilr-08": "CAT 2023",
+              "cat-archive-2023-s3-dilr-09": "CAT 2023",
+              "cat-archive-2023-s3-dilr-10": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2023-s3-dilr-06",
+                  "cat-archive-2023-s3-dilr-07",
+                  "cat-archive-2023-s3-dilr-08",
+                  "cat-archive-2023-s3-dilr-09",
+                  "cat-archive-2023-s3-dilr-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-46",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 46 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 46,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s3-dilr-11": "CAT 2023",
+              "cat-archive-2023-s3-dilr-12": "CAT 2023",
+              "cat-archive-2023-s3-dilr-13": "CAT 2023",
+              "cat-archive-2023-s3-dilr-14": "CAT 2023",
+              "cat-archive-2023-s3-dilr-15": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2023-s3-dilr-11",
+                  "cat-archive-2023-s3-dilr-12",
+                  "cat-archive-2023-s3-dilr-13",
+                  "cat-archive-2023-s3-dilr-14",
+                  "cat-archive-2023-s3-dilr-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-47",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 47 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 47,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2023-s3-dilr-16": "CAT 2023",
+              "cat-archive-2023-s3-dilr-17": "CAT 2023",
+              "cat-archive-2023-s3-dilr-18": "CAT 2023",
+              "cat-archive-2023-s3-dilr-19": "CAT 2023",
+              "cat-archive-2023-s3-dilr-20": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2023-s3-dilr-16",
+                  "cat-archive-2023-s3-dilr-17",
+                  "cat-archive-2023-s3-dilr-18",
+                  "cat-archive-2023-s3-dilr-19",
+                  "cat-archive-2023-s3-dilr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-48",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 48 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 48,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s2-dilr-01": "CAT 2024",
+              "cat-archive-2024-s2-dilr-02": "CAT 2024",
+              "cat-archive-2024-s2-dilr-03": "CAT 2024",
+              "cat-archive-2024-s2-dilr-04": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2024-s2-dilr-01",
+                  "cat-archive-2024-s2-dilr-02",
+                  "cat-archive-2024-s2-dilr-03",
+                  "cat-archive-2024-s2-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-49",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 49 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 49,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s2-dilr-10": "CAT 2024",
+              "cat-archive-2024-s2-dilr-11": "CAT 2024",
+              "cat-archive-2024-s2-dilr-12": "CAT 2024",
+              "cat-archive-2024-s2-dilr-13": "CAT 2024",
+              "cat-archive-2024-s2-dilr-14": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2024-s2-dilr-10",
+                  "cat-archive-2024-s2-dilr-11",
+                  "cat-archive-2024-s2-dilr-12",
+                  "cat-archive-2024-s2-dilr-13",
+                  "cat-archive-2024-s2-dilr-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-50",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 50 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 50,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s2-dilr-15": "CAT 2024",
+              "cat-archive-2024-s2-dilr-16": "CAT 2024",
+              "cat-archive-2024-s2-dilr-17": "CAT 2024",
+              "cat-archive-2024-s2-dilr-18": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2024-s2-dilr-15",
+                  "cat-archive-2024-s2-dilr-16",
+                  "cat-archive-2024-s2-dilr-17",
+                  "cat-archive-2024-s2-dilr-18"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-51",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 51 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 51,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s2-dilr-19": "CAT 2024",
+              "cat-archive-2024-s2-dilr-20": "CAT 2024",
+              "cat-archive-2024-s2-dilr-21": "CAT 2024",
+              "cat-archive-2024-s2-dilr-22": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2024-s2-dilr-19",
+                  "cat-archive-2024-s2-dilr-20",
+                  "cat-archive-2024-s2-dilr-21",
+                  "cat-archive-2024-s2-dilr-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-52",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 52 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 0,
+            "topicMock": {
+              "institute": "cat",
+              "part": 52,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s3-dilr-01": "CAT 2024",
+              "cat-archive-2024-s3-dilr-02": "CAT 2024",
+              "cat-archive-2024-s3-dilr-03": "CAT 2024",
+              "cat-archive-2024-s3-dilr-04": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2024-s3-dilr-01",
+                  "cat-archive-2024-s3-dilr-02",
+                  "cat-archive-2024-s3-dilr-03",
+                  "cat-archive-2024-s3-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-53",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 53 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 53,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s3-dilr-05": "CAT 2024",
+              "cat-archive-2024-s3-dilr-06": "CAT 2024",
+              "cat-archive-2024-s3-dilr-07": "CAT 2024",
+              "cat-archive-2024-s3-dilr-08": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2024-s3-dilr-05",
+                  "cat-archive-2024-s3-dilr-06",
+                  "cat-archive-2024-s3-dilr-07",
+                  "cat-archive-2024-s3-dilr-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-54",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 54 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 54,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s3-dilr-09": "CAT 2024",
+              "cat-archive-2024-s3-dilr-10": "CAT 2024",
+              "cat-archive-2024-s3-dilr-11": "CAT 2024",
+              "cat-archive-2024-s3-dilr-12": "CAT 2024",
+              "cat-archive-2024-s3-dilr-13": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2024-s3-dilr-09",
+                  "cat-archive-2024-s3-dilr-10",
+                  "cat-archive-2024-s3-dilr-11",
+                  "cat-archive-2024-s3-dilr-12",
+                  "cat-archive-2024-s3-dilr-13"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-55",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 55 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 55,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s3-dilr-14": "CAT 2024",
+              "cat-archive-2024-s3-dilr-15": "CAT 2024",
+              "cat-archive-2024-s3-dilr-16": "CAT 2024",
+              "cat-archive-2024-s3-dilr-17": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2024-s3-dilr-14",
+                  "cat-archive-2024-s3-dilr-15",
+                  "cat-archive-2024-s3-dilr-16",
+                  "cat-archive-2024-s3-dilr-17"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-56",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 56 — 0 scored + 5 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 56,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "unscoredCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 5 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2024",
+            "sourceByQuestion": {
+              "cat-archive-2024-s3-dilr-18": "CAT 2024",
+              "cat-archive-2024-s3-dilr-19": "CAT 2024",
+              "cat-archive-2024-s3-dilr-20": "CAT 2024",
+              "cat-archive-2024-s3-dilr-21": "CAT 2024",
+              "cat-archive-2024-s3-dilr-22": "CAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "cat-archive-2024-s3-dilr-18",
+                  "cat-archive-2024-s3-dilr-19",
+                  "cat-archive-2024-s3-dilr-20",
+                  "cat-archive-2024-s3-dilr-21",
+                  "cat-archive-2024-s3-dilr-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-57",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 57 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 57,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s1-dilr-15": "CAT 2025",
+              "cat-archive-2025-s1-dilr-16": "CAT 2025",
+              "cat-archive-2025-s1-dilr-17": "CAT 2025",
+              "cat-archive-2025-s1-dilr-18": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s1-dilr-15",
+                  "cat-archive-2025-s1-dilr-16",
+                  "cat-archive-2025-s1-dilr-17",
+                  "cat-archive-2025-s1-dilr-18"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-58",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 58 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 58,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s2-dilr-15": "CAT 2025",
+              "cat-archive-2025-s2-dilr-16": "CAT 2025",
+              "cat-archive-2025-s2-dilr-17": "CAT 2025",
+              "cat-archive-2025-s2-dilr-18": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s2-dilr-15",
+                  "cat-archive-2025-s2-dilr-16",
+                  "cat-archive-2025-s2-dilr-17",
+                  "cat-archive-2025-s2-dilr-18"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-59",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 59 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 59,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s2-dilr-19": "CAT 2025",
+              "cat-archive-2025-s2-dilr-20": "CAT 2025",
+              "cat-archive-2025-s2-dilr-21": "CAT 2025",
+              "cat-archive-2025-s2-dilr-22": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s2-dilr-19",
+                  "cat-archive-2025-s2-dilr-20",
+                  "cat-archive-2025-s2-dilr-21",
+                  "cat-archive-2025-s2-dilr-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-60",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 60 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 60,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s3-dilr-01": "CAT 2025",
+              "cat-archive-2025-s3-dilr-02": "CAT 2025",
+              "cat-archive-2025-s3-dilr-03": "CAT 2025",
+              "cat-archive-2025-s3-dilr-04": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s3-dilr-01",
+                  "cat-archive-2025-s3-dilr-02",
+                  "cat-archive-2025-s3-dilr-03",
+                  "cat-archive-2025-s3-dilr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-61",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 61 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 61,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s3-dilr-10": "CAT 2025",
+              "cat-archive-2025-s3-dilr-11": "CAT 2025",
+              "cat-archive-2025-s3-dilr-12": "CAT 2025",
+              "cat-archive-2025-s3-dilr-13": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s3-dilr-10",
+                  "cat-archive-2025-s3-dilr-11",
+                  "cat-archive-2025-s3-dilr-12",
+                  "cat-archive-2025-s3-dilr-13"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-cat-data-interpretation-set-62",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 62 — 0 scored + 4 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 62,
+              "parts": 62,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "unscoredCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. 4 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2025-s3-dilr-14": "CAT 2025",
+              "cat-archive-2025-s3-dilr-15": "CAT 2025",
+              "cat-archive-2025-s3-dilr-16": "CAT 2025",
+              "cat-archive-2025-s3-dilr-17": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "cat-archive-2025-s3-dilr-14",
+                  "cat-archive-2025-s3-dilr-15",
+                  "cat-archive-2025-s3-dilr-16",
+                  "cat-archive-2025-s3-dilr-17"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "cat-review": {
+        "cat": [
+          {
+            "id": "topic-mock-cat-review-cat-topic-classification-pending-set-1",
+            "kind": "topicmock",
+            "title": "Topic classification pending — Set 1 — 0 scored + 30 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "CAT topic review",
+            "section": "cat-review",
+            "subtopicGroup": "Topic classification pending",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 1,
+              "parts": 3,
+              "topic": "Topic classification pending"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. These QA questions need chapter review; they are shown in a transparent review queue, not assigned to an unverified topic. 30 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2018 (18) · CAT 2019 (12).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2018, CAT 2019",
+            "sourceByQuestion": {
+              "cat-archive-2018-s2-qa-05": "CAT 2018",
+              "cat-archive-2018-s2-qa-07": "CAT 2018",
+              "cat-archive-2018-s2-qa-09": "CAT 2018",
+              "cat-archive-2018-s1-qa-10": "CAT 2018",
+              "cat-archive-2018-s1-qa-11": "CAT 2018",
+              "cat-archive-2018-s1-qa-12": "CAT 2018",
+              "cat-archive-2018-s2-qa-13": "CAT 2018",
+              "cat-archive-2018-s2-qa-14": "CAT 2018",
+              "cat-archive-2018-s2-qa-15": "CAT 2018",
+              "cat-archive-2018-s1-qa-16": "CAT 2018",
+              "cat-archive-2018-s2-qa-16": "CAT 2018",
+              "cat-archive-2018-s2-qa-18": "CAT 2018",
+              "cat-archive-2018-s2-qa-21": "CAT 2018",
+              "cat-archive-2018-s2-qa-23": "CAT 2018",
+              "cat-archive-2018-s1-qa-25": "CAT 2018",
+              "cat-archive-2018-s1-qa-27": "CAT 2018",
+              "cat-archive-2018-s2-qa-32": "CAT 2018",
+              "cat-archive-2018-s2-qa-34": "CAT 2018",
+              "cat-archive-2019-s1-qa-02": "CAT 2019",
+              "cat-archive-2019-s2-qa-03": "CAT 2019",
+              "cat-archive-2019-s2-qa-05": "CAT 2019",
+              "cat-archive-2019-s2-qa-08": "CAT 2019",
+              "cat-archive-2019-s1-qa-10": "CAT 2019",
+              "cat-archive-2019-s1-qa-16": "CAT 2019",
+              "cat-archive-2019-s2-qa-19": "CAT 2019",
+              "cat-archive-2019-s1-qa-20": "CAT 2019",
+              "cat-archive-2019-s1-qa-24": "CAT 2019",
+              "cat-archive-2019-s1-qa-26": "CAT 2019",
+              "cat-archive-2019-s2-qa-29": "CAT 2019",
+              "cat-archive-2019-s2-qa-31": "CAT 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Topic classification pending",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "cat-archive-2018-s2-qa-05",
+                  "cat-archive-2018-s2-qa-07",
+                  "cat-archive-2018-s2-qa-09",
+                  "cat-archive-2018-s1-qa-10",
+                  "cat-archive-2018-s1-qa-11",
+                  "cat-archive-2018-s1-qa-12",
+                  "cat-archive-2018-s2-qa-13",
+                  "cat-archive-2018-s2-qa-14",
+                  "cat-archive-2018-s2-qa-15",
+                  "cat-archive-2018-s1-qa-16",
+                  "cat-archive-2018-s2-qa-16",
+                  "cat-archive-2018-s2-qa-18",
+                  "cat-archive-2018-s2-qa-21",
+                  "cat-archive-2018-s2-qa-23",
+                  "cat-archive-2018-s1-qa-25",
+                  "cat-archive-2018-s1-qa-27",
+                  "cat-archive-2018-s2-qa-32",
+                  "cat-archive-2018-s2-qa-34",
+                  "cat-archive-2019-s1-qa-02",
+                  "cat-archive-2019-s2-qa-03",
+                  "cat-archive-2019-s2-qa-05",
+                  "cat-archive-2019-s2-qa-08",
+                  "cat-archive-2019-s1-qa-10",
+                  "cat-archive-2019-s1-qa-16",
+                  "cat-archive-2019-s2-qa-19",
+                  "cat-archive-2019-s1-qa-20",
+                  "cat-archive-2019-s1-qa-24",
+                  "cat-archive-2019-s1-qa-26",
+                  "cat-archive-2019-s2-qa-29",
+                  "cat-archive-2019-s2-qa-31"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-cat-review-cat-topic-classification-pending-set-2",
+            "kind": "topicmock",
+            "title": "Topic classification pending — Set 2 — 0 scored + 30 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "CAT topic review",
+            "section": "cat-review",
+            "subtopicGroup": "Topic classification pending",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 2,
+              "parts": 3,
+              "topic": "Topic classification pending"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "unscoredCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. These QA questions need chapter review; they are shown in a transparent review queue, not assigned to an unverified topic. 30 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2020 (11) · CAT 2021 (7) · CAT 2022 (9) · CAT 2023 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2020, CAT 2021, CAT 2022, CAT 2023",
+            "sourceByQuestion": {
+              "cat-archive-2020-s3-qa-01": "CAT 2020",
+              "cat-archive-2020-s3-qa-03": "CAT 2020",
+              "cat-archive-2020-s2-qa-05": "CAT 2020",
+              "cat-archive-2020-s3-qa-05": "CAT 2020",
+              "cat-archive-2020-s2-qa-07": "CAT 2020",
+              "cat-archive-2020-s3-qa-10": "CAT 2020",
+              "cat-archive-2020-s3-qa-11": "CAT 2020",
+              "cat-archive-2020-s2-qa-12": "CAT 2020",
+              "cat-archive-2020-s3-qa-12": "CAT 2020",
+              "cat-archive-2020-s3-qa-24": "CAT 2020",
+              "cat-archive-2020-s3-qa-25": "CAT 2020",
+              "cat-archive-2021-s2-qa-02": "CAT 2021",
+              "cat-archive-2021-s3-qa-09": "CAT 2021",
+              "cat-archive-2021-s3-qa-11": "CAT 2021",
+              "cat-archive-2021-s3-qa-13": "CAT 2021",
+              "cat-archive-2021-s3-qa-15": "CAT 2021",
+              "cat-archive-2021-s2-qa-16": "CAT 2021",
+              "cat-archive-2021-s3-qa-20": "CAT 2021",
+              "cat-archive-2022-s1-qa-01": "CAT 2022",
+              "cat-archive-2022-s3-qa-02": "CAT 2022",
+              "cat-archive-2022-s1-qa-04": "CAT 2022",
+              "cat-archive-2022-s1-qa-11": "CAT 2022",
+              "cat-archive-2022-s3-qa-11": "CAT 2022",
+              "cat-archive-2022-s1-qa-12": "CAT 2022",
+              "cat-archive-2022-s1-qa-15": "CAT 2022",
+              "cat-archive-2022-s3-qa-15": "CAT 2022",
+              "cat-archive-2022-s1-qa-21": "CAT 2022",
+              "cat-archive-2023-s2-qa-01": "CAT 2023",
+              "cat-archive-2023-s2-qa-03": "CAT 2023",
+              "cat-archive-2023-s2-qa-04": "CAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Topic classification pending",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "cat-archive-2020-s3-qa-01",
+                  "cat-archive-2020-s3-qa-03",
+                  "cat-archive-2020-s2-qa-05",
+                  "cat-archive-2020-s3-qa-05",
+                  "cat-archive-2020-s2-qa-07",
+                  "cat-archive-2020-s3-qa-10",
+                  "cat-archive-2020-s3-qa-11",
+                  "cat-archive-2020-s2-qa-12",
+                  "cat-archive-2020-s3-qa-12",
+                  "cat-archive-2020-s3-qa-24",
+                  "cat-archive-2020-s3-qa-25",
+                  "cat-archive-2021-s2-qa-02",
+                  "cat-archive-2021-s3-qa-09",
+                  "cat-archive-2021-s3-qa-11",
+                  "cat-archive-2021-s3-qa-13",
+                  "cat-archive-2021-s3-qa-15",
+                  "cat-archive-2021-s2-qa-16",
+                  "cat-archive-2021-s3-qa-20",
+                  "cat-archive-2022-s1-qa-01",
+                  "cat-archive-2022-s3-qa-02",
+                  "cat-archive-2022-s1-qa-04",
+                  "cat-archive-2022-s1-qa-11",
+                  "cat-archive-2022-s3-qa-11",
+                  "cat-archive-2022-s1-qa-12",
+                  "cat-archive-2022-s1-qa-15",
+                  "cat-archive-2022-s3-qa-15",
+                  "cat-archive-2022-s1-qa-21",
+                  "cat-archive-2023-s2-qa-01",
+                  "cat-archive-2023-s2-qa-03",
+                  "cat-archive-2023-s2-qa-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-cat-review-cat-topic-classification-pending-set-3",
+            "kind": "topicmock",
+            "title": "Topic classification pending — Set 3 — 0 scored + 27 unscored",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "CAT topic review",
+            "section": "cat-review",
+            "subtopicGroup": "Topic classification pending",
+            "negative": 1,
+            "topicMock": {
+              "institute": "cat",
+              "part": 3,
+              "parts": 3,
+              "topic": "Topic classification pending"
+            },
+            "durationMin": 40,
+            "questionCount": 27,
+            "unscoredCount": 27,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "CAT questions transcribed from supplied text exports; any cross-checks are secondary, not official IIM response sheets. These QA questions need chapter review; they are shown in a transparent review queue, not assigned to an unverified topic. 27 record(s) are explicitly void/unscored and excluded from scoring. By paper: CAT 2023 (6) · CAT 2024 (8) · CAT 2025 (13).",
+            "difficulty": "Previous year · as asked",
+            "sources": "CAT 2023, CAT 2024, CAT 2025",
+            "sourceByQuestion": {
+              "cat-archive-2023-s3-qa-04": "CAT 2023",
+              "cat-archive-2023-s3-qa-07": "CAT 2023",
+              "cat-archive-2023-s2-qa-10": "CAT 2023",
+              "cat-archive-2023-s2-qa-16": "CAT 2023",
+              "cat-archive-2023-s3-qa-20": "CAT 2023",
+              "cat-archive-2023-s2-qa-21": "CAT 2023",
+              "cat-archive-2024-s2-qa-03": "CAT 2024",
+              "cat-archive-2024-s3-qa-03": "CAT 2024",
+              "cat-archive-2024-s3-qa-04": "CAT 2024",
+              "cat-archive-2024-s2-qa-08": "CAT 2024",
+              "cat-archive-2024-s2-qa-13": "CAT 2024",
+              "cat-archive-2024-s3-qa-16": "CAT 2024",
+              "cat-archive-2024-s2-qa-21": "CAT 2024",
+              "cat-archive-2024-s3-qa-21": "CAT 2024",
+              "cat-archive-2025-s1-qa-01": "CAT 2025",
+              "cat-archive-2025-s2-qa-01": "CAT 2025",
+              "cat-archive-2025-s1-qa-04": "CAT 2025",
+              "cat-archive-2025-s3-qa-04": "CAT 2025",
+              "cat-archive-2025-s2-qa-05": "CAT 2025",
+              "cat-archive-2025-s2-qa-07": "CAT 2025",
+              "cat-archive-2025-s2-qa-08": "CAT 2025",
+              "cat-archive-2025-s3-qa-09": "CAT 2025",
+              "cat-archive-2025-s1-qa-13": "CAT 2025",
+              "cat-archive-2025-s2-qa-14": "CAT 2025",
+              "cat-archive-2025-s1-qa-18": "CAT 2025",
+              "cat-archive-2025-s1-qa-19": "CAT 2025",
+              "cat-archive-2025-s3-qa-21": "CAT 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Topic classification pending",
+                "qtype": "mixed",
+                "count": 27,
+                "questionIds": [
+                  "cat-archive-2023-s3-qa-04",
+                  "cat-archive-2023-s3-qa-07",
+                  "cat-archive-2023-s2-qa-10",
+                  "cat-archive-2023-s2-qa-16",
+                  "cat-archive-2023-s3-qa-20",
+                  "cat-archive-2023-s2-qa-21",
+                  "cat-archive-2024-s2-qa-03",
+                  "cat-archive-2024-s3-qa-03",
+                  "cat-archive-2024-s3-qa-04",
+                  "cat-archive-2024-s2-qa-08",
+                  "cat-archive-2024-s2-qa-13",
+                  "cat-archive-2024-s3-qa-16",
+                  "cat-archive-2024-s2-qa-21",
+                  "cat-archive-2024-s3-qa-21",
+                  "cat-archive-2025-s1-qa-01",
+                  "cat-archive-2025-s2-qa-01",
+                  "cat-archive-2025-s1-qa-04",
+                  "cat-archive-2025-s3-qa-04",
+                  "cat-archive-2025-s2-qa-05",
+                  "cat-archive-2025-s2-qa-07",
+                  "cat-archive-2025-s2-qa-08",
+                  "cat-archive-2025-s3-qa-09",
+                  "cat-archive-2025-s1-qa-13",
+                  "cat-archive-2025-s2-qa-14",
+                  "cat-archive-2025-s1-qa-18",
+                  "cat-archive-2025-s1-qa-19",
+                  "cat-archive-2025-s3-qa-21"
                 ]
               }
             ]
@@ -177421,8 +185831,13 @@ window.ORBIT_MOCK_DATA = {
         "id": "data",
         "label": "Data Interpretation",
         "group": "Data Interpretation"
+      },
+      {
+        "id": "cat-review",
+        "label": "CAT topic review",
+        "group": "CAT source review"
       }
     ],
-    "note": "Topic Wise includes every reconstructable previous-year question record currently held in Orbit, with its paper and year printed on the question. IIM Indore held-paper inventory (year: question IDs) is 2019: 100, 2020: 60, 2021: 60, 2022: 90, 2023: 90, 2024: 90, 2025: 90, 2026: 90 (670 total); each listed question ID is checked against Topic Wise. IIM Rohtak has 2019 (partial) and 2020; JIPMAT (IIM Jammu and Bodh Gaya) has 2021–2026; CAT has only the source records listed on its separate shelf. CAT Topic Wise includes 315 currently scoreable and 159 source-backed void/unscored records; 7 held record(s) are withheld because choices, passage context, or reliable question text are unavailable (cat-pyq-2020-qa-09, cat-pyq-2023-qa-09, cat-pyq-2025-slot-1-varc-19, cat-pyq-2025-slot-1-varc-20, cat-pyq-2025-slot-2-qa-47, cat-pyq-2025-slot-2-qa-66, cat-pyq-2025-slot-3-qa-47). Separately, the CAT full-length interactive shelf has 22 count-complete paper records covering all available slots from 2018–2025 (1,630 question records total); CAT 2018–2019 legacy papers contain 100 questions each, and CAT 2020–2025 papers follow their year-specific section counts. CAT 2026 Slots 1–3 are not yet native interactive tests; third-party reference PDFs are shown separately and excluded from test counts. Count-complete secondary-source imports are not official IIM response sheets or verified answer keys; unverified scoring remains gated. IIM Bangalore DBE and IIM Kozhikode BMS question papers are not yet transcribed and verified here, so their pattern mocks are not presented as PYQs. CAT records marked void remain unscored; text and keys use secondary sources, not official response sheets. Every reconstructable CAT record and every held Indore, Rohtak and JIPMAT paper question is checked for topic-shelf coverage. Indore Mock 10–12 practice banks are not represented as PYQs because they have no held previous-year-paper records. A topic set never exceeds 30 items; exams are never mixed."
+    "note": "Topic Wise includes every reconstructable previous-year question record currently held in Orbit, with its paper and year printed on the question. IIM Indore held-paper inventory (year: question IDs) is 2019: 100, 2020: 60, 2021: 60, 2022: 90, 2023: 90, 2024: 90, 2025: 90, 2026: 90 (670 total); each listed question ID is checked against Topic Wise. IIM Rohtak has 2019 (partial) and 2020; JIPMAT (IIM Jammu and Bodh Gaya) has 2021–2026. CAT's native 2018–2025 archive has 22 papers and 1,630 source records; the reconstructable records appear as interactive questions on CAT's topic shelves, not as third-party links or embedded PDFs. CAT has 270 scored and 1347 source-backed void/unscored records included; 13 held record(s) are withheld because choices, passage context, or reliable question text are unavailable (cat-archive-2022-s3-varc-01, cat-archive-2022-s3-varc-03, cat-archive-2022-s3-varc-05, cat-archive-2022-s3-varc-06, cat-archive-2022-s3-varc-07, cat-archive-2022-s3-varc-09, cat-archive-2022-s3-varc-10, cat-archive-2022-s3-varc-12, cat-archive-2022-s3-varc-13, cat-archive-2022-s3-varc-15, cat-archive-2022-s3-varc-16, cat-pyq-2020-qa-09, cat-pyq-2023-qa-09). CAT 2026 question text is not present in the checked-in source archive, so it is not represented here as native practice. IIM Bangalore DBE and IIM Kozhikode BMS question papers are not yet transcribed and verified here, so their pattern mocks are not presented as PYQs. CAT records marked void remain unscored; text and keys use secondary sources, not official response sheets. Every reconstructable CAT record and every held Indore, Rohtak and JIPMAT paper question is checked for topic-shelf coverage. Indore Mock 10–12 practice banks are not represented as PYQs because they have no held previous-year-paper records. A topic set never exceeds 30 items; exams are never mixed."
   }
 };

@@ -1467,8 +1467,8 @@ const overlayButton = (re) => {
   check('CAT 2025 explanation panel renders pending-key source limitation',
     /excluded from scoring until verified/i.test(text(body())), text(body()).slice(-240));
 
-  // The unavailable slot/section pages are reachable from the CAT PYQ shelf,
-  // but remain explicitly external and unverified rather than scored as Orbit mocks.
+  // CAT past-paper content must be native question records; never substitute
+  // external source links or an embedded third-party PDF as the practice flow.
   document.querySelector('#mock-dialog').close();
   await wait(10);
   click(document.querySelector('#mock-option'));
@@ -1478,53 +1478,21 @@ const overlayButton = (re) => {
   click(buttonByText(body(), /Full Length Papers/));
   await wait(35);
   const catFilter = buttonByText(body(), /^CAT \(/);
-  check('CAT PYQ shelf offers a dedicated CAT filter for external slot sources', !!catFilter);
+  check('CAT PYQ shelf offers a dedicated filter for its native papers', !!catFilter);
   click(catFilter);
   await wait(35);
-  const catExternal = body().querySelector('.mx-cat-source-panel');
-  const externalSlotLinks = catExternal ? [...catExternal.querySelectorAll('a.mx-cat-source-link:not(.mx-cat-source-bank)')] : [];
-  check('CAT source shelf exposes the 14 Apti4all Slot 2/3 cross-check pages for 2018–2025',
-    externalSlotLinks.length === 14 && [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
-      .every(year => externalSlotLinks.some(link => new RegExp(`CAT ${year} · Slot 2`).test(text(link)))) &&
-      !externalSlotLinks.some(link => /CAT 2018 · Slot 3|CAT 2019 · Slot 3|CAT 2026/.test(text(link))),
-    externalSlotLinks.map(text).join(' | '));
-  const twoIimLinks = catExternal ? [...catExternal.querySelectorAll('.mx-cat-2iim-links a')] : [];
-  check('CAT source shelf links the 2026 2IIM source index and 2025 Slot 2/3 section cross-checks',
-    !!catExternal && /CAT 2026 · Slot 1–3 section source pages/.test(text(catExternal.querySelector('a.mx-cat-source-bank'))) && twoIimLinks.length === 6 &&
-      ['Slot 2 VARC', 'Slot 2 DILR', 'Slot 2 Quant', 'Slot 3 VARC', 'Slot 3 DILR', 'Slot 3 Quant']
-        .every(label => twoIimLinks.some(link => text(link) === label)),
-    twoIimLinks.map(text).join(' | '));
-  check('external CAT source links open safely in a new tab',
-    !!catExternal && [...catExternal.querySelectorAll('a')].every(link =>
-      link.target === '_blank' && link.rel.includes('noopener') && /^https:\/\//.test(link.href)));
   const cat2026Cards = [...body().querySelectorAll('.mx-cat-2026-paper-card')];
-  const cat2026Tabs = [...body().querySelectorAll('.mx-stream-tab')];
-  const native2026Slots = [1, 2, 3].filter(slot => data.papers.some(p => p.id === `cat-pyq-2026-slot-${slot}`));
-  const catPaperCount = data.papers.filter(p => /^cat-pyq-/.test(p.id || '') && p.patternKey === 'cat' && p.kind === 'full').length;
-  const expectedPdfReferences = 3 - native2026Slots.length;
-  check('CAT paper count includes interactive imports only and excludes PDF references',
-    cat2026Tabs.some(tab => text(tab) === `CAT (${catPaperCount})`) &&
-      (expectedPdfReferences === 0 || text(body().querySelector('.mx-shelf-group')).includes(`${expectedPdfReferences} 2026 reference PDFs (not counted as tests)`)));
-  check('CAT 2026 native imported slots render as timed Orbit test cards',
-    [1, 2, 3].every(slot => !native2026Slots.includes(slot) ||
-      [...body().querySelectorAll('.mx-card:not(.mx-cat-2026-paper-card)')].some(card =>
-        text(card).includes(`CAT 2026 Slot ${slot}`) && /68 questions/i.test(text(card)) && /Start paper/.test(text(card)))));
-  check('CAT 2026 reference PDFs are clearly labeled, and only shown for slots not imported natively',
-    cat2026Cards.length === expectedPdfReferences && cat2026Cards.every(card =>
-      /View reference PDF/.test(text(card)) && /not an interactive Orbit test/.test(text(card))));
-  if (cat2026Cards.length) {
-    const firstReferenceSlot = [1, 2, 3].find(slot => text(cat2026Cards[0]).includes(`Slot ${slot}`));
-    click(cat2026Cards[0].querySelector('button'));
-    await wait(35);
-    const inSitePdf = body().querySelector('iframe.mx-cat-2026-pdf-frame');
-    check('CAT 2026 reference source opens in a clearly non-test PDF viewer',
-      !!inSitePdf && inSitePdf.title.includes(`Slot ${firstReferenceSlot}`) && /Not a test/.test(text(body())));
-    const viewerBack = body().querySelector('button.mx-link');
-    if (viewerBack) click(viewerBack);
-    await wait(35);
-    check('CAT 2026 source viewer returns to the in-site CAT paper shelf',
-      !!body().querySelector('.mx-cat-2026-shelf'));
-  }
+  const cat2026Frames = [...body().querySelectorAll('iframe.mx-cat-2026-pdf-frame')];
+  check('CAT shelf contains no external question links or embedded third-party PDFs',
+    !body().querySelector('.mx-cat-source-panel, .mx-cat-2026-shelf') &&
+      cat2026Cards.length === 0 && cat2026Frames.length === 0 &&
+      ![...body().querySelectorAll('a')].some(link => /Apti4all|2IIM CAT 2026/i.test(text(link))));
+  check('CAT paper cards remain native, interactive Orbit tests',
+    [...body().querySelectorAll('.mx-card')].length === 22 &&
+      [...body().querySelectorAll('.mx-card')].every(card => !!buttonByText(card, /Start paper/)));
+  check('CAT 2026 is honestly absent until source question text is available',
+    /CAT 2026 text is not yet in Orbit/.test(text(body())) &&
+      ![1, 2, 3].some(slot => data.papers.some(p => p.id === `cat-pyq-2026-slot-${slot}`)));
 
   // ---- report ---------------------------------------------------------- //
   const failed = results.filter((r) => !r.ok);

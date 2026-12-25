@@ -35,7 +35,7 @@ const baseData = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1
 // answerability, void status, and marking checks use the same record set.
 const catDataDom = new JSDOM('', { runScripts: 'outside-only' });
 catDataDom.window.ORBIT_MOCK_DATA = baseData;
-for (const file of ['cat-pyq-data.js', 'cat-pyq-partial-2018.js', 'cat-pyq-partial-2019.js']) {
+for (const file of ['cat-pyq-data.js', 'cat-pyq-partial-2018.js', 'cat-pyq-partial-2019.js', 'cat-pyq-archive.js']) {
   catDataDom.window.eval(fs.readFileSync(path.join(ROOT, 'src', file), 'utf8'));
 }
 const DATA = catDataDom.window.ORBIT_MOCK_DATA;
@@ -106,7 +106,11 @@ check(!!(DATA.topicMocks && shelves), 'topic-mock shelves exist in the data');
 check(sections.map(x => x.id).includes('arithmetic'), 'there is an Arithmetic section');
 check(sections.map(x => x.id).includes('algebra'), 'there is an Algebra section');
 for (const sec of Object.keys(shelves)) {
-  check(!!(shelves[sec].indore || []).length, sec + ': there is an IIM Indore shelf');
+  if (sec === 'cat-review') {
+    check(!!(shelves[sec].cat || []).length, sec + ': there is a CAT source-review shelf');
+  } else {
+    check(!!(shelves[sec].indore || []).length, sec + ': there is an IIM Indore shelf');
+  }
 }
 check((shelves.arithmetic || {}).rohtak, 'Arithmetic: there is an IIM Rohtak shelf');
 check((shelves.arithmetic || {}).cat, 'Arithmetic: CAT is a separate exam shelf');
@@ -137,30 +141,30 @@ check(new Set(catShelfIds).size === expectedCatIds.length
   && catShelfIds.every(qid => expectedCatIds.includes(qid)),
   'every reconstructable CAT source record is included, with only declared cross-topic repeats',
   catShelfIds.length + ' placements for ' + expectedCatIds.length + ' source records');
-const allCat2025Ids = [...questionInst.keys()].filter(qid => /^cat-pyq-2025-/.test(qid));
+const isCat2025Id = qid => /^cat-(?:pyq-2025-|archive-2025-)/.test(qid);
+const allCat2025Ids = [...questionInst.keys()].filter(isCat2025Id);
 const cat2025Available = allCat2025Ids.filter(qid => catQuestionAvailable(DATA.bank[qid]));
-const cat2025InShelf = catShelfIds.filter(qid => /^cat-pyq-2025-/.test(qid));
+const cat2025InShelf = catShelfIds.filter(isCat2025Id);
 const cat2025CrossMeta = catSets
-  .flatMap(set => Object.keys(set.crossTopic || {}).filter(qid => /^cat-pyq-2025-/.test(qid)));
+  .flatMap(set => Object.keys(set.crossTopic || {}).filter(isCat2025Id));
 const cat2025CrossExtras = cat2025CrossMeta.length - new Set(cat2025CrossMeta).size;
 const cat2025ShelfUnique = new Set(cat2025InShelf);
-check(allCat2025Ids.length === 160
+check(allCat2025Ids.length === 204
   && cat2025ShelfUnique.size === cat2025Available.length
   && cat2025InShelf.length === cat2025Available.length + cat2025CrossExtras
   && cat2025Available.every(qid => cat2025ShelfUnique.has(qid))
   && cat2025InShelf.every(qid => DATA.bank[qid]?.void),
-  'all reconstructable 2025 CAT extracts appear and remain unscored',
+  'all 204 CAT 2025 slot questions appear as native unscored topic practice',
   cat2025InShelf.length + ' included from ' + allCat2025Ids.length + ' source records');
 check(catSets.every(set => {
   const ids = set.sections.flatMap(sec => sec.questionIds);
   return Number(set.unscoredCount || 0) === ids.filter(qid => DATA.bank[qid]?.void).length;
 }), 'CAT cards disclose the exact count of included void/unscored records');
 const catCoverageNote = String(DATA.topicMocks?.note || '');
-check(/22 count-complete paper records/.test(catCoverageNote)
-  && /1,630 question records/.test(catCoverageNote)
-  && /CAT 2026 Slots 1–3 are not yet native interactive tests/.test(catCoverageNote)
-  && /excluded from test counts/.test(catCoverageNote),
-  'CAT coverage note distinguishes the 2018–2025 interactive archive from missing 2026 tests and PDF references');
+check(/22 papers and 1,630 source records/.test(catCoverageNote)
+  && /reconstructable records appear as interactive questions/.test(catCoverageNote)
+  && /CAT 2026 question text is not present in the checked-in source archive/.test(catCoverageNote),
+  'CAT coverage note distinguishes native 2018–2025 questions from unavailable CAT 2026 source text');
 check(catSets.every(set => /secondary/.test(set.note || '')
   && /not official IIM response sheets/i.test(set.note || '')),
   'CAT cards disclose secondary provenance and non-official status');
@@ -180,7 +184,7 @@ check(totalSets > 0, 'there is at least one set', String(totalSets));
 check(totalQs >= 180, 'the shelves hold the previous-year supply for both sections', String(totalQs));
 for (const want of ['Arithmetic', 'Algebra', 'Geometry', 'Number System',
                     'Modern Maths', 'Verbal Ability', 'Logical Reasoning',
-                    'Data Interpretation']) {
+                    'Data Interpretation', 'CAT topic review']) {
   check(sections.some(x => x.label === want), 'there is a ' + want + ' section');
 }
 
@@ -188,7 +192,7 @@ for (const want of ['Arithmetic', 'Algebra', 'Geometry', 'Number System',
 // verbal next, data last -- and inside Quantitative Ability in the order the
 // chapters build, so a student reading the list top to bottom reads a course.
 const ORDER = ['arithmetic', 'algebra', 'geometry', 'numbers', 'modern',
-               'varc', 'lrdi', 'data'];
+               'varc', 'lrdi', 'data', 'cat-review'];
 check(JSON.stringify(sections.map(x => x.id)) === JSON.stringify(ORDER),
   'the sections are in the order the exam sets them',
   sections.map(x => x.id).join(', '));
@@ -625,7 +629,7 @@ for (const x of sections) {
     'Topic Wise offers ' + x.label,
     sectionRows.map(r => r.textContent).join(' | '));
 }
-const lastSection = [...sectionRows].pop();
+const lastSection = sectionRows.find(r => r.dataset.section === 'arithmetic') || sectionRows[0];
 check(!!lastSection, 'the section list is not empty');
 if (lastSection) lastSection.click();
 
