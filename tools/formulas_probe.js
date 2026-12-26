@@ -119,7 +119,7 @@ async function run() {
     varcAreaKeys.join(',') === 'grammar-usage,vocabulary-idioms,reading-comprehension,sentence-skills,critical-reasoning,full-section-marathons', varcAreaKeys);
   const varcTopics = VARC_VIDEO_DATA.areas.flatMap(area => area.topics || []);
   check('VARC catalog has distinct, labelled topic lessons including nouns, verbs and tenses',
-    varcTopics.length >= 15 && ['nouns', 'verbs', 'verb-tenses', 'subject-verb-agreement', 'idioms-phrases', 'sentence-completion', 'error-spotting', 'parajumbles', 'arguments-strengthen-weaken']
+    varcTopics.length >= 15 && ['nouns', 'verbs', 'verb-tenses', 'subject-verb-agreement', 'idioms-phrases', 'vocabulary-foundation', 'synonyms-antonyms', 'rc-strategy-and-practice', 'sentence-completion', 'error-spotting', 'parajumbles', 'arguments-strengthen-weaken', 'ipmat-va-pyqs']
       .every(key => varcTopics.some(topic => topic.key === key && topic.name)),
     varcTopics.map(topic => topic.key));
   check('every VARC topic has at least one video with verified watch URL and dated details',
@@ -132,6 +132,30 @@ async function run() {
   check('general-English foundation content is explicitly labelled rather than sold as IPMAT-specific',
     foundationTopics.length >= 3 && foundationTopics.every(topic => topic.videos.some(video => /General-English foundation, not IPMAT-specific/.test(video.note))),
     foundationTopics.map(topic => topic.name));
+  const findVarcTopic = key => varcTopics.find(topic => topic.key === key);
+  const rcPick = findVarcTopic('rc-strategy-and-practice')?.videos?.[0];
+  const synonymPick = findVarcTopic('synonyms-antonyms')?.videos?.[0];
+  const jumblePick = findVarcTopic('parajumbles')?.videos?.[0];
+  const vocabFoundation = findVarcTopic('vocabulary-foundation')?.videos?.[0];
+  const pyqPick = findVarcTopic('ipmat-va-pyqs')?.videos?.[0];
+  check('RC recommends a directly checked IPMAT-level passage lesson',
+    rcPick?.url === 'https://www.youtube.com/watch?v=_1_q0c1OpSo'
+      && /IPMAT-level/.test(rcPick.note) && /cluster reading/.test(rcPick.note));
+  check('exam-specific vocabulary practice and general-English foundation are distinguished',
+    synonymPick?.url === 'https://www.youtube.com/watch?v=Ukgq1xxbSGA'
+      && /IPMAT 2027/.test(synonymPick.title) && /15 synonym and 15 antonym/.test(synonymPick.note)
+      && vocabFoundation?.url === 'https://www.youtube.com/watch?v=mCrVGOoG5ps'
+      && /General-English foundation, not IPMAT-specific/.test(vocabFoundation.note));
+  check('parajumble pick is a focused lesson with concrete solving cues',
+    jumblePick?.url === 'https://www.youtube.com/watch?v=ljco6MLlulA'
+      && /opening sentences.*mandatory pairs.*pronoun links/.test(jumblePick.note));
+  check('extended practice is a focused IPMAT PYQ walkthrough, not a multi-hour filler list',
+    VARC_VIDEO_DATA.areas.find(area => area.key === 'full-section-marathons')?.topics.length === 1
+      && pyqPick?.url === 'https://www.youtube.com/watch?v=IG5iBza1Bic'
+      && /previous-year questions/.test(pyqPick.note)
+      && !varcVideos.some(video => /(?:6h|7h|8h)\s*\d*m?/.test(video.duration)));
+  check('engagement is explicitly contextualized rather than treated as a quality score',
+    [synonymPick, jumblePick].every(video => /not a quality (?:verdict|score)/.test(video.note)));
   const arithmeticResources = DATA.areas.find(a => a.key === 'Arithmetic');
   const topicResources = arithmeticResources.topics.flatMap(t => t.videos || (t.video ? [t.video] : []));
   check('Arithmetic has one full-area link and a separate YouTube resource for every topic',
@@ -562,6 +586,8 @@ async function run() {
       !!varcBrowser && varcBrowser.dataset.view === 'areas'
       && varcBrowser.querySelectorAll('.varc-video-area-tile').length === VARC_VIDEO_DATA.areas.length
       && d.querySelectorAll('#content-dialog-body .qa-video-resource').length === 0);
+    check('VARC picker explains that engagement counts are context, not quality scores',
+      /context, not a quality score/.test(varcBrowser.textContent));
     const rcArea = VARC_VIDEO_DATA.areas.find(area => area.key === 'reading-comprehension');
     [...varcBrowser.querySelectorAll('.varc-video-area-tile')]
       .find(tile => tile.querySelector('.mx-area-tile-name')?.textContent === rcArea.name)
@@ -573,13 +599,14 @@ async function run() {
       ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     const rcVideo = rcArea.topics[0].videos[0];
     const renderedVarcVideo = varcBrowser.querySelector('.varc-video-resource');
-    check('VARC topic selection shows only its relevant long-form RC video with popularity evidence',
+    check('VARC topic selection shows its focused IPMAT-level RC lesson with dated context',
       varcBrowser.dataset.view === 'topic' && varcBrowser.dataset.topic === rcArea.topics[0].key
       && renderedVarcVideo?.href === new URL(rcVideo.url).href
       && renderedVarcVideo.target === '_blank'
-      && /7,450 views/.test(renderedVarcVideo.textContent)
-      && /124 likes/.test(renderedVarcVideo.textContent)
-      && /1h 48m/.test(renderedVarcVideo.textContent));
+      && /1,607 views/.test(renderedVarcVideo.textContent)
+      && /35 likes/.test(renderedVarcVideo.textContent)
+      && /54m 18s/.test(renderedVarcVideo.textContent)
+      && /cluster reading/.test(renderedVarcVideo.textContent));
     varcBrowser.querySelector('.varc-video-back')
       ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     varcBrowser.querySelector('.varc-video-back')
