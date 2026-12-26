@@ -277,7 +277,9 @@
       if (!video || typeof video.url !== 'string') return null;
       let url;
       try { url = new URL(video.url); } catch (_) { return null; }
-      if (url.protocol !== 'https:' || url.hostname !== 'www.youtube.com' || url.pathname !== '/watch' || !url.searchParams.get('v')) return null;
+      const isWatch = url.pathname === '/watch' && !!url.searchParams.get('v');
+      const isPlaylist = url.pathname === '/playlist' && !!url.searchParams.get('list');
+      if (url.protocol !== 'https:' || url.hostname !== 'www.youtube.com' || (!isWatch && !isPlaylist)) return null;
 
       const link = element('a', 'fx-video-resource ' + prefix + '-resource');
       link.href = url.href;
@@ -327,7 +329,9 @@
         heading('Choose a ' + subject + ' area', 'Pick an area, then select a topic to see its curated video lessons.'),
         element('p', prefix + '-lessons-intro', subject === 'VARC'
           ? 'Curated by topic for IPMAT verbal prep. General-English foundations are labelled; view/like counts are a dated snapshot for context, not a quality score. Videos open on YouTube.'
-          : 'Video lessons open on YouTube in a new tab.')
+          : subject === 'LRDI'
+            ? 'Curated by topic for DI and LR practice. Solved sets are labelled as practice rather than full concept courses; IPMAT Indore LR-style questions appear within QA, not as a separate LR section. Videos and playlists open on YouTube.'
+            : 'Video lessons open on YouTube in a new tab.')
       );
       const grid = element('div', 'mx-area-chart ' + prefix + '-area-chart');
       data.areas.forEach(area => {
@@ -470,6 +474,7 @@
     if (mode === 'learn') {
       if (subject === 'QA') addCuratedVideoLessons(body, window.ORBIT_QA_VIDEO_LESSONS, 'QA');
       if (subject === 'VARC') addCuratedVideoLessons(body, window.ORBIT_VARC_VIDEO_LESSONS, 'VARC');
+      if (subject === 'LRDI') addCuratedVideoLessons(body, window.ORBIT_LRDI_VIDEO_LESSONS, 'LRDI');
       addB2Lessons(body, subject);
     }
     openDialog($('#content-dialog'));
