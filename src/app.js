@@ -445,8 +445,8 @@
     }
     const entries = content[mode]?.[subject] || [];
     if (!entries.length) {
-      if (mode === 'learn' && (subject === 'QA' || subject === 'VARC')) {
-        // Curated QA/VARC video lessons are rendered below, even when the legacy lesson list is empty.
+      if (mode === 'learn' && (subject === 'QA' || subject === 'VARC' || subject === 'LRDI')) {
+        // Curated QA, VARC and LRDI catalogs are rendered below, even when the legacy lesson list is empty.
       } else {
         body.append(emptyState(mode, mode === 'learn' ? 'Learning content placeholder' : mode === 'daily' ? 'Daily practice content placeholder' : 'Practice content placeholder', 'This space is ready for your material. No ' + (mode === 'learn' ? 'lessons' : 'questions') + ' have been added for ' + subject + ' yet.'));
       }

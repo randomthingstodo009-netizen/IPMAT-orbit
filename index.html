@@ -7574,6 +7574,74 @@ html[data-theme="dark"] .varc-video-lessons .fx-video-resource-title { color: #e
 html[data-theme="dark"] .varc-video-lessons .fx-video-resource-meta { color: #a8b3a9; }
 html[data-theme="dark"] .varc-video-lessons .fx-video-resource-action { color: #a9c5f2; }
 
+/* LRDI topic chooser: keep every subtopic readable instead of cropping a
+   horizontal chip rail on narrow phones. */
+.lrdi-video-lessons { margin-top: 1rem; }
+.lrdi-video-heading { margin: 0 0 .75rem; }
+.lrdi-video-lessons-intro { color: #64748b; font-size: .8rem; margin: .25rem 0 .75rem; }
+.lrdi-video-area-chart { margin-top: .75rem; }
+.lrdi-video-area-tile { min-height: 7rem; }
+.lrdi-video-group-title { color: #334155; font-size: .85rem; margin: .85rem 0 .5rem; }
+.lrdi-video-back {
+  appearance: none; border: 0; background: transparent; color: #2563eb;
+  cursor: pointer; font: inherit; font-size: .8rem; font-weight: 700;
+  margin: 0 0 .65rem; padding: .25rem 0;
+}
+.lrdi-video-back:hover, .lrdi-video-back:focus-visible { text-decoration: underline; }
+.lrdi-video-topic-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  overflow: visible;
+  margin: .65rem 0 0;
+  padding: .1rem 0 .25rem;
+}
+.lrdi-video-topic-chips .mx-filter {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 3.1rem;
+  padding: .65rem .75rem;
+  border-radius: .8rem;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.lrdi-video-topic-chips .mx-filter:hover,
+.lrdi-video-topic-chips .mx-filter:focus-visible {
+  border-color: #aab99a;
+  background: #e6edd9;
+  color: #344532;
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px #8ca47b;
+}
+@media (max-width: 22.5rem) {
+  .lrdi-video-area-chart { grid-template-columns: minmax(0, 1fr); }
+  .lrdi-video-topic-chips { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 56.25rem) {
+  .lrdi-video-area-chart { grid-template-columns: minmax(0, 1fr); }
+  .lrdi-video-area-tile { min-height: 0; }
+}
+html[data-theme="dark"] .lrdi-video-group-title { color: #d8e4d8; }
+html[data-theme="dark"] .lrdi-video-lessons-intro { color: #aab9ab; }
+html[data-theme="dark"] .lrdi-video-topic-chips .mx-filter {
+  background: #29372f;
+  border-color: #46584a;
+  color: #d5e2d1;
+}
+html[data-theme="dark"] .lrdi-video-topic-chips .mx-filter:hover,
+html[data-theme="dark"] .lrdi-video-topic-chips .mx-filter:focus-visible {
+  background: #344638;
+  border-color: #bdd2af;
+  color: #f0f6eb;
+}
+
 /* Additive, self-contained scroll companion. All selectors are scoped to #orbit-buddy. */
 #orbit-buddy {
   --ob-ink: #293a30;
@@ -281748,8 +281816,8 @@ window.ORBIT_B2_LEARNING = (function () {
     }
     const entries = content[mode]?.[subject] || [];
     if (!entries.length) {
-      if (mode === 'learn' && (subject === 'QA' || subject === 'VARC')) {
-        // Curated QA/VARC video lessons are rendered below, even when the legacy lesson list is empty.
+      if (mode === 'learn' && (subject === 'QA' || subject === 'VARC' || subject === 'LRDI')) {
+        // Curated QA, VARC and LRDI catalogs are rendered below, even when the legacy lesson list is empty.
       } else {
         body.append(emptyState(mode, mode === 'learn' ? 'Learning content placeholder' : mode === 'daily' ? 'Daily practice content placeholder' : 'Practice content placeholder', 'This space is ready for your material. No ' + (mode === 'learn' ? 'lessons' : 'questions') + ' have been added for ' + subject + ' yet.'));
       }
