@@ -292,7 +292,7 @@
       copy.append(
         element('strong', '', label),
         element('span', 'fx-video-resource-title', video.title || 'YouTube video'),
-        element('span', 'fx-video-resource-meta', [video.channel, video.instructor, video.note || fallbackNote].filter(Boolean).join(' · '))
+        element('span', 'fx-video-resource-meta', [video.channel, video.instructor, video.note || fallbackNote, video.views].filter(Boolean).join(' · '))
       );
       link.append(play, copy, element('span', 'fx-video-resource-action', 'Watch on YouTube'));
       return link;
@@ -330,7 +330,7 @@
         element('p', prefix + '-lessons-intro', subject === 'VARC'
           ? 'Curated by topic for IPMAT verbal prep. General-English foundations are labelled; view/like counts are a dated snapshot for context, not a quality score. Videos open on YouTube.'
           : subject === 'LRDI'
-            ? 'Curated by topic for DI and LR practice. Solved sets are labelled as practice rather than full concept courses; IPMAT Indore LR-style questions appear within QA, not as a separate LR section. Videos and playlists open on YouTube.'
+            ? 'Curated by topic for DI and LR practice. I prioritized stronger-view lessons with worked questions or practice prompts, and labelled general-exam resources clearly. View counts are approximate snapshots and change over time; solved sets are practice, not full concept courses. IPMAT Indore LR-style questions appear within QA, not as a separate LR section. Videos and playlists open on YouTube.'
             : 'Video lessons open on YouTube in a new tab.')
       );
       const grid = element('div', 'mx-area-chart ' + prefix + '-area-chart');

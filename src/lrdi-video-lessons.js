@@ -7,7 +7,10 @@
  * Rohtak/JIPMAT preparation.
  */
 (function () {
-  const video = (url, title, channel, duration, note) => ({ url, title, channel, duration, note: `${duration} · ${note}` });
+  const video = (url, title, channel, duration, note, views) => ({
+    url, title, channel, duration, note: `${duration} · ${note}`,
+    ...(views ? { views } : {})
+  });
   const iquantaDI = video(
     'https://www.youtube.com/playlist?list=PLxyv2AaZ_OduGTsCI4BEejD-baFRIBnmh',
     'IPMAT Indore Data Interpretation | 100+ solved DI sets',
@@ -29,6 +32,9 @@
         blurb: 'Learn how to read tables and charts, translate caselets into data, and solve IPMAT-style multi-question sets. The iQuanta playlist is a set-solution library, not a complete DI theory course.',
         video: iquantaDI,
         videoLabel: '100+ IPMAT DI set solutions',
+        additionalVideos: [
+          video('https://www.youtube.com/watch?v=POQMTNuMTxE', 'IPMAT Data Interpretation DEMO | IPMAT Indore', 'iQuanta', '51m 47s', 'Concept introduction plus worked chart examples; instructor checks understanding during the lesson; IPMAT-focused', '~20K views at review')
+        ],
         topics: [
           {
             key: 'tables-and-data-reading', name: 'Tables & data reading',
@@ -41,7 +47,10 @@
           {
             key: 'charts-and-graphs', name: 'Charts & graphs: bar, pie, line',
             blurb: 'Use the broad IPMAT set bank for chart-format practice; individual chart types vary by set.',
-            videos: [iquantaDI]
+            videos: [
+              video('https://www.youtube.com/watch?v=POQMTNuMTxE', 'IPMAT Data Interpretation DEMO | IPMAT Indore', 'iQuanta', '51m 47s', 'Works through chart formats and DI examples, with instructor comprehension checks; broader chart practice is in the linked set bank', '~20K views at review'),
+              iquantaDI
+            ]
           },
           {
             key: 'caselets-and-logical-di', name: 'Caselets & logical DI',
@@ -77,7 +86,9 @@
             key: 'linear-arrangements', name: 'Linear arrangements & seating',
             blurb: 'Rows, facing directions, relative positions and multi-clue arrangements.',
             videos: [
-              video('https://www.youtube.com/watch?v=PmVO8RBeLOs', 'Linear Arrangements Questions | CUCET & IPMAT 2022 Logical Reasoning', 'BYJU’S Exam Prep', '39m 52s', 'One detailed mixed-facing linear seating set with five follow-up questions; practice and strategy, not a complete beginner course'),
+              video('https://www.youtube.com/watch?v=8lKDeCMC4-k', 'IPMAT & BBA Entrance Exam | Logical Reasoning (Seating Arrangement) | IPMAT 2024 Fundamentals', 'Supergrads', '50m 05s', 'IPMAT/BBA-focused fundamentals with practice exercises; the strongest-view IPMAT-specific pick in this topic list', '~11.5K views at review'),
+              video('https://www.youtube.com/watch?v=pbe21mnx9Do', 'Logical Reasoning | Linear Arrangements (Easy) | Session 01', 'MBA Pathshala', '31m 22s', 'Popular fundamentals and solved examples for CAT/OMETs; useful broader practice, but not IPMAT-specific', '~53K views at review'),
+              video('https://www.youtube.com/watch?v=PmVO8RBeLOs', 'Linear Arrangements Questions | CUCET & IPMAT 2022 Logical Reasoning', 'BYJU’S Exam Prep', '39m 52s', 'Interactive recorded practice: pause to attempt five follow-up questions and compare your setup with the walkthrough; fewer views, but more explicit attempt-first prompts'),
               video('https://www.youtube.com/watch?v=geFqaEI2_3M', 'IPMAT Logical Reasoning (Linear Arrangement) | SET 15', 'iQuanta', '10m 24s', 'Solved IPMAT ordering puzzle with observers on opposite sides; focused set practice')
             ]
           },
@@ -86,6 +97,7 @@
             blurb: 'Anchor a seat, track clockwise/anticlockwise direction and combine adjacency with opposite-seat clues.',
             videos: [
               video('https://www.youtube.com/watch?v=sZhx2hCBS_c', 'Circular Arrangements Concepts | Logical Reasoning for BBA, IPMAT', 'BYJU’S Exam Prep', '28m 20s', 'IPMAT-labelled concept session on circular-arrangement strategy with important questions'),
+              video('https://www.youtube.com/watch?v=myMUusyOBiI', 'Logical Reasoning | Circular Arrangement | Session 01', 'MBA Pathshala', '36m 16s', 'Popular instructor-led fundamentals and worked examples; aimed at CAT/OMET aspirants, so use as broader LR practice rather than IPMAT-specific prep', '~14.9K views at review'),
               video('https://www.youtube.com/watch?v=QGA1KE2GkE8', 'Logical Reasoning: 50 Most Imp Questions for IPMAT & JIPMAT 2025 | Part-02', 'Career Launcher IPM', '28m 09s', 'Mixed LR practice includes a worked circular seating set; not a circular-arrangement-only lesson')
             ]
           },
@@ -117,7 +129,10 @@
           {
             key: 'blood-relations', name: 'Blood relations',
             blurb: 'Translate each relationship link into a family tree before identifying the requested relation.',
-            videos: [video('https://www.youtube.com/watch?v=inyjnbSmjEM', 'Blood Relations Basic Concept & Tricks', 'CUET by Gokul Chhabra', '24m 55s', 'Foundational concept lesson explicitly listing IPMAT among target exams')]
+            videos: [
+              video('https://www.youtube.com/watch?v=n8nxjhOYXxY', 'Blood Relations | Tricks & Shortcut | Session 01', 'MBA Pathshala', '47m 50s', 'Live-session-style question practice with worked blood-relation problems; popular, but targets NMAT/SNAP/CMAT and other OMETs rather than IPMAT specifically', '~169K views at review'),
+              video('https://www.youtube.com/watch?v=inyjnbSmjEM', 'Blood Relations Basic Concept & Tricks', 'CUET by Gokul Chhabra', '24m 55s', 'Foundational concept lesson explicitly listing IPMAT among target exams; the more exam-aligned choice')
+            ]
           },
           {
             key: 'calendar-reasoning', name: 'Calendar reasoning',
