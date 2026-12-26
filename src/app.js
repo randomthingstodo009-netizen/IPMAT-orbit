@@ -291,9 +291,12 @@
       const copy = element('span', 'fx-video-resource-copy');
       copy.append(
         element('strong', '', label),
-        element('span', 'fx-video-resource-title', video.title || 'YouTube video'),
-        element('span', 'fx-video-resource-meta', [video.channel, video.instructor, video.note || fallbackNote, video.views].filter(Boolean).join(' · '))
+        element('span', 'fx-video-resource-title', video.title || 'YouTube video')
       );
+      const byline = [video.channel, video.instructor].filter(Boolean).join(' · ');
+      const details = [video.note || fallbackNote, video.views].filter(Boolean).join(' · ');
+      if (byline) copy.append(element('span', 'fx-video-resource-byline', byline));
+      if (details) copy.append(element('span', 'fx-video-resource-meta', details));
       link.append(play, copy, element('span', 'fx-video-resource-action', 'Watch on YouTube'));
       return link;
     }
