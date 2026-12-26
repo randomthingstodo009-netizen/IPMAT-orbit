@@ -97,6 +97,9 @@ async function run() {
   const varcSandbox = { window: {} };
   new Function('window', fs.readFileSync(path.join(ROOT, 'src', 'varc-video-lessons.js'), 'utf8'))(varcSandbox.window);
   const VARC_VIDEO_DATA = varcSandbox.window.ORBIT_VARC_VIDEO_LESSONS;
+  const lrdiSandbox = { window: {} };
+  new Function('window', fs.readFileSync(path.join(ROOT, 'src', 'lrdi-video-lessons.js'), 'utf8'))(lrdiSandbox.window);
+  const LRDI_VIDEO_DATA = lrdiSandbox.window.ORBIT_LRDI_VIDEO_LESSONS;
   const practiceSrc = fs.readFileSync(path.join(ROOT, 'src', 'mock-data.js'), 'utf8');
   const pStart = practiceSrc.indexOf('{', practiceSrc.indexOf('window.ORBIT_MOCK_DATA ='));
   let depth = 0;
@@ -112,8 +115,27 @@ async function run() {
   DATA.areas.forEach(a => a.topics.forEach(t => allTopics.push({ area: a.key, topic: t })));
   const formulaCount = allTopics.reduce((n, x) => n + x.topic.formulas.length, 0);
   const varcVideos = VARC_VIDEO_DATA.areas.flatMap(area => area.topics.flatMap(topic => topic.videos || []));
+  const lrdiTopics = LRDI_VIDEO_DATA.areas.flatMap(area => area.topics || []);
+  const lrdiVideos = LRDI_VIDEO_DATA.areas.flatMap(area => [area.video, ...(area.additionalVideos || []), ...area.topics.flatMap(topic => topic.videos || (topic.video ? [topic.video] : []))].filter(Boolean));
+  const lrdiPractice = (MOCK.practice || []).find(p => p.stream === 'LRDI');
+  const lrdiPracticeGroups = (lrdiPractice?.groups || []).map(group => group.group);
 
   check('the sheet covers every QA area', DATA.areas.length === 5, DATA.areas.map(a => a.key));
+  const lrdiAreaKeys = LRDI_VIDEO_DATA.areas.map(area => area.key);
+  check('LRDI video lessons cover DI, arrangements, LR foundations and Indore set context',
+    lrdiAreaKeys.join(',') === 'data-interpretation,arrangements-and-ordering,logical-reasoning-foundations,indore-exam-context', lrdiAreaKeys);
+  const requiredLrdiTopics = ['tables-and-data-reading', 'charts-and-graphs', 'caselets-and-logical-di', 'venn-and-set-di', 'data-sufficiency', 'mixed-ipmat-di-sets', 'linear-arrangements', 'circular-arrangements', 'floor-and-building-puzzles', 'ranking-sequence-scheduling', 'matrix-attribute-grids', 'blood-relations', 'calendar-reasoning', 'clock-reasoning', 'coding-decoding', 'dice-and-cubes', 'directions-distance'];
+  check('LRDI catalog maps all nine Orbit LR practice families plus DI formats and set skills',
+    requiredLrdiTopics.every(key => lrdiTopics.some(topic => topic.key === key))
+      && ['data interpretation', 'arrangements & ranking', 'logical reasoning'].every(name => lrdiPracticeGroups.some(group => group.toLowerCase() === name)),
+    { topics: lrdiTopics.map(topic => topic.key), practiceGroups: lrdiPracticeGroups });
+  check('every LRDI topic has a video or playlist and all links use supported YouTube URLs',
+    lrdiTopics.every(topic => (topic.videos || (topic.video ? [topic.video] : [])).length > 0)
+      && lrdiVideos.every(video => /^https:\/\/www\.youtube\.com\/(?:watch\?v=[\w-]+|playlist\?list=[\w-]+)/.test(video.url)));
+  check('LRDI solved-set recommendations disclose when they are not full concept lessons',
+    /not a verified foundations course/.test(LRDI_VIDEO_DATA.areas[0].video.note)
+      && /not a circular-arrangement-only lesson/.test(lrdiTopics.find(topic => topic.key === 'circular-arrangements').videos[1].note)
+      && /does not establish full coverage/.test(lrdiTopics.find(topic => topic.key === 'dice-and-cubes').blurb));
   const varcAreaKeys = VARC_VIDEO_DATA.areas.map(area => area.key);
   check('VARC lessons cover grammar, vocabulary, RC, sentence skills, critical reasoning and marathons',
     varcAreaKeys.join(',') === 'grammar-usage,vocabulary-idioms,reading-comprehension,sentence-skills,critical-reasoning,full-section-marathons', varcAreaKeys);
@@ -663,6 +685,33 @@ async function run() {
       && /246 likes/.test(sentenceCompletionCard.textContent)
       && /IPMAT/.test(sentenceCompletionCard.textContent),
       { view: varcBrowser.dataset.view, topic: varcBrowser.dataset.topic, href: sentenceCompletionCard?.href, text: sentenceCompletionCard?.textContent });
+    d.querySelector('.subject-row[data-mode="learn"][data-subject="LRDI"]')
+      .dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    await sleep(100);
+    const lrdiBrowser = d.querySelector('#content-dialog-body .lrdi-video-lessons');
+    check('LRDI Learn opens its own curated area picker and explains Indore exam context',
+      !!lrdiBrowser && lrdiBrowser.dataset.view === 'areas'
+        && lrdiBrowser.querySelectorAll('.lrdi-video-area-tile').length === LRDI_VIDEO_DATA.areas.length
+        && /not as a separate LR section/.test(lrdiBrowser.textContent));
+    const diArea = LRDI_VIDEO_DATA.areas.find(area => area.key === 'data-interpretation');
+    [...lrdiBrowser.querySelectorAll('.lrdi-video-area-tile')]
+      .find(tile => tile.querySelector('.mx-area-tile-name')?.textContent === diArea.name)
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const playlistCard = lrdiBrowser.querySelector('.lrdi-video-resource');
+    check('DI overview accepts the verified solved-set playlist and opens it safely',
+      lrdiBrowser.dataset.view === 'topics'
+        && playlistCard?.href === new URL(diArea.video.url).href
+        && playlistCard.target === '_blank'
+        && playlistCard.rel.includes('noopener')
+        && /100\+ IPMAT-difficulty sets/.test(playlistCard.textContent));
+    const tableTopic = diArea.topics.find(topic => topic.key === 'tables-and-data-reading');
+    [...lrdiBrowser.querySelectorAll('.lrdi-video-topic-chips button')]
+      .find(button => button.textContent === tableTopic.name)
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    check('DI topic navigation shows focused table-set lessons rather than an unrelated area list',
+      lrdiBrowser.dataset.view === 'topic' && lrdiBrowser.dataset.topic === 'tables-and-data-reading'
+        && [...lrdiBrowser.querySelectorAll('.lrdi-video-resource')].some(card => /Table based DI Set/.test(card.textContent))
+        && [...lrdiBrowser.querySelectorAll('.lrdi-video-resource')].every(card => card.target === '_blank'));
     dom.window.close();
   }
 

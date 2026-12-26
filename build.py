@@ -349,6 +349,7 @@ def build():
         '/*__CONTENT__*/': 'src/content.js',
         '/*__QA_FORMULAS__*/': 'src/qa-formulas.js',
         '/*__VARC_VIDEO_LESSONS__*/': 'src/varc-video-lessons.js',
+        '/*__LRDI_VIDEO_LESSONS__*/': 'src/lrdi-video-lessons.js',
         '/*__TEX__*/': 'src/tex.js',
         '/*__FORMULAS__*/': 'src/formulas.js',
         '/*__CALCULATOR__*/': 'src/calculator.js',
