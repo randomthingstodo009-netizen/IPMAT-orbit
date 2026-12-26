@@ -314,17 +314,6 @@
       'Multi-exam RC foundations, strategy and guided question practice; useful for IPMAT but not exclusively IPMAT-specific'
     )
   );
-  area('full-section-marathons').topics.push({
-    key: 'ipmat-rohtak-verbal-marathon',
-    name: 'IPMAT Rohtak verbal PYQs + mixed question marathon',
-    videos: [video(
-      'https://www.youtube.com/watch?v=y6nP-Amy6Y8',
-      'Verbal Ability PYQs & Most Expected Questions - IPMAT Rohtak 2025 📚| Full Day IPMAT Marathon Class 🎯',
-      'Supergrads IPMAT, BBA & UG Entrances', '8h 06m 45s', 9412, 208,
-      'Long-form Rohtak-focused mix: PYQs and expected questions across RC, grammar, vocabulary and para completion; broad practice session, not a complete course'
-    )]
-  });
-
   // Make the date basis visible in the catalog data for any future edits.
   catalog.statsSnapshot = stats;
 })();

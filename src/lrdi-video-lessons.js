@@ -97,8 +97,8 @@
             blurb: 'Anchor a seat, track clockwise/anticlockwise direction and combine adjacency with opposite-seat clues.',
             videos: [
               video('https://www.youtube.com/watch?v=sZhx2hCBS_c', 'Circular Arrangements Concepts | Logical Reasoning for BBA, IPMAT', 'BYJU’S Exam Prep', '28m 20s', 'IPMAT-labelled concept session on circular-arrangement strategy with important questions'),
-              video('https://www.youtube.com/watch?v=myMUusyOBiI', 'Logical Reasoning | Circular Arrangement | Session 01', 'MBA Pathshala', '36m 16s', 'Popular instructor-led fundamentals and worked examples; aimed at CAT/OMET aspirants, so use as broader LR practice rather than IPMAT-specific prep', '~14.9K views at review'),
-              video('https://www.youtube.com/watch?v=QGA1KE2GkE8', 'Logical Reasoning: 50 Most Imp Questions for IPMAT & JIPMAT 2025 | Part-02', 'Career Launcher IPM', '28m 09s', 'Mixed LR practice includes a worked circular seating set; not a circular-arrangement-only lesson')
+              video('https://www.youtube.com/watch?v=QGA1KE2GkE8', 'Logical Reasoning: 50 Most Imp Questions for IPMAT & JIPMAT 2025 | Part-02', 'Career Launcher IPM', '28m 09s', 'Mixed LR practice includes a worked circular seating set; not a circular-arrangement-only lesson'),
+              video('https://www.youtube.com/watch?v=myMUusyOBiI', 'Logical Reasoning | Circular Arrangement | Session 01', 'MBA Pathshala', '36m 16s', 'Popular instructor-led fundamentals and worked examples; aimed at CAT/OMET aspirants, so use as broader LR practice rather than IPMAT-specific prep', '~14.9K views at review')
             ]
           },
           {
