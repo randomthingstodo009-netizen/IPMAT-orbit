@@ -269,9 +269,9 @@
 
   // Curated lessons use the same area → topic picker as QA Practice, while
   // keeping their YouTube catalog separate from the formula sheet.
-  function addQaVideoLessons(body) {
-    const data = window.ORBIT_QA_VIDEO_LESSONS;
+  function addCuratedVideoLessons(body, data, subject) {
     if (!data || !Array.isArray(data.areas)) return;
+    const prefix = String(subject || 'QA').toLowerCase() + '-video';
 
     function card(video, label, fallbackNote) {
       if (!video || typeof video.url !== 'string') return null;
@@ -279,7 +279,7 @@
       try { url = new URL(video.url); } catch (_) { return null; }
       if (url.protocol !== 'https:' || url.hostname !== 'www.youtube.com' || url.pathname !== '/watch' || !url.searchParams.get('v')) return null;
 
-      const link = element('a', 'fx-video-resource qa-video-resource');
+      const link = element('a', 'fx-video-resource ' + prefix + '-resource');
       link.href = url.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
@@ -304,34 +304,36 @@
       if (dialog) dialog.scrollTop = 0;
     }
     function backButton(label, action) {
-      const button = element('button', 'qa-video-back', '← ' + label);
+      const button = element('button', prefix + '-back', '← ' + label);
       button.type = 'button';
       button.addEventListener('click', () => { action(); goToTop(); });
       return button;
     }
     function heading(title, copy) {
-      const node = element('div', 'mx-pc-head qa-video-heading');
+      const node = element('div', 'mx-pc-head ' + prefix + '-heading');
       node.append(element('h3', '', title));
       if (copy) node.append(element('p', '', copy));
       return node;
     }
 
-    const browser = element('section', 'content-list qa-video-lessons');
-    browser.setAttribute('aria-label', 'Browse QA video lessons');
+    const browser = element('section', 'content-list ' + prefix + '-lessons');
+    browser.setAttribute('aria-label', 'Browse ' + subject + ' video lessons');
     body.append(browser);
 
     function renderAreas() {
       browser.replaceChildren();
       browser.dataset.view = 'areas';
       browser.append(
-        heading('Choose a QA area', 'Pick an area, then select a topic to see its curated video lessons.'),
-        element('p', 'qa-video-lessons-intro', 'Video lessons open on YouTube in a new tab.')
+        heading('Choose a ' + subject + ' area', 'Pick an area, then select a topic to see its curated video lessons.'),
+        element('p', prefix + '-lessons-intro', subject === 'VARC'
+          ? 'Hand-picked for IPMAT relevance, long-form teaching and proven audience interest. View/like counts are a snapshot from 18 Dec 2026 and may change; videos open on YouTube.'
+          : 'Video lessons open on YouTube in a new tab.')
       );
-      const grid = element('div', 'mx-area-chart qa-video-area-chart');
+      const grid = element('div', 'mx-area-chart ' + prefix + '-area-chart');
       data.areas.forEach(area => {
         if (!area || !Array.isArray(area.topics)) return;
         const lessonCount = area.topics.reduce((count, topic) => count + topicVideos(topic).length, 0);
-        const tile = element('button', 'mx-area-tile qa-video-area-tile');
+        const tile = element('button', 'mx-area-tile ' + prefix + '-area-tile');
         tile.type = 'button';
         tile.append(element('span', 'mx-area-tile-name', area.name));
         const stats = element('span', 'mx-area-tile-stats');
@@ -351,7 +353,7 @@
       browser.dataset.view = 'topics';
       browser.dataset.area = area.key;
       browser.append(
-        backButton('All QA areas', renderAreas),
+        backButton('All ' + subject + ' areas', renderAreas),
         heading(area.name, area.blurb || 'Choose a topic to open its video lessons.')
       );
 
@@ -363,11 +365,11 @@
         if (resource) fullAreaVideos.push(resource);
       });
       if (fullAreaVideos.length) {
-        browser.append(element('h4', 'qa-video-group-title', 'Area overview'));
+        browser.append(element('h4', prefix + '-group-title', 'Area overview'));
         browser.append(...fullAreaVideos);
       }
 
-      const chips = element('div', 'mx-topic-chips qa-video-topic-chips');
+      const chips = element('div', 'mx-topic-chips ' + prefix + '-topic-chips');
       chips.setAttribute('role', 'group');
       chips.setAttribute('aria-label', area.name + ' topics');
       area.topics.forEach(topic => {
@@ -392,7 +394,7 @@
       );
       const resources = topicVideos(topic).map(video => card(video, video.subject || topic.name, 'Topic video')).filter(Boolean);
       if (resources.length) browser.append(...resources);
-      else browser.append(element('p', 'qa-video-lessons-intro', 'No video lessons are available for this topic yet.'));
+      else browser.append(element('p', prefix + '-lessons-intro', 'No video lessons are available for this topic yet.'));
     }
 
     renderAreas();
@@ -439,8 +441,8 @@
     }
     const entries = content[mode]?.[subject] || [];
     if (!entries.length) {
-      if (mode === 'learn' && subject === 'QA') {
-        // QA video lessons are rendered below, even when the legacy lesson list is empty.
+      if (mode === 'learn' && (subject === 'QA' || subject === 'VARC')) {
+        // Curated QA/VARC video lessons are rendered below, even when the legacy lesson list is empty.
       } else {
         body.append(emptyState(mode, mode === 'learn' ? 'Learning content placeholder' : mode === 'daily' ? 'Daily practice content placeholder' : 'Practice content placeholder', 'This space is ready for your material. No ' + (mode === 'learn' ? 'lessons' : 'questions') + ' have been added for ' + subject + ' yet.'));
       }
@@ -466,7 +468,8 @@
       renderQuestionRunner(body, entries, mode === 'daily' ? 'Daily practice' : 'Practice');
     }
     if (mode === 'learn') {
-      if (subject === 'QA') addQaVideoLessons(body);
+      if (subject === 'QA') addCuratedVideoLessons(body, window.ORBIT_QA_VIDEO_LESSONS, 'QA');
+      if (subject === 'VARC') addCuratedVideoLessons(body, window.ORBIT_VARC_VIDEO_LESSONS, 'VARC');
       addB2Lessons(body, subject);
     }
     openDialog($('#content-dialog'));
