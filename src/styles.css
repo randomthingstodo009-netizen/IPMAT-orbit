@@ -6911,8 +6911,18 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
   color: #fff; background: #b91c1c; border-radius: 0.65rem; font-size: 0.85rem; }
 .fx-video-resource-copy { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
 .fx-video-resource-copy strong { color: #1e3a2f; font-size: 0.78rem; }
-.fx-video-resource-title { color: #0f172a; font-size: 0.88rem; font-weight: 700; line-height: 1.4; }
-.fx-video-resource-meta { color: #64748b; font-size: 0.72rem; }
+.fx-video-resource-title { color: #0f172a; font-size: 0.9rem; font-weight: 750; line-height: 1.4; }
+.fx-video-resource-byline { color: #475569; font-size: 0.74rem; font-weight: 700; line-height: 1.4; }
+.fx-video-resource-meta {
+  display: block;
+  padding: 0.45rem 0.6rem;
+  color: #64748b;
+  background: #f8fafc;
+  border-left: 2px solid #cbd5e1;
+  border-radius: 0.3rem 0.45rem 0.45rem 0.3rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
 .fx-video-resource-action { color: #1d4ed8; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
 .qa-video-lessons-intro { margin: 0.4rem 0 1rem; color: #64748b; font-size: 0.8rem; line-height: 1.65; }
 .qa-video-lessons .fx-video-resource {
@@ -6930,10 +6940,15 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
   background: #eef4e7;
   border-radius: 0.55rem;
 }
+.qa-video-lessons .fx-video-resource-byline { color: #475569; }
 .qa-video-lessons .fx-video-resource-action {
   grid-column: 2;
   justify-self: start;
   margin-top: 0.15rem;
+  padding: 0.38rem 0.7rem;
+  color: #24563d;
+  background: #edf4e9;
+  border-radius: 999px;
   white-space: normal;
 }
 .qa-video-lessons .fx-video-resource-meta { overflow-wrap: anywhere; }
@@ -7484,8 +7499,9 @@ html[data-theme="dark"] .qa-video-lessons .fx-video-resource-play {
 }
 html[data-theme="dark"] .qa-video-lessons .fx-video-resource-copy strong { color: #bdd2af; }
 html[data-theme="dark"] .qa-video-lessons .fx-video-resource-title { color: #e2ebe0; }
-html[data-theme="dark"] .qa-video-lessons .fx-video-resource-meta { color: #a8b3a9; }
-html[data-theme="dark"] .qa-video-lessons .fx-video-resource-action { color: #a9c5f2; }
+html[data-theme="dark"] .qa-video-lessons .fx-video-resource-byline { color: #d1ddd0; }
+html[data-theme="dark"] .qa-video-lessons .fx-video-resource-meta { color: #c6d2c8; background: #26352c; border-color: #60775f; }
+html[data-theme="dark"] .qa-video-lessons .fx-video-resource-action { color: #dcebd2; background: #344638; }
 
 /* QA lesson browser: area -> topic -> focused lesson list. */
 .qa-video-lessons { margin-top: 1rem; }
@@ -7532,7 +7548,11 @@ html[data-theme="dark"] .qa-video-lessons-intro { color: #aab9ab; }
   box-shadow: 0 1px 3px rgba(0, 0, 0, .02);
 }
 .varc-video-lessons .fx-video-resource-play { color: #1e3a2f; background: #eef4e7; border-radius: .55rem; }
-.varc-video-lessons .fx-video-resource-action { grid-column: 2; justify-self: start; margin-top: .15rem; white-space: normal; }
+.varc-video-lessons .fx-video-resource-byline { color: #475569; }
+.varc-video-lessons .fx-video-resource-action {
+  grid-column: 2; justify-self: start; margin-top: .15rem; padding: .38rem .7rem;
+  color: #24563d; background: #edf4e9; border-radius: 999px; white-space: normal;
+}
 .varc-video-lessons .fx-video-resource-meta { overflow-wrap: anywhere; line-height: 1.5; }
 @media (max-width: 42.5rem) {
   .varc-video-area-chart { grid-template-columns: minmax(0, 1fr); }
@@ -7547,8 +7567,9 @@ html[data-theme="dark"] .varc-video-lessons .fx-video-resource:focus-visible { b
 html[data-theme="dark"] .varc-video-lessons .fx-video-resource-play { background: #344638; color: #dce7dc; }
 html[data-theme="dark"] .varc-video-lessons .fx-video-resource-copy strong { color: #bdd2af; }
 html[data-theme="dark"] .varc-video-lessons .fx-video-resource-title { color: #e2ebe0; }
-html[data-theme="dark"] .varc-video-lessons .fx-video-resource-meta { color: #a8b3a9; }
-html[data-theme="dark"] .varc-video-lessons .fx-video-resource-action { color: #a9c5f2; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-byline { color: #d1ddd0; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-meta { color: #c6d2c8; background: #26352c; border-color: #60775f; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-action { color: #dcebd2; background: #344638; }
 
 /* LRDI topic chooser: keep every subtopic readable instead of cropping a
    horizontal chip rail on narrow phones. */
