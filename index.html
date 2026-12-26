@@ -7540,15 +7540,57 @@ html[data-theme="dark"] .qa-video-lessons .fx-video-resource-action { color: #dc
   margin: 0 0 .65rem; padding: .25rem 0;
 }
 .qa-video-back:hover, .qa-video-back:focus-visible { text-decoration: underline; }
-.qa-video-topic-chips { flex-wrap: wrap; overflow: visible; }
-.qa-video-topic-chips .mx-filter { min-height: 2.35rem; }
+.qa-video-topic-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  overflow: visible;
+  margin: .65rem 0 0;
+  padding: .1rem 0 .25rem;
+}
+.qa-video-topic-chips .mx-filter {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 3.1rem;
+  padding: .65rem .75rem;
+  border-radius: .8rem;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.qa-video-topic-chips .mx-filter:hover,
+.qa-video-topic-chips .mx-filter:focus-visible {
+  border-color: #aab99a;
+  background: #e6edd9;
+  color: #344532;
+  box-shadow: 0 0 0 2px #8ca47b;
+}
 @media (max-width: 42.5rem) {
   .qa-video-area-chart { grid-template-columns: minmax(0, 1fr); }
   .qa-video-area-tile { min-height: 0; }
-  .qa-video-topic-chips { flex-wrap: nowrap; overflow-x: auto; }
+}
+@media (max-width: 22.5rem) {
+  .qa-video-topic-chips { grid-template-columns: minmax(0, 1fr); }
 }
 html[data-theme="dark"] .qa-video-group-title { color: #d8e4d8; }
 html[data-theme="dark"] .qa-video-lessons-intro { color: #aab9ab; }
+html[data-theme="dark"] .qa-video-topic-chips .mx-filter {
+  background: #29372f;
+  border-color: #46584a;
+  color: #d5e2d1;
+}
+html[data-theme="dark"] .qa-video-topic-chips .mx-filter:hover,
+html[data-theme="dark"] .qa-video-topic-chips .mx-filter:focus-visible {
+  background: #344638;
+  border-color: #bdd2af;
+  color: #f0f6eb;
+}
 
 /* VARC shares the QA picker/card design but stays independently scoped. */
 .varc-video-lessons { margin-top: 1rem; }
@@ -7563,8 +7605,37 @@ html[data-theme="dark"] .qa-video-lessons-intro { color: #aab9ab; }
   margin: 0 0 .65rem; padding: .25rem 0;
 }
 .varc-video-back:hover, .varc-video-back:focus-visible { text-decoration: underline; }
-.varc-video-topic-chips { flex-wrap: wrap; overflow: visible; }
-.varc-video-topic-chips .mx-filter { min-height: 2.35rem; }
+.varc-video-topic-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  overflow: visible;
+  margin: .65rem 0 0;
+  padding: .1rem 0 .25rem;
+}
+.varc-video-topic-chips .mx-filter {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 3.1rem;
+  padding: .65rem .75rem;
+  border-radius: .8rem;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.varc-video-topic-chips .mx-filter:hover,
+.varc-video-topic-chips .mx-filter:focus-visible {
+  border-color: #aab99a;
+  background: #e6edd9;
+  color: #344532;
+  box-shadow: 0 0 0 2px #8ca47b;
+}
 .varc-video-lessons .fx-video-resource {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start; margin-bottom: .7rem; padding: 1rem;
@@ -7581,10 +7652,23 @@ html[data-theme="dark"] .qa-video-lessons-intro { color: #aab9ab; }
 @media (max-width: 42.5rem) {
   .varc-video-area-chart { grid-template-columns: minmax(0, 1fr); }
   .varc-video-area-tile { min-height: 0; }
-  .varc-video-topic-chips { flex-wrap: nowrap; overflow-x: auto; }
+}
+@media (max-width: 22.5rem) {
+  .varc-video-topic-chips { grid-template-columns: minmax(0, 1fr); }
 }
 html[data-theme="dark"] .varc-video-group-title { color: #d8e4d8; }
 html[data-theme="dark"] .varc-video-lessons-intro { color: #aab9ab; }
+html[data-theme="dark"] .varc-video-topic-chips .mx-filter {
+  background: #29372f;
+  border-color: #46584a;
+  color: #d5e2d1;
+}
+html[data-theme="dark"] .varc-video-topic-chips .mx-filter:hover,
+html[data-theme="dark"] .varc-video-topic-chips .mx-filter:focus-visible {
+  background: #344638;
+  border-color: #bdd2af;
+  color: #f0f6eb;
+}
 html[data-theme="dark"] .varc-video-lessons .fx-video-resource { background: #29372f; border-color: #46584a; }
 html[data-theme="dark"] .varc-video-lessons .fx-video-resource:hover,
 html[data-theme="dark"] .varc-video-lessons .fx-video-resource:focus-visible { border-color: #bdd2af; }
