@@ -331,7 +331,7 @@
           ? 'Curated by topic for IPMAT verbal prep. General-English foundations are labelled; view/like counts are a dated snapshot for context, not a quality score. Videos open on YouTube.'
           : subject === 'LRDI'
             ? 'Curated by topic for DI and LR practice. I prioritized stronger-view lessons with worked questions or practice prompts, and labelled general-exam resources clearly. View counts are approximate snapshots and change over time; solved sets are practice, not full concept courses. IPMAT Indore LR-style questions appear within QA, not as a separate LR section. Videos and playlists open on YouTube.'
-            : 'Video lessons open on YouTube in a new tab.')
+            : 'Curated lessons are labelled as concepts, worked examples, PYQs or practice where verified; view/like counts are snapshots that can change, not quality guarantees. Videos open on YouTube in a new tab.')
       );
       const grid = element('div', 'mx-area-chart ' + prefix + '-area-chart');
       data.areas.forEach(area => {

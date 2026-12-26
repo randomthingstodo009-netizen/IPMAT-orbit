@@ -137,7 +137,7 @@
               video(
                 'https://www.youtube.com/watch?v=Fi9_cCjIDJY',
                 'IPMAT 2026: Cracking VERBAL ABILITY | Strategy for IIM Indore',
-                'AfterBoards - IPMAT, CUET & BBA Entrance Exams', '9m 01s', 48609, 1918,
+                'AfterBoards - IPMAT, CUET & BBA Entrance Exams', '9m 01s', 48623, 1918,
                 'IPMAT Indore strategy with dedicated advice on vocabulary, phrasal verbs, idioms and reading'
               ),
               video(
@@ -270,4 +270,61 @@
       }
     ]
   };
+
+  const catalog = window.ORBIT_VARC_VIDEO_LESSONS;
+  const area = key => catalog.areas.find(entry => entry.key === key);
+  const topic = (areaKey, topicKey) => area(areaKey).topics.find(entry => entry.key === topicKey);
+  const stats = 'Stats snapshot: 18 Dec 2026';
+
+  // Add practice-led picks alongside the existing focused lessons. Keep each
+  // entry explicit about exam scope and whether it is instruction, practice or PYQ.
+  area('grammar-usage').topics.push({
+    key: 'mixed-ipmat-grammar-practice',
+    name: 'Mixed IPMAT/JIPMAT grammar question practice',
+    videos: [video(
+      'https://www.youtube.com/watch?v=ZPT-oYkVGzA',
+      'Verbal Ability: 50 Most Important Questions for IPMAT & JIPMAT 2025 | Part-04 | Career Launcher IPM',
+      'Career Launcher IPM BBA', '42m 40s', 327, 17,
+      'Mixed verbal session; transcript confirms 20 concept-led grammar MCQs (including SVA, tenses, prepositions, modifiers and error spotting); not a 50-question grammar-only class'
+    )]
+  });
+  topic('sentence-skills', 'parajumbles').videos.push(video(
+    'https://www.youtube.com/watch?v=bBiWHFL9INY',
+    'IPMAT & BBA Entrance Exam | Verbal Ability (Para jumbles) Questions | IPMAT 2024',
+    channel, '49m 45s', 2103, 96,
+    'IPMAT/BBA-focused strategy plus parajumble practice questions; dated metrics are context, not a quality verdict'
+  ));
+  topic('reading-comprehension', 'rc-strategy-and-practice').videos.push(
+    video(
+      'https://www.youtube.com/watch?v=HBViB8jknG4',
+      'How to solve IPMAT Reading Comprehension | IPMAT Verbal Ability',
+      'iQuanta IPMAT Preparation', '42m 22s', 1909, 36,
+      'IPMAT-labeled RC lesson/practice; checked transcript starts with vocabulary-in-context and fact-based question types, so full-passage coverage is not claimed'
+    ),
+    video(
+      'https://www.youtube.com/watch?v=4QBDL_vV_dQ',
+      'YOUTUBE LIVE | RC Practice Previous Year Papers Part 2 | CUET & IPMAT Preparation',
+      'TathaGat', '35m 24s', 69, 1,
+      'Guided RC previous-year-paper walkthrough with CUET/IPMAT cross-exam scope; low engagement snapshot is context only'
+    ),
+    video(
+      'https://www.youtube.com/watch?v=FdJO9hzvoes',
+      'IPMAT & BBA Entrance Exam | Verbal Ability (Reading Comprehension) Questions | IPMAT 2024 Exam',
+      'Supergrads IPMAT, BBA & UG Entrances', '42m 05s', 2497, 79,
+      'Multi-exam RC foundations, strategy and guided question practice; useful for IPMAT but not exclusively IPMAT-specific'
+    )
+  );
+  area('full-section-marathons').topics.push({
+    key: 'ipmat-rohtak-verbal-marathon',
+    name: 'IPMAT Rohtak verbal PYQs + mixed question marathon',
+    videos: [video(
+      'https://www.youtube.com/watch?v=y6nP-Amy6Y8',
+      'Verbal Ability PYQs & Most Expected Questions - IPMAT Rohtak 2025 📚| Full Day IPMAT Marathon Class 🎯',
+      'Supergrads IPMAT, BBA & UG Entrances', '8h 06m 45s', 9412, 208,
+      'Long-form Rohtak-focused mix: PYQs and expected questions across RC, grammar, vocabulary and para completion; broad practice session, not a complete course'
+    )]
+  });
+
+  // Make the date basis visible in the catalog data for any future edits.
+  catalog.statsSnapshot = stats;
 })();

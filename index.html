@@ -269362,8 +269362,8 @@ window.ORBIT_QA_FORMULAS = {
           blurb: 'Efficiency, pipes and cisterns, and the alternate-day variants.',
           video: {
             title: "Time and Work in One Shot | IPMAT + JIPMAT 2026 Quants",
-            channel: "IPMAT Wallah by Physics Wallah",
-            note: "IPMAT one-shot · basics to advanced + PYQs · 1h 26m · 12.7k views / 235 likes",
+            channel: "IPMAT Wallah",
+            note: "Exam-focused concepts + PYQ-based practice, six timestamped questions · 1h 25m 43s · 12,687 views / 235 likes · stats snapshot: 18 Dec 2026",
             url: "https://www.youtube.com/watch?v=z_A_yp1NKzo"
           },
           formulas: [
@@ -270453,6 +270453,43 @@ window.ORBIT_QA_FORMULAS = {
     video('Permutations and Combinations 19 | Different to Different Distribution', 'Rodha', 'Mixed counting applications · a useful bridge between counting and probability', playlistWatch('9iQKD66yQzY', pcList), 'Hybrid counting'),
     video('IPMAT Number System Mega Marathon | Complete Quant Revision', 'iQuanta', 'Broad Number System revision to pair with the mixed-topic practice in this lesson', playlistWatch('8FbG4MT_pdU', numberList), 'Number-theory crossover')
   ];
+
+  // Add verified, question-led alternatives where a topic benefits from worked practice.
+  // Counts are dated snapshots, not quality ratings; lesson scope is stated explicitly.
+  const snapshot = 'Stats snapshot: 18 Dec 2026';
+  const checked = (base, duration, views, likes, scope) => `${base} · ${duration} · ${views.toLocaleString('en-IN')} views / ${likes.toLocaleString('en-IN')} likes · ${scope} · ${snapshot}`;
+  const addTopicVideo = (areaName, topicName, item) => {
+    const topic = areas[areaName].topics.find(entry => entry.key === topicName);
+    topic.videos = [...(topic.videos || (topic.video ? [topic.video] : [])), item];
+  };
+
+  addTopicVideo('Arithmetic', 'Percentages', video(
+    'Percentages For IPMAT 2027 Exam Preparation | Percentage - 02 | IPMAT Exam Preparation | Quants',
+    'IPMAT Wallah', checked('IPMAT-focused concepts + practice questions and PYQ trends', '1h 01m 15s', 2263, 43, 'exam-focused lesson, not a complete percentages course'),
+    'https://www.youtube.com/watch?v=xey-CPgeYw0', 'Percentages · inverse and successive change'));
+  addTopicVideo('Arithmetic', 'Time, Speed & Distance', video(
+    'Speed, Distance & Time | IPMAT Crash Course Demo Lec 01 | Quants for IPMAT 2026',
+    'IPMAT Wallah', checked('Exam-oriented concepts, shortcuts and ten timestamped questions', '1h 57m', 6394, 160, 'IPMAT-focused demo lesson with worked practice'),
+    'https://www.youtube.com/watch?v=f8G4qAx88Yo', 'Speed, distance & time'));
+  addTopicVideo('Algebra', 'Functions & Extrema', video(
+    "IPMAT Indore PYQ's | QA | Topic-Wise (2019–25) | Algebra - Functions #ipmatprep #ipm #ipmat2026",
+    'GOAT IPM', checked('Seven years of topic-wise IPMAT Indore function PYQs', '1h 02m 50s', 877, 35, 'PYQ walkthrough; not a fundamentals course'),
+    'https://www.youtube.com/watch?v=EPPT3-Y7SHc', 'Functions · IPMAT Indore PYQs'));
+
+  areas.Geometry.additionalVideos.push(video(
+    'Geometry & Mensuration All PYQs for IPMAT 27 | Part 3 | IPMAT Indore + JIPMAT + Rohtak + Kozhikode',
+    'RODHA - IPMAT', checked('19 timestamped previous-year questions with step-by-step explanations', '1h 10m 53s', 291, 10, 'multi-exam PYQ walkthrough; low engagement snapshot is context only'),
+    'https://www.youtube.com/watch?v=W8MfqB-yKKI', 'Geometry & mensuration PYQs'));
+
+  addTopicVideo('Number System', 'Divisors & Primes', video(
+    'IPMAT Number System Playlist 10 | Factors Practice | IPMAT Quantitative Aptitude',
+    'iQuanta', checked('Number types and factor-focused worked practice; includes rational/irrational, prime/composite and decimal-to-fraction questions', '58m 46s', 4259, 96, 'IPMAT-focused topic practice'),
+    'https://www.youtube.com/watch?v=gPziDmV8qQg', 'Factors & number types'));
+
+  addTopicVideo('Modern Maths', 'Permutations & Combinations', video(
+    'Marathon on Permutations & Combinations Probability for CAT 2021 and IPMAT | Ronak Shah',
+    'MBA Express by Unacademy', checked('Long-form concepts across permutations, combinations and probability', '5h 45m 25s', 1436, 77, 'older CAT/IPMAT multi-exam foundation; not IPMAT-specific PYQs'),
+    'https://www.youtube.com/watch?v=PP0GPiGJ-tE', 'P&C + probability foundation'));
 })();
 </script>
   <script>/*
@@ -270594,7 +270631,7 @@ window.ORBIT_QA_FORMULAS = {
               video(
                 'https://www.youtube.com/watch?v=Fi9_cCjIDJY',
                 'IPMAT 2026: Cracking VERBAL ABILITY | Strategy for IIM Indore',
-                'AfterBoards - IPMAT, CUET & BBA Entrance Exams', '9m 01s', 48609, 1918,
+                'AfterBoards - IPMAT, CUET & BBA Entrance Exams', '9m 01s', 48623, 1918,
                 'IPMAT Indore strategy with dedicated advice on vocabulary, phrasal verbs, idioms and reading'
               ),
               video(
@@ -270727,6 +270764,63 @@ window.ORBIT_QA_FORMULAS = {
       }
     ]
   };
+
+  const catalog = window.ORBIT_VARC_VIDEO_LESSONS;
+  const area = key => catalog.areas.find(entry => entry.key === key);
+  const topic = (areaKey, topicKey) => area(areaKey).topics.find(entry => entry.key === topicKey);
+  const stats = 'Stats snapshot: 18 Dec 2026';
+
+  // Add practice-led picks alongside the existing focused lessons. Keep each
+  // entry explicit about exam scope and whether it is instruction, practice or PYQ.
+  area('grammar-usage').topics.push({
+    key: 'mixed-ipmat-grammar-practice',
+    name: 'Mixed IPMAT/JIPMAT grammar question practice',
+    videos: [video(
+      'https://www.youtube.com/watch?v=ZPT-oYkVGzA',
+      'Verbal Ability: 50 Most Important Questions for IPMAT & JIPMAT 2025 | Part-04 | Career Launcher IPM',
+      'Career Launcher IPM BBA', '42m 40s', 327, 17,
+      'Mixed verbal session; transcript confirms 20 concept-led grammar MCQs (including SVA, tenses, prepositions, modifiers and error spotting); not a 50-question grammar-only class'
+    )]
+  });
+  topic('sentence-skills', 'parajumbles').videos.push(video(
+    'https://www.youtube.com/watch?v=bBiWHFL9INY',
+    'IPMAT & BBA Entrance Exam | Verbal Ability (Para jumbles) Questions | IPMAT 2024',
+    channel, '49m 45s', 2103, 96,
+    'IPMAT/BBA-focused strategy plus parajumble practice questions; dated metrics are context, not a quality verdict'
+  ));
+  topic('reading-comprehension', 'rc-strategy-and-practice').videos.push(
+    video(
+      'https://www.youtube.com/watch?v=HBViB8jknG4',
+      'How to solve IPMAT Reading Comprehension | IPMAT Verbal Ability',
+      'iQuanta IPMAT Preparation', '42m 22s', 1909, 36,
+      'IPMAT-labeled RC lesson/practice; checked transcript starts with vocabulary-in-context and fact-based question types, so full-passage coverage is not claimed'
+    ),
+    video(
+      'https://www.youtube.com/watch?v=4QBDL_vV_dQ',
+      'YOUTUBE LIVE | RC Practice Previous Year Papers Part 2 | CUET & IPMAT Preparation',
+      'TathaGat', '35m 24s', 69, 1,
+      'Guided RC previous-year-paper walkthrough with CUET/IPMAT cross-exam scope; low engagement snapshot is context only'
+    ),
+    video(
+      'https://www.youtube.com/watch?v=FdJO9hzvoes',
+      'IPMAT & BBA Entrance Exam | Verbal Ability (Reading Comprehension) Questions | IPMAT 2024 Exam',
+      'Supergrads IPMAT, BBA & UG Entrances', '42m 05s', 2497, 79,
+      'Multi-exam RC foundations, strategy and guided question practice; useful for IPMAT but not exclusively IPMAT-specific'
+    )
+  );
+  area('full-section-marathons').topics.push({
+    key: 'ipmat-rohtak-verbal-marathon',
+    name: 'IPMAT Rohtak verbal PYQs + mixed question marathon',
+    videos: [video(
+      'https://www.youtube.com/watch?v=y6nP-Amy6Y8',
+      'Verbal Ability PYQs & Most Expected Questions - IPMAT Rohtak 2025 📚| Full Day IPMAT Marathon Class 🎯',
+      'Supergrads IPMAT, BBA & UG Entrances', '8h 06m 45s', 9412, 208,
+      'Long-form Rohtak-focused mix: PYQs and expected questions across RC, grammar, vocabulary and para completion; broad practice session, not a complete course'
+    )]
+  });
+
+  // Make the date basis visible in the catalog data for any future edits.
+  catalog.statsSnapshot = stats;
 })();
 </script>
   <script>/*
@@ -281717,7 +281811,7 @@ window.ORBIT_B2_LEARNING = (function () {
           ? 'Curated by topic for IPMAT verbal prep. General-English foundations are labelled; view/like counts are a dated snapshot for context, not a quality score. Videos open on YouTube.'
           : subject === 'LRDI'
             ? 'Curated by topic for DI and LR practice. I prioritized stronger-view lessons with worked questions or practice prompts, and labelled general-exam resources clearly. View counts are approximate snapshots and change over time; solved sets are practice, not full concept courses. IPMAT Indore LR-style questions appear within QA, not as a separate LR section. Videos and playlists open on YouTube.'
-            : 'Video lessons open on YouTube in a new tab.')
+            : 'Curated lessons are labelled as concepts, worked examples, PYQs or practice where verified; view/like counts are snapshots that can change, not quality guarantees. Videos open on YouTube in a new tab.')
       );
       const grid = element('div', 'mx-area-chart ' + prefix + '-area-chart');
       data.areas.forEach(area => {

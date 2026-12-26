@@ -203,8 +203,8 @@ window.ORBIT_QA_FORMULAS = {
           blurb: 'Efficiency, pipes and cisterns, and the alternate-day variants.',
           video: {
             title: "Time and Work in One Shot | IPMAT + JIPMAT 2026 Quants",
-            channel: "IPMAT Wallah by Physics Wallah",
-            note: "IPMAT one-shot · basics to advanced + PYQs · 1h 26m · 12.7k views / 235 likes",
+            channel: "IPMAT Wallah",
+            note: "Exam-focused concepts + PYQ-based practice, six timestamped questions · 1h 25m 43s · 12,687 views / 235 likes · stats snapshot: 18 Dec 2026",
             url: "https://www.youtube.com/watch?v=z_A_yp1NKzo"
           },
           formulas: [
@@ -1294,4 +1294,41 @@ window.ORBIT_QA_FORMULAS = {
     video('Permutations and Combinations 19 | Different to Different Distribution', 'Rodha', 'Mixed counting applications · a useful bridge between counting and probability', playlistWatch('9iQKD66yQzY', pcList), 'Hybrid counting'),
     video('IPMAT Number System Mega Marathon | Complete Quant Revision', 'iQuanta', 'Broad Number System revision to pair with the mixed-topic practice in this lesson', playlistWatch('8FbG4MT_pdU', numberList), 'Number-theory crossover')
   ];
+
+  // Add verified, question-led alternatives where a topic benefits from worked practice.
+  // Counts are dated snapshots, not quality ratings; lesson scope is stated explicitly.
+  const snapshot = 'Stats snapshot: 18 Dec 2026';
+  const checked = (base, duration, views, likes, scope) => `${base} · ${duration} · ${views.toLocaleString('en-IN')} views / ${likes.toLocaleString('en-IN')} likes · ${scope} · ${snapshot}`;
+  const addTopicVideo = (areaName, topicName, item) => {
+    const topic = areas[areaName].topics.find(entry => entry.key === topicName);
+    topic.videos = [...(topic.videos || (topic.video ? [topic.video] : [])), item];
+  };
+
+  addTopicVideo('Arithmetic', 'Percentages', video(
+    'Percentages For IPMAT 2027 Exam Preparation | Percentage - 02 | IPMAT Exam Preparation | Quants',
+    'IPMAT Wallah', checked('IPMAT-focused concepts + practice questions and PYQ trends', '1h 01m 15s', 2263, 43, 'exam-focused lesson, not a complete percentages course'),
+    'https://www.youtube.com/watch?v=xey-CPgeYw0', 'Percentages · inverse and successive change'));
+  addTopicVideo('Arithmetic', 'Time, Speed & Distance', video(
+    'Speed, Distance & Time | IPMAT Crash Course Demo Lec 01 | Quants for IPMAT 2026',
+    'IPMAT Wallah', checked('Exam-oriented concepts, shortcuts and ten timestamped questions', '1h 57m', 6394, 160, 'IPMAT-focused demo lesson with worked practice'),
+    'https://www.youtube.com/watch?v=f8G4qAx88Yo', 'Speed, distance & time'));
+  addTopicVideo('Algebra', 'Functions & Extrema', video(
+    "IPMAT Indore PYQ's | QA | Topic-Wise (2019–25) | Algebra - Functions #ipmatprep #ipm #ipmat2026",
+    'GOAT IPM', checked('Seven years of topic-wise IPMAT Indore function PYQs', '1h 02m 50s', 877, 35, 'PYQ walkthrough; not a fundamentals course'),
+    'https://www.youtube.com/watch?v=EPPT3-Y7SHc', 'Functions · IPMAT Indore PYQs'));
+
+  areas.Geometry.additionalVideos.push(video(
+    'Geometry & Mensuration All PYQs for IPMAT 27 | Part 3 | IPMAT Indore + JIPMAT + Rohtak + Kozhikode',
+    'RODHA - IPMAT', checked('19 timestamped previous-year questions with step-by-step explanations', '1h 10m 53s', 291, 10, 'multi-exam PYQ walkthrough; low engagement snapshot is context only'),
+    'https://www.youtube.com/watch?v=W8MfqB-yKKI', 'Geometry & mensuration PYQs'));
+
+  addTopicVideo('Number System', 'Divisors & Primes', video(
+    'IPMAT Number System Playlist 10 | Factors Practice | IPMAT Quantitative Aptitude',
+    'iQuanta', checked('Number types and factor-focused worked practice; includes rational/irrational, prime/composite and decimal-to-fraction questions', '58m 46s', 4259, 96, 'IPMAT-focused topic practice'),
+    'https://www.youtube.com/watch?v=gPziDmV8qQg', 'Factors & number types'));
+
+  addTopicVideo('Modern Maths', 'Permutations & Combinations', video(
+    'Marathon on Permutations & Combinations Probability for CAT 2021 and IPMAT | Ronak Shah',
+    'MBA Express by Unacademy', checked('Long-form concepts across permutations, combinations and probability', '5h 45m 25s', 1436, 77, 'older CAT/IPMAT multi-exam foundation; not IPMAT-specific PYQs'),
+    'https://www.youtube.com/watch?v=PP0GPiGJ-tE', 'P&C + probability foundation'));
 })();
