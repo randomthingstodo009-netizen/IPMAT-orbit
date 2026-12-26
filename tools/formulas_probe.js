@@ -100,6 +100,7 @@ async function run() {
   const lrdiSandbox = { window: {} };
   new Function('window', fs.readFileSync(path.join(ROOT, 'src', 'lrdi-video-lessons.js'), 'utf8'))(lrdiSandbox.window);
   const LRDI_VIDEO_DATA = lrdiSandbox.window.ORBIT_LRDI_VIDEO_LESSONS;
+  const stylesSrc = fs.readFileSync(path.join(ROOT, 'src', 'styles.css'), 'utf8');
   const practiceSrc = fs.readFileSync(path.join(ROOT, 'src', 'mock-data.js'), 'utf8');
   const pStart = practiceSrc.indexOf('{', practiceSrc.indexOf('window.ORBIT_MOCK_DATA ='));
   let depth = 0;
@@ -136,6 +137,10 @@ async function run() {
     /not a verified foundations course/.test(LRDI_VIDEO_DATA.areas[0].video.note)
       && /not a circular-arrangement-only lesson/.test(lrdiTopics.find(topic => topic.key === 'circular-arrangements').videos[1].note)
       && /does not establish full coverage/.test(lrdiTopics.find(topic => topic.key === 'dice-and-cubes').blurb));
+  check('LRDI subtopics use a wrapping two-column card grid with readable multi-line labels on mobile',
+    /\.lrdi-video-topic-chips\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s.test(stylesSrc)
+      && /\.lrdi-video-topic-chips \.mx-filter\s*\{[^}]*white-space:\s*normal;[^}]*overflow-wrap:\s*anywhere;/s.test(stylesSrc)
+      && /@media \(max-width: 22\.5rem\)[\s\S]*?\.lrdi-video-topic-chips \{ grid-template-columns: minmax\(0, 1fr\); \}/.test(stylesSrc));
   const varcAreaKeys = VARC_VIDEO_DATA.areas.map(area => area.key);
   check('VARC lessons cover grammar, vocabulary, RC, sentence skills, critical reasoning and marathons',
     varcAreaKeys.join(',') === 'grammar-usage,vocabulary-idioms,reading-comprehension,sentence-skills,critical-reasoning,full-section-marathons', varcAreaKeys);
@@ -689,9 +694,10 @@ async function run() {
       .dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     await sleep(100);
     const lrdiBrowser = d.querySelector('#content-dialog-body .lrdi-video-lessons');
-    check('LRDI Learn opens its own curated area picker and explains Indore exam context',
+    check('LRDI Learn opens its own curated area picker without the stale empty-state placeholder',
       !!lrdiBrowser && lrdiBrowser.dataset.view === 'areas'
         && lrdiBrowser.querySelectorAll('.lrdi-video-area-tile').length === LRDI_VIDEO_DATA.areas.length
+        && !d.querySelector('#content-dialog-body .empty-state')
         && /not as a separate LR section/.test(lrdiBrowser.textContent));
     const diArea = LRDI_VIDEO_DATA.areas.find(area => area.key === 'data-interpretation');
     [...lrdiBrowser.querySelectorAll('.lrdi-video-area-tile')]
