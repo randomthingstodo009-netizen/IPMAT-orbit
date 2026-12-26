@@ -7509,3 +7509,43 @@ html[data-theme="dark"] .qa-video-lessons .fx-video-resource-action { color: #a9
 }
 html[data-theme="dark"] .qa-video-group-title { color: #d8e4d8; }
 html[data-theme="dark"] .qa-video-lessons-intro { color: #aab9ab; }
+
+/* VARC shares the QA picker/card design but stays independently scoped. */
+.varc-video-lessons { margin-top: 1rem; }
+.varc-video-heading { margin: 0 0 .75rem; }
+.varc-video-lessons-intro { color: #64748b; font-size: .8rem; margin: .25rem 0 .75rem; }
+.varc-video-area-chart { margin-top: .75rem; }
+.varc-video-area-tile { min-height: 7rem; }
+.varc-video-group-title { color: #334155; font-size: .85rem; margin: .85rem 0 .5rem; }
+.varc-video-back {
+  appearance: none; border: 0; background: transparent; color: #2563eb;
+  cursor: pointer; font: inherit; font-size: .8rem; font-weight: 700;
+  margin: 0 0 .65rem; padding: .25rem 0;
+}
+.varc-video-back:hover, .varc-video-back:focus-visible { text-decoration: underline; }
+.varc-video-topic-chips { flex-wrap: wrap; overflow: visible; }
+.varc-video-topic-chips .mx-filter { min-height: 2.35rem; }
+.varc-video-lessons .fx-video-resource {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start; margin-bottom: .7rem; padding: 1rem;
+  background: #fff; border-color: #e2e8f0; border-radius: .75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .02);
+}
+.varc-video-lessons .fx-video-resource-play { color: #1e3a2f; background: #eef4e7; border-radius: .55rem; }
+.varc-video-lessons .fx-video-resource-action { grid-column: 2; justify-self: start; margin-top: .15rem; white-space: normal; }
+.varc-video-lessons .fx-video-resource-meta { overflow-wrap: anywhere; line-height: 1.5; }
+@media (max-width: 42.5rem) {
+  .varc-video-area-chart { grid-template-columns: minmax(0, 1fr); }
+  .varc-video-area-tile { min-height: 0; }
+  .varc-video-topic-chips { flex-wrap: nowrap; overflow-x: auto; }
+}
+html[data-theme="dark"] .varc-video-group-title { color: #d8e4d8; }
+html[data-theme="dark"] .varc-video-lessons-intro { color: #aab9ab; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource { background: #29372f; border-color: #46584a; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource:hover,
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource:focus-visible { border-color: #bdd2af; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-play { background: #344638; color: #dce7dc; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-copy strong { color: #bdd2af; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-title { color: #e2ebe0; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-meta { color: #a8b3a9; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-action { color: #a9c5f2; }

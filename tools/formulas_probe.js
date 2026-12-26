@@ -94,6 +94,9 @@ async function run() {
   new Function('window', dataSrc)(sandbox.window);
   const DATA = sandbox.window.ORBIT_QA_FORMULAS;
   const VIDEO_DATA = sandbox.window.ORBIT_QA_VIDEO_LESSONS;
+  const varcSandbox = { window: {} };
+  new Function('window', fs.readFileSync(path.join(ROOT, 'src', 'varc-video-lessons.js'), 'utf8'))(varcSandbox.window);
+  const VARC_VIDEO_DATA = varcSandbox.window.ORBIT_VARC_VIDEO_LESSONS;
   const practiceSrc = fs.readFileSync(path.join(ROOT, 'src', 'mock-data.js'), 'utf8');
   const pStart = practiceSrc.indexOf('{', practiceSrc.indexOf('window.ORBIT_MOCK_DATA ='));
   let depth = 0;
@@ -108,8 +111,15 @@ async function run() {
   const allTopics = [];
   DATA.areas.forEach(a => a.topics.forEach(t => allTopics.push({ area: a.key, topic: t })));
   const formulaCount = allTopics.reduce((n, x) => n + x.topic.formulas.length, 0);
+  const varcVideos = VARC_VIDEO_DATA.areas.flatMap(area => area.topics.flatMap(topic => topic.videos || []));
 
   check('the sheet covers every QA area', DATA.areas.length === 5, DATA.areas.map(a => a.key));
+  check('VARC video picks are grouped into RC, VA and full-section areas',
+    VARC_VIDEO_DATA.areas.map(area => area.key).join(',') === 'reading-comprehension,verbal-ability,full-section-marathons');
+  check('every selected VARC video is long-form, directly relevant and has verified view/like metadata',
+    varcVideos.length === 4 && varcVideos.every(video => /^https:\/\/www\.youtube\.com\/watch\?v=/.test(video.url)
+      && video.duration && video.views >= 7000 && video.likes >= 100 && /Stats snapshot: 18 Dec 2026/.test(video.note)),
+    varcVideos.map(video => ({ url: video.url, duration: video.duration, views: video.views, likes: video.likes })));
   const arithmeticResources = DATA.areas.find(a => a.key === 'Arithmetic');
   const topicResources = arithmeticResources.topics.flatMap(t => t.videos || (t.video ? [t.video] : []));
   check('Arithmetic has one full-area link and a separate YouTube resource for every topic',
@@ -535,8 +545,29 @@ async function run() {
     d.querySelector('.subject-row[data-mode="learn"][data-subject="VARC"]')
       .dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     await sleep(100);
-    check('Arithmetic videos are not added to other subject lessons',
-      d.querySelectorAll('#content-dialog-body .qa-video-resource').length === 0);
+    const varcBrowser = d.querySelector('#content-dialog-body .varc-video-lessons');
+    check('VARC lessons open to their own area picker, not a placeholder or QA list',
+      !!varcBrowser && varcBrowser.dataset.view === 'areas'
+      && varcBrowser.querySelectorAll('.varc-video-area-tile').length === VARC_VIDEO_DATA.areas.length
+      && d.querySelectorAll('#content-dialog-body .qa-video-resource').length === 0);
+    const rcArea = VARC_VIDEO_DATA.areas.find(area => area.key === 'reading-comprehension');
+    [...varcBrowser.querySelectorAll('.varc-video-area-tile')]
+      .find(tile => tile.querySelector('.mx-area-tile-name')?.textContent === rcArea.name)
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    check('VARC area navigation opens its matching topic list',
+      varcBrowser.dataset.view === 'topics' && varcBrowser.dataset.area === rcArea.key
+      && varcBrowser.querySelectorAll('.varc-video-topic-chips button').length === rcArea.topics.length);
+    [...varcBrowser.querySelectorAll('.varc-video-topic-chips button')][0]
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const rcVideo = rcArea.topics[0].videos[0];
+    const renderedVarcVideo = varcBrowser.querySelector('.varc-video-resource');
+    check('VARC topic selection shows only its relevant long-form RC video with popularity evidence',
+      varcBrowser.dataset.view === 'topic' && varcBrowser.dataset.topic === rcArea.topics[0].key
+      && renderedVarcVideo?.href === new URL(rcVideo.url).href
+      && renderedVarcVideo.target === '_blank'
+      && /7,450 views/.test(renderedVarcVideo.textContent)
+      && /124 likes/.test(renderedVarcVideo.textContent)
+      && /1h 48m/.test(renderedVarcVideo.textContent));
     dom.window.close();
   }
 

@@ -7534,6 +7534,46 @@ html[data-theme="dark"] .qa-video-lessons .fx-video-resource-action { color: #a9
 html[data-theme="dark"] .qa-video-group-title { color: #d8e4d8; }
 html[data-theme="dark"] .qa-video-lessons-intro { color: #aab9ab; }
 
+/* VARC shares the QA picker/card design but stays independently scoped. */
+.varc-video-lessons { margin-top: 1rem; }
+.varc-video-heading { margin: 0 0 .75rem; }
+.varc-video-lessons-intro { color: #64748b; font-size: .8rem; margin: .25rem 0 .75rem; }
+.varc-video-area-chart { margin-top: .75rem; }
+.varc-video-area-tile { min-height: 7rem; }
+.varc-video-group-title { color: #334155; font-size: .85rem; margin: .85rem 0 .5rem; }
+.varc-video-back {
+  appearance: none; border: 0; background: transparent; color: #2563eb;
+  cursor: pointer; font: inherit; font-size: .8rem; font-weight: 700;
+  margin: 0 0 .65rem; padding: .25rem 0;
+}
+.varc-video-back:hover, .varc-video-back:focus-visible { text-decoration: underline; }
+.varc-video-topic-chips { flex-wrap: wrap; overflow: visible; }
+.varc-video-topic-chips .mx-filter { min-height: 2.35rem; }
+.varc-video-lessons .fx-video-resource {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start; margin-bottom: .7rem; padding: 1rem;
+  background: #fff; border-color: #e2e8f0; border-radius: .75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .02);
+}
+.varc-video-lessons .fx-video-resource-play { color: #1e3a2f; background: #eef4e7; border-radius: .55rem; }
+.varc-video-lessons .fx-video-resource-action { grid-column: 2; justify-self: start; margin-top: .15rem; white-space: normal; }
+.varc-video-lessons .fx-video-resource-meta { overflow-wrap: anywhere; line-height: 1.5; }
+@media (max-width: 42.5rem) {
+  .varc-video-area-chart { grid-template-columns: minmax(0, 1fr); }
+  .varc-video-area-tile { min-height: 0; }
+  .varc-video-topic-chips { flex-wrap: nowrap; overflow-x: auto; }
+}
+html[data-theme="dark"] .varc-video-group-title { color: #d8e4d8; }
+html[data-theme="dark"] .varc-video-lessons-intro { color: #aab9ab; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource { background: #29372f; border-color: #46584a; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource:hover,
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource:focus-visible { border-color: #bdd2af; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-play { background: #344638; color: #dce7dc; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-copy strong { color: #bdd2af; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-title { color: #e2ebe0; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-meta { color: #a8b3a9; }
+html[data-theme="dark"] .varc-video-lessons .fx-video-resource-action { color: #a9c5f2; }
+
 /* Additive, self-contained scroll companion. All selectors are scoped to #orbit-buddy. */
 #orbit-buddy {
   --ob-ink: #293a30;
@@ -270347,6 +270387,90 @@ window.ORBIT_QA_FORMULAS = {
   ];
 })();
 </script>
+  <script>/*
+ * Curated VARC video picks. The first-party YouTube watch pages were checked
+ * for video duration, topic coverage, views and likes on 18 Dec 2026. Counts
+ * are a dated snapshot and can move over time; only subject-aligned long-form
+ * classes with substantial view/like counts are included.
+ */
+(function () {
+  const channel = 'Supergrads IPMAT, BBA & UG Entrances';
+  const snapshot = 'Stats snapshot: 18 Dec 2026';
+  window.ORBIT_VARC_VIDEO_LESSONS = {
+    areas: [
+      {
+        key: 'reading-comprehension',
+        name: 'Reading Comprehension',
+        blurb: 'A dedicated IPMAT RC marathon with passage strategy and solved practice.',
+        topics: [
+          {
+            key: 'rc-strategy-and-practice',
+            name: 'RC strategy + solved practice',
+            videos: [{
+              url: 'https://www.youtube.com/watch?v=ISi1erqoW8Q',
+              duration: '1h 48m', views: 7450, likes: 124,
+              title: 'Reading Comprehension - Verbal Ability | IPMAT 2025 Marathon Class',
+              channel,
+              instructor: 'Sana Ma’am',
+              note: '1h 48m · 7,450 views · 124 likes · dedicated IPMAT RC strategy and guided passage practice · ' + snapshot
+            }]
+          }
+        ]
+      },
+      {
+        key: 'verbal-ability',
+        name: 'Verbal Ability',
+        blurb: 'Long-form, exam-focused practice—not short generic English clips.',
+        topics: [
+          {
+            key: 'grammar-vocabulary-practice',
+            name: 'Grammar, vocabulary + question practice',
+            videos: [{
+              url: 'https://www.youtube.com/watch?v=j3TIhFzc3Ns',
+              duration: '6h 19m', views: 9801, likes: 209,
+              title: 'Verbal Ability - Questions Practice | IPMAT Indore Full Day Marathon',
+              channel,
+              instructor: 'Sana Ma’am, Suyukti Ma’am and Sukanya Ma’am',
+              note: '6h 19m · 9,801 views · 209 likes · the class includes grammar, idioms, phrasal verbs and exam-style questions · ' + snapshot
+            }]
+          },
+          {
+            key: 'complete-va-one-shot',
+            name: 'Complete VA one-shot: RC, para jumbles + more',
+            videos: [{
+              url: 'https://www.youtube.com/watch?v=5VH6vD_6TP8',
+              duration: '7h 43m', views: 13039, likes: 342,
+              title: 'Complete Verbal Ability in One Shot | JIPMAT Marathon Class',
+              channel,
+              instructor: 'Sana Ma’am, Suyukti Ma’am and Abhyansh Sir',
+              note: '7h 43m · 13,039 views · 342 likes · covers RC, para jumbles, sentence correction, fill-in-the-blanks and PYQs · ' + snapshot
+            }]
+          }
+        ]
+      },
+      {
+        key: 'full-section-marathons',
+        name: 'Full-section marathons',
+        blurb: 'A complete, long-form verbal ability session built around IPMAT Rohtak PYQs and expected questions.',
+        topics: [
+          {
+            key: 'rohtak-full-day-va',
+            name: 'IPMAT Rohtak: full-day VA + PYQs',
+            videos: [{
+              url: 'https://www.youtube.com/watch?v=y6nP-Amy6Y8',
+              duration: '8h 06m', views: 9412, likes: 208,
+              title: 'Verbal Ability PYQs & Most Expected Questions | IPMAT Rohtak Full Day Marathon',
+              channel,
+              instructor: 'Sana Ma’am, Abhyansh Sir and Sukanya Ma’am',
+              note: '8h 06m · 9,412 views · 208 likes · RC, grammar, vocabulary and para-jumble practice · ' + snapshot
+            }]
+          }
+        ]
+      }
+    ]
+  };
+})();
+</script>
   <script>/* Orbit — plain notation to LaTeX.
  *
  * The formula bank is authored in ordinary notation (a/b, √, x², ⁿCᵣ) because
@@ -281070,9 +281194,9 @@ window.ORBIT_B2_LEARNING = (function () {
 
   // Curated lessons use the same area → topic picker as QA Practice, while
   // keeping their YouTube catalog separate from the formula sheet.
-  function addQaVideoLessons(body) {
-    const data = window.ORBIT_QA_VIDEO_LESSONS;
+  function addCuratedVideoLessons(body, data, subject) {
     if (!data || !Array.isArray(data.areas)) return;
+    const prefix = String(subject || 'QA').toLowerCase() + '-video';
 
     function card(video, label, fallbackNote) {
       if (!video || typeof video.url !== 'string') return null;
@@ -281080,7 +281204,7 @@ window.ORBIT_B2_LEARNING = (function () {
       try { url = new URL(video.url); } catch (_) { return null; }
       if (url.protocol !== 'https:' || url.hostname !== 'www.youtube.com' || url.pathname !== '/watch' || !url.searchParams.get('v')) return null;
 
-      const link = element('a', 'fx-video-resource qa-video-resource');
+      const link = element('a', 'fx-video-resource ' + prefix + '-resource');
       link.href = url.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
@@ -281105,34 +281229,36 @@ window.ORBIT_B2_LEARNING = (function () {
       if (dialog) dialog.scrollTop = 0;
     }
     function backButton(label, action) {
-      const button = element('button', 'qa-video-back', '← ' + label);
+      const button = element('button', prefix + '-back', '← ' + label);
       button.type = 'button';
       button.addEventListener('click', () => { action(); goToTop(); });
       return button;
     }
     function heading(title, copy) {
-      const node = element('div', 'mx-pc-head qa-video-heading');
+      const node = element('div', 'mx-pc-head ' + prefix + '-heading');
       node.append(element('h3', '', title));
       if (copy) node.append(element('p', '', copy));
       return node;
     }
 
-    const browser = element('section', 'content-list qa-video-lessons');
-    browser.setAttribute('aria-label', 'Browse QA video lessons');
+    const browser = element('section', 'content-list ' + prefix + '-lessons');
+    browser.setAttribute('aria-label', 'Browse ' + subject + ' video lessons');
     body.append(browser);
 
     function renderAreas() {
       browser.replaceChildren();
       browser.dataset.view = 'areas';
       browser.append(
-        heading('Choose a QA area', 'Pick an area, then select a topic to see its curated video lessons.'),
-        element('p', 'qa-video-lessons-intro', 'Video lessons open on YouTube in a new tab.')
+        heading('Choose a ' + subject + ' area', 'Pick an area, then select a topic to see its curated video lessons.'),
+        element('p', prefix + '-lessons-intro', subject === 'VARC'
+          ? 'Hand-picked for IPMAT relevance, long-form teaching and proven audience interest. View/like counts are a snapshot from 18 Dec 2026 and may change; videos open on YouTube.'
+          : 'Video lessons open on YouTube in a new tab.')
       );
-      const grid = element('div', 'mx-area-chart qa-video-area-chart');
+      const grid = element('div', 'mx-area-chart ' + prefix + '-area-chart');
       data.areas.forEach(area => {
         if (!area || !Array.isArray(area.topics)) return;
         const lessonCount = area.topics.reduce((count, topic) => count + topicVideos(topic).length, 0);
-        const tile = element('button', 'mx-area-tile qa-video-area-tile');
+        const tile = element('button', 'mx-area-tile ' + prefix + '-area-tile');
         tile.type = 'button';
         tile.append(element('span', 'mx-area-tile-name', area.name));
         const stats = element('span', 'mx-area-tile-stats');
@@ -281152,7 +281278,7 @@ window.ORBIT_B2_LEARNING = (function () {
       browser.dataset.view = 'topics';
       browser.dataset.area = area.key;
       browser.append(
-        backButton('All QA areas', renderAreas),
+        backButton('All ' + subject + ' areas', renderAreas),
         heading(area.name, area.blurb || 'Choose a topic to open its video lessons.')
       );
 
@@ -281164,11 +281290,11 @@ window.ORBIT_B2_LEARNING = (function () {
         if (resource) fullAreaVideos.push(resource);
       });
       if (fullAreaVideos.length) {
-        browser.append(element('h4', 'qa-video-group-title', 'Area overview'));
+        browser.append(element('h4', prefix + '-group-title', 'Area overview'));
         browser.append(...fullAreaVideos);
       }
 
-      const chips = element('div', 'mx-topic-chips qa-video-topic-chips');
+      const chips = element('div', 'mx-topic-chips ' + prefix + '-topic-chips');
       chips.setAttribute('role', 'group');
       chips.setAttribute('aria-label', area.name + ' topics');
       area.topics.forEach(topic => {
@@ -281193,7 +281319,7 @@ window.ORBIT_B2_LEARNING = (function () {
       );
       const resources = topicVideos(topic).map(video => card(video, video.subject || topic.name, 'Topic video')).filter(Boolean);
       if (resources.length) browser.append(...resources);
-      else browser.append(element('p', 'qa-video-lessons-intro', 'No video lessons are available for this topic yet.'));
+      else browser.append(element('p', prefix + '-lessons-intro', 'No video lessons are available for this topic yet.'));
     }
 
     renderAreas();
@@ -281240,8 +281366,8 @@ window.ORBIT_B2_LEARNING = (function () {
     }
     const entries = content[mode]?.[subject] || [];
     if (!entries.length) {
-      if (mode === 'learn' && subject === 'QA') {
-        // QA video lessons are rendered below, even when the legacy lesson list is empty.
+      if (mode === 'learn' && (subject === 'QA' || subject === 'VARC')) {
+        // Curated QA/VARC video lessons are rendered below, even when the legacy lesson list is empty.
       } else {
         body.append(emptyState(mode, mode === 'learn' ? 'Learning content placeholder' : mode === 'daily' ? 'Daily practice content placeholder' : 'Practice content placeholder', 'This space is ready for your material. No ' + (mode === 'learn' ? 'lessons' : 'questions') + ' have been added for ' + subject + ' yet.'));
       }
@@ -281267,7 +281393,8 @@ window.ORBIT_B2_LEARNING = (function () {
       renderQuestionRunner(body, entries, mode === 'daily' ? 'Daily practice' : 'Practice');
     }
     if (mode === 'learn') {
-      if (subject === 'QA') addQaVideoLessons(body);
+      if (subject === 'QA') addCuratedVideoLessons(body, window.ORBIT_QA_VIDEO_LESSONS, 'QA');
+      if (subject === 'VARC') addCuratedVideoLessons(body, window.ORBIT_VARC_VIDEO_LESSONS, 'VARC');
       addB2Lessons(body, subject);
     }
     openDialog($('#content-dialog'));
