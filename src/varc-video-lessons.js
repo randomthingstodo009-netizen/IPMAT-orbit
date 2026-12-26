@@ -117,15 +117,18 @@
                 'Idioms & Phrases for Competitive Exams | Concepts & IPMAT PYQs',
                 channel, '19m 02s', 4094, 108,
                 'IPMAT-focused idiom meanings, usage, memory cues and previous-year questions', 'Sana Ma’am'
-              ),
-              video(
-                'https://www.youtube.com/watch?v=j3TIhFzc3Ns',
-                'Verbal Ability - Questions Practice | IPMAT Indore Full Day Marathon',
-                channel, '6h 19m', 9801, 209,
-                'Long-form exam practice that includes idioms, phrasal verbs, grammar and verbal questions',
-                'Sana Ma’am, Suyukti Ma’am and Sukanya Ma’am'
               )
             ]
+          },
+          {
+            key: 'vocabulary-foundation',
+            name: 'Vocabulary foundations (general English)',
+            videos: [video(
+              'https://www.youtube.com/watch?v=mCrVGOoG5ps',
+              'English Vocabulary for IPMAT | Vocab Shocab',
+              'SuperGrads', '7m 40s', 867, 29,
+              'General-English foundation, not IPMAT-specific; advertised for IPMAT and other exams, and teaches prefixes with example words rather than a current IPMAT question set'
+            )]
           },
           {
             key: 'vocabulary-in-context',
@@ -147,12 +150,12 @@
           },
           {
             key: 'synonyms-antonyms',
-            name: 'Synonyms & antonyms (IPMAT verbal practice)',
+            name: 'Synonyms & antonyms (IPMAT 2027 practice)',
             videos: [video(
-              'https://www.youtube.com/watch?v=Hn-4qMIYIvY',
-              'Most Important Antonyms and Synonyms | IPMAT 2022 Preparation',
-              'Unacademy IPMAT BBA & Hotel Management', '32m 51s', 1262, 29,
-              'Explicitly focused on synonyms and antonyms for IPMAT, DUJAT, NPAT and SET'
+              'https://www.youtube.com/watch?v=Ukgq1xxbSGA',
+              'IPMAT 2027 Vocabulary | Synonyms & Antonyms | Most Important Words',
+              'Career Launcher IPM', '12m 03s', 167, 5,
+              'Explicitly IPMAT 2027-targeted short practice set: 15 synonym and 15 antonym questions; low view/like counts are shown only as context, not a quality verdict'
             )]
           },
           {
@@ -174,12 +177,12 @@
         topics: [
           {
             key: 'rc-strategy-and-practice',
-            name: 'RC strategy + solved practice',
+            name: 'IPMAT-level RC strategy + practice',
             videos: [video(
-              'https://www.youtube.com/watch?v=ISi1erqoW8Q',
-              'Reading Comprehension - Verbal Ability | IPMAT 2025 Marathon Class',
-              channel, '1h 48m 25s', 7450, 124,
-              'Dedicated IPMAT RC strategy, question types and guided passage practice', 'Sana Ma’am'
+              'https://www.youtube.com/watch?v=_1_q0c1OpSo',
+              'IPMAT Reading Comprehension | Exact IPMAT Level RCs',
+              'iQuanta IPMAT Preparation', '54m 18s', 1607, 35,
+              'Dedicated IPMAT-level passage practice; teaches cluster reading, paragraph summaries and critical-reasoning approach'
             )]
           },
           {
@@ -221,22 +224,13 @@
           },
           {
             key: 'parajumbles',
-            name: 'Parajumbles & sentence ordering (IPMAT practice)',
-            videos: [
-              video(
-                'https://www.youtube.com/watch?v=UzdKLMeVk3k',
-                'Error Spotting & Parajumbles - Verbal Ability | IPMAT 2025 Marathon Class',
-                channel, '2h 46m 20s', 4956, 119,
-                'Dedicated IPMAT class with parajumble and sentence-order practice', 'Brinda Ma’am'
-              ),
-              video(
-                'https://www.youtube.com/watch?v=5VH6vD_6TP8',
-                'Complete Verbal Ability in One Shot | JIPMAT Marathon Class',
-                channel, '7h 43m', 13039, 342,
-                'Broader JIPMAT session also covers para jumbles, sentence correction, fill-in-the-blanks and PYQs',
-                'Sana Ma’am, Suyukti Ma’am and Abhyansh Sir'
-              )
-            ]
+            name: 'Parajumbles & sentence ordering (IPMAT techniques)',
+            videos: [video(
+              'https://www.youtube.com/watch?v=ljco6MLlulA',
+              'Para Jumbles | Verbal Ability for IPMAT 2026 | High-Accuracy Techniques',
+              'Career Launcher', '21m 32s', 95, 7,
+              'Focused IPMAT lesson with concrete ordering cues: opening sentences, mandatory pairs, pronoun links, cause/effect and connectors; engagement is context, not a quality score'
+            )]
           }
         ]
       },
@@ -259,40 +253,17 @@
       },
       {
         key: 'full-section-marathons',
-        name: 'Full-section marathons',
-        blurb: 'Long-form, broad verbal ability sessions; use these after picking a specific topic above.',
+        name: 'Extended IPMAT practice & PYQs',
+        blurb: 'A targeted previous-year-question walkthrough, not an all-day marathon. Start with the relevant topic lessons for instruction.',
         topics: [
           {
-            key: 'grammar-vocabulary-practice',
-            name: 'Grammar, vocabulary + question practice',
+            key: 'ipmat-va-pyqs',
+            name: 'IPMAT verbal ability: 2023 PYQ walkthrough',
             videos: [video(
-              'https://www.youtube.com/watch?v=j3TIhFzc3Ns',
-              'Verbal Ability - Questions Practice | IPMAT Indore Full Day Marathon',
-              channel, '6h 19m', 9801, 209,
-              'Includes grammar, idioms, phrasal verbs and exam-style verbal questions',
-              'Sana Ma’am, Suyukti Ma’am and Sukanya Ma’am'
-            )]
-          },
-          {
-            key: 'complete-va-one-shot',
-            name: 'Complete VA one-shot: RC, para jumbles + more',
-            videos: [video(
-              'https://www.youtube.com/watch?v=5VH6vD_6TP8',
-              'Complete Verbal Ability in One Shot | JIPMAT Marathon Class',
-              channel, '7h 43m', 13039, 342,
-              'Covers RC, para jumbles, sentence correction, fill-in-the-blanks and PYQs',
-              'Sana Ma’am, Suyukti Ma’am and Abhyansh Sir'
-            )]
-          },
-          {
-            key: 'rohtak-full-day-va',
-            name: 'IPMAT Rohtak: full-day VA + PYQs',
-            videos: [video(
-              'https://www.youtube.com/watch?v=y6nP-Amy6Y8',
-              'Verbal Ability PYQs & Most Expected Questions | IPMAT Rohtak Full Day Marathon',
-              channel, '8h 06m', 9412, 208,
-              'RC, grammar, vocabulary and para-jumble practice for the Rohtak exam',
-              'Sana Ma’am, Abhyansh Sir and Sukanya Ma’am'
+              'https://www.youtube.com/watch?v=IG5iBza1Bic',
+              'IPMAT 2024 Preparation | PYQs 2023 Verbal Ability Questions (1to24)',
+              channel, '1h 04m 01s', 9950, 228,
+              'Exam-specific walkthrough of 2023 verbal-ability previous-year questions with question-selection and attempt strategy'
             )]
           }
         ]

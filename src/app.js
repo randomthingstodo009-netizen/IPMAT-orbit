@@ -326,7 +326,7 @@
       browser.append(
         heading('Choose a ' + subject + ' area', 'Pick an area, then select a topic to see its curated video lessons.'),
         element('p', prefix + '-lessons-intro', subject === 'VARC'
-          ? 'Curated by topic for IPMAT verbal prep. General-English foundation lessons are labelled as such; view/like counts are a snapshot from 18 Dec 2026 and may change. Videos open on YouTube.'
+          ? 'Curated by topic for IPMAT verbal prep. General-English foundations are labelled; view/like counts are a dated snapshot for context, not a quality score. Videos open on YouTube.'
           : 'Video lessons open on YouTube in a new tab.')
       );
       const grid = element('div', 'mx-area-chart ' + prefix + '-area-chart');
