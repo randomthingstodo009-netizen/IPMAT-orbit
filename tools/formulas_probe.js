@@ -114,12 +114,24 @@ async function run() {
   const varcVideos = VARC_VIDEO_DATA.areas.flatMap(area => area.topics.flatMap(topic => topic.videos || []));
 
   check('the sheet covers every QA area', DATA.areas.length === 5, DATA.areas.map(a => a.key));
-  check('VARC video picks are grouped into RC, VA and full-section areas',
-    VARC_VIDEO_DATA.areas.map(area => area.key).join(',') === 'reading-comprehension,verbal-ability,full-section-marathons');
-  check('every selected VARC video is long-form, directly relevant and has verified view/like metadata',
-    varcVideos.length === 4 && varcVideos.every(video => /^https:\/\/www\.youtube\.com\/watch\?v=/.test(video.url)
-      && video.duration && video.views >= 7000 && video.likes >= 100 && /Stats snapshot: 18 Dec 2026/.test(video.note)),
-    varcVideos.map(video => ({ url: video.url, duration: video.duration, views: video.views, likes: video.likes })));
+  const varcAreaKeys = VARC_VIDEO_DATA.areas.map(area => area.key);
+  check('VARC lessons cover grammar, vocabulary, RC, sentence skills, critical reasoning and marathons',
+    varcAreaKeys.join(',') === 'grammar-usage,vocabulary-idioms,reading-comprehension,sentence-skills,critical-reasoning,full-section-marathons', varcAreaKeys);
+  const varcTopics = VARC_VIDEO_DATA.areas.flatMap(area => area.topics || []);
+  check('VARC catalog has distinct, labelled topic lessons including nouns, verbs and tenses',
+    varcTopics.length >= 15 && ['nouns', 'verbs', 'verb-tenses', 'subject-verb-agreement', 'idioms-phrases', 'sentence-completion', 'error-spotting', 'parajumbles', 'arguments-strengthen-weaken']
+      .every(key => varcTopics.some(topic => topic.key === key && topic.name)),
+    varcTopics.map(topic => topic.key));
+  check('every VARC topic has at least one video with verified watch URL and dated details',
+    varcTopics.every(topic => Array.isArray(topic.videos) && topic.videos.length > 0
+      && topic.videos.every(video => /^https:\/\/www\.youtube\.com\/watch\?v=/.test(video.url)
+        && video.title && video.channel && video.duration && Number.isFinite(video.views) && Number.isFinite(video.likes)
+        && /Stats snapshot: 18 Dec 2026/.test(video.note))),
+    varcTopics.filter(topic => !topic.videos || !topic.videos.length).map(topic => topic.key));
+  const foundationTopics = varcTopics.filter(topic => /foundation/i.test(topic.name));
+  check('general-English foundation content is explicitly labelled rather than sold as IPMAT-specific',
+    foundationTopics.length >= 3 && foundationTopics.every(topic => topic.videos.some(video => /General-English foundation, not IPMAT-specific/.test(video.note))),
+    foundationTopics.map(topic => topic.name));
   const arithmeticResources = DATA.areas.find(a => a.key === 'Arithmetic');
   const topicResources = arithmeticResources.topics.flatMap(t => t.videos || (t.video ? [t.video] : []));
   check('Arithmetic has one full-area link and a separate YouTube resource for every topic',
@@ -568,6 +580,62 @@ async function run() {
       && /7,450 views/.test(renderedVarcVideo.textContent)
       && /124 likes/.test(renderedVarcVideo.textContent)
       && /1h 48m/.test(renderedVarcVideo.textContent));
+    varcBrowser.querySelector('.varc-video-back')
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    varcBrowser.querySelector('.varc-video-back')
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const grammarArea = VARC_VIDEO_DATA.areas.find(area => area.key === 'grammar-usage');
+    [...varcBrowser.querySelectorAll('.varc-video-area-tile')]
+      .find(tile => tile.querySelector('.mx-area-tile-name')?.textContent === grammarArea.name)
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const nounTopic = grammarArea.topics.find(topic => topic.key === 'nouns');
+    [...varcBrowser.querySelectorAll('.varc-video-topic-chips button')]
+      .find(button => button.textContent === nounTopic.name)
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const nounCards = [...varcBrowser.querySelectorAll('.varc-video-resource')];
+    check('VARC Nouns topic offers distinct topic-specific and broad foundation videos with general-English labels',
+      varcBrowser.dataset.topic === 'nouns' && nounTopic.videos.length === 2
+      && nounCards.length === 2
+      && nounCards.some(card => card.href === new URL('https://www.youtube.com/watch?v=F0ESmyMenCQ').href
+        && /not IPMAT-specific/.test(card.textContent) && /8,28,906 views/.test(card.textContent))
+      && nounCards.some(card => card.href === new URL('https://www.youtube.com/watch?v=v9fCKTwytJA').href
+        && /2:23/.test(card.textContent) && /not IPMAT-specific/.test(card.textContent)),
+      { view: varcBrowser.dataset.view, topic: varcBrowser.dataset.topic, links: nounCards.map(card => card.href) });
+    varcBrowser.querySelector('.varc-video-back')
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const verbTopic = grammarArea.topics.find(topic => topic.key === 'verbs');
+    [...varcBrowser.querySelectorAll('.varc-video-topic-chips button')]
+      .find(button => button.textContent === verbTopic.name)
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const verbCards = [...varcBrowser.querySelectorAll('.varc-video-resource')];
+    check('VARC Verbs topic offers a focused verb-pattern lesson and a clearly labelled foundation overview',
+      varcBrowser.dataset.topic === 'verbs' && verbTopic.videos.length === 2
+      && verbCards.length === 2
+      && verbCards.some(card => card.href === new URL('https://www.youtube.com/watch?v=szb4FJHakIk').href
+        && /3,65,564 views/.test(card.textContent) && /not IPMAT-specific/.test(card.textContent))
+      && verbCards.some(card => card.href === new URL('https://www.youtube.com/watch?v=v9fCKTwytJA').href
+        && /8:17/.test(card.textContent) && /not IPMAT-specific/.test(card.textContent)),
+      { view: varcBrowser.dataset.view, topic: varcBrowser.dataset.topic, links: verbCards.map(card => card.href) });
+    varcBrowser.querySelector('.varc-video-back')
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    varcBrowser.querySelector('.varc-video-back')
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const sentenceSkills = VARC_VIDEO_DATA.areas.find(area => area.key === 'sentence-skills');
+    [...varcBrowser.querySelectorAll('.varc-video-area-tile')]
+      .find(tile => tile.querySelector('.mx-area-tile-name')?.textContent === sentenceSkills.name)
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const sentenceCompletion = sentenceSkills.topics.find(topic => topic.key === 'sentence-completion');
+    [...varcBrowser.querySelectorAll('.varc-video-topic-chips button')]
+      .find(button => button.textContent === sentenceCompletion.name)
+      ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const sentenceCompletionCard = varcBrowser.querySelector('.varc-video-resource');
+    check('VARC Sentence completion topic links its verified IPMAT fill-in-the-blanks class',
+      varcBrowser.dataset.topic === 'sentence-completion'
+      && sentenceCompletionCard?.href === new URL(sentenceCompletion.videos[0].url).href
+      && /15,316 views/.test(sentenceCompletionCard.textContent)
+      && /246 likes/.test(sentenceCompletionCard.textContent)
+      && /IPMAT/.test(sentenceCompletionCard.textContent),
+      { view: varcBrowser.dataset.view, topic: varcBrowser.dataset.topic, href: sentenceCompletionCard?.href, text: sentenceCompletionCard?.textContent });
     dom.window.close();
   }
 
