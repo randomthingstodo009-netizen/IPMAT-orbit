@@ -6,6 +6,7 @@
 const LIMIT = 3 * 1024 * 1024;
 const BATCH = 2;
 const MAX_INPUT = 1024 * 1024;
+const MANIFEST_URL = 'https://raw.githubusercontent.com/randomthingstodo009-netizen/IPMAT-orbit/0472302806f0541afe2c799786b0f08d29fe318f/assets/daily/daily-varc-image-manifest.json.gz';
 const imageTypes: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png' };
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Access-Control-Allow-Headers': 'content-type, x-orbit-site-publisher-token, x-orbit-worker-key',
@@ -70,6 +71,25 @@ async function decodeInput(req: Request): Promise<unknown> {
     return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(out));
   }
   return parsed;
+}
+
+async function loadPinnedManifest(): Promise<unknown> {
+  const res = await fetch(MANIFEST_URL, { signal: AbortSignal.timeout(20_000) });
+  const declared = Number(res.headers.get('content-length') || 0);
+  if (!res.ok || declared > 800_000 || !res.body) throw Error('manifest');
+  const reader = res.body.getReader(), chunks: Uint8Array[] = []; let size = 0;
+  while (true) {
+    const part = await reader.read(); if (part.done) break;
+    size += part.value.length;
+    if (size > 800_000) { await reader.cancel(); throw Error('manifest'); }
+    chunks.push(part.value);
+  }
+  const compressed = new Uint8Array(size); let offset = 0;
+  for (const chunk of chunks) { compressed.set(chunk, offset); offset += chunk.length; }
+  const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const out = new Uint8Array(await new Response(stream).arrayBuffer());
+  if (out.byteLength > 2_000_000) throw Error('manifest');
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(out));
 }
 
 async function fetchJson(url: string, init?: RequestInit, timeout = 25_000) {
@@ -311,7 +331,10 @@ Deno.serve(async req => {
   } else {
     const token = req.headers.get('x-orbit-site-publisher-token') || '';
     if (!await verifyPublisher(base, service, token)) return reply({ error: 'Unauthorized' }, 401);
-    const rawItems = body?.items;
+    if (body?.manifest_url === 'daily-varc-v1') {
+      try { body = await loadPinnedManifest(); } catch { return reply({ error: 'Pinned manifest unavailable' }, 503); }
+    }
+    const rawItems = Array.isArray(body) ? body : body?.items;
     if (!Array.isArray(rawItems) || !rawItems.length || rawItems.length > 1000 || !rawItems.every(validItem)) return reply({ error: 'Invalid word manifest' }, 400);
     const unique = new Map<string, JobItem>();
     for (const raw of rawItems as Word[]) {
