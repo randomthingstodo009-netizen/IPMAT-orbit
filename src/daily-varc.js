@@ -376,12 +376,12 @@
       figure.append(image);
       var credit = el('figcaption', 'dv-photo-credit');
       if (photo.sourcePage) {
-        var source = el('a', '', 'Photo: ' + photo.creator);
+        var source = el('a', '', 'Image: ' + photo.creator);
         source.href = photo.sourcePage;
         source.target = '_blank';
         source.rel = 'noopener noreferrer';
         credit.append(source);
-      } else credit.append(document.createTextNode('Photo by ' + photo.creator));
+      } else credit.append(document.createTextNode('Image by ' + photo.creator));
       credit.append(document.createTextNode(' · '));
       var license = el('a', '', photo.license);
       license.href = photo.licenseUrl;
