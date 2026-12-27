@@ -4421,6 +4421,18 @@ body.mx-no-scroll { overflow: hidden; }
   padding: 1rem 1.1rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 0.85rem;
 }
 .dv-card.is-idiom { border-left: 3px solid #7c3aed; }
+.dv-illustration {
+  display: block;
+  width: min(100%, 25rem);
+  height: auto;
+  aspect-ratio: 13 / 9;
+  align-self: center;
+  object-fit: cover;
+  border: 1px solid #e5e2d8;
+  border-radius: 1rem;
+  background: #f4ead3;
+  box-shadow: 0 5px 18px rgba(29, 42, 34, .09);
+}
 .dv-card-top { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .dv-badge { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #1e3a2f; }
 .dv-pos-pill {
@@ -7263,6 +7275,11 @@ html[data-theme="dark"] .app-dialog .dv-card,
 html[data-theme="dark"] .app-dialog .dv-stats > div,
 html[data-theme="dark"] .app-dialog .dv-preview,
 html[data-theme="dark"] .app-dialog .dv-stage { background-color: #202a25; color: #e0e9df; }
+html[data-theme="dark"] .app-dialog .dv-illustration {
+  border-color: #435247;
+  background: #29362e;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .28);
+}
 html[data-theme="dark"] .auth-mode-tab.is-active { background: #3b4a3f; color: #f0f6ee; }
 html[data-theme="dark"] .mx-passage-details,
 html[data-theme="dark"] .mx-passage-details summary,
