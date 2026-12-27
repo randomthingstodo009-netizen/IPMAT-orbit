@@ -33,6 +33,13 @@ interface JobItem extends Word { term_key: string; }
 // This confirmed Pexels photo is a high-quality, relevant onus illustration.
 // Pexels' page records the creator and Free license; it is rehosted unchanged.
 const curated: Record<string, Candidate & { url: string }> = {
+  relevance: {
+    url: 'https://images.pexels.com/photos/32662455/pexels-photo-32662455.jpeg?auto=compress&w=1280',
+    bytes: new Uint8Array(), mime: 'image/jpeg',
+    sourcePage: 'https://www.pexels.com/photo/male-student-searching-books-in-university-library-32662455/',
+    sourceId: 'pexels:32662455', creator: 'Jatin Chaudhary', license: 'Pexels License (free use)', licenseUrl: 'https://www.pexels.com/license/',
+    description: 'A student searches library shelves for books and research resources relevant to his work.'
+  },
   cooper: {
     url: 'https://upload.wikimedia.org/wikipedia/commons/4/4d/Cooper1.jpg',
     bytes: new Uint8Array(), mime: 'image/jpeg',
