@@ -1007,6 +1007,9 @@ jobs:
       - name: Daily VARC photo import uses relevant licensed photographs only
         run: node tools/daily_varc_photo_refresh_probe.js
 
+      - name: Daily VARC AI fallback is realistic, labeled, and not illustration artwork
+        run: node tools/daily_varc_image_fallback_probe.js
+
       # Daily QA is the other half of the same dialog. The failure mode it
       # guards against is the one that shipped for months: the QA tab answered
       # "no questions have been added for QA yet" because nothing handed the

@@ -149,9 +149,13 @@ function boot() {
       window.__ORBIT_DAILY_IMAGES_TEST__ = Array.from(allWords.entries()).map(([key, item], i) => ({
         asset: 'site-assets/sha256-' + String(i + 1).padStart(64, '0') + '.jpg',
         metadata: { term_key: key, term: item.term, meaning: item.meaning,
-          alt: 'Photo illustrating ' + item.term + ': ' + item.meaning,
-          source_page: 'https://commons.wikimedia.org/wiki/File:Test_' + (i + 1) + '.jpg',
-          creator: 'Test contributor', license: 'CC BY 4.0', license_url: 'https://creativecommons.org/licenses/by/4.0/' }
+          alt: (i === 0 ? 'AI-generated realistic scene illustrating ' : 'Photo illustrating ') + item.term + ': ' + item.meaning,
+          source_page: i === 0 ? 'https://ai.google.dev/gemini-api/docs/image-generation' : 'https://commons.wikimedia.org/wiki/File:Test_' + (i + 1) + '.jpg',
+          source_id: i === 0 ? 'ai-generated:' + key : 'commons:File:Test_' + (i + 1) + '.jpg',
+          image_type: i === 0 ? 'ai-generated-scene' : 'licensed-photo',
+          creator: i === 0 ? 'AI-generated scene with Google Gemini' : 'Test contributor',
+          license: i === 0 ? 'AI-generated; see Gemini API terms' : 'CC BY 4.0',
+          license_url: i === 0 ? 'https://ai.google.dev/gemini-api/terms' : 'https://creativecommons.org/licenses/by/4.0/' }
       }));
     }
   });
@@ -292,6 +296,7 @@ let missingIllustrations = 0;
 let deferredIllustrations = 0;
 let inaccessibleIllustrations = 0;
 let missingAttribution = 0;
+let generatedLabels = 0;
 let inconsistentRevisions = 0;
 DATA.lessons.forEach((lesson) => {
   const imageRoot = doc.createElement('div');
@@ -306,8 +311,16 @@ DATA.lessons.forEach((lesson) => {
       missingIllustrations += 1;
     } else {
       if (image.loading !== 'eager' || image.fetchPriority !== 'high') deferredIllustrations += 1;
-      if (!image.alt.toLowerCase().startsWith(word + ':')) inaccessibleIllustrations += 1;
-      if (!$('figcaption a[href*="creativecommons.org"], figcaption a[href*="pexels.com/license"]', figure)) missingAttribution += 1;
+      const generatedLabel = $('.dv-generated-label', figure);
+      if (generatedLabel) {
+        generatedLabels += 1;
+        if (!image.alt.toLowerCase().startsWith('ai-generated scene for ' + word + ':')) inaccessibleIllustrations += 1;
+        if (generatedLabel.textContent !== 'AI-generated scene'
+            || !$('figcaption a[href*="ai.google.dev/gemini-api/terms"]', figure)) missingAttribution += 1;
+      } else {
+        if (!image.alt.toLowerCase().startsWith(word + ':')) inaccessibleIllustrations += 1;
+        if (!$('figcaption a[href*="creativecommons.org"], figcaption a[href*="pexels.com/license"]', figure)) missingAttribution += 1;
+      }
       visibleIllustrations.add(image.src);
       if (wordIllustrations.has(word) && wordIllustrations.get(word) !== image.src) inconsistentRevisions += 1;
       wordIllustrations.set(word, image.src);
@@ -326,8 +339,8 @@ check('every distinct word has a unique photo and revisions reuse the same asset
     && new Set(wordIllustrations.values()).size === expectedWords.size
     && visibleIllustrations.size === expectedWords.size,
   `words:${wordIllustrations.size}/${expectedWords.size} assets:${visibleIllustrations.size} inconsistent:${inconsistentRevisions}`);
-check('every vocabulary photo shows source/license attribution',
-  missingAttribution === 0, `${missingAttribution} missing attribution links`);
+check('licensed photos and generated scenes show their correct visible attribution',
+  missingAttribution === 0 && generatedLabels > 0, `${missingAttribution} missing labels/links; generated labels:${generatedLabels}`);
 
 const expectedIdioms = new Set(DATA.lessons.flatMap((lesson) =>
   (lesson.idioms.cards || []).map((item) => item.term.toLowerCase())));

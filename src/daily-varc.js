@@ -360,7 +360,7 @@
       }
       var image = el('img', 'dv-illustration dv-photo-image');
       image.src = photo.url;
-      image.alt = item.term + ': ' + (photo.alt || item.meaning);
+      image.alt = (photo.generated ? 'AI-generated scene for ' : '') + item.term + ': ' + (photo.alt || item.meaning);
       // This is the active lesson card's primary visual, not below-the-fold
       // decoration. Fetch the catalogued B2 image immediately so it does not
       // remain blank while the learner is reading the word.
@@ -375,8 +375,12 @@
       }, { once: true });
       figure.append(image);
       var credit = el('figcaption', 'dv-photo-credit');
+      if (photo.generated) {
+        credit.append(el('strong', 'dv-generated-label', 'AI-generated scene'));
+        credit.append(document.createTextNode(' · '));
+      }
       if (photo.sourcePage) {
-        var source = el('a', '', 'Image: ' + photo.creator);
+        var source = el('a', '', (photo.generated ? 'Generated with ' : 'Image: ') + photo.creator.replace(/^AI-generated scene with /, ''));
         source.href = photo.sourcePage;
         source.target = '_blank';
         source.rel = 'noopener noreferrer';
