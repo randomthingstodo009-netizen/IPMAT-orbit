@@ -270,6 +270,47 @@ check('each track has its own start button',
   dash.querySelectorAll('.dv-track .solid-button').length === 3,
   String(dash.querySelectorAll('.dv-track .solid-button').length));
 
+// ---- every vocabulary headword has its own stable visual cue ------------
+const expectedWords = new Set(DATA.lessons.flatMap((lesson) =>
+  (lesson.vocabulary.cards || []).map((item) => item.term.toLowerCase())));
+const wordIllustrations = new Map();
+const visibleIllustrations = new Set();
+let missingIllustrations = 0;
+let inaccessibleIllustrations = 0;
+let inconsistentRevisions = 0;
+DATA.lessons.forEach((lesson) => {
+  const imageRoot = doc.createElement('div');
+  doc.body.append(imageRoot);
+  win.__orbitDaily.renderTrack(imageRoot, lesson.day, 'vocabulary', () => {});
+  let imageGuard = 0;
+  while ($('.dv-phase', imageRoot).textContent === 'LEARN' && imageGuard++ < 80) {
+    const word = $('.dv-term-xl', imageRoot).textContent.trim().toLowerCase();
+    const image = $('.dv-illustration', imageRoot);
+    if (!image || !image.src.startsWith('data:image/svg+xml')) {
+      missingIllustrations += 1;
+    } else {
+      if (!image.alt.startsWith('Visual memory scene for ')) inaccessibleIllustrations += 1;
+      const svg = decodeURIComponent(image.src.slice(image.src.indexOf(',') + 1))
+        .replace(/ aria-label="[^"]*"/, '');
+      visibleIllustrations.add(svg);
+      if (wordIllustrations.has(word) && wordIllustrations.get(word) !== image.src) inconsistentRevisions += 1;
+      wordIllustrations.set(word, image.src);
+    }
+    if (!clickText('Next card', imageRoot) && !clickText('Cards done', imageRoot)) break;
+  }
+  imageRoot.remove();
+});
+check('all 824 headwords are represented by the daily course data',
+  expectedWords.size === DATA.totalWords, `${expectedWords.size} unique words / ${DATA.totalWords} declared`);
+check('every vocabulary card gets a semantic SVG image with useful alt text',
+  missingIllustrations === 0 && inaccessibleIllustrations === 0,
+  `missing:${missingIllustrations} inaccessible:${inaccessibleIllustrations}`);
+check('every distinct word has a visually distinct image and revisions reuse the same one',
+  wordIllustrations.size === expectedWords.size && inconsistentRevisions === 0
+    && new Set(wordIllustrations.values()).size === expectedWords.size
+    && visibleIllustrations.size === expectedWords.size,
+  `words:${wordIllustrations.size}/${expectedWords.size} visible:${visibleIllustrations.size} inconsistent:${inconsistentRevisions}`);
+
 // ------------------------------------------------------------------- report
 console.log(`Daily VARC probe — ${passed}/${passed + failures.length} checks passed`);
 failures.forEach((f) => console.log('  FAIL  ' + f));

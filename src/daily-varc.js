@@ -236,6 +236,97 @@
     if (onClick) b.addEventListener('click', onClick);
     return b;
   }
+
+  // Every vocabulary headword gets its own lightweight, original SVG memory
+  // scene. The scene is drawn from the word's definition/usage (no remote
+  // image service, third-party artwork, or extra request per card). A seeded
+  // palette and composition keep repeated lesson/revision views consistent.
+  var illustrationCache = Object.create(null);
+  var illustrationThemes = [
+    { id: 'dry-climate', words: /climat|drought|arid|desiccat|parched|drought|moisture|desert|dry earth/, art: '<circle cx="355" cy="86" r="34" fill="#efbb62"/><path d="M0 228 Q90 198 175 226 T350 218 T520 226 V360 H0Z" fill="#d4a16f"/><path d="M0 260L55 247 87 276 130 257 164 292 206 266 252 286 306 251 352 280 402 255 456 279 520 258V360H0Z" fill="none" stroke="#9d6849" stroke-width="5"/><path d="M111 222V128m0 45-34-31m34 14 31-34m-31 76 34-22" stroke="#625b45" stroke-width="10" stroke-linecap="round"/><path d="M77 143l-4-23m39 8 14-22m22 15 13-20" stroke="#98734f" stroke-width="7" stroke-linecap="round"/>' },
+    { id: 'sound', words: /sound|voice|sonor|blare|loud|audib|reson|noise|music|scream|whisper/, art: '<circle cx="129" cy="143" r="35" fill="#edc49d"/><path d="M91 142q37-38 75 0l-10 63H101Z" fill="#6e8d79"/><path d="M112 119q17-17 36 0" fill="none" stroke="#35483d" stroke-width="8" stroke-linecap="round"/><path d="M167 140l42-20v48l-42-20Z" fill="#dc8c65"/><path d="M229 126q25 16 0 32m18-48q42 32 0 64m20-82q58 41 0 100" fill="none" stroke="#526f91" stroke-width="7" stroke-linecap="round"/>' },
+    { id: 'fragile', words: /fragil|break|brittle|damage|delicat|frangib|shatter|crack|flimsy/, art: '<path d="M205 87h108l-13 35-8 28q41 25 34 116H191q-7-91 34-116l-8-28Z" fill="#9cc8cf" stroke="#4e7880" stroke-width="6"/><path d="M250 120l-17 34 21 20-17 30 18 23-8 35" fill="none" stroke="#f6f2df" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 277h162" stroke="#7a5847" stroke-width="12" stroke-linecap="round"/><path d="M215 90h88" stroke="#4e7880" stroke-width="6" stroke-linecap="round"/>' },
+    { id: 'hinge', words: /hinge|attach|join|pivot|depend|turn on/, art: '<path d="M94 67h220v231H94Z" fill="#c78c5b" stroke="#6b4b39" stroke-width="7"/><path d="M125 91h160v184H125Z" fill="#e6bc84" stroke="#8b6245" stroke-width="5"/><path d="M306 67l116 31v230l-116-30Z" fill="#927052" stroke="#604938" stroke-width="7"/><rect x="298" y="119" width="20" height="44" rx="8" fill="#e8cf91"/><rect x="298" y="218" width="20" height="44" rx="8" fill="#e8cf91"/><circle cx="285" cy="181" r="8" fill="#604938"/><path d="M351 79q78 68 28 153" fill="none" stroke="#89a57a" stroke-width="6" stroke-dasharray="8 10"/>' },
+    { id: 'inheritance', words: /inherit|bequest|legacy|estate|will|heir|bequeath|endow/, art: '<path d="M127 169h261v150H127Z" fill="#c8875b" stroke="#754d39" stroke-width="7"/><path d="M110 169l49-61h198l47 61Z" fill="#e8b77a" stroke="#754d39" stroke-width="7"/><path d="M226 110h55v209h-55Z" fill="#789876"/><path d="M127 214h261" stroke="#754d39" stroke-width="6"/><path d="M254 108c-41-32-55-70-18-72 16-1 24 14 22 26 8-25 32-34 42-19 15 22-18 48-46 65Z" fill="#d88b66" stroke="#754d39" stroke-width="5"/><path d="M191 151q63-38 126 0" fill="none" stroke="#f3dca4" stroke-width="5"/>' },
+    { id: 'cause-effect', words: /consequen|result|effect|ramificat|engender|trigger|cause|outcome|ensu|therefore/, art: '<path d="M75 293h375" stroke="#947659" stroke-width="8" stroke-linecap="round"/><g stroke="#655b4d" stroke-width="5"><path d="M104 227h63v66h-63Z" fill="#df9a6e"/><path d="M182 189h63v66h-63Z" fill="#e7bb6e"/><path d="M260 151h63v66h-63Z" fill="#88a985"/><path d="M338 113h63v66h-63Z" fill="#86a9bf"/></g><path d="M132 219q24-35 51-40m31-39q24-34 51-40m31-39q22-30 48-31" fill="none" stroke="#526f91" stroke-width="6" stroke-linecap="round"/><path d="M392 50l24 9-18 19" fill="#526f91"/>' },
+    { id: 'duty', words: /onus|duty|responsib|obligat|burden|liabilit|accountab/, art: '<circle cx="153" cy="119" r="31" fill="#e9bd99"/><path d="M116 157q37-20 74 0l23 108H98Z" fill="#75947e" stroke="#4f6757" stroke-width="5"/><path d="M104 193 65 235m143-42 44 37" stroke="#e9bd99" stroke-width="17" stroke-linecap="round"/><path d="M239 201l54-40 67 36-55 43Z" fill="#c78c5b" stroke="#76543d" stroke-width="6"/><path d="M286 240v45m-39 0h82" stroke="#76543d" stroke-width="8" stroke-linecap="round"/><path d="M84 293h367" stroke="#9c7a5d" stroke-width="7" stroke-linecap="round"/>' },
+    { id: 'movement', words: /agil|quick|swift|nimbl|move quickly|speed|hasten|dash|run|fleet/, art: '<circle cx="192" cy="100" r="29" fill="#eac09a"/><path d="M177 133l69 43-49 53-46-36 20-60Z" fill="#6e8da0"/><path d="M231 170l77-20 18 12-77 41m-52 23-53 59m80-68 58 58" fill="none" stroke="#4c5f55" stroke-width="16" stroke-linecap="round"/><path d="M103 131l-45-11m52-12-32-27m-6 84-47 10" stroke="#d88d64" stroke-width="7" stroke-linecap="round"/><path d="M360 90l44 18m-49 20 52 2m-53 20 44-15" stroke="#88a985" stroke-width="6" stroke-linecap="round"/>' },
+    { id: 'persuasion', words: /persuad|induc|convinc|influence|tempt|entice|incentive|motivat|lead someone/, art: '<circle cx="149" cy="129" r="30" fill="#ebc19b"/><path d="M113 166q36-18 72 0l23 111h-119Z" fill="#8794b0" stroke="#59677f" stroke-width="5"/><path d="M197 188l74-47" stroke="#ebc19b" stroke-width="16" stroke-linecap="round"/><path d="M284 110l15 27 30 4-22 21 5 30-28-14-27 14 5-30-22-21 30-4Z" fill="#efbf62" stroke="#9d7844" stroke-width="5"/><path d="M278 224q47-24 94 0" fill="none" stroke="#88a985" stroke-width="7" stroke-linecap="round"/>' },
+    { id: 'emotion', words: /emotion|feeling|mood|sensual|pleasure|love|joy|grief|sad|anger|impatient|morose|fear|affection/, art: '<circle cx="258" cy="171" r="91" fill="#e6b7a0" stroke="#8b5e56" stroke-width="7"/><path d="M215 157q13-17 27 0m34 0q13-17 27 0" fill="none" stroke="#4f4c46" stroke-width="8" stroke-linecap="round"/><path d="M223 205q35 35 70 0" fill="none" stroke="#a45556" stroke-width="7" stroke-linecap="round"/><path d="M119 109c-33-27-48-58-20-63 16-3 25 10 25 21 6-20 27-28 38-14 15 18-18 42-43 56Z" fill="#d77e70" stroke="#8b5e56" stroke-width="4"/><path d="M94 247q39-28 78 0" fill="none" stroke="#789876" stroke-width="8" stroke-linecap="round"/>' },
+    { id: 'surrogate', words: /surrogate|substitute|replacement|stand-in|deputiz|proxy|instead of/, art: '<circle cx="171" cy="122" r="30" fill="#e9bd99"/><path d="M132 159q39-23 78 0l20 106H112Z" fill="#7794a4" stroke="#536877" stroke-width="5"/><circle cx="347" cy="122" r="30" fill="#e9bd99"/><path d="M308 159q39-23 78 0l20 106H288Z" fill="#9b8aa8" stroke="#665b71" stroke-width="5"/><path d="M218 202h76m-18-18 18 18-18 18" fill="none" stroke="#c78360" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 292h342" stroke="#9c7a5d" stroke-width="8" stroke-linecap="round"/>' },
+
+    { id: 'puzzle', words: /conundrum|puzzl|problem|riddle|dilemma|enigma|confus|complex|mystery|paradox/, art: '<path d="M109 99h101q-9 31 20 31t20-31h104v94q-31-8-31 21t31 22v85H246q7-31-22-31t-22 31H109v-91q31 8 31-21t-31-21Z" fill="#86a9bf" stroke="#4f6875" stroke-width="6"/><path d="M176 157h137M244 136v137" stroke="#e8d49e" stroke-width="8" stroke-dasharray="11 11"/><circle cx="385" cy="115" r="35" fill="#efbf62" stroke="#9d7844" stroke-width="5"/><path d="M377 105q2-18 18-14 18 3 5 20l-12 12m0 17v2" fill="none" stroke="#625442" stroke-width="7" stroke-linecap="round"/>' },
+    { id: 'recovery', words: /convalesc|recover|health|illness|medicine|treatment|heal|restor|cure|patient/, art: '<path d="M90 222h340v81H90Z" fill="#d7b08d" stroke="#80634e" stroke-width="6"/><path d="M107 204h92v37h-92Z" fill="#f1ead8" stroke="#9a856a" stroke-width="5"/><path d="M216 214q39-57 92-20l24 33H216Z" fill="#88a985"/><circle cx="262" cy="170" r="28" fill="#e9bd99"/><path d="M364 112v76m-38-38h76" stroke="#d77e70" stroke-width="16" stroke-linecap="round"/><path d="M92 304v25m337-25v25" stroke="#80634e" stroke-width="7"/><path d="M125 135q31-29 62 0" fill="none" stroke="#efbf62" stroke-width="7"/>' },
+    { id: 'reveal', words: /reveal|secret|disclos|expos|uncover|discover|manifest|denouement|final part|known to others/, art: '<path d="M80 76h360v247H80Z" fill="#f0dfb9" stroke="#877252" stroke-width="6"/><path d="M83 77q81 23 91 112v134q-58-16-91-48Zm354 0q-81 23-91 112v134q58-16 91-48Z" fill="#a76f79" stroke="#704b57" stroke-width="6"/><path d="M176 164h168v157H176Z" fill="#f8f0d9"/><path d="M260 181l14 30 34 5-25 23 6 34-29-16-30 16 6-34-25-23 34-5Z" fill="#e8b76a" stroke="#9d7844" stroke-width="4"/><path d="M256 54v28" stroke="#7d8c67" stroke-width="8" stroke-linecap="round"/>' },
+    { id: 'knowledge', words: /learn|know|wisdom|study|understand|education|scholar|book|meaning|idea|concept|esoteric|sacrosanct/, art: '<path d="M105 115q77-23 155 12v180q-78-36-155-8Zm155 12q78-35 155-12v184q-78-28-155 8Z" fill="#e9d4a6" stroke="#80654b" stroke-width="6"/><path d="M260 128v178" stroke="#80654b" stroke-width="6"/><path d="M151 160h69m-69 27h69m81-27h69m-69 27h69" stroke="#9f8061" stroke-width="6" stroke-linecap="round"/><path d="M356 92l13-25 13 25 28 4-20 19 5 28-26-13-25 13 5-28-20-19Z" fill="#efbf62" stroke="#9d7844" stroke-width="4"/>' },
+    { id: 'travel', words: /journey|travel|path|course|route|wander|meander|go from|movement|direction|ford|destination/, art: '<path d="M0 280q130-84 240-24t280-32v136H0Z" fill="#a8b68a"/><path d="M36 330q67-79 129-63t99-53 119-17 101-76" fill="none" stroke="#e7d4a6" stroke-width="24" stroke-linecap="round"/><path d="M109 175v94m-24-63h50m-50 31h42" stroke="#765a41" stroke-width="8" stroke-linecap="round"/><path d="M352 93l34 19-19 33" fill="none" stroke="#526f91" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' },
+    { id: 'money', words: /money|wealth|financial|coin|fund|cost|value|price|purchase|pay|rich|poor|asset|profit|loss/, art: '<path d="M123 161h260v151H123Z" fill="#719179" stroke="#4d6954" stroke-width="7"/><path d="M104 161q149-86 298 0" fill="#90ae8f" stroke="#4d6954" stroke-width="7"/><circle cx="254" cy="220" r="42" fill="#efc96f" stroke="#9a7541" stroke-width="6"/><path d="M254 192v57m19-44q-5-15-21-13-23 3-20 17 3 12 24 14 22 3 19 18-3 14-21 14-18 0-23-15" fill="none" stroke="#8a693b" stroke-width="6" stroke-linecap="round"/><circle cx="138" cy="119" r="18" fill="#efc96f"/><circle cx="367" cy="115" r="14" fill="#efc96f"/>' },
+    { id: 'communication', words: /speak|say|tell|word|language|conversation|communicat|write|read|phrase|statement|announce|blunt/, art: '<circle cx="166" cy="175" r="35" fill="#e9bd99"/><path d="M126 217q39-19 79 0l15 76H110Z" fill="#7695a5"/><path d="M227 98h184q17 0 17 17v90q0 17-17 17h-63l-42 38v-38h-79q-17 0-17-17v-90q0-17 17-17Z" fill="#fff4d8" stroke="#69775f" stroke-width="6"/><circle cx="282" cy="160" r="8" fill="#63755c"/><circle cx="324" cy="160" r="8" fill="#63755c"/><circle cx="366" cy="160" r="8" fill="#63755c"/><path d="M125 84q36-24 73 0" fill="none" stroke="#d88c66" stroke-width="6" stroke-linecap="round"/>' },
+    { id: 'time', words: /time|period|century|annual|temporary|permanent|duration|moment|delay|soon|recent|old|ancient|future/, art: '<circle cx="260" cy="183" r="105" fill="#f1e2bd" stroke="#80654b" stroke-width="8"/><circle cx="260" cy="183" r="8" fill="#80654b"/><path d="M260 182V108m0 75 56 36" stroke="#526f91" stroke-width="10" stroke-linecap="round"/><path d="M255 65v20m110 98h-20m-85 116v-20m-110-96h20" stroke="#bd8863" stroke-width="9" stroke-linecap="round"/><path d="M244 66h32" stroke="#80654b" stroke-width="8" stroke-linecap="round"/>' },
+    { id: 'nature', words: /plant|tree|flower|leaf|animal|bird|fish|forest|river|sea|earth|nature|organic|ecolog|wild|root|grow|bloom/, art: '<path d="M0 267q131-55 258-12t262-2v107H0Z" fill="#a8b68a"/><path d="M260 273V163m0 59-64-52m64 29 62-67m-62 104 67-33" stroke="#735c43" stroke-width="12" stroke-linecap="round"/><circle cx="195" cy="155" r="37" fill="#819a70"/><circle cx="323" cy="127" r="40" fill="#91a77b"/><circle cx="321" cy="209" r="36" fill="#819a70"/><path d="M80 139q26-32 52 0-26 33-52 0Zm13 0 24 0" fill="#7fabc0"/><path d="M140 293l14-47 14 47m178-2 13-39 13 39" fill="#91a77b" stroke="#657c5d" stroke-width="5"/>' },
+    { id: 'health', words: /health|illness|medicine|body|physical|sick|disease|doctor|medical|treat|heal|pain|wound/, art: '<path d="M98 225h324v82H98Z" fill="#d6b08d" stroke="#80634e" stroke-width="6"/><circle cx="239" cy="177" r="30" fill="#e9bd99"/><path d="M196 213q44-25 86 0l37 58H176Z" fill="#8bad9a" stroke="#536c60" stroke-width="5"/><path d="M350 97h28v42h42v28h-42v42h-28v-42h-42v-28h42Z" fill="#d77e70"/><path d="M100 307v20m320-20v20" stroke="#80634e" stroke-width="7"/>' },
+    { id: 'conflict', words: /fight|war|attack|violent|cruel|vicious|danger|threat|risk|jeopard|harm|hostile|enemy/, art: '<path d="M260 74l111 43v88q0 78-111 125-111-47-111-125v-88Z" fill="#8295a1" stroke="#4e626c" stroke-width="7"/><path d="M260 113l27 58 64 9-46 43 11 64-56-31-57 31 11-64-46-43 64-9Z" fill="#d99168" stroke="#755746" stroke-width="5"/><path d="M96 294q48-42 91 0m146 0q48-42 91 0" fill="none" stroke="#95a77e" stroke-width="8" stroke-linecap="round"/>' },
+    { id: 'art-story', words: /story|play|film|narrative|plot|art|music|paint|drama|poem|theatre|denouement/, art: '<path d="M84 70h352v260H84Z" fill="#f0e5c9" stroke="#80654b" stroke-width="6"/><path d="M88 74q80 21 92 102v153q-59-20-92-54Zm344 0q-80 21-92 102v153q59-20 92-54Z" fill="#ad7680" stroke="#704b57" stroke-width="6"/><path d="M196 157l37 27v81l-37 26Zm129 0-37 27v81l37 26Z" fill="#efbf62" stroke="#8d6942" stroke-width="5"/><circle cx="260" cy="205" r="33" fill="#84a482" stroke="#4f6c55" stroke-width="5"/>' },
+    { id: 'idea', words: /$^/, art: '<circle cx="267" cy="151" r="73" fill="#efc96f" stroke="#8d7046" stroke-width="7"/><path d="M229 149q0-38 38-38t38 38q0 19-18 34-12 10-12 27h-18q0-17-12-27-16-14-16-34Zm29 76h18m-16 17h14" fill="#fff3d6" stroke="#695b46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M113 250q43-27 86 0v57h-86Zm218 0q43-27 86 0v57h-86Z" fill="#89a88b" stroke="#536d58" stroke-width="6"/><path d="M132 267h48m170 0h48" stroke="#f4ead3" stroke-width="5" stroke-linecap="round"/><path d="M101 119l14-14m308 14-14-14m-143-48V52" stroke="#d58e6a" stroke-width="8" stroke-linecap="round"/>' }
+  ];
+  var illustrationPalettes = [
+    ['#f4ead3', '#d9b88b', '#78957f'], ['#edf1e2', '#9bb3a1', '#d58e6a'],
+    ['#f5e7d6', '#d6a375', '#789bb1'], ['#e9f0e8', '#9eae8c', '#d6a46d'],
+    ['#f1e9dc', '#bd8f7c', '#77958a'], ['#e8eff0', '#89a9b4', '#daa56d']
+  ];
+
+  function hashText(text) {
+    var h = 2166136261;
+    for (var i = 0; i < text.length; i += 1) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function vocabularyIllustration(item) {
+    var term = String(item.term || 'Word');
+    var meaning = String(item.meaning || 'A word to learn.');
+    var key = term.toLowerCase() + '|' + meaning.toLowerCase() + '|' + String(item.usage || '').toLowerCase();
+    if (illustrationCache[key]) return illustrationCache[key];
+
+    var searchable = (term + ' ' + meaning + ' ' + (item.usage || '') + ' ' + ((item.synonyms || []).join(' '))).toLowerCase();
+    var theme = null;
+    for (var i = 0; i < illustrationThemes.length; i += 1) {
+      if (illustrationThemes[i].words.test(searchable)) { theme = illustrationThemes[i]; break; }
+    }
+    if (!theme) theme = illustrationThemes[illustrationThemes.length - 1];
+
+    var seed = hashText(key);
+    var palette = illustrationPalettes[seed % illustrationPalettes.length];
+    var sky = palette[0], accent = palette[1], leaf = palette[2];
+    var shift = seed % 44;
+    var dots = '';
+    for (var d = 0; d < 7; d += 1) {
+      var x = 39 + ((seed >>> (d % 5)) + d * 67) % 440;
+      var y = 32 + ((seed >>> ((d + 2) % 5)) + d * 29) % 112;
+      dots += '<circle cx="' + x + '" cy="' + y + '" r="' + (3 + d % 4) + '" fill="' + (d % 2 ? leaf : accent) + '" opacity=".46"/>';
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-label="Visual memory scene for ' + term.replace(/[&<>"']/g, '') + '">' +
+      '<rect width="520" height="360" rx="24" fill="' + sky + '"/>' +
+      '<path d="M0 285Q94 ' + (252 + shift) + ' 197 277T520 269V360H0Z" fill="' + accent + '" opacity=".2"/>' + dots +
+      '<ellipse cx="260" cy="310" rx="174" ry="18" fill="#4a5346" opacity=".12"/>' +
+      '<g stroke="#39483d" stroke-linecap="round" stroke-linejoin="round">' + theme.art + '</g>' +
+      '<path d="M38 319h444" stroke="' + leaf + '" stroke-width="4" stroke-linecap="round" opacity=".6"/>' +
+      '</svg>';
+    var uri = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    illustrationCache[key] = uri;
+    return uri;
+  }
+
+  function illustrationImage(item) {
+    var image = el('img', 'dv-illustration');
+    image.src = vocabularyIllustration(item);
+    image.alt = 'Visual memory scene for ' + item.term + ': ' + item.meaning;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    return image;
+  }
   function shuffle(list) {
     var out = list.slice();
     for (var i = out.length - 1; i > 0; i--) {
@@ -579,6 +670,7 @@
         }
       }));
       card.append(sayRow);
+      if (!isIdiom) card.append(illustrationImage(item));
       card.append(el('p', 'dv-meaning', item.meaning));
 
       if (item.usage) {
