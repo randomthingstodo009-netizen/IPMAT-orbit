@@ -1,6 +1,6 @@
 // Trusted, resumable Daily VARC image import. It prefers real photographs from
-// Wikimedia Commons under reusable licenses, then uses the configured Gemini
-// image model only for words for which Commons has no clear photo match.
+// Wikimedia Commons under reusable licenses, then uses configured image models
+// for words without a clear photo match, with a locally drawn card illustration as a final fallback.
 // The publisher token is verified server-side; B2 and image-provider credentials
 // never leave Supabase. Images are published only through the explicit catalog.
 const LIMIT = 3 * 1024 * 1024;
@@ -192,12 +192,118 @@ async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
   return { ...best, bytes, mime };
 }
 
+const CARD_W = 800, CARD_H = 600;
+const FONT: Record<string, string[]> = {
+  A:['01110','10001','10001','11111','10001','10001','10001'], B:['11110','10001','10001','11110','10001','10001','11110'],
+  C:['01111','10000','10000','10000','10000','10000','01111'], D:['11110','10001','10001','10001','10001','10001','11110'],
+  E:['11111','10000','10000','11110','10000','10000','11111'], F:['11111','10000','10000','11110','10000','10000','10000'],
+  G:['01111','10000','10000','10111','10001','10001','01111'], H:['10001','10001','10001','11111','10001','10001','10001'],
+  I:['11111','00100','00100','00100','00100','00100','11111'], J:['00111','00010','00010','00010','10010','10010','01100'],
+  K:['10001','10010','10100','11000','10100','10010','10001'], L:['10000','10000','10000','10000','10000','10000','11111'],
+  M:['10001','11011','10101','10101','10001','10001','10001'], N:['10001','11001','10101','10011','10001','10001','10001'],
+  O:['01110','10001','10001','10001','10001','10001','01110'], P:['11110','10001','10001','11110','10000','10000','10000'],
+  Q:['01110','10001','10001','10001','10101','10010','01101'], R:['11110','10001','10001','11110','10100','10010','10001'],
+  S:['01111','10000','10000','01110','00001','00001','11110'], T:['11111','00100','00100','00100','00100','00100','00100'],
+  U:['10001','10001','10001','10001','10001','10001','01110'], V:['10001','10001','10001','10001','10001','01010','00100'],
+  W:['10001','10001','10001','10101','10101','10101','01010'], X:['10001','10001','01010','00100','01010','10001','10001'],
+  Y:['10001','10001','01010','00100','00100','00100','00100'], Z:['11111','00001','00010','00100','01000','10000','11111'],
+  ' ':['00000','00000','00000','00000','00000','00000','00000'], '-':['00000','00000','00000','11111','00000','00000','00000'],
+  '.':['00000','00000','00000','00000','00000','00110','00110'], ',':['00000','00000','00000','00000','00110','00110','00100'],
+  ':':['00000','00110','00110','00000','00110','00110','00000'], '/':['00001','00010','00010','00100','01000','01000','10000'],
+  "'":['00100','00100','00010','00000','00000','00000','00000'], '?':['01110','10001','00001','00010','00100','00000','00100']
+};
+const pngCrcTable = (() => { const table = new Uint32Array(256); for (let n=0;n<256;n++) { let c=n; for (let k=0;k<8;k++) c=c&1?0xedb88320^(c>>>1):c>>>1; table[n]=c>>>0; } return table; })();
+function crc32(bytes: Uint8Array) { let c=0xffffffff; for (const byte of bytes) c=pngCrcTable[(c^byte)&255]^(c>>>8); return (c^0xffffffff)>>>0; }
+function pngChunk(type: string, data: Uint8Array) {
+  const name = new TextEncoder().encode(type), body = new Uint8Array(name.length + data.length); body.set(name); body.set(data,name.length);
+  const out = new Uint8Array(12+data.length), view=new DataView(out.buffer); view.setUint32(0,data.length); out.set(body,4); view.setUint32(8+data.length,crc32(body)); return out;
+}
+async function drawCardPng(word: JobItem): Promise<Uint8Array> {
+  const pixels = new Uint8Array(CARD_W*CARD_H*4);
+  const hashText = word.term + ' ' + word.meaning;
+  let hash=2166136261; for (const ch of hashText) hash=Math.imul(hash^ch.charCodeAt(0),16777619)>>>0;
+  const hues = [[43,108,176],[109,73,185],[14,125,130],[196,92,55],[68,133,83],[167,89,125]];
+  const color = hues[hash%hues.length], pale=[246,248,252], accent=color;
+  for (let y=0;y<CARD_H;y++) for (let x=0;x<CARD_W;x++) {
+    const t=(x/CARD_W*.35+y/CARD_H*.65), i=(y*CARD_W+x)*4;
+    pixels[i]=Math.round(pale[0]*(1-t)+accent[0]*t*.11); pixels[i+1]=Math.round(pale[1]*(1-t)+accent[1]*t*.11);
+    pixels[i+2]=Math.round(pale[2]*(1-t)+accent[2]*t*.11); pixels[i+3]=255;
+  }
+  const put=(x:number,y:number,r:number,g:number,b:number)=>{if(x<0||x>=CARD_W||y<0||y>=CARD_H)return;const i=(y*CARD_W+x)*4;pixels[i]=r;pixels[i+1]=g;pixels[i+2]=b;pixels[i+3]=255;};
+  const rect=(x:number,y:number,w:number,h:number,c:number[])=>{for(let yy=Math.max(0,y);yy<Math.min(CARD_H,y+h);yy++)for(let xx=Math.max(0,x);xx<Math.min(CARD_W,x+w);xx++)put(xx,yy,c[0],c[1],c[2]);};
+  const circle=(cx:number,cy:number,r:number,c:number[])=>{for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r)put(cx+x,cy+y,c[0],c[1],c[2]);};
+  const line=(x1:number,y1:number,x2:number,y2:number,thick:number,c:number[])=>{const steps=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));for(let i=0;i<=steps;i++){const x=Math.round(x1+(x2-x1)*i/steps),y=Math.round(y1+(y2-y1)*i/steps);circle(x,y,thick,c);}};
+  const text=(s:string,x:number,y:number,scale:number,c:number[],maxChars=32)=>{let cursor=x;for(const ch of s.toUpperCase().slice(0,maxChars)){const glyph=FONT[ch]||FONT['?'];for(let gy=0;gy<7;gy++)for(let gx=0;gx<5;gx++)if(glyph[gy][gx]==='1')rect(cursor+gx*scale,y+gy*scale,scale,scale,c);cursor+=6*scale;}};
+  // Shared quiet geometry gives each card a crisp editorial frame.
+  rect(32,30,736,8,accent); circle(720,110,38,[accent[0],accent[1],accent[2]]); circle(720,110,18,[255,255,255]);
+  const meaning=(word.meaning+' '+(word.synonyms||[]).join(' ')).toLowerCase();
+  const iconColor=[accent[0],accent[1],accent[2]], dark=[34,44,61], white=[255,255,255];
+  const centerX=400, centerY=278;
+  if (/(water|wave|sea|ocean|river|rain|flow|undulat|ripple)/.test(meaning)) {
+    for(let row=0;row<4;row++)for(let x=185;x<615;x+=28){const yy=centerY+row*28+Math.sin((x+row*24)/34)*11;circle(x,Math.round(yy),8,iconColor);}
+    circle(400,170,35,[255,255,255]); circle(400,170,20,iconColor);
+  } else if (/(fire|flame|burn|heat|ardent|fervor)/.test(meaning)) {
+    circle(centerX,centerY+8,112,[255,211,142]); circle(centerX,centerY+25,72,[235,105,55]); circle(centerX,centerY+42,39,[255,203,75]);
+    line(400,130,400,205,18,iconColor); line(400,352,400,430,18,iconColor);
+  } else if (/(plant|tree|leaf|flower|grow|forest|root|herb)/.test(meaning)) {
+    rect(382,260,36,155,[112,76,53]); circle(400,214,80,[96,153,101]); circle(342,245,53,[115,173,111]); circle(458,245,53,[75,143,94]);
+    line(400,400,340,455,10,iconColor); line(400,400,460,455,10,iconColor);
+  } else if (/(law|legal|justice|judge|court|rule|right|claim|verdict)/.test(meaning)) {
+    line(400,155,400,390,12,dark); line(300,205,500,205,12,dark); line(320,205,280,300,7,iconColor); line(320,205,360,300,7,iconColor);
+    line(480,205,440,300,7,iconColor); line(480,205,520,300,7,iconColor); line(335,390,465,390,14,dark);
+    rect(255,300,130,15,iconColor); rect(415,300,130,15,iconColor); circle(400,160,18,iconColor);
+  } else if (/(deceiv|false|fraud|hoax|lie|trick|mislead|rumor|fiction)/.test(meaning)) {
+    circle(400,270,112,white); circle(400,270,72,[232,238,246]); circle(400,270,38,iconColor); circle(414,258,14,white);
+    line(310,350,490,190,12,dark); line(322,190,478,350,12,dark); circle(400,270,125,iconColor);
+  } else if (/(book|read|learn|knowledge|study|teach|wisdom|scholar|text)/.test(meaning)) {
+    rect(245,180,145,215,white); rect(410,180,145,215,white); rect(390,180,20,230,iconColor);
+    for(let y=220;y<360;y+=34){rect(270,y,95,7,[171,184,202]);rect(435,y,90,7,[171,184,202]);}
+    circle(400,150,22,iconColor);
+  } else if (/(money|wealth|rich|poor|cost|price|trade|commerce|pay|profit|debt)/.test(meaning)) {
+    circle(400,270,128,[242,190,75]); circle(400,270,100,[255,229,160]); circle(400,270,72,iconColor);
+    text('$',370,238,8,white,1); circle(292,370,26,[242,190,75]); circle(508,370,26,[242,190,75]);
+  } else if (/(burden|onus|duty|obligation|responsib|support|aid|help|carry|weight)/.test(meaning)) {
+    circle(400,195,38,[230,174,132]); line(400,235,400,360,25,iconColor); line(400,270,320,315,17,dark); line(400,270,480,315,17,dark);
+    line(400,350,345,430,18,dark); line(400,350,455,430,18,dark); rect(300,292,70,65,[210,145,78]); rect(430,292,70,65,[210,145,78]);
+  } else if (/(king|queen|royal|monarch|rule|power|authority|prince|throne)/.test(meaning)) {
+    rect(270,285,260,115,[245,194,74]); line(270,285,300,180,34,iconColor); line(300,180,355,250,34,iconColor); line(355,250,400,160,34,iconColor);
+    line(400,160,445,250,34,iconColor); line(445,250,500,180,34,iconColor); line(500,180,530,285,34,iconColor); rect(285,320,230,25,[255,255,255]);
+  } else if (/(journey|travel|move|go|leave|arriv|depart|path|way|route|advance)/.test(meaning)) {
+    line(245,365,315,315,13,iconColor); line(315,315,385,335,13,iconColor); line(385,335,455,255,13,iconColor); line(455,255,535,220,13,iconColor);
+    line(500,220,540,215,12,dark); line(535,220,530,260,12,dark); circle(245,365,22,iconColor); circle(535,220,24,iconColor);
+  } else if (/(sound|voice|speak|talk|shout|sing|noise|audible|hear)/.test(meaning)) {
+    circle(330,278,46,iconColor); for(const r of [82,118,154]){for(let a=-1.1;a<=1.1;a+=.08){const x=330+Math.cos(a)*r,y=centerY+Math.sin(a)*r;circle(Math.round(x),Math.round(y),5,dark);}}
+  } else if (/(heart|love|kind|compassion|emotion|feeling|affection|grief|joy|anger)/.test(meaning)) {
+    circle(350,250,63,[220,88,106]); circle(450,250,63,[220,88,106]); line(300,270,400,385,18,[220,88,106]); line(500,270,400,385,18,[220,88,106]);
+    circle(400,280,72,[220,88,106]);
+  } else if (/(person|people|human|friend|enemy|crowd|society|community|someone|someone)/.test(meaning)) {
+    for(const [x,y,c] of [[320,220,[226,163,124]],[400,190,[194,132,103]],[480,220,[240,193,149]]]){circle(x,y,36,c);circle(x,y+105,58,iconColor);rect(x-42,y+105,84,95,iconColor);}
+  } else if (/(light|bright|clear|shine|glow|vision|see|reveal|expose)/.test(meaning)) {
+    circle(400,278,80,[255,214,108]); circle(400,278,45,[255,247,205]);
+    for(let a=0;a<16;a++){const angle=a*Math.PI/8,x1=400+Math.cos(angle)*110,y1=278+Math.sin(angle)*110,x2=400+Math.cos(angle)*160,y2=278+Math.sin(angle)*160;line(x1,y1,x2,y2,6,iconColor);}
+  } else {
+    circle(400,278,126,iconColor); circle(400,278,82,white); circle(400,278,44,[accent[0],accent[1],accent[2]]);
+    line(300,360,500,196,12,dark); circle(320,220,18,[255,211,142]); circle(480,335,16,[255,211,142]);
+  }
+  const term=word.term.toUpperCase().replace(/[^A-Z0-9 ?.,:'/-]/g,' '), scale=term.length>14?5:term.length>10?6:7;
+  const titleWidth=Math.min(term.length,25)*6*scale, titleX=Math.max(48,Math.floor((CARD_W-titleWidth)/2));
+  text(term,titleX,468,scale,[26,36,53],25);
+  const shortMeaning=word.meaning.replace(/\([^)]*\)/g,'').replace(/[;,.].*$/,'').trim();
+  const lineOne=shortMeaning.toUpperCase().slice(0,38);
+  text(lineOne,72,536,3,[74,85,104],38);
+  const raw=new Uint8Array((CARD_W*4+1)*CARD_H);
+  for(let y=0;y<CARD_H;y++)raw.set(pixels.subarray(y*CARD_W*4,(y+1)*CARD_W*4),y*(CARD_W*4+1)+1);
+  const compressed = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+  const ihdr=new Uint8Array(13),view=new DataView(ihdr.buffer);view.setUint32(0,CARD_W);view.setUint32(4,CARD_H);ihdr.set([8,6,0,0,0],8);
+  const sig=new Uint8Array([137,80,78,71,13,10,26,10]),parts=[sig,pngChunk('IHDR',ihdr),pngChunk('IDAT',compressed),pngChunk('IEND',new Uint8Array())];
+  const length=parts.reduce((sum,p)=>sum+p.length,0),png=new Uint8Array(length);let offset=0;for(const part of parts){png.set(part,offset);offset+=part.length;}return png;
+}
+
 async function generatedPhoto(word: JobItem, openRouterKey: string, geminiKey: string): Promise<Candidate> {
   const prompt = `Create a realistic editorial photograph for an English vocabulary learning card. The headword is “${word.term}”. Its meaning is: “${word.meaning}”. ` +
     `Show one clear, everyday scene that makes this exact meaning understandable at a glance. Be literal and topic-specific; use a plausible real-world situation rather than a generic symbolic icon. ` +
     `Natural documentary photography, realistic people and objects, uncluttered composition, centered subject, soft natural light, landscape 4:3 crop. ` +
     `No text, lettering, labels, logos, diagrams, collage, illustration, or watermark.`;
-  let bytes: Uint8Array, mime = 'image/jpeg', creator = '', sourcePage = '', license = '', licenseUrl = '';
   if (openRouterKey) {
     try {
       const result = await fetchJson('https://openrouter.ai/api/v1/images', {
@@ -206,38 +312,41 @@ async function generatedPhoto(word: JobItem, openRouterKey: string, geminiKey: s
       }, 120_000);
       const image = result?.data?.[0];
       if (!image?.b64_json) throw Error('image-model');
-      const binary = atob(image.b64_json);
-      bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      const binary = atob(image.b64_json), bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
       const signatureMime = bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255 ? 'image/jpeg' :
         [137,80,78,71,13,10,26,10].every((x,i) => bytes[i] === x) ? 'image/png' : '';
-      mime = image.media_type === 'image/png' ? 'image/png' : image.media_type === 'image/jpeg' ? 'image/jpeg' : signatureMime;
+      const mime = image.media_type === 'image/png' ? 'image/png' : image.media_type === 'image/jpeg' ? 'image/jpeg' : signatureMime;
       if (!mime || mime !== signatureMime || bytes.length > LIMIT) throw Error('image-model');
-      creator = 'AI-generated with Google Gemini via OpenRouter';
-      sourcePage = 'https://openrouter.ai/docs/guides/overview/multimodal/image-generation';
-      license = 'AI-generated; provider terms apply';
-      licenseUrl = 'https://openrouter.ai/terms';
-      return { bytes, mime, sourcePage, sourceId: 'ai-generated:' + word.term_key, creator, license,
-        licenseUrl, description: `AI-generated photo illustrating ${word.term}: ${word.meaning}` };
-    } catch (error) { if (!geminiKey) throw error; }
+      return { bytes, mime, sourcePage: 'https://openrouter.ai/docs/guides/overview/multimodal/image-generation',
+        sourceId: 'ai-generated:' + word.term_key, creator: 'AI-generated with Google Gemini via OpenRouter',
+        license: 'AI-generated; provider terms apply', licenseUrl: 'https://openrouter.ai/terms',
+        description: `AI-generated photo illustrating ${word.term}: ${word.meaning}` };
+    } catch { /* Use the next configured provider, then the original vector fallback. */ }
   }
   if (geminiKey) {
-    const result = await fetchJson('https://generativelanguage.googleapis.com/v1beta/interactions', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
-      body: JSON.stringify({ model: 'gemini-3.1-flash-lite-image', input: prompt, store: false,
-        response_format: [{ type: 'image', mime_type: 'image/jpeg', aspect_ratio: '4:3', image_size: '1K' }] })
-    }, 120_000);
-    let image = result?.output_image;
-    if (!image?.data && Array.isArray(result?.output)) image = result.output.find((x: any) => x?.type === 'image' && x?.data);
-    if (!image?.data || image.mime_type && image.mime_type !== 'image/jpeg') throw Error('image-model');
-    const binary = atob(image.data); bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-    mime = 'image/jpeg'; creator = 'AI-generated with Google Gemini';
-    sourcePage = 'https://ai.google.dev/gemini-api/docs/image-generation';
-    license = 'AI-generated; see Gemini API terms'; licenseUrl = 'https://ai.google.dev/gemini-api/terms';
-    if (!bytes.length || bytes.length > LIMIT || !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)) throw Error('image-model');
-    return { bytes, mime, sourcePage, sourceId: 'ai-generated:' + word.term_key, creator, license,
-      licenseUrl, description: `AI-generated photo illustrating ${word.term}: ${word.meaning}` };
+    try {
+      const result = await fetchJson('https://generativelanguage.googleapis.com/v1beta/interactions', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
+        body: JSON.stringify({ model: 'gemini-3.1-flash-lite-image', input: prompt, store: false,
+          response_format: [{ type: 'image', mime_type: 'image/jpeg', aspect_ratio: '4:3', image_size: '1K' }] })
+      }, 120_000);
+      let image = result?.output_image;
+      if (!image?.data && Array.isArray(result?.output)) image = result.output.find((x: any) => x?.type === 'image' && x?.data);
+      if (!image?.data || image.mime_type && image.mime_type !== 'image/jpeg') throw Error('image-model');
+      const binary = atob(image.data), bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      if (!bytes.length || bytes.length > LIMIT || !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)) throw Error('image-model');
+      return { bytes, mime: 'image/jpeg', sourcePage: 'https://ai.google.dev/gemini-api/docs/image-generation',
+        sourceId: 'ai-generated:' + word.term_key, creator: 'AI-generated with Google Gemini',
+        license: 'AI-generated; see Gemini API terms', licenseUrl: 'https://ai.google.dev/gemini-api/terms',
+        description: `AI-generated photo illustrating ${word.term}: ${word.meaning}` };
+    } catch { /* Fall through to an original, provider-independent illustration. */ }
   }
-  throw Error('image-provider-unconfigured');
+  const bytes = await drawCardPng(word);
+  if (!bytes.length || bytes.length > LIMIT || ![137,80,78,71,13,10,26,10].every((x,i) => bytes[i] === x)) throw Error('illustration-generation');
+  return { bytes, mime: 'image/png', sourcePage: 'https://github.com/randomthingstodo009-netizen/IPMAT-orbit',
+    sourceId: 'orbit-illustration:' + word.term_key, creator: 'Original Orbit vocabulary illustration',
+    license: 'Original generated artwork', licenseUrl: 'https://github.com/randomthingstodo009-netizen/IPMAT-orbit',
+    description: `Original illustrated vocabulary card for ${word.term}: ${word.meaning}` };
 }
 
 async function b2Credentials(base: string, service: string) {
@@ -285,7 +394,7 @@ async function register(base: string, service: string, word: JobItem, photo: Can
   const res = await fetch(base + '/rest/v1/orbit_site_catalog', {
     method: 'POST', headers: { Authorization: 'Bearer ' + service, apikey: service, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     body: JSON.stringify({ asset: stored.name, title: `Daily VARC photo: ${word.term}`.slice(0, 120),
-      description: `Licensed learning photo for ${word.term}; source and attribution are in catalog metadata.`, kind: 'daily-image', metadata }),
+      description: `Daily VARC learning image for ${word.term}; source and attribution are in catalog metadata.`, kind: 'daily-image', metadata }),
     signal: AbortSignal.timeout(15_000)
   });
   if (res.status === 409) throw Error('catalog-conflict');
@@ -378,7 +487,7 @@ Deno.serve(async req => {
   const env = (k: string) => Deno.env.get(k) || '';
   const service = env('SUPABASE_SERVICE_ROLE_KEY'), base = env('SUPABASE_URL'), student = env('B2_BUCKET_ID');
   const openRouter = env('OPENROUTER_API_KEY'), gemini = env('GEMINI_API_KEY');
-  if (!service || !base || !student || (!openRouter && !gemini)) return reply({ error: 'Worker is not configured' }, 503);
+  if (!service || !base || !student) return reply({ error: 'Worker is not configured' }, 503);
   let body: any;
   try { body = await decodeInput(req); } catch { return reply({ error: 'Invalid request' }, 400); }
   const internal = req.headers.get('x-orbit-worker-key') === service;
