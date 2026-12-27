@@ -33,6 +33,14 @@ interface JobItem extends Word { term_key: string; }
 // This confirmed Pexels photo is a high-quality, relevant onus illustration.
 // Pexels' page records the creator and Free license; it is rehosted unchanged.
 const curated: Record<string, Candidate & { url: string }> = {
+  cooper: {
+    url: 'https://upload.wikimedia.org/wikipedia/commons/4/4d/Cooper1.jpg',
+    bytes: new Uint8Array(), mime: 'image/jpeg',
+    sourcePage: 'https://commons.wikimedia.org/wiki/File:Cooper1.jpg',
+    sourceId: 'commons:File:Cooper1.jpg', creator: 'Dewet (photographer); brightness and crop by Soerfm',
+    license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+    description: 'A cooper uses a hand adze to round the end of a wooden barrel at a South African brandy cellar.'
+  },
   onus: {
     url: 'https://images.pexels.com/photos/6646869/pexels-photo-6646869.jpeg?auto=compress&w=1280',
     bytes: new Uint8Array(), mime: 'image/jpeg',
