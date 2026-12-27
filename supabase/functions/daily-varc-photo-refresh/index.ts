@@ -1,6 +1,5 @@
 // Compatibility entry point for the former photo-only importer. Forward work to
-// the image worker, which now prefers relevant licensed photos and falls back
-// only to visibly labeled, topic-specific AI-generated scenes.
+// the image worker, which searches for relevant reusable internet photos only.
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Access-Control-Allow-Headers': 'content-type, x-orbit-site-publisher-token, x-orbit-worker-key',
   'X-Content-Type-Options': 'nosniff' };
@@ -47,7 +46,7 @@ Deno.serve(async req => {
   if (req.headers.get('x-orbit-worker-key') === service) {
     if (!/^[0-9a-f-]{36}$/.test(body?.job_id || '') || !Array.isArray(body.all) || body.all.length !== 824) return json({ error: 'Invalid continuation handoff' }, 400);
     try {
-      const marker = 'AI fallback handoff started';
+      const marker = 'Internet photo refresh handoff started';
       if (await lastError(base, service, body.job_id) === marker) return json({ ok: true, delegated: true, duplicate: true }, 202);
       await patchJob(base, service, body.job_id, { completed: 0, failed: 0, status: 'running', last_error: marker });
       const all = body.all;
