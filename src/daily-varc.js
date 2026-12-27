@@ -344,12 +344,55 @@
   }
 
   function illustrationImage(item, isIdiom) {
-    var image = el('img', 'dv-illustration' + (isIdiom ? ' is-idiom' : ''));
-    image.src = learningIllustration(item, isIdiom);
-    image.alt = 'Illustrated scene for ' + item.term + ': ' + item.meaning;
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    return image;
+    // Idioms retain their existing story cues. Vocabulary uses only a real,
+    // catalogued photo with recorded attribution; never disguise a generated
+    // generic drawing as the word's meaning.
+    if (!isIdiom) {
+      var catalog = window.ORBIT_DAILY_IMAGES;
+      var photo = catalog && catalog.get ? catalog.get(item.term) : null;
+      var figure = el('figure', 'dv-photo-figure');
+      if (!photo) {
+        figure.classList.add('is-pending');
+        figure.setAttribute('role', 'img');
+        figure.setAttribute('aria-label', 'A topic-matched photo for ' + item.term + ' is being prepared.');
+        figure.append(el('span', 'dv-photo-pending', 'Photo being prepared'));
+        return figure;
+      }
+      var image = el('img', 'dv-illustration dv-photo-image');
+      image.src = photo.url;
+      image.alt = item.term + ': ' + (photo.alt || item.meaning);
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.referrerPolicy = 'no-referrer';
+      image.addEventListener('error', function () {
+        figure.classList.add('is-pending');
+        image.remove();
+        figure.append(el('span', 'dv-photo-pending', 'Photo temporarily unavailable'));
+      }, { once: true });
+      figure.append(image);
+      var credit = el('figcaption', 'dv-photo-credit');
+      if (photo.sourcePage) {
+        var source = el('a', '', 'Photo: ' + photo.creator);
+        source.href = photo.sourcePage;
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        credit.append(source);
+      } else credit.append(document.createTextNode('Photo by ' + photo.creator));
+      credit.append(document.createTextNode(' · '));
+      var license = el('a', '', photo.license);
+      license.href = photo.licenseUrl;
+      license.target = '_blank';
+      license.rel = 'noopener noreferrer';
+      credit.append(license);
+      figure.append(credit);
+      return figure;
+    }
+    var idiomImage = el('img', 'dv-illustration is-idiom');
+    idiomImage.src = learningIllustration(item, true);
+    idiomImage.alt = 'Illustrated scene for ' + item.term + ': ' + item.meaning;
+    idiomImage.loading = 'lazy';
+    idiomImage.decoding = 'async';
+    return idiomImage;
   }
 
   var idiomMemoryHooks = {
@@ -775,6 +818,12 @@
       var db = document.getElementById('content-dialog');
       if (db) db.scrollTop = 0;
     }
+
+    // The catalog is fetched once at page load. If it resolves while a student
+    // is already learning, redraw the current card so its real B2 photo appears.
+    window.addEventListener('orbit:daily-images-ready', function () {
+      if (root.isConnected && phaseTag.textContent === 'LEARN') drawCard();
+    }, { once: true });
 
     // ---- the passage (RC only) --------------------------------------------
     function drawPassage() {
