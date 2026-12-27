@@ -38,7 +38,8 @@
       if (next[m.term_key] === false) return;
       next[m.term_key] = { asset: row.asset, url: url(row.asset), term: m.term,
         meaning: m.meaning, alt: m.alt, creator: m.creator, license: m.license,
-        licenseUrl: m.license_url, sourcePage: m.source_page };
+        licenseUrl: m.license_url, sourcePage: m.source_page,
+        generated: m.image_type === 'ai-generated-scene' || /^ai-generated:/.test(m.source_id || '') };
     });
     Object.keys(next).forEach(function (k) { if (!next[k]) delete next[k]; });
     entries = next;

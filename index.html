@@ -4462,6 +4462,7 @@ body.mx-no-scroll { overflow: hidden; }
 .dv-photo-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .dv-photo-credit { margin-top: 0.32rem; color: #64748b; font-size: 0.67rem; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
 .dv-photo-credit a { color: #496458; text-decoration: underline; text-underline-offset: 2px; }
+.dv-generated-label { color: #8a4b12; font-weight: 750; }
 .dv-photo-figure.is-pending { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 1px dashed #cbd5d1; border-radius: 1rem; background: linear-gradient(135deg,#f2f6f2,#f7f2e8); }
 .dv-photo-pending { color: #64748b; font-size: 0.82rem; font-weight: 600; }
 .dv-card-top { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
@@ -7312,6 +7313,7 @@ html[data-theme="dark"] .app-dialog .dv-stage { background-color: #202a25; color
 html[data-theme="dark"] .app-dialog .dv-photo-figure.is-pending { background: #29362e; border-color: #435247; }
 html[data-theme="dark"] .app-dialog .dv-photo-credit { color: #b6c4b7; }
 html[data-theme="dark"] .app-dialog .dv-photo-credit a { color: #b8d0c0; }
+html[data-theme="dark"] .app-dialog .dv-generated-label { color: #ffd08a; }
 html[data-theme="dark"] .app-dialog .dv-illustration {
   border-color: #435247;
   background: #29362e;
@@ -278349,7 +278351,8 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
       if (next[m.term_key] === false) return;
       next[m.term_key] = { asset: row.asset, url: url(row.asset), term: m.term,
         meaning: m.meaning, alt: m.alt, creator: m.creator, license: m.license,
-        licenseUrl: m.license_url, sourcePage: m.source_page };
+        licenseUrl: m.license_url, sourcePage: m.source_page,
+        generated: m.image_type === 'ai-generated-scene' || /^ai-generated:/.test(m.source_id || '') };
     });
     Object.keys(next).forEach(function (k) { if (!next[k]) delete next[k]; });
     entries = next;
@@ -278763,7 +278766,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
       }
       var image = el('img', 'dv-illustration dv-photo-image');
       image.src = photo.url;
-      image.alt = item.term + ': ' + (photo.alt || item.meaning);
+      image.alt = (photo.generated ? 'AI-generated scene for ' : '') + item.term + ': ' + (photo.alt || item.meaning);
       // This is the active lesson card's primary visual, not below-the-fold
       // decoration. Fetch the catalogued B2 image immediately so it does not
       // remain blank while the learner is reading the word.
@@ -278778,8 +278781,12 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
       }, { once: true });
       figure.append(image);
       var credit = el('figcaption', 'dv-photo-credit');
+      if (photo.generated) {
+        credit.append(el('strong', 'dv-generated-label', 'AI-generated scene'));
+        credit.append(document.createTextNode(' · '));
+      }
       if (photo.sourcePage) {
-        var source = el('a', '', 'Image: ' + photo.creator);
+        var source = el('a', '', (photo.generated ? 'Generated with ' : 'Image: ') + photo.creator.replace(/^AI-generated scene with /, ''));
         source.href = photo.sourcePage;
         source.target = '_blank';
         source.rel = 'noopener noreferrer';

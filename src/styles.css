@@ -4438,6 +4438,7 @@ body.mx-no-scroll { overflow: hidden; }
 .dv-photo-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .dv-photo-credit { margin-top: 0.32rem; color: #64748b; font-size: 0.67rem; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
 .dv-photo-credit a { color: #496458; text-decoration: underline; text-underline-offset: 2px; }
+.dv-generated-label { color: #8a4b12; font-weight: 750; }
 .dv-photo-figure.is-pending { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 1px dashed #cbd5d1; border-radius: 1rem; background: linear-gradient(135deg,#f2f6f2,#f7f2e8); }
 .dv-photo-pending { color: #64748b; font-size: 0.82rem; font-weight: 600; }
 .dv-card-top { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
@@ -7288,6 +7289,7 @@ html[data-theme="dark"] .app-dialog .dv-stage { background-color: #202a25; color
 html[data-theme="dark"] .app-dialog .dv-photo-figure.is-pending { background: #29362e; border-color: #435247; }
 html[data-theme="dark"] .app-dialog .dv-photo-credit { color: #b6c4b7; }
 html[data-theme="dark"] .app-dialog .dv-photo-credit a { color: #b8d0c0; }
+html[data-theme="dark"] .app-dialog .dv-generated-label { color: #ffd08a; }
 html[data-theme="dark"] .app-dialog .dv-illustration {
   border-color: #435247;
   background: #29362e;

@@ -1,6 +1,6 @@
 // Trusted, resumable Daily VARC image import. It prefers real photographs from
 // Wikimedia Commons under reusable licenses, then uses configured image models
-// for words without a clear photo match, with a locally drawn card illustration as a final fallback.
+// for words without a clear photo match. Generated scenes are labeled in catalog metadata and on the lesson card.
 // The publisher token is verified server-side; B2 and image-provider credentials
 // never leave Supabase. Images are published only through the explicit catalog.
 const LIMIT = 3 * 1024 * 1024;
@@ -27,7 +27,7 @@ const htmlText = (s: unknown) => typeof s === 'string' ? s.replace(/<[^>]*>/g, '
 const hex = (a: Uint8Array) => Array.from(a, x => x.toString(16).padStart(2, '0')).join('');
 
 interface Word { term: string; meaning: string; usage?: string; synonyms?: string[]; pos?: string; }
-interface Candidate { bytes: Uint8Array; mime: string; sourcePage: string; sourceId: string; creator: string; license: string; licenseUrl: string; description: string; }
+interface Candidate { bytes: Uint8Array; mime: string; sourcePage: string; sourceId: string; creator: string; license: string; licenseUrl: string; description: string; imageType: 'licensed-photo' | 'ai-generated-scene'; }
 interface JobItem extends Word { term_key: string; }
 
 // This confirmed Pexels photo is a high-quality, relevant onus illustration.
@@ -38,21 +38,14 @@ const curated: Record<string, Candidate & { url: string }> = {
     bytes: new Uint8Array(), mime: 'image/jpeg',
     sourcePage: 'https://www.pexels.com/photo/male-student-searching-books-in-university-library-32662455/',
     sourceId: 'pexels:32662455', creator: 'Jatin Chaudhary', license: 'Pexels License (free use)', licenseUrl: 'https://www.pexels.com/license/',
-    description: 'A student searches library shelves for books and research resources relevant to his work.'
-  },
-  hoax: {
-    url: 'https://images.pexels.com/photos/20457109/pexels-photo-20457109.jpeg?cs=srgb&dl=pexels-insaanustudio-20457109.jpg&fm=jpg',
-    bytes: new Uint8Array(), mime: 'image/jpeg',
-    sourcePage: 'https://www.pexels.com/photo/hoax-robot-3d-render-20457109/',
-    sourceId: 'pexels:20457109', creator: 'Insaanu Studio', license: 'Pexels License (free use)', licenseUrl: 'https://www.pexels.com/license/',
-    description: 'A 3D-rendered concept image labeled HOAX, illustrating deliberate false information.'
+    description: 'A student searches library shelves for books and research resources relevant to his work.', imageType: 'licensed-photo'
   },
   undulate: {
     url: 'https://images.pexels.com/photos/26728043/pexels-photo-26728043.jpeg?auto=compress&w=1280',
     bytes: new Uint8Array(), mime: 'image/jpeg',
     sourcePage: 'https://www.pexels.com/photo/rippling-ocean-surface-26728043/',
     sourceId: 'pexels:26728043', creator: 'Junpire Nguyen', license: 'Pexels License (free use)', licenseUrl: 'https://www.pexels.com/license/',
-    description: 'A close-up of ocean water rippling in smooth, wave-like motion.'
+    description: 'A close-up of ocean water rippling in smooth, wave-like motion.', imageType: 'licensed-photo'
   },
   cooper: {
     url: 'https://upload.wikimedia.org/wikipedia/commons/4/4d/Cooper1.jpg',
@@ -60,14 +53,14 @@ const curated: Record<string, Candidate & { url: string }> = {
     sourcePage: 'https://commons.wikimedia.org/wiki/File:Cooper1.jpg',
     sourceId: 'commons:File:Cooper1.jpg', creator: 'Dewet (photographer); brightness and crop by Soerfm',
     license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
-    description: 'A cooper uses a hand adze to round the end of a wooden barrel at a South African brandy cellar.'
+    description: 'A cooper uses a hand adze to round the end of a wooden barrel at a South African brandy cellar.', imageType: 'licensed-photo'
   },
   onus: {
     url: 'https://images.pexels.com/photos/6646869/pexels-photo-6646869.jpeg?auto=compress&w=1280',
     bytes: new Uint8Array(), mime: 'image/jpeg',
     sourcePage: 'https://www.pexels.com/photo/men-volunteers-carrying-boxes-with-relief-goods-6646869/',
     sourceId: 'pexels:6646869', creator: 'RDNE Stock project', license: 'Pexels License (free use)', licenseUrl: 'https://www.pexels.com/license/',
-    description: 'Two volunteers distributing food aid boxes for community relief outdoors.'
+    description: 'Two volunteers distributing food aid boxes for community relief outdoors.', imageType: 'licensed-photo'
   }
 };
 
@@ -122,9 +115,19 @@ async function loadPinnedManifest(): Promise<unknown> {
 }
 
 async function fetchJson(url: string, init?: RequestInit, timeout = 25_000) {
-  const res = await fetch(url, { ...init, signal: AbortSignal.timeout(timeout) });
-  if (!res.ok) throw Error('provider:' + res.status);
-  return await res.json();
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(timeout) });
+    if (res.status === 429 && attempt < 2) {
+      const raw = res.headers.get('retry-after') || '';
+      const parsed = /^\d+(?:\.\d+)?$/.test(raw) ? Number(raw) * 1000 : Date.parse(raw) - Date.now();
+      const wait = Number.isFinite(parsed) && parsed > 0 ? parsed : 5000;
+      await new Promise(resolve => setTimeout(resolve, Math.min(30_000, Math.max(1000, wait))));
+      continue;
+    }
+    if (!res.ok) throw Error('provider:' + res.status);
+    return await res.json();
+  }
+  throw Error('provider:429');
 }
 async function verifyPublisher(base: string, service: string, token: string) {
   const res = await fetch(base + '/rest/v1/rpc/orbit_verify_site_publisher', {
@@ -140,15 +143,22 @@ function allowedLicense(name: string) {
     /^cc by(?:-sa)?(?:\s|$)/.test(n);
 }
 function scoreCandidate(word: JobItem, title: string, description: string) {
-  const query = new Set([...tokens(word.term), ...tokens(word.meaning), ...(word.synonyms || []).flatMap(tokens)]);
-  const text = new Set(tokens(title + ' ' + description));
-  if (!query.size || !text.size) return 0;
-  let overlap = 0; for (const term of query) if (text.has(term)) overlap++;
-  const titleTokens = new Set(tokens(title));
-  let titleHits = 0; for (const term of query) if (titleTokens.has(term)) titleHits++;
-  const termTokens = tokens(word.term);
-  const exactWord = termTokens.length && termTokens.every(t => text.has(t));
-  return Math.min(1, overlap / Math.max(2, Math.min(6, query.size)) * 0.75 + (titleHits ? 0.12 : 0) + (exactWord ? 0.13 : 0));
+  const head = tokens(word.term);
+  const meaning = [...new Set([...tokens(word.meaning), ...(word.synonyms || []).flatMap(tokens)])]
+    .filter(token => !head.includes(token));
+  const usage = tokens(word.usage || '').filter(token => !head.includes(token));
+  const evidence = new Set(tokens(title + ' ' + description));
+  const exactHead = head.length > 0 && head.every(token => evidence.has(token));
+  const meaningHits = meaning.filter(token => evidence.has(token)).length;
+  const usageHits = usage.filter(token => evidence.has(token)).length;
+  // Require meaning evidence, not merely the headword in a filename or a
+  // coincidental word in a long Commons description.
+  if (!(meaningHits >= 2 || (meaningHits >= 1 && (exactHead || usageHits >= 1)))) return 0;
+  const titleEvidence = new Set(tokens(title));
+  const titleHits = meaning.filter(token => titleEvidence.has(token)).length +
+    (exactHead ? head.length : 0);
+  return Math.min(1, meaningHits / Math.max(2, Math.min(5, meaning.length)) * 0.72 +
+    (exactHead ? 0.18 : 0) + (usageHits ? 0.06 : 0) + Math.min(0.04, titleHits * 0.01));
 }
 
 async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
@@ -167,19 +177,19 @@ async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
           !['image/jpeg', 'image/png'].includes(info.mime)) continue;
       const title = htmlText(page.title).replace(/^File:/, '');
       const desc = htmlText(meta.ImageDescription?.value || meta.ObjectName?.value || '');
-      if (/(diagram|illustration|drawing|map|logo|icon|chart|screenshot|poster|painting|sculpture|coat of arms)/i.test(title + ' ' + desc)) continue;
+      if (/(diagram|illustration|drawing|engraving|woodcut|lithograph|map|logo|icon|chart|screenshot|poster|painting|sculpture|coat of arms|3d[- ]render|computer[- ]generated|digital art|book cover|album cover)/i.test(title + ' ' + desc)) continue;
       const score = scoreCandidate(word, title, desc);
       // Keep the semantic bar strict: never put an unrelated photo on a card.
-      if (score < 0.20 || !info.thumburl || !/^https:\/\/upload\.wikimedia\.org\//.test(info.thumburl)) continue;
+      if (score < 0.42 || !info.thumburl || !/^https:\/\/upload\.wikimedia\.org\//.test(info.thumburl)) continue;
       const candidate = { score, mime: info.thumbmime || info.mime, url: info.thumburl,
         sourcePage: info.descriptionurl, sourceId: info.descriptionurl, creator: htmlText(meta.Artist?.value || meta.Credit?.value || 'Wikimedia Commons contributor'),
         license: htmlText(meta.LicenseShortName?.value), licenseUrl: meta.LicenseUrl?.value || 'https://commons.wikimedia.org/wiki/Commons:Licensing',
-        description: desc || title };
+        description: desc || title, imageType: 'licensed-photo' as const };
       if (!['image/jpeg','image/png'].includes(candidate.mime) || !/^https:\/\/commons\.wikimedia\.org\//.test(candidate.sourcePage) ||
           !/^https:\/\//.test(candidate.licenseUrl)) continue;
       if (!best || candidate.score > best.score) best = candidate as Candidate & { score: number };
     }
-    if (best && best.score >= 0.42) break;
+    if (best && best.score >= 0.62) break;
   }
   if (!best) return null;
   const response = await fetch(best.url, { signal: AbortSignal.timeout(30_000), headers: { 'User-Agent': 'OrbitDailyVARC/1.0' } });
@@ -192,118 +202,12 @@ async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
   return { ...best, bytes, mime };
 }
 
-const CARD_W = 800, CARD_H = 600;
-const FONT: Record<string, string[]> = {
-  A:['01110','10001','10001','11111','10001','10001','10001'], B:['11110','10001','10001','11110','10001','10001','11110'],
-  C:['01111','10000','10000','10000','10000','10000','01111'], D:['11110','10001','10001','10001','10001','10001','11110'],
-  E:['11111','10000','10000','11110','10000','10000','11111'], F:['11111','10000','10000','11110','10000','10000','10000'],
-  G:['01111','10000','10000','10111','10001','10001','01111'], H:['10001','10001','10001','11111','10001','10001','10001'],
-  I:['11111','00100','00100','00100','00100','00100','11111'], J:['00111','00010','00010','00010','10010','10010','01100'],
-  K:['10001','10010','10100','11000','10100','10010','10001'], L:['10000','10000','10000','10000','10000','10000','11111'],
-  M:['10001','11011','10101','10101','10001','10001','10001'], N:['10001','11001','10101','10011','10001','10001','10001'],
-  O:['01110','10001','10001','10001','10001','10001','01110'], P:['11110','10001','10001','11110','10000','10000','10000'],
-  Q:['01110','10001','10001','10001','10101','10010','01101'], R:['11110','10001','10001','11110','10100','10010','10001'],
-  S:['01111','10000','10000','01110','00001','00001','11110'], T:['11111','00100','00100','00100','00100','00100','00100'],
-  U:['10001','10001','10001','10001','10001','10001','01110'], V:['10001','10001','10001','10001','10001','01010','00100'],
-  W:['10001','10001','10001','10101','10101','10101','01010'], X:['10001','10001','01010','00100','01010','10001','10001'],
-  Y:['10001','10001','01010','00100','00100','00100','00100'], Z:['11111','00001','00010','00100','01000','10000','11111'],
-  ' ':['00000','00000','00000','00000','00000','00000','00000'], '-':['00000','00000','00000','11111','00000','00000','00000'],
-  '.':['00000','00000','00000','00000','00000','00110','00110'], ',':['00000','00000','00000','00000','00110','00110','00100'],
-  ':':['00000','00110','00110','00000','00110','00110','00000'], '/':['00001','00010','00010','00100','01000','01000','10000'],
-  "'":['00100','00100','00010','00000','00000','00000','00000'], '?':['01110','10001','00001','00010','00100','00000','00100']
-};
-const pngCrcTable = (() => { const table = new Uint32Array(256); for (let n=0;n<256;n++) { let c=n; for (let k=0;k<8;k++) c=c&1?0xedb88320^(c>>>1):c>>>1; table[n]=c>>>0; } return table; })();
-function crc32(bytes: Uint8Array) { let c=0xffffffff; for (const byte of bytes) c=pngCrcTable[(c^byte)&255]^(c>>>8); return (c^0xffffffff)>>>0; }
-function pngChunk(type: string, data: Uint8Array) {
-  const name = new TextEncoder().encode(type), body = new Uint8Array(name.length + data.length); body.set(name); body.set(data,name.length);
-  const out = new Uint8Array(12+data.length), view=new DataView(out.buffer); view.setUint32(0,data.length); out.set(body,4); view.setUint32(8+data.length,crc32(body)); return out;
-}
-async function drawCardPng(word: JobItem): Promise<Uint8Array> {
-  const pixels = new Uint8Array(CARD_W*CARD_H*4);
-  const hashText = word.term + ' ' + word.meaning;
-  let hash=2166136261; for (const ch of hashText) hash=Math.imul(hash^ch.charCodeAt(0),16777619)>>>0;
-  const hues = [[43,108,176],[109,73,185],[14,125,130],[196,92,55],[68,133,83],[167,89,125]];
-  const color = hues[hash%hues.length], pale=[246,248,252], accent=color;
-  for (let y=0;y<CARD_H;y++) for (let x=0;x<CARD_W;x++) {
-    const t=(x/CARD_W*.35+y/CARD_H*.65), i=(y*CARD_W+x)*4;
-    pixels[i]=Math.round(pale[0]*(1-t)+accent[0]*t*.11); pixels[i+1]=Math.round(pale[1]*(1-t)+accent[1]*t*.11);
-    pixels[i+2]=Math.round(pale[2]*(1-t)+accent[2]*t*.11); pixels[i+3]=255;
-  }
-  const put=(x:number,y:number,r:number,g:number,b:number)=>{if(x<0||x>=CARD_W||y<0||y>=CARD_H)return;const i=(y*CARD_W+x)*4;pixels[i]=r;pixels[i+1]=g;pixels[i+2]=b;pixels[i+3]=255;};
-  const rect=(x:number,y:number,w:number,h:number,c:number[])=>{for(let yy=Math.max(0,y);yy<Math.min(CARD_H,y+h);yy++)for(let xx=Math.max(0,x);xx<Math.min(CARD_W,x+w);xx++)put(xx,yy,c[0],c[1],c[2]);};
-  const circle=(cx:number,cy:number,r:number,c:number[])=>{for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r)put(cx+x,cy+y,c[0],c[1],c[2]);};
-  const line=(x1:number,y1:number,x2:number,y2:number,thick:number,c:number[])=>{const steps=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));for(let i=0;i<=steps;i++){const x=Math.round(x1+(x2-x1)*i/steps),y=Math.round(y1+(y2-y1)*i/steps);circle(x,y,thick,c);}};
-  const text=(s:string,x:number,y:number,scale:number,c:number[],maxChars=32)=>{let cursor=x;for(const ch of s.toUpperCase().slice(0,maxChars)){const glyph=FONT[ch]||FONT['?'];for(let gy=0;gy<7;gy++)for(let gx=0;gx<5;gx++)if(glyph[gy][gx]==='1')rect(cursor+gx*scale,y+gy*scale,scale,scale,c);cursor+=6*scale;}};
-  // Shared quiet geometry gives each card a crisp editorial frame.
-  rect(32,30,736,8,accent); circle(720,110,38,[accent[0],accent[1],accent[2]]); circle(720,110,18,[255,255,255]);
-  const meaning=(word.meaning+' '+(word.synonyms||[]).join(' ')).toLowerCase();
-  const iconColor=[accent[0],accent[1],accent[2]], dark=[34,44,61], white=[255,255,255];
-  const centerX=400, centerY=278;
-  if (/(water|wave|sea|ocean|river|rain|flow|undulat|ripple)/.test(meaning)) {
-    for(let row=0;row<4;row++)for(let x=185;x<615;x+=28){const yy=centerY+row*28+Math.sin((x+row*24)/34)*11;circle(x,Math.round(yy),8,iconColor);}
-    circle(400,170,35,[255,255,255]); circle(400,170,20,iconColor);
-  } else if (/(fire|flame|burn|heat|ardent|fervor)/.test(meaning)) {
-    circle(centerX,centerY+8,112,[255,211,142]); circle(centerX,centerY+25,72,[235,105,55]); circle(centerX,centerY+42,39,[255,203,75]);
-    line(400,130,400,205,18,iconColor); line(400,352,400,430,18,iconColor);
-  } else if (/(plant|tree|leaf|flower|grow|forest|root|herb)/.test(meaning)) {
-    rect(382,260,36,155,[112,76,53]); circle(400,214,80,[96,153,101]); circle(342,245,53,[115,173,111]); circle(458,245,53,[75,143,94]);
-    line(400,400,340,455,10,iconColor); line(400,400,460,455,10,iconColor);
-  } else if (/(law|legal|justice|judge|court|rule|right|claim|verdict)/.test(meaning)) {
-    line(400,155,400,390,12,dark); line(300,205,500,205,12,dark); line(320,205,280,300,7,iconColor); line(320,205,360,300,7,iconColor);
-    line(480,205,440,300,7,iconColor); line(480,205,520,300,7,iconColor); line(335,390,465,390,14,dark);
-    rect(255,300,130,15,iconColor); rect(415,300,130,15,iconColor); circle(400,160,18,iconColor);
-  } else if (/(deceiv|false|fraud|hoax|lie|trick|mislead|rumor|fiction)/.test(meaning)) {
-    circle(400,270,112,white); circle(400,270,72,[232,238,246]); circle(400,270,38,iconColor); circle(414,258,14,white);
-    line(310,350,490,190,12,dark); line(322,190,478,350,12,dark); circle(400,270,125,iconColor);
-  } else if (/(book|read|learn|knowledge|study|teach|wisdom|scholar|text)/.test(meaning)) {
-    rect(245,180,145,215,white); rect(410,180,145,215,white); rect(390,180,20,230,iconColor);
-    for(let y=220;y<360;y+=34){rect(270,y,95,7,[171,184,202]);rect(435,y,90,7,[171,184,202]);}
-    circle(400,150,22,iconColor);
-  } else if (/(money|wealth|rich|poor|cost|price|trade|commerce|pay|profit|debt)/.test(meaning)) {
-    circle(400,270,128,[242,190,75]); circle(400,270,100,[255,229,160]); circle(400,270,72,iconColor);
-    text('$',370,238,8,white,1); circle(292,370,26,[242,190,75]); circle(508,370,26,[242,190,75]);
-  } else if (/(burden|onus|duty|obligation|responsib|support|aid|help|carry|weight)/.test(meaning)) {
-    circle(400,195,38,[230,174,132]); line(400,235,400,360,25,iconColor); line(400,270,320,315,17,dark); line(400,270,480,315,17,dark);
-    line(400,350,345,430,18,dark); line(400,350,455,430,18,dark); rect(300,292,70,65,[210,145,78]); rect(430,292,70,65,[210,145,78]);
-  } else if (/(king|queen|royal|monarch|rule|power|authority|prince|throne)/.test(meaning)) {
-    rect(270,285,260,115,[245,194,74]); line(270,285,300,180,34,iconColor); line(300,180,355,250,34,iconColor); line(355,250,400,160,34,iconColor);
-    line(400,160,445,250,34,iconColor); line(445,250,500,180,34,iconColor); line(500,180,530,285,34,iconColor); rect(285,320,230,25,[255,255,255]);
-  } else if (/(journey|travel|move|go|leave|arriv|depart|path|way|route|advance)/.test(meaning)) {
-    line(245,365,315,315,13,iconColor); line(315,315,385,335,13,iconColor); line(385,335,455,255,13,iconColor); line(455,255,535,220,13,iconColor);
-    line(500,220,540,215,12,dark); line(535,220,530,260,12,dark); circle(245,365,22,iconColor); circle(535,220,24,iconColor);
-  } else if (/(sound|voice|speak|talk|shout|sing|noise|audible|hear)/.test(meaning)) {
-    circle(330,278,46,iconColor); for(const r of [82,118,154]){for(let a=-1.1;a<=1.1;a+=.08){const x=330+Math.cos(a)*r,y=centerY+Math.sin(a)*r;circle(Math.round(x),Math.round(y),5,dark);}}
-  } else if (/(heart|love|kind|compassion|emotion|feeling|affection|grief|joy|anger)/.test(meaning)) {
-    circle(350,250,63,[220,88,106]); circle(450,250,63,[220,88,106]); line(300,270,400,385,18,[220,88,106]); line(500,270,400,385,18,[220,88,106]);
-    circle(400,280,72,[220,88,106]);
-  } else if (/(person|people|human|friend|enemy|crowd|society|community|someone|someone)/.test(meaning)) {
-    for(const [x,y,c] of [[320,220,[226,163,124]],[400,190,[194,132,103]],[480,220,[240,193,149]]]){circle(x,y,36,c);circle(x,y+105,58,iconColor);rect(x-42,y+105,84,95,iconColor);}
-  } else if (/(light|bright|clear|shine|glow|vision|see|reveal|expose)/.test(meaning)) {
-    circle(400,278,80,[255,214,108]); circle(400,278,45,[255,247,205]);
-    for(let a=0;a<16;a++){const angle=a*Math.PI/8,x1=400+Math.cos(angle)*110,y1=278+Math.sin(angle)*110,x2=400+Math.cos(angle)*160,y2=278+Math.sin(angle)*160;line(x1,y1,x2,y2,6,iconColor);}
-  } else {
-    circle(400,278,126,iconColor); circle(400,278,82,white); circle(400,278,44,[accent[0],accent[1],accent[2]]);
-    line(300,360,500,196,12,dark); circle(320,220,18,[255,211,142]); circle(480,335,16,[255,211,142]);
-  }
-  const term=word.term.toUpperCase().replace(/[^A-Z0-9 ?.,:'/-]/g,' '), scale=term.length>14?5:term.length>10?6:7;
-  const titleWidth=Math.min(term.length,25)*6*scale, titleX=Math.max(48,Math.floor((CARD_W-titleWidth)/2));
-  text(term,titleX,468,scale,[26,36,53],25);
-  const shortMeaning=word.meaning.replace(/\([^)]*\)/g,'').replace(/[;,.].*$/,'').trim();
-  const lineOne=shortMeaning.toUpperCase().slice(0,38);
-  text(lineOne,72,536,3,[74,85,104],38);
-  const raw=new Uint8Array((CARD_W*4+1)*CARD_H);
-  for(let y=0;y<CARD_H;y++)raw.set(pixels.subarray(y*CARD_W*4,(y+1)*CARD_W*4),y*(CARD_W*4+1)+1);
-  const compressed = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
-  const ihdr=new Uint8Array(13),view=new DataView(ihdr.buffer);view.setUint32(0,CARD_W);view.setUint32(4,CARD_H);ihdr.set([8,6,0,0,0],8);
-  const sig=new Uint8Array([137,80,78,71,13,10,26,10]),parts=[sig,pngChunk('IHDR',ihdr),pngChunk('IDAT',compressed),pngChunk('IEND',new Uint8Array())];
-  const length=parts.reduce((sum,p)=>sum+p.length,0),png=new Uint8Array(length);let offset=0;for(const part of parts){png.set(part,offset);offset+=part.length;}return png;
-}
-
 async function generatedPhoto(word: JobItem, openRouterKey: string, geminiKey: string): Promise<Candidate> {
-  const prompt = `Create a realistic editorial photograph for an English vocabulary learning card. The headword is “${word.term}”. Its meaning is: “${word.meaning}”. ` +
-    `Show one clear, everyday scene that makes this exact meaning understandable at a glance. Be literal and topic-specific; use a plausible real-world situation rather than a generic symbolic icon. ` +
-    `Natural documentary photography, realistic people and objects, uncluttered composition, centered subject, soft natural light, landscape 4:3 crop. ` +
-    `No text, lettering, labels, logos, diagrams, collage, illustration, or watermark.`;
+  if (!openRouterKey && !geminiKey) throw Error('image-provider-not-configured');
+  const prompt = `Create a photorealistic editorial scene for an English vocabulary learning card. Headword: “${word.term}”. Exact meaning: “${word.meaning}”. ` +
+    `Show a realistic, specific, everyday situation that makes this exact meaning clear at a glance. Make the visible subject matter literal and topic-specific, not a generic metaphor, symbol, icon, or stock-photo cliché. ` +
+    `Natural documentary photography, believable people and objects, uncluttered composition, soft natural light, landscape 4:3 crop. No text, lettering, labels, logos, diagrams, collage, illustration, 3D render, or watermark.`;
+  const failures: string[] = [];
   if (openRouterKey) {
     try {
       const result = await fetchJson('https://openrouter.ai/api/v1/images', {
@@ -316,12 +220,12 @@ async function generatedPhoto(word: JobItem, openRouterKey: string, geminiKey: s
       const signatureMime = bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255 ? 'image/jpeg' :
         [137,80,78,71,13,10,26,10].every((x,i) => bytes[i] === x) ? 'image/png' : '';
       const mime = image.media_type === 'image/png' ? 'image/png' : image.media_type === 'image/jpeg' ? 'image/jpeg' : signatureMime;
-      if (!mime || mime !== signatureMime || bytes.length > LIMIT) throw Error('image-model');
+      if (!mime || mime !== signatureMime || bytes.length < 5000 || bytes.length > LIMIT) throw Error('image-model');
       return { bytes, mime, sourcePage: 'https://openrouter.ai/docs/guides/overview/multimodal/image-generation',
-        sourceId: 'ai-generated:' + word.term_key, creator: 'AI-generated with Google Gemini via OpenRouter',
+        sourceId: 'ai-generated:' + word.term_key, creator: 'AI-generated scene with Google Gemini via OpenRouter',
         license: 'AI-generated; provider terms apply', licenseUrl: 'https://openrouter.ai/terms',
-        description: `AI-generated photo illustrating ${word.term}: ${word.meaning}` };
-    } catch { /* Use the next configured provider, then the original vector fallback. */ }
+        description: `AI-generated realistic scene illustrating ${word.term}: ${word.meaning}`, imageType: 'ai-generated-scene' };
+    } catch (e) { failures.push(e instanceof Error ? e.message : 'openrouter-image-error'); }
   }
   if (geminiKey) {
     try {
@@ -334,19 +238,14 @@ async function generatedPhoto(word: JobItem, openRouterKey: string, geminiKey: s
       if (!image?.data && Array.isArray(result?.output)) image = result.output.find((x: any) => x?.type === 'image' && x?.data);
       if (!image?.data || image.mime_type && image.mime_type !== 'image/jpeg') throw Error('image-model');
       const binary = atob(image.data), bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-      if (!bytes.length || bytes.length > LIMIT || !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)) throw Error('image-model');
+      if (bytes.length < 5000 || bytes.length > LIMIT || !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)) throw Error('image-model');
       return { bytes, mime: 'image/jpeg', sourcePage: 'https://ai.google.dev/gemini-api/docs/image-generation',
-        sourceId: 'ai-generated:' + word.term_key, creator: 'AI-generated with Google Gemini',
+        sourceId: 'ai-generated:' + word.term_key, creator: 'AI-generated scene with Google Gemini',
         license: 'AI-generated; see Gemini API terms', licenseUrl: 'https://ai.google.dev/gemini-api/terms',
-        description: `AI-generated photo illustrating ${word.term}: ${word.meaning}` };
-    } catch { /* Fall through to an original, provider-independent illustration. */ }
+        description: `AI-generated realistic scene illustrating ${word.term}: ${word.meaning}`, imageType: 'ai-generated-scene' };
+    } catch (e) { failures.push(e instanceof Error ? e.message : 'gemini-image-error'); }
   }
-  const bytes = await drawCardPng(word);
-  if (!bytes.length || bytes.length > LIMIT || ![137,80,78,71,13,10,26,10].every((x,i) => bytes[i] === x)) throw Error('illustration-generation');
-  return { bytes, mime: 'image/png', sourcePage: 'https://github.com/randomthingstodo009-netizen/IPMAT-orbit',
-    sourceId: 'orbit-illustration:' + word.term_key, creator: 'Original Orbit vocabulary illustration',
-    license: 'Original generated artwork', licenseUrl: 'https://github.com/randomthingstodo009-netizen/IPMAT-orbit',
-    description: `Original illustrated vocabulary card for ${word.term}: ${word.meaning}` };
+  throw Error('image-generation-failed' + (failures.length ? ':' + failures[0] : ''));
 }
 
 async function b2Credentials(base: string, service: string) {
@@ -390,11 +289,11 @@ async function register(base: string, service: string, word: JobItem, photo: Can
   const metadata = { term_key: word.term_key, term: word.term, meaning: word.meaning,
     alt: photo.description.slice(0, 480), source_page: photo.sourcePage, source_id: photo.sourceId,
     creator: photo.creator.slice(0, 280),
-    license: photo.license.slice(0, 90), license_url: photo.licenseUrl };
+    license: photo.license.slice(0, 90), license_url: photo.licenseUrl, image_type: photo.imageType };
   const res = await fetch(base + '/rest/v1/orbit_site_catalog', {
     method: 'POST', headers: { Authorization: 'Bearer ' + service, apikey: service, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     body: JSON.stringify({ asset: stored.name, title: `Daily VARC photo: ${word.term}`.slice(0, 120),
-      description: `Daily VARC learning image for ${word.term}; source and attribution are in catalog metadata.`, kind: 'daily-image', metadata }),
+      description: `${photo.imageType === 'ai-generated-scene' ? 'Clearly labeled AI-generated scene' : 'Topic-matched licensed photograph'} for Daily VARC ${word.term}; source and attribution are in catalog metadata.`, kind: 'daily-image', metadata }),
     signal: AbortSignal.timeout(15_000)
   });
   if (res.status === 409) throw Error('catalog-conflict');
@@ -402,14 +301,26 @@ async function register(base: string, service: string, word: JobItem, photo: Can
 }
 
 async function catalogKeys(base: string, service: string) {
-  const res = await fetch(base + '/rest/v1/orbit_site_catalog?kind=eq.daily-image&select=metadata&limit=1000', {
+  const res = await fetch(base + '/rest/v1/orbit_site_catalog?kind=eq.daily-image&select=asset,metadata&limit=1000', {
     headers: { Authorization: 'Bearer ' + service, apikey: service }, signal: AbortSignal.timeout(15_000) });
   if (!res.ok) throw Error('catalog');
   const rows = await res.json();
   const terms = new Set<string>(), sources = new Set<string>();
+  const rejectedLegacy = new Set(['epitome', 'equivocal', 'exorcise', 'flaccid', 'fluctuate']);
   for (const row of Array.isArray(rows) ? rows : []) {
-    if (typeof row?.metadata?.term_key === 'string') terms.add(row.metadata.term_key);
-    if (typeof row?.metadata?.source_id === 'string') sources.add(row.metadata.source_id);
+    const metadata = row?.metadata || {}, term = metadata.term_key;
+    // These legacy rows were audited as weak/illustrative or inappropriate.
+    // Remove only their Daily VARC catalog pointers so the term can receive a
+    // topic-specific photo or an explicitly labeled generated scene.
+    if (rejectedLegacy.has(term) && !metadata.image_type) {
+      const drop = await fetch(base + '/rest/v1/orbit_site_catalog?asset=eq.' + encodeURIComponent(row.asset), {
+        method: 'DELETE', headers: { Authorization: 'Bearer ' + service, apikey: service, Prefer: 'return=minimal' },
+        signal: AbortSignal.timeout(10_000) });
+      if (!drop.ok) throw Error('catalog-prune');
+      continue;
+    }
+    if (typeof term === 'string') terms.add(term);
+    if (typeof metadata.source_id === 'string') sources.add(metadata.source_id);
   }
   return { terms, sources };
 }
@@ -463,19 +374,27 @@ async function runBatch(base: string, service: string, studentBucket: string, op
   await patchJob(base, service, jobId, { completed: counts.completed + done,
     failed: counts.failed + failed, last_error: lastError || null });
   if (remaining.length) {
-    const next = await fetch(base + '/functions/v1/daily-varc-image-worker', {
-      method: 'POST', signal: AbortSignal.timeout(20_000),
-      headers: { 'Content-Type': 'application/json', 'x-orbit-worker-key': service },
-      body: JSON.stringify({ job_id: jobId, items: remaining.slice(0, BATCH), remaining: remaining.slice(BATCH) })
-    });
-    if (!next.ok) await patchJob(base, service, jobId, { status: 'partial', last_error: 'Worker continuation could not be scheduled.' });
+    let nextOk = false, lastStatus = 0;
+    for (let attempt = 0; attempt < 3 && !nextOk; attempt++) {
+      if (attempt) await new Promise(resolve => setTimeout(resolve, attempt * 2500));
+      try {
+        const next = await fetch(base + '/functions/v1/daily-varc-image-worker', {
+          method: 'POST', signal: AbortSignal.timeout(25_000),
+          headers: { 'Content-Type': 'application/json', 'x-orbit-worker-key': service },
+          body: JSON.stringify({ job_id: jobId, items: remaining.slice(0, BATCH), remaining: remaining.slice(BATCH) })
+        });
+        lastStatus = next.status;
+        nextOk = next.ok;
+      } catch { /* Retry the same idempotent continuation. */ }
+    }
+    if (!nextOk) await patchJob(base, service, jobId, { status: 'partial', last_error: `Worker continuation could not be scheduled (HTTP ${lastStatus || 'network'}).` });
   } else {
     const counts = await jobCounts(base, service, jobId);
     await patchJob(base, service, jobId, { status: counts.failed ? 'partial' : 'complete' });
   }
 }
 async function jobCounts(base: string, service: string, id: string) {
-  const res = await fetch(base + '/rest/v1/orbit_daily_varc_image_jobs?id=eq.' + encodeURIComponent(id) + '&select=completed,failed', {
+  const res = await fetch(base + '/rest/v1/orbit_daily_varc_image_jobs?id=eq.' + encodeURIComponent(id) + '&select=completed,failed,last_error', {
     headers: { Authorization: 'Bearer ' + service, apikey: service }, signal: AbortSignal.timeout(10_000) });
   if (!res.ok) throw Error('job');
   const rows = await res.json(); return rows?.[0] || { completed: 0, failed: 0 };
