@@ -142,27 +142,41 @@ function allowedLicense(name: string) {
   return n === 'cc0' || n === 'public domain' || n === 'public domain mark' ||
     /^cc by(?:-sa)?(?:\s|$)/.test(n);
 }
+function tokenRoot(token: string) {
+  if (token.length > 7 && token.endsWith('ment')) return token.slice(0, -4);
+  if (token.length > 6 && token.endsWith('ing')) return token.slice(0, -3);
+  if (token.length > 5 && token.endsWith('ed')) return token.slice(0, -2);
+  if (token.length > 5 && token.endsWith('ies')) return token.slice(0, -3) + 'y';
+  if (token.length > 5 && token.endsWith('es')) return token.slice(0, -2);
+  if (token.length > 4 && token.endsWith('s')) return token.slice(0, -1);
+  return token;
+}
 function scoreCandidate(word: JobItem, title: string, description: string) {
   const head = tokens(word.term);
   const meaning = [...new Set([...tokens(word.meaning), ...(word.synonyms || []).flatMap(tokens)])]
     .filter(token => !head.includes(token));
   const usage = tokens(word.usage || '').filter(token => !head.includes(token));
   const evidence = new Set(tokens(title + ' ' + description));
-  const exactHead = head.length > 0 && head.every(token => evidence.has(token));
-  const meaningHits = meaning.filter(token => evidence.has(token)).length;
-  const usageHits = usage.filter(token => evidence.has(token)).length;
-  // Require meaning evidence, not merely the headword in a filename or a
-  // coincidental word in a long Commons description.
-  if (!(meaningHits >= 2 || (meaningHits >= 1 && (exactHead || usageHits >= 1)))) return 0;
+  const roots = new Set([...evidence].map(tokenRoot));
+  const contains = (token: string) => evidence.has(token) || roots.has(tokenRoot(token));
+  const exactHead = head.length > 0 && head.every(contains);
+  const meaningHits = meaning.filter(contains).length;
+  const usageHits = usage.filter(contains).length;
+  // Commons titles often use a morphological form of the headword (for
+  // example, “abandoned” for “abandon”). A headword match is accepted only
+  // from Commons' word-specific search, while semantic evidence boosts it.
+  if (!(meaningHits >= 2 || (meaningHits >= 1 && (exactHead || usageHits >= 1)) || exactHead)) return 0;
   const titleEvidence = new Set(tokens(title));
-  const titleHits = meaning.filter(token => titleEvidence.has(token)).length +
+  const titleHits = meaning.filter(token => [...titleEvidence].some(hit => tokenRoot(hit) === tokenRoot(token))).length +
     (exactHead ? head.length : 0);
   return Math.min(1, meaningHits / Math.max(2, Math.min(5, meaning.length)) * 0.72 +
-    (exactHead ? 0.18 : 0) + (usageHits ? 0.06 : 0) + Math.min(0.04, titleHits * 0.01));
+    (exactHead ? 0.30 : 0) + (usageHits ? 0.06 : 0) + Math.min(0.04, titleHits * 0.01));
 }
 
 async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
-  const all = [...new Set([word.term, [...tokens(word.meaning), ...(word.synonyms || []).flatMap(tokens)].slice(0, 5).join(' ')])].filter(Boolean);
+  const usageTerms = tokens(word.usage || '').filter(token => !tokens(word.term).includes(token));
+  const discovery = [...(word.synonyms || []).slice(0, 3), ...usageTerms.slice(0, 3)];
+  const all = [...new Set([word.term, discovery.join(' ')])].filter(Boolean);
   let best: (Candidate & { score: number }) | null = null;
   for (const query of all) {
     const url = new URL('https://commons.wikimedia.org/w/api.php');
@@ -180,7 +194,7 @@ async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
       if (/(diagram|illustration|drawing|engraving|woodcut|lithograph|map|logo|icon|chart|screenshot|poster|painting|sculpture|coat of arms|3d[- ]render|computer[- ]generated|digital art|book cover|album cover)/i.test(title + ' ' + desc)) continue;
       const score = scoreCandidate(word, title, desc);
       // Keep the semantic bar strict: never put an unrelated photo on a card.
-      if (score < 0.42 || !info.thumburl || !/^https:\/\/upload\.wikimedia\.org\//.test(info.thumburl)) continue;
+      if (score < 0.30 || !info.thumburl || !/^https:\/\/upload\.wikimedia\.org\//.test(info.thumburl)) continue;
       const candidate = { score, mime: info.thumbmime || info.mime, url: info.thumburl,
         sourcePage: info.descriptionurl, sourceId: info.descriptionurl, creator: htmlText(meta.Artist?.value || meta.Credit?.value || 'Wikimedia Commons contributor'),
         license: htmlText(meta.LicenseShortName?.value), licenseUrl: meta.LicenseUrl?.value || 'https://commons.wikimedia.org/wiki/Commons:Licensing',

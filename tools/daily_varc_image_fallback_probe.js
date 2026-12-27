@@ -6,6 +6,8 @@ const catalog = fs.readFileSync('src/daily-varc-images.js', 'utf8');
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
 const generated = worker.slice(worker.indexOf('async function generatedPhoto'), worker.indexOf('\nasync function b2Credentials'));
 assert(worker.includes("if (!photo) photo = await generatedPhoto(word, openRouterKey, geminiKey)"), 'Generate only after curated/licensed-photo paths miss');
+assert(worker.includes('function tokenRoot(token: string)') && worker.includes('score < 0.30'), 'Commons search accepts relevant morphological headword matches instead of rejecting every single-term hit');
+assert(worker.includes('const discovery = [...(word.synonyms || []).slice(0, 3), ...usageTerms.slice(0, 3)]'), 'Search Commons with synonym and example-use terms when exact headword results are sparse');
 assert(generated.includes('photorealistic editorial scene') && generated.includes('topic-specific'), 'Generated prompt must call for realistic, literal, topic-specific imagery');
 assert(generated.includes('google/gemini-3.1-flash-lite-image') && !generated.includes('gemini-2.5-flash-image'), 'OpenRouter must use the supported current image model');
 assert(generated.includes("imageType: 'ai-generated-scene'") && generated.includes("sourceId: 'ai-generated:' + word.term_key"), 'Generated catalog metadata must be explicitly typed and uniquely identifiable');
