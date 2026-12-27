@@ -212,7 +212,7 @@ async function generatedPhoto(word: JobItem, openRouterKey: string, geminiKey: s
     try {
       const result = await fetchJson('https://openrouter.ai/api/v1/images', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + openRouterKey },
-        body: JSON.stringify({ model: 'google/gemini-2.5-flash-image', prompt, aspect_ratio: '4:3', response_format: 'b64_json' })
+        body: JSON.stringify({ model: 'google/gemini-3.1-flash-lite-image', prompt, aspect_ratio: '4:3', response_format: 'b64_json' })
       }, 120_000);
       const image = result?.data?.[0];
       if (!image?.b64_json) throw Error('image-model');
@@ -225,7 +225,7 @@ async function generatedPhoto(word: JobItem, openRouterKey: string, geminiKey: s
         sourceId: 'ai-generated:' + word.term_key, creator: 'AI-generated scene with Google Gemini via OpenRouter',
         license: 'AI-generated; provider terms apply', licenseUrl: 'https://openrouter.ai/terms',
         description: `AI-generated realistic scene illustrating ${word.term}: ${word.meaning}`, imageType: 'ai-generated-scene' };
-    } catch (e) { failures.push(e instanceof Error ? e.message : 'openrouter-image-error'); }
+    } catch (e) { failures.push('openrouter:' + (e instanceof Error ? e.message : 'image-error')); }
   }
   if (geminiKey) {
     try {
@@ -243,9 +243,9 @@ async function generatedPhoto(word: JobItem, openRouterKey: string, geminiKey: s
         sourceId: 'ai-generated:' + word.term_key, creator: 'AI-generated scene with Google Gemini',
         license: 'AI-generated; see Gemini API terms', licenseUrl: 'https://ai.google.dev/gemini-api/terms',
         description: `AI-generated realistic scene illustrating ${word.term}: ${word.meaning}`, imageType: 'ai-generated-scene' };
-    } catch (e) { failures.push(e instanceof Error ? e.message : 'gemini-image-error'); }
+    } catch (e) { failures.push('gemini:' + (e instanceof Error ? e.message : 'image-error')); }
   }
-  throw Error('image-generation-failed' + (failures.length ? ':' + failures[0] : ''));
+  throw Error('image-generation-failed' + (failures.length ? ':' + failures.join('|') : ''));
 }
 
 async function b2Credentials(base: string, service: string) {
