@@ -40,6 +40,20 @@ const curated: Record<string, Candidate & { url: string }> = {
     sourceId: 'pexels:32662455', creator: 'Jatin Chaudhary', license: 'Pexels License (free use)', licenseUrl: 'https://www.pexels.com/license/',
     description: 'A student searches library shelves for books and research resources relevant to his work.'
   },
+  hoax: {
+    url: 'https://images.pexels.com/photos/20457109/pexels-photo-20457109.jpeg?cs=srgb&dl=pexels-insaanustudio-20457109.jpg&fm=jpg',
+    bytes: new Uint8Array(), mime: 'image/jpeg',
+    sourcePage: 'https://www.pexels.com/photo/hoax-robot-3d-render-20457109/',
+    sourceId: 'pexels:20457109', creator: 'Insaanu Studio', license: 'Pexels License (free use)', licenseUrl: 'https://www.pexels.com/license/',
+    description: 'A 3D-rendered concept image labeled HOAX, illustrating deliberate false information.'
+  },
+  undulate: {
+    url: 'https://images.pexels.com/photos/26728043/pexels-photo-26728043.jpeg?auto=compress&w=1280',
+    bytes: new Uint8Array(), mime: 'image/jpeg',
+    sourcePage: 'https://www.pexels.com/photo/rippling-ocean-surface-26728043/',
+    sourceId: 'pexels:26728043', creator: 'Junpire Nguyen', license: 'Pexels License (free use)', licenseUrl: 'https://www.pexels.com/license/',
+    description: 'A close-up of ocean water rippling in smooth, wave-like motion.'
+  },
   cooper: {
     url: 'https://upload.wikimedia.org/wikipedia/commons/4/4d/Cooper1.jpg',
     bytes: new Uint8Array(), mime: 'image/jpeg',
