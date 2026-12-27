@@ -243,6 +243,7 @@
   // palette and composition keep repeated lesson/revision views consistent.
   var illustrationCache = Object.create(null);
   var illustrationThemes = [
+    { id: 'tawdry-display', words: /tawdry|showy but cheap|gaudy|flashy|garish|poor quality|cheap, tawdry/, art: '<path d="M48 270h424v38H48Z" fill="#513e48"/><path d="M67 267q21-62 84-66h218q63 4 84 66Z" fill="#846e77"/><path d="M173 216q1-73 84-73t84 73q-84 31-168 0Z" fill="#d6a151" stroke="#75543a" stroke-width="5"/><ellipse cx="257" cy="211" rx="83" ry="24" fill="#deb760" stroke="#75543a" stroke-width="5"/><circle cx="257" cy="184" r="24" fill="#9b78ad" stroke="#f0d990" stroke-width="7"/><path d="M104 102l18 29m-2-37 30 9m251-1-26 20m-10-35-6 26" stroke="#efd181" stroke-width="7" stroke-linecap="round"/><path d="M216 158l-19-27m96 27 19-27" stroke="#f5dc9c" stroke-width="7" stroke-linecap="round"/><path d="M382 224l31-49 41 49Z" fill="#e8e0d2" stroke="#756a60" stroke-width="4"/><text x="417" y="211" text-anchor="middle" font-size="17" font-family="sans-serif" font-weight="700" fill="#864f4c">₹</text>' },
     { id: 'dry-climate', words: /climat|drought|arid|desiccat|parched|drought|moisture|desert|dry earth/, art: '<circle cx="355" cy="86" r="34" fill="#efbb62"/><path d="M0 228 Q90 198 175 226 T350 218 T520 226 V360 H0Z" fill="#d4a16f"/><path d="M0 260L55 247 87 276 130 257 164 292 206 266 252 286 306 251 352 280 402 255 456 279 520 258V360H0Z" fill="none" stroke="#9d6849" stroke-width="5"/><path d="M111 222V128m0 45-34-31m34 14 31-34m-31 76 34-22" stroke="#625b45" stroke-width="10" stroke-linecap="round"/><path d="M77 143l-4-23m39 8 14-22m22 15 13-20" stroke="#98734f" stroke-width="7" stroke-linecap="round"/>' },
     { id: 'sound', words: /sound|voice|sonor|blare|loud|audib|reson|noise|music|scream|whisper/, art: '<circle cx="129" cy="143" r="35" fill="#edc49d"/><path d="M91 142q37-38 75 0l-10 63H101Z" fill="#6e8d79"/><path d="M112 119q17-17 36 0" fill="none" stroke="#35483d" stroke-width="8" stroke-linecap="round"/><path d="M167 140l42-20v48l-42-20Z" fill="#dc8c65"/><path d="M229 126q25 16 0 32m18-48q42 32 0 64m20-82q58 41 0 100" fill="none" stroke="#526f91" stroke-width="7" stroke-linecap="round"/>' },
     { id: 'fragile', words: /fragil|break|brittle|damage|delicat|frangib|shatter|crack|flimsy/, art: '<path d="M205 87h108l-13 35-8 28q41 25 34 116H191q-7-91 34-116l-8-28Z" fill="#9cc8cf" stroke="#4e7880" stroke-width="6"/><path d="M250 120l-17 34 21 20-17 30 18 23-8 35" fill="none" stroke="#f6f2df" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 277h162" stroke="#7a5847" stroke-width="12" stroke-linecap="round"/><path d="M215 90h88" stroke="#4e7880" stroke-width="6" stroke-linecap="round"/>' },
@@ -269,6 +270,26 @@
     { id: 'art-story', words: /story|play|film|narrative|plot|art|music|paint|drama|poem|theatre|denouement/, art: '<path d="M84 70h352v260H84Z" fill="#f0e5c9" stroke="#80654b" stroke-width="6"/><path d="M88 74q80 21 92 102v153q-59-20-92-54Zm344 0q-80 21-92 102v153q59-20 92-54Z" fill="#ad7680" stroke="#704b57" stroke-width="6"/><path d="M196 157l37 27v81l-37 26Zm129 0-37 27v81l37 26Z" fill="#efbf62" stroke="#8d6942" stroke-width="5"/><circle cx="260" cy="205" r="33" fill="#84a482" stroke="#4f6c55" stroke-width="5"/>' },
     { id: 'idea', words: /$^/, art: '<circle cx="267" cy="151" r="73" fill="#efc96f" stroke="#8d7046" stroke-width="7"/><path d="M229 149q0-38 38-38t38 38q0 19-18 34-12 10-12 27h-18q0-17-12-27-16-14-16-34Zm29 76h18m-16 17h14" fill="#fff3d6" stroke="#695b46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M113 250q43-27 86 0v57h-86Zm218 0q43-27 86 0v57h-86Z" fill="#89a88b" stroke="#536d58" stroke-width="6"/><path d="M132 267h48m170 0h48" stroke="#f4ead3" stroke-width="5" stroke-linecap="round"/><path d="M101 119l14-14m308 14-14-14m-143-48V52" stroke="#d58e6a" stroke-width="8" stroke-linecap="round"/>' }
   ];
+  // Idioms benefit from a literal story image rather than a generic icon.
+  // Prefer the phrase's actual situation or the defining meaning when choosing
+  // the scene; the seeded treatment keeps a card recognisable on review.
+  var idiomIllustrationThemes = [
+    { id: 'healthy-horse', words: /healthy as a horse|very healthy/, art: '<path d="M0 265q130-28 260 0t260-4v99H0Z" fill="#8ba77d"/><path d="M95 230q-10-53 38-84l42-5 24 23 37 2 29 37-20 38-31-7-14 25h-83l-13-29Z" fill="#9b6b4a" stroke="#5e4638" stroke-width="5"/><path d="M128 150l-9-31 29 20m47 13 6-35 25 40" fill="#9b6b4a" stroke="#5e4638" stroke-width="5"/><circle cx="164" cy="165" r="5" fill="#302f2a"/><path d="M110 261v48m101-48v48m-80-3h110" stroke="#5e4638" stroke-width="8" stroke-linecap="round"/><path d="M334 133h32v44h44v32h-44v44h-32v-44h-44v-32h44Z" fill="#f5eee0" stroke="#75866f" stroke-width="5"/>' },
+    { id: 'signed-sealed', words: /signed, sealed and delivered|done correctly|necessary procedures|contract|officially completed/, art: '<path d="M90 93h340v220H90Z" fill="#f5ead3" stroke="#8b7658" stroke-width="6"/><path d="M123 136h163m-163 35h272m-272 35h197" stroke="#9e8c70" stroke-width="6" stroke-linecap="round"/><path d="M130 269q48-32 96 0" fill="none" stroke="#526f91" stroke-width="6"/><circle cx="347" cy="255" r="36" fill="#b86d62" stroke="#754c48" stroke-width="5"/><path d="M329 255l12 12 26-28" fill="none" stroke="#fff4dd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M260 71l12 21 24 4-18 17 4 24-22-11-22 11 4-24-18-17 24-4Z" fill="#d9b467" stroke="#8d7145" stroke-width="4"/>' },
+    { id: 'baby-boomer', words: /baby boomer|born in the years after|population was growing fast|birth rate|postwar/, art: '<path d="M0 270q120-25 260 0t260-4v94H0Z" fill="#9eaf91"/><path d="M87 224h346v85H87Z" fill="#d6b995" stroke="#846c51" stroke-width="5"/><path d="M106 211q76-61 153 0v17H106Zm170 0q76-61 153 0v17H276Z" fill="#f0e6d3" stroke="#907859" stroke-width="5"/><circle cx="182" cy="163" r="24" fill="#e6bd9e"/><path d="M151 192q31-19 62 0l17 38h-96Z" fill="#859bae"/><circle cx="350" cy="163" r="24" fill="#e6bd9e"/><path d="M319 192q31-19 62 0l17 38h-96Z" fill="#ad8791"/><path d="M217 119q43-32 86 0m-67-23q24-20 49 0" fill="none" stroke="#e1b96d" stroke-width="7" stroke-linecap="round"/>' },
+    { id: 'midas-touch', words: /midas touch|make a lot of money|turn.*gold|profit from any scheme/, art: '<path d="M82 224h356v90H82Z" fill="#8b7654" stroke="#5d4e3c" stroke-width="5"/><path d="M98 215q161-98 324 0" fill="#ad9160" stroke="#5d4e3c" stroke-width="5"/><path d="M146 205l29-93 54 93Zm107 0 33-119 59 119Zm100 0 25-72 43 72Z" fill="#e5bf62" stroke="#92733e" stroke-width="5"/><circle cx="260" cy="166" r="26" fill="#edcc72" stroke="#98723d" stroke-width="5"/><path d="M260 144v45m15-34q-4-11-16-10-17 2-15 13 2 10 17 11 16 2 14 13-2 10-16 10-13 0-16-11" fill="none" stroke="#82643c" stroke-width="5" stroke-linecap="round"/>' },
+    { id: 'many-small-harms', words: /death of a thousand cuts|lots of small bad things|small problems.*add up|cumulative damage/, art: '<path d="M72 286h376" stroke="#8b765b" stroke-width="8" stroke-linecap="round"/><path d="M135 235h250v52H135Z" fill="#c79d73" stroke="#775d45" stroke-width="5"/><path d="M161 234l12-26m31 27 9-31m32 30 4-28m33 28 13-32m30 32 14-27m24 27 12-30" stroke="#b8675d" stroke-width="6" stroke-linecap="round"/><path d="M108 142h304v71H108Z" fill="#e4d9c1" stroke="#7f735f" stroke-width="5"/><path d="M140 178h31m26 0h31m26 0h31m26 0h31m26 0h20" stroke="#bd7568" stroke-width="8" stroke-linecap="round"/>' },
+    { id: 'mend-fences', words: /mend fences|restore relations|improve.*relations|damaged by disputes/, art: '<path d="M0 268q115-24 220 0t300-5v97H0Z" fill="#90a87c"/><path d="M52 188h173v103H52Zm243 0h173v103H295Z" fill="#d6b98f" stroke="#7e654a" stroke-width="5"/><path d="M65 207h147m-147 26h147m-147 26h147m-135-52v77m57-77v77m57-77v77m105-52h147m-147 26h147m-147 26h147m-135-52v77m57-77v77m57-77v77" stroke="#967651" stroke-width="6"/><path d="M225 217l70 20m-58-37 46 67" stroke="#e5c59c" stroke-width="10" stroke-linecap="round"/><circle cx="173" cy="125" r="24" fill="#e8bd99"/><path d="M145 154q29-16 56 0l15 74h-88Z" fill="#7394a1"/><circle cx="347" cy="125" r="24" fill="#e8bd99"/><path d="M319 154q29-16 56 0l15 74h-88Z" fill="#a17e72"/>' },
+    { id: 'medicine-takes-effect', words: /kick in|take effect|begin to operate|medicine|dose|treatment|starts working/, art: '<path d="M55 184h410v124H55Z" fill="#c49a77" stroke="#755a45" stroke-width="6"/><path d="M79 168h119v54H79Z" fill="#f5f0df"/><path d="M206 223q60-60 125-18l48 43H206Z" fill="#92a890"/><circle cx="268" cy="171" r="27" fill="#e9bd99"/><path d="M244 134q24-22 48 0" fill="none" stroke="#48574b" stroke-width="10" stroke-linecap="round"/><path d="M366 128h44v62h-44Z" fill="#fbf7e8" stroke="#778579" stroke-width="4"/><path d="M388 128v62m-22-31h44" stroke="#d9806d" stroke-width="8"/><path d="M113 238h32m-16-16v32" stroke="#7e9db1" stroke-width="5"/><path d="M219 153q22-21 43 0" fill="none" stroke="#dfad62" stroke-width="6"/>' },
+    { id: 'play-by-ear', words: /play it by ear|improvise|no plan of action|decide what to do as events/, art: '<path d="M78 266q182-35 365 0v63H78Z" fill="#b89570"/><path d="M127 229q26-41 51 0v37h-51Zm55-12q24-34 48 0v49h-48Z" fill="#d8b479" stroke="#70573e" stroke-width="4"/><path d="M299 148q-3-47 31-51 34-4 32 31-1 24-27 28l-13 36m-22 16q36-4 36 29 0 33-42 33m23-3-1 58" fill="none" stroke="#8b5d3d" stroke-width="9" stroke-linecap="round"/><path d="M315 142q37 20 74 0m-70 28q39 20 79-1" fill="none" stroke="#d09160" stroke-width="5"/><path d="M350 102q27-20 53 0" fill="none" stroke="#e3bd70" stroke-width="6"/>' },
+    { id: 'know-the-ropes', words: /know the ropes|experienced|knows how the system works|knows how.*works/, art: '<path d="M0 240h520v120H0Z" fill="#8ca4a2"/><path d="M62 202h396v128H62Z" fill="#d0aa7d" stroke="#76573e" stroke-width="6"/><path d="M95 218v102m70-102v102m70-102v102m70-102v102m70-102v102" stroke="#76573e" stroke-width="7"/><path d="M95 83q88 35 165 0t165 0m-330 37q88 35 165 0t165 0m-330 39q88 35 165 0t165 0" fill="none" stroke="#c29a67" stroke-width="8"/><circle cx="260" cy="174" r="28" fill="#e9bd99"/><path d="M226 207q34-19 68 0l24 91h-116Z" fill="#738b70"/><path d="M235 227l-55-42m105 42 55-42" stroke="#e9bd99" stroke-width="13" stroke-linecap="round"/>' },
+    { id: 'sitting-duck', words: /sitting duck|easy to criticise or target|easy.*target|vulnerable target/, art: '<path d="M0 244q125-22 250 0t270-4v120H0Z" fill="#8ca67e"/><path d="M85 225h350v18H85Z" fill="#957552"/><path d="M147 214q-5-61 52-74 50-10 73 28 16 25-4 48-16 17-48 13l-38 17-14-22Z" fill="#f0e4be" stroke="#8c7858" stroke-width="5"/><circle cx="221" cy="161" r="5" fill="#35433c"/><path d="M272 173l31 11-31 11Z" fill="#d58b57"/><path d="M364 80l54 54m0-54-54 54" stroke="#ad665b" stroke-width="8" stroke-linecap="round"/><path d="M390 143v55m-23-25h46" stroke="#6c5741" stroke-width="6"/>' },
+    { id: 'rule-of-thumb', words: /rule of thumb|approximately|rough estimate|practical estimate/, art: '<path d="M61 275h398v42H61Z" fill="#c7a37b"/><path d="M112 222h291" stroke="#8d6f4d" stroke-width="12" stroke-linecap="round"/><path d="M135 212v45m50-45v32m53-32v45m51-45v32m53-32v45m51-45v32" stroke="#745a40" stroke-width="5"/><path d="M125 137q34-23 63 0l30 76h-122Z" fill="#dfa78d" stroke="#916c58" stroke-width="4"/><path d="M144 145v58m15-56v58m15-55v53m15-43v38" stroke="#f5d9c8" stroke-width="5"/><path d="M153 102v-25m-30 35-18-18m77 18 18-18" stroke="#d3a85c" stroke-width="6" stroke-linecap="round"/>' },
+    { id: 'get-to-work', words: /get your hands dirty|hands-on|become involved|practical work|do the hard work/, art: '<path d="M0 267q140-32 276 0t244-3v96H0Z" fill="#9caa7d"/><path d="M92 211h337v90H92Z" fill="#bd8e62" stroke="#76573e" stroke-width="6"/><path d="M129 223h256m-233 24h210m-180 24h152" stroke="#e3bf89" stroke-width="6"/><circle cx="191" cy="128" r="28" fill="#e5b893"/><path d="M155 160q37-22 74 0l18 102H137Z" fill="#6e8c77"/><path d="M160 185 113 229m100-43 54 48" stroke="#e5b893" stroke-width="16" stroke-linecap="round"/><path d="M270 224l54-48 28 7-41 61m-14-21 36 18" fill="none" stroke="#76573e" stroke-width="10" stroke-linecap="round"/>' },
+    { id: 'worry', words: /tear your hair out|extremely worried|agitated|fed up|irritated/, art: '<path d="M0 265q130-24 260 0t260-5v100H0Z" fill="#b7b58e"/><circle cx="256" cy="157" r="55" fill="#e8bd99" stroke="#84644d" stroke-width="5"/><path d="M204 145q-5-45 29-52m18 1q19-26 42 0m13 22q28-15 33 21m-132 2q-28-18-31 13" fill="none" stroke="#4c453d" stroke-width="10" stroke-linecap="round"/><path d="M230 157h8m38 0h8m-34 26q9-7 18 0" stroke="#4c453d" stroke-width="6" stroke-linecap="round"/><path d="M206 216q50-27 100 0l33 86H173Z" fill="#7d91a1"/><path d="M212 136 196 99m111 39 22-34" stroke="#e8bd99" stroke-width="12" stroke-linecap="round"/>' },
+    { id: 'tawdry', words: /tawdry|gaudy|showy but cheap|flashy|garish|ostentatious|poor quality/, art: '<path d="M55 271h410v42H55Z" fill="#553e49"/><path d="M72 271q20-53 80-56h216q60 6 80 56Z" fill="#836b73"/><ellipse cx="253" cy="203" rx="81" ry="25" fill="#d5aa5f" stroke="#7a573b" stroke-width="5"/><path d="M189 202q2-69 65-69 64 0 65 69-65 31-130 0Z" fill="#d89b54" stroke="#7a573b" stroke-width="5"/><circle cx="254" cy="178" r="22" fill="#8b6eaa" stroke="#f0d083" stroke-width="6"/><path d="M102 112l17 26m-5-34 29 9m253 2-25 19m-12-34-5 27" stroke="#f1cc77" stroke-width="7" stroke-linecap="round"/><path d="M217 151l-16-23m89 23 17-23" stroke="#f4d28c" stroke-width="7" stroke-linecap="round"/>' }
+  ];
+
   var illustrationPalettes = [
     ['#f4ead3', '#d9b88b', '#78957f'], ['#edf1e2', '#9bb3a1', '#d58e6a'],
     ['#f5e7d6', '#d6a375', '#789bb1'], ['#e9f0e8', '#9eae8c', '#d6a46d'],
@@ -284,34 +305,37 @@
     return h >>> 0;
   }
 
-  function vocabularyIllustration(item) {
+  function learningIllustration(item, isIdiom) {
     var term = String(item.term || 'Word');
     var meaning = String(item.meaning || 'A word to learn.');
-    var key = term.toLowerCase() + '|' + meaning.toLowerCase() + '|' + String(item.usage || '').toLowerCase();
+    var key = (isIdiom ? 'idiom|' : 'word|') + term.toLowerCase() + '|' + meaning.toLowerCase() + '|' + String(item.usage || '').toLowerCase();
     if (illustrationCache[key]) return illustrationCache[key];
 
     var searchable = (term + ' ' + meaning + ' ' + (item.usage || '') + ' ' + ((item.synonyms || []).join(' '))).toLowerCase();
     var theme = null;
-    for (var i = 0; i < illustrationThemes.length; i += 1) {
-      if (illustrationThemes[i].words.test(searchable)) { theme = illustrationThemes[i]; break; }
+    var themes = isIdiom ? idiomIllustrationThemes.concat(illustrationThemes) : illustrationThemes;
+    for (var i = 0; i < themes.length; i += 1) {
+      if (themes[i].words.test(searchable)) { theme = themes[i]; break; }
     }
-    if (!theme) theme = illustrationThemes[illustrationThemes.length - 1];
+    if (!theme) theme = themes[themes.length - 1];
 
     var seed = hashText(key);
     var palette = illustrationPalettes[seed % illustrationPalettes.length];
     var sky = palette[0], accent = palette[1], leaf = palette[2];
-    var shift = seed % 44;
-    var dots = '';
-    for (var d = 0; d < 7; d += 1) {
-      var x = 39 + ((seed >>> (d % 5)) + d * 67) % 440;
-      var y = 32 + ((seed >>> ((d + 2) % 5)) + d * 29) % 112;
-      dots += '<circle cx="' + x + '" cy="' + y + '" r="' + (3 + d % 4) + '" fill="' + (d % 2 ? leaf : accent) + '" opacity=".46"/>';
-    }
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-label="Visual memory scene for ' + term.replace(/[&<>"']/g, '') + '">' +
-      '<rect width="520" height="360" rx="24" fill="' + sky + '"/>' +
-      '<path d="M0 285Q94 ' + (252 + shift) + ' 197 277T520 269V360H0Z" fill="' + accent + '" opacity=".2"/>' + dots +
-      '<ellipse cx="260" cy="310" rx="174" ry="18" fill="#4a5346" opacity=".12"/>' +
-      '<g stroke="#39483d" stroke-linecap="round" stroke-linejoin="round">' + theme.art + '</g>' +
+    var shift = seed % 26;
+    var sceneDx = (seed % 25) - 12;
+    var sceneDy = ((seed >>> 6) % 19) - 9;
+    var sceneScale = (0.97 + ((seed >>> 13) % 7) / 100).toFixed(2);
+    var lightX = 78 + ((seed >>> 3) % 350);
+    var lightY = 45 + ((seed >>> 11) % 72);
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" data-scene="' + theme.id + '" aria-label="Visual memory scene for ' + term.replace(/[&<>"']/g, '') + '">' +
+      '<defs><linearGradient id="scene-sky" x2="0" y2="1"><stop stop-color="' + sky + '"/><stop offset="1" stop-color="' + palette[1] + '" stop-opacity=".45"/></linearGradient>' +
+      '<radialGradient id="scene-light"><stop stop-color="#fffdf4" stop-opacity=".8"/><stop offset="1" stop-color="#fffdf4" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect width="520" height="360" rx="24" fill="url(#scene-sky)"/>' +
+      '<ellipse cx="' + lightX + '" cy="' + lightY + '" rx="190" ry="115" fill="url(#scene-light)"/>' +
+      '<path d="M0 285Q94 ' + (252 + shift) + ' 197 277T520 269V360H0Z" fill="' + accent + '" opacity=".25"/>' +
+      '<ellipse cx="260" cy="310" rx="174" ry="18" fill="#4a5346" opacity=".14"/>' +
+      '<g transform="translate(' + sceneDx + ' ' + sceneDy + ') translate(260 180) scale(' + sceneScale + ') translate(-260 -180)" stroke="#39483d" stroke-linecap="round" stroke-linejoin="round">' + theme.art + '</g>' +
       '<path d="M38 319h444" stroke="' + leaf + '" stroke-width="4" stroke-linecap="round" opacity=".6"/>' +
       '</svg>';
     var uri = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
@@ -319,13 +343,32 @@
     return uri;
   }
 
-  function illustrationImage(item) {
-    var image = el('img', 'dv-illustration');
-    image.src = vocabularyIllustration(item);
-    image.alt = 'Visual memory scene for ' + item.term + ': ' + item.meaning;
+  function illustrationImage(item, isIdiom) {
+    var image = el('img', 'dv-illustration' + (isIdiom ? ' is-idiom' : ''));
+    image.src = learningIllustration(item, isIdiom);
+    image.alt = 'Illustrated scene for ' + item.term + ': ' + item.meaning;
     image.loading = 'lazy';
     image.decoding = 'async';
     return image;
+  }
+
+  var idiomMemoryHooks = {
+    'mend fences': 'After an argument, imagine two neighbours repairing a real fence together: they are repairing their relationship too.',
+    'kick in': 'Think of a medicine taking effect: after the dose, it starts to work.',
+    'play it by ear': 'A musician follows what they hear instead of a fixed score; decide as the situation unfolds.',
+    'know the ropes': 'A skilled sailor knows every rope on board; an experienced person knows how the system works.',
+    'rule of thumb': 'A quick practical estimate, like measuring with your hand when an exact tool is not available.',
+    'sitting duck': 'A duck sitting still is easy to aim at; a sitting duck is an easy target.',
+    'get your hands dirty': 'Picture rolling up your sleeves and doing the practical work yourself.',
+    'tear your hair out': 'An exaggerated picture of someone so worried or frustrated that they tug at their hair.',
+    'healthy as a horse': 'A strong, healthy horse is the picture of excellent health.',
+    'signed, sealed and delivered': 'A signed document, official seal and final hand-off: every required step is complete.',
+    'baby boomer': 'The phrase points to the post-war baby boom, when many children were born in a short period.',
+    'midas touch': 'In the myth, King Midas turned things to gold; now it means seeming able to make money from anything.',
+    'death of a thousand cuts': 'Many small losses add up to one serious overall harm.'
+  };
+  function idiomMemoryHook(item) {
+    return idiomMemoryHooks[String(item.term || '').toLowerCase()] || '';
   }
   function shuffle(list) {
     var out = list.slice();
@@ -653,7 +696,7 @@
       stage.replaceChildren();
       var card = el('div', 'dv-card' + (isIdiom ? ' is-idiom' : ''));
       var top = el('div', 'dv-card-top');
-      top.append(el('span', 'dv-badge', isIdiom ? 'IDIOM' : 'WORD'));
+      top.append(el('span', 'dv-badge', isIdiom ? 'IDIOM' : 'CORE WORD'));
       if (item.pos) top.append(el('span', 'dv-pos-pill', item.pos));
       card.append(top);
       card.append(el('h4', 'dv-term-xl', item.term));
@@ -670,14 +713,26 @@
         }
       }));
       card.append(sayRow);
-      if (!isIdiom) card.append(illustrationImage(item));
-      card.append(el('p', 'dv-meaning', item.meaning));
+      card.append(illustrationImage(item, isIdiom));
+      var meaningBlock = el('div', 'dv-meaning-block');
+      meaningBlock.append(el('span', 'dv-usage-label', 'Plain meaning'));
+      meaningBlock.append(el('p', 'dv-meaning', item.meaning));
+      card.append(meaningBlock);
 
       if (item.usage) {
-        var use = el('p', 'dv-usage');
+        var use = el('blockquote', 'dv-usage');
         use.append(el('span', 'dv-usage-label', 'In a sentence'));
         use.append(document.createTextNode(' ' + item.usage));
         card.append(use);
+      }
+      if (isIdiom) {
+        var hook = idiomMemoryHook(item);
+        if (hook) {
+          var hookBlock = el('p', 'dv-memory-hook');
+          hookBlock.append(el('strong', '', 'Memory hook: '));
+          hookBlock.append(document.createTextNode(hook));
+          card.append(hookBlock);
+        }
       }
       if (item.synonyms && item.synonyms.length) {
         var synRow = el('div', 'dv-syn-row');

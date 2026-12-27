@@ -276,6 +276,7 @@ const expectedWords = new Set(DATA.lessons.flatMap((lesson) =>
 const wordIllustrations = new Map();
 const visibleIllustrations = new Set();
 let missingIllustrations = 0;
+let wordSceneMismatches = 0;
 let inaccessibleIllustrations = 0;
 let inconsistentRevisions = 0;
 DATA.lessons.forEach((lesson) => {
@@ -289,10 +290,11 @@ DATA.lessons.forEach((lesson) => {
     if (!image || !image.src.startsWith('data:image/svg+xml')) {
       missingIllustrations += 1;
     } else {
-      if (!image.alt.startsWith('Visual memory scene for ')) inaccessibleIllustrations += 1;
+      if (!image.alt.startsWith('Illustrated scene for ')) inaccessibleIllustrations += 1;
       const svg = decodeURIComponent(image.src.slice(image.src.indexOf(',') + 1))
         .replace(/ aria-label="[^"]*"/, '');
       visibleIllustrations.add(svg);
+      if (word === 'tawdry' && !/data-scene="tawdry-display"/.test(svg)) wordSceneMismatches += 1;
       if (wordIllustrations.has(word) && wordIllustrations.get(word) !== image.src) inconsistentRevisions += 1;
       wordIllustrations.set(word, image.src);
     }
@@ -310,6 +312,59 @@ check('every distinct word has a visually distinct image and revisions reuse the
     && new Set(wordIllustrations.values()).size === expectedWords.size
     && visibleIllustrations.size === expectedWords.size,
   `words:${wordIllustrations.size}/${expectedWords.size} visible:${visibleIllustrations.size} inconsistent:${inconsistentRevisions}`);
+check('an easily confused abstract quality gets its own concrete topic-matched scene',
+  wordSceneMismatches === 0, `${wordSceneMismatches} mismatched Tawdry scenes`);
+
+const expectedIdioms = new Set(DATA.lessons.flatMap((lesson) =>
+  (lesson.idioms.cards || []).map((item) => item.term.toLowerCase())));
+const idiomIllustrations = new Map();
+let missingIdiomIllustrations = 0;
+let idiomMeaningLabels = 0;
+let idiomThemeMismatches = 0;
+let missingMemoryHooks = 0;
+const expectedIdiomScenes = {
+  'mend fences': 'mend-fences',
+  'play it by ear': 'play-by-ear',
+  'know the ropes': 'know-the-ropes',
+  'healthy as a horse': 'healthy-horse',
+  'sitting duck': 'sitting-duck',
+  'rule of thumb': 'rule-of-thumb'
+};
+DATA.lessons.forEach((lesson) => {
+  const idiomRoot = doc.createElement('div');
+  doc.body.append(idiomRoot);
+  win.__orbitDaily.renderTrack(idiomRoot, lesson.day, 'idioms', () => {});
+  let imageGuard = 0;
+  while ($('.dv-phase', idiomRoot).textContent === 'LEARN' && imageGuard++ < 80) {
+    const term = $('.dv-term-xl', idiomRoot).textContent.trim().toLowerCase();
+    const image = $('.dv-illustration', idiomRoot);
+    const meaning = $('.dv-meaning', idiomRoot);
+    if (!image || !image.src.startsWith('data:image/svg+xml') || !image.alt.toLowerCase().includes(term)) {
+      missingIdiomIllustrations += 1;
+    } else {
+      if (idiomIllustrations.has(term) && idiomIllustrations.get(term) !== image.src) inconsistentRevisions += 1;
+      idiomIllustrations.set(term, image.src);
+      const svg = decodeURIComponent(image.src.slice(image.src.indexOf(',') + 1));
+      const scene = (svg.match(/data-scene="([^"]+)"/) || [])[1];
+      if (expectedIdiomScenes[term] && scene !== expectedIdiomScenes[term]) idiomThemeMismatches += 1;
+    }
+    if ($('.dv-meaning-block .dv-usage-label', idiomRoot)?.textContent !== 'Plain meaning'
+        || !meaning || !meaning.textContent.trim()) idiomMeaningLabels += 1;
+    if (expectedIdiomScenes[term] && !$('.dv-memory-hook', idiomRoot)) missingMemoryHooks += 1;
+    if (!clickText('Next card', idiomRoot) && !clickText('Cards done', idiomRoot)) break;
+  }
+  idiomRoot.remove();
+});
+check('every idiom learning card has a relevant, accessible scene image',
+  missingIdiomIllustrations === 0, `missing or unlabeled: ${missingIdiomIllustrations}`);
+check('the daily idiom scenes cover the idiom bank and remain stable on review',
+  idiomIllustrations.size === expectedIdioms.size && expectedIdioms.size > 0,
+  `${idiomIllustrations.size}/${expectedIdioms.size} distinct idioms`);
+check('word and idiom cards explicitly label a plain-language meaning',
+  idiomMeaningLabels === 0, `${idiomMeaningLabels} missing labels or definitions`);
+check('common idioms use the matching story scene and provide a memory hook',
+  idiomThemeMismatches === 0 && missingMemoryHooks === 0,
+  `scene mismatches:${idiomThemeMismatches} missing hooks:${missingMemoryHooks}`);
 
 // ------------------------------------------------------------------- report
 console.log(`Daily VARC probe — ${passed}/${passed + failures.length} checks passed`);
