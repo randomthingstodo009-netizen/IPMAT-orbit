@@ -160,14 +160,16 @@ function scoreCandidate(word: JobItem, title: string, description: string) {
   const usage = tokens(word.usage || '').filter(token => !head.includes(token));
   const evidence = new Set(tokens(title + ' ' + description));
   const roots = new Set([...evidence].map(tokenRoot));
-  const contains = (token: string) => evidence.has(token) || roots.has(tokenRoot(token));
+  const plentifulConcept = new Set(['large', 'many', 'numerous', 'plentiful', 'abundant', 'abundance', 'ample', 'copious', 'lots', 'plenty', 'quantity', 'quantities']);
+  const contains = (token: string) => evidence.has(token) || roots.has(tokenRoot(token)) ||
+    plentifulConcept.has(token) && [...plentifulConcept].some(alias => evidence.has(alias) || roots.has(tokenRoot(alias)));
   const exactHead = head.length > 0 && head.every(contains);
   const meaningHits = meaning.filter(contains).length;
   const usageHits = usage.filter(contains).length;
-  // Commons titles often use a morphological form of the headword (for
-  // example, “abandoned” for “abandon”). A headword match is accepted only
-  // from Commons' word-specific search, while semantic evidence boosts it.
-  if (!(meaningHits >= 2 || (meaningHits >= 1 && (exactHead || usageHits >= 1)) || exactHead)) return 0;
+  // A lexical/headword match alone is not enough: e.g. “abandoned building”
+  // is not the requested sense of abandoning a person. Require meaning or use
+  // evidence even when the result was returned by a word-specific query.
+  if (!(meaningHits >= 2 || (meaningHits >= 1 && (exactHead || usageHits >= 1)))) return 0;
   const titleEvidence = new Set(tokens(title));
   const titleHits = meaning.filter(token => [...titleEvidence].some(hit => tokenRoot(hit) === tokenRoot(token))).length +
     (exactHead ? head.length : 0);

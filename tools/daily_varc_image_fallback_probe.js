@@ -6,7 +6,7 @@ const catalog = fs.readFileSync('src/daily-varc-images.js', 'utf8');
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
 const generated = worker.slice(worker.indexOf('async function generatedPhoto'), worker.indexOf('\nasync function b2Credentials'));
 assert(worker.includes("if (!photo) photo = await generatedPhoto(word, openRouterKey, geminiKey)"), 'Generate only after curated/licensed-photo paths miss');
-assert(worker.includes('function tokenRoot(token: string)') && worker.includes("token.endsWith('ance')") && worker.includes('score < 0.30'), 'Commons search accepts relevant morphological headword matches instead of rejecting every single-term hit');
+assert(worker.includes('function tokenRoot(token: string)') && worker.includes("token.endsWith('ance')") && worker.includes('plentifulConcept') && worker.includes('meaningHits >= 1'), 'Candidate matching requires meaning or use evidence and handles relevant abundance morphology');
 assert(worker.includes('async function openversePhoto') && worker.includes("license_type: 'commercial'") && worker.includes('image.filetype &&'), 'Search Openverse for reusable images and tolerate its frequently missing filetype metadata');
 assert(worker.includes('let openverseRateLimited = false') && worker.includes('response.status === 429') && worker.includes('x-ratelimit-available-anon_search'), 'Honor Openverse anonymous search quotas without repeated 429 retries');
 assert(worker.includes('image.tags') && worker.includes("if (!['image/jpeg', 'image/png'].includes(mime) || (best.mime && mime !== best.mime))"), 'Use Openverse tags and validate actual downloaded image type when its API omits filetype');
