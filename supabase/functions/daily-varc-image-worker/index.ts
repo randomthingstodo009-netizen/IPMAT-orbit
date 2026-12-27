@@ -1,8 +1,8 @@
 // Trusted, resumable Daily VARC image import. It prefers real photographs from
 // Wikimedia Commons under reusable licenses, then uses the configured Gemini
 // image model only for words for which Commons has no clear photo match.
-// The publisher token is verified server-side; B2 and Gemini credentials never
-// leave Supabase. Images are published only through the explicit catalog.
+// The publisher token is verified server-side; B2 and image-provider credentials
+// never leave Supabase. Images are published only through the explicit catalog.
 const LIMIT = 3 * 1024 * 1024;
 const BATCH = 2;
 const MAX_INPUT = 1024 * 1024;
@@ -192,24 +192,52 @@ async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
   return { ...best, bytes, mime };
 }
 
-async function generatedPhoto(word: JobItem, apiKey: string): Promise<Candidate> {
+async function generatedPhoto(word: JobItem, openRouterKey: string, geminiKey: string): Promise<Candidate> {
   const prompt = `Create a realistic editorial photograph for an English vocabulary learning card. The headword is “${word.term}”. Its meaning is: “${word.meaning}”. ` +
     `Show one clear, everyday scene that makes this exact meaning understandable at a glance. Be literal and topic-specific; use a plausible real-world situation rather than a generic symbolic icon. ` +
-    `Natural documentary photography, realistic people/objects, clean uncluttered composition, centered subject, soft natural light, 4:3 landscape crop. ` +
-    `No text, lettering, logos, diagrams, collage, illustration, or watermark added by the prompt.`;
-  const result = await fetchJson('https://generativelanguage.googleapis.com/v1beta/interactions', {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-    body: JSON.stringify({ model: 'gemini-3.1-flash-lite-image', input: prompt, store: false,
-      response_format: [{ type: 'image', mime_type: 'image/jpeg', aspect_ratio: '4:3', image_size: '1K' }] })
-  }, 120_000);
-  let image = result?.output_image;
-  if (!image?.data && Array.isArray(result?.output)) image = result.output.find((x: any) => x?.type === 'image' && x?.data);
-  if (!image?.data || image.mime_type && image.mime_type !== 'image/jpeg') throw Error('image-model');
-  const binary = atob(image.data), bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-  if (!bytes.length || bytes.length > LIMIT || !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)) throw Error('image-model');
-  return { bytes, mime: 'image/jpeg', sourcePage: 'https://ai.google.dev/gemini-api/docs/image-generation',
-    sourceId: 'ai-generated:' + word.term_key, creator: 'AI-generated with Google Gemini', license: 'AI-generated; see Gemini API terms',
-    licenseUrl: 'https://ai.google.dev/gemini-api/terms', description: `AI-generated photo illustrating ${word.term}: ${word.meaning}` };
+    `Natural documentary photography, realistic people and objects, uncluttered composition, centered subject, soft natural light, landscape 4:3 crop. ` +
+    `No text, lettering, labels, logos, diagrams, collage, illustration, or watermark.`;
+  let bytes: Uint8Array, mime = 'image/jpeg', creator = '', sourcePage = '', license = '', licenseUrl = '';
+  if (openRouterKey) {
+    try {
+      const result = await fetchJson('https://openrouter.ai/api/v1/images', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + openRouterKey },
+        body: JSON.stringify({ model: 'google/gemini-2.5-flash-image', prompt, aspect_ratio: '4:3', response_format: 'b64_json' })
+      }, 120_000);
+      const image = result?.data?.[0];
+      if (!image?.b64_json) throw Error('image-model');
+      const binary = atob(image.b64_json);
+      bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      const signatureMime = bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255 ? 'image/jpeg' :
+        [137,80,78,71,13,10,26,10].every((x,i) => bytes[i] === x) ? 'image/png' : '';
+      mime = image.media_type === 'image/png' ? 'image/png' : image.media_type === 'image/jpeg' ? 'image/jpeg' : signatureMime;
+      if (!mime || mime !== signatureMime || bytes.length > LIMIT) throw Error('image-model');
+      creator = 'AI-generated with Google Gemini via OpenRouter';
+      sourcePage = 'https://openrouter.ai/docs/guides/overview/multimodal/image-generation';
+      license = 'AI-generated; provider terms apply';
+      licenseUrl = 'https://openrouter.ai/terms';
+      return { bytes, mime, sourcePage, sourceId: 'ai-generated:' + word.term_key, creator, license,
+        licenseUrl, description: `AI-generated photo illustrating ${word.term}: ${word.meaning}` };
+    } catch (error) { if (!geminiKey) throw error; }
+  }
+  if (geminiKey) {
+    const result = await fetchJson('https://generativelanguage.googleapis.com/v1beta/interactions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
+      body: JSON.stringify({ model: 'gemini-3.1-flash-lite-image', input: prompt, store: false,
+        response_format: [{ type: 'image', mime_type: 'image/jpeg', aspect_ratio: '4:3', image_size: '1K' }] })
+    }, 120_000);
+    let image = result?.output_image;
+    if (!image?.data && Array.isArray(result?.output)) image = result.output.find((x: any) => x?.type === 'image' && x?.data);
+    if (!image?.data || image.mime_type && image.mime_type !== 'image/jpeg') throw Error('image-model');
+    const binary = atob(image.data); bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+    mime = 'image/jpeg'; creator = 'AI-generated with Google Gemini';
+    sourcePage = 'https://ai.google.dev/gemini-api/docs/image-generation';
+    license = 'AI-generated; see Gemini API terms'; licenseUrl = 'https://ai.google.dev/gemini-api/terms';
+    if (!bytes.length || bytes.length > LIMIT || !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)) throw Error('image-model');
+    return { bytes, mime, sourcePage, sourceId: 'ai-generated:' + word.term_key, creator, license,
+      licenseUrl, description: `AI-generated photo illustrating ${word.term}: ${word.meaning}` };
+  }
+  throw Error('image-provider-unconfigured');
 }
 
 async function b2Credentials(base: string, service: string) {
@@ -283,7 +311,7 @@ async function patchJob(base: string, service: string, id: string, data: Record<
   if (!res.ok) throw Error('job');
 }
 
-async function runBatch(base: string, service: string, studentBucket: string, apiKey: string, jobId: string,
+async function runBatch(base: string, service: string, studentBucket: string, openRouterKey: string, geminiKey: string, jobId: string,
   items: JobItem[], remaining: JobItem[]) {
   await patchJob(base, service, jobId, { status: 'running' });
   const existing = await catalogKeys(base, service);
@@ -303,14 +331,14 @@ async function runBatch(base: string, service: string, studentBucket: string, ap
         try { photo = await commonsPhoto(word); } catch { photo = null; }
         if (photo && existing.sources.has(photo.sourceId)) photo = null;
       }
-      if (!photo) photo = await generatedPhoto(word, apiKey);
+      if (!photo) photo = await generatedPhoto(word, openRouterKey, geminiKey);
       try {
         const stored = await uploadB2(photo, creds, studentBucket);
         await register(base, service, word, photo, stored);
       } catch (e) {
         // A concurrent task may select the same Commons file; never reuse it.
         if (!photo.sourceId.startsWith('http') || !(e instanceof Error) || e.message !== 'catalog-conflict') throw e;
-        photo = await generatedPhoto(word, apiKey);
+        photo = await generatedPhoto(word, openRouterKey, geminiKey);
         const stored = await uploadB2(photo, creds, studentBucket);
         await register(base, service, word, photo, stored);
       }
@@ -348,8 +376,9 @@ Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (req.method !== 'POST') return reply({ error: 'Method not allowed' }, 405);
   const env = (k: string) => Deno.env.get(k) || '';
-  const service = env('SUPABASE_SERVICE_ROLE_KEY'), base = env('SUPABASE_URL'), student = env('B2_BUCKET_ID'), gemini = env('GEMINI_API_KEY');
-  if (!service || !base || !student || !gemini) return reply({ error: 'Worker is not configured' }, 503);
+  const service = env('SUPABASE_SERVICE_ROLE_KEY'), base = env('SUPABASE_URL'), student = env('B2_BUCKET_ID');
+  const openRouter = env('OPENROUTER_API_KEY'), gemini = env('GEMINI_API_KEY');
+  if (!service || !base || !student || (!openRouter && !gemini)) return reply({ error: 'Worker is not configured' }, 503);
   let body: any;
   try { body = await decodeInput(req); } catch { return reply({ error: 'Invalid request' }, 400); }
   const internal = req.headers.get('x-orbit-worker-key') === service;
@@ -388,7 +417,7 @@ Deno.serve(async req => {
     if (!jobId) return reply({ error: 'Could not create import job' }, 503);
     items = input.slice(0, BATCH); remaining = input.slice(BATCH);
   }
-  const task = runBatch(base, service, student, gemini, jobId, items, remaining).catch(async () => {
+  const task = runBatch(base, service, student, openRouter, gemini, jobId, items, remaining).catch(async () => {
     try { await patchJob(base, service, jobId, { status: 'partial', last_error: 'Batch stopped; safely retry the same manifest.' }); } catch {}
   });
   const runtime = (globalThis as any).EdgeRuntime;
