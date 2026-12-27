@@ -110,14 +110,16 @@ async function batch(base: string, key: string, bucket: string, job: string, ite
   const sources = new Set((rows || []).map((x: any) => x.metadata?.source_id).filter(Boolean));
   const c = await credentials(base, key, bucket);
   let firstFailure = '';
-  const results = await Promise.all(items.map(async w => {
+  const importOne = async (w: any) => {
     if (existing.has(w.term_key)) return true;
     try {
       const photo = await candidateFor(w); if (!photo || sources.has(photo.source)) throw Error('no-unique-relevant-photo-match');
       sources.add(photo.source);
       const asset = await storeB2(photo, c, bucket); await register(base, key, w, photo, asset); existing.add(w.term_key); return true;
     } catch (e) { firstFailure ||= e instanceof Error ? e.message.slice(0, 100) : 'import-error'; return false; }
-  }));
+  };
+  const results: boolean[] = [];
+  for (let offset = 0; offset < items.length; offset += 2) results.push(...await Promise.all(items.slice(offset, offset + 2).map(importOne)));
   const ok = results.filter(Boolean).length, fail = results.length - ok, old = await countJob(base, key, job);
   await jobPatch(base, key, job, { completed: old.completed + ok, failed: old.failed + fail, last_error: fail ? `Photo import pending: ${firstFailure || 'no relevant result'}` : null });
   if (remain.length) {
