@@ -4458,6 +4458,12 @@ body.mx-no-scroll { overflow: hidden; }
   box-shadow: 0 5px 18px rgba(29, 42, 34, .09);
 }
 .dv-illustration.is-idiom { width: min(100%, 23rem); aspect-ratio: 1 / 1; }
+.dv-photo-figure { width: min(100%, 27rem); align-self: center; margin: 0.2rem auto 0.45rem; }
+.dv-photo-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.dv-photo-credit { margin-top: 0.32rem; color: #64748b; font-size: 0.67rem; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
+.dv-photo-credit a { color: #496458; text-decoration: underline; text-underline-offset: 2px; }
+.dv-photo-figure.is-pending { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 1px dashed #cbd5d1; border-radius: 1rem; background: linear-gradient(135deg,#f2f6f2,#f7f2e8); }
+.dv-photo-pending { color: #64748b; font-size: 0.82rem; font-weight: 600; }
 .dv-card-top { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .dv-badge { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #1e3a2f; }
 .dv-pos-pill {
@@ -7303,6 +7309,9 @@ html[data-theme="dark"] .app-dialog .dv-card,
 html[data-theme="dark"] .app-dialog .dv-stats > div,
 html[data-theme="dark"] .app-dialog .dv-preview,
 html[data-theme="dark"] .app-dialog .dv-stage { background-color: #202a25; color: #e0e9df; }
+html[data-theme="dark"] .app-dialog .dv-photo-figure.is-pending { background: #29362e; border-color: #435247; }
+html[data-theme="dark"] .app-dialog .dv-photo-credit { color: #b6c4b7; }
+html[data-theme="dark"] .app-dialog .dv-photo-credit a { color: #b8d0c0; }
 html[data-theme="dark"] .app-dialog .dv-illustration {
   border-color: #435247;
   background: #29362e;
@@ -278300,6 +278309,87 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
   };
 }());
 </script>
+  <script>/* Daily VARC's small, public image index. Image bytes themselves are served by
+   the hash-verifying Supabase site-content function from the private B2 bucket.
+   Each image row carries its source and license so attribution stays visible. */
+(function (root) {
+  'use strict';
+  var config = root.ORBIT_CONFIG || {};
+  var base = config.supabaseUrl || '';
+  var key = config.supabaseKey || '';
+  var assetPattern = /^site-assets\/sha256-[a-f0-9]{64}\.(?:png|jpg|jpeg)$/;
+  var keyPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  var entries = Object.create(null);
+  var state = { ready: false, error: false };
+
+  function termKey(term) {
+    return String(term || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 120);
+  }
+  function validRow(row) {
+    var m = row && row.metadata;
+    return row && assetPattern.test(row.asset || '') && m && typeof m === 'object' &&
+      keyPattern.test(m.term_key || '') && typeof m.term === 'string' && m.term.length <= 160 &&
+      typeof m.meaning === 'string' && m.meaning.length <= 1200 &&
+      typeof m.alt === 'string' && m.alt.length <= 500 &&
+      /^https:\/\//.test(m.source_page || '') && /^https:\/\//.test(m.license_url || '') &&
+      typeof m.creator === 'string' && m.creator.length <= 300 &&
+      typeof m.license === 'string' && m.license.length <= 100;
+  }
+  function url(asset) {
+    return base + '/functions/v1/site-content?asset=' + encodeURIComponent(asset);
+  }
+  function install(rows) {
+    var next = Object.create(null);
+    rows.forEach(function (row) {
+      if (!validRow(row)) return;
+      var m = row.metadata;
+      // A collision is not resolved by order: skip ambiguous headwords.
+      if (next[m.term_key]) { delete next[m.term_key]; next[m.term_key] = false; return; }
+      if (next[m.term_key] === false) return;
+      next[m.term_key] = { asset: row.asset, url: url(row.asset), term: m.term,
+        meaning: m.meaning, alt: m.alt, creator: m.creator, license: m.license,
+        licenseUrl: m.license_url, sourcePage: m.source_page };
+    });
+    Object.keys(next).forEach(function (k) { if (!next[k]) delete next[k]; });
+    entries = next;
+    state.ready = true;
+    try { root.dispatchEvent(new root.CustomEvent('orbit:daily-images-ready')); } catch (e) {}
+  }
+
+  // Probe-only injection keeps the DOM flow deterministic and never runs on a
+  // deployed page. Production entries always come from the read-only catalog.
+  if (root.__ORBIT_DAILY_IMAGES_TEST__) {
+    install(root.__ORBIT_DAILY_IMAGES_TEST__);
+  } else if (typeof root.fetch === 'function' &&
+      /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base) && key) {
+    var controller = typeof root.AbortController === 'function' ? new root.AbortController() : null;
+    var timer = root.setTimeout(function () { if (controller) controller.abort(); }, 15000);
+    root.fetch(base + '/rest/v1/orbit_site_catalog?kind=eq.daily-image&select=asset,metadata&order=asset.asc&limit=1000', {
+      credentials: 'omit', headers: { apikey: key, Authorization: 'Bearer ' + key },
+      ...(controller ? { signal: controller.signal } : {})
+    }).then(function (res) {
+      if (!res.ok) throw Error('catalog unavailable');
+      return res.json();
+    }).then(function (rows) {
+      if (!Array.isArray(rows) || rows.length > 1000) throw Error('invalid catalog');
+      install(rows);
+    }).catch(function () {
+      state.error = true; state.ready = true;
+      try { root.dispatchEvent(new root.CustomEvent('orbit:daily-images-ready')); } catch (e) {}
+    }).finally(function () { root.clearTimeout(timer); });
+  } else {
+    state.ready = true;
+  }
+
+  root.ORBIT_DAILY_IMAGES = {
+    get: function (term) { return entries[termKey(term)] || null; },
+    url: url,
+    canonicalKey: termKey,
+    get status() { return { ready: state.ready, error: state.error, count: Object.keys(entries).length }; }
+  };
+}(window));
+</script>
   <script>/*
  * ORBIT DAILY VARC
  * Three independent daily tracks, built from the two supplied PDFs and an
@@ -278646,12 +278736,55 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
   }
 
   function illustrationImage(item, isIdiom) {
-    var image = el('img', 'dv-illustration' + (isIdiom ? ' is-idiom' : ''));
-    image.src = learningIllustration(item, isIdiom);
-    image.alt = 'Illustrated scene for ' + item.term + ': ' + item.meaning;
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    return image;
+    // Idioms retain their existing story cues. Vocabulary uses only a real,
+    // catalogued photo with recorded attribution; never disguise a generated
+    // generic drawing as the word's meaning.
+    if (!isIdiom) {
+      var catalog = window.ORBIT_DAILY_IMAGES;
+      var photo = catalog && catalog.get ? catalog.get(item.term) : null;
+      var figure = el('figure', 'dv-photo-figure');
+      if (!photo) {
+        figure.classList.add('is-pending');
+        figure.setAttribute('role', 'img');
+        figure.setAttribute('aria-label', 'A topic-matched photo for ' + item.term + ' is being prepared.');
+        figure.append(el('span', 'dv-photo-pending', 'Photo being prepared'));
+        return figure;
+      }
+      var image = el('img', 'dv-illustration dv-photo-image');
+      image.src = photo.url;
+      image.alt = item.term + ': ' + (photo.alt || item.meaning);
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.referrerPolicy = 'no-referrer';
+      image.addEventListener('error', function () {
+        figure.classList.add('is-pending');
+        image.remove();
+        figure.append(el('span', 'dv-photo-pending', 'Photo temporarily unavailable'));
+      }, { once: true });
+      figure.append(image);
+      var credit = el('figcaption', 'dv-photo-credit');
+      if (photo.sourcePage) {
+        var source = el('a', '', 'Photo: ' + photo.creator);
+        source.href = photo.sourcePage;
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        credit.append(source);
+      } else credit.append(document.createTextNode('Photo by ' + photo.creator));
+      credit.append(document.createTextNode(' · '));
+      var license = el('a', '', photo.license);
+      license.href = photo.licenseUrl;
+      license.target = '_blank';
+      license.rel = 'noopener noreferrer';
+      credit.append(license);
+      figure.append(credit);
+      return figure;
+    }
+    var idiomImage = el('img', 'dv-illustration is-idiom');
+    idiomImage.src = learningIllustration(item, true);
+    idiomImage.alt = 'Illustrated scene for ' + item.term + ': ' + item.meaning;
+    idiomImage.loading = 'lazy';
+    idiomImage.decoding = 'async';
+    return idiomImage;
   }
 
   var idiomMemoryHooks = {
@@ -279077,6 +279210,12 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
       var db = document.getElementById('content-dialog');
       if (db) db.scrollTop = 0;
     }
+
+    // The catalog is fetched once at page load. If it resolves while a student
+    // is already learning, redraw the current card so its real B2 photo appears.
+    window.addEventListener('orbit:daily-images-ready', function () {
+      if (root.isConnected && phaseTag.textContent === 'LEARN') drawCard();
+    }, { once: true });
 
     // ---- the passage (RC only) --------------------------------------------
     function drawPassage() {

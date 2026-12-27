@@ -363,6 +363,7 @@ def build():
         '/*__DAILY__*/': 'src/daily-varc.js',
         '/*__DAILY_QA_DATA__*/': 'src/daily-qa-data.js',
         '/*__DAILY_QA__*/': 'src/daily-qa.js',
+        '/*__DAILY_IMAGES__*/': 'src/daily-varc-images.js',
         '/*__B2_LEARNING__*/': 'src/b2-learning.js',
         '/*__APP__*/': 'src/app.js',
         '/*__ACCOUNTS__*/': 'src/accounts.js',

@@ -140,6 +140,19 @@ function boot() {
       window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
       window.HTMLDialogElement.prototype.close = function () { this.open = false; };
       window.scrollTo = () => {};
+      const allWords = new Map();
+      DATA.lessons.forEach((lesson) => (lesson.vocabulary.cards || []).forEach((item) => {
+        const key = item.term.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 120);
+        if (!allWords.has(key)) allWords.set(key, item);
+      }));
+      window.__ORBIT_DAILY_IMAGES_TEST__ = Array.from(allWords.entries()).map(([key, item], i) => ({
+        asset: 'site-assets/sha256-' + String(i + 1).padStart(64, '0') + '.jpg',
+        metadata: { term_key: key, term: item.term, meaning: item.meaning,
+          alt: 'Photo illustrating ' + item.term + ': ' + item.meaning,
+          source_page: 'https://commons.wikimedia.org/wiki/File:Test_' + (i + 1) + '.jpg',
+          creator: 'Test contributor', license: 'CC BY 4.0', license_url: 'https://creativecommons.org/licenses/by/4.0/' }
+      }));
     }
   });
   return dom.window;
@@ -270,14 +283,14 @@ check('each track has its own start button',
   dash.querySelectorAll('.dv-track .solid-button').length === 3,
   String(dash.querySelectorAll('.dv-track .solid-button').length));
 
-// ---- every vocabulary headword has its own stable visual cue ------------
+// ---- every vocabulary headword maps to its own licensed B2 photo ----------
 const expectedWords = new Set(DATA.lessons.flatMap((lesson) =>
   (lesson.vocabulary.cards || []).map((item) => item.term.toLowerCase())));
 const wordIllustrations = new Map();
 const visibleIllustrations = new Set();
 let missingIllustrations = 0;
-let wordSceneMismatches = 0;
 let inaccessibleIllustrations = 0;
+let missingAttribution = 0;
 let inconsistentRevisions = 0;
 DATA.lessons.forEach((lesson) => {
   const imageRoot = doc.createElement('div');
@@ -286,15 +299,14 @@ DATA.lessons.forEach((lesson) => {
   let imageGuard = 0;
   while ($('.dv-phase', imageRoot).textContent === 'LEARN' && imageGuard++ < 80) {
     const word = $('.dv-term-xl', imageRoot).textContent.trim().toLowerCase();
-    const image = $('.dv-illustration', imageRoot);
-    if (!image || !image.src.startsWith('data:image/svg+xml')) {
+    const image = $('.dv-photo-image', imageRoot);
+    const figure = $('.dv-photo-figure', imageRoot);
+    if (!image || !image.src.includes('/functions/v1/site-content?asset=site-assets%2Fsha256-') || !figure) {
       missingIllustrations += 1;
     } else {
-      if (!image.alt.startsWith('Illustrated scene for ')) inaccessibleIllustrations += 1;
-      const svg = decodeURIComponent(image.src.slice(image.src.indexOf(',') + 1))
-        .replace(/ aria-label="[^"]*"/, '');
-      visibleIllustrations.add(svg);
-      if (word === 'tawdry' && !/data-scene="tawdry-display"/.test(svg)) wordSceneMismatches += 1;
+      if (!image.alt.toLowerCase().startsWith(word + ':')) inaccessibleIllustrations += 1;
+      if (!$('figcaption a[href*="creativecommons.org"], figcaption a[href*="pexels.com/license"]', figure)) missingAttribution += 1;
+      visibleIllustrations.add(image.src);
       if (wordIllustrations.has(word) && wordIllustrations.get(word) !== image.src) inconsistentRevisions += 1;
       wordIllustrations.set(word, image.src);
     }
@@ -304,16 +316,16 @@ DATA.lessons.forEach((lesson) => {
 });
 check('all 824 headwords are represented by the daily course data',
   expectedWords.size === DATA.totalWords, `${expectedWords.size} unique words / ${DATA.totalWords} declared`);
-check('every vocabulary card gets a semantic SVG image with useful alt text',
+check('every vocabulary card uses a hash-gated B2 photo with useful alt text',
   missingIllustrations === 0 && inaccessibleIllustrations === 0,
   `missing:${missingIllustrations} inaccessible:${inaccessibleIllustrations}`);
-check('every distinct word has a visually distinct image and revisions reuse the same one',
+check('every distinct word has a unique photo and revisions reuse the same asset',
   wordIllustrations.size === expectedWords.size && inconsistentRevisions === 0
     && new Set(wordIllustrations.values()).size === expectedWords.size
     && visibleIllustrations.size === expectedWords.size,
-  `words:${wordIllustrations.size}/${expectedWords.size} visible:${visibleIllustrations.size} inconsistent:${inconsistentRevisions}`);
-check('an easily confused abstract quality gets its own concrete topic-matched scene',
-  wordSceneMismatches === 0, `${wordSceneMismatches} mismatched Tawdry scenes`);
+  `words:${wordIllustrations.size}/${expectedWords.size} assets:${visibleIllustrations.size} inconsistent:${inconsistentRevisions}`);
+check('every vocabulary photo shows source/license attribution',
+  missingAttribution === 0, `${missingAttribution} missing attribution links`);
 
 const expectedIdioms = new Set(DATA.lessons.flatMap((lesson) =>
   (lesson.idioms.cards || []).map((item) => item.term.toLowerCase())));
