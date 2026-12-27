@@ -139,7 +139,7 @@ async function verifyPublisher(base: string, service: string, token: string) {
 
 function allowedLicense(name: string) {
   const n = name.trim().toLowerCase();
-  return n === 'cc0' || n === 'public domain' || n === 'public domain mark' ||
+  return ['cc0', 'cc0 1.0', 'public domain', 'public domain mark', 'pdm', 'by', 'by-sa'].includes(n) ||
     /^cc by(?:-sa)?(?:\s|$)/.test(n);
 }
 function tokenRoot(token: string) {
@@ -147,6 +147,8 @@ function tokenRoot(token: string) {
   if (token.length > 6 && token.endsWith('ing')) return token.slice(0, -3);
   if (token.length > 5 && token.endsWith('ed')) return token.slice(0, -2);
   if (token.length > 5 && token.endsWith('ies')) return token.slice(0, -3) + 'y';
+  if (token.length > 5 && token.endsWith('ance')) return token.slice(0, -4) + 'ant';
+  if (token.length > 5 && token.endsWith('ence')) return token.slice(0, -4) + 'ent';
   if (token.length > 5 && token.endsWith('es')) return token.slice(0, -2);
   if (token.length > 4 && token.endsWith('s')) return token.slice(0, -1);
   return token;
@@ -210,6 +212,61 @@ async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
   if (!response.ok) throw Error('image-download');
   const mime = (response.headers.get('content-type') || '').split(';')[0].toLowerCase();
   if (!['image/jpeg','image/png'].includes(mime)) throw Error('image-type');
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (!bytes.length || bytes.length > LIMIT || (mime === 'image/jpeg' && !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)) ||
+      (mime === 'image/png' && ![137,80,78,71,13,10,26,10].every((x,i)=>bytes[i]===x))) throw Error('image-size');
+  return { ...best, bytes, mime };
+}
+
+let openverseRateLimited = false;
+async function searchOpenverse(url: string) {
+  if (openverseRateLimited) return { results: [] };
+  const response = await fetch(url, { signal: AbortSignal.timeout(25_000),
+    headers: { 'User-Agent': 'OrbitDailyVARC/1.0 (educational vocabulary cards)' } });
+  if (response.status === 429) { openverseRateLimited = true; return { results: [] }; }
+  if (!response.ok) throw Error('provider:' + response.status);
+  if (Number(response.headers.get('x-ratelimit-available-anon_search')) === 0) openverseRateLimited = true;
+  return await response.json();
+}
+
+async function openversePhoto(word: JobItem): Promise<Candidate | null> {
+  const usageTerms = tokens(word.usage || '').filter(token => !tokens(word.term).includes(token));
+  const discovery = [...(word.synonyms || []).slice(0, 3), ...usageTerms.slice(0, 3)];
+  const queries = [...new Set([word.term, discovery.join(' ')])].filter(Boolean);
+  let best: (Candidate & { score: number; url: string }) | null = null;
+  for (const query of queries) {
+    if (openverseRateLimited) break;
+    const url = new URL('https://api.openverse.org/v1/images/');
+    url.search = new URLSearchParams({ q: query, license_type: 'commercial', page_size: '20', page: '1' }).toString();
+    const data = await searchOpenverse(url.toString());
+    for (const image of Array.isArray(data?.results) ? data.results : []) {
+      const licenseName = String(image.license || '').toLowerCase();
+      if (!allowedLicense(licenseName) || !Number.isFinite(image.width) || !Number.isFinite(image.height) ||
+          image.width < 600 || image.height < 400 || (image.filetype && !['jpg', 'jpeg', 'png'].includes(String(image.filetype).toLowerCase()))) continue;
+      const title = htmlText(image.title || '');
+      const tags = Array.isArray(image.tags) ? image.tags.map((tag: any) => htmlText(tag?.name || '')).filter(Boolean).join(' ') : '';
+      const description = htmlText(image.description || tags);
+      if (/(diagram|illustration|drawing|engraving|woodcut|lithograph|map|logo|icon|chart|screenshot|poster|painting|sculpture|coat of arms|3d[- ]render|computer[- ]generated|digital art|book cover|album cover)/i.test(title + ' ' + description)) continue;
+      const score = scoreCandidate(word, title, description);
+      const downloadUrl = typeof image.thumbnail === 'string' ? image.thumbnail : image.url;
+      const sourcePage = typeof image.foreign_landing_url === 'string' ? image.foreign_landing_url : '';
+      const licenseUrl = typeof image.license_url === 'string' ? image.license_url : '';
+      if (score < 0.30 || !/^https:\/\//.test(downloadUrl || '') || !/^https:\/\//.test(sourcePage) || !/^https:\/\//.test(licenseUrl)) continue;
+      const version = typeof image.license_version === 'string' ? ` ${image.license_version}` : '';
+      const fileType = String(image.filetype || '').toLowerCase();
+      const candidate = { score, url: downloadUrl, mime: fileType === 'png' ? 'image/png' : fileType === 'jpg' || fileType === 'jpeg' ? 'image/jpeg' : '',
+        sourcePage, sourceId: `openverse:${String(image.id || sourcePage)}`, creator: htmlText(image.creator || image.attribution || 'Creator not identified by Openverse'),
+        license: licenseName === 'cc0' ? 'CC0 1.0' : licenseName === 'pdm' ? 'Public Domain Mark' : `CC ${licenseName.toUpperCase()}${version}`,
+        licenseUrl, description: description || title, imageType: 'licensed-photo' as const };
+      if (!best || candidate.score > best.score) best = candidate;
+    }
+    if (best && best.score >= 0.62) break;
+  }
+  if (!best) return null;
+  const response = await fetch(best.url, { signal: AbortSignal.timeout(30_000), headers: { 'User-Agent': 'OrbitDailyVARC/1.0' } });
+  if (!response.ok) throw Error('image-download');
+  const mime = (response.headers.get('content-type') || '').split(';')[0].toLowerCase();
+  if (!['image/jpeg', 'image/png'].includes(mime) || (best.mime && mime !== best.mime)) throw Error('image-type');
   const bytes = new Uint8Array(await response.arrayBuffer());
   if (!bytes.length || bytes.length > LIMIT || (mime === 'image/jpeg' && !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)) ||
       (mime === 'image/png' && ![137,80,78,71,13,10,26,10].every((x,i)=>bytes[i]===x))) throw Error('image-size');
@@ -362,7 +419,8 @@ async function runBatch(base: string, service: string, studentBucket: string, op
         if (!bytes.length || bytes.length > LIMIT || !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255) || !/^image\//.test(r.headers.get('content-type') || '')) throw Error('source');
         photo = { ...seed, bytes, mime: 'image/jpeg' };
       } else {
-        try { photo = await commonsPhoto(word); } catch { photo = null; }
+        try { photo = await openversePhoto(word); } catch { photo = null; }
+        if (!photo) try { photo = await commonsPhoto(word); } catch { photo = null; }
         if (photo && existing.sources.has(photo.sourceId)) photo = null;
       }
       if (!photo) photo = await generatedPhoto(word, openRouterKey, geminiKey);
