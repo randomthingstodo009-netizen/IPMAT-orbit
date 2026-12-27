@@ -1199,16 +1199,29 @@ window.ORBIT_QA_FORMULAS = {
   const video = (title, channel, note, url, subject) => ({ title, channel, note, url, subject });
   const playlistWatch = (id, playlist) => `https://www.youtube.com/watch?v=${id}&list=${playlist}`;
 
+  const arithmeticList = 'PLxyv2AaZ_Odvel88eTOp-6f0RKmQpIlWL';
   const algebraList = 'PLxyv2AaZ_Odt_ajPQuZz5Zu1ev6SocYuB';
+  const ipmatGeometryList = 'PLxyv2AaZ_Odsyx38HvJP_IxvvE_svrwAe';
   const geometryList = 'PLG4bwc5fquziUvO3dlzG0MW9vqi3epud4';
   const numberList = 'PLxyv2AaZ_Odu5M6MLRUtpsehDtZV4B5xe';
+  const ipmatQuantPractice = 'PLxyv2AaZ_OdtWQwfISL4yEvtj0sX-5-19';
   const modernList = 'PLlxE9WKuvDj8AeQ_874zt_n2YhQdk5R4B';
   const pcList = 'PLG4bwc5fquzio-ijSv5E5ijVMXe64ardb';
 
+  Object.assign(areas.Arithmetic, {
+    videoLabel: 'IPMAT Arithmetic foundations and practice',
+    video: video('IPMAT Arithmetic & Quantitative Aptitude Playlist', 'iQuanta', 'IPMAT-focused arithmetic and quant lessons; use the area topics to select a focused class', `https://www.youtube.com/playlist?list=${arithmeticList}`),
+    additionalVideos: [
+      video('IPMAT Indore Quantitative Aptitude | 250 Practice Questions', 'iQuanta', 'Mixed IPMAT Quant practice across topics; question solutions, not a substitute for topic instruction', `https://www.youtube.com/playlist?list=${ipmatQuantPractice}`, 'IPMAT mixed-topic practice'),
+      video('CAT 2026 Arithmetic Marathon: 50+ Must-Solve Questions', 'iQuanta', 'Six-hour CAT-level mixed arithmetic practice; supplementary depth, not IPMAT-targeted instruction', 'https://www.youtube.com/watch?v=2cApHi-CUak', 'CAT-level supplementary'),
+      video('Arithmetic One Shot | Complete Revision for CAT 2026', 'Arun Sharma', 'Long-form CAT revision across arithmetic topics; supplementary only, not an IPMAT course', 'https://www.youtube.com/watch?v=sjgsnLSZXLI', 'CAT-level supplementary')
+    ]
+  });
+
   Object.assign(areas.Algebra, {
-    videoLabel: 'Complete Algebra lesson series',
+    videoLabel: 'Complete IPMAT Algebra lesson series',
     video: video('IPMAT Quantitative Aptitude Playlist | Algebra Complete', 'iQuanta', '39-video IPMAT Algebra course · concepts from basics through functions, progressions and binomial theorem', playlistWatch('1T92Ht3ytSw', algebraList)),
-    additionalVideos: [video('CAT 2026 Algebra Marathon 4-Hour Non-Stop (Part 2)', 'Rodha', '4h 8m marathon · quadratics, functions, logarithms, inequalities, progressions and CAT-level practice', 'https://www.youtube.com/watch?v=xY9b9gGk_vA')]
+    additionalVideos: [video('CAT 2026 Algebra Marathon 4-Hour Non-Stop (Part 2)', 'Rodha', '4h 8m marathon · quadratics, functions, logarithms, inequalities, progressions and CAT-level practice; supplementary, not IPMAT-specific', 'https://www.youtube.com/watch?v=xY9b9gGk_vA', 'CAT-level supplementary')]
   });
   const algebra = areas.Algebra.topics;
   algebra.find(t => t.key === 'Linear Equations & Systems').video = video('IPMAT Algebra 1 | Linear Equations', 'iQuanta', 'IPMAT lesson 1 · concepts and worked questions', playlistWatch('1T92Ht3ytSw', algebraList), 'Linear equations & systems');
@@ -1232,9 +1245,12 @@ window.ORBIT_QA_FORMULAS = {
   ];
 
   Object.assign(areas.Geometry, {
-    videoLabel: 'Complete Geometry lesson series',
-    video: video('Geometry for CAT 2027 | Complete Quant Course', 'Rodha', '49-video course · triangles, circles, quadrilaterals, mensuration and advanced practice', playlistWatch('rUI1bbCvk7E', geometryList)),
-    additionalVideos: [video('CAT 2026 Ultimate Geometry Marathon | Important Questions & Tricks', 'iQuanta', '8h 20m revision marathon · triangles, circles, quadrilaterals, polygons and mensuration', 'https://www.youtube.com/watch?v=Ti_cjhVupOY')]
+    videoLabel: 'IPMAT Geometry lesson series',
+    video: video('IPMAT Geometry Playlist', 'iQuanta', 'Topic-organized Geometry playlist for IPMAT preparation; use the topic cards below for focused lessons', `https://www.youtube.com/playlist?list=${ipmatGeometryList}`),
+    additionalVideos: [
+      video('CAT 2026 Ultimate Geometry Marathon | Important Questions & Tricks', 'iQuanta', '8h 20m CAT-level revision and practice; supplementary breadth, not an IPMAT-specific course', 'https://www.youtube.com/watch?v=Ti_cjhVupOY', 'CAT-level supplementary'),
+      video('Geometry for CAT 2027 | Complete Quant Course', 'Rodha', '49-video CAT-level course · triangles, circles, quadrilaterals, mensuration and advanced practice; supplementary depth', playlistWatch('rUI1bbCvk7E', geometryList), 'CAT-level supplementary')
+    ]
   });
   const geometry = areas.Geometry.topics;
   geometry.find(t => t.key === 'Triangles & Similarity').video = video('Triangles 6 | Similarity Rules & Ratios', 'Rodha', 'Geometry course lesson · triangle similarity and ratios', playlistWatch('GAWnMfYzQKQ', geometryList), 'Triangles & similarity');
@@ -1276,9 +1292,12 @@ window.ORBIT_QA_FORMULAS = {
   numbers.find(t => t.key === 'Set Counting').video = video('Overlapping Sets 1 | Quant Modern Maths', 'MBA Wallah', 'Topic lesson · two-set and three-set counting with Venn diagrams', playlistWatch('7UynLIXbgmM', modernList), 'Set counting');
 
   Object.assign(areas['Modern Maths'], {
-    videoLabel: 'Core Modern Maths lesson series',
-    video: video('Overlapping Sets 1 | Quant Modern Maths', 'MBA Wallah', 'Modern Maths series · sets, statistics, P&C, progressions and probability', playlistWatch('7UynLIXbgmM', modernList)),
-    additionalVideos: [video('Permutations, Combinations and Probability | Complete Quant Course', 'Rodha', '24-video course · counting, arrangements, distributions, circular permutations and probability', playlistWatch('8kvqSY1-W5Y', pcList))]
+    videoLabel: 'Mixed IPMAT Quant practice',
+    video: video('IPMAT Indore Quantitative Aptitude | 250 Practice Questions', 'iQuanta', 'Mixed IPMAT Quant question bank; useful for applied practice, not a sequenced Modern Maths concept course', `https://www.youtube.com/playlist?list=${ipmatQuantPractice}`),
+    additionalVideos: [
+      video('Overlapping Sets 1 | Quant Modern Maths', 'MBA Wallah', 'Broader Modern Maths topic series with sets, statistics, P&C, progressions and probability; not IPMAT-specific', playlistWatch('7UynLIXbgmM', modernList), 'Broader Quant concepts'),
+      video('Permutations, Combinations and Probability | Complete Quant Course', 'Rodha', '24-video CAT-level course · counting, arrangements, distributions, circular permutations and probability; supplementary depth', playlistWatch('8kvqSY1-W5Y', pcList), 'CAT-level supplementary')
+    ]
   });
   const modern = areas['Modern Maths'].topics;
   modern.find(t => t.key === 'Permutations & Combinations').video = video('Permutations and Combinations 1 | Fundamental Principle of Counting', 'Rodha', 'Complete course begins with counting basics, then builds through arrangements and selections', playlistWatch('8kvqSY1-W5Y', pcList), 'Permutations & combinations');

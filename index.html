@@ -270500,16 +270500,29 @@ window.ORBIT_QA_FORMULAS = {
   const video = (title, channel, note, url, subject) => ({ title, channel, note, url, subject });
   const playlistWatch = (id, playlist) => `https://www.youtube.com/watch?v=${id}&list=${playlist}`;
 
+  const arithmeticList = 'PLxyv2AaZ_Odvel88eTOp-6f0RKmQpIlWL';
   const algebraList = 'PLxyv2AaZ_Odt_ajPQuZz5Zu1ev6SocYuB';
+  const ipmatGeometryList = 'PLxyv2AaZ_Odsyx38HvJP_IxvvE_svrwAe';
   const geometryList = 'PLG4bwc5fquziUvO3dlzG0MW9vqi3epud4';
   const numberList = 'PLxyv2AaZ_Odu5M6MLRUtpsehDtZV4B5xe';
+  const ipmatQuantPractice = 'PLxyv2AaZ_OdtWQwfISL4yEvtj0sX-5-19';
   const modernList = 'PLlxE9WKuvDj8AeQ_874zt_n2YhQdk5R4B';
   const pcList = 'PLG4bwc5fquzio-ijSv5E5ijVMXe64ardb';
 
+  Object.assign(areas.Arithmetic, {
+    videoLabel: 'IPMAT Arithmetic foundations and practice',
+    video: video('IPMAT Arithmetic & Quantitative Aptitude Playlist', 'iQuanta', 'IPMAT-focused arithmetic and quant lessons; use the area topics to select a focused class', `https://www.youtube.com/playlist?list=${arithmeticList}`),
+    additionalVideos: [
+      video('IPMAT Indore Quantitative Aptitude | 250 Practice Questions', 'iQuanta', 'Mixed IPMAT Quant practice across topics; question solutions, not a substitute for topic instruction', `https://www.youtube.com/playlist?list=${ipmatQuantPractice}`, 'IPMAT mixed-topic practice'),
+      video('CAT 2026 Arithmetic Marathon: 50+ Must-Solve Questions', 'iQuanta', 'Six-hour CAT-level mixed arithmetic practice; supplementary depth, not IPMAT-targeted instruction', 'https://www.youtube.com/watch?v=2cApHi-CUak', 'CAT-level supplementary'),
+      video('Arithmetic One Shot | Complete Revision for CAT 2026', 'Arun Sharma', 'Long-form CAT revision across arithmetic topics; supplementary only, not an IPMAT course', 'https://www.youtube.com/watch?v=sjgsnLSZXLI', 'CAT-level supplementary')
+    ]
+  });
+
   Object.assign(areas.Algebra, {
-    videoLabel: 'Complete Algebra lesson series',
+    videoLabel: 'Complete IPMAT Algebra lesson series',
     video: video('IPMAT Quantitative Aptitude Playlist | Algebra Complete', 'iQuanta', '39-video IPMAT Algebra course · concepts from basics through functions, progressions and binomial theorem', playlistWatch('1T92Ht3ytSw', algebraList)),
-    additionalVideos: [video('CAT 2026 Algebra Marathon 4-Hour Non-Stop (Part 2)', 'Rodha', '4h 8m marathon · quadratics, functions, logarithms, inequalities, progressions and CAT-level practice', 'https://www.youtube.com/watch?v=xY9b9gGk_vA')]
+    additionalVideos: [video('CAT 2026 Algebra Marathon 4-Hour Non-Stop (Part 2)', 'Rodha', '4h 8m marathon · quadratics, functions, logarithms, inequalities, progressions and CAT-level practice; supplementary, not IPMAT-specific', 'https://www.youtube.com/watch?v=xY9b9gGk_vA', 'CAT-level supplementary')]
   });
   const algebra = areas.Algebra.topics;
   algebra.find(t => t.key === 'Linear Equations & Systems').video = video('IPMAT Algebra 1 | Linear Equations', 'iQuanta', 'IPMAT lesson 1 · concepts and worked questions', playlistWatch('1T92Ht3ytSw', algebraList), 'Linear equations & systems');
@@ -270533,9 +270546,12 @@ window.ORBIT_QA_FORMULAS = {
   ];
 
   Object.assign(areas.Geometry, {
-    videoLabel: 'Complete Geometry lesson series',
-    video: video('Geometry for CAT 2027 | Complete Quant Course', 'Rodha', '49-video course · triangles, circles, quadrilaterals, mensuration and advanced practice', playlistWatch('rUI1bbCvk7E', geometryList)),
-    additionalVideos: [video('CAT 2026 Ultimate Geometry Marathon | Important Questions & Tricks', 'iQuanta', '8h 20m revision marathon · triangles, circles, quadrilaterals, polygons and mensuration', 'https://www.youtube.com/watch?v=Ti_cjhVupOY')]
+    videoLabel: 'IPMAT Geometry lesson series',
+    video: video('IPMAT Geometry Playlist', 'iQuanta', 'Topic-organized Geometry playlist for IPMAT preparation; use the topic cards below for focused lessons', `https://www.youtube.com/playlist?list=${ipmatGeometryList}`),
+    additionalVideos: [
+      video('CAT 2026 Ultimate Geometry Marathon | Important Questions & Tricks', 'iQuanta', '8h 20m CAT-level revision and practice; supplementary breadth, not an IPMAT-specific course', 'https://www.youtube.com/watch?v=Ti_cjhVupOY', 'CAT-level supplementary'),
+      video('Geometry for CAT 2027 | Complete Quant Course', 'Rodha', '49-video CAT-level course · triangles, circles, quadrilaterals, mensuration and advanced practice; supplementary depth', playlistWatch('rUI1bbCvk7E', geometryList), 'CAT-level supplementary')
+    ]
   });
   const geometry = areas.Geometry.topics;
   geometry.find(t => t.key === 'Triangles & Similarity').video = video('Triangles 6 | Similarity Rules & Ratios', 'Rodha', 'Geometry course lesson · triangle similarity and ratios', playlistWatch('GAWnMfYzQKQ', geometryList), 'Triangles & similarity');
@@ -270577,9 +270593,12 @@ window.ORBIT_QA_FORMULAS = {
   numbers.find(t => t.key === 'Set Counting').video = video('Overlapping Sets 1 | Quant Modern Maths', 'MBA Wallah', 'Topic lesson · two-set and three-set counting with Venn diagrams', playlistWatch('7UynLIXbgmM', modernList), 'Set counting');
 
   Object.assign(areas['Modern Maths'], {
-    videoLabel: 'Core Modern Maths lesson series',
-    video: video('Overlapping Sets 1 | Quant Modern Maths', 'MBA Wallah', 'Modern Maths series · sets, statistics, P&C, progressions and probability', playlistWatch('7UynLIXbgmM', modernList)),
-    additionalVideos: [video('Permutations, Combinations and Probability | Complete Quant Course', 'Rodha', '24-video course · counting, arrangements, distributions, circular permutations and probability', playlistWatch('8kvqSY1-W5Y', pcList))]
+    videoLabel: 'Mixed IPMAT Quant practice',
+    video: video('IPMAT Indore Quantitative Aptitude | 250 Practice Questions', 'iQuanta', 'Mixed IPMAT Quant question bank; useful for applied practice, not a sequenced Modern Maths concept course', `https://www.youtube.com/playlist?list=${ipmatQuantPractice}`),
+    additionalVideos: [
+      video('Overlapping Sets 1 | Quant Modern Maths', 'MBA Wallah', 'Broader Modern Maths topic series with sets, statistics, P&C, progressions and probability; not IPMAT-specific', playlistWatch('7UynLIXbgmM', modernList), 'Broader Quant concepts'),
+      video('Permutations, Combinations and Probability | Complete Quant Course', 'Rodha', '24-video CAT-level course · counting, arrangements, distributions, circular permutations and probability; supplementary depth', playlistWatch('8kvqSY1-W5Y', pcList), 'CAT-level supplementary')
+    ]
   });
   const modern = areas['Modern Maths'].topics;
   modern.find(t => t.key === 'Permutations & Combinations').video = video('Permutations and Combinations 1 | Fundamental Principle of Counting', 'Rodha', 'Complete course begins with counting basics, then builds through arrangements and selections', playlistWatch('8kvqSY1-W5Y', pcList), 'Permutations & combinations');
@@ -270931,6 +270950,13 @@ window.ORBIT_QA_FORMULAS = {
     'IPMAT/BBA-focused strategy plus parajumble practice questions; dated metrics are context, not a quality verdict'
   ));
   topic('reading-comprehension', 'rc-strategy-and-practice').videos.push(
+    {
+      url: 'https://www.youtube.com/playlist?list=PLxyv2AaZ_OdtsYZCTqWrsTKDmspMi_8Wt',
+      title: 'IPMAT Reading Comprehension Playlist | Exact IPMAT Level RCs',
+      channel: 'iQuanta IPMAT Preparation',
+      duration: 'Playlist',
+      note: 'IPMAT-specific passage-practice collection, described by the publisher as exam-level RCs; use alongside the individual strategy and worked-passage lessons. Playlist coverage varies by entry. Reviewed 18 Dec 2026; playlist engagement metrics are not used as a quality score.'
+    },
     video(
       'https://www.youtube.com/watch?v=HBViB8jknG4',
       'How to solve IPMAT Reading Comprehension | IPMAT Verbal Ability',
@@ -271023,8 +271049,8 @@ window.ORBIT_QA_FORMULAS = {
           },
           {
             key: 'data-sufficiency', name: 'Data sufficiency',
-            blurb: 'Decide whether the supplied facts are enough to answer, without solving more than the prompt requires.',
-            videos: [iquantaDI]
+            blurb: 'No standalone IPMAT-focused data-sufficiency lesson was verified for this refresh. Use the table and caselet lessons to practise checking whether the given values actually answer each question.',
+            videos: []
           },
           {
             key: 'mixed-ipmat-di-sets', name: 'Mixed IPMAT DI set practice',
@@ -271081,6 +271107,8 @@ window.ORBIT_QA_FORMULAS = {
         key: 'logical-reasoning-foundations',
         name: 'Logical Reasoning Foundations',
         blurb: 'Focused topic lessons for the nine LR families represented in Orbit’s topic practice. IPMAT Indore has no separate LR section; these fundamentals also cover broader Rohtak/JIPMAT-style LR.',
+        video: iquantaLR,
+        videoLabel: 'IPMAT Rohtak / JIPMAT logical reasoning playlist',
         topics: [
           {
             key: 'blood-relations', name: 'Blood relations',
@@ -278341,90 +278369,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
   function url(asset) {
     return base + '/functions/v1/site-content?asset=' + encodeURIComponent(asset);
   }
-  var localGenerated = {
-    abandon: { asset: '/assets/daily/abandon-ai.jpg', url: '/assets/daily/abandon-ai.jpg', term: 'Abandon',
-      meaning: 'Cease to support or look after (someone); desert.',
-      alt: 'An adult leaves while a caring relative comforts the child at the doorway.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    abdicate: { asset: '/assets/daily/abdicate-ai.jpg', url: '/assets/daily/abdicate-ai.jpg', term: 'Abdicate',
-      meaning: '(Of a monarch) renounce one’s throne.',
-      alt: 'A fictional monarch voluntarily hands a crown to an official and steps away from the throne.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    abundant: { asset: '/assets/daily/abundant-ai.jpg', url: '/assets/daily/abundant-ai.jpg', term: 'Abundant',
-      meaning: 'Existing or available in large quantities; plentiful.',
-      alt: 'A farm worker stands beside many crates filled with a plentiful apple harvest.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    aberration: { asset: '/assets/daily/aberration-ai.jpg', url: '/assets/daily/aberration-ai.jpg', term: 'Aberration',
-      meaning: 'A departure from what is normal, usual, or expected, typically an unwelcome one.',
-      alt: 'A technician spots one warped bottle among a row of normal bottles on a quality-control line.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    abeyance: { asset: '/assets/daily/abeyance-ai.jpg', url: '/assets/daily/abeyance-ai.jpg', term: 'Abeyance',
-      meaning: 'A state of temporary disuse or suspension.',
-      alt: 'A quiet construction site with idle equipment and materials during a temporary pause in work.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    abhorrent: { asset: '/assets/daily/abhorrent-ai.jpg', url: '/assets/daily/abhorrent-ai.jpg', term: 'Abhorrent',
-      meaning: 'Inspiring disgust and loathing; repugnant.',
-      alt: 'An adult recoils in disgust after opening a spoiled container in a clean kitchen.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    abide: { asset: '/assets/daily/abide-ai.jpg', url: '/assets/daily/abide-ai.jpg', term: 'Abide',
-      meaning: 'Accept or act in accordance with (a rule, decision, or recommendation).',
-      alt: 'A worker carefully follows workplace safety procedures before entering a work area.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    abnegation: { asset: '/assets/daily/abnegation-ai.jpg', url: '/assets/daily/abnegation-ai.jpg', term: 'Abnegation',
-      meaning: 'The action of renouncing or rejecting something.',
-      alt: 'An adult politely declines an offered dessert and turns to help serve others.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    abstain: { asset: '/assets/daily/abstain-ai.jpg', url: '/assets/daily/abstain-ai.jpg', term: 'Abstain',
-      meaning: 'Formally decline to vote either for or against a proposal or motion.',
-      alt: 'At a civic meeting, one member leaves their voting card untouched while others vote.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    abysmal: { asset: '/assets/daily/abysmal-ai.jpg', url: '/assets/daily/abysmal-ai.jpg', term: 'Abysmal',
-      meaning: 'Extremely bad; appalling.',
-      alt: 'A city inspector examines an urban road in extremely poor condition, covered in potholes.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    accentuate: { asset: '/assets/daily/accentuate-ai.jpg', url: '/assets/daily/accentuate-ai.jpg', term: 'Accentuate',
-      meaning: 'Make more noticeable or prominent.',
-      alt: 'A photographer lights one vivid flower so it stands out from pale flowers beside it.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    accolade: { asset: '/assets/daily/accolade-ai.jpg', url: '/assets/daily/accolade-ai.jpg', term: 'Accolade',
-      meaning: 'An award or privilege granted as a special honour or as an acknowledgement of merit.',
-      alt: 'A community volunteer receives a medal and handshake while colleagues applaud.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    accomplice: { asset: '/assets/daily/accomplice-ai.jpg', url: '/assets/daily/accomplice-ai.jpg', term: 'Accomplice',
-      meaning: 'A person who helps another commit a crime.',
-      alt: 'One fictional person keeps watch while another carries a stolen box away from a closed shop.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    accord: { asset: '/assets/daily/accord-ai.jpg', url: '/assets/daily/accord-ai.jpg', term: 'Accord',
-      meaning: 'Give or grant someone (power, status, or recognition).',
-      alt: 'A chairperson grants a newly appointed representative an official badge and recognition.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    accretion: { asset: '/assets/daily/accretion-ai.jpg', url: '/assets/daily/accretion-ai.jpg', term: 'Accretion',
-      meaning: 'Growth or increase by the gradual accumulation of additional layers or matter.',
-      alt: 'Thin mineral and sediment layers accumulate gradually around a coastal rock formation.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    accusation: { asset: '/assets/daily/accusation-ai.jpg', url: '/assets/daily/accusation-ai.jpg', term: 'Accusation',
-      meaning: 'A charge or claim that someone has done something illegal or wrong.',
-      alt: 'A prosecutor addresses a court while the accused person listens with their lawyer.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    acquisition: { asset: '/assets/daily/acquisition-ai.jpg', url: '/assets/daily/acquisition-ai.jpg', term: 'Acquisition',
-      meaning: 'An asset or object bought or obtained, typically by a library or museum.',
-      alt: 'A museum curator in gloves receives a newly donated antique book from its donor.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    acquittal: { asset: '/assets/daily/acquittal-ai.jpg', url: '/assets/daily/acquittal-ai.jpg', term: 'Acquittal',
-      meaning: 'A judgement or verdict that a person is not guilty of the crime with which they have been charged.',
-      alt: 'A judge announces a not-guilty verdict as the defendant and lawyer react with quiet relief.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    acrid: { asset: '/assets/daily/acrid-ai.jpg', url: '/assets/daily/acrid-ai.jpg', term: 'Acrid',
-      meaning: 'Unpleasantly bitter or pungent.',
-      alt: 'A cook recoils from acrid smoke rising from an over-browned pan and opens a window.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true },
-    acrimony: { asset: '/assets/daily/acrimony-ai.jpg', url: '/assets/daily/acrimony-ai.jpg', term: 'Acrimony',
-      meaning: 'Bitterness or ill feeling.',
-      alt: 'Two coworkers sit in a tense meeting, showing bitterness and ill feeling.',
-      creator: 'AI-generated for the Daily VARC card', license: 'AI-generated scene', licenseUrl: '', sourcePage: '', generated: true }
-  };
-
-  function install(rows, includeLocal) {
+  function install(rows) {
     var next = Object.create(null);
     rows.forEach(function (row) {
       if (!validRow(row)) return;
@@ -278437,9 +278382,6 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
         licenseUrl: m.license_url, sourcePage: m.source_page,
         generated: m.image_type === 'ai-generated-scene' || /^ai-generated:/.test(m.source_id || '') };
     });
-    if (includeLocal) Object.keys(localGenerated).forEach(function (k) {
-      if (next[k] === undefined) next[k] = localGenerated[k];
-    });
     Object.keys(next).forEach(function (k) { if (!next[k]) delete next[k]; });
     entries = next;
     state.ready = true;
@@ -278449,7 +278391,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
   // Probe-only injection keeps the DOM flow deterministic and never runs on a
   // deployed page. Production entries always come from the read-only catalog.
   if (root.__ORBIT_DAILY_IMAGES_TEST__) {
-    install(root.__ORBIT_DAILY_IMAGES_TEST__, false);
+    install(root.__ORBIT_DAILY_IMAGES_TEST__);
   } else if (typeof root.fetch === 'function' &&
       /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base) && key) {
     var catalogUrl = base + '/rest/v1/orbit_site_catalog?kind=eq.daily-image&select=asset,metadata&order=asset.asc&limit=1000';
@@ -278466,7 +278408,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
       }).then(function (rows) {
         if (!Array.isArray(rows) || rows.length > 1000) throw Error('invalid catalog');
         root.clearTimeout(timer);
-        install(rows, true);
+        install(rows);
       }).catch(function () {
         root.clearTimeout(timer);
         if (attempt < 2) {
@@ -278474,12 +278416,12 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
           return;
         }
         state.error = true;
-        install([], true);
+        install([]);
       });
     }
     loadCatalog(0);
   } else {
-    install([], true);
+    install([]);
   }
 
   root.ORBIT_DAILY_IMAGES = {
@@ -282332,7 +282274,7 @@ window.ORBIT_B2_LEARNING = (function () {
           ? 'Curated by topic for IPMAT verbal prep. General-English foundations are labelled; view/like counts are a dated snapshot for context, not a quality score. Videos open on YouTube.'
           : subject === 'LRDI'
             ? 'Curated by topic for DI and LR practice. I prioritized stronger-view lessons with worked questions or practice prompts, and labelled general-exam resources clearly. View counts are approximate snapshots and change over time; solved sets are practice, not full concept courses. IPMAT Indore LR-style questions appear within QA, not as a separate LR section. Videos and playlists open on YouTube.'
-            : 'Curated lessons are labelled as concepts, worked examples, PYQs or practice where verified; view/like counts are snapshots that can change, not quality guarantees. Videos open on YouTube in a new tab.')
+            : 'IPMAT-focused lessons and practice are prioritized; broader CAT or general-aptitude supplements are labelled explicitly. Each pick states whether it is a concept lesson, worked example, PYQ or practice where verified. View/like counts are snapshots, not quality guarantees. Videos open on YouTube in a new tab.')
       );
       const grid = element('div', 'mx-area-chart ' + prefix + '-area-chart');
       data.areas.forEach(area => {

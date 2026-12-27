@@ -130,8 +130,10 @@ async function run() {
     requiredLrdiTopics.every(key => lrdiTopics.some(topic => topic.key === key))
       && ['data interpretation', 'arrangements & ranking', 'logical reasoning'].every(name => lrdiPracticeGroups.some(group => group.toLowerCase() === name)),
     { topics: lrdiTopics.map(topic => topic.key), practiceGroups: lrdiPracticeGroups });
-  check('every LRDI topic has a video or playlist and all links use supported YouTube URLs',
-    lrdiTopics.every(topic => (topic.videos || (topic.video ? [topic.video] : [])).length > 0)
+  check('LRDI topics have relevant resources or explicitly disclose a verified coverage gap; links use supported YouTube URLs',
+    lrdiTopics.every(topic => topic.key === 'data-sufficiency'
+      ? (topic.videos || []).length === 0 && /No standalone IPMAT-focused/.test(topic.blurb)
+      : (topic.videos || (topic.video ? [topic.video] : [])).length > 0)
       && lrdiVideos.every(video => /^https:\/\/www\.youtube\.com\/(?:watch\?v=[\w-]+|playlist\?list=[\w-]+)/.test(video.url)));
   check('LRDI solved-set recommendations disclose when they are not full concept lessons',
     /not a verified foundations course/.test(LRDI_VIDEO_DATA.areas[0].video.note)
@@ -149,11 +151,12 @@ async function run() {
     varcTopics.length >= 15 && ['nouns', 'verbs', 'verb-tenses', 'subject-verb-agreement', 'idioms-phrases', 'vocabulary-foundation', 'synonyms-antonyms', 'rc-strategy-and-practice', 'sentence-completion', 'error-spotting', 'parajumbles', 'arguments-strengthen-weaken', 'ipmat-va-pyqs']
       .every(key => varcTopics.some(topic => topic.key === key && topic.name)),
     varcTopics.map(topic => topic.key));
-  check('every VARC topic has at least one video with verified watch URL and dated details',
+  check('every VARC topic has at least one verified video or playlist with dated scope notes',
     varcTopics.every(topic => Array.isArray(topic.videos) && topic.videos.length > 0
-      && topic.videos.every(video => /^https:\/\/www\.youtube\.com\/watch\?v=/.test(video.url)
-        && video.title && video.channel && video.duration && Number.isFinite(video.views) && Number.isFinite(video.likes)
-        && /Stats snapshot: 18 Dec 2026/.test(video.note))),
+      && topic.videos.every(video => /^https:\/\/www\.youtube\.com\/(?:watch\?v=[\w-]+|playlist\?list=[\w-]+)/.test(video.url)
+        && video.title && video.channel && video.duration
+        && ((Number.isFinite(video.views) && Number.isFinite(video.likes) && /Stats snapshot: 18 Dec 2026/.test(video.note))
+          || (/playlist/i.test(video.duration) && /Reviewed 18 Dec 2026/.test(video.note))))),
     varcTopics.filter(topic => !topic.videos || !topic.videos.length).map(topic => topic.key));
   const foundationTopics = varcTopics.filter(topic => /foundation/i.test(topic.name));
   check('general-English foundation content is explicitly labelled rather than sold as IPMAT-specific',
@@ -561,14 +564,19 @@ async function run() {
     check('choosing Arithmetic opens its overview and topic picker',
       arithmeticSection.dataset.view === 'topics' && arithmeticSection.dataset.area === 'Arithmetic'
       && arithmeticSection.querySelectorAll('.qa-video-topic-chips button').length === arithmeticArea.topics.length);
-    check('the six-hour marathon and complete-area revision remain distinct overview options',
-      overview.length === 2
-      && overview[0]?.href === 'https://www.youtube.com/watch?v=2cApHi-CUak'
-      && /Complete-area question marathon/i.test(overview[0].textContent)
-      && /all 8 Arithmetic topics/i.test(overview[0].textContent)
-      && overview[1]?.href === 'https://www.youtube.com/watch?v=sjgsnLSZXLI'
-      && /Complete-area revision lecture/i.test(overview[1].textContent)
-      && /8h 45m/i.test(overview[1].textContent));
+    check('Arithmetic leads with IPMAT resources and labels CAT marathons as supplementary',
+      overview.length === 4
+      && overview[0]?.href === 'https://www.youtube.com/playlist?list=PLxyv2AaZ_Odvel88eTOp-6f0RKmQpIlWL'
+      && /IPMAT-focused/.test(overview[0].textContent)
+      && overview[1]?.href === 'https://www.youtube.com/playlist?list=PLxyv2AaZ_OdtWQwfISL4yEvtj0sX-5-19'
+      && /IPMAT mixed-topic practice/.test(overview[1].textContent)
+      && overview[2]?.href === 'https://www.youtube.com/watch?v=2cApHi-CUak'
+      && /CAT-level supplementary/.test(overview[2].textContent)
+      && /Six-hour CAT-level mixed arithmetic practice/i.test(overview[2].textContent)
+      && overview[3]?.href === 'https://www.youtube.com/watch?v=sjgsnLSZXLI'
+      && /CAT-level supplementary/.test(overview[3].textContent)
+      && /Long-form CAT revision/i.test(overview[3].textContent),
+      overview.map(a => ({ href: a.href, text: a.textContent })));
 
     const topicChips = [...arithmeticSection.querySelectorAll('.qa-video-topic-chips button')];
     topicChips.find(button => /profit|loss/i.test(button.textContent))
@@ -594,7 +602,7 @@ async function run() {
     check('every area and topic retains its curated YouTube video data', allTopicLinksValid);
     check('rendered overview resources link to YouTube and open safely in a new tab',
       overview.every(a => a.target === '_blank' && a.rel.includes('noopener') && a.rel.includes('noreferrer')
-        && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(a.href)));
+        && /^https:\/\/www\.youtube\.com\/(?:watch\?v=|playlist\?list=)/.test(a.href)));
     arithmeticSection.querySelector('.qa-video-back')
       ?.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     const percentTopic = arithmeticArea.topics.find(topic => /percent/i.test(topic.name));
