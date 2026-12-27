@@ -289,6 +289,7 @@ const expectedWords = new Set(DATA.lessons.flatMap((lesson) =>
 const wordIllustrations = new Map();
 const visibleIllustrations = new Set();
 let missingIllustrations = 0;
+let deferredIllustrations = 0;
 let inaccessibleIllustrations = 0;
 let missingAttribution = 0;
 let inconsistentRevisions = 0;
@@ -304,6 +305,7 @@ DATA.lessons.forEach((lesson) => {
     if (!image || !image.src.includes('/functions/v1/site-content?asset=site-assets%2Fsha256-') || !figure) {
       missingIllustrations += 1;
     } else {
+      if (image.loading !== 'eager' || image.fetchPriority !== 'high') deferredIllustrations += 1;
       if (!image.alt.toLowerCase().startsWith(word + ':')) inaccessibleIllustrations += 1;
       if (!$('figcaption a[href*="creativecommons.org"], figcaption a[href*="pexels.com/license"]', figure)) missingAttribution += 1;
       visibleIllustrations.add(image.src);
@@ -316,9 +318,9 @@ DATA.lessons.forEach((lesson) => {
 });
 check('all 824 headwords are represented by the daily course data',
   expectedWords.size === DATA.totalWords, `${expectedWords.size} unique words / ${DATA.totalWords} declared`);
-check('every vocabulary card uses a hash-gated B2 photo with useful alt text',
-  missingIllustrations === 0 && inaccessibleIllustrations === 0,
-  `missing:${missingIllustrations} inaccessible:${inaccessibleIllustrations}`);
+check('every vocabulary card uses a hash-gated B2 photo with useful alt text and eager loading',
+  missingIllustrations === 0 && inaccessibleIllustrations === 0 && deferredIllustrations === 0,
+  `missing:${missingIllustrations} inaccessible:${inaccessibleIllustrations} deferred:${deferredIllustrations}`);
 check('every distinct word has a unique photo and revisions reuse the same asset',
   wordIllustrations.size === expectedWords.size && inconsistentRevisions === 0
     && new Set(wordIllustrations.values()).size === expectedWords.size

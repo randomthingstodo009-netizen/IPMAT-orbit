@@ -52,21 +52,32 @@
     install(root.__ORBIT_DAILY_IMAGES_TEST__);
   } else if (typeof root.fetch === 'function' &&
       /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base) && key) {
-    var controller = typeof root.AbortController === 'function' ? new root.AbortController() : null;
-    var timer = root.setTimeout(function () { if (controller) controller.abort(); }, 15000);
-    root.fetch(base + '/rest/v1/orbit_site_catalog?kind=eq.daily-image&select=asset,metadata&order=asset.asc&limit=1000', {
-      credentials: 'omit', headers: { apikey: key, Authorization: 'Bearer ' + key },
-      ...(controller ? { signal: controller.signal } : {})
-    }).then(function (res) {
-      if (!res.ok) throw Error('catalog unavailable');
-      return res.json();
-    }).then(function (rows) {
-      if (!Array.isArray(rows) || rows.length > 1000) throw Error('invalid catalog');
-      install(rows);
-    }).catch(function () {
-      state.error = true; state.ready = true;
-      try { root.dispatchEvent(new root.CustomEvent('orbit:daily-images-ready')); } catch (e) {}
-    }).finally(function () { root.clearTimeout(timer); });
+    var catalogUrl = base + '/rest/v1/orbit_site_catalog?kind=eq.daily-image&select=asset,metadata&order=asset.asc&limit=1000';
+    function loadCatalog(attempt) {
+      var controller = typeof root.AbortController === 'function' ? new root.AbortController() : null;
+      var timer = root.setTimeout(function () { if (controller) controller.abort(); }, 15000);
+      root.fetch(catalogUrl, {
+        cache: 'no-store', credentials: 'omit',
+        headers: { apikey: key, Authorization: 'Bearer ' + key },
+        ...(controller ? { signal: controller.signal } : {})
+      }).then(function (res) {
+        if (!res.ok) throw Error('catalog unavailable');
+        return res.json();
+      }).then(function (rows) {
+        if (!Array.isArray(rows) || rows.length > 1000) throw Error('invalid catalog');
+        root.clearTimeout(timer);
+        install(rows);
+      }).catch(function () {
+        root.clearTimeout(timer);
+        if (attempt < 2) {
+          root.setTimeout(function () { loadCatalog(attempt + 1); }, 500 * (attempt + 1));
+          return;
+        }
+        state.error = true; state.ready = true;
+        try { root.dispatchEvent(new root.CustomEvent('orbit:daily-images-ready')); } catch (e) {}
+      });
+    }
+    loadCatalog(0);
   } else {
     state.ready = true;
   }

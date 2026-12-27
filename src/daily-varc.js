@@ -361,7 +361,11 @@
       var image = el('img', 'dv-illustration dv-photo-image');
       image.src = photo.url;
       image.alt = item.term + ': ' + (photo.alt || item.meaning);
-      image.loading = 'lazy';
+      // This is the active lesson card's primary visual, not below-the-fold
+      // decoration. Fetch the catalogued B2 image immediately so it does not
+      // remain blank while the learner is reading the word.
+      image.loading = 'eager';
+      image.fetchPriority = 'high';
       image.decoding = 'async';
       image.referrerPolicy = 'no-referrer';
       image.addEventListener('error', function () {
