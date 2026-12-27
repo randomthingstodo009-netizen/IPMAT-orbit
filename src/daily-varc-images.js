@@ -74,13 +74,13 @@
           root.setTimeout(function () { loadCatalog(attempt + 1); }, 500 * (attempt + 1));
           return;
         }
-        state.error = true; state.ready = true;
-        try { root.dispatchEvent(new root.CustomEvent('orbit:daily-images-ready')); } catch (e) {}
+        state.error = true;
+        install([]);
       });
     }
     loadCatalog(0);
   } else {
-    state.ready = true;
+    install([]);
   }
 
   root.ORBIT_DAILY_IMAGES = {

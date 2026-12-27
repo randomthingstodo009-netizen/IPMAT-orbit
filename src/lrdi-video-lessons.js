@@ -67,8 +67,8 @@
           },
           {
             key: 'data-sufficiency', name: 'Data sufficiency',
-            blurb: 'Decide whether the supplied facts are enough to answer, without solving more than the prompt requires.',
-            videos: [iquantaDI]
+            blurb: 'No standalone IPMAT-focused data-sufficiency lesson was verified for this refresh. Use the table and caselet lessons to practise checking whether the given values actually answer each question.',
+            videos: []
           },
           {
             key: 'mixed-ipmat-di-sets', name: 'Mixed IPMAT DI set practice',
@@ -125,6 +125,8 @@
         key: 'logical-reasoning-foundations',
         name: 'Logical Reasoning Foundations',
         blurb: 'Focused topic lessons for the nine LR families represented in Orbit’s topic practice. IPMAT Indore has no separate LR section; these fundamentals also cover broader Rohtak/JIPMAT-style LR.',
+        video: iquantaLR,
+        videoLabel: 'IPMAT Rohtak / JIPMAT logical reasoning playlist',
         topics: [
           {
             key: 'blood-relations', name: 'Blood relations',

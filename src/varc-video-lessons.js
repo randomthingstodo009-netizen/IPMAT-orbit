@@ -295,6 +295,13 @@
     'IPMAT/BBA-focused strategy plus parajumble practice questions; dated metrics are context, not a quality verdict'
   ));
   topic('reading-comprehension', 'rc-strategy-and-practice').videos.push(
+    {
+      url: 'https://www.youtube.com/playlist?list=PLxyv2AaZ_OdtsYZCTqWrsTKDmspMi_8Wt',
+      title: 'IPMAT Reading Comprehension Playlist | Exact IPMAT Level RCs',
+      channel: 'iQuanta IPMAT Preparation',
+      duration: 'Playlist',
+      note: 'IPMAT-specific passage-practice collection, described by the publisher as exam-level RCs; use alongside the individual strategy and worked-passage lessons. Playlist coverage varies by entry. Reviewed 18 Dec 2026; playlist engagement metrics are not used as a quality score.'
+    },
     video(
       'https://www.youtube.com/watch?v=HBViB8jknG4',
       'How to solve IPMAT Reading Comprehension | IPMAT Verbal Ability',

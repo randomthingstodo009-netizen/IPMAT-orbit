@@ -387,11 +387,15 @@
         credit.append(source);
       } else credit.append(document.createTextNode('Image by ' + photo.creator));
       credit.append(document.createTextNode(' · '));
-      var license = el('a', '', photo.license);
-      license.href = photo.licenseUrl;
-      license.target = '_blank';
-      license.rel = 'noopener noreferrer';
-      credit.append(license);
+      if (photo.licenseUrl) {
+        var license = el('a', '', photo.license);
+        license.href = photo.licenseUrl;
+        license.target = '_blank';
+        license.rel = 'noopener noreferrer';
+        credit.append(license);
+      } else {
+        credit.append(document.createTextNode(photo.license));
+      }
       figure.append(credit);
       return figure;
     }

@@ -1,6 +1,6 @@
-// Trusted, resumable Daily VARC image import. It prefers real photographs from
-// Wikimedia Commons under reusable licenses, then uses configured image models
-// for words without a clear photo match. Generated scenes are labeled in catalog metadata and on the lesson card.
+// Trusted, resumable Daily VARC internet-photo import. It searches Wikimedia
+// Commons and Openverse for topic-matched photographs with reusable licenses.
+// No generated, unlicensed, or unrelated fallback image is accepted.
 // The publisher token is verified server-side; B2 and image-provider credentials
 // never leave Supabase. Images are published only through the explicit catalog.
 const LIMIT = 3 * 1024 * 1024;
@@ -27,7 +27,7 @@ const htmlText = (s: unknown) => typeof s === 'string' ? s.replace(/<[^>]*>/g, '
 const hex = (a: Uint8Array) => Array.from(a, x => x.toString(16).padStart(2, '0')).join('');
 
 interface Word { term: string; meaning: string; usage?: string; synonyms?: string[]; pos?: string; }
-interface Candidate { bytes: Uint8Array; mime: string; sourcePage: string; sourceId: string; creator: string; license: string; licenseUrl: string; description: string; imageType: 'licensed-photo' | 'ai-generated-scene'; }
+interface Candidate { bytes: Uint8Array; mime: string; sourcePage: string; sourceId: string; creator: string; license: string; licenseUrl: string; description: string; imageType: 'licensed-photo'; }
 interface JobItem extends Word { term_key: string; }
 
 // This confirmed Pexels photo is a high-quality, relevant onus illustration.
@@ -139,8 +139,19 @@ async function verifyPublisher(base: string, service: string, token: string) {
 
 function allowedLicense(name: string) {
   const n = name.trim().toLowerCase();
-  return n === 'cc0' || n === 'public domain' || n === 'public domain mark' ||
+  return ['cc0', 'cc0 1.0', 'public domain', 'public domain mark', 'pdm', 'by', 'by-sa'].includes(n) ||
     /^cc by(?:-sa)?(?:\s|$)/.test(n);
+}
+function tokenRoot(token: string) {
+  if (token.length > 7 && token.endsWith('ment')) return token.slice(0, -4);
+  if (token.length > 6 && token.endsWith('ing')) return token.slice(0, -3);
+  if (token.length > 5 && token.endsWith('ed')) return token.slice(0, -2);
+  if (token.length > 5 && token.endsWith('ies')) return token.slice(0, -3) + 'y';
+  if (token.length > 5 && token.endsWith('ance')) return token.slice(0, -4) + 'ant';
+  if (token.length > 5 && token.endsWith('ence')) return token.slice(0, -4) + 'ent';
+  if (token.length > 5 && token.endsWith('es')) return token.slice(0, -2);
+  if (token.length > 4 && token.endsWith('s')) return token.slice(0, -1);
+  return token;
 }
 function scoreCandidate(word: JobItem, title: string, description: string) {
   const head = tokens(word.term);
@@ -148,26 +159,37 @@ function scoreCandidate(word: JobItem, title: string, description: string) {
     .filter(token => !head.includes(token));
   const usage = tokens(word.usage || '').filter(token => !head.includes(token));
   const evidence = new Set(tokens(title + ' ' + description));
-  const exactHead = head.length > 0 && head.every(token => evidence.has(token));
-  const meaningHits = meaning.filter(token => evidence.has(token)).length;
-  const usageHits = usage.filter(token => evidence.has(token)).length;
-  // Require meaning evidence, not merely the headword in a filename or a
-  // coincidental word in a long Commons description.
+  const roots = new Set([...evidence].map(tokenRoot));
+  const plentifulConcept = new Set(['large', 'many', 'numerous', 'plentiful', 'abundant', 'abundance', 'ample', 'copious', 'lots', 'plenty', 'quantity', 'quantities']);
+  const contains = (token: string) => evidence.has(token) || roots.has(tokenRoot(token)) ||
+    plentifulConcept.has(token) && [...plentifulConcept].some(alias => evidence.has(alias) || roots.has(tokenRoot(alias)));
+  const exactHead = head.length > 0 && head.every(contains);
+  const meaningHits = meaning.filter(contains).length;
+  const usageHits = usage.filter(contains).length;
+  // A lexical/headword match alone is not enough: e.g. “abandoned building”
+  // is not the requested sense of abandoning a person. Require meaning or use
+  // evidence even when the result was returned by a word-specific query.
   if (!(meaningHits >= 2 || (meaningHits >= 1 && (exactHead || usageHits >= 1)))) return 0;
   const titleEvidence = new Set(tokens(title));
-  const titleHits = meaning.filter(token => titleEvidence.has(token)).length +
+  const titleHits = meaning.filter(token => [...titleEvidence].some(hit => tokenRoot(hit) === tokenRoot(token))).length +
     (exactHead ? head.length : 0);
   return Math.min(1, meaningHits / Math.max(2, Math.min(5, meaning.length)) * 0.72 +
-    (exactHead ? 0.18 : 0) + (usageHits ? 0.06 : 0) + Math.min(0.04, titleHits * 0.01));
+    (exactHead ? 0.30 : 0) + (usageHits ? 0.06 : 0) + Math.min(0.04, titleHits * 0.01));
+}
+
+function photoQueries(word: JobItem) {
+  const meaning = tokens(word.meaning).slice(0, 6).join(' ');
+  return [...new Set([word.term, ...(word.synonyms || []).slice(0, 3), meaning])]
+    .map(query => query.trim()).filter(Boolean).slice(0, 5);
 }
 
 async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
-  const all = [...new Set([word.term, [...tokens(word.meaning), ...(word.synonyms || []).flatMap(tokens)].slice(0, 5).join(' ')])].filter(Boolean);
+  const all = photoQueries(word);
   let best: (Candidate & { score: number }) | null = null;
   for (const query of all) {
     const url = new URL('https://commons.wikimedia.org/w/api.php');
     url.search = new URLSearchParams({ action: 'query', generator: 'search', gsrnamespace: '6', gsrsearch: query,
-      gsrlimit: '12', prop: 'imageinfo', iiprop: 'url|extmetadata|size|mime', iiurlwidth: '1200', format: 'json' }).toString();
+      gsrlimit: '30', prop: 'imageinfo', iiprop: 'url|extmetadata|size|mime', iiurlwidth: '1200', format: 'json' }).toString();
     const data = await fetchJson(url.toString(), { headers: { 'User-Agent': 'OrbitDailyVARC/1.0 (educational vocabulary cards)' } });
     const pages = Object.values(data?.query?.pages || {}) as any[];
     for (const page of pages) {
@@ -180,7 +202,7 @@ async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
       if (/(diagram|illustration|drawing|engraving|woodcut|lithograph|map|logo|icon|chart|screenshot|poster|painting|sculpture|coat of arms|3d[- ]render|computer[- ]generated|digital art|book cover|album cover)/i.test(title + ' ' + desc)) continue;
       const score = scoreCandidate(word, title, desc);
       // Keep the semantic bar strict: never put an unrelated photo on a card.
-      if (score < 0.42 || !info.thumburl || !/^https:\/\/upload\.wikimedia\.org\//.test(info.thumburl)) continue;
+      if (score < 0.30 || !info.thumburl || !/^https:\/\/upload\.wikimedia\.org\//.test(info.thumburl)) continue;
       const candidate = { score, mime: info.thumbmime || info.mime, url: info.thumburl,
         sourcePage: info.descriptionurl, sourceId: info.descriptionurl, creator: htmlText(meta.Artist?.value || meta.Credit?.value || 'Wikimedia Commons contributor'),
         license: htmlText(meta.LicenseShortName?.value), licenseUrl: meta.LicenseUrl?.value || 'https://commons.wikimedia.org/wiki/Commons:Licensing',
@@ -202,50 +224,57 @@ async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
   return { ...best, bytes, mime };
 }
 
-async function generatedPhoto(word: JobItem, openRouterKey: string, geminiKey: string): Promise<Candidate> {
-  if (!openRouterKey && !geminiKey) throw Error('image-provider-not-configured');
-  const prompt = `Create a photorealistic editorial scene for an English vocabulary learning card. Headword: “${word.term}”. Exact meaning: “${word.meaning}”. ` +
-    `Show a realistic, specific, everyday situation that makes this exact meaning clear at a glance. Make the visible subject matter literal and topic-specific, not a generic metaphor, symbol, icon, or stock-photo cliché. ` +
-    `Natural documentary photography, believable people and objects, uncluttered composition, soft natural light, landscape 4:3 crop. No text, lettering, labels, logos, diagrams, collage, illustration, 3D render, or watermark.`;
-  const failures: string[] = [];
-  if (openRouterKey) {
-    try {
-      const result = await fetchJson('https://openrouter.ai/api/v1/images', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + openRouterKey },
-        body: JSON.stringify({ model: 'google/gemini-2.5-flash-image', prompt, aspect_ratio: '4:3', response_format: 'b64_json' })
-      }, 120_000);
-      const image = result?.data?.[0];
-      if (!image?.b64_json) throw Error('image-model');
-      const binary = atob(image.b64_json), bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-      const signatureMime = bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255 ? 'image/jpeg' :
-        [137,80,78,71,13,10,26,10].every((x,i) => bytes[i] === x) ? 'image/png' : '';
-      const mime = image.media_type === 'image/png' ? 'image/png' : image.media_type === 'image/jpeg' ? 'image/jpeg' : signatureMime;
-      if (!mime || mime !== signatureMime || bytes.length < 5000 || bytes.length > LIMIT) throw Error('image-model');
-      return { bytes, mime, sourcePage: 'https://openrouter.ai/docs/guides/overview/multimodal/image-generation',
-        sourceId: 'ai-generated:' + word.term_key, creator: 'AI-generated scene with Google Gemini via OpenRouter',
-        license: 'AI-generated; provider terms apply', licenseUrl: 'https://openrouter.ai/terms',
-        description: `AI-generated realistic scene illustrating ${word.term}: ${word.meaning}`, imageType: 'ai-generated-scene' };
-    } catch (e) { failures.push(e instanceof Error ? e.message : 'openrouter-image-error'); }
+let openverseRateLimited = false;
+async function searchOpenverse(url: string) {
+  if (openverseRateLimited) return { results: [] };
+  const response = await fetch(url, { signal: AbortSignal.timeout(25_000),
+    headers: { 'User-Agent': 'OrbitDailyVARC/1.0 (educational vocabulary cards)' } });
+  if (response.status === 429) { openverseRateLimited = true; return { results: [] }; }
+  if (!response.ok) throw Error('provider:' + response.status);
+  if (Number(response.headers.get('x-ratelimit-available-anon_search')) === 0) openverseRateLimited = true;
+  return await response.json();
+}
+
+async function openversePhoto(word: JobItem): Promise<Candidate | null> {
+  const queries = photoQueries(word);
+  let best: (Candidate & { score: number; url: string }) | null = null;
+  for (const query of queries) {
+    if (openverseRateLimited) break;
+    const url = new URL('https://api.openverse.org/v1/images/');
+    url.search = new URLSearchParams({ q: query, license_type: 'commercial', page_size: '20', page: '1' }).toString();
+    const data = await searchOpenverse(url.toString());
+    for (const image of Array.isArray(data?.results) ? data.results : []) {
+      const licenseName = String(image.license || '').toLowerCase();
+      if (!allowedLicense(licenseName) || !Number.isFinite(image.width) || !Number.isFinite(image.height) ||
+          image.width < 600 || image.height < 400 || (image.filetype && !['jpg', 'jpeg', 'png'].includes(String(image.filetype).toLowerCase()))) continue;
+      const title = htmlText(image.title || '');
+      const tags = Array.isArray(image.tags) ? image.tags.map((tag: any) => htmlText(tag?.name || '')).filter(Boolean).join(' ') : '';
+      const description = htmlText(image.description || tags);
+      if (/(diagram|illustration|drawing|engraving|woodcut|lithograph|map|logo|icon|chart|screenshot|poster|painting|sculpture|coat of arms|3d[- ]render|computer[- ]generated|digital art|book cover|album cover)/i.test(title + ' ' + description)) continue;
+      const score = scoreCandidate(word, title, description);
+      const downloadUrl = typeof image.thumbnail === 'string' ? image.thumbnail : image.url;
+      const sourcePage = typeof image.foreign_landing_url === 'string' ? image.foreign_landing_url : '';
+      const licenseUrl = typeof image.license_url === 'string' ? image.license_url : '';
+      if (score < 0.30 || !/^https:\/\//.test(downloadUrl || '') || !/^https:\/\//.test(sourcePage) || !/^https:\/\//.test(licenseUrl)) continue;
+      const version = typeof image.license_version === 'string' ? ` ${image.license_version}` : '';
+      const fileType = String(image.filetype || '').toLowerCase();
+      const candidate = { score, url: downloadUrl, mime: fileType === 'png' ? 'image/png' : fileType === 'jpg' || fileType === 'jpeg' ? 'image/jpeg' : '',
+        sourcePage, sourceId: `openverse:${String(image.id || sourcePage)}`, creator: htmlText(image.creator || image.attribution || 'Creator not identified by Openverse'),
+        license: licenseName === 'cc0' ? 'CC0 1.0' : licenseName === 'pdm' ? 'Public Domain Mark' : `CC ${licenseName.toUpperCase()}${version}`,
+        licenseUrl, description: description || title, imageType: 'licensed-photo' as const };
+      if (!best || candidate.score > best.score) best = candidate;
+    }
+    if (best && best.score >= 0.62) break;
   }
-  if (geminiKey) {
-    try {
-      const result = await fetchJson('https://generativelanguage.googleapis.com/v1beta/interactions', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
-        body: JSON.stringify({ model: 'gemini-3.1-flash-lite-image', input: prompt, store: false,
-          response_format: [{ type: 'image', mime_type: 'image/jpeg', aspect_ratio: '4:3', image_size: '1K' }] })
-      }, 120_000);
-      let image = result?.output_image;
-      if (!image?.data && Array.isArray(result?.output)) image = result.output.find((x: any) => x?.type === 'image' && x?.data);
-      if (!image?.data || image.mime_type && image.mime_type !== 'image/jpeg') throw Error('image-model');
-      const binary = atob(image.data), bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-      if (bytes.length < 5000 || bytes.length > LIMIT || !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)) throw Error('image-model');
-      return { bytes, mime: 'image/jpeg', sourcePage: 'https://ai.google.dev/gemini-api/docs/image-generation',
-        sourceId: 'ai-generated:' + word.term_key, creator: 'AI-generated scene with Google Gemini',
-        license: 'AI-generated; see Gemini API terms', licenseUrl: 'https://ai.google.dev/gemini-api/terms',
-        description: `AI-generated realistic scene illustrating ${word.term}: ${word.meaning}`, imageType: 'ai-generated-scene' };
-    } catch (e) { failures.push(e instanceof Error ? e.message : 'gemini-image-error'); }
-  }
-  throw Error('image-generation-failed' + (failures.length ? ':' + failures[0] : ''));
+  if (!best) return null;
+  const response = await fetch(best.url, { signal: AbortSignal.timeout(30_000), headers: { 'User-Agent': 'OrbitDailyVARC/1.0' } });
+  if (!response.ok) throw Error('image-download');
+  const mime = (response.headers.get('content-type') || '').split(';')[0].toLowerCase();
+  if (!['image/jpeg', 'image/png'].includes(mime) || (best.mime && mime !== best.mime)) throw Error('image-type');
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (!bytes.length || bytes.length > LIMIT || (mime === 'image/jpeg' && !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)) ||
+      (mime === 'image/png' && ![137,80,78,71,13,10,26,10].every((x,i)=>bytes[i]===x))) throw Error('image-size');
+  return { ...best, bytes, mime };
 }
 
 async function b2Credentials(base: string, service: string) {
@@ -293,7 +322,7 @@ async function register(base: string, service: string, word: JobItem, photo: Can
   const res = await fetch(base + '/rest/v1/orbit_site_catalog', {
     method: 'POST', headers: { Authorization: 'Bearer ' + service, apikey: service, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     body: JSON.stringify({ asset: stored.name, title: `Daily VARC photo: ${word.term}`.slice(0, 120),
-      description: `${photo.imageType === 'ai-generated-scene' ? 'Clearly labeled AI-generated scene' : 'Topic-matched licensed photograph'} for Daily VARC ${word.term}; source and attribution are in catalog metadata.`, kind: 'daily-image', metadata }),
+      description: `Topic-matched licensed internet photograph for Daily VARC ${word.term}; source and attribution are in catalog metadata.`, kind: 'daily-image', metadata }),
     signal: AbortSignal.timeout(15_000)
   });
   if (res.status === 409) throw Error('catalog-conflict');
@@ -310,8 +339,8 @@ async function catalogKeys(base: string, service: string) {
   for (const row of Array.isArray(rows) ? rows : []) {
     const metadata = row?.metadata || {}, term = metadata.term_key;
     // These legacy rows were audited as weak/illustrative or inappropriate.
-    // Remove only their Daily VARC catalog pointers so the term can receive a
-    // topic-specific photo or an explicitly labeled generated scene.
+    // Remove only their Daily VARC catalog pointers so a topic-specific photo
+    // can be sourced and its attribution displayed.
     if (rejectedLegacy.has(term) && !metadata.image_type) {
       const drop = await fetch(base + '/rest/v1/orbit_site_catalog?asset=eq.' + encodeURIComponent(row.asset), {
         method: 'DELETE', headers: { Authorization: 'Bearer ' + service, apikey: service, Prefer: 'return=minimal' },
@@ -331,7 +360,7 @@ async function patchJob(base: string, service: string, id: string, data: Record<
   if (!res.ok) throw Error('job');
 }
 
-async function runBatch(base: string, service: string, studentBucket: string, openRouterKey: string, geminiKey: string, jobId: string,
+async function runBatch(base: string, service: string, studentBucket: string, jobId: string,
   items: JobItem[], remaining: JobItem[]) {
   await patchJob(base, service, jobId, { status: 'running' });
   const existing = await catalogKeys(base, service);
@@ -348,19 +377,17 @@ async function runBatch(base: string, service: string, studentBucket: string, op
         if (!bytes.length || bytes.length > LIMIT || !(bytes[0]===255&&bytes[1]===216&&bytes[2]===255) || !/^image\//.test(r.headers.get('content-type') || '')) throw Error('source');
         photo = { ...seed, bytes, mime: 'image/jpeg' };
       } else {
-        try { photo = await commonsPhoto(word); } catch { photo = null; }
+        try { photo = await openversePhoto(word); } catch { photo = null; }
+        if (!photo) try { photo = await commonsPhoto(word); } catch { photo = null; }
         if (photo && existing.sources.has(photo.sourceId)) photo = null;
       }
-      if (!photo) photo = await generatedPhoto(word, openRouterKey, geminiKey);
+      if (!photo) throw Error('no-matching-reusable-internet-photo');
       try {
         const stored = await uploadB2(photo, creds, studentBucket);
         await register(base, service, word, photo, stored);
       } catch (e) {
-        // A concurrent task may select the same Commons file; never reuse it.
-        if (!photo.sourceId.startsWith('http') || !(e instanceof Error) || e.message !== 'catalog-conflict') throw e;
-        photo = await generatedPhoto(word, openRouterKey, geminiKey);
-        const stored = await uploadB2(photo, creds, studentBucket);
-        await register(base, service, word, photo, stored);
+        // A concurrent task may select the same licensed file; never reuse it.
+        throw e;
       }
       existing.terms.add(word.term_key); existing.sources.add(photo.sourceId);
       return { ok: true };
@@ -403,9 +430,8 @@ async function jobCounts(base: string, service: string, id: string) {
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (req.method !== 'POST') return reply({ error: 'Method not allowed' }, 405);
-  const env = (k: string) => Deno.env.get(k) || '';
+  const env = (k: string) => (Deno.env.get(k) || '').trim().replace(/^Bearer\s+/i, '');
   const service = env('SUPABASE_SERVICE_ROLE_KEY'), base = env('SUPABASE_URL'), student = env('B2_BUCKET_ID');
-  const openRouter = env('OPENROUTER_API_KEY'), gemini = env('GEMINI_API_KEY');
   if (!service || !base || !student) return reply({ error: 'Worker is not configured' }, 503);
   let body: any;
   try { body = await decodeInput(req); } catch { return reply({ error: 'Invalid request' }, 400); }
@@ -445,7 +471,7 @@ Deno.serve(async req => {
     if (!jobId) return reply({ error: 'Could not create import job' }, 503);
     items = input.slice(0, BATCH); remaining = input.slice(BATCH);
   }
-  const task = runBatch(base, service, student, openRouter, gemini, jobId, items, remaining).catch(async () => {
+  const task = runBatch(base, service, student, jobId, items, remaining).catch(async () => {
     try { await patchJob(base, service, jobId, { status: 'partial', last_error: 'Batch stopped; safely retry the same manifest.' }); } catch {}
   });
   const runtime = (globalThis as any).EdgeRuntime;
