@@ -94,7 +94,7 @@ async function loadPinnedManifest(): Promise<unknown> {
 
 async function fetchJson(url: string, init?: RequestInit, timeout = 25_000) {
   const res = await fetch(url, { ...init, signal: AbortSignal.timeout(timeout) });
-  if (!res.ok) throw Error('provider');
+  if (!res.ok) throw Error('provider:' + res.status);
   return await res.json();
 }
 async function verifyPublisher(base: string, service: string, token: string) {
