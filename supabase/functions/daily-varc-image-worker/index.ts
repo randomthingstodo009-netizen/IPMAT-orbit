@@ -331,10 +331,16 @@ Deno.serve(async req => {
   } else {
     const token = req.headers.get('x-orbit-site-publisher-token') || '';
     if (!await verifyPublisher(base, service, token)) return reply({ error: 'Unauthorized' }, 401);
+    const validateOnly = body?.validate_only === true;
     if (body?.manifest_url === 'daily-varc-v1') {
       try { body = await loadPinnedManifest(); } catch { return reply({ error: 'Pinned manifest unavailable' }, 503); }
     }
     const rawItems = Array.isArray(body) ? body : body?.items;
+    if (validateOnly) {
+      const invalid = Array.isArray(rawItems) ? rawItems.map((item, index) => validItem(item) ? -1 : index).filter(index => index >= 0).slice(0, 20) : [];
+      return reply({ ok: Array.isArray(rawItems) && rawItems.length > 0 && rawItems.length <= 1000 && invalid.length === 0,
+        count: Array.isArray(rawItems) ? rawItems.length : 0, invalid_indices: invalid });
+    }
     if (!Array.isArray(rawItems) || !rawItems.length || rawItems.length > 1000 || !rawItems.every(validItem)) return reply({ error: 'Invalid word manifest' }, 400);
     const unique = new Map<string, JobItem>();
     for (const raw of rawItems as Word[]) {
