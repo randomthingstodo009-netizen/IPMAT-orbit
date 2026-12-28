@@ -12,7 +12,7 @@ const allowed = (s:string) => /^(cc0|pdm|public domain|by|by-sa|cc by(?:-sa)?(?:
 async function json(url:string, init?:RequestInit, ms=15000) {
  for(let attempt=0;attempt<2;attempt++){
   const r=await fetch(url,{...init,signal:AbortSignal.timeout(ms)}),host=new URL(url).hostname;
-  if(!r.ok){if(attempt===0&&r.status===403&&(host.endsWith('backblazeb2.com')||host.endsWith('backblaze.com'))){const retry=Math.min(45000,Math.max(1200,(Number(r.headers.get('retry-after'))||0)*1000));await new Promise(resolve=>setTimeout(resolve,retry));continue;}throw Error('http-'+r.status+'-'+host);}
+  if(!r.ok){if(attempt===0&&r.status===403&&(host.endsWith('backblazeb2.com')||host.endsWith('backblaze.com'))){const retry=Math.min(45000,Math.max(1200,(Number(r.headers.get('retry-after'))||0)*1000));await new Promise(resolve=>setTimeout(resolve,retry));continue;}let code='';if(r.status===403&&(host.endsWith('backblazeb2.com')||host.endsWith('backblaze.com'))){try{const detail=await r.clone().json();code=String(detail.code||detail.message||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,60);}catch{}}throw Error('http-'+r.status+'-'+host+(code?'-'+code:''));}
   const data=await r.json();
   if(attempt===0&&data?.error?.code==='cirrussearch-too-busy-error'){await new Promise(resolve=>setTimeout(resolve,900));continue;}
   return data;
