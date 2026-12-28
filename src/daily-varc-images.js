@@ -6,7 +6,7 @@
   var config = root.ORBIT_CONFIG || {};
   var base = config.supabaseUrl || '';
   var key = config.supabaseKey || '';
-  var assetPattern = /^site-assets\/sha256-[a-f0-9]{64}\.(?:png|jpg|jpeg)$/;
+  var assetPattern = /^site-assets\/sha256-[a-f0-9]{64}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?\.(?:png|jpg|jpeg)$/;
   var keyPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   var entries = Object.create(null);
   var state = { ready: false, error: false };

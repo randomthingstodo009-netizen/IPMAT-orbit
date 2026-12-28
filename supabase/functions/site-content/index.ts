@@ -12,7 +12,7 @@ async function handle(req) {
   const url = new URL(req.url);
   if ([...url.searchParams.keys()].some(k => k !== 'asset') || url.searchParams.getAll('asset').length !== 1) return error(400);
   const name = url.searchParams.get('asset') || '';
-  const match = /^site-assets\/sha256-([a-f0-9]{64})\.(json|pdf|png|jpg|jpeg)$/.exec(name);
+  const match = /^site-assets\/sha256-([a-f0-9]{64})(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?\.(json|pdf|png|jpg|jpeg)$/.exec(name);
   if (!match) return error(400);
   const env = k => Deno.env.get(k) || '';
   const service = env('SUPABASE_SERVICE_ROLE_KEY');
