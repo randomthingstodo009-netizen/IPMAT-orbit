@@ -29,11 +29,11 @@ var hex = (a) => Array.from(a, (x) => x.toString(16).padStart(2, "0")).join("");
 async function uploadB2(base, service, data, ext, type) {
   const h = { Authorization: "Bearer " + service, apikey: service, "Content-Type": "application/json" };
   const secret = await fetch(base + "/rest/v1/rpc/orbit_site_content_credentials", { method: "POST", headers: h, body: "{}" });
-  if (!secret.ok) throw Error("Storage unavailable");
+  if (!secret.ok) throw Error("credentials-fetch-" + secret.status);
   const c = await secret.json(), bucketId = c?.orbit_site_b2_bucket_id;
   if (!bucketId || bucketId === Deno.env.get("B2_BUCKET_ID") || !c?.orbit_site_b2_key_id || !c?.orbit_site_b2_application_key) throw Error("Invalid storage scope");
   const a = await fetch("https://api.backblazeb2.com/b2api/v3/b2_authorize_account", { headers: { Authorization: "Basic " + btoa(c.orbit_site_b2_key_id + ":" + c.orbit_site_b2_application_key) } });
-  if (!a.ok) throw Error("Storage unavailable");
+  if (!a.ok) throw Error("b2-authorize-" + a.status);
   const b2 = await a.json(), api = b2.apiInfo.storageApi.apiUrl + "/b2api/v3/", bh = { Authorization: b2.authorizationToken, "Content-Type": "application/json" };
   if (b2.apiInfo.storageApi.bucketId !== bucketId) throw Error("Invalid storage scope");
   async function apiJson(op, body) {
@@ -146,7 +146,7 @@ async function handle(req) {
   if (b2.apiInfo.storageApi.bucketId !== bucketId) return json({ error: "Invalid storage scope" }, 503);
   async function apiJson(op, body) {
     const r = await fetch(api + op, { method: "POST", headers: bh, body: JSON.stringify(body) });
-    if (!r.ok) throw Error("B2");
+    if (!r.ok) throw Error("B2-" + op + "-" + r.status);
     return await r.json();
   }
   const buckets = await apiJson("b2_list_buckets", { accountId: b2.accountId, bucketId });
