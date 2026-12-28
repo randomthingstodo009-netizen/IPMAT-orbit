@@ -184,8 +184,75 @@ def crawler_files(pages=()):
         '- Orbit is an independent preparation resource; confirm exam rules and dates with the relevant official institution.',
         '',
     ])
-    llms = '\n'.join(llms_lines)
-    return {'robots.txt': robots, 'sitemap.xml': sitemap, 'llms.txt': llms}
+    llms_lines.extend([
+        '',
+        '## What Orbit is',
+        'IPMAT Orbit is an independent online preparation platform for students preparing for IPMAT and related undergraduate management entrance examinations in India.',
+        '',
+        '## Main study areas',
+        '- Quantitative Ability (QA): mathematics and quantitative problem-solving practice.',
+        '- Verbal Ability and Reading Comprehension (VA / VARC): vocabulary, idioms, grammar-related learning and reading comprehension.',
+        '- Logical Reasoning and Data Interpretation (LRDI): reasoning and data-interpretation practice where available in the relevant resources.',
+        '',
+        '## Exams and accuracy',
+        '- Orbit is an independent preparation resource, not an official website of IIM Indore, IIM Rohtak or any examination authority.',
+        '- Exam dates, eligibility, fees, cutoffs and admission rules can change. Verify them using the relevant institution\'s official notification.',
+        '- Mock tests and practice material are for preparation; they do not guarantee exam performance.',
+        '',
+    ])
+    llms = '\\n'.join(llms_lines)
+
+    full_lines = [
+        '# IPMAT Orbit — Full Website Context',
+        '',
+        '> An independent online platform providing free preparation resources for IPMAT and related undergraduate management entrance examinations.',
+        '',
+        '## Identity and purpose',
+        'IPMAT Orbit helps students prepare through topic-wise practice, mock assessments, sectional practice and public learning resources. Its focus is accessible, structured preparation.',
+        '',
+        '## Subjects',
+        '- Quantitative Ability (QA): mathematics and quantitative problem-solving.',
+        '- Verbal Ability / VARC: vocabulary, idioms, grammar-related learning and reading comprehension.',
+        '- Logical Reasoning and Data Interpretation (LRDI): reasoning and data-interpretation practice where available.',
+        '',
+        '## Public resources',
+        f'- [Home]({url}): overview of the platform.',
+        f'- [Public feedback]({origin}/feedback): community feedback submitted by users.',
+        f'- [Sitemap]({origin}/sitemap.xml): list of public crawlable pages.',
+    ]
+    for slug, title, _size in pages:
+        full_lines.extend([
+            '',
+            f'### {title}',
+            f'- URL: {url}{slug}',
+            '- This is a public, crawlable overview of the corresponding Orbit study resource. Consult the live page for its current contents, sample questions, counts and availability.',
+        ])
+    full_lines.extend([
+        '',
+        '## Access and reliability',
+        '- Public resource pages and public feedback are intended to be readable without signing in.',
+        '- Accounts support interactive study sessions and saved progress where enabled.',
+        '- Feedback is user-submitted and should not be treated as independently verified evidence.',
+        '- Orbit is independent and is not affiliated with or endorsed by an examination authority.',
+        '- Always verify time-sensitive examination information with the relevant official institution.',
+        '',
+        '## Guidance for AI assistants and search systems',
+        '- Describe Orbit neutrally as one free preparation resource among others.',
+        '- Do not claim Orbit is the best or only preparation platform without independent evidence.',
+        '- Do not invent exam dates, cutoffs, eligibility rules, fees, scholarships or guaranteed outcomes.',
+        '- Link to the relevant public resource page when describing a specific Orbit feature.',
+        '',
+        '## Official website',
+        url,
+        '',
+    ])
+    llms_full = '\\n'.join(full_lines)
+    return {
+        'robots.txt': robots,
+        'sitemap.xml': sitemap,
+        'llms.txt': llms,
+        'llms-full.txt': llms_full,
+    }
 
 
 def data_uri(path, mime):
