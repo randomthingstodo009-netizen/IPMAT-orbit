@@ -24,6 +24,7 @@ assert(worker.includes('remaining.slice(0,BATCH)') && worker.includes('EdgeRunti
 assert(worker.includes('body?.validate_only===true'), 'Support non-destructive manifest validation');
 assert(worker.includes("kind:'daily-image'") && worker.includes('present.has(w.term_key)'), 'Skip already-cataloged terms and catalog each photo');
 assert(worker.includes('async function reusePhoto') && worker.includes('overlap>=2||(headMatch&&overlap>=1)'), 'Reuse a licensed catalog photo only when its meaning is demonstrably related to the target term');
+assert(worker.includes("const missing=unique.filter((w:any)=>!present.has(w.term_key))") && worker.includes('completed:unique.length-missing.length'), 'Resume imports by queuing only terms that do not yet have a catalog photo');
 assert(worker.includes('head=new Set([...terms(w.term),...(w.synonyms||[]).flatMap(terms)])'), 'Let known synonyms qualify a related catalog photo as well as the exact headword');
 assert(worker.includes('reuse-download') && worker.includes('site-content?asset='), 'Fetch reused catalog images only through the hash-verifying public content endpoint');
 assert(worker.includes('if(!best)throw Error(\'no-matching-reusable-internet-photo\')'), 'Never use generated or unrelated fallbacks');
