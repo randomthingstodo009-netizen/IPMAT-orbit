@@ -33,7 +33,15 @@ async function uploadB2(base, service, data, ext, type) {
   const c = await secret.json(), bucketId = c?.orbit_site_b2_bucket_id;
   if (!bucketId || bucketId === Deno.env.get("B2_BUCKET_ID") || !c?.orbit_site_b2_key_id || !c?.orbit_site_b2_application_key) throw Error("Invalid storage scope");
   const a = await fetch("https://api.backblazeb2.com/b2api/v3/b2_authorize_account", { headers: { Authorization: "Basic " + btoa(c.orbit_site_b2_key_id + ":" + c.orbit_site_b2_application_key) } });
-  if (!a.ok) throw Error("b2-authorize-" + a.status);
+  if (!a.ok) {
+    let code = "";
+    try {
+      const detail = await a.clone().json();
+      code = String(detail.code || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80);
+    } catch {
+    }
+    throw Error("b2-authorize-" + a.status + (code ? "-" + code : ""));
+  }
   const b2 = await a.json(), api = b2.apiInfo.storageApi.apiUrl + "/b2api/v3/", bh = { Authorization: b2.authorizationToken, "Content-Type": "application/json" };
   if (b2.apiInfo.storageApi.bucketId !== bucketId) throw Error("Invalid storage scope");
   async function apiJson(op, body) {
