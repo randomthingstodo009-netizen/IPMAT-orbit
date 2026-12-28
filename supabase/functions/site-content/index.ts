@@ -19,6 +19,12 @@ async function handle(req) {
   const projectUrl = env('SUPABASE_URL');
   const studentId = env('B2_BUCKET_ID');
   if (!service || !projectUrl) return error(503);
+  // Only catalogued assets are public. Enforce the same global uncached-fetch budget
+  // for both storage backends before reading any private object.
+  const permit = await fetch(projectUrl + '/rest/v1/rpc/orbit_site_content_permit', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + service, apikey: service, 'Content-Type': 'application/json' }, body: JSON.stringify({p_asset: name})
+  });
+  if (!permit.ok || !(await permit.json())) return error(404);
   // Supabase-backed assets bypass B2 entirely, which also keeps delivery working
   // when the separate B2 account reaches its transaction cap.
   if (match[1]) {
@@ -39,11 +45,6 @@ async function handle(req) {
       'Content-Security-Policy': "default-src 'none'; sandbox" } });
   }
   if (!studentId) return error(503);
-  // Only catalogued assets are public. Enforce a global uncached-fetch budget.
-  const permit = await fetch(projectUrl + '/rest/v1/rpc/orbit_site_content_permit', {
-    method: 'POST', headers: { Authorization: 'Bearer ' + service, apikey: service, 'Content-Type': 'application/json' }, body: JSON.stringify({p_asset: name})
-  });
-  if (!permit.ok || !(await permit.json())) return error(404);
   const secrets = await fetch(projectUrl + '/rest/v1/rpc/orbit_site_content_credentials', {
     method: 'POST', headers: { Authorization: 'Bearer ' + service, apikey: service, 'Content-Type': 'application/json' }, body: '{}'
   });
