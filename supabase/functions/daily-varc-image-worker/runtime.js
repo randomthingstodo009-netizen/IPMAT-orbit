@@ -195,9 +195,9 @@ async function reusePhoto(base, w, rows) {
   for (const row of rows || []) {
     const m2 = row.metadata || {};
     if (m2.term_key === w.term_key || !allowed(m2.license || "") || !/^https:\/\//.test(m2.source_page || "") || !/^https:\/\//.test(m2.license_url || "")) continue;
-    const words = new Set(terms([m2.term, m2.meaning, m2.alt].filter(Boolean).join(" "))), overlap = [...concepts].filter((t) => words.has(t) || words.has(t.replace(/s$/, ""))).length, headMatch = [...head].some((t) => words.has(t));
+    const words = new Set(terms([m2.term, m2.meaning, m2.alt, m2.source_page].filter(Boolean).join(" "))), overlap = [...concepts].filter((t) => words.has(t) || words.has(t.replace(/s$/, ""))).length, headMatch = [...head].some((t) => words.has(t) || words.has(t.replace(/s$/, "")));
     const score = overlap + (headMatch ? 1 : 0);
-    if (overlap >= 1 && score > bestScore) {
+    if ((overlap >= 1 || headMatch) && score > bestScore) {
       best = row;
       bestScore = score;
     }

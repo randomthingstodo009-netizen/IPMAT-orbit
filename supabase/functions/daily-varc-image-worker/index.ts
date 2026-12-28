@@ -112,8 +112,10 @@ async function savePhoto(base:string,service:string,studentBucket:string,w:any,p
 async function reusePhoto(base:string,w:any,rows:any[]){
  const concepts=new Set([...terms(w.meaning||''),...terms(w.usage||''),...(w.synonyms||[]).flatMap(terms)]),head=new Set([...terms(w.term),...(w.synonyms||[]).flatMap(terms)]);let best:any=null,bestScore=0;
  for(const row of rows||[]){const m=row.metadata||{};if(m.term_key===w.term_key||!allowed(m.license||'')||!/^https:\/\//.test(m.source_page||'')||!/^https:\/\//.test(m.license_url||''))continue;
-  const words=new Set(terms([m.term,m.meaning,m.alt].filter(Boolean).join(' '))),overlap=[...concepts].filter(t=>words.has(t)||words.has(t.replace(/s$/,''))).length,headMatch=[...head].some(t=>words.has(t));
-  const score=overlap+(headMatch?1:0);if(overlap>=1&&score>bestScore){best=row;bestScore=score;}
+  const words=new Set(terms([m.term,m.meaning,m.alt,m.source_page].filter(Boolean).join(' '))),overlap=[...concepts].filter(t=>words.has(t)||words.has(t.replace(/s$/,''))).length,headMatch=[...head].some(t=>words.has(t)||words.has(t.replace(/s$/,'')));
+  // The licensed source image can qualify through the exact headword/synonym
+  // even when the dictionary definition uses different vocabulary.
+  const score=overlap+(headMatch?1:0);if((overlap>=1||headMatch)&&score>bestScore){best=row;bestScore=score;}
  }
  if(!best)throw Error('no-reusable-related-photo');const m=best.metadata,r=await fetch(base+'/functions/v1/site-content?asset='+encodeURIComponent(best.asset),{signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('reuse-download');
  const mime=(r.headers.get('content-type')||'').split(';')[0].toLowerCase();if(!['image/jpeg','image/png'].includes(mime))throw Error('reuse-type');const bytes=new Uint8Array(await r.arrayBuffer());if(!bytes.length||bytes.length>LIMIT)throw Error('reuse-size');
