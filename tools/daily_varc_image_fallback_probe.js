@@ -6,6 +6,7 @@ const catalog = fs.readFileSync('src/daily-varc-images.js', 'utf8');
 const content = fs.readFileSync('supabase/functions/site-content/index.ts', 'utf8');
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
 assert(worker.includes('function photoQueries(word: JobItem)') && worker.includes("...(word.synonyms || []).slice(0, 2)") && worker.includes("tokens(word.usage || '')"), 'Search headword, synonyms, meaning, and example-use contexts for relevant photographs');
+assert(worker.includes('const BATCH = 4;') && worker.includes('AbortSignal.timeout(15_000)'), 'Keep each provider batch and search timeout bounded for reliable edge-function continuation');
 assert(worker.includes("gsrlimit: '30'") && worker.includes('async function commonsPhoto'), 'Search Wikimedia Commons broadly for reusable photo candidates');
 assert(worker.includes('async function openversePhoto') && worker.includes("license_type: 'commercial'"), 'Search Openverse for commercially reusable image records');
 assert(worker.includes('allowedLicense(htmlText(meta.LicenseShortName?.value))') && worker.includes('allowedLicense(licenseName)'), 'Require a recognized reusable license from the source metadata');
@@ -25,4 +26,4 @@ assert(fs.existsSync('supabase/migrations/0016_allow_reusable_daily_varc_photo_s
 assert(!catalog.includes('localGenerated') && !catalog.includes('abandon-ai.jpg'), 'Do not show bundled generated pictures as substitutes for internet photos');
 assert(catalog.includes('install(rows);') && catalog.includes('install([]);'), 'Render only cataloged internet-image entries, with a pending state otherwise');
 assert(cards.includes('Image: ') && cards.includes('photo.sourcePage'), 'Keep source attribution visible on the vocabulary card');
-console.log('Daily VARC internet-photo-only probe — 16 checks passed.');
+console.log('Daily VARC internet-photo-only probe — 21 checks passed.');

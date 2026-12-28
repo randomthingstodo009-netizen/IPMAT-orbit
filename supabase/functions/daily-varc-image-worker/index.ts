@@ -4,7 +4,7 @@
 // The publisher token is verified server-side; B2 and image-provider credentials
 // never leave Supabase. Images are published only through the explicit catalog.
 const LIMIT = 3 * 1024 * 1024;
-const BATCH = 16;
+const BATCH = 4;
 const MAX_INPUT = 1024 * 1024;
 const MANIFEST_URL = 'https://raw.githubusercontent.com/randomthingstodo009-netizen/IPMAT-orbit/0472302806f0541afe2c799786b0f08d29fe318f/assets/daily/daily-varc-image-manifest.json.gz';
 const imageTypes: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png' };
@@ -183,7 +183,7 @@ function photoQueries(word: JobItem) {
   // Usage often gives a concrete, photo-searchable situation for abstract words.
   const usage = tokens(word.usage || '').filter(token => !head.includes(token)).slice(0, 5).join(' ');
   return [...new Set([word.term, ...(word.synonyms || []).slice(0, 2), meaning, usage])]
-    .map(query => query.trim()).filter(Boolean).slice(0, 5);
+    .map(query => query.trim()).filter(Boolean).slice(0, 4);
 }
 
 async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
@@ -193,7 +193,7 @@ async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
     const url = new URL('https://commons.wikimedia.org/w/api.php');
     url.search = new URLSearchParams({ action: 'query', generator: 'search', gsrnamespace: '6', gsrsearch: query,
       gsrlimit: '30', prop: 'imageinfo', iiprop: 'url|extmetadata|size|mime', iiurlwidth: '1200', format: 'json' }).toString();
-    const data = await fetchJson(url.toString(), { headers: { 'User-Agent': 'OrbitDailyVARC/1.0 (educational vocabulary cards)' } });
+    const data = await fetchJson(url.toString(), { headers: { 'User-Agent': 'OrbitDailyVARC/1.0 (educational vocabulary cards)' } }, 15_000);
     const pages = Object.values(data?.query?.pages || {}) as any[];
     for (const page of pages) {
       const info = page?.imageinfo?.[0], meta = info?.extmetadata || {};
@@ -230,7 +230,7 @@ async function commonsPhoto(word: JobItem): Promise<Candidate | null> {
 let openverseRateLimited = false;
 async function searchOpenverse(url: string) {
   if (openverseRateLimited) return { results: [] };
-  const response = await fetch(url, { signal: AbortSignal.timeout(25_000),
+  const response = await fetch(url, { signal: AbortSignal.timeout(15_000),
     headers: { 'User-Agent': 'OrbitDailyVARC/1.0 (educational vocabulary cards)' } });
   if (response.status === 429) { openverseRateLimited = true; return { results: [] }; }
   if (!response.ok) throw Error('provider:' + response.status);
