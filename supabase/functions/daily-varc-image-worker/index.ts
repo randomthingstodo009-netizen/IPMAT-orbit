@@ -56,7 +56,7 @@ async function savePhoto(base:string,service:string,studentBucket:string,w:any,p
  const reg=await fetch(base+'/rest/v1/orbit_site_catalog',{method:'POST',headers:{Authorization:'Bearer '+service,apikey:service,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({asset,title:`Daily VARC photo: ${w.term}`.slice(0,120),description:`Topic-matched licensed internet photograph for Daily VARC ${w.term}; source and attribution are in catalog metadata.`,kind:'daily-image',metadata:meta}),signal:AbortSignal.timeout(15000)});if(!reg.ok)throw Error(reg.status===409?'catalog-conflict':'catalog');
 }
 async function reusePhoto(base:string,w:any,rows:any[]){
- const concepts=new Set([...terms(w.meaning||''),...terms(w.usage||''),...(w.synonyms||[]).flatMap(terms)]),head=new Set(terms(w.term));let best:any=null,bestScore=0;
+ const concepts=new Set([...terms(w.meaning||''),...terms(w.usage||''),...(w.synonyms||[]).flatMap(terms)]),head=new Set([...terms(w.term),...(w.synonyms||[]).flatMap(terms)]);let best:any=null,bestScore=0;
  for(const row of rows||[]){const m=row.metadata||{};if(m.term_key===w.term_key||!allowed(m.license||'')||!/^https:\/\//.test(m.source_page||'')||!/^https:\/\//.test(m.license_url||''))continue;
   const words=new Set(terms([m.term,m.meaning,m.alt].filter(Boolean).join(' '))),overlap=[...concepts].filter(t=>words.has(t)||words.has(t.replace(/s$/,''))).length,headMatch=[...head].some(t=>words.has(t));
   const score=overlap+(headMatch?1:0);if((overlap>=2||(headMatch&&overlap>=1))&&score>bestScore){best=row;bestScore=score;}
