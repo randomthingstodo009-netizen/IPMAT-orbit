@@ -74,16 +74,27 @@ async function photo(word:any) {
  const bytes=new Uint8Array(await r.arrayBuffer());if(!bytes.length||bytes.length>LIMIT||(mime==='image/jpeg'&&!(bytes[0]===255&&bytes[1]===216&&bytes[2]===255))||(mime==='image/png'&&![137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v)))throw Error('image-size');
  return {...best,bytes,mime,license:best.license.toUpperCase().startsWith('CC')?best.license.toUpperCase():best.license};
 }
+let b2Cache:any=null,b2CacheFlight:Promise<any>|null=null;
+async function b2UploadContext(cr:any){
+ const cached=b2Cache;if(cached&&cached.bucketId===cr.orbit_site_b2_bucket_id&&cached.keyId===cr.orbit_site_b2_key_id&&cached.expires>Date.now())return cached;
+ if(b2CacheFlight)return await b2CacheFlight;
+ b2CacheFlight=(async()=>{
+  const auth=await json('https://api.backblazeb2.com/b2api/v3/b2_authorize_account',{headers:{Authorization:'Basic '+btoa(cr.orbit_site_b2_key_id+':'+cr.orbit_site_b2_application_key)}}),st=auth.apiInfo?.storageApi;
+  if(!st?.apiUrl||st.bucketId!==cr.orbit_site_b2_bucket_id)throw Error('storage-scope');
+  const api=st.apiUrl+'/b2api/v3/',h={Authorization:auth.authorizationToken,'Content-Type':'application/json'};
+  const buckets=await json(api+'b2_list_buckets',{method:'POST',headers:h,body:JSON.stringify({accountId:auth.accountId,bucketId:cr.orbit_site_b2_bucket_id})});if(!(buckets.buckets||[]).some((b:any)=>b.bucketId===cr.orbit_site_b2_bucket_id&&b.bucketType==='allPrivate'))throw Error('storage-bucket');
+  const up=await json(api+'b2_get_upload_url',{method:'POST',headers:h,body:JSON.stringify({bucketId:cr.orbit_site_b2_bucket_id})});
+  b2Cache={bucketId:cr.orbit_site_b2_bucket_id,keyId:cr.orbit_site_b2_key_id,expires:Date.now()+5*60*1000,uploadUrl:up.uploadUrl,authorizationToken:up.authorizationToken};return b2Cache;
+ })();
+ try{return await b2CacheFlight;}finally{b2CacheFlight=null;}
+}
 async function savePhoto(base:string,service:string,studentBucket:string,w:any,p:any){
  const cr=await json(base+'/rest/v1/rpc/orbit_site_content_credentials',{method:'POST',headers:{Authorization:'Bearer '+service,apikey:service,'Content-Type':'application/json'},body:'{}'});
  if(!cr.orbit_site_b2_bucket_id||cr.orbit_site_b2_bucket_id===studentBucket||!cr.orbit_site_b2_key_id||!cr.orbit_site_b2_application_key)throw Error('storage-config');
- const auth=await json('https://api.backblazeb2.com/b2api/v3/b2_authorize_account',{headers:{Authorization:'Basic '+btoa(cr.orbit_site_b2_key_id+':'+cr.orbit_site_b2_application_key)}});
- const st=auth.apiInfo?.storageApi;if(!st?.apiUrl||st.bucketId!==cr.orbit_site_b2_bucket_id)throw Error('storage-scope');
- const api=st.apiUrl+'/b2api/v3/',h={Authorization:auth.authorizationToken,'Content-Type':'application/json'};
- const buckets=await json(api+'b2_list_buckets',{method:'POST',headers:h,body:JSON.stringify({accountId:auth.accountId,bucketId:cr.orbit_site_b2_bucket_id})});if(!(buckets.buckets||[]).some((b:any)=>b.bucketId===cr.orbit_site_b2_bucket_id&&b.bucketType==='allPrivate'))throw Error('storage-bucket');
+ const ctx=await b2UploadContext(cr);
  const digest=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',p.bytes))),ext=p.mime==='image/png'?'png':'jpg',asset=`site-assets/sha256-${digest}-${w.term_key}.${ext}`;
- const up=await json(api+'b2_get_upload_url',{method:'POST',headers:h,body:JSON.stringify({bucketId:cr.orbit_site_b2_bucket_id})});const sha1=hex(new Uint8Array(await crypto.subtle.digest('SHA-1',p.bytes)));
- const put=await fetch(up.uploadUrl,{method:'POST',signal:AbortSignal.timeout(30000),body:p.bytes,headers:{Authorization:up.authorizationToken,'X-Bz-File-Name':encodeURIComponent(asset),'Content-Type':p.mime,'X-Bz-Content-Sha1':sha1}});if(!put.ok)throw Error('storage-upload');
+ const sha1=hex(new Uint8Array(await crypto.subtle.digest('SHA-1',p.bytes)));
+ const put=await fetch(ctx.uploadUrl,{method:'POST',signal:AbortSignal.timeout(30000),body:p.bytes,headers:{Authorization:ctx.authorizationToken,'X-Bz-File-Name':encodeURIComponent(asset),'Content-Type':p.mime,'X-Bz-Content-Sha1':sha1}});if(!put.ok)throw Error('storage-upload-'+put.status);
  const meta={term_key:w.term_key,term:w.term,meaning:w.meaning,alt:p.desc.slice(0,480),source_page:p.page,source_id:p.page,creator:p.creator.slice(0,280),license:p.license.slice(0,90),license_url:p.licenseUrl,image_type:'licensed-photo'};
  const reg=await fetch(base+'/rest/v1/orbit_site_catalog',{method:'POST',headers:{Authorization:'Bearer '+service,apikey:service,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({asset,title:`Daily VARC photo: ${w.term}`.slice(0,120),description:`Topic-matched licensed internet photograph for Daily VARC ${w.term}; source and attribution are in catalog metadata.`,kind:'daily-image',metadata:meta}),signal:AbortSignal.timeout(15000)});if(!reg.ok)throw Error(reg.status===409?'catalog-conflict':'catalog');
 }
