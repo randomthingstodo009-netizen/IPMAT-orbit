@@ -92,6 +92,7 @@ async function run() {
   const sandbox = { window: {} };
   // eslint-disable-next-line no-new-func
   new Function('window', dataSrc)(sandbox.window);
+  new Function('window', fs.readFileSync(path.join(ROOT, 'src', 'qa-video-lessons.js'), 'utf8'))(sandbox.window);
   const DATA = sandbox.window.ORBIT_QA_FORMULAS;
   const VIDEO_DATA = sandbox.window.ORBIT_QA_VIDEO_LESSONS;
   const varcSandbox = { window: {} };
@@ -600,6 +601,22 @@ async function run() {
       if (!expected.length || expected.some(video => !/^https:\/\/www\.youtube\.com\/watch\?v=/.test(video.url))) allTopicLinksValid = false;
     }));
     check('every area and topic retains its curated YouTube video data', allTopicLinksValid);
+    const qaTopicCount = VIDEO_DATA.areas.reduce((count, area) => count + area.topics.length, 0);
+    const qaTopicLessonCount = VIDEO_DATA.areas.reduce((count, area) => count + area.topics.reduce(
+      (topicCount, topic) => topicCount + (topic.videos || (topic.video ? [topic.video] : [])).length, 0), 0);
+    const hasRecentQuadratics = VIDEO_DATA.areas.find(area => area.name === 'Algebra')?.topics
+      .find(topic => topic.name === 'Quadratics & Polynomials')?.videos
+      ?.some(video => video.url === 'https://www.youtube.com/watch?v=JX_lzWofTIM');
+    const hasRecentMatrices = VIDEO_DATA.areas.find(area => area.name === 'Modern Maths')?.topics
+      .find(topic => topic.name === 'Matrices & Determinants')?.videos
+      ?.some(video => video.url === 'https://www.youtube.com/watch?v=deDlau_gKuE');
+    check('QA lessons keep all five Practice areas and video coverage for all 36 topics',
+      VIDEO_DATA.areas.length === 5 && qaTopicCount === 36
+      && VIDEO_DATA.areas.map(area => area.name).join('|') === 'Arithmetic|Algebra|Geometry|Number System|Modern Maths'
+      && VIDEO_DATA.areas.every(area => area.topics.every(topic => (topic.videos || (topic.video ? [topic.video] : [])).length > 0))
+      && qaTopicLessonCount >= 55 && hasRecentQuadratics && hasRecentMatrices,
+      { areas: VIDEO_DATA.areas.map(area => area.name), topics: qaTopicCount, lessons: qaTopicLessonCount,
+        hasRecentQuadratics, hasRecentMatrices });
     check('rendered overview resources link to YouTube and open safely in a new tab',
       overview.every(a => a.target === '_blank' && a.rel.includes('noopener') && a.rel.includes('noreferrer')
         && /^https:\/\/www\.youtube\.com\/(?:watch\?v=|playlist\?list=)/.test(a.href)));
