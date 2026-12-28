@@ -4,7 +4,7 @@
 // The publisher token is verified server-side; B2 and image-provider credentials
 // never leave Supabase. Images are published only through the explicit catalog.
 const LIMIT = 3 * 1024 * 1024;
-const BATCH = 2;
+const BATCH = 16;
 const MAX_INPUT = 1024 * 1024;
 const MANIFEST_URL = 'https://raw.githubusercontent.com/randomthingstodo009-netizen/IPMAT-orbit/0472302806f0541afe2c799786b0f08d29fe318f/assets/daily/daily-varc-image-manifest.json.gz';
 const imageTypes: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png' };
@@ -178,8 +178,11 @@ function scoreCandidate(word: JobItem, title: string, description: string) {
 }
 
 function photoQueries(word: JobItem) {
+  const head = tokens(word.term);
   const meaning = tokens(word.meaning).slice(0, 6).join(' ');
-  return [...new Set([word.term, ...(word.synonyms || []).slice(0, 3), meaning])]
+  // Usage often gives a concrete, photo-searchable situation for abstract words.
+  const usage = tokens(word.usage || '').filter(token => !head.includes(token)).slice(0, 5).join(' ');
+  return [...new Set([word.term, ...(word.synonyms || []).slice(0, 2), meaning, usage])]
     .map(query => query.trim()).filter(Boolean).slice(0, 5);
 }
 
@@ -285,7 +288,7 @@ async function b2Credentials(base: string, service: string) {
   if (!res.ok) throw Error('storage-credentials');
   return await res.json();
 }
-async function uploadB2(candidate: Candidate, creds: any, studentBucket: string) {
+async function uploadB2(candidate: Candidate, creds: any, studentBucket: string, termKey: string) {
   const mime = candidate.mime, ext = imageTypes[mime];
   if (!ext || !creds?.orbit_site_b2_bucket_id || creds.orbit_site_b2_bucket_id === studentBucket ||
       !creds?.orbit_site_b2_key_id || !creds?.orbit_site_b2_application_key) throw Error('storage-config');
@@ -302,7 +305,10 @@ async function uploadB2(candidate: Candidate, creds: any, studentBucket: string)
   const buckets = await apiJson('b2_list_buckets', { accountId: auth.accountId, bucketId: creds.orbit_site_b2_bucket_id });
   if (!(buckets.buckets || []).some((b: any) => b.bucketId === creds.orbit_site_b2_bucket_id && b.bucketType === 'allPrivate')) throw Error('storage-bucket');
   const digest = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', candidate.bytes)));
-  const name = `site-assets/sha256-${digest}.${ext}`;
+  // Keep the verified content hash in the name while making catalog pointers
+  // unique per vocabulary term, so a single reusable photo can serve related
+  // synonyms without duplicating bytes under an invalid hash.
+  const name = `site-assets/sha256-${digest}-${termKey}.${ext}`;
   const upload = await apiJson('b2_get_upload_url', { bucketId: creds.orbit_site_b2_bucket_id });
   const sha1 = hex(new Uint8Array(await crypto.subtle.digest('SHA-1', candidate.bytes)));
   const res = await fetch(upload.uploadUrl, { method: 'POST', signal: AbortSignal.timeout(45_000), body: candidate.bytes,
@@ -334,7 +340,7 @@ async function catalogKeys(base: string, service: string) {
     headers: { Authorization: 'Bearer ' + service, apikey: service }, signal: AbortSignal.timeout(15_000) });
   if (!res.ok) throw Error('catalog');
   const rows = await res.json();
-  const terms = new Set<string>(), sources = new Set<string>();
+  const terms = new Set<string>();
   const rejectedLegacy = new Set(['epitome', 'equivocal', 'exorcise', 'flaccid', 'fluctuate']);
   for (const row of Array.isArray(rows) ? rows : []) {
     const metadata = row?.metadata || {}, term = metadata.term_key;
@@ -349,9 +355,8 @@ async function catalogKeys(base: string, service: string) {
       continue;
     }
     if (typeof term === 'string') terms.add(term);
-    if (typeof metadata.source_id === 'string') sources.add(metadata.source_id);
   }
-  return { terms, sources };
+  return { terms };
 }
 async function patchJob(base: string, service: string, id: string, data: Record<string, unknown>) {
   const res = await fetch(base + '/rest/v1/orbit_daily_varc_image_jobs?id=eq.' + encodeURIComponent(id), {
@@ -379,17 +384,16 @@ async function runBatch(base: string, service: string, studentBucket: string, jo
       } else {
         try { photo = await openversePhoto(word); } catch { photo = null; }
         if (!photo) try { photo = await commonsPhoto(word); } catch { photo = null; }
-        if (photo && existing.sources.has(photo.sourceId)) photo = null;
-      }
+        }
       if (!photo) throw Error('no-matching-reusable-internet-photo');
       try {
-        const stored = await uploadB2(photo, creds, studentBucket);
+        const stored = await uploadB2(photo, creds, studentBucket, word.term_key);
         await register(base, service, word, photo, stored);
       } catch (e) {
         // A concurrent task may select the same licensed file; never reuse it.
         throw e;
       }
-      existing.terms.add(word.term_key); existing.sources.add(photo.sourceId);
+      existing.terms.add(word.term_key);
       return { ok: true };
     } catch (e) { return { ok: false, error: e instanceof Error ? e.message : 'image-import' }; }
   }
