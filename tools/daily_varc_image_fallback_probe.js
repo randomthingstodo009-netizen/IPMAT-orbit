@@ -7,7 +7,7 @@ const content = fs.readFileSync('supabase/functions/site-content/index.ts', 'utf
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
 assert(worker.includes("https://api.openverse.org/v1/images/") && worker.includes('https://commons.wikimedia.org/w/api.php'), 'Search reusable-photo providers');
 assert(worker.includes("license_type:'commercial'") && worker.includes('const allowed =') && worker.includes('if(!allowed(lic)'), 'Restrict sources to reusable licenses');
-assert(worker.includes('const concepts=') && worker.includes('const queries=[word.term,...(word.synonyms||[])') && worker.includes('const score=') && worker.includes('if(n<1)continue'), 'Search headword/synonyms and require relevant meaning or usage evidence');
+assert(worker.includes('const concepts=') && worker.includes('const queries=[word.term,...(word.synonyms||[]).slice(0,1)') && worker.includes('const score=') && worker.includes('if(n<1)continue'), 'Search headword/synonyms and require relevant meaning or usage evidence');
 assert(worker.includes('x.width<600||x.height<400') && worker.includes('i.width<600||i.height<400'), 'Reject low-resolution photos');
 assert(worker.includes("!['image/jpeg','image/png'].includes(mime)"), 'Allow only JPEG and PNG images');
 assert(worker.includes('upload') && worker.includes('foreign_landing_url'), 'Download from source providers and preserve landing pages');
@@ -19,7 +19,7 @@ assert(worker.includes('sha256-${digest}-${w.term_key}') && catalog.includes('sh
 assert(content.includes('sha256-([a-f0-9]{64})(?:-[a-z0-9]+'), 'Serve term-suffixed image paths through hash verification');
 assert(worker.includes('orbit_verify_site_publisher') && worker.includes('x-orbit-site-publisher-token'), 'Require trusted publisher authentication');
 assert(worker.includes("req.headers.get('x-orbit-worker-key')===service"), 'Authenticate internal continuation calls');
-assert(worker.includes('const BATCH = 4') && worker.includes('undefined,5000'), 'Bound batch size and provider request duration');
+assert(worker.includes('const BATCH = 4') && worker.includes('undefined,3000'), 'Bound batch size and provider request duration');
 assert(worker.includes('remaining.slice(0,BATCH)') && worker.includes('EdgeRuntime') && worker.includes('Promise.all(items.map'), 'Process small batches concurrently and continue large jobs in resumable batches');
 assert(worker.includes('body?.validate_only===true'), 'Support non-destructive manifest validation');
 assert(worker.includes("kind:'daily-image'") && worker.includes('present.has(w.term_key)'), 'Skip already-cataloged terms and catalog each photo');

@@ -15,10 +15,10 @@ async function photo(word:any) {
  const concepts=[...new Set([...terms(word.meaning||''),...terms(word.usage||''),...(word.synonyms||[]).flatMap(terms)])].slice(0,8);
  const score=(title:string,desc:string)=>{const found=new Set(terms(title+' '+desc));return concepts.filter(x=>found.has(x)||found.has(x.replace(/s$/,''))).length;};
  let best:any=null;
- const queries=[word.term,...(word.synonyms||[]).slice(0,2),concepts.slice(0,5).join(' ')].filter(Boolean);
+ const queries=[word.term,...(word.synonyms||[]).slice(0,1),concepts.slice(0,5).join(' ')].filter(Boolean);
  for(const q of queries) {
   const u=new URL('https://api.openverse.org/v1/images/');u.search=new URLSearchParams({q,license_type:'commercial',page_size:'20'}).toString();
-  let data:any;try{data=await json(u.toString(),undefined,5000);}catch{data={results:[]};}
+  let data:any;try{data=await json(u.toString(),undefined,3000);}catch{data={results:[]};}
   for(const x of data.results||[]){const lic=String(x.license||'').toLowerCase(),title=text(x.title),desc=text(x.description|| (x.tags||[]).map((t:any)=>t.name).join(' '));
    if(!allowed(lic)||x.width<600||x.height<400||!/^https:\/\//.test(x.thumbnail||x.url||'')||!/^https:\/\//.test(x.foreign_landing_url||'')||!/^https:\/\//.test(x.license_url||'')||/(illustration|drawing|diagram|logo|map|painting|screenshot)/i.test(title+' '+desc))continue;
    const n=score(title,desc);if(n<1)continue;if(!best||n>best.n)best={url:x.thumbnail||x.url,page:x.foreign_landing_url,licenseUrl:x.license_url,license:lic,creator:text(x.creator||x.attribution||'Creator not identified'),desc:desc||title,n};
@@ -28,7 +28,7 @@ async function photo(word:any) {
  if(!best){
   for(const q of queries){
    const u=new URL('https://commons.wikimedia.org/w/api.php');u.search=new URLSearchParams({action:'query',generator:'search',gsrnamespace:'6',gsrsearch:q,gsrlimit:'25',prop:'imageinfo',iiprop:'url|extmetadata|size|mime',iiurlwidth:'1200',format:'json'}).toString();
-   let data:any;try{data=await json(u.toString(),{headers:{'User-Agent':'OrbitDailyVARC/1.0 educational vocabulary cards'}},5000);}catch{continue;}
+   let data:any;try{data=await json(u.toString(),{headers:{'User-Agent':'OrbitDailyVARC/1.0 educational vocabulary cards'}},3000);}catch{continue;}
    for(const p of Object.values(data.query?.pages||{}) as any[]){const i=p.imageinfo?.[0],m=i?.extmetadata||{},lic=text(m.LicenseShortName?.value),title=text(p.title),desc=text(m.ImageDescription?.value||m.ObjectName?.value||title);
     if(!i||!allowed(lic)||i.width<600||i.height<400||!['image/jpeg','image/png'].includes(i.mime)||!i.thumburl||!/^https:\/\/upload\.wikimedia\.org\//.test(i.thumburl)||/(illustration|drawing|diagram|logo|map|painting|screenshot)/i.test(title+' '+desc))continue;
     const n=score(title,desc);if(n<1)continue;if(!best||n>best.n)best={url:i.thumburl,page:i.descriptionurl,licenseUrl:m.LicenseUrl?.value||'https://commons.wikimedia.org/wiki/Commons:Licensing',license:lic,creator:text(m.Artist?.value||m.Credit?.value||'Wikimedia Commons contributor'),desc,n};
