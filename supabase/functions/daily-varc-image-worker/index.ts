@@ -15,7 +15,7 @@ async function photo(word:any) {
  const concepts=[...new Set([...terms(word.meaning||''),...terms(word.usage||''),...(word.synonyms||[]).flatMap(terms)])].slice(0,8);
  const score=(title:string,desc:string)=>{const found=new Set(terms(title+' '+desc));return concepts.filter(x=>found.has(x)||found.has(x.replace(/s$/,''))).length;};
  let best:any=null;
- const queries=[word.term,...(word.synonyms||[]).slice(0,1),concepts.slice(0,5).join(' ')].filter(Boolean);
+ const queries=[word.term,...(word.synonyms||[]).slice(0,3),concepts.slice(0,5).join(' ')].filter(Boolean);
  for(const q of queries) {
   const u=new URL('https://api.openverse.org/v1/images/');u.search=new URLSearchParams({q,license_type:'commercial',page_size:'20'}).toString();
   let data:any;try{data=await json(u.toString(),undefined,3000);}catch{data={results:[]};}

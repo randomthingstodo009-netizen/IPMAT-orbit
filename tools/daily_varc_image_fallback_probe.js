@@ -7,7 +7,7 @@ const content = fs.readFileSync('supabase/functions/site-content/index.ts', 'utf
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
 assert(worker.includes("https://api.openverse.org/v1/images/") && worker.includes('https://commons.wikimedia.org/w/api.php'), 'Search reusable-photo providers');
 assert(worker.includes("license_type:'commercial'") && worker.includes('const allowed =') && worker.includes('if(!allowed(lic)'), 'Restrict sources to reusable licenses');
-assert(worker.includes('const concepts=') && worker.includes('const queries=[word.term,...(word.synonyms||[]).slice(0,1)') && worker.includes('const score=') && worker.includes('if(n<1)continue'), 'Search headword/synonyms and require relevant meaning or usage evidence');
+assert(worker.includes('const concepts=') && worker.includes('const queries=[word.term,...(word.synonyms||[]).slice(0,3)') && worker.includes('const score=') && worker.includes('if(n<1)continue'), 'Search headword/synonyms and require relevant meaning or usage evidence');
 assert(worker.includes('x.width<600||x.height<400') && worker.includes('i.width<600||i.height<400'), 'Reject low-resolution photos');
 assert(worker.includes("!['image/jpeg','image/png'].includes(mime)"), 'Allow only JPEG and PNG images');
 assert(worker.includes('upload') && worker.includes('foreign_landing_url'), 'Download from source providers and preserve landing pages');
