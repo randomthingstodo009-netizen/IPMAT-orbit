@@ -34,4 +34,4 @@ assert(fs.existsSync('supabase/migrations/0016_allow_reusable_daily_varc_photo_s
 assert(!catalog.includes('localGenerated') && !catalog.includes('abandon-ai.jpg'), 'Do not use generated local fallback pictures');
 assert(catalog.includes('install(rows);') && catalog.includes('install([]);'), 'Show only cataloged photos, with a pending state otherwise');
 assert(cards.includes('Image: ') && cards.includes('photo.sourcePage'), 'Show source attribution on vocabulary cards');
-console.log('Daily VARC internet-photo-only probe — 27 checks passed.');
+console.log('Daily VARC internet-photo-only probe — 28 checks passed.');
