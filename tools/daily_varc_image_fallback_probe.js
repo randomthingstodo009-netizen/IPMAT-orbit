@@ -27,6 +27,7 @@ assert(worker.includes('cirrussearch-too-busy-error') && worker.includes('r.stat
 assert(worker.includes('remaining.slice(0,BATCH)') && worker.includes('EdgeRuntime') && worker.includes('Promise.all(items.map'), 'Continue large jobs in resumable one-item batches');
 assert(worker.includes('body?.validate_only===true'), 'Support non-destructive manifest validation');
 assert(worker.includes('__ORBIT_ENV?.[k]??Deno.env.get(k)'), 'Allow a sandboxed imported module to read only the edge secrets explicitly captured by its trusted wrapper');
+assert(worker.includes("catch(e){return reply({error:e instanceof Error?e.message:'worker'},500);}"), 'Return sanitized worker diagnostics instead of an opaque runtime failure');
 assert(worker.includes("kind:'daily-image'") && worker.includes('present.has(w.term_key)'), 'Skip already-cataloged terms and catalog each photo');
 assert(worker.includes('async function reusePhoto') && worker.includes('overlap>=1') && worker.indexOf('p=await reusePhoto(base,w,rows)') < worker.indexOf('p=await photo(w)'), 'Reuse the closest licensed catalog photo when at least one meaning concept connects it to the term, then search providers');
 assert(worker.includes("const missing=unique.filter((w:any)=>!present.has(w.term_key))") && worker.includes('completed:unique.length-missing.length'), 'Resume imports by queuing only terms that do not yet have a catalog photo');
