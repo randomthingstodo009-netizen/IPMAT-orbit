@@ -1,6 +1,6 @@
 // Resumable Daily VARC licensed-photo import. Images are accepted only from
 // Wikimedia Commons or Openverse with reusable-license and relevance checks.
-const BATCH = 4, LIMIT = 3 * 1024 * 1024;
+const BATCH = 8, LIMIT = 3 * 1024 * 1024;
 const MANIFEST_URL = 'https://raw.githubusercontent.com/randomthingstodo009-netizen/IPMAT-orbit/0472302806f0541afe2c799786b0f08d29fe318f/assets/daily/daily-varc-image-manifest.json.gz';
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type, x-orbit-site-publisher-token, x-orbit-worker-key', 'X-Content-Type-Options': 'nosniff' };
 const reply = (data: unknown, status = 200) => new Response(JSON.stringify(data), {status, headers:{...cors,'Content-Type':'application/json','Cache-Control':'no-store'}});
