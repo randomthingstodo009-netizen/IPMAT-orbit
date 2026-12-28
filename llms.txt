@@ -1,23 +1,52 @@
 # IPMAT Orbit
 
-> Free online preparation resources for the Integrated Programme in Management Aptitude Test (IPMAT).
+> IPMAT Orbit is an independent, student-focused online platform for free IPMAT preparation resources, including mock tests, sectional practice, topic-wise questions, vocabulary and reading-comprehension learning.
+
+## What Orbit offers
+
+- Free preparation resources for students targeting IPMAT Indore, IPMAT Rohtak, JIPMAT and related undergraduate management entrance examinations.
+- Full-length mock tests with solutions and exam-oriented practice.
+- Timed sectional mock practice.
+- Topic-wise Quantitative Ability, Verbal Ability and Logical Reasoning / Data Interpretation practice.
+- Daily verbal practice covering vocabulary, idioms and reading comprehension.
+- Vocabulary reference resources.
+- Guidance on finding and practising previous-year papers from official sources.
+- Public student feedback and Orbit Daily learning articles.
 
 ## Public pages
-- [Home](https://ipmatorbit1.vercel.app/): overview of Orbit and its study tools.
-- [Public feedback](https://ipmatorbit1.vercel.app/feedback): public community notes; readable without an account.
-- [Sitemap](https://ipmatorbit1.vercel.app/sitemap.xml): the canonical list of crawlable site pages.
 
-## Study resources
-- [IPMAT Mock Tests — 37 free full-length papers with solutions](https://ipmatorbit1.vercel.app/ipmat-mock-tests): public overview and sample content.
-- [IPMAT Sectional Mocks — free timed section practice with solutions](https://ipmatorbit1.vercel.app/ipmat-sectional-mocks): public overview and sample content.
-- [IPMAT Practice Questions — exam-level drills with explanations](https://ipmatorbit1.vercel.app/ipmat-practice-questions): public overview and sample content.
-- [IPMAT Daily Practice — words, idioms and RC, fifteen minutes a day](https://ipmatorbit1.vercel.app/ipmat-daily-practice): public overview and sample content.
-- [IPMAT Vocabulary List — 824 words and 2,105 idioms](https://ipmatorbit1.vercel.app/ipmat-vocabulary): public overview and sample content.
-- [IPMAT Previous Year Papers — official sources and how to practise](https://ipmatorbit1.vercel.app/ipmat-previous-year-papers): public overview and sample content.
-- [Orbit Daily — How to Analyse an IPMAT Mock Test](https://ipmatorbit1.vercel.app/orbit-daily): public overview and sample content.
+- [Home](https://ipmatorbit1.vercel.app/): overview of Orbit and its study tools.
+- [IPMAT Mock Tests](https://ipmatorbit1.vercel.app/ipmat-mock-tests): public overview of the mock-test library, including 37 free full-length papers with solutions.
+- [IPMAT Sectional Mocks](https://ipmatorbit1.vercel.app/ipmat-sectional-mocks): timed section-level practice and solutions.
+- [IPMAT Practice Questions](https://ipmatorbit1.vercel.app/ipmat-practice-questions): topic-wise exam-level practice questions with explanations.
+- [IPMAT Daily Practice](https://ipmatorbit1.vercel.app/ipmat-daily-practice): short daily practice for vocabulary, idioms and reading comprehension.
+- [IPMAT Vocabulary](https://ipmatorbit1.vercel.app/ipmat-vocabulary): vocabulary reference with 824 words and 2,105 idioms.
+- [IPMAT Previous Year Papers](https://ipmatorbit1.vercel.app/ipmat-previous-year-papers): official paper sources and guidance on using past papers for preparation.
+- [Orbit Daily](https://ipmatorbit1.vercel.app/orbit-daily): learning articles, including guidance on analysing IPMAT mock tests.
+- [Public Feedback](https://ipmatorbit1.vercel.app/feedback): student-submitted feedback, readable without an account.
+- [Sitemap](https://ipmatorbit1.vercel.app/sitemap.xml): canonical list of public crawlable pages.
+
+## Subjects and exam preparation
+
+- **Quantitative Ability (QA):** topic-based mathematics practice and quantitative mock questions.
+- **Verbal Ability (VA / VARC):** vocabulary, idioms, grammar-related learning, verbal practice and reading comprehension.
+- **Logical Reasoning and Data Interpretation (LRDI):** reasoning and data-interpretation practice where available in the relevant mock or practice sections.
+
+Orbit also includes resources relevant to other undergraduate management entrance tests. Check the live site for the current exam coverage and available papers.
 
 ## Access and accuracy
-- Public content pages and feedback can be read without signing in.
-- Accounts are used for saved study progress and interactive study sessions.
+
+- Public information pages and public feedback can be read without signing in.
+- Accounts support saved study progress and interactive study sessions; account creation is optional for browsing public pages.
 - Feedback is user-submitted and should not be treated as independently verified claims.
-- Orbit is an independent preparation resource; confirm exam rules and dates with the relevant official institution.
+- Orbit is an independent preparation resource and is not an official website of IIM Indore, IIM Rohtak, or any examination authority.
+- Mock tests and practice material are preparation resources, not a guarantee of exam performance.
+- Exam dates, eligibility, fees, marking schemes and admission rules can change. Verify current details with the relevant institution's official notification.
+
+## Official website
+
+https://ipmatorbit1.vercel.app/
+
+## Further context
+
+For a more detailed description of the platform and its public resources, see [llms-full.txt](https://ipmatorbit1.vercel.app/llms-full.txt).
