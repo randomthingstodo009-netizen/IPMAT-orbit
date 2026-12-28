@@ -1,6 +1,6 @@
 // Resumable Daily VARC licensed-photo import. Images are accepted only from
 // Wikimedia Commons or Openverse with reusable-license and relevance checks.
-const BATCH = 4, LIMIT = 3 * 1024 * 1024;
+const BATCH = 1, LIMIT = 3 * 1024 * 1024;
 const MANIFEST_URL = 'https://raw.githubusercontent.com/randomthingstodo009-netizen/IPMAT-orbit/0472302806f0541afe2c799786b0f08d29fe318f/assets/daily/daily-varc-image-manifest.json.gz';
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type, x-orbit-site-publisher-token, x-orbit-worker-key', 'X-Content-Type-Options': 'nosniff' };
 const reply = (data: unknown, status = 200) => new Response(JSON.stringify(data), {status, headers:{...cors,'Content-Type':'application/json','Cache-Control':'no-store'}});
@@ -12,7 +12,7 @@ const allowed = (s:string) => /^(cc0|pdm|public domain|by|by-sa|cc by(?:-sa)?(?:
 async function json(url:string, init?:RequestInit, ms=15000) {
  for(let attempt=0;attempt<2;attempt++){
   const r=await fetch(url,{...init,signal:AbortSignal.timeout(ms)}),host=new URL(url).hostname;
-  if(!r.ok){if(attempt===0&&r.status===403&&host.endsWith('backblazeb2.com')){await new Promise(resolve=>setTimeout(resolve,900));continue;}throw Error('http-'+r.status);}
+  if(!r.ok){if(attempt===0&&r.status===403&&(host.endsWith('backblazeb2.com')||host.endsWith('backblaze.com'))){const retry=Math.min(45000,Math.max(1200,(Number(r.headers.get('retry-after'))||0)*1000));await new Promise(resolve=>setTimeout(resolve,retry));continue;}throw Error('http-'+r.status+'-'+host);}
   const data=await r.json();
   if(attempt===0&&data?.error?.code==='cirrussearch-too-busy-error'){await new Promise(resolve=>setTimeout(resolve,900));continue;}
   return data;
@@ -21,55 +21,55 @@ async function json(url:string, init?:RequestInit, ms=15000) {
 }
 async function publisher(base:string, service:string, token:string) { const r=await fetch(base+'/rest/v1/rpc/orbit_verify_site_publisher',{method:'POST',headers:{Authorization:'Bearer '+service,apikey:service,'Content-Type':'application/json'},body:JSON.stringify({p_token:token}),signal:AbortSignal.timeout(10000)}); return r.ok && await r.json()===true; }
 async function articlePhoto(word:any, queries:string[], concepts:string[]) {
- for(const q of queries.slice(0,3)) {
-  const u=new URL('https://en.wikipedia.org/w/api.php');u.search=new URLSearchParams({action:'query',generator:'search',gsrnamespace:'0',gsrsearch:q,gsrlimit:'8',prop:'extracts|info',exintro:'1',explaintext:'1',inprop:'url',format:'json'}).toString();
+ for(const q of queries.slice(0,4)) {
+  const u=new URL('https://en.wikipedia.org/w/api.php');u.search=new URLSearchParams({action:'query',generator:'search',gsrnamespace:'0',gsrsearch:q,gsrlimit:'12',prop:'extracts|info|pageimages',exintro:'1',explaintext:'1',inprop:'url',piprop:'name',format:'json'}).toString();
   let data:any;try{data=await json(u.toString(),{headers:{'User-Agent':'OrbitDailyVARC/1.0 educational vocabulary cards'}},4000);}catch{continue;}
-  const pages=(Object.values(data.query?.pages||{}) as any[]).sort((a,b)=>(a.index||99)-(b.index||99)).slice(0,3);
+  const pages=(Object.values(data.query?.pages||{}) as any[]).sort((a,b)=>(a.index||99)-(b.index||99)).slice(0,6);
   for(const p of pages){
-   if((p.index||99)>3||!p.title)continue;
+   if((p.index||99)>6||!p.title||!p.pageimage)continue;
    const bridge=[...new Set([...concepts,...terms(text(p.title)+' '+text(p.extract))])].slice(0,24),c=new URL('https://commons.wikimedia.org/w/api.php');
-   c.search=new URLSearchParams({action:'query',generator:'search',gsrnamespace:'6',gsrsearch:text(p.title),gsrlimit:'25',prop:'imageinfo',iiprop:'url|extmetadata|size|mime',iiurlwidth:'1200',format:'json'}).toString();
+   c.search=new URLSearchParams({action:'query',titles:'File:'+p.pageimage,prop:'imageinfo',iiprop:'url|extmetadata|size|mime',iiurlwidth:'1200',format:'json'}).toString();
    let detail:any;try{detail=await json(c.toString(),{headers:{'User-Agent':'OrbitDailyVARC/1.0 educational vocabulary cards'}},2500);}catch{continue;}
    for(const file of Object.values(detail.query?.pages||{}) as any[]){const i=file.imageinfo?.[0],m=i?.extmetadata||{},lic=text(m.LicenseShortName?.value),title=text(file.title),desc=text(m.ImageDescription?.value||m.ObjectName?.value||title);
     if(!i||!allowed(lic)||i.width<600||i.height<400||!['image/jpeg','image/png'].includes(i.mime)||!i.thumburl||!/^https:\/\/upload\.wikimedia\.org\//.test(i.thumburl)||/(illustration|drawing|diagram|logo|map|painting|screenshot|coat of arms|flag of)/i.test(title+' '+desc))continue;
     const found=new Set(terms(title+' '+desc)),n=bridge.filter(t=>found.has(t)||found.has(t.replace(/s$/,''))).length;if(n<1)continue;
-    return{url:i.thumburl,page:i.descriptionurl,licenseUrl:m.LicenseUrl?.value||'https://commons.wikimedia.org/wiki/Commons:Licensing',license:lic,creator:text(m.Artist?.value||m.Credit?.value||'Wikimedia Commons contributor'),desc,n};
+    return{url:i.thumburl,originalUrl:i.url,page:i.descriptionurl,licenseUrl:m.LicenseUrl?.value||'https://commons.wikimedia.org/wiki/Commons:Licensing',license:lic,creator:text(m.Artist?.value||m.Credit?.value||'Wikimedia Commons contributor'),desc,n};
    }
   }
  }
  return null;
 }
 async function photo(word:any) {
- const concepts=[...new Set([...terms(word.meaning||''),...terms(word.usage||''),...(word.synonyms||[]).flatMap(terms)])].slice(0,12);
+ const concepts=[...new Set([...terms(word.term),...terms(word.meaning||''),...terms(word.usage||''),...(word.synonyms||[]).flatMap(terms)])].slice(0,16);
  const score=(title:string,desc:string)=>{const found=new Set(terms(title+' '+desc));return concepts.filter(x=>found.has(x)||found.has(x.replace(/s$/,''))).length;};
  let best:any=null;
- const queries=[word.term,...(word.synonyms||[]).slice(0,6),terms(word.meaning||'').slice(0,7).join(' '),concepts.slice(0,6).join(' ')].filter(Boolean);
+ const queries=[word.term,...(word.synonyms||[]).slice(0,6),terms(word.meaning||'').slice(0,7).join(' '),terms(word.usage||'').slice(0,7).join(' '),concepts.slice(0,6).join(' ')].filter(Boolean);
+ if(!best)best=await articlePhoto(word,queries,concepts);
  if(!best){
   for(const q of queries){
    const u=new URL('https://commons.wikimedia.org/w/api.php');u.search=new URLSearchParams({action:'query',generator:'search',gsrnamespace:'6',gsrsearch:q,gsrlimit:'50',prop:'imageinfo',iiprop:'url|extmetadata|size|mime',iiurlwidth:'1200',format:'json'}).toString();
    let data:any;try{data=await json(u.toString(),{headers:{'User-Agent':'OrbitDailyVARC/1.0 educational vocabulary cards'}},2500);}catch{continue;}
    for(const p of Object.values(data.query?.pages||{}) as any[]){const i=p.imageinfo?.[0],m=i?.extmetadata||{},lic=text(m.LicenseShortName?.value),title=text(p.title),desc=text(m.ImageDescription?.value||m.ObjectName?.value||title);
     if(!i||!allowed(lic)||i.width<600||i.height<400||!['image/jpeg','image/png'].includes(i.mime)||!i.thumburl||!/^https:\/\/upload\.wikimedia\.org\//.test(i.thumburl)||/(illustration|drawing|diagram|logo|map|painting|screenshot)/i.test(title+' '+desc))continue;
-    const n=score(title,desc);if(n<1)continue;if(!best||n>best.n)best={url:i.thumburl,page:i.descriptionurl,licenseUrl:m.LicenseUrl?.value||'https://commons.wikimedia.org/wiki/Commons:Licensing',license:lic,creator:text(m.Artist?.value||m.Credit?.value||'Wikimedia Commons contributor'),desc,n};
+    const n=score(title,desc);if(n<1)continue;if(!best||n>best.n)best={url:i.thumburl,originalUrl:i.url,page:i.descriptionurl,licenseUrl:m.LicenseUrl?.value||'https://commons.wikimedia.org/wiki/Commons:Licensing',license:lic,creator:text(m.Artist?.value||m.Credit?.value||'Wikimedia Commons contributor'),desc,n};
    }
    if(best&&best.n>=3)break;
   }
  }
- if(!best)best=await articlePhoto(word,queries,concepts);
  if(!best){
  for(const q of queries) {
   const u=new URL('https://api.openverse.org/v1/images/');u.search=new URLSearchParams({q,license_type:'commercial',page_size:'20'}).toString();
   let data:any;try{data=await json(u.toString(),undefined,2000);}catch{data={results:[]};}
   for(const x of data.results||[]){const lic=String(x.license||'').toLowerCase(),title=text(x.title),desc=text(x.description|| (x.tags||[]).map((t:any)=>t.name).join(' '));
    if(!allowed(lic)||x.width<600||x.height<400||!/^https:\/\//.test(x.thumbnail||x.url||'')||!/^https:\/\//.test(x.foreign_landing_url||'')||!/^https:\/\//.test(x.license_url||'')||/(illustration|drawing|diagram|logo|map|painting|screenshot)/i.test(title+' '+desc))continue;
-   const n=score(title,desc);if(n<1)continue;if(!best||n>best.n)best={url:x.thumbnail||x.url,page:x.foreign_landing_url,licenseUrl:x.license_url,license:lic,creator:text(x.creator||x.attribution||'Creator not identified'),desc:desc||title,n};
+   const n=score(title,desc);if(n<1)continue;if(!best||n>best.n)best={url:x.thumbnail||x.url,originalUrl:x.url,page:x.foreign_landing_url,licenseUrl:x.license_url,license:lic,creator:text(x.creator||x.attribution||'Creator not identified'),desc:desc||title,n};
   }
   if(best&&best.n>=3)break;
  }
 
  }
  if(!best)throw Error('no-matching-reusable-internet-photo');
- const r=await fetch(best.url,{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'OrbitDailyVARC/1.0'}});if(!r.ok)throw Error('image-download');
+ const imageHeaders={'User-Agent':'OrbitDailyVARC/1.0','Referer':new URL(best.page).origin+'/'},opts={signal:AbortSignal.timeout(20000),headers:imageHeaders};let r=await fetch(best.url,opts);if(!r.ok&&best.originalUrl&&best.originalUrl!==best.url)r=await fetch(best.originalUrl,opts);if(!r.ok)throw Error('image-download-'+r.status);
  const mime=(r.headers.get('content-type')||'').split(';')[0].toLowerCase();if(!['image/jpeg','image/png'].includes(mime))throw Error('image-type');
  const bytes=new Uint8Array(await r.arrayBuffer());if(!bytes.length||bytes.length>LIMIT||(mime==='image/jpeg'&&!(bytes[0]===255&&bytes[1]===216&&bytes[2]===255))||(mime==='image/png'&&![137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v)))throw Error('image-size');
  return {...best,bytes,mime,license:best.license.toUpperCase().startsWith('CC')?best.license.toUpperCase():best.license};
