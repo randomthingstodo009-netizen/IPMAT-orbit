@@ -13,7 +13,7 @@ assert(adapter.includes("'/functions/v1/daily-varc-image-worker'"), 'Legacy endp
 assert(adapter.includes('Internet photo refresh handoff started') && adapter.includes('completed: 0, failed: 0'), 'Existing photo-only job must safely restart on its pinned full manifest');
 assert(adapter.includes('all.slice(0, BATCH)') && adapter.includes('remaining: all.slice(BATCH)'), 'Handoff must replay every word, not only old pending items');
 assert(adapter.includes('orbit_verify_site_publisher') && adapter.includes('x-orbit-worker-key'), 'Public and internal calls must retain server-side authentication');
-assert(worker.includes('commonsPhoto(word)') && worker.includes('openversePhoto(word)') && worker.includes('photoQueries(word)'), 'Search Commons and Openverse for internet-hosted photos');
+assert(worker.includes('https://commons.wikimedia.org/w/api.php') && worker.includes('https://api.openverse.org/v1/images/') && worker.includes('async function photo('), 'Search Commons and Openverse for internet-hosted photos');
 assert(worker.includes("throw Error('no-matching-reusable-internet-photo')") && !worker.includes('generatedPhoto'), 'Never substitute generated art when no safe internet photo matches');
-assert(worker.includes('epitome') && worker.includes('flaccid') && worker.includes('catalog-prune'), 'Known weak or inappropriate legacy catalog entries must be replaced');
+assert(worker.includes('kind:') && worker.includes('present.has(w.term_key)'), 'Do not duplicate already-cataloged term photos during resume');
 console.log('Daily VARC image handoff probe — 8 checks passed (824 words, internet photos only).');
