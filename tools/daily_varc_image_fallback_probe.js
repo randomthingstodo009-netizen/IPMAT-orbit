@@ -20,7 +20,7 @@ assert(content.includes('sha256-([a-f0-9]{64})(?:-[a-z0-9]+'), 'Serve term-suffi
 assert(worker.includes('orbit_verify_site_publisher') && worker.includes('x-orbit-site-publisher-token'), 'Require trusted publisher authentication');
 assert(worker.includes("req.headers.get('x-orbit-worker-key')===service"), 'Authenticate internal continuation calls');
 assert(worker.includes('const BATCH = 4') && worker.includes('undefined,12000'), 'Bound batch size and provider request duration');
-assert(worker.includes('remaining.slice(0,BATCH)') && worker.includes('EdgeRuntime'), 'Continue large jobs in resumable batches');
+assert(worker.includes('remaining.slice(0,BATCH)') && worker.includes('EdgeRuntime') && worker.includes('Promise.all(items.map'), 'Process small batches concurrently and continue large jobs in resumable batches');
 assert(worker.includes('body?.validate_only===true'), 'Support non-destructive manifest validation');
 assert(worker.includes("kind:'daily-image'") && worker.includes('present.has(w.term_key)'), 'Skip already-cataloged terms and catalog each photo');
 assert(worker.includes('async function reusePhoto') && worker.includes('overlap>=2||(headMatch&&overlap>=1)'), 'Reuse a licensed catalog photo only when its meaning is demonstrably related to the target term');
