@@ -241,7 +241,7 @@ async function run(base, service, bucket, id, items, remaining) {
       done++;
     } catch (e) {
       failed++;
-      last = e instanceof Error ? e.message : "image-import";
+      last = w.term_key + ":" + (e instanceof Error ? e.message : "image-import");
     }
   }));
   const c = await count(base, service, id);

@@ -27,6 +27,7 @@ assert(worker.includes('const BATCH = 1') && worker.includes('undefined,2000') &
 assert(worker.includes('cirrussearch-too-busy-error') && worker.includes('r.status===403&&(host.endsWith(\'backblazeb2.com\')||host.endsWith(\'backblaze.com\'))') && worker.includes("r.headers.get('retry-after')") && worker.includes('[detail.code,detail.message].filter(Boolean).join(\'-\')') && worker.includes("retryAfter=r.headers.get('retry-after')||''") && worker.includes("'http-'+r.status+'-'+host"), 'Honor Backblaze retry windows and report a host-only error code for persistent provider failures');
 assert(worker.includes('remaining.slice(0,BATCH)') && worker.includes('EdgeRuntime') && worker.includes('Promise.all(items.map'), 'Continue large jobs in resumable one-item batches');
 assert(worker.includes('body?.validate_only===true'), 'Support non-destructive manifest validation');
+assert(worker.includes("last=w.term_key+':'+"), 'Record the specific failed term with each bounded retry error so unresolved source gaps can be targeted');
 assert(worker.includes('__ORBIT_ENV?.[k]??Deno.env.get(k)'), 'Allow a sandboxed imported module to read only the edge secrets explicitly captured by its trusted wrapper');
 assert(worker.includes("catch(e){return reply({error:e instanceof Error?e.message:'worker'},500);}"), 'Return sanitized worker diagnostics instead of an opaque runtime failure');
 assert(worker.includes("kind:'daily-image'") && worker.includes('present.has(w.term_key)'), 'Skip already-cataloged terms and catalog each photo');
