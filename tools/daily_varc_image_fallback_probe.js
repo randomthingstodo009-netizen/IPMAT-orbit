@@ -6,7 +6,7 @@ const catalog = fs.readFileSync('src/daily-varc-images.js', 'utf8');
 const content = fs.readFileSync('supabase/functions/site-content/index.ts', 'utf8');
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
 assert(worker.includes("https://api.openverse.org/v1/images/") && worker.includes('https://commons.wikimedia.org/w/api.php'), 'Search reusable-photo providers');
-assert(worker.indexOf('https://commons.wikimedia.org/w/api.php') < worker.indexOf('https://api.openverse.org/v1/images/') && worker.includes("},10000);"), 'Prefer Wikimedia Commons and allow its public search time to return before the lower-quota Openverse fallback');
+assert(worker.indexOf('https://commons.wikimedia.org/w/api.php') < worker.indexOf('https://api.openverse.org/v1/images/') && worker.includes("},2500);"), 'Prefer Wikimedia Commons and allow its public search time to return before the lower-quota Openverse fallback');
 assert(worker.includes('async function articlePhoto') && worker.includes("gsrnamespace:'0'") && worker.includes("titles:'File:'+p.pageimage") && worker.indexOf('articlePhoto(word,queries,concepts)') < worker.indexOf('https://api.openverse.org/v1/images/'), 'Find relevant Wikipedia article photos only after validating the Commons file license and attribution');
 assert(worker.includes("license_type:'commercial'") && worker.includes('const allowed =') && worker.includes('if(!allowed(lic)'), 'Restrict sources to reusable licenses');
 assert(worker.includes('const concepts=') && worker.includes('const queries=[word.term,...(word.synonyms||[]).slice(0,6),terms(word.meaning||\'\').slice(0,7).join(\' \')') && worker.includes('const score=') && worker.includes('if(n<1)continue'), 'Search headword/synonyms and require relevant meaning or usage evidence');
@@ -21,7 +21,7 @@ assert(worker.includes('sha256-${digest}-${w.term_key}') && catalog.includes('sh
 assert(content.includes('sha256-([a-f0-9]{64})(?:-[a-z0-9]+'), 'Serve term-suffixed image paths through hash verification');
 assert(worker.includes('orbit_verify_site_publisher') && worker.includes('x-orbit-site-publisher-token'), 'Require trusted publisher authentication');
 assert(worker.includes("req.headers.get('x-orbit-worker-key')===service"), 'Authenticate internal continuation calls');
-assert(worker.includes('const BATCH = 8') && worker.includes('undefined,3000'), 'Bound batch size and provider request duration');
+assert(worker.includes('const BATCH = 4') && worker.includes('undefined,2000') && worker.includes('},2500);'), 'Keep batches and provider waits short enough for the worker to resume reliably');
 assert(worker.includes('remaining.slice(0,BATCH)') && worker.includes('EdgeRuntime') && worker.includes('Promise.all(items.map'), 'Process small batches concurrently and continue large jobs in resumable batches');
 assert(worker.includes('body?.validate_only===true'), 'Support non-destructive manifest validation');
 assert(worker.includes("kind:'daily-image'") && worker.includes('present.has(w.term_key)'), 'Skip already-cataloged terms and catalog each photo');
