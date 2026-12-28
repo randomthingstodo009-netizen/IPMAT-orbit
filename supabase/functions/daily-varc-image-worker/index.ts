@@ -74,7 +74,7 @@ async function photo(word:any) {
  const bytes=new Uint8Array(await r.arrayBuffer());if(!bytes.length||bytes.length>LIMIT||(mime==='image/jpeg'&&!(bytes[0]===255&&bytes[1]===216&&bytes[2]===255))||(mime==='image/png'&&![137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v)))throw Error('image-size');
  return {...best,bytes,mime,license:best.license.toUpperCase().startsWith('CC')?best.license.toUpperCase():best.license};
 }
-let b2Cache:any=null,b2CacheFlight:Promise<any>|null=null;
+let b2Cache:any=null,b2CacheFlight:Promise<any>|null=null,b2DisabledUntil=0;
 async function b2UploadContext(cr:any){
  const cached=b2Cache;if(cached&&cached.bucketId===cr.orbit_site_b2_bucket_id&&cached.keyId===cr.orbit_site_b2_key_id&&cached.expires>Date.now())return cached;
  if(b2CacheFlight)return await b2CacheFlight;
@@ -89,12 +89,23 @@ async function b2UploadContext(cr:any){
  try{return await b2CacheFlight;}finally{b2CacheFlight=null;}
 }
 async function savePhoto(base:string,service:string,studentBucket:string,w:any,p:any){
- const cr=await json(base+'/rest/v1/rpc/orbit_site_content_credentials',{method:'POST',headers:{Authorization:'Bearer '+service,apikey:service,'Content-Type':'application/json'},body:'{}'});
- if(!cr.orbit_site_b2_bucket_id||cr.orbit_site_b2_bucket_id===studentBucket||!cr.orbit_site_b2_key_id||!cr.orbit_site_b2_application_key)throw Error('storage-config');
- const ctx=await b2UploadContext(cr);
- const digest=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',p.bytes))),ext=p.mime==='image/png'?'png':'jpg',asset=`site-assets/sha256-${digest}-${w.term_key}.${ext}`;
- const sha1=hex(new Uint8Array(await crypto.subtle.digest('SHA-1',p.bytes)));
- const put=await fetch(ctx.uploadUrl,{method:'POST',signal:AbortSignal.timeout(30000),body:p.bytes,headers:{Authorization:ctx.authorizationToken,'X-Bz-File-Name':encodeURIComponent(asset),'Content-Type':p.mime,'X-Bz-Content-Sha1':sha1}});if(!put.ok)throw Error('storage-upload-'+put.status);
+ const digest=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',p.bytes))),ext=p.mime==='image/png'?'png':'jpg';
+ let asset=`site-assets/sha256-${digest}-${w.term_key}.${ext}`,stored=false;
+ if(Date.now()>=b2DisabledUntil){
+  try{
+   const cr=await json(base+'/rest/v1/rpc/orbit_site_content_credentials',{method:'POST',headers:{Authorization:'Bearer '+service,apikey:service,'Content-Type':'application/json'},body:'{}'});
+   if(!cr.orbit_site_b2_bucket_id||cr.orbit_site_b2_bucket_id===studentBucket||!cr.orbit_site_b2_key_id||!cr.orbit_site_b2_application_key)throw Error('storage-config');
+   const ctx=await b2UploadContext(cr),sha1=hex(new Uint8Array(await crypto.subtle.digest('SHA-1',p.bytes)));
+   const put=await fetch(ctx.uploadUrl,{method:'POST',signal:AbortSignal.timeout(30000),body:p.bytes,headers:{Authorization:ctx.authorizationToken,'X-Bz-File-Name':encodeURIComponent(asset),'Content-Type':p.mime,'X-Bz-Content-Sha1':sha1}});
+   if(!put.ok){let code='';try{const d=await put.clone().json();code=d.code||'';}catch{}if(put.status===403&&code==='transaction_cap_exceeded')b2DisabledUntil=Date.now()+60*60*1000;throw Error('storage-upload-'+put.status+(code?'-'+code:''));}
+   stored=true;
+  }catch(e){if(Date.now()<b2DisabledUntil)console.warn('B2 upload cap reached; using Supabase Storage fallback');}
+ }
+ if(!stored){
+  asset=`site-assets/supabase-sha256-${digest}-${w.term_key}.${ext}`;
+  const put=await fetch(base+'/storage/v1/object/orbit-site-assets/'+asset,{method:'POST',signal:AbortSignal.timeout(30000),body:p.bytes,headers:{Authorization:'Bearer '+service,apikey:service,'Content-Type':p.mime,'x-upsert':'false'}});
+  if(!put.ok)throw Error('supabase-storage-upload-'+put.status);
+ }
  const meta={term_key:w.term_key,term:w.term,meaning:w.meaning,alt:p.desc.slice(0,480),source_page:p.page,source_id:p.page,creator:p.creator.slice(0,280),license:p.license.slice(0,90),license_url:p.licenseUrl,image_type:'licensed-photo'};
  const reg=await fetch(base+'/rest/v1/orbit_site_catalog',{method:'POST',headers:{Authorization:'Bearer '+service,apikey:service,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({asset,title:`Daily VARC photo: ${w.term}`.slice(0,120),description:`Topic-matched licensed internet photograph for Daily VARC ${w.term}; source and attribution are in catalog metadata.`,kind:'daily-image',metadata:meta}),signal:AbortSignal.timeout(15000)});if(!reg.ok)throw Error(reg.status===409?'catalog-conflict':'catalog');
 }

@@ -18,8 +18,9 @@ assert(worker.includes('licenseUrl') && worker.includes('license_url:p.licenseUr
 assert(worker.includes('creator:p.creator') && worker.includes('source_page:p.page'), 'Preserve creator and source attribution');
 assert(worker.includes('alt:p.desc.slice') && worker.includes('image_type:\'licensed-photo\''), 'Store useful alt text and photo type');
 assert(worker.includes('b2_authorize_account') && worker.includes("b.bucketType==='allPrivate'") && worker.includes('b2CacheFlight') && worker.includes('expires:Date.now()+5*60*1000'), 'Validate the private bucket and reuse short-lived upload credentials to stay within provider transaction limits');
-assert(worker.includes('sha256-${digest}-${w.term_key}') && catalog.includes('sha256-[a-f0-9]{64}(?:-[a-z0-9]+'), 'Use content-hash image paths that support reused photo sources');
-assert(content.includes('sha256-([a-f0-9]{64})(?:-[a-z0-9]+'), 'Serve term-suffixed image paths through hash verification');
+assert(worker.includes("orbit-site-assets/'+asset") && worker.includes("asset=`site-assets/supabase-sha256-${digest}-${w.term_key}.${ext}`") && worker.includes("code==='transaction_cap_exceeded'"), 'Fall back to private Supabase Storage and avoid repeated B2 transactions after a cap response');
+assert(worker.includes('sha256-${digest}-${w.term_key}') && catalog.includes('(?:supabase-)?sha256-[a-f0-9]{64}(?:-[a-z0-9]+'), 'Use hash-verified content-addressed paths for B2 and Supabase assets');
+assert(content.includes("if (match[1])") && content.includes("object/orbit-site-assets/' + name") && content.includes('hex !== match[2]'), 'Serve both Supabase and B2 private objects with SHA-256 integrity verification');
 assert(worker.includes('orbit_verify_site_publisher') && worker.includes('x-orbit-site-publisher-token'), 'Require trusted publisher authentication');
 assert(worker.includes("req.headers.get('x-orbit-worker-key')===service"), 'Authenticate internal continuation calls');
 assert(worker.includes('const BATCH = 1') && worker.includes('undefined,2000') && worker.includes('},2500);'), 'Keep one item per resumable batch and provider waits short enough for the worker');
