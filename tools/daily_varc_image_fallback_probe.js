@@ -22,6 +22,7 @@ assert(content.includes('sha256-([a-f0-9]{64})(?:-[a-z0-9]+'), 'Serve term-suffi
 assert(worker.includes('orbit_verify_site_publisher') && worker.includes('x-orbit-site-publisher-token'), 'Require trusted publisher authentication');
 assert(worker.includes("req.headers.get('x-orbit-worker-key')===service"), 'Authenticate internal continuation calls');
 assert(worker.includes('const BATCH = 4') && worker.includes('undefined,2000') && worker.includes('},2500);'), 'Keep batches and provider waits short enough for the worker to resume reliably');
+assert(worker.includes('cirrussearch-too-busy-error') && worker.includes("r.status===403&&host.endsWith('backblazeb2.com')"), 'Retry transient Wikimedia search saturation and Backblaze publishing throttles once');
 assert(worker.includes('remaining.slice(0,BATCH)') && worker.includes('EdgeRuntime') && worker.includes('Promise.all(items.map'), 'Process small batches concurrently and continue large jobs in resumable batches');
 assert(worker.includes('body?.validate_only===true'), 'Support non-destructive manifest validation');
 assert(worker.includes("kind:'daily-image'") && worker.includes('present.has(w.term_key)'), 'Skip already-cataloged terms and catalog each photo');

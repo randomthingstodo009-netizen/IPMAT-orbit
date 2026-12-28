@@ -9,7 +9,16 @@ const text = (s:unknown) => typeof s === 'string' ? s.replace(/<[^>]*>/g,' ').re
 const terms = (s:string) => (s.toLowerCase().match(/[a-z]{3,}/g)||[]).filter(x=>!['the','and','for','with','from','that','this','their','which','into','often','when','who','are','was','can','may'].includes(x));
 const hex = (b:Uint8Array) => Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
 const allowed = (s:string) => /^(cc0|pdm|public domain|by|by-sa|cc by(?:-sa)?(?:\s|$))/.test(s.trim().toLowerCase()) || /^pexels license/i.test(s.trim());
-async function json(url:string, init?:RequestInit, ms=15000) { const r=await fetch(url,{...init,signal:AbortSignal.timeout(ms)}); if(!r.ok) throw Error('http-'+r.status); return await r.json(); }
+async function json(url:string, init?:RequestInit, ms=15000) {
+ for(let attempt=0;attempt<2;attempt++){
+  const r=await fetch(url,{...init,signal:AbortSignal.timeout(ms)}),host=new URL(url).hostname;
+  if(!r.ok){if(attempt===0&&r.status===403&&host.endsWith('backblazeb2.com')){await new Promise(resolve=>setTimeout(resolve,900));continue;}throw Error('http-'+r.status);}
+  const data=await r.json();
+  if(attempt===0&&data?.error?.code==='cirrussearch-too-busy-error'){await new Promise(resolve=>setTimeout(resolve,900));continue;}
+  return data;
+ }
+ throw Error('provider-retry-exhausted');
+}
 async function publisher(base:string, service:string, token:string) { const r=await fetch(base+'/rest/v1/rpc/orbit_verify_site_publisher',{method:'POST',headers:{Authorization:'Bearer '+service,apikey:service,'Content-Type':'application/json'},body:JSON.stringify({p_token:token}),signal:AbortSignal.timeout(10000)}); return r.ok && await r.json()===true; }
 async function articlePhoto(word:any, queries:string[], concepts:string[]) {
  for(const q of queries.slice(0,3)) {
