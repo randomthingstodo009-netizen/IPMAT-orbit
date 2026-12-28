@@ -23,10 +23,12 @@ assert(worker.includes('const BATCH = 4') && worker.includes('undefined,12000'),
 assert(worker.includes('remaining.slice(0,BATCH)') && worker.includes('EdgeRuntime'), 'Continue large jobs in resumable batches');
 assert(worker.includes('body?.validate_only===true'), 'Support non-destructive manifest validation');
 assert(worker.includes("kind:'daily-image'") && worker.includes('present.has(w.term_key)'), 'Skip already-cataloged terms and catalog each photo');
+assert(worker.includes('async function reusePhoto') && worker.includes('overlap>=2||(headMatch&&overlap>=1)'), 'Reuse a licensed catalog photo only when its meaning is demonstrably related to the target term');
+assert(worker.includes('reuse-download') && worker.includes('site-content?asset='), 'Fetch reused catalog images only through the hash-verifying public content endpoint');
 assert(worker.includes('if(!best)throw Error(\'no-matching-reusable-internet-photo\')'), 'Never use generated or unrelated fallbacks');
 assert(!worker.includes('generatedPhoto') && !worker.includes('GEMINI_API_KEY') && !worker.includes('openRouterKey'), 'Do not rely on AI image generators');
 assert(fs.existsSync('supabase/migrations/0016_allow_reusable_daily_varc_photo_sources.sql'), 'Keep reusable photo-source migration');
 assert(!catalog.includes('localGenerated') && !catalog.includes('abandon-ai.jpg'), 'Do not use generated local fallback pictures');
 assert(catalog.includes('install(rows);') && catalog.includes('install([]);'), 'Show only cataloged photos, with a pending state otherwise');
 assert(cards.includes('Image: ') && cards.includes('photo.sourcePage'), 'Show source attribution on vocabulary cards');
-console.log('Daily VARC internet-photo-only probe — 24 checks passed.');
+console.log('Daily VARC internet-photo-only probe — 26 checks passed.');
