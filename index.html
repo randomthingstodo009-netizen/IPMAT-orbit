@@ -6,7 +6,8 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5f6f0">
   <script>try{if(localStorage.getItem('orbit.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="canonical" href="https://ipmatorbit1.vercel.app/">
+  <script>(function(){if(location.hostname==='randomthingstodo009-netizen.github.io'){var path=location.pathname.replace(/^\\/IPMAT-orbit(?=\\/|$)/,'')||'/';location.replace('https://ipmatorbit1.vercel.app'+path+location.search+location.hash);}})();</script>
+<link rel="canonical" href="https://ipmatorbit1.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ipmatorbit1.vercel.app/">
 <title>IPMAT Orbit — Free IPMAT Preparation</title>
@@ -4464,6 +4465,9 @@ body.mx-no-scroll { overflow: hidden; }
 .dv-photo-credit a { color: #496458; text-decoration: underline; text-underline-offset: 2px; }
 .dv-generated-label { color: #8a4b12; font-weight: 750; }
 .dv-photo-figure.is-pending { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 1px dashed #cbd5d1; border-radius: 1rem; background: linear-gradient(135deg,#f2f6f2,#f7f2e8); }
+.dv-photo-figure.is-loading { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border: 1px dashed #cbd5d1; border-radius: 1rem; background: linear-gradient(135deg,#f2f6f2,#f7f2e8); overflow: hidden; }
+.dv-photo-figure.is-loading .dv-photo-image { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.dv-photo-loading { color: #64748b; font-size: 0.82rem; font-weight: 600; }
 .dv-photo-pending { color: #64748b; font-size: 0.82rem; font-weight: 600; }
 .dv-card-top { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .dv-badge { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #1e3a2f; }
@@ -7310,7 +7314,9 @@ html[data-theme="dark"] .app-dialog .dv-card,
 html[data-theme="dark"] .app-dialog .dv-stats > div,
 html[data-theme="dark"] .app-dialog .dv-preview,
 html[data-theme="dark"] .app-dialog .dv-stage { background-color: #202a25; color: #e0e9df; }
-html[data-theme="dark"] .app-dialog .dv-photo-figure.is-pending { background: #29362e; border-color: #435247; }
+html[data-theme="dark"] .app-dialog .dv-photo-figure.is-pending,
+html[data-theme="dark"] .app-dialog .dv-photo-figure.is-loading { background: #29362e; border-color: #435247; }
+html[data-theme="dark"] .app-dialog .dv-photo-loading { color: #b6c4b7; }
 html[data-theme="dark"] .app-dialog .dv-photo-credit { color: #b6c4b7; }
 html[data-theme="dark"] .app-dialog .dv-photo-credit a { color: #b8d0c0; }
 html[data-theme="dark"] .app-dialog .dv-generated-label { color: #ffd08a; }
@@ -278396,7 +278402,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
   var config = root.ORBIT_CONFIG || {};
   var base = config.supabaseUrl || '';
   var key = config.supabaseKey || '';
-  var assetPattern = /^site-assets\/sha256-[a-f0-9]{64}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?\.(?:png|jpg|jpeg)$/;
+  var assetPattern = /^site-assets\/(?:supabase-)?sha256-[a-f0-9]{64}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?\.(?:png|jpg|jpeg)$/;
   var keyPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   var entries = Object.create(null);
   var state = { ready: false, error: false };
@@ -278842,20 +278848,31 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
         return figure;
       }
       var image = el('img', 'dv-illustration dv-photo-image');
-      image.src = photo.url;
       image.alt = (photo.generated ? 'AI-generated scene for ' : '') + item.term + ': ' + (photo.alt || item.meaning);
-      // This is the active lesson card's primary visual, not below-the-fold
-      // decoration. Fetch the catalogued B2 image immediately so it does not
-      // remain blank while the learner is reading the word.
-      image.loading = 'eager';
-      image.fetchPriority = 'high';
-      image.decoding = 'async';
-      image.referrerPolicy = 'no-referrer';
+      // Keep an explicit status visible until the browser has decoded the
+      // actual photo. A reserved image box with no pixels looked like a blank
+      // card on mobile while the cross-origin site-content request was pending.
+      figure.classList.add('is-loading');
+      var loading = el('span', 'dv-photo-loading', 'Loading photo…');
+      loading.setAttribute('role', 'status');
+      figure.append(loading);
+      image.addEventListener('load', function () {
+        figure.classList.remove('is-loading');
+        loading.remove();
+      }, { once: true });
       image.addEventListener('error', function () {
+        figure.classList.remove('is-loading');
+        loading.remove();
         figure.classList.add('is-pending');
         image.remove();
         figure.append(el('span', 'dv-photo-pending', 'Photo temporarily unavailable'));
       }, { once: true });
+      // This is the active lesson card's primary visual, not below-the-fold
+      // decoration. Fetch eagerly and only after listeners + status UI exist.
+      image.loading = 'eager';
+      image.fetchPriority = 'high';
+      image.decoding = 'async';
+      image.referrerPolicy = 'no-referrer';
       figure.append(image);
       var credit = el('figcaption', 'dv-photo-credit');
       if (photo.generated) {
@@ -278880,6 +278897,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
         credit.append(document.createTextNode(photo.license));
       }
       figure.append(credit);
+      image.src = photo.url;
       return figure;
     }
     var idiomImage = el('img', 'dv-illustration is-idiom');

@@ -290,11 +290,37 @@ check('each track has its own start button',
 // ---- every vocabulary headword maps to its own licensed B2 photo ----------
 const expectedWords = new Set(DATA.lessons.flatMap((lesson) =>
   (lesson.vocabulary.cards || []).map((item) => item.term.toLowerCase())));
+// Image loading must never leave a silent, empty photo box: status copy remains
+// until load, and a failed request gets an explicit unavailable state.
+const imageLifecycleRoot = doc.createElement('div');
+doc.body.append(imageLifecycleRoot);
+win.__orbitDaily.renderTrack(imageLifecycleRoot, 1, 'vocabulary', () => {});
+const lifecycleImage = $('.dv-photo-image', imageLifecycleRoot);
+const lifecycleFigure = $('.dv-photo-figure', imageLifecycleRoot);
+check('catalogued photos show a loading status before pixels arrive',
+  !!lifecycleImage && lifecycleFigure.classList.contains('is-loading')
+    && !!$('.dv-photo-loading[role="status"]', lifecycleFigure));
+lifecycleImage.dispatchEvent(new win.Event('load'));
+check('successful photo loads remove the loading state',
+  !lifecycleFigure.classList.contains('is-loading') && !$('.dv-photo-loading', lifecycleFigure));
+imageLifecycleRoot.remove();
+const errorLifecycleRoot = doc.createElement('div');
+doc.body.append(errorLifecycleRoot);
+win.__orbitDaily.renderTrack(errorLifecycleRoot, 1, 'vocabulary', () => {});
+const failedImage = $('.dv-photo-image', errorLifecycleRoot);
+const failedFigure = $('.dv-photo-figure', errorLifecycleRoot);
+failedImage.dispatchEvent(new win.Event('error'));
+check('failed photo requests have a visible fallback and preserve attribution',
+  !failedFigure.classList.contains('is-loading')
+    && failedFigure.textContent.includes('Photo temporarily unavailable')
+    && !!$('.dv-photo-credit', failedFigure));
+errorLifecycleRoot.remove();
 const wordIllustrations = new Map();
 const visibleIllustrations = new Set();
 let missingIllustrations = 0;
 let deferredIllustrations = 0;
 let inaccessibleIllustrations = 0;
+let missingPhotoStatus = 0;
 let missingAttribution = 0;
 let generatedLabels = 0;
 let inconsistentRevisions = 0;
@@ -310,6 +336,7 @@ DATA.lessons.forEach((lesson) => {
     if (!image || !image.src.includes('/functions/v1/site-content?asset=site-assets%2Fsha256-') || !figure) {
       missingIllustrations += 1;
     } else {
+      if (!figure.classList.contains('is-loading') || !$('.dv-photo-loading[role="status"]', figure)) missingPhotoStatus += 1;
       if (image.loading !== 'eager' || image.fetchPriority !== 'high') deferredIllustrations += 1;
       const generatedLabel = $('.dv-generated-label', figure);
       if (generatedLabel) {
@@ -332,8 +359,9 @@ DATA.lessons.forEach((lesson) => {
 check('all 824 headwords are represented by the daily course data',
   expectedWords.size === DATA.totalWords, `${expectedWords.size} unique words / ${DATA.totalWords} declared`);
 check('every vocabulary card uses a hash-gated B2 photo with useful alt text and eager loading',
-  missingIllustrations === 0 && inaccessibleIllustrations === 0 && deferredIllustrations === 0,
-  `missing:${missingIllustrations} inaccessible:${inaccessibleIllustrations} deferred:${deferredIllustrations}`);
+  missingIllustrations === 0 && inaccessibleIllustrations === 0 && deferredIllustrations === 0
+    && missingPhotoStatus === 0,
+  `missing:${missingIllustrations} inaccessible:${inaccessibleIllustrations} deferred:${deferredIllustrations} status:${missingPhotoStatus}`);
 check('every distinct word has a unique photo and revisions reuse the same asset',
   wordIllustrations.size === expectedWords.size && inconsistentRevisions === 0
     && new Set(wordIllustrations.values()).size === expectedWords.size
