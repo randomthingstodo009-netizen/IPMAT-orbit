@@ -12,18 +12,39 @@ async function handle(req) {
   const url = new URL(req.url);
   if ([...url.searchParams.keys()].some(k => k !== 'asset') || url.searchParams.getAll('asset').length !== 1) return error(400);
   const name = url.searchParams.get('asset') || '';
-  const match = /^site-assets\/sha256-([a-f0-9]{64})(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?\.(json|pdf|png|jpg|jpeg)$/.exec(name);
+  const match = /^site-assets\/(supabase-)?sha256-([a-f0-9]{64})(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?\.(json|pdf|png|jpg|jpeg)$/.exec(name);
   if (!match) return error(400);
   const env = k => Deno.env.get(k) || '';
   const service = env('SUPABASE_SERVICE_ROLE_KEY');
   const projectUrl = env('SUPABASE_URL');
   const studentId = env('B2_BUCKET_ID');
-  if (!service || !projectUrl || !studentId) return error(503);
-  // Only catalogued assets are public. Enforce a global uncached-fetch budget.
+  if (!service || !projectUrl) return error(503);
+  // Only catalogued assets are public. Enforce the same global uncached-fetch budget
+  // for both storage backends before reading any private object.
   const permit = await fetch(projectUrl + '/rest/v1/rpc/orbit_site_content_permit', {
     method: 'POST', headers: { Authorization: 'Bearer ' + service, apikey: service, 'Content-Type': 'application/json' }, body: JSON.stringify({p_asset: name})
   });
   if (!permit.ok || !(await permit.json())) return error(404);
+  // Supabase-backed assets bypass B2 entirely, which also keeps delivery working
+  // when the separate B2 account reaches its transaction cap.
+  if (match[1]) {
+    const response = await fetch(projectUrl + '/storage/v1/object/orbit-site-assets/' + name, {
+      headers: { Authorization: 'Bearer ' + service, apikey: service }, signal: AbortSignal.timeout(30000)
+    });
+    if (!response.ok || !response.body) return error(response.status === 404 ? 404 : 502);
+    const mime = (response.headers.get('content-type') || '').split(';')[0].toLowerCase();
+    if (mime !== types[match[3]]) return error(502);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (!bytes.length || bytes.length > LIMIT) return error(502);
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    const hex = Array.from(digest, n => n.toString(16).padStart(2, '0')).join('');
+    if (hex !== match[2]) return error(502);
+    return new Response(bytes, { headers: { ...cors, 'Content-Type': mime,
+      'Content-Disposition': ['png','jpg','jpeg'].includes(match[3]) ? 'inline' : 'attachment',
+      'Cache-Control': 'public, max-age=31536000, immutable',
+      'Content-Security-Policy': "default-src 'none'; sandbox" } });
+  }
+  if (!studentId) return error(503);
   const secrets = await fetch(projectUrl + '/rest/v1/rpc/orbit_site_content_credentials', {
     method: 'POST', headers: { Authorization: 'Bearer ' + service, apikey: service, 'Content-Type': 'application/json' }, body: '{}'
   });
@@ -70,9 +91,9 @@ async function handle(req) {
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   const hex = Array.from(digest, n => n.toString(16).padStart(2, '0')).join('');
-  if (hex !== match[1]) return error(502);
-  return new Response(bytes, { headers: { ...cors, 'Content-Type': types[match[2]],
-    'Content-Disposition': match[2] === 'png' || match[2] === 'jpg' || match[2] === 'jpeg' ? 'inline' : 'attachment', 'Cache-Control': 'public, max-age=31536000, immutable',
+  if (hex !== match[2]) return error(502);
+  return new Response(bytes, { headers: { ...cors, 'Content-Type': types[match[3]],
+    'Content-Disposition': match[3] === 'png' || match[3] === 'jpg' || match[3] === 'jpeg' ? 'inline' : 'attachment', 'Cache-Control': 'public, max-age=31536000, immutable',
     'Content-Security-Policy': "default-src 'none'; sandbox" } });
 }
 Deno.serve(async req => { try { return await handle(req); } catch { return error(502); } });
