@@ -359,20 +359,31 @@
         return figure;
       }
       var image = el('img', 'dv-illustration dv-photo-image');
-      image.src = photo.url;
       image.alt = (photo.generated ? 'AI-generated scene for ' : '') + item.term + ': ' + (photo.alt || item.meaning);
-      // This is the active lesson card's primary visual, not below-the-fold
-      // decoration. Fetch the catalogued B2 image immediately so it does not
-      // remain blank while the learner is reading the word.
-      image.loading = 'eager';
-      image.fetchPriority = 'high';
-      image.decoding = 'async';
-      image.referrerPolicy = 'no-referrer';
+      // Keep an explicit status visible until the browser has decoded the
+      // actual photo. A reserved image box with no pixels looked like a blank
+      // card on mobile while the cross-origin site-content request was pending.
+      figure.classList.add('is-loading');
+      var loading = el('span', 'dv-photo-loading', 'Loading photo…');
+      loading.setAttribute('role', 'status');
+      figure.append(loading);
+      image.addEventListener('load', function () {
+        figure.classList.remove('is-loading');
+        loading.remove();
+      }, { once: true });
       image.addEventListener('error', function () {
+        figure.classList.remove('is-loading');
+        loading.remove();
         figure.classList.add('is-pending');
         image.remove();
         figure.append(el('span', 'dv-photo-pending', 'Photo temporarily unavailable'));
       }, { once: true });
+      // This is the active lesson card's primary visual, not below-the-fold
+      // decoration. Fetch eagerly and only after listeners + status UI exist.
+      image.loading = 'eager';
+      image.fetchPriority = 'high';
+      image.decoding = 'async';
+      image.referrerPolicy = 'no-referrer';
       figure.append(image);
       var credit = el('figcaption', 'dv-photo-credit');
       if (photo.generated) {
@@ -397,6 +408,7 @@
         credit.append(document.createTextNode(photo.license));
       }
       figure.append(credit);
+      image.src = photo.url;
       return figure;
     }
     var idiomImage = el('img', 'dv-illustration is-idiom');
