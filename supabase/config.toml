@@ -4,3 +4,6 @@
 # published-file requests can reach those route-specific checks.
 [functions.onedrive-content]
 verify_jwt = false
+
+[functions.orbit-analytics]
+verify_jwt = true

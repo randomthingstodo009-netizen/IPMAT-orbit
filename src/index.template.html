@@ -226,6 +226,17 @@
       </details>
     </section>
 
+    <section class="orbit-analytics-shell shell" id="orbit-analytics-shell" hidden aria-label="Restricted site administration">
+      <details class="onedrive-admin" id="orbit-analytics" hidden>
+        <summary>Account activity summary</summary>
+        <div class="onedrive-admin-body">
+          <p class="onedrive-admin-note">Restricted to the server-allowlisted site administrator. Shows account identity and coarse 30-day section-open counts, existing study progress and tutor-use counts. Tutor questions and replies are never displayed here.</p>
+          <div class="orbit-analytics-toolbar"><p id="orbit-analytics-totals" class="onedrive-card-meta" role="status" aria-live="polite"></p><label>Find account <input id="orbit-analytics-search" type="search" autocomplete="off" placeholder="Email or display name"></label><button type="button" class="secondary-button" id="orbit-analytics-refresh">Refresh summary</button><span id="orbit-analytics-status" role="status" aria-live="polite"></span></div>
+          <div id="orbit-analytics-list" class="orbit-analytics-list"></div>
+        </div>
+      </details>
+    </section>
+
     <section class="public-feedback shell" id="feedback" aria-labelledby="feedback-heading" data-reveal="up">
       <div class="feedback-intro">
         <p class="eyebrow"><svg class="icon"><use href="#i-chat"/></svg>YOUR VOICE, OUT IN THE OPEN</p>
@@ -592,6 +603,7 @@
   <script>/*__TUTOR__*/</script>
   <script>/*__PUBLIC_FEEDBACK__*/</script>
   <script>/*__ONEDRIVE_CONTENT__*/</script>
+  <script>/*__SITE_ANALYTICS__*/</script>
   <script>/*__THANKS__*/</script>
   <script>/*__EXPERIENCE__*/</script>
   <script>window.ORBIT_BUDDY_ART = /*__ORBIT_BUDDY_ART__*/; window.ORBIT_BUDDY_POSES = /*__ORBIT_BUDDY_POSES__*/;</script>
