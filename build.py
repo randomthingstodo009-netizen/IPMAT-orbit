@@ -447,6 +447,7 @@ def build():
         '/*__PRIVATE_FILES__*/': 'src/private-files.js',
         '/*__TUTOR__*/': 'src/tutor.js',
         '/*__PUBLIC_FEEDBACK__*/': 'src/public-feedback.js',
+        '/*__ONEDRIVE_CONTENT__*/': 'src/onedrive-content.js',
         # KaTeX renders the maths. The formula key needs real fraction bars and
         # radicals, not ASCII approximations. Vendored and inlined, so the page
         # still fetches nothing at runtime.

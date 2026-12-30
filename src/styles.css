@@ -7020,6 +7020,39 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-status-strip .mx-spent-ti
 .site-resource-options { padding-left: 1.5rem; }
 .site-resource-content summary { cursor: pointer; color: var(--green); margin-top: .5rem; }
 
+/* OneDrive-backed public study library and authorized content controls. */
+.onedrive-library{margin-top:4.5rem;padding:2rem;background:var(--sage);border:1px solid #e1e7d7;border-radius:1rem}
+.onedrive-library[hidden],.onedrive-admin[hidden]{display:none}
+.onedrive-toolbar{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:1.3rem 0;color:#68786a;font-size:.75rem}
+.onedrive-toolbar select,.onedrive-upload-form select,.onedrive-upload-form input[type=file]{max-width:100%;border:1px solid #dce3d4;border-radius:.45rem;background:var(--paper);color:var(--ink);padding:.55rem .7rem;font:inherit;font-size:.75rem}
+.onedrive-toolbar span{margin-left:auto;color:#87917d}
+.onedrive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
+.onedrive-card{min-width:0;padding:1.1rem;background:var(--paper);border:1px solid #e4e9dc;border-radius:.7rem}
+.onedrive-card-category{display:inline-block;color:#788665;font-size:.58rem;letter-spacing:.06rem;text-transform:uppercase;font-weight:700;overflow-wrap:anywhere}
+.onedrive-card h3{margin-top:.55rem;font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
+.onedrive-card-meta{margin-top:.45rem;color:#83907d;font-size:.66rem;overflow-wrap:anywhere}
+.onedrive-admin{margin-top:1.5rem;padding-top:1rem;border-top:1px solid #d7dfce}
+.onedrive-admin>summary{cursor:pointer;color:var(--green);font-weight:700;font-size:.8rem}
+.onedrive-admin-body{padding-top:1rem}
+.onedrive-admin-note{max-width:52rem;color:#6d7967;font-size:.72rem;line-height:1.65}
+.onedrive-admin-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+.onedrive-admin-actions button,.onedrive-admin-row-actions button{cursor:pointer;font-size:.72rem}
+#onedrive-admin-status{font-size:.68rem;color:#60755d;line-height:1.5}
+#onedrive-admin-status[data-state=error]{color:#a24c3d}
+.onedrive-upload-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:end;gap:.75rem;padding:1rem;margin:1rem 0;background:var(--paper);border:1px solid #e4e9dc;border-radius:.7rem}
+.onedrive-upload-form label{display:grid;gap:.4rem;color:#697666;font-size:.68rem;font-weight:700}
+.onedrive-upload-form button{justify-self:start;cursor:pointer}
+.onedrive-upload-form button:disabled{opacity:.6;cursor:wait}
+.onedrive-upload-form progress{width:100%;height:.55rem;accent-color:var(--green)}
+.onedrive-admin-list{display:grid;gap:.45rem}
+.onedrive-admin-row{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding:.75rem;background:var(--paper);border:1px solid #e4e9dc;border-radius:.55rem}
+.onedrive-admin-file{display:grid;gap:.2rem;min-width:0;overflow-wrap:anywhere}
+.onedrive-admin-file strong{font-size:.73rem;color:var(--ink)}
+.onedrive-admin-file span{font-size:.63rem;color:#87917d}
+.onedrive-admin-row-actions{display:flex;gap:.6rem;align-items:center}
+.onedrive-delete{color:#a24c3d!important}
+@media(max-width:42.5rem){.onedrive-library{padding:1.2rem;margin-top:3rem}}
+
 /* Public community feedback. */
 .public-feedback{margin-top:4.5rem;padding:2.5rem;background:var(--sage);border:1px solid #e1e7d7;border-radius:1rem;display:grid;grid-template-columns:minmax(0,.9fr) minmax(18rem,1.1fr);gap:2rem 2.5rem;align-items:start}
 .feedback-intro .eyebrow,.feedback-wall .eyebrow{display:flex;align-items:center;gap:.45rem;color:#778866;font-size:.58rem;letter-spacing:.09rem;font-weight:700}

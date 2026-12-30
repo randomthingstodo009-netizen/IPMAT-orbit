@@ -1,0 +1,6 @@
+# The Edge Function performs its own Supabase-user/admin checks for management
+# routes and secret checks for scheduler/webhook routes. Gateway JWT validation
+# must be off so Microsoft OAuth callbacks, Graph notifications, and public
+# published-file requests can reach those route-specific checks.
+[functions.onedrive-content]
+verify_jwt = false
