@@ -203,6 +203,29 @@
       <form class="doubt-form" id="doubt-form" data-tutor-form data-reveal="right"><label for="doubt-input">Your question</label><div class="doubt-input-wrap"><input id="doubt-input" name="question" placeholder="What would you like to ask?" required maxlength="3000" autocomplete="off"><button type="submit" aria-label="Continue with your doubt"><svg class="icon"><use href="#i-arrow"/></svg></button></div><p><svg class="icon"><use href="#i-spark"/></svg>One question at a time.</p></form>
     </section>
 
+    <section class="onedrive-library shell" id="onedrive-library" aria-labelledby="onedrive-heading" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="coral-dot"></span>ORBIT LIBRARY</p><h2 id="onedrive-heading">Study resources</h2></div>
+        <p>Browse published notes, papers and practice resources.</p>
+      </div>
+      <div class="onedrive-toolbar"><label for="onedrive-category">Category</label><select id="onedrive-category"><option value="">All categories</option></select><span id="onedrive-count" aria-live="polite"></span></div>
+      <div id="onedrive-public-list" class="onedrive-grid" aria-live="polite"></div>
+      <details class="onedrive-admin" id="onedrive-admin" hidden>
+        <summary>Content administration</summary>
+        <div class="onedrive-admin-body">
+          <p class="onedrive-admin-note">The configured OneDrive folder is public: new files appear automatically without a Vercel rebuild. Keep private files outside that folder. You can unpublish individual items here.</p>
+          <div class="onedrive-admin-actions"><button type="button" class="secondary-button" id="onedrive-connect">Connect Microsoft account</button><button type="button" class="secondary-button" id="onedrive-sync">Sync OneDrive</button><span id="onedrive-admin-status" role="status" aria-live="polite"></span></div>
+          <form id="onedrive-upload-form" class="onedrive-upload-form">
+            <label>Destination folder<select id="onedrive-upload-folder"><option value="">Library root</option></select></label>
+            <label>Choose a file<input id="onedrive-upload-file" type="file" required></label>
+            <button type="submit" class="solid-button" id="onedrive-upload-button">Upload to OneDrive</button>
+            <progress id="onedrive-upload-progress" max="100" value="0" hidden></progress>
+          </form>
+          <div id="onedrive-admin-list" class="onedrive-admin-list"></div>
+        </div>
+      </details>
+    </section>
+
     <section class="public-feedback shell" id="feedback" aria-labelledby="feedback-heading" data-reveal="up">
       <div class="feedback-intro">
         <p class="eyebrow"><svg class="icon"><use href="#i-chat"/></svg>YOUR VOICE, OUT IN THE OPEN</p>
@@ -568,6 +591,7 @@
   <script>/*__PRIVATE_FILES__*/</script>
   <script>/*__TUTOR__*/</script>
   <script>/*__PUBLIC_FEEDBACK__*/</script>
+  <script>/*__ONEDRIVE_CONTENT__*/</script>
   <script>/*__THANKS__*/</script>
   <script>/*__EXPERIENCE__*/</script>
   <script>window.ORBIT_BUDDY_ART = /*__ORBIT_BUDDY_ART__*/; window.ORBIT_BUDDY_POSES = /*__ORBIT_BUDDY_POSES__*/;</script>
