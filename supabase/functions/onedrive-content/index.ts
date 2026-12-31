@@ -149,7 +149,7 @@ async function handleOAuthStart(req: Request) {
   const stateHash = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(state))));
   const insert = await rest('orbit_onedrive_oauth_states', {
     method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-    body: JSON.stringify({ state_hash: stateHash, code_verifier: verifier, initiated_by: admin.id, expires_at: new Date(Date.now() + 10 * 60_000).toISOString() }),
+    body: JSON.stringify({ state_hash: stateHash, code_verifier: verifier, initiated_by: admin.id, expires_at: new Date(Date.now() + 30 * 60_000).toISOString() }),
   });
   if (!insert.ok) return unavailable(503);
   const authorize = new URL('https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize');
@@ -166,7 +166,8 @@ async function handleOAuthCallback(url: URL) {
   if (!read.ok) return unavailable(503);
   const rows = await read.json(), row = rows?.[0];
   await rest('orbit_onedrive_oauth_states?state_hash=eq.' + stateHash, { method: 'DELETE' });
-  if (!row || Date.parse(row.expires_at) < Date.now()) return unavailable(400);
+  if (!row) return json({ error: 'This OneDrive sign-in could not be verified. Return to Orbit and start Connect Microsoft account again.' }, 400);
+  if (Date.parse(row.expires_at) < Date.now()) return json({ error: 'This OneDrive sign-in expired. Return to Orbit and start Connect Microsoft account again.' }, 400);
   const form = new URLSearchParams({ client_id: env('MICROSOFT_CLIENT_ID'), client_secret: env('MICROSOFT_CLIENT_SECRET'),
     grant_type: 'authorization_code', code, redirect_uri: env('MICROSOFT_REDIRECT_URI'), code_verifier: row.code_verifier,
     scope: 'offline_access User.Read Files.ReadWrite' });
