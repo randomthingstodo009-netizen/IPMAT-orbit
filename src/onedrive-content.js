@@ -32,7 +32,8 @@
       if (!token) throw Error('Sign in to your authorized Orbit administrator account first.');
       headers.Authorization = 'Bearer ' + token;
     }
-    const response = await fetch(endpoint + '?action=' + encodeURIComponent(action) + query, { ...options, headers, credentials: 'omit' });
+    const freshQuery = action === 'connect' ? '&_orbit_connect=' + Date.now() : '';
+    const response = await fetch(endpoint + '?action=' + encodeURIComponent(action) + query + freshQuery, { ...options, headers, credentials: 'omit', cache: 'no-store' });
     let body = null;
     try { body = await response.json(); } catch {}
     if (!response.ok) throw Error(body?.error || 'OneDrive request failed. Please retry.');
