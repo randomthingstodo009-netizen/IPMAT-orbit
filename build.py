@@ -118,7 +118,7 @@ def canonical_tags():
     # canonical host while preserving the requested public path and query string.
     github_pages_redirect = (
         "<script>(function(){if(location.hostname==='randomthingstodo009-netizen.github.io'){"
-        "var path=location.pathname.replace(/^\\\\/IPMAT-orbit(?=\\\\/|$)/,'')||'/';"
+        "var path=location.pathname.replace(/^\\/IPMAT-orbit(?=\\/|$)/,'')||'/';"
         "location.replace('https://ipmatorbit1.vercel.app'+path+location.search+location.hash);"
         "}})();</script>"
     )
