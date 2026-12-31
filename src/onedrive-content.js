@@ -16,6 +16,11 @@
   const status = document.getElementById('onedrive-admin-status');
   const connectButton = document.getElementById('onedrive-connect');
   const syncButton = document.getElementById('onedrive-sync');
+  const statusCheckButton = document.createElement('button');
+  statusCheckButton.type = 'button';
+  statusCheckButton.className = 'secondary-button';
+  statusCheckButton.textContent = 'Check OneDrive connection';
+  status.parentNode.insertBefore(statusCheckButton, status);
   const folderSelect = document.getElementById('onedrive-upload-folder');
   const uploadForm = document.getElementById('onedrive-upload-form');
   const uploadButton = document.getElementById('onedrive-upload-button');
@@ -137,6 +142,26 @@
   connectButton.addEventListener('click', async () => {
     try { connectButton.disabled = true; const data = await request('connect', {}, true); if (!data.authorizeUrl || !/^https:\/\/login\.microsoftonline\.com\//.test(data.authorizeUrl)) throw Error('Microsoft authorization could not start.'); window.location.assign(data.authorizeUrl); }
     catch (error) { setStatus(error.message, true); connectButton.disabled = false; }
+  });
+  statusCheckButton.addEventListener('click', async () => {
+    try {
+      statusCheckButton.disabled = true;
+      setStatus('Checking Microsoft connection and configured folder…');
+      const result = await request('connection-status', {}, true);
+      const messages = {
+        microsoft_authorization_required: 'Microsoft is not connected yet. Choose Connect Microsoft account.',
+        reauthorization_required: 'Microsoft authorization expired or was revoked. Choose Connect Microsoft account again.',
+        configured_drive_mismatch: 'The connected Microsoft account does not own the configured OneDrive drive.',
+        configured_root_unavailable: 'The configured OneDrive folder could not be opened. Check the root folder and Microsoft permissions.',
+        configured_root_invalid: 'The configured OneDrive root is not a folder.',
+        microsoft_account_unavailable: 'Microsoft Graph could not verify the account. Check the connection and retry.',
+        provider_or_storage_error: 'The backend could not verify OneDrive. Check the secure function logs for the HTTP status and request ID.',
+        backend_state_unavailable: 'Supabase could not read the private OneDrive connection state.',
+      };
+      setStatus(result.connected ? 'Connected: Microsoft account, drive, and configured folder verified.' :
+        (result.missingConfiguration?.length ? 'Missing server configuration: ' + result.missingConfiguration.join(', ') : messages[result.reason] || 'OneDrive is not ready.'));
+    } catch (error) { setStatus(error.message, true); }
+    finally { statusCheckButton.disabled = false; }
   });
   syncButton.addEventListener('click', async () => {
     try { syncButton.disabled = true; setStatus('Syncing OneDrive…'); const result = await request('sync', { method: 'POST' }, true); await loadAdmin(); await loadPublic(); setStatus((result.processed || 0) + ' changes processed.'); }

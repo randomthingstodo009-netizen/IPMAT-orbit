@@ -22,6 +22,11 @@ const MIME_ALLOW = new Set([
   'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 ]);
 const env = (key: string) => (Deno.env.get(key) || '').trim();
+const logDiagnostic = (event: string, details: Record<string, unknown> = {}) => {
+  // Never log request URLs, OAuth parameters, response bodies, tokens, or user data.
+  console.error(JSON.stringify({ component: 'onedrive-content', event, ...details }));
+};
+const safeProviderCode = (value: unknown) => typeof value === 'string' && /^[A-Za-z0-9_.-]{1,80}$/.test(value) ? value : undefined;
 const json = (data: unknown, status = 200, headers: HeadersInit = {}) =>
   new Response(JSON.stringify(data), { status, headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers } });
 const unavailable = (status = 503) => json({ error: status === 404 ? 'Not found' : 'OneDrive content is temporarily unavailable.' }, status);
@@ -40,7 +45,15 @@ function serviceHeaders(extra: Record<string, string> = {}) {
 }
 function restUrl(path: string) { return env('SUPABASE_URL').replace(/\/$/, '') + '/rest/v1/' + path; }
 async function rest(path: string, init: RequestInit = {}) {
-  return await fetch(restUrl(path), { ...init, headers: { ...serviceHeaders(), ...(init.headers as Record<string, string> || {}) } });
+  const response = await fetch(restUrl(path), { ...init, headers: { ...serviceHeaders(), ...(init.headers as Record<string, string> || {}) } });
+  if (!response.ok) {
+    const endpoint = path.split('?')[0].slice(0, 100);
+    logDiagnostic('supabase_rest_failed', {
+      endpoint, method: init.method || 'GET', http_status: response.status,
+      request_id: response.headers.get('sb-request-id') || response.headers.get('x-request-id') || undefined,
+    });
+  }
+  return response;
 }
 async function stateGet(key: string): Promise<Record<string, unknown> | null> {
   const response = await rest('orbit_onedrive_private_state?state_key=eq.' + encodeURIComponent(key) + '&select=state_value');
@@ -77,7 +90,7 @@ async function decryptSecret(ciphertext: string, iv: string) {
 }
 async function privateSecretRead(key: string): Promise<string> {
   const record = await stateGet(key);
-  if (!record || typeof record.ciphertext !== 'string' || typeof record.iv !== 'string') throw Error('not connected');
+  if (!record || typeof record.ciphertext !== 'string' || typeof record.iv !== 'string') throw new OneDriveNotConnectedError();
   return await decryptSecret(record.ciphertext, record.iv);
 }
 async function privateSecretWrite(key: string, value: string) {
@@ -106,6 +119,29 @@ async function requireAdmin(req: Request) {
   return user;
 }
 
+class ReauthorizationRequiredError extends Error {
+  constructor() { super('Microsoft authorization must be completed again'); this.name = 'ReauthorizationRequiredError'; }
+}
+class OneDriveNotConnectedError extends Error {
+  constructor() { super('Microsoft account is not connected'); this.name = 'OneDriveNotConnectedError'; }
+}
+function safeFailure(error: unknown) {
+  const reason = error instanceof ReauthorizationRequiredError ? 'reauthorization_required' : error instanceof OneDriveNotConnectedError ? 'not_connected' : 'internal_error';
+  logDiagnostic('admin_operation_failed', { reason });
+  if (error instanceof ReauthorizationRequiredError) {
+    return json({ error: 'The Microsoft connection expired or was revoked. An authorized Orbit administrator must connect Microsoft again.' }, 503);
+  }
+  if (error instanceof OneDriveNotConnectedError) {
+    return json({ error: 'OneDrive is not connected yet. An authorized Orbit administrator must connect the Microsoft account.' }, 503);
+  }
+  return unavailable(502);
+}
+async function microsoftErrorCode(response: Response): Promise<string | undefined> {
+  try {
+    const body = await response.clone().json();
+    return safeProviderCode(body?.error?.code || body?.error || body?.suberror);
+  } catch { return undefined; }
+}
 async function graphToken(forceRefresh = false): Promise<string> {
   const current = await stateGet('graph_access_token');
   const expiresAt = Number(current?.expires_at || 0);
@@ -118,21 +154,58 @@ async function graphToken(forceRefresh = false): Promise<string> {
     grant_type: 'refresh_token', refresh_token: refresh,
     scope: 'offline_access User.Read Files.ReadWrite',
   });
-  const response = await fetch('https://login.microsoftonline.com/consumers/oauth2/v2.0/token', {
-    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: form,
-  });
-  if (!response.ok) throw Error('Graph authorization unavailable');
-  const token = await response.json();
-  if (typeof token.access_token !== 'string' || typeof token.refresh_token !== 'string') throw Error('Graph authorization unavailable');
+  let response: Response;
+  try {
+    response = await fetch('https://login.microsoftonline.com/consumers/oauth2/v2.0/token', {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: form,
+    });
+  } catch {
+    logDiagnostic('microsoft_token_network_error');
+    throw Error('Microsoft authorization service unavailable');
+  }
+  if (!response.ok) {
+    const providerCode = await microsoftErrorCode(response);
+    logDiagnostic('microsoft_token_refresh_failed', { http_status: response.status, provider_code: providerCode });
+    if (providerCode === 'invalid_grant' || providerCode === 'interaction_required' || response.status === 401) {
+      throw new ReauthorizationRequiredError();
+    }
+    throw Error('Microsoft token refresh failed');
+  }
+  let token: any;
+  try { token = await response.json(); } catch {
+    logDiagnostic('microsoft_token_response_invalid', { http_status: response.status });
+    throw Error('Microsoft token response invalid');
+  }
+  const expiresIn = Number(token?.expires_in);
+  if (typeof token?.access_token !== 'string' || !token.access_token || !Number.isFinite(expiresIn) || expiresIn <= 0) {
+    logDiagnostic('microsoft_token_response_invalid', { http_status: response.status });
+    throw Error('Microsoft token response invalid');
+  }
+  // Microsoft can omit a replacement refresh token in some responses. Keep the
+  // still-valid encrypted token instead of turning that response into logout.
+  if (typeof token.refresh_token === 'string' && token.refresh_token) {
+    await privateSecretWrite('graph_refresh_token', token.refresh_token);
+  }
   const encryptedAccess = await encryptSecret(token.access_token);
-  await statePut('graph_access_token', { ...encryptedAccess, expires_at: Date.now() + Number(token.expires_in || 3600) * 1000 });
-  await privateSecretWrite('graph_refresh_token', token.refresh_token);
+  await statePut('graph_access_token', { ...encryptedAccess, expires_at: Date.now() + expiresIn * 1000 });
   return token.access_token;
 }
 async function graphFetch(url: string, init: RequestInit = {}, retry = true): Promise<Response> {
   const token = await graphToken();
   const response = await fetch(url, { ...init, headers: { Authorization: 'Bearer ' + token, ...(init.headers as Record<string, string> || {}) } });
-  if (response.status === 401 && retry) { await graphToken(true); return await graphFetch(url, init, false); }
+  if (response.status === 401 && retry) {
+    logDiagnostic('graph_access_token_rejected', { http_status: response.status,
+      request_id: response.headers.get('request-id') || response.headers.get('client-request-id') || undefined });
+    await graphToken(true);
+    return await graphFetch(url, init, false);
+  }
+  if (!response.ok) {
+    logDiagnostic('microsoft_graph_request_failed', {
+      http_status: response.status, provider_code: await microsoftErrorCode(response),
+      request_id: response.headers.get('request-id') || response.headers.get('client-request-id') || undefined,
+      retry_after: response.headers.get('retry-after') || undefined,
+    });
+  }
   return response;
 }
 function graphUrl(path: string) { return GRAPH + path; }
@@ -159,6 +232,11 @@ async function handleOAuthStart(req: Request) {
   return json({ authorizeUrl: authorize.toString() });
 }
 async function handleOAuthCallback(url: URL) {
+  const providerError = safeProviderCode(url.searchParams.get('error'));
+  if (providerError) {
+    logDiagnostic('microsoft_oauth_cancelled', { provider_code: providerError });
+    return json({ error: providerError === 'access_denied' ? 'Microsoft sign-in was cancelled. Return to Orbit and connect again when ready.' : 'Microsoft sign-in did not complete. Return to Orbit and try again.' }, 400);
+  }
   const code = url.searchParams.get('code') || '', state = url.searchParams.get('state') || '';
   if (!code || !state || code.length > 4096 || state.length > 256) return unavailable(400);
   const stateHash = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(state))));
@@ -171,17 +249,55 @@ async function handleOAuthCallback(url: URL) {
   const form = new URLSearchParams({ client_id: env('MICROSOFT_CLIENT_ID'), client_secret: env('MICROSOFT_CLIENT_SECRET'),
     grant_type: 'authorization_code', code, redirect_uri: env('MICROSOFT_REDIRECT_URI'), code_verifier: row.code_verifier,
     scope: 'offline_access User.Read Files.ReadWrite' });
-  const response = await fetch('https://login.microsoftonline.com/consumers/oauth2/v2.0/token', {
-    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: form,
-  });
-  if (!response.ok) return unavailable(502);
+  let response: Response;
+  try {
+    response = await fetch('https://login.microsoftonline.com/consumers/oauth2/v2.0/token', {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: form,
+    });
+  } catch {
+    logDiagnostic('microsoft_oauth_exchange_network_error');
+    return unavailable(502);
+  }
+  if (!response.ok) {
+    logDiagnostic('microsoft_oauth_exchange_failed', { http_status: response.status, provider_code: await microsoftErrorCode(response) });
+    return unavailable(502);
+  }
   const token = await response.json();
-  if (typeof token.refresh_token !== 'string' || typeof token.access_token !== 'string') return unavailable(502);
+  if (typeof token.refresh_token !== 'string' || typeof token.access_token !== 'string' || !Number.isFinite(Number(token.expires_in))) {
+    logDiagnostic('microsoft_oauth_token_response_invalid', { http_status: response.status });
+    return unavailable(502);
+  }
+  // Fail fast when consent belongs to a different account or the configured
+  // root is missing/not a folder. Never persist a token for the wrong library.
+  const accountDrive = await fetch(graphUrl('/me/drive?$select=id,driveType'), { headers: { Authorization: 'Bearer ' + token.access_token } });
+  if (!accountDrive.ok) {
+    logDiagnostic('microsoft_account_drive_check_failed', { http_status: accountDrive.status,
+      provider_code: await microsoftErrorCode(accountDrive),
+      request_id: accountDrive.headers.get('request-id') || undefined });
+    return unavailable(502);
+  }
+  const accountDriveInfo = await accountDrive.json();
+  if (String(accountDriveInfo?.id || '') !== env('ONEDRIVE_DRIVE_ID')) {
+    logDiagnostic('onedrive_drive_mismatch', { drive_type: safeProviderCode(accountDriveInfo?.driveType) });
+    return json({ error: 'The Microsoft account you selected does not own the configured Orbit OneDrive library. Ask the content administrator to verify the connected account and library.' }, 409);
+  }
+  const rootResponse = await fetch(graphUrl(`/drives/${driveId()}/items/${rootId()}?$select=id,name,folder`), {
+    headers: { Authorization: 'Bearer ' + token.access_token },
+  });
+  if (!rootResponse.ok) {
+    logDiagnostic('onedrive_root_check_failed', { http_status: rootResponse.status,
+      provider_code: await microsoftErrorCode(rootResponse),
+      request_id: rootResponse.headers.get('request-id') || undefined });
+    return json({ error: 'The configured Orbit OneDrive folder could not be opened. Ask the content administrator to verify the library folder and Graph permissions.' }, 409);
+  }
+  const rootFolder = await rootResponse.json();
+  if (String(rootFolder?.id || '') !== env('ONEDRIVE_ROOT_FOLDER_ID') || !rootFolder?.folder) {
+    logDiagnostic('onedrive_root_check_invalid', { is_folder: !!rootFolder?.folder });
+    return json({ error: 'The configured Orbit OneDrive library root is not a folder. Ask the content administrator to verify the folder configuration.' }, 409);
+  }
   await privateSecretWrite('graph_refresh_token', token.refresh_token);
   const encryptedAccess = await encryptSecret(token.access_token);
-  await statePut('graph_access_token', { ...encryptedAccess, expires_at: Date.now() + Number(token.expires_in || 3600) * 1000 });
-  const profile = await graphFetch(graphUrl('/me?$select=id,displayName,userPrincipalName'));
-  if (!profile.ok) return unavailable(502);
+  await statePut('graph_access_token', { ...encryptedAccess, expires_at: Date.now() + Number(token.expires_in) * 1000 });
   const appUrl = env('ONEDRIVE_APP_URL');
   if (!appUrl || !/^https:\/\//.test(appUrl)) return json({ connected: true, message: 'Microsoft account connected. Return to the Orbit site.' });
   const redirect = new URL(appUrl);
@@ -351,6 +467,34 @@ async function handle(req: Request) {
   const url = new URL(req.url);
   const validationToken = url.searchParams.get('validationToken');
   if (req.method === 'GET' && validationToken) return new Response(validationToken, { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+  const action = url.searchParams.get('action') || 'catalog';
+  if (req.method === 'GET' && action === 'connection-status') {
+    const admin = await requireAdmin(req);
+    if (!admin) return json({ error: 'Forbidden' }, 403);
+    const required = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_ANON_KEY', 'MICROSOFT_CLIENT_ID', 'MICROSOFT_CLIENT_SECRET', 'MICROSOFT_REDIRECT_URI', 'ONEDRIVE_DRIVE_ID', 'ONEDRIVE_ROOT_FOLDER_ID', 'ONEDRIVE_TOKEN_ENCRYPTION_KEY'];
+    const missing = required.filter(key => !env(key));
+    if (missing.length) return json({ configured: false, connected: false, missingConfiguration: missing });
+    let refreshStored = false;
+    try { refreshStored = !!(await stateGet('graph_refresh_token')); }
+    catch { logDiagnostic('connection_status_state_read_failed'); return json({ configured: true, connected: false, reason: 'backend_state_unavailable' }); }
+    if (!refreshStored) return json({ configured: true, connected: false, reason: 'microsoft_authorization_required' });
+    try {
+      await graphToken();
+      const accountDrive = await graphFetch(graphUrl('/me/drive?$select=id,driveType'));
+      if (!accountDrive.ok) return json({ configured: true, connected: false, reason: 'microsoft_account_unavailable', httpStatus: accountDrive.status });
+      const account = await accountDrive.json();
+      if (String(account?.id || '') !== env('ONEDRIVE_DRIVE_ID')) return json({ configured: true, connected: false, reason: 'configured_drive_mismatch' });
+      const rootResponse = await graphFetch(graphUrl(`/drives/${driveId()}/items/${rootId()}?$select=id,folder`));
+      if (!rootResponse.ok) return json({ configured: true, connected: false, reason: 'configured_root_unavailable', httpStatus: rootResponse.status });
+      const root = await rootResponse.json();
+      if (String(root?.id || '') !== env('ONEDRIVE_ROOT_FOLDER_ID') || !root?.folder) return json({ configured: true, connected: false, reason: 'configured_root_invalid' });
+      return json({ configured: true, connected: true, driveVerified: true, rootFolderVerified: true });
+    } catch (error) {
+      const reauthorizationRequired = error instanceof ReauthorizationRequiredError;
+      logDiagnostic('connection_status_failed', { reason: reauthorizationRequired ? 'reauthorization_required' : 'provider_or_storage_error' });
+      return json({ configured: true, connected: false, reason: reauthorizationRequired ? 'reauthorization_required' : error instanceof OneDriveNotConnectedError ? 'microsoft_authorization_required' : 'provider_or_storage_error' });
+    }
+  }
   if (!configured()) return unavailable(503);
 
   if (url.searchParams.get('webhook') === '1' && req.method === 'POST') {
@@ -363,14 +507,16 @@ async function handle(req: Request) {
     return new Response(null, { status: 202, headers: CORS });
   }
 
-  const action = url.searchParams.get('action') || 'catalog';
   if (req.method === 'GET' && url.searchParams.has('code')) return await handleOAuthCallback(url);
   if (req.method === 'POST' && action === 'connect') return await handleOAuthStart(req);
   if (req.method === 'GET' && action === 'connect') return await handleOAuthStart(req);
   if (req.method === 'GET' && action === 'catalog') {
     // On-demand delta discovery keeps the public catalog current without a
     // required external cron. The database lease coalesces concurrent visitors.
-    try { await automaticSync(); } catch { /* Existing published catalog remains available during Graph outages. */ }
+    try { await automaticSync(); } catch (error) {
+      logDiagnostic('automatic_sync_failed', { reason: error instanceof ReauthorizationRequiredError ? 'reauthorization_required' : error instanceof OneDriveNotConnectedError ? 'not_connected' : 'provider_or_storage_error' });
+      /* Existing published catalog remains available during Graph outages. */
+    }
     try { return await catalog(); } catch { return unavailable(502); }
   }
   if (req.method === 'GET' && action === 'file') {
@@ -391,13 +537,13 @@ async function handle(req: Request) {
     const expected = env('ONEDRIVE_CRON_SECRET');
     if (!expected || !sameSecret(supplied, expected)) return json({ error: 'Forbidden' }, 403);
     try { const result = await syncDelta(); const subscription = await createOrRenewSubscription(); return json({ ...result, subscription }); }
-    catch { return unavailable(502); }
+    catch (error) { return safeFailure(error); }
   }
   if (req.method === 'POST') {
     const admin = await requireAdmin(req); if (!admin) return json({ error: 'Forbidden' }, 403);
     if (action === 'sync') {
       try { const result = await syncDelta(); const subscription = await createOrRenewSubscription(); return json({ ...result, subscription }); }
-      catch { return unavailable(502); }
+      catch (error) { return safeFailure(error); }
     }
     if (action === 'publish') {
       let body: any; try { body = await req.json(); } catch { return unavailable(400); }
@@ -475,5 +621,9 @@ async function handle(req: Request) {
 }
 Deno.serve(async req => {
   try { return await handle(req); }
-  catch { return unavailable(502); }
+  catch {
+    const url = new URL(req.url);
+    logDiagnostic('unhandled_request_failure', { method: req.method, action: safeProviderCode(url.searchParams.get('action')) || 'callback_or_catalog' });
+    return unavailable(502);
+  }
 });
