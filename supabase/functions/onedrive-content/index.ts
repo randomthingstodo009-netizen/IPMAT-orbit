@@ -243,9 +243,11 @@ async function handleOAuthCallback(url: URL) {
   const read = await rest('orbit_onedrive_oauth_states?state_hash=eq.' + stateHash + '&select=code_verifier,initiated_by,expires_at');
   if (!read.ok) return unavailable(503);
   const rows = await read.json(), row = rows?.[0];
-  await rest('orbit_onedrive_oauth_states?state_hash=eq.' + stateHash, { method: 'DELETE' });
   if (!row) return json({ error: 'This OneDrive sign-in could not be verified. Return to Orbit and start Connect Microsoft account again.' }, 400);
-  if (Date.parse(row.expires_at) < Date.now()) return json({ error: 'This OneDrive sign-in expired. Return to Orbit and start Connect Microsoft account again.' }, 400);
+  if (Date.parse(row.expires_at) < Date.now()) {
+    await rest('orbit_onedrive_oauth_states?state_hash=eq.' + stateHash, { method: 'DELETE' });
+    return json({ error: 'This OneDrive sign-in expired. Return to Orbit and start Connect Microsoft account again.' }, 400);
+  }
   const form = new URLSearchParams({ client_id: env('MICROSOFT_CLIENT_ID'), client_secret: env('MICROSOFT_CLIENT_SECRET'),
     grant_type: 'authorization_code', code, redirect_uri: env('MICROSOFT_REDIRECT_URI'), code_verifier: row.code_verifier,
     scope: 'offline_access User.Read Files.ReadWrite' });
@@ -267,6 +269,9 @@ async function handleOAuthCallback(url: URL) {
     logDiagnostic('microsoft_oauth_token_response_invalid', { http_status: response.status });
     return unavailable(502);
   }
+  // Consume the one-time OAuth state only after Microsoft successfully exchanges the code.
+  // Keeping it on transient token-endpoint failures allows a retry without a misleading state error.
+  await rest('orbit_onedrive_oauth_states?state_hash=eq.' + stateHash, { method: 'DELETE' });
   // Fail fast when consent belongs to a different account or the configured
   // root is missing/not a folder. Never persist a token for the wrong library.
   const accountDrive = await fetch(graphUrl('/me/drive?$select=id,driveType'), { headers: { Authorization: 'Bearer ' + token.access_token } });
