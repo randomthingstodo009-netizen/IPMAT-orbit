@@ -363,8 +363,9 @@ async function handle(req: Request) {
     return new Response(null, { status: 202, headers: CORS });
   }
 
-  if (req.method === 'GET' && url.searchParams.has('code')) return await handleOAuthCallback(url);
   const action = url.searchParams.get('action') || 'catalog';
+  if (req.method === 'GET' && url.searchParams.has('code')) return await handleOAuthCallback(url);
+  if (req.method === 'POST' && action === 'connect') return await handleOAuthStart(req);
   if (req.method === 'GET' && action === 'connect') return await handleOAuthStart(req);
   if (req.method === 'GET' && action === 'catalog') {
     // On-demand delta discovery keeps the public catalog current without a
