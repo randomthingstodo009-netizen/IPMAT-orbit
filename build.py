@@ -114,16 +114,7 @@ def canonical_tags():
         'name': 'IPMAT Orbit',
         'url': url,
     }, ensure_ascii=False)
-    # GitHub Pages is an older mirror. Send visitors and crawlers to the Vercel
-    # canonical host while preserving the requested public path and query string.
-    github_pages_redirect = (
-        "<script>(function(){if(location.hostname==='randomthingstodo009-netizen.github.io'){"
-        "var path=location.pathname.replace(/^\\\\/IPMAT-orbit(?=\\\\/|$)/,'')||'/';"
-        "location.replace('https://ipmatorbit1.vercel.app'+path+location.search+location.hash);"
-        "}})();</script>"
-    )
     lines = [
-        github_pages_redirect,
         f'<link rel="canonical" href="{url}">',
         '<meta property="og:type" content="website">',
         f'<meta property="og:url" content="{url}">',
@@ -448,6 +439,7 @@ def build():
         '/*__TUTOR__*/': 'src/tutor.js',
         '/*__PUBLIC_FEEDBACK__*/': 'src/public-feedback.js',
         '/*__ONEDRIVE_CONTENT__*/': 'src/onedrive-content.js',
+        '/*__SITE_ANALYTICS__*/': 'src/site-analytics.js',
         # KaTeX renders the maths. The formula key needs real fraction bars and
         # radicals, not ASCII approximations. Vendored and inlined, so the page
         # still fetches nothing at runtime.
