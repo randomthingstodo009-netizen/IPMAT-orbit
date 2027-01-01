@@ -34,11 +34,13 @@ const hex = (bytes: Uint8Array) => Array.from(bytes, b => b.toString(16).padStar
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
 const unb64 = (value: string) => Uint8Array.from(atob(value), c => c.charCodeAt(0));
 
-function configured() {
-  return !!(env('SUPABASE_URL') && env('SUPABASE_SERVICE_ROLE_KEY') && env('SUPABASE_ANON_KEY') &&
-    env('MICROSOFT_CLIENT_ID') && env('MICROSOFT_CLIENT_SECRET') && env('MICROSOFT_REDIRECT_URI') &&
-    env('ONEDRIVE_DRIVE_ID') && env('ONEDRIVE_ROOT_FOLDER_ID') && env('ONEDRIVE_TOKEN_ENCRYPTION_KEY'));
-}
+const REQUIRED_CONFIG = [
+  'SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_ANON_KEY', 'MICROSOFT_CLIENT_ID',
+  'MICROSOFT_CLIENT_SECRET', 'MICROSOFT_REDIRECT_URI', 'ONEDRIVE_DRIVE_ID',
+  'ONEDRIVE_ROOT_FOLDER_ID', 'ONEDRIVE_TOKEN_ENCRYPTION_KEY',
+];
+function missingConfiguration() { return REQUIRED_CONFIG.filter(key => !env(key)); }
+function configured() { return missingConfiguration().length === 0; }
 function serviceHeaders(extra: Record<string, string> = {}) {
   const key = env('SUPABASE_SERVICE_ROLE_KEY');
   return { apikey: key, Authorization: 'Bearer ' + key, ...extra };
@@ -110,7 +112,12 @@ async function authenticate(req: Request) {
   return { id: String(user.id), email: String(user.email).trim().toLowerCase() };
 }
 function allowedAdmin(email: string) {
-  const allowed = env('ONEDRIVE_ADMIN_EMAILS').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+  // Keep the original allowlist intact; optional additions can be managed
+  // separately when the existing secret value is intentionally unavailable.
+  const allowed = [env('ONEDRIVE_ADMIN_EMAILS'), env('ONEDRIVE_ADMIN_ADDITIONAL_EMAILS')]
+    .flatMap(value => value.split(','))
+    .map(value => value.trim().toLowerCase())
+    .filter(Boolean);
   return allowed.includes(email);
 }
 async function requireAdmin(req: Request) {
@@ -125,7 +132,31 @@ class ReauthorizationRequiredError extends Error {
 class OneDriveNotConnectedError extends Error {
   constructor() { super('Microsoft account is not connected'); this.name = 'OneDriveNotConnectedError'; }
 }
+type MicrosoftErrorDiagnostics = {
+  provider_code?: string;
+  aadsts_code?: string;
+  trace_id?: string;
+  correlation_id?: string;
+  provider_timestamp?: string;
+  request_id?: string;
+};
+class MicrosoftClientConfigurationError extends Error {
+  diagnostics: MicrosoftErrorDiagnostics;
+  constructor(diagnostics: MicrosoftErrorDiagnostics) {
+    super('Microsoft rejected the application credentials');
+    this.name = 'MicrosoftClientConfigurationError';
+    this.diagnostics = diagnostics;
+  }
+}
 function safeFailure(error: unknown) {
+  if (error instanceof MicrosoftClientConfigurationError) {
+    logDiagnostic('microsoft_client_configuration_rejected', error.diagnostics);
+    return json({
+      error: 'Microsoft rejected the Orbit app credentials. Verify MICROSOFT_CLIENT_ID and MICROSOFT_CLIENT_SECRET in Supabase and check the app secret expiration in Microsoft Entra. Do not replace ONEDRIVE_TOKEN_ENCRYPTION_KEY.',
+      reason: 'microsoft_client_configuration',
+      ...error.diagnostics,
+    }, 502);
+  }
   const reason = error instanceof ReauthorizationRequiredError ? 'reauthorization_required' : error instanceof OneDriveNotConnectedError ? 'not_connected' : 'internal_error';
   logDiagnostic('admin_operation_failed', { reason });
   if (error instanceof ReauthorizationRequiredError) {
@@ -136,11 +167,27 @@ function safeFailure(error: unknown) {
   }
   return unavailable(502);
 }
-async function microsoftErrorCode(response: Response): Promise<string | undefined> {
+async function microsoftErrorDiagnostics(response: Response): Promise<MicrosoftErrorDiagnostics> {
+  const diagnostics: MicrosoftErrorDiagnostics = {
+    request_id: response.headers.get('request-id') || response.headers.get('client-request-id') || response.headers.get('x-ms-request-id') || undefined,
+  };
   try {
     const body = await response.clone().json();
-    return safeProviderCode(body?.error?.code || body?.error || body?.suberror);
-  } catch { return undefined; }
+    diagnostics.provider_code = safeProviderCode(body?.error?.code || body?.error || body?.suberror);
+    const description = typeof body?.error_description === 'string' ? body.error_description : '';
+    const codeFromDescription = description.match(/\bAADSTS\d{6,}\b/i)?.[0];
+    const codeFromList = Array.isArray(body?.error_codes) ? body.error_codes.find((code: unknown) => /^\d{6,}$/.test(String(code))) : undefined;
+    diagnostics.aadsts_code = safeProviderCode(codeFromDescription || (codeFromList ? 'AADSTS' + String(codeFromList) : undefined));
+    const safeId = (value: unknown) => typeof value === 'string' && /^[A-Fa-f0-9-]{16,64}$/.test(value) ? value : undefined;
+    diagnostics.trace_id = safeId(body?.trace_id) || safeId(description.match(/Trace ID:\s*([A-Fa-f0-9-]{16,64})/i)?.[1]);
+    diagnostics.correlation_id = safeId(body?.correlation_id) || safeId(description.match(/Correlation ID:\s*([A-Fa-f0-9-]{16,64})/i)?.[1]);
+    const timestamp = typeof body?.timestamp === 'string' ? body.timestamp : description.match(/Timestamp:\s*([0-9T:.Z+-]+)/i)?.[1];
+    if (timestamp && Number.isFinite(Date.parse(timestamp))) diagnostics.provider_timestamp = new Date(timestamp).toISOString();
+  } catch { /* Keep only safe request ID headers when the body is not JSON. */ }
+  return diagnostics;
+}
+async function microsoftErrorCode(response: Response): Promise<string | undefined> {
+  return (await microsoftErrorDiagnostics(response)).provider_code;
 }
 async function graphToken(forceRefresh = false): Promise<string> {
   const current = await stateGet('graph_access_token');
@@ -164,11 +211,14 @@ async function graphToken(forceRefresh = false): Promise<string> {
     throw Error('Microsoft authorization service unavailable');
   }
   if (!response.ok) {
-    const providerCode = await microsoftErrorCode(response);
-    logDiagnostic('microsoft_token_refresh_failed', { http_status: response.status, provider_code: providerCode });
-    if (providerCode === 'invalid_grant' || providerCode === 'interaction_required' || response.status === 401) {
+    const diagnostics = await microsoftErrorDiagnostics(response);
+    logDiagnostic('microsoft_token_refresh_failed', { http_status: response.status, ...diagnostics });
+    if (diagnostics.provider_code === 'invalid_client') throw new MicrosoftClientConfigurationError(diagnostics);
+    if (diagnostics.provider_code === 'invalid_grant' || diagnostics.provider_code === 'interaction_required') {
       throw new ReauthorizationRequiredError();
     }
+    // Do not turn an arbitrary HTTP 401 (especially invalid_client) into a
+    // false "not connected" diagnosis. Only invalid_grant means reauthorize.
     throw Error('Microsoft token refresh failed');
   }
   let token: any;
@@ -201,8 +251,7 @@ async function graphFetch(url: string, init: RequestInit = {}, retry = true): Pr
   }
   if (!response.ok) {
     logDiagnostic('microsoft_graph_request_failed', {
-      http_status: response.status, provider_code: await microsoftErrorCode(response),
-      request_id: response.headers.get('request-id') || response.headers.get('client-request-id') || undefined,
+      http_status: response.status, ...await microsoftErrorDiagnostics(response),
       retry_after: response.headers.get('retry-after') || undefined,
     });
   }
@@ -211,43 +260,128 @@ async function graphFetch(url: string, init: RequestInit = {}, retry = true): Pr
 function graphUrl(path: string) { return GRAPH + path; }
 function driveId() { return encodeURIComponent(env('ONEDRIVE_DRIVE_ID')); }
 function rootId() { return encodeURIComponent(env('ONEDRIVE_ROOT_FOLDER_ID')); }
+function validMicrosoftRedirectUri(value: string) {
+  try {
+    const redirect = new URL(value);
+    return redirect.protocol === 'https:' && !!redirect.host && !redirect.username && !redirect.password && !redirect.search && !redirect.hash;
+  } catch { return false; }
+}
+function callbackMatchesMicrosoftRedirect(callback: URL) {
+  try {
+    const expected = new URL(env('MICROSOFT_REDIRECT_URI'));
+    return expected.protocol === 'https:' && expected.origin === callback.origin && expected.pathname === callback.pathname;
+  } catch { return false; }
+}
 
 async function handleOAuthStart(req: Request) {
-  const admin = await requireAdmin(req);
-  if (!admin) return json({ error: 'Sign in as an authorized content administrator.' }, 403);
-  if (!configured()) return unavailable(503);
-  const state = b64(crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
-  const verifier = b64(crypto.getRandomValues(new Uint8Array(48))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
-  const challengeBytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
-  const stateHash = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(state))));
-  const insert = await rest('orbit_onedrive_oauth_states', {
-    method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-    body: JSON.stringify({ state_hash: stateHash, code_verifier: verifier, initiated_by: admin.id, expires_at: new Date(Date.now() + 30 * 60_000).toISOString() }),
-  });
-  if (!insert.ok) return unavailable(503);
-  const authorize = new URL('https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize');
-  authorize.search = new URLSearchParams({ client_id: env('MICROSOFT_CLIENT_ID'), response_type: 'code', response_mode: 'query',
-    redirect_uri: env('MICROSOFT_REDIRECT_URI'), scope: 'offline_access User.Read Files.ReadWrite', state,
-    code_challenge: b64(challengeBytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, ''), code_challenge_method: 'S256' }).toString();
-  return json({ authorizeUrl: authorize.toString() });
+  let phase = 'admin_identity';
+  try {
+    const admin = await requireAdmin(req);
+    if (!admin) return json({ error: 'Sign in as an authorized content administrator.' }, 403);
+    phase = 'configuration';
+    const missing = missingConfiguration();
+    if (missing.length) return json({ error: 'OneDrive server setup is incomplete. Missing: ' + missing.join(', ') }, 503);
+    const redirectUri = env('MICROSOFT_REDIRECT_URI');
+    if (!validMicrosoftRedirectUri(redirectUri)) {
+      logDiagnostic('microsoft_redirect_uri_invalid');
+      return json({ error: 'MICROSOFT_REDIRECT_URI must be the exact HTTPS Edge Function callback URL, with no query or fragment.', reason: 'redirect_uri_configuration' }, 503);
+    }
+    phase = 'pkce_generation';
+    const state = b64(crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    const verifier = b64(crypto.getRandomValues(new Uint8Array(48))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    const challengeBytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
+    const stateHash = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(state))));
+    phase = 'oauth_state_persistence';
+    const insert = await rest('orbit_onedrive_oauth_states', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ state_hash: stateHash, code_verifier: verifier, initiated_by: admin.id, expires_at: new Date(Date.now() + 30 * 60_000).toISOString() }),
+    });
+    if (!insert.ok) {
+      logDiagnostic('oauth_state_insert_failed', {
+        http_status: insert.status,
+        request_id: insert.headers.get('sb-request-id') || insert.headers.get('x-request-id') || undefined,
+      });
+      return json({ error: 'Orbit could not create the secure Microsoft sign-in session. Check the Supabase OAuth-state table and service-role access.' }, 502);
+    }
+    phase = 'authorization_url';
+    const authorize = new URL('https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize');
+    authorize.search = new URLSearchParams({ client_id: env('MICROSOFT_CLIENT_ID'), response_type: 'code', response_mode: 'query',
+      redirect_uri: redirectUri, scope: 'offline_access User.Read Files.ReadWrite', state,
+      code_challenge: b64(challengeBytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, ''), code_challenge_method: 'S256' }).toString();
+    return json({ authorizeUrl: authorize.toString() });
+  } catch (error) {
+    const errorName = error instanceof Error ? safeProviderCode(error.name) : undefined;
+    logDiagnostic('oauth_start_unhandled_failure', { phase, error_name: errorName });
+    const messages: Record<string, string> = {
+      admin_identity: 'Orbit could not verify your administrator session. Sign out of Orbit, sign back in as the authorized content administrator, and try again.',
+      configuration: 'OneDrive server setup is incomplete. Check the required Supabase function secrets.',
+      pkce_generation: 'Orbit could not initialize the secure Microsoft sign-in challenge.',
+      oauth_state_persistence: 'Orbit could not save the secure Microsoft sign-in state in Supabase.',
+      authorization_url: 'Orbit could not prepare the Microsoft authorization request.',
+    };
+    return json({ error: messages[phase] || 'Orbit could not start Microsoft sign-in.', reason: phase }, 502);
+  }
+}
+async function consumeOAuthState(stateHash: string) {
+  const deletion = await rest('orbit_onedrive_oauth_states?state_hash=eq.' + stateHash, { method: 'DELETE' });
+  if (!deletion.ok) {
+    logDiagnostic('oauth_state_consume_failed', {
+      http_status: deletion.status,
+      request_id: deletion.headers.get('sb-request-id') || deletion.headers.get('x-request-id') || undefined,
+    });
+  }
 }
 async function handleOAuthCallback(url: URL) {
+  if (!callbackMatchesMicrosoftRedirect(url)) {
+    logDiagnostic('microsoft_redirect_uri_mismatch');
+    return json({ error: 'Microsoft returned to a callback URI that does not match MICROSOFT_REDIRECT_URI. Verify the exact HTTPS URI in Supabase and Microsoft Entra.', reason: 'redirect_uri_mismatch' }, 400);
+  }
   const providerError = safeProviderCode(url.searchParams.get('error'));
   if (providerError) {
-    logDiagnostic('microsoft_oauth_cancelled', { provider_code: providerError });
-    return json({ error: providerError === 'access_denied' ? 'Microsoft sign-in was cancelled. Return to Orbit and connect again when ready.' : 'Microsoft sign-in did not complete. Return to Orbit and try again.' }, 400);
+    const diagnosticBody = new Response(JSON.stringify({
+      error: providerError,
+      error_description: (url.searchParams.get('error_description') || '').slice(0, 4000),
+      error_codes: (url.searchParams.get('error_codes') || '').split(/[ ,]+/).filter(Boolean).slice(0, 5),
+      trace_id: url.searchParams.get('trace_id') || '',
+      correlation_id: url.searchParams.get('correlation_id') || '',
+      timestamp: url.searchParams.get('timestamp') || '',
+    }), { headers: { 'Content-Type': 'application/json' } });
+    const diagnostics = await microsoftErrorDiagnostics(diagnosticBody);
+    logDiagnostic('microsoft_oauth_authorization_failed', diagnostics);
+    return json({
+      error: providerError === 'access_denied' ? 'Microsoft sign-in was cancelled. Return to Orbit and connect again when ready.' : 'Microsoft sign-in did not complete. Check the safe Microsoft diagnostic code and retry.',
+      reason: providerError === 'access_denied' ? 'microsoft_authorization_denied' : 'microsoft_authorization_failed',
+      ...diagnostics,
+    }, 400);
   }
   const code = url.searchParams.get('code') || '', state = url.searchParams.get('state') || '';
-  if (!code || !state || code.length > 4096 || state.length > 256) return unavailable(400);
+  if (!code || !state || code.length > 4096 || state.length > 256) {
+    logDiagnostic('microsoft_oauth_callback_parameters_invalid', { has_code: !!code, has_state: !!state });
+    return json({ error: 'Microsoft returned an incomplete sign-in response. Start Connect Microsoft account again from Orbit.', reason: 'callback_parameters_invalid' }, 400);
+  }
   const stateHash = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(state))));
   const read = await rest('orbit_onedrive_oauth_states?state_hash=eq.' + stateHash + '&select=code_verifier,initiated_by,expires_at');
-  if (!read.ok) return unavailable(503);
+  if (!read.ok) return json({ error: 'Supabase could not read the pending Microsoft sign-in state. Retry Connect from Orbit.', reason: 'oauth_state_read_failed' }, 503);
   const rows = await read.json(), row = rows?.[0];
-  await rest('orbit_onedrive_oauth_states?state_hash=eq.' + stateHash, { method: 'DELETE' });
-  if (!row) return json({ error: 'This OneDrive sign-in could not be verified. Return to Orbit and start Connect Microsoft account again.' }, 400);
-  if (Date.parse(row.expires_at) < Date.now()) return json({ error: 'This OneDrive sign-in expired. Return to Orbit and start Connect Microsoft account again.' }, 400);
+  if (!row || typeof row.code_verifier !== 'string' || !row.code_verifier || typeof row.initiated_by !== 'string') {
+    // A mismatch is not allowed to delete any state: it may belong to a newer
+    // sign-in attempt. Keep all valid pending states available for their owner.
+    logDiagnostic('oauth_state_not_found');
+    return json({ error: 'This callback has no matching pending sign-in. Return to Orbit and start Connect Microsoft account again; do not reopen an old callback page.', reason: 'oauth_state_not_found' }, 400);
+  }
+  const expiresAt = Date.parse(row.expires_at);
+  if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
+    await consumeOAuthState(stateHash);
+    logDiagnostic('oauth_state_expired');
+    return json({ error: 'This Microsoft sign-in expired. Return to Orbit and start Connect Microsoft account again.', reason: 'oauth_state_expired' }, 400);
+  }
+  const redirectUri = env('MICROSOFT_REDIRECT_URI');
+  if (!validMicrosoftRedirectUri(redirectUri)) {
+    logDiagnostic('microsoft_redirect_uri_invalid');
+    return json({ error: 'MICROSOFT_REDIRECT_URI must be the exact HTTPS Edge Function callback URL.', reason: 'redirect_uri_configuration' }, 503);
+  }
   const form = new URLSearchParams({ client_id: env('MICROSOFT_CLIENT_ID'), client_secret: env('MICROSOFT_CLIENT_SECRET'),
-    grant_type: 'authorization_code', code, redirect_uri: env('MICROSOFT_REDIRECT_URI'), code_verifier: row.code_verifier,
+    grant_type: 'authorization_code', code, redirect_uri: redirectUri, code_verifier: row.code_verifier,
     scope: 'offline_access User.Read Files.ReadWrite' });
   let response: Response;
   try {
@@ -256,25 +390,42 @@ async function handleOAuthCallback(url: URL) {
     });
   } catch {
     logDiagnostic('microsoft_oauth_exchange_network_error');
-    return unavailable(502);
+    return json({ error: 'Orbit could not reach Microsoft to exchange the authorization code. Your pending sign-in has not been consumed; retry the callback once, or restart Connect.', reason: 'token_exchange_network_error' }, 502);
   }
   if (!response.ok) {
-    logDiagnostic('microsoft_oauth_exchange_failed', { http_status: response.status, provider_code: await microsoftErrorCode(response) });
-    return unavailable(502);
+    const diagnostics = await microsoftErrorDiagnostics(response);
+    logDiagnostic('microsoft_oauth_exchange_failed', { http_status: response.status, ...diagnostics });
+    if (diagnostics.provider_code === 'invalid_client') {
+      return json({
+        error: 'Microsoft rejected the Orbit app credentials. Verify MICROSOFT_CLIENT_ID and MICROSOFT_CLIENT_SECRET in Supabase and check the app secret expiration in Microsoft Entra. Do not replace ONEDRIVE_TOKEN_ENCRYPTION_KEY.',
+        reason: 'microsoft_client_configuration', ...diagnostics,
+      }, 502);
+    }
+    if (diagnostics.provider_code === 'invalid_grant') {
+      return json({ error: 'Microsoft rejected this authorization code as expired or already used. Start Connect Microsoft account again from Orbit.', reason: 'authorization_code_invalid', ...diagnostics }, 400);
+    }
+    return json({ error: 'Microsoft rejected the authorization-code exchange. Check the safe provider diagnostics and retry with a new Orbit sign-in.', reason: 'microsoft_token_exchange_failed', ...diagnostics }, 502);
   }
-  const token = await response.json();
-  if (typeof token.refresh_token !== 'string' || typeof token.access_token !== 'string' || !Number.isFinite(Number(token.expires_in))) {
+  let token: any;
+  try { token = await response.json(); } catch {
     logDiagnostic('microsoft_oauth_token_response_invalid', { http_status: response.status });
-    return unavailable(502);
+    return json({ error: 'Microsoft returned an invalid token response. The pending state is retained until expiry; restart Connect if retrying fails.', reason: 'token_response_invalid' }, 502);
   }
+  const expiresIn = Number(token?.expires_in);
+  if (typeof token?.refresh_token !== 'string' || !token.refresh_token || typeof token?.access_token !== 'string' || !token.access_token || !Number.isFinite(expiresIn) || expiresIn <= 0) {
+    logDiagnostic('microsoft_oauth_token_response_invalid', { http_status: response.status });
+    return json({ error: 'Microsoft did not return the required access and refresh tokens. Check delegated offline_access consent and start Connect again.', reason: 'token_response_invalid' }, 502);
+  }
+  // Microsoft has accepted the one-use authorization code. Consume only now;
+  // invalid_client/network failures above leave the valid state until expiry.
+  await consumeOAuthState(stateHash);
   // Fail fast when consent belongs to a different account or the configured
   // root is missing/not a folder. Never persist a token for the wrong library.
   const accountDrive = await fetch(graphUrl('/me/drive?$select=id,driveType'), { headers: { Authorization: 'Bearer ' + token.access_token } });
   if (!accountDrive.ok) {
     logDiagnostic('microsoft_account_drive_check_failed', { http_status: accountDrive.status,
-      provider_code: await microsoftErrorCode(accountDrive),
-      request_id: accountDrive.headers.get('request-id') || undefined });
-    return unavailable(502);
+      ...await microsoftErrorDiagnostics(accountDrive) });
+    return json({ error: 'Microsoft authentication succeeded, but Graph could not verify the account drive. Check Files.ReadWrite/User.Read consent and retry Connect.', reason: 'microsoft_account_drive_check_failed' }, 502);
   }
   const accountDriveInfo = await accountDrive.json();
   if (String(accountDriveInfo?.id || '') !== env('ONEDRIVE_DRIVE_ID')) {
@@ -286,18 +437,22 @@ async function handleOAuthCallback(url: URL) {
   });
   if (!rootResponse.ok) {
     logDiagnostic('onedrive_root_check_failed', { http_status: rootResponse.status,
-      provider_code: await microsoftErrorCode(rootResponse),
-      request_id: rootResponse.headers.get('request-id') || undefined });
-    return json({ error: 'The configured Orbit OneDrive folder could not be opened. Ask the content administrator to verify the library folder and Graph permissions.' }, 409);
+      ...await microsoftErrorDiagnostics(rootResponse) });
+    return json({ error: 'The configured Orbit OneDrive folder could not be opened. Ask the content administrator to verify the library folder and Graph permissions.', reason: 'onedrive_root_check_failed' }, 409);
   }
   const rootFolder = await rootResponse.json();
   if (String(rootFolder?.id || '') !== env('ONEDRIVE_ROOT_FOLDER_ID') || !rootFolder?.folder) {
     logDiagnostic('onedrive_root_check_invalid', { is_folder: !!rootFolder?.folder });
     return json({ error: 'The configured Orbit OneDrive library root is not a folder. Ask the content administrator to verify the folder configuration.' }, 409);
   }
-  await privateSecretWrite('graph_refresh_token', token.refresh_token);
-  const encryptedAccess = await encryptSecret(token.access_token);
-  await statePut('graph_access_token', { ...encryptedAccess, expires_at: Date.now() + Number(token.expires_in) * 1000 });
+  try {
+    await privateSecretWrite('graph_refresh_token', token.refresh_token);
+    const encryptedAccess = await encryptSecret(token.access_token);
+    await statePut('graph_access_token', { ...encryptedAccess, expires_at: Date.now() + expiresIn * 1000 });
+  } catch {
+    logDiagnostic('microsoft_token_persistence_failed');
+    return json({ error: 'Microsoft consent and folder checks succeeded, but Orbit could not securely store the tokens. Check the existing encryption key format and Supabase private-state permissions.', reason: 'token_persistence_failed' }, 503);
+  }
   const appUrl = env('ONEDRIVE_APP_URL');
   if (!appUrl || !/^https:\/\//.test(appUrl)) return json({ connected: true, message: 'Microsoft account connected. Return to the Orbit site.' });
   const redirect = new URL(appUrl);
@@ -435,6 +590,19 @@ async function automaticSync() {
   return result;
 }
 
+// Webhooks are an optimization: delta polling is the source of truth. A missing
+// webhook secret or Graph subscription failure must never turn a successful
+// explicit sync into the generic "temporarily unavailable" response.
+async function syncWithOptionalSubscription() {
+  const result = await syncDelta();
+  try {
+    return { ...result, subscription: await createOrRenewSubscription() };
+  } catch {
+    logDiagnostic('optional_subscription_setup_failed');
+    return { ...result, subscription: { ok: false, optional: true } };
+  }
+}
+
 async function createOrRenewSubscription() {
   const notificationUrl = env('ONEDRIVE_NOTIFICATION_URL') || env('SUPABASE_URL').replace(/\/$/, '') + '/functions/v1/onedrive-content?webhook=1';
   const clientState = env('ONEDRIVE_WEBHOOK_CLIENT_STATE');
@@ -468,11 +636,19 @@ async function handle(req: Request) {
   const validationToken = url.searchParams.get('validationToken');
   if (req.method === 'GET' && validationToken) return new Response(validationToken, { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
   const action = url.searchParams.get('action') || 'catalog';
+  // A browser address-bar visit is always GET. Do not disguise write actions
+  // invoked with the wrong method as an outage; mutations require POST.
+  const postOnlyActions = new Set(['sync', 'maintain', 'publish', 'upload-start', 'upload-chunk', 'delete']);
+  if (postOnlyActions.has(action) && req.method !== 'POST') {
+    const message = action === 'sync'
+      ? 'Sync requires an authorized POST request. Sign in to Orbit and use Study resources → Content administration → Sync OneDrive.'
+      : 'This OneDrive action requires POST.';
+    return json({ error: message }, 405, { Allow: 'POST' });
+  }
   if (req.method === 'GET' && action === 'connection-status') {
     const admin = await requireAdmin(req);
     if (!admin) return json({ error: 'Forbidden' }, 403);
-    const required = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_ANON_KEY', 'MICROSOFT_CLIENT_ID', 'MICROSOFT_CLIENT_SECRET', 'MICROSOFT_REDIRECT_URI', 'ONEDRIVE_DRIVE_ID', 'ONEDRIVE_ROOT_FOLDER_ID', 'ONEDRIVE_TOKEN_ENCRYPTION_KEY'];
-    const missing = required.filter(key => !env(key));
+    const missing = missingConfiguration();
     if (missing.length) return json({ configured: false, connected: false, missingConfiguration: missing });
     let refreshStored = false;
     try { refreshStored = !!(await stateGet('graph_refresh_token')); }
@@ -491,11 +667,22 @@ async function handle(req: Request) {
       return json({ configured: true, connected: true, driveVerified: true, rootFolderVerified: true });
     } catch (error) {
       const reauthorizationRequired = error instanceof ReauthorizationRequiredError;
+      if (error instanceof MicrosoftClientConfigurationError) {
+        logDiagnostic('connection_status_failed', { reason: 'microsoft_client_configuration', ...error.diagnostics });
+        return json({ configured: true, connected: false, reason: 'microsoft_client_configuration', error: 'Microsoft rejected the configured app credentials. Verify the existing Client ID/Secret and app-secret expiration; do not replace the token encryption key.', ...error.diagnostics });
+      }
       logDiagnostic('connection_status_failed', { reason: reauthorizationRequired ? 'reauthorization_required' : 'provider_or_storage_error' });
       return json({ configured: true, connected: false, reason: reauthorizationRequired ? 'reauthorization_required' : error instanceof OneDriveNotConnectedError ? 'microsoft_authorization_required' : 'provider_or_storage_error' });
     }
   }
-  if (!configured()) return unavailable(503);
+  if (!configured()) {
+    const missing = missingConfiguration();
+    if (action === 'connect') {
+      logDiagnostic('oauth_start_configuration_missing', { missing_configuration: missing });
+      return json({ error: 'OneDrive server setup is incomplete.', missingConfiguration: missing }, 503);
+    }
+    return unavailable(503);
+  }
 
   if (url.searchParams.get('webhook') === '1' && req.method === 'POST') {
     let body: any; try { body = await req.json(); } catch { return unavailable(400); }
@@ -514,13 +701,20 @@ async function handle(req: Request) {
     // On-demand delta discovery keeps the public catalog current without a
     // required external cron. The database lease coalesces concurrent visitors.
     try { await automaticSync(); } catch (error) {
-      logDiagnostic('automatic_sync_failed', { reason: error instanceof ReauthorizationRequiredError ? 'reauthorization_required' : error instanceof OneDriveNotConnectedError ? 'not_connected' : 'provider_or_storage_error' });
+      const reason = error instanceof MicrosoftClientConfigurationError ? 'microsoft_client_configuration'
+        : error instanceof ReauthorizationRequiredError ? 'reauthorization_required'
+        : error instanceof OneDriveNotConnectedError ? 'not_connected' : 'provider_or_storage_error';
+      logDiagnostic('automatic_sync_failed', {
+        reason,
+        ...(error instanceof MicrosoftClientConfigurationError ? error.diagnostics : {}),
+      });
       /* Existing published catalog remains available during Graph outages. */
     }
     try { return await catalog(); } catch { return unavailable(502); }
   }
   if (req.method === 'GET' && action === 'file') {
-    try { return await serveFile(req, url.searchParams.get('id') || ''); } catch { return unavailable(502); }
+    try { return await serveFile(req, url.searchParams.get('id') || ''); }
+    catch (error) { return safeFailure(error); }
   }
   if (req.method === 'GET' && action === 'admin-status') {
     const admin = await requireAdmin(req);
@@ -536,13 +730,13 @@ async function handle(req: Request) {
     const supplied = req.headers.get('x-orbit-onedrive-scheduler-token') || '';
     const expected = env('ONEDRIVE_CRON_SECRET');
     if (!expected || !sameSecret(supplied, expected)) return json({ error: 'Forbidden' }, 403);
-    try { const result = await syncDelta(); const subscription = await createOrRenewSubscription(); return json({ ...result, subscription }); }
+    try { return json(await syncWithOptionalSubscription()); }
     catch (error) { return safeFailure(error); }
   }
   if (req.method === 'POST') {
     const admin = await requireAdmin(req); if (!admin) return json({ error: 'Forbidden' }, 403);
     if (action === 'sync') {
-      try { const result = await syncDelta(); const subscription = await createOrRenewSubscription(); return json({ ...result, subscription }); }
+      try { return json(await syncWithOptionalSubscription()); }
       catch (error) { return safeFailure(error); }
     }
     if (action === 'publish') {
@@ -617,13 +811,23 @@ async function handle(req: Request) {
       return json({ ok: true });
     }
   }
-  return unavailable(404);
+  return json({ error: 'Unknown OneDrive action.' }, 404);
 }
 Deno.serve(async req => {
   try { return await handle(req); }
-  catch {
+  catch (error) {
     const url = new URL(req.url);
-    logDiagnostic('unhandled_request_failure', { method: req.method, action: safeProviderCode(url.searchParams.get('action')) || 'callback_or_catalog' });
+    const action = safeProviderCode(url.searchParams.get('action')) || 'callback_or_catalog';
+    logDiagnostic('unhandled_request_failure', {
+      method: req.method, action,
+      error_name: error instanceof Error ? safeProviderCode(error.name) : undefined,
+    });
+    if (action === 'connect') {
+      return json({ error: 'Orbit could not start Microsoft sign-in. Reload, sign in to Orbit as the authorized administrator, and retry.', reason: 'connect_unhandled' }, 502);
+    }
+    if (req.method === 'GET' && (url.searchParams.has('code') || url.searchParams.has('error'))) {
+      return json({ error: 'Orbit could not finish the Microsoft callback. Start a new Connect attempt from the Orbit admin panel; credentials and callback parameters were not logged.', reason: 'oauth_callback_unhandled' }, 502);
+    }
     return unavailable(502);
   }
 });

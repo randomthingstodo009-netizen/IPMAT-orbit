@@ -31,6 +31,7 @@ Required custom secrets:
 - `ONEDRIVE_TOKEN_ENCRYPTION_KEY` — base64 encoding of exactly 32 random bytes; retain a protected backup because rotating it without reauthorization makes stored tokens unreadable.
 - `ONEDRIVE_ADMIN_EMAILS`
 - `ONEDRIVE_APP_URL` — HTTPS URL of the existing site to return to after OAuth.
+- `ONEDRIVE_ADMIN_ADDITIONAL_EMAILS` (optional) — comma-separated additive admin allowlist. Use this to grant admin access without replacing the existing `ONEDRIVE_ADMIN_EMAILS` value.
 Optional fast-path/operations secrets:
 
 - `ONEDRIVE_WEBHOOK_CLIENT_STATE` — 24–128 characters of cryptographically random data. Enables Graph change notifications; polling still works if it is omitted.

@@ -48,6 +48,11 @@ jobs:
           node tools/private_files_db_probe.cjs
           node tools/private_files_maintenance_probe.cjs
 
+      # Exercise the real OneDrive Edge Function through mocked Supabase and
+      # Microsoft endpoints; this never uses production credentials or tokens.
+      - name: Check OneDrive OAuth and token safety
+        run: node tools/onedrive_oauth_probe.cjs
+
       - name: Audit the question bank
         run: |
           python3 tools/audit_bank.py --json /tmp/audit.json --limit 0
