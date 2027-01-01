@@ -136,11 +136,19 @@ function safeFailure(error: unknown) {
   }
   return unavailable(502);
 }
-async function microsoftErrorCode(response: Response): Promise<string | undefined> {
+async function microsoftErrorDetails(response: Response): Promise<Record<string, unknown>> {
   try {
     const body = await response.clone().json();
-    return safeProviderCode(body?.error?.code || body?.error || body?.suberror);
-  } catch { return undefined; }
+    const description = typeof body?.error_description === 'string' ? body.error_description : '';
+    const aadsts = description.match(/\\bAADSTS\\d+\\b/i)?.[0];
+    const uuid = (value: unknown) => typeof value === 'string' && /^[0-9a-f-]{36}$/i.test(value) ? value : undefined;
+    return {
+      provider_code: safeProviderCode(body?.error?.code || body?.error || body?.suberror),
+      aadsts_code: aadsts,
+      correlation_id: uuid(body?.correlation_id),
+      trace_id: uuid(body?.trace_id),
+    };
+  } catch { return {}; }
 }
 async function graphToken(forceRefresh = false): Promise<string> {
   const current = await stateGet('graph_access_token');
@@ -165,7 +173,7 @@ async function graphToken(forceRefresh = false): Promise<string> {
   }
   if (!response.ok) {
     const providerCode = await microsoftErrorCode(response);
-    logDiagnostic('microsoft_token_refresh_failed', { http_status: response.status, provider_code: providerCode });
+    logDiagnostic('microsoft_token_refresh_failed', { http_status: response.status, ...(await microsoftErrorDetails(response)) });
     if (providerCode === 'invalid_grant' || providerCode === 'interaction_required' || response.status === 401) {
       throw new ReauthorizationRequiredError();
     }
@@ -261,7 +269,7 @@ async function handleOAuthCallback(url: URL) {
     return unavailable(502);
   }
   if (!response.ok) {
-    logDiagnostic('microsoft_oauth_exchange_failed', { http_status: response.status, provider_code: await microsoftErrorCode(response) });
+    logDiagnostic('microsoft_oauth_exchange_failed', { http_status: response.status, ...(await microsoftErrorDetails(response)) });
     return unavailable(502);
   }
   const token = await response.json();
